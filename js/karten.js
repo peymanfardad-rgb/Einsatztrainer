@@ -1,0 +1,134 @@
+/* EinsatzTrainer – Karteikarten wiederholen (FSRS): Kartenkatalog, Lernansicht mit 4 Knöpfen, Seite #/karten
+ * Planung und Speicher: js/srs.js (ET.SRS). Hier: welche Karten es gibt (aus den Decks in js/decks.js und den
+ * Lernen-Karten in js/lernen.js – gleiche id = dieselbe Karte) und wie sie abgefragt werden.
+ */
+window.ET = window.ET || {};
+(function (ET) {
+  'use strict';
+  const { $, $$, esc, app, route, render, bindZoom, gapFront, SUBS, LCARDS, DECKS, record, setCleanup } = ET;
+  const S = ET.SRS;
+
+  // ---------- Kartenkatalog ----------
+  const CARD = new Map();
+  DECKS.forEach(cfg => cfg.items.forEach(it => cfg.questions(it).forEach(q => {
+    if (!q.id || CARD.has(q.id)) return;
+    CARD.set(q.id, {
+      id: q.id, deck: cfg.key, grp: cfg.key + ':' + it.id, sub: /^kq-/.test(q.id) ? 'tf9-saa' : undefined,
+      eyebrow: q.top, front: `${q.pre || ''}<h2 class="${q.main.length > 40 ? 'long' : ''}">${esc(q.main)}</h2>`, back: q.a, custom: q.custom,
+      details: () => cfg.details(it), item: it.name
+    });
+  })));
+  LCARDS.forEach(c => {
+    const ex = CARD.get(c.id);
+    if (ex) { ex.sub = ex.sub || c.sub; ex.src = ex.src || c.src; return; }
+    const cs = /^kc-[vzc]-(.+)$/.exec(c.id), kb = cs && ET.kbForCase && ET.kbForCase(cs[1]);
+    CARD.set(c.id, {
+      id: c.id, deck: 'lernen', sub: c.sub, grp: cs ? 'c:' + cs[1] : c.id, ...(kb ? { details: () => ET.kbFacts(kb) } : {}),
+      eyebrow: (SUBS[c.sub] ? SUBS[c.sub].tf.n + ' · ' : '') + c.top, front: gapFront(c), back: c.back, src: c.src
+    });
+  });
+  CARD.forEach(c => S.register(c.deck, [{ id: c.id, grp: c.grp, sub: c.sub }]));
+
+  const DECK_NAMES = [['luecke', '🧩', 'Wissenslücke', 'Karten aus deinen Fehlern'], ['med', '💊', 'Medikamente'], ['score', '🧮', 'Scores & Schemata'], ['leit', '🩺', 'Leitsymptome'], ['kb', '📚', 'Krankheitsbilder'], ['kv', '🔎', 'Klinische Bilder', 'Vignette → Verdachtsdiagnose'], ['rea', '💓', 'Reanimation'], ['lernen', '🎓', 'Themenfelder', 'Fragen, EKG, Behandlungspfade aus Fällen']];
+  const deckFilter = (key) => key ? (x) => x.deck === key : null;
+  // Karte nachschlagen: Katalog oder Wissenslücke (Inhalt in P.gaps, js/luecken.js)
+  const cardOf = (id) => CARD.get(id) || (/^gap:/.test(id) && ET.gapView ? ET.gapView(id) : null);
+  // kurzer Text einer Karte für Listen („Schwierige Karten“)
+  const cardLabel = (id) => {
+    const c = CARD.get(id); if (c) return `${c.item ? c.item + ': ' : ''}${String(c.eyebrow || '').replace(/\?$/, '')}${c.item ? '' : ' – ' + c.front.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim()}`.slice(0, 140);
+    const g = /^gap:/.test(id) && (ET.P.gaps || {})[id.slice(4)]; return g ? String(g.front).slice(0, 140) : id;
+  };
+
+  // ---------- Badge: jetzt fällige Karten (Lern- + Wiederholungskarten) ----------
+  function updateSrsBadge() {
+    const q = S.queue(null), n = q.learn.length + q.review.length;
+    $$('[data-srsbadge]').forEach(b => { b.textContent = n > 99 ? '99+' : n; b.hidden = !n; });
+  }
+
+  // ---------- Übersicht fällig heute · neu · gelernt (auch in den Decks) ----------
+  function srsPanel(key, href) {
+    const f = typeof key === 'function' ? key : deckFilter(key), s = S.summary(f), q = S.queue(f), n = q.all.length;
+    return `<section class="panel srsum"><div class="srstats">
+        <div><b>${s.due}</b><span>fällig heute</span></div><div><b>${s.fresh}</b><span>neu heute</span></div><div><b>${s.learned}</b><span>gelernt von ${s.total}</span></div></div>
+      <div class="row"><a class="btn primary" href="${href}">${n ? `Karteikarten lernen (${n})` : 'Karteikarten lernen'}</a>${!n ? '<span class="note">Gerade ist nichts fällig.</span>' : ''}</div></section>`;
+  }
+
+  // ---------- Lernansicht ----------
+  // opts: { filter(info) → bool | null, title, backHref, backLabel }
+  function study(opts) {
+    let done = 0, keyH = null;
+    const skip = new Set();   // Dosis-Fragen ohne passenden Patienten in dieser Runde überspringen
+    const filter = (x) => !skip.has(x.id) && (!opts.filter || opts.filter(x));
+    const head = (txt) => `<div class="pagehead"><a class="btn ghost sm" href="${opts.backHref}">← ${esc(opts.backLabel)}</a><h1>${esc(opts.title)}</h1><p>${txt}</p></div>`;
+    setCleanup(() => { if (keyH) document.removeEventListener('keydown', keyH); });
+    const rateRow = (id, only) => { const pv = S.preview(id); return `<div class="rate" role="group" aria-label="Wie gut wusstest du es?">${S.RATINGS.filter(([r]) => !only || only.includes(r)).map(([r, l, cls]) => `<button type="button" class="rbtn r-${cls}" data-r="${r}"><b>${l}</b><span>${pv[r].ivl}</span></button>`).join('')}</div>`; };
+    const finish = () => {
+      const left = S.nextLearnIn(filter), sm = S.summary(filter), more = sm.total - sm.learned > 0 && sm.fresh === 0;
+      app().innerHTML = head(done ? `${done} ${done === 1 ? 'Karte' : 'Karten'} in dieser Runde` : 'Nichts fällig') + `<section class="panel center">
+        <div class="score">${done}<small> ${done === 1 ? 'Karte' : 'Karten'} wiederholt</small></div>
+        <p>${left != null ? `Die nächste Lernkarte ist in ${S.fmtIvl(left)} wieder dran.` : 'Für heute ist hier alles erledigt.'}${more && S.cfg().newPerDay > 0 ? ` Das Tageslimit für neue Karten (${S.cfg().newPerDay}) ist erreicht – einstellbar im <a href="#/lernstand">Lernstand</a>.` : ''}</p>
+        <div class="row center">${left != null ? '<button class="btn primary" id="again">Weiter lernen</button>' : ''}<a class="btn" href="#/karten">Karten-Übersicht</a><a class="btn ghost" href="${opts.backHref}">${esc(opts.backLabel)}</a></div></section>`;
+      if ($('#again')) $('#again').onclick = () => show();
+    };
+    const show = () => {
+      const id = S.next(filter); if (!id) return finish();
+      const c = cardOf(id); if (!c) { skip.add(id); return show(); }
+      const q = S.queue(filter), t0 = Date.now(), wasNew = S.isNew(id);
+      const sc = c.custom ? c.custom.make() : null;
+      if (c.custom && !sc) { skip.add(id); return show(); }
+      const rate = (r) => {
+        S.rate(id, r, Date.now(), { dur: Date.now() - t0 });
+        if (c.sub && record) record(id, r > 1);   // Beherrschung je Themenfeld (P.lern) bleibt erhalten
+        done++; show();
+      };
+      app().innerHTML = head(`${q.learn.length + q.review.length} fällig · ${q.fresh.length} neu${wasNew ? ' · <b>neue Karte</b>' : ''}`) +
+        (sc ? `<section class="flash dqcard" id="card"><p class="eyebrow">${esc(c.eyebrow)}</p><div class="dq">${sc.html}</div>
+            <div class="row center"><button class="btn primary big" id="chkd">Prüfen</button></div>
+            <div id="ansx" hidden><div id="dqres"></div>${c.details ? `<details><summary>Alle Infos</summary>${c.details()}</details>` : ''}<div id="rrow"></div></div></section>`
+          : `<section class="flash" id="card"><p class="eyebrow">${esc(c.eyebrow)}</p>${c.front}
+            <button class="btn primary big" id="rev">Antwort zeigen</button>
+            <div id="ansx" hidden><div class="answer">${c.back}</div>${c.details ? `<details><summary>Alle Infos</summary>${c.details()}</details>` : ''}${c.src ? `<p class="note">Quelle: ${esc(c.src)}</p>` : ''}${rateRow(id)}</div></section>`);
+      bindZoom(app());
+      const bindRates = () => $$('#card [data-r]').forEach(b => b.onclick = () => rate(+b.dataset.r));
+      if (sc && sc.bind) sc.bind($('#card'));
+      if (sc) {
+        $('#chkd').onclick = () => {
+          const r = sc.check();
+          $('#dqres').innerHTML = `<div class="fb ${r.ok ? 'ok' : 'no'}"><h3>${r.ok ? 'Alles richtig!' : 'Nicht ganz – so ist es richtig:'}</h3>${r.html}</div>`;
+          $$('#card .dq input, #card .dq select').forEach(x => { x.disabled = true; });
+          $('#chkd').hidden = true; $('#ansx').hidden = false;
+          // falsch = automatisch „Nochmal“, richtig = Schwer / Gut / Einfach selbst wählen
+          $('#rrow').innerHTML = r.ok ? rateRow(id, [2, 3, 4]) : `<p class="note">Wird als <b>Nochmal</b> gewertet · wieder in ${S.preview(id)[1].ivl}.</p><div class="row center"><button type="button" class="btn primary" data-r="1">Weiter</button></div>`;
+          bindRates(); const first = $('#rrow [data-r]'); if (first) first.focus();
+        };
+      } else {
+        $('#rev').onclick = () => { $('#rev').hidden = true; $('#ansx').hidden = false; const g = $('#card .r-good'); if (g) g.focus({ preventScroll: true }); };
+        bindRates();
+      }
+      // Tastatur: Leertaste = Antwort zeigen, 1–4 = bewerten
+      if (keyH) document.removeEventListener('keydown', keyH);
+      keyH = (e) => {
+        if (e.target && /INPUT|SELECT|TEXTAREA/.test(e.target.tagName)) return;
+        if ((e.key === ' ' || e.key === 'Enter') && $('#rev') && !$('#rev').hidden) { e.preventDefault(); $('#rev').click(); return; }
+        if (/^[1-4]$/.test(e.key) && !$('#ansx').hidden) { const b = $(`#card [data-r="${e.key}"]`); if (b) { e.preventDefault(); b.click(); } }
+      };
+      document.addEventListener('keydown', keyH);
+    };
+    show();
+  }
+
+  // ---------- Seite „Karten wiederholen“ ----------
+  route(/^\/karten$/, () => {
+    app().innerHTML = `<div class="pagehead"><h1>Karten wiederholen</h1><p>Alle Karteikarten der App in einem Plan (FSRS): fällige Karten zuerst, dann neue bis zum Tageslimit. Nach „Antwort zeigen“ bewertest du dich selbst – darunter steht, wann die Karte wiederkommt.</p></div>
+      ${srsPanel(null, '#/karten/lernen')}
+      <section class="panel"><h3>Nach Bereich</h3><ul class="checks srsdecks">${DECK_NAMES.map(([k, ic, name, sub]) => { const s = S.summary(deckFilter(k)), n = S.queue(deckFilter(k)).all.length;
+        return `<li class="${n ? 'part' : 'ok'}"><span class="ic" aria-hidden="true">${ic}</span><span><a href="#/karten/lernen/${k}">${esc(name)}</a><span class="why">${sub ? esc(sub) + ' · ' : ''}${s.due} fällig · ${s.fresh} neu · ${s.learned}/${s.total} gelernt</span></span><span class="pts">${n || '✓'}</span></li>`; }).join('')}</ul></section>
+      <p class="note">Neue Karten pro Tag: ${S.cfg().newPerDay} · Merkquote: ${Math.round(S.cfg().retention * 100)} % – einstellbar im <a href="#/profil/einstellungen">Profil → Einstellungen</a>. „Ein Medikament üben“ und das Quiz bleiben freies Üben und ändern keine Termine.</p>`;
+  });
+  route(/^\/karten\/lernen(?:\/(\w+))?$/, (key) => {
+    const dn = DECK_NAMES.find(d => d[0] === key);
+    study({ filter: deckFilter(dn ? key : null), title: dn ? 'Karten: ' + dn[2] : 'Karten wiederholen', backHref: '#/karten', backLabel: 'Karten wiederholen' });
+  });
+
+  Object.assign(ET, { CARD, cardOf, cardLabel, study, srsPanel, updateSrsBadge, DECK_NAMES });
+})(window.ET);

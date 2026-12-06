@@ -1,0 +1,283 @@
+/* EinsatzTrainer – Reanimations-Trainer (Megacode) */
+window.ET = window.ET || {};
+(function (ET) {
+  'use strict';
+  const { $, $$, esc, pad2, app, EKG, P, save, route, hashId, gapAdd, lvlDots, fmt, tile, ALGOS, algoFacts } = ET;
+  // ---------- Reanimations-Trainer (Megacode nach BPR ALS / PLS) ----------
+  const CPR_SCEN = [
+    { id: 'vf', mode: 'als', title: 'Kollaps im Fitnessstudio', lvl: 2, kg: 85, rh: 'vf',
+      alarm: 'RTW + NEF: Fitnessstudio, männlich, ca. 55 Jahre, zusammengebrochen, Laien-CPR läuft.',
+      scene: 'Ein Mann liegt neben dem Laufband, ein Trainer drückt auf den Brustkorb. Der Mann reagiert nicht, ab und zu ein schnappender Atemzug.',
+      hits: 'Ehefrau am Telefon: bekannte KHK, klagte heute über Brustdruck. Keine Hinweise auf Hypoxie, Blutung, Kalium, Unterkühlung, Tamponade, Intoxikation, Embolie oder Pneumothorax. Wahrscheinlich kardiale Ursache: nach ROSC 12-Kanal-EKG und PCI-Klinik.' },
+    { id: 'asys', mode: 'als', title: 'Badeunfall am Baggersee', lvl: 2, kg: 65, rh: 'asys', cause: 'hypox', ivFail: true,
+      alarm: 'RTW + NEF: Baggersee, weiblich, ca. 30 Jahre, aus dem Wasser gezogen, leblos.',
+      scene: 'Badegäste haben eine junge Frau aus dem Wasser gezogen. Sie ist blau-grau, reagiert nicht und atmet nicht. Die Venen an den kalten Armen sind kaum zu sehen.',
+      hits: '4 Hs: Hypoxie durch Ertrinken ist die wahrscheinliche Ursache. Entscheidend: frühe, effektive Beatmung mit Sauerstoff. Körpertemperatur 35,6 °C (keine relevante Hypothermie).' },
+    { id: 'pea', mode: 'als', title: 'Sturz vom Gerüst', lvl: 3, kg: 90, rh: 'pea', cause: 'spannung',
+      alarm: 'RTW + NEF: Baustelle, männlich, 44 Jahre, Sturz aus 4 m Höhe, jetzt bewusstlos.',
+      scene: 'Ein Bauarbeiter liegt auf dem Rücken. Rechts am Brustkorb eine große Prellmarke, die Halsvenen sind gestaut. Er hat gerade aufgehört zu atmen.',
+      hits: 'HITS: rechts kein Atemgeräusch, hypersonorer Klopfschall, gestaute Halsvenen nach Thoraxtrauma → Spannungspneumothorax rechts. Therapie: Thoraxentlastungspunktion (SAA).' },
+    { id: 'kind', mode: 'pls', title: 'Kleinkind im Gartenteich', lvl: 3, kg: 15, rh: 'asys', cause: 'hypox', ivFail: true,
+      alarm: 'RTW + NEF: Garten, Kind 3 Jahre, im Teich gefunden, leblos.',
+      scene: 'Der Vater kniet neben seinem Sohn (ca. 15 kg) am Teichrand. Das Kind ist schlaff, blass-zyanotisch und atmet nicht.',
+      hits: 'Ursache: Hypoxie durch Ertrinken. Beim Kind entsteht der Kreislaufstillstand meist durch Hypoxie: 5 initiale Beatmungen und effektive Beatmung sind entscheidend.' },
+    { id: 'saeugling', mode: 'pls', title: 'Säugling auf dem Wickeltisch', lvl: 3, kg: 7, rh: 'asys', cause: 'hypovol', ivFail: true,
+      alarm: 'RTW + NEF (Anfahrt 12 min): Wohnung, Säugling 6 Monate, Kreislaufstillstand.',
+      scene: 'Ein rauchender Vater öffnet gefasst. Im kargen Kinderzimmer liegt der Säugling (ca. 7 kg) blau-blass auf dem Wickeltisch, die Augen halb offen, keine Atmung. Die Mutter weint und zieht sich in eine Ecke zurück.',
+      hits: 'Beim Entkleiden: Hämatome an den Innenseiten beider Oberarme (Griffspuren), stehende Hautfalten am Bauch, verschmutzter Strampler. Vater: „Er ist vom Wickeltisch gefallen.“ → Exsikkose / Hypovolämie (4 H): Volumen 20 ml/kg, Blutzucker messen. Verdacht auf Misshandlung: nichts vorwerfen, sachlich dokumentieren, Notarzt später ohne Eltern informieren.' }
+  ];
+  const mmss = (s) => `${Math.floor(s / 60)}:${pad2(Math.round(s % 60))}`;
+  let CR = null, CMON = null;
+  const RH_INFO = { vf: ['vf', 0, 'Kammerflimmern'], asys: ['asys', 0, 'Asystolie'], pea: ['brady', 38, 'Regelmäßige Komplexe, ca. 38/min'], rosc: ['sinus', 96, 'Organisierter Rhythmus, ca. 96/min'] };
+  function cprDose(id) {
+    const s = CR.s, k = s.mode === 'pls';
+    if (id === 'adre') return k ? `Adrenalin ${(0.01 * s.kg).toFixed(2).replace('.', ',')} mg (0,01 mg/kg)` : 'Adrenalin 1 mg';
+    if (id === 'amio') { const n = CR.amio.length; return k ? `Amiodaron ${5 * s.kg} mg (5 mg/kg)` : `Amiodaron ${n ? 150 : 300} mg`; }
+    if (id === 'lido') return k ? `Lidocain ${s.kg} mg (1 mg/kg)` : `Lidocain ${CR.lido.length ? 50 : 100} mg`;
+    return '';
+  }
+  const CACT = [
+    { id: 'check', ph: 'pre', l: 'Bewusstsein & Atmung prüfen (max. 10 s)', s: 10 },
+    { id: 'b5', ph: 'pre', l: '5 initiale Beatmungen (Beutel-Maske, O₂)', s: 15, pls: true },
+    { id: 'hdm', ph: 'pre', l: 'Herzdruckmassage starten', s: 0 },
+    { id: 'pads', ph: 'any', l: 'Defi einschalten, Elektroden kleben', s: 20 },
+    { id: 'bmv', ph: 'cpr', l: 'Beutel-Masken-Beatmung mit O₂', s: 10 },
+    { id: 'ega', ph: 'cpr', l: 'Extraglottischen Atemweg (EGA) einlegen', s: 30 },
+    { id: 'kapno', ph: 'cpr', l: 'Kapnografie anschließen', s: 5 },
+    { id: 'feedback', ph: 'cpr', l: 'Feedback-System anbringen', s: 5 },
+    { id: 'iv', ph: 'cpr', l: 'i.v.-Zugang legen', s: 60 },
+    { id: 'io', ph: 'cpr', l: 'i.o.-Zugang legen', s: 30 },
+    { id: 'adre', ph: 'cpr', l: () => cprDose('adre') + ' i.v./i.o.', s: 5, acc: true },
+    { id: 'amio', ph: 'cpr', l: () => cprDose('amio') + ' i.v./i.o.', s: 5, acc: true },
+    { id: 'lido', ph: 'cpr', l: () => cprDose('lido') + ' i.v./i.o. (statt Amiodaron)', s: 5, acc: true },
+    { id: 'vel', ph: 'cpr', l: 'Infusion VEL', s: 5, acc: true },
+    { id: 'hits', ph: 'cpr', l: '4 Hs & HITS prüfen (Anamnese, Untersuchung)', s: 20 },
+    { id: 'entlastung', ph: 'cpr', l: 'Thoraxentlastungspunktion', s: 30 },
+    { id: 'bz', ph: 'cpr', l: 'Blutzucker messen', s: 10 },
+    { id: 'glu', ph: 'cpr', l: 'Glukose 0,2 g/kg i.v./i.o. (max. 20 %)', s: 10, acc: true },
+    // Post-ROSC
+    { id: 'p_atemweg', ph: 'rosc', l: 'A: Atemweg / Lage EGA kontrollieren', s: 15 },
+    { id: 'p_beatm', ph: 'rosc', l: 'B: Normoventilation, etCO₂ 35–45 mmHg', s: 15 },
+    { id: 'p_hyper', ph: 'rosc', l: 'B: Kräftig hyperventilieren (AF 25/min)', s: 5 },
+    { id: 'p_spo2', ph: 'rosc', l: 'B: O₂ titrieren, SpO₂ 94–98 %', s: 10 },
+    { id: 'p_rr', ph: 'rosc', l: 'C: RR alle 1–3 min, Ziel RRsys > 100 mmHg', s: 30 },
+    { id: 'p_ekg', ph: 'rosc', l: 'C: 12-Kanal-EKG (STEMI / OMI?)', s: 60 },
+    { id: 'p_bz', ph: 'rosc', l: 'D: Blutzucker (Normoglykämie)', s: 10 },
+    { id: 'p_temp', ph: 'rosc', l: 'E: Temperatur messen (Ziel 32–36 °C)', s: 10 },
+    { id: 'p_ohl', ph: 'rosc', l: 'Oberkörper 30° hoch (RRsys > 100)', s: 10 },
+    { id: 'p_transport', ph: 'rosc', l: 'Transport in geeignete Klinik → Einsatz beenden', s: 0 }
+  ];
+  function cprStart(s) {
+    CR = { s, t: 0, phase: 'pre', cyc: 0, cycStart: 0, shocks: 0, missed: 0, wrong: 0, pulseErr: 0, wechsel: 0, done: {}, adre: [], amio: [], lido: [], log: [], errs: [], rh: s.rh, shown: false, ivTries: 0, access: false, firstAnalysis: null, accessT: null, roscT: null, fin: false };
+  }
+  const cLog = (kind, b, x) => CR.log.push({ t: CR.t, kind, b, x }); // chronologisch, neueste unten
+  const cErr = (w, sev = 'err') => { CR.errs.push({ w, sev }); cLog(sev, sev === 'err' ? 'Fehler' : 'Hinweis', w); };
+  function cprReady() {
+    const r = CR, s = r.s, vent = r.done.bmv != null || r.done.ega != null;
+    if (s.rh === 'vf') return r.shocks >= 4 && r.adre.length > 0 && (r.amio.length + r.lido.length) > 0;
+    if (s.cause === 'spannung') return r.done.entlastung != null;
+    if (s.cause === 'hypovol') return vent && r.done.b5 != null && r.adre.length > 0 && r.done.vel != null && r.cyc >= 2;
+    if (s.cause === 'hypox') return vent && r.adre.length > 0 && r.cyc >= (s.mode === 'pls' ? 2 : 3) && (s.mode !== 'pls' || r.done.b5 != null);
+    return false;
+  }
+  function cprAct(id) {
+    const r = CR, s = r.s, a = CACT.find(x => x.id === id); if (!a || r.fin) return;
+    const lab = typeof a.l === 'function' ? a.l() : a.l;
+    if (a.acc && !r.access) { cLog('warn', lab, 'Nicht möglich: Es liegt noch kein Zugang.'); return cprDraw(); }
+    if (['check', 'b5', 'hdm', 'pads', 'ega', 'kapno', 'feedback', 'hits', 'entlastung', 'io'].includes(id) && r.done[id] != null && !['entlastung'].includes(id)) { cLog('info', lab, 'Ist bereits erledigt.'); return cprDraw(); }
+    r.t += a.s;
+    const first = r.done[id] == null; if (first) r.done[id] = r.t;
+    let txt = '';
+    switch (id) {
+      case 'check': txt = 'Keine Reaktion auf Ansprache und Schmerzreiz. Keine normale Atmung (Schnappatmung). Kein Lebenszeichen.'; break;
+      case 'b5': txt = r.done.hdm != null ? 'Beatmungen durchgeführt.' : 'Fünf langsame Beatmungen, der Thorax hebt sich. Keine Lebenszeichen.'; if (r.done.hdm != null) cErr('PLS: Die 5 initialen Beatmungen kommen vor den Thoraxkompressionen.', 'warn'); break;
+      case 'hdm': r.phase = 'cpr'; r.cycStart = r.t; txt = s.mode === 'pls' ? 'Kompressionen 100–120/min, mind. 1/3 des Thoraxdurchmessers, 15 : 2.' : 'Kompressionen 100–120/min, 5–6 cm tief, 30 : 2.'; if (r.done.check == null) cErr('Vor der Herzdruckmassage Bewusstsein und Atmung prüfen (max. 10 s).', 'warn'); if (s.mode === 'pls' && r.done.b5 == null) cErr('PLS: Zuerst 5 initiale Beatmungen, dann Kompressionen.'); break;
+      case 'pads': r.shown = true; txt = 'Defi an, Klebeelektroden sitzen. Rhythmus auf dem Monitor sichtbar' + (r.phase === 'cpr' ? ' (Kompressionen laufen weiter).' : '.'); break;
+      case 'bmv': txt = `Beutel-Masken-Beatmung mit Sauerstoff, ${s.mode === 'pls' ? '15 : 2' : '30 : 2'}. Der Thorax hebt sich.`; break;
+      case 'ega': txt = 'Larynxtubus liegt, Beatmung dicht. Jetzt kontinuierliche Kompressionen, Beatmung ca. 10/min.'; if (r.done.bmv == null) cErr('In der Regel initial Beutel-Masken-Beatmung, EGA dann zeitnah.', 'warn'); break;
+      case 'kapno': txt = r.rh === 'rosc' ? 'etCO₂ 42 mmHg, deutlich angestiegen.' : 'etCO₂ 19 mmHg unter Kompressionen (Ziel > 15 mmHg): gute Kompressionsqualität.'; break;
+      case 'feedback': txt = 'Feedback-System misst Frequenz und Tiefe.'; break;
+      case 'iv':
+        if (r.access) { txt = 'Es liegt bereits ein Zugang.'; break; }
+        r.ivTries++;
+        if (s.ivFail) { txt = r.ivTries === 1 ? '1. Versuch: Vene platzt, kein Zugang.' : '2. Versuch erfolglos. Jetzt i.o.!'; if (r.ivTries > 2) cErr('Nach zwei erfolglosen i.v.-Versuchen intraossär punktieren.'); }
+        else { r.access = true; r.accessT = r.t; txt = 'Venöser Zugang (18 G) liegt, VEL läuft.'; }
+        break;
+      case 'io': r.access = true; r.accessT = r.t; txt = s.mode === 'pls' ? 'i.o.-Zugang an der proximalen Tibia liegt.' : 'i.o.-Zugang am Humeruskopf liegt.'; if (r.ivTries < 2 && !s.ivFail) cErr('i.o. erst, wenn der i.v.-Zugang nach zwei Versuchen nicht möglich oder ohne Erfolgsaussicht ist.', 'warn'); break;
+      case 'adre': {
+        const prev = r.adre[r.adre.length - 1]; r.adre.push({ t: r.t, shocks: r.shocks, rh: r.rh }); txt = cprDose('adre') + ' gegeben, mit VEL nachgespült.';
+        if (r.rh === 'vf' && r.shocks < 3) cErr('Bei VF / pVT Adrenalin erst nach dem 3. Schock.');
+        if (prev && r.t - prev.t < 180) cErr(`Adrenalin alle 4 min (jeder 2. Zyklus). Abstand jetzt nur ${mmss(r.t - prev.t)}.`, 'warn');
+        break;
+      }
+      case 'amio': case 'lido': {
+        if (id === 'lido' && r.amio.length || id === 'amio' && r.lido.length) cErr('Amiodaron ODER Lidocain, nicht beides.');
+        if (r.rh !== 'vf') cErr(`${id === 'amio' ? 'Amiodaron' : 'Lidocain'} nur bei schockbarem Rhythmus (refraktäres VF / pVT).`);
+        else if (r.shocks < 3) cErr('Antiarrhythmikum erst nach dem 3. Schock.');
+        else if ((id === 'amio' ? r.amio : r.lido).length === 1 && r.shocks < 5) cErr('Zweite Dosis erst nach dem 5. Schock.', 'warn');
+        txt = cprDose(id) + ' als Bolus gegeben, nachgespült.'; (id === 'amio' ? r.amio : r.lido).push({ t: r.t, shocks: r.shocks });
+        break;
+      }
+      case 'vel': txt = s.mode === 'pls' ? `VEL ${20 * s.kg} ml (20 ml/kg) als Bolus, Wiederholung bis 2× möglich.` : 'VEL läuft.'; break;
+      case 'glu': txt = `Glukose ${fmt((0.2 * s.kg).toFixed(1))} g (0,2 g/kg) als 20 %ige Lösung gegeben.`; if (r.done.bz == null) cErr('Vor der Glukosegabe den Blutzucker messen.', 'warn'); else if (s.cause !== 'hypovol') cErr('Glukose ohne nachgewiesene Hypoglykämie.'); break;
+      case 'hits': txt = s.hits; break;
+      case 'entlastung':
+        if (s.cause === 'spannung') { txt = r.done.entlastung === r.t && first ? 'Punktion 2. ICR medioklavikulär rechts: Luft entweicht zischend.' : 'Bereits entlastet.'; }
+        else { txt = 'Punktion durchgeführt, keine Luft.'; cErr('Kein Hinweis auf Spannungspneumothorax: keine Indikation für die Entlastungspunktion.'); }
+        break;
+      case 'bz': txt = s.cause === 'hypovol' ? 'BZ 38 mg/dl: Hypoglykämie (Exsikkose)!' : 'BZ 128 mg/dl.'; break;
+      case 'p_atemweg': txt = 'EGA liegt korrekt, beidseits belüftet, rechteckige Kapnografiekurve.'; if (r.done.ega == null) txt = 'Atemweg frei, Beatmung mit Beutel und Maske.'; break;
+      case 'p_beatm': txt = 'AZV 6 ml/kg, PEEP 5, AF 12/min. etCO₂ 40 mmHg.'; break;
+      case 'p_hyper': txt = 'etCO₂ fällt auf 24 mmHg.'; cErr('Hyperventilation nach ROSC vermeiden: Ziel Normokapnie etCO₂ 35–45 mmHg.'); break;
+      case 'p_spo2': txt = 'FiO₂ reduziert, SpO₂ 96 %.'; break;
+      case 'p_rr': txt = 'RR 108/64 mmHg.'; break;
+      case 'p_ekg': txt = s.id === 'vf' ? '12-Kanal-EKG: ST-Hebungen in V1–V4 (Vorderwand-STEMI). Telemetrie an PCI-Klinik.' : '12-Kanal-EKG: Sinustachykardie, keine ST-Hebungen.'; break;
+      case 'p_bz': txt = 'BZ 146 mg/dl, normoglykäm.'; break;
+      case 'p_temp': txt = s.cause === 'hypox' ? 'Temperatur 35,6 °C.' : 'Temperatur 36,4 °C.'; break;
+      case 'p_ohl': txt = 'Oberkörper 30° hochgelagert.'; break;
+      case 'p_transport': txt = 'Transport mit Voranmeldung.'; cLog('info', lab, txt); return cprFinish(true);
+    }
+    cLog('info', lab, txt);
+    if (r.t > 20 * 60 && r.phase !== 'rosc') return cprFinish(false);
+    cprDraw();
+  }
+  function cprAnalyse() {
+    const r = CR;
+    if (r.phase === 'cpr' && r.firstAnalysis != null) r.t = Math.max(r.t, r.cycStart + 120);
+    if (r.firstAnalysis == null) r.firstAnalysis = r.t;
+    if (r.rh !== 'rosc' && cprReady()) r.rh = 'rosc';
+    r.t += 5; r.phase = 'analyse';
+    cLog('info', 'Rhythmusanalyse', `Hands-off. ${RH_INFO[r.rh][2]}.`);
+    cprDraw();
+  }
+  function cprDecide(d) {
+    const r = CR, rh = r.rh;
+    if (d === 'wechsel') { r.wechsel++; cLog('info', 'Positionswechsel', 'Neuer Drücker übernimmt nach der Analyse.'); return cprDraw(); }
+    if (d === 'pulse') {
+      r.t += 8;
+      if (rh === 'rosc') { r.phase = 'rosc'; r.roscT = r.t; cLog('good', 'ROSC', 'Karotispuls kräftig tastbar! Spontankreislauf. Weiter mit Postreanimationstherapie.'); return cprDraw(); }
+      if (rh === 'pea') { cLog('info', 'Pulskontrolle', 'Kein Puls tastbar: PEA. Sofort weiterdrücken.'); return cprDraw(); }
+      r.pulseErr++; cErr('Pulskontrolle nur bei auswurffähigem Rhythmus (nicht bei VF / Asystolie): unnötige Hands-off-Zeit.', 'warn'); return cprDraw();
+    }
+    if (d === 'shock') {
+      r.t += 3;
+      if (rh === 'vf') { r.shocks++; cLog('info', `${r.shocks}. Defibrillation`, r.s.mode === 'pls' ? `Schock mit 4 J/kg (${4 * r.s.kg} J). Sofort weiterdrücken.` : 'Schock abgegeben. Sofort weiterdrücken.'); }
+      else { r.wrong++; cErr(`Schock bei nicht schockbarem Rhythmus (${RH_INFO[rh][2]}).`); }
+    } else {
+      if (rh === 'vf') { r.missed++; cErr('Kammerflimmern nicht defibrilliert!'); }
+      else if (rh === 'rosc') cErr('Organisierter Rhythmus: Puls tasten (< 10 s), um einen ROSC zu erkennen.', 'warn');
+      else cLog('info', 'Kein Schock', 'Defi entladen, sofort weiterdrücken.');
+    }
+    r.cyc++; r.cycStart = r.t; r.phase = 'cpr';
+    if (rh !== 'rosc' && cprReady()) r.rh = 'rosc';
+    if (r.t > 20 * 60) return cprFinish(false);
+    cprDraw();
+  }
+  function cprDraw() {
+    const r = CR, s = r.s; if (!$('#cacts')) return;
+    const inCyc = r.phase === 'cpr' ? r.t - r.cycStart : 0;
+    $('#cnums').innerHTML = tile('hf', 'Einsatzzeit', mmss(r.t), '', false) + tile('sp', 'Zyklus', r.phase === 'pre' ? '–' : r.cyc + 1, r.phase === 'cpr' && r.firstAnalysis != null ? mmss(inCyc) + ' / 2:00' : '', inCyc > 150) +
+      tile('rr', 'Schocks', r.shocks, '', false) + tile('af', 'Adrenalin', r.adre.length, r.adre.length ? 'zuletzt ' + mmss(r.t - r.adre[r.adre.length - 1].t) + ' her' : '', false);
+    const ph = r.phase;
+    let main = '';
+    if (ph === 'analyse') main = `<section class="panel cprq"><h3>Rhythmusanalyse</h3><div class="strip">${EKG.stripSVG(RH_INFO[r.rh][0], { hf: RH_INFO[r.rh][1] || undefined, dur: 6 })}</div>
+      <p>Was tust du? (Hands-off < 10 s)</p><div class="row"><button class="btn bad" data-d="shock">⚡ Defibrillieren</button><button class="btn" data-d="noshock">Kein Schock: entladen, weiterdrücken</button><button class="btn ghost" data-d="pulse">Puls tasten</button><button class="btn ghost" data-d="wechsel">Positionswechsel</button></div></section>`;
+    else if (ph === 'cpr') main = `<div class="row"><button class="btn primary big" id="cycend">${r.firstAnalysis == null ? 'Rhythmusanalyse' : '2-min-Zyklus beenden → Rhythmusanalyse'}</button></div>`;
+    else if (ph === 'rosc') main = `<p class="note">ROSC nach ${mmss(r.roscT)}. Postreanimationstherapie nach ABCDE, dann Transport.</p>`;
+    $('#cmain').innerHTML = main;
+    const list = CACT.filter(a => (a.ph === ph || (a.ph === 'any' && ph !== 'rosc') || (ph === 'analyse' && false)) && (!a.pls || s.mode === 'pls'));
+    $('#cacts').innerHTML = ph === 'analyse' ? '' : list.map(a => { const d = r.done[a.id] != null, bl = a.acc && !r.access; return `<button class="act ${d ? 'done' : ''} ${bl ? 'blocked' : ''}" data-c="${a.id}"><span class="al">${esc(typeof a.l === 'function' ? a.l() : a.l)}</span><span class="am">${a.s ? a.s + ' s' : 'sofort'}${a.acc ? ' · Zugang' : ''}${d ? ' · ✓' : ''}</span></button>`; }).join('');
+    $$('#cacts [data-c]').forEach(b => b.onclick = () => cprAct(b.dataset.c));
+    $$('#cmain [data-d]').forEach(b => b.onclick = () => cprDecide(b.dataset.d));
+    const ce = $('#cycend'); if (ce) { ce.disabled = r.done.pads == null; ce.title = ce.disabled ? 'Zuerst Defi-Elektroden kleben' : ''; ce.onclick = cprAnalyse; }
+    $('#clog').innerHTML = r.log.map(l => `<li class="${l.kind === 'good' ? 'info' : l.kind}"><span class="m">${mmss(l.t)}</span><span>${l.b ? `<b>${esc(l.b)}.</b> ` : ''}${esc(l.x)}</span></li>`).join('') || '<li class="empty">Noch nichts passiert. Beginne mit der Prüfung von Bewusstsein und Atmung.</li>';
+    $('#clog').scrollTop = $('#clog').scrollHeight;
+  }
+  function cprRender() {
+    const s = CR.s;
+    app().innerHTML = `<div class="pagehead"><a class="btn ghost sm" href="#/reanimation/megacode">← Szenarien</a><h1>${esc(s.title)}</h1></div>
+    <div class="cpr"><div class="stack c-a">
+      <details class="panel scene" open><summary><b>Alarmierung</b></summary><p class="alarm">${esc(s.alarm)}</p><p>${esc(s.scene)}</p><p class="note">${s.mode === 'pls' ? 'BPR Reanimation Kinder – PLS' : 'BPR Reanimation Erwachsene – ALS'} · ca. ${s.kg} kg</p></details>
+      <section class="monitor" aria-label="Defibrillator-Monitor"><canvas id="mon"></canvas><div class="nums" id="cnums"></div></section>
+      </div>
+      <div class="stack c-b"><div id="cmain"></div><div class="acts" id="cacts"></div><p class="hint">Jede Maßnahme kostet Zeit; während eines Zyklus laufen die Kompressionen weiter. Medikamente brauchen einen Zugang.</p></div>
+      <section class="panel log c-c"><h3>Protokoll</h3><ol id="clog"></ol></section></div>`;
+    CMON = EKG.Monitor($('#mon'), () => { const i = RH_INFO[CR.rh]; return { rhythm: CR.shown ? i[0] : 'asys', hf: CR.phase === 'rosc' ? 96 : i[1], spo2: CR.phase === 'rosc' ? 95 : 0, showEkg: CR.shown, showPleth: CR.phase === 'rosc' }; });
+    ET.setCleanup(() => { CMON && CMON.stop(); CMON = null; });
+    cprDraw();
+  }
+  function cprEval() {
+    const r = CR, s = r.s, it = [], D = (id) => r.done[id] != null;
+    const add = (l, ok, pts, why) => it.push({ label: l, pts: ok ? pts : 0, max: pts, why });
+    add('Bewusstsein & Atmung vor HDM geprüft', D('check') && (!D('hdm') || r.done.check <= r.done.hdm), 1, 'Keine Reaktion und keine bzw. keine normale Atmung → Herzdruckmassage.');
+    if (s.mode === 'pls') add('5 initiale Beatmungen vor den Kompressionen', D('b5') && D('hdm') && r.done.b5 <= r.done.hdm, 2, 'PLS: Atemwege öffnen, 5 Beatmungen mit O₂, dann 15 : 2.');
+    add('Herzdruckmassage innerhalb von 30 s', D('hdm') && r.done.hdm <= 30, 2, '');
+    add('Defi-Elektroden innerhalb von 60 s', D('pads') && r.done.pads <= 60, 2, 'Schnellstmögliche Defibrillation hat oberste Priorität.');
+    add('Alle Rhythmen richtig behandelt (Schock / kein Schock)', r.missed === 0 && r.wrong === 0 && r.cyc > 0, 3, 'VF / pVT → Defibrillation; Asystolie / PEA → kein Schock.');
+    add('Keine unnötigen Pulskontrollen', r.pulseErr === 0, 1, 'Pulskontrolle nur bei auswurffähigem Rhythmus, < 10 s.');
+    add('Beatmung mit Sauerstoff', D('bmv') || D('ega'), 2, 'Möglichst frühe Ventilation und Oxygenierung.');
+    add('EGA eingelegt', D('ega'), 1, 'Möglichst zeitnah, danach kontinuierliche Kompressionen.');
+    add('Kapnografie', D('kapno'), 1, 'Effektivität der HDM (etCO₂ > 15 mmHg), ROSC erkennen.');
+    add('Zugang i.v. / i.o.', r.access, 1, s.ivFail ? 'i.o., wenn i.v. nach zwei Versuchen nicht möglich bzw. ohne Erfolgsaussicht.' : '');
+    const a1 = r.adre[0];
+    if (s.rh === 'vf') {
+      add('Adrenalin nach dem 3. Schock', a1 && a1.shocks >= 3, 2, 'Bei VF / pVT Adrenalin nach dem 3. Schock, dann alle 4 min.');
+      const aa = r.amio[0] || r.lido[0]; add('Antiarrhythmikum nach dem 3. Schock', aa && aa.shocks >= 3, 2, 'Amiodaron 300 mg (Kind 5 mg/kg) bzw. Lidocain 100 mg nach dem 3. Schock.');
+    } else {
+      add('Adrenalin so früh wie möglich', a1 && r.accessT != null && a1.t - r.accessT <= 130, 3, 'Asystolie / PEA: Adrenalin, sobald ein Zugang liegt; dann alle 4 min.');
+      add('Kein Antiarrhythmikum bei nicht schockbarem Rhythmus', !r.amio.length && !r.lido.length, 1, '');
+    }
+    add('4 Hs & HITS geprüft', D('hits'), 2, 'Hypoxie, Hypovolämie, Hypo-/Hyperkaliämie, Hypothermie; Herzbeuteltamponade, Intoxikation, Thromboembolie, Spannungspneumothorax.');
+    if (s.cause === 'spannung') add('Spannungspneumothorax entlastet', D('entlastung'), 3, 'Reversible Ursache behandeln: Thoraxentlastungspunktion.');
+    if (s.cause === 'hypovol') { add('Volumenbolus 20 ml/kg (Hypovolämie)', D('vel'), 2, 'Stehende Hautfalten = Exsikkose: 20 ml/kg balancierte VEL, bis 2× wiederholen.'); add('Hypoglykämie erkannt und behandelt', D('bz') && D('glu'), 2, 'Säugling: Hypoglykämie < 50 mg/dl. SAA Glukose Kinder: 0,2 g/kg, max. 20 %.'); add('Ursachensuche (4 H / HITS)', D('hits'), 1, 'Hinweise auf Misshandlung sachlich dokumentieren.'); }
+    if (s.cause === 'hypox') add('Frühe Beatmung (Hypoxie)', (D('bmv') && r.done.bmv <= 120) || (D('ega') && r.done.ega <= 120), 2, 'Bei hypoxischem Kreislaufstillstand ist die frühe Oxygenierung entscheidend.');
+    add('Positionswechsel bei den Analysen', r.wechsel > 0, 1, 'Bei Ermüdung bzw. vermehrten Feedback-Hinweisen Drücker wechseln.');
+    add('ROSC erreicht', r.roscT != null, 2, '');
+    if (r.roscT != null) {
+      [['p_atemweg', 'A: Atemweg / EGA-Lage kontrolliert'], ['p_beatm', 'B: Normoventilation (etCO₂ 35–45)'], ['p_spo2', 'B: SpO₂ 94–98 % (FiO₂ angepasst)'], ['p_rr', 'C: RR-Kontrolle, Ziel > 100 mmHg'], ['p_ekg', 'C: 12-Kanal-EKG'], ['p_bz', 'D: Blutzucker'], ['p_temp', 'E: Temperatur'], ['p_ohl', 'Oberkörper 30°']].forEach(([id, l]) => add('Post-ROSC ' + l, D(id), 1, ''));
+    }
+    return it;
+  }
+  function cprFinish(rosc) {
+    const r = CR, s = r.s; r.fin = true;
+    if (!rosc) cLog('warn', 'Ende', 'Nach 20 Minuten kein ROSC. Die Reanimation wird im Team mit dem NA beendet bzw. fortgeführt.');
+    const items = cprEval(); const max = items.reduce((a, i) => a + i.max, 0);
+    {
+      const src = 'Megacode: ' + s.title, top = s.mode === 'pls' ? 'Reanimation Kinder (PLS)' : 'Reanimation Erwachsene (ALS)';
+      items.forEach(i => { if (i.pts < i.max) gapAdd(`cpr:${s.id}:${hashId(i.label)}`, { src, top, front: `${top}: ${i.label} – was und warum?`, back: `<p><b>${esc(i.label)}</b></p>${i.why ? `<p>${esc(i.why)}</p>` : ''}` }); });
+      r.errs.forEach(e => gapAdd(`cpr:${s.id}:e:${hashId(e.w)}`, { src, top, front: `${top}: Welche Regel wurde hier verletzt? (${e.sev === 'err' ? 'Fehler' : 'Hinweis'} im Megacode)`, back: `<p>${esc(e.w)}</p>` }));
+    }
+    const errN = r.errs.filter(e => e.sev === 'err').length;
+    const pts = Math.max(0, items.reduce((a, i) => a + i.pts, 0) - 2 * errN), pct = Math.round(pts / max * 100);
+    const nb = P.cpr[s.id] == null || pct > P.cpr[s.id]; if (nb) P.cpr[s.id] = pct;
+    P.cprRuns.push({ id: s.id, pct, at: Date.now() }); if (P.cprRuns.length > 200) P.cprRuns.shift(); save();
+    setTimeout(() => { if (ET.gameCheck) ET.gameCheck(); }, 50); // Abzeichen nach der Auswertung melden
+    ET.runCleanup();
+    const algo = ALGOS.find(a => a.id === (s.mode === 'pls' ? 'pls' : 'als'));
+    app().innerHTML = `<div class="pagehead"><a class="btn ghost sm" href="#/reanimation/megacode">← Szenarien</a><h1>Auswertung: ${esc(s.title)}</h1></div>
+    <div class="result"><div class="stack">
+      <section class="panel"><h3>Ergebnis</h3><div class="score">${pts}<small> / ${max} Punkte</small></div>
+        <div class="meter"><i class="${pct >= 85 ? 'good' : pct >= 65 ? 'warn' : 'bad'}" style="width:${pct}%"></i></div>
+        <div class="verdict">${pct} %${nb ? ' <span class="tag good">Neuer Bestwert</span>' : ''}</div>
+        <p class="note">${r.roscT != null ? `ROSC nach ${mmss(r.roscT)}` : 'Kein ROSC'} · ${r.shocks} Schocks · ${r.adre.length}× Adrenalin · ${r.cyc} Zyklen${errN ? ` · ${errN} Fehler (je −2)` : ''}</p>
+        <div class="row"><a class="btn primary" href="#/reanimation/megacode/${s.id}" id="cagain">Nochmal</a><a class="btn" href="#/reanimation/megacode">Andere Szenarien</a></div></section>
+      ${algo ? `<details class="panel"><summary><b>${esc(algo.name)}</b> (BPR S. ${esc(algo.s)})</summary>${algoFacts(algo)}</details>` : ''}
+    </div><div class="stack">
+      <section class="panel"><h3>Bewertung</h3><ul class="checks">${items.map(i => { const cl = i.pts === i.max ? 'ok' : i.pts > 0 ? 'part' : 'no'; return `<li class="${cl}"><span class="ic">${cl === 'ok' ? '✓' : cl === 'part' ? '◐' : '✗'}</span><span>${esc(i.label)}${i.why ? `<span class="why">${esc(i.why)}</span>` : ''}</span><span class="pts">${i.pts}/${i.max}</span></li>`; }).join('')}</ul></section>
+      ${r.errs.length ? `<section class="panel"><h3>Fehler & Hinweise</h3><ul class="checks">${r.errs.map(e => `<li class="${e.sev === 'err' ? 'no' : 'part'}"><span class="ic">${e.sev === 'err' ? '✗' : '!'}</span><span>${esc(e.w)}</span><span class="pts">${e.sev === 'err' ? '−2' : ''}</span></li>`).join('')}</ul></section>` : ''}
+      <section class="panel log"><h3>Protokoll</h3><ol>${r.log.map(l => `<li class="${l.kind === 'good' ? 'info' : l.kind}"><span class="m">${mmss(l.t)}</span><span>${l.b ? `<b>${esc(l.b)}.</b> ` : ''}${esc(l.x)}</span></li>`).join('')}</ol></section>
+    </div></div>`;
+    $('#cagain').onclick = (e) => { e.preventDefault(); cprStart(s); cprRender(); };
+    window.scrollTo(0, 0);
+  }
+  route(/^\/reanimation\/megacode$/, () => {
+    app().innerHTML = `<div class="pagehead"><a class="btn ghost sm" href="#/training">← Training</a><h1>Reanimation üben</h1><p>Megacode nach BPR ALS / PLS: Zyklen à 2 Minuten, Rhythmusanalyse, Defibrillation, Medikamente nach SAA, reversible Ursachen und Post-ROSC-Therapie.</p></div>
+    <div class="cards">${CPR_SCEN.map(s => { const b = P.cpr[s.id]; return `<a class="case" href="#/reanimation/megacode/${s.id}"><div class="case-top"><span class="tag">${s.mode === 'pls' ? 'PLS Kind' : 'ALS'} · ${s.rh === 'vf' ? 'schockbar' : 'nicht schockbar'}</span>${lvlDots(s.lvl)}</div><h3>${esc(s.title)}</h3><p>${esc(s.alarm.replace(/^[^:]+:\s*/, ''))}</p><div class="case-bot">${b != null ? `<span class="best ${b >= 85 ? 'good' : b >= 65 ? 'warn' : 'bad'}">Bestwert ${b} %</span>` : '<span class="best none">Noch nicht gespielt</span>'}<span class="go">Starten →</span></div></a>`; }).join('')}</div>`;
+  });
+  route(/^\/reanimation\/megacode\/([\w-]+)$/, (id) => {
+    const s = CPR_SCEN.find(x => x.id === id); if (!s) { location.hash = '#/reanimation/megacode'; return; }
+    cprStart(s); cprRender();
+  });
+
+  Object.assign(ET, { CPR_SCEN, mmss, CR, CMON, RH_INFO, cprDose, CACT, cprStart, cLog, cErr, cprReady, cprAct, cprAnalyse, cprDecide, cprDraw, cprRender, cprEval, cprFinish });
+})(window.ET);

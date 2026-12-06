@@ -1,0 +1,220 @@
+/* EinsatzTrainer – Lernen: Themenfelder, Quiz und Karteikarten */
+window.ET = window.ET || {};
+(function (ET) {
+  'use strict';
+  const { $, $$, esc, pick, shuffle, app, EKG, CASES, DRUGS, P, save, store, route, render, listHTML, hashId, bindZoom, updateGapBadge, gapAdd, gapFront, crit, stemiText, answer, bprHTML, hasVal, DRUG_ASK, SCORES, ALGOS } = ET;
+  // ======================= Lernen: Themenfelder, Quiz & Karteikarten =======================
+  const L = window.ET_LERN || { felder: [], fragen: [], quellen: {} };
+  const SUBS = {}; L.felder.forEach(f => f.subs.forEach(([id, name]) => { SUBS[id] = { id, name, tf: f }; }));
+  const QUIZ = [], LCARDS = [];
+  const srcName = (k) => (L.quellen && L.quellen[k]) || k || '';
+  const okList = (o, k) => `<ul>${k.map(i => `<li>${esc(o[i])}</li>`).join('')}</ul>`;
+  // 1) eigene Fragen aus data/lernen*.js
+  (L.fragen || []).forEach(([sub, q, o, k, e, src]) => {
+    if (!SUBS[sub]) return;
+    const id = 'q' + hashId(sub + q);
+    QUIZ.push({ id, sub, q, o, k, e, src: srcName(src) });
+    LCARDS.push({ id: 'k' + id, sub, top: SUBS[sub].name, front: q, back: okList(o, k) + (e ? `<p>${esc(e)}</p>` : ''), src: srcName(src) });
+  });
+  // 1b) ausgearbeitete Themenfelder (data/themen/tfNN.js): eigene Karteikarten und Lernseiten
+  (L.karten || []).forEach(([sub, front, back, src]) => {
+    if (!SUBS[sub]) return;
+    LCARDS.push({ id: 'kt' + hashId(sub + front), sub, top: SUBS[sub].name, front, back: Array.isArray(back) ? listHTML(back) : `<p>${esc(back)}</p>`, src: srcName(src) });
+  });
+  const THEMEN = {}; (L.themen || []).forEach(t => { if (SUBS[t.sub]) THEMEN[t.sub] = t; });
+  // 2) automatisch aus den Medikamenten (SAA)
+  const clean = (arr) => (arr || []).filter(x => x && !/^##/.test(x) && !/Überempfindlichkeit|Unverträglichkeit|^entfällt/i.test(x));
+  const pickN = (arr, n) => shuffle(arr).slice(0, n);
+  DRUGS.forEach(d => {
+    const others = DRUGS.filter(x => x !== d);
+    const dose = clean(d.dosis).slice(0, 2).join(' · ');
+    const oDose = [...new Set(others.map(x => clean(x.dosis).slice(0, 2).join(' · ')).filter(x => x && x !== dose))];
+    if (dose && oDose.length >= 3) QUIZ.push({ id: 'd-dose-' + d.id, sub: 'tf9-saa', auto: true, q: `${d.name}: Welche Dosierung / Durchführung nennt die SAA?`, gen: () => { const o = shuffle([dose, ...pickN(oDose, 3)]); return { o, k: [o.indexOf(dose)] }; }, e: `SAA ${d.name}, S. ${d.s}.`, src: window.ET_DRUGS_SOURCE || 'SAA und BPR 2025' });
+    const ki = clean(d.ki), oKi = [...new Set(others.flatMap(x => clean(x.ki)))].filter(x => !ki.includes(x));
+    if (ki.length && oKi.length >= 3) QUIZ.push({ id: 'd-ki-' + d.id, sub: 'tf9-saa', auto: true, q: `${d.name}: Welche Punkte sind laut SAA Kontraindikationen („keine Anwendung, wenn …“)?`, gen: () => { const right = pickN(ki, Math.min(ki.length, 1 + Math.floor(Math.random() * 2))); const o = shuffle([...right, ...pickN(oKi, 4 - right.length)]); return { o, k: right.map(r => o.indexOf(r)) }; }, e: 'Alle Kontraindikationen: ' + ki.join('; ') + '.', src: window.ET_DRUGS_SOURCE || 'SAA und BPR 2025' });
+    const ind = (d.ind || [])[0], oInd = [...new Set(others.map(x => (x.ind || [])[0]).filter(x => x && x !== ind))];
+    if (ind && oInd.length >= 3) QUIZ.push({ id: 'd-ind-' + d.id, sub: 'tf9-saa', auto: true, q: `Wofür ist ${d.name} laut SAA indiziert?`, gen: () => { const o = shuffle([ind, ...pickN(oInd, 3)]); return { o, k: [o.indexOf(ind)] }; }, e: 'Indikationen: ' + (d.ind || []).join('; ') + '.', src: window.ET_DRUGS_SOURCE || 'SAA und BPR 2025' });
+    // „Dosierung“ nur als Karte, wo es keine Dosis-Fragen gibt (wie im Medikamente-Deck; gleiche ids kd-… = gleiche FSRS-Karte)
+    const hasDq = ET.doseQuiz && ET.doseQuiz(d).length;
+    DRUG_ASK.filter(([k]) => hasVal(d[k]) && !(k === 'dosis' && hasDq)).forEach(([k, l]) => LCARDS.push({ id: `kd-${d.id}-${k}`, sub: 'tf9-saa', top: d.name, front: `${d.name}: ${l}?`, back: k === 'bpr' ? bprHTML(d.bpr) : listHTML(d[k]), src: window.ET_DRUGS_SOURCE || 'SAA' }));
+  });
+  // 3) Scores, Leitsymptome, Reanimation
+  SCORES.forEach(s => (s.karten || []).forEach((c, i) => LCARDS.push({ id: `ks-${s.id}-${i}`, sub: 'tf2-scores', top: s.name, front: c.q, back: listHTML(c.a), src: window.ET_SCORES_SOURCE || '' })));
+  const ALGO_SUB = { als: 'tf5-als', pls: 'tf5-pls', neugeborene: 'tf5-pls', nls: 'tf5-pls', postrosc: 'tf5-rosc' };
+  ALGOS.forEach(a => (a.karten || []).forEach((c, i) => LCARDS.push({ id: `ka-${a.id}-${i}`, sub: a.gruppe === 'Leitsymptom' ? 'tf2-ls' : (ALGO_SUB[a.id] || 'tf5-als'), top: a.name, front: c.q, back: listHTML(c.a), src: window.ET_ALGOS_SOURCE || '' })));
+  // 4) EKG-Lexikon
+  Object.keys(EKG.INFO).filter(k => k !== 'stemi').forEach(k => LCARDS.push({ id: 'ke-' + k, sub: 'tf4-ekg', top: 'EKG-Rhythmus', front: 'Welcher Rhythmus ist das?', ekg: k, back: `<p><b>${esc(EKG.RHYTHMS[k].name)}</b>${EKG.INFO[k].shock ? ' · schockbar' : ''}</p>${crit(k)}`, src: 'EKG-Trainer' }));
+  Object.keys(EKG.INFARCT).filter(k => k !== 'normal').forEach(k => LCARDS.push({ id: 'kst-' + k, sub: 'tf4-ekg', top: '12-Kanal-EKG', front: 'Welcher Infarkt ist das?', twelve: k, back: `<p><b>${esc(EKG.INFARCT[k].name)}</b></p><p>${esc(stemiText(k))}</p>`, src: 'EKG-Trainer' }));
+  const rhyKeys = Object.keys(EKG.INFO).filter(k => k !== 'stemi');
+  for (let i = 0; i < 4; i++) QUIZ.push({ id: 'e-shock-' + i, sub: 'tf4-rhythm', auto: true, q: 'Welche dieser Rhythmen sind schockbar?', gen: () => { const sh = rhyKeys.filter(k => EKG.INFO[k].shock), no = rhyKeys.filter(k => !EKG.INFO[k].shock); const ks = shuffle([...pickN(sh, 1 + (Math.random() < 0.4 ? 1 : 0)), ...pickN(no, 3)]).slice(0, 4); if (!ks.some(k => EKG.INFO[k].shock)) ks[0] = pick(sh); const o = ks.map(k => EKG.RHYTHMS[k].name); return { o, k: ks.map((k, j) => EKG.INFO[k].shock ? j : -1).filter(j => j >= 0) }; }, e: 'Schockbar sind Kammerflimmern und pulslose ventrikuläre Tachykardie.', src: 'EKG-Trainer' });
+  // 5) Fälle: Verdachtsdiagnose + Behandlungspfad
+  const CASE_SUB = { Kardiologie: 'tf4-acs', 'Gefäße': 'tf4-acs', Atmung: 'tf3-krank', Stoffwechsel: 'tf6-endo', Neurologie: 'tf6-neuro', Toxikologie: 'tf6-tox', Allergie: 'tf6-tox', Trauma: 'tf7-poly', Umwelt: 'tf7-umwelt', 'Pädiatrie': 'tf8-kind', Geburtshilfe: 'tf8-gyn', 'Gynäkologie': 'tf8-gyn', Infektion: 'tf4-schock', Abdomen: 'tf6-abd' };
+  const CASE_SUB_ID = { brady: 'tf4-rhythm', tachy: 'tf4-rhythm', fremdkoerper: 'tf3-a', aproblem: 'tf3-a', tracheo: 'tf3-a', dehydratation: 'tf4-schock', kardiogen: 'tf4-schock', sht: 'tf7-spez', wirbelsaeule: 'tf7-spez', verbrennung: 'tf7-umwelt', strom: 'tf7-umwelt', hypothermie: 'tf7-umwelt' };
+  const caseSub = (c) => CASE_SUB_ID[c.id] || CASE_SUB[c.cat] || 'tf2-ls';
+  CASES.forEach(c => {
+    const sub = caseSub(c), right = c.dx.opts[c.dx.ok], wrong = c.dx.opts.filter((x, i) => i !== c.dx.ok);
+    QUIZ.push({ id: 'c-dx-' + c.id, sub, auto: true, q: `Einsatz: ${c.alarm.replace(/^[^:]+:\s*/, '')} ${c.scene} – Welche Verdachtsdiagnose ist am wahrscheinlichsten?`, gen: () => { const o = shuffle([right, ...pickN(wrong, 3)]); return { o, k: [o.indexOf(right)] }; }, e: (c.teach || []).slice(0, 2).join(' '), src: 'Fall „' + c.title + '“' });
+    const b = c.bpr; if (!b) return;
+    const src = b.src ? `${b.src}${b.s ? ', ' + b.s : ''}` : `SAA und BPR 2025, S. ${b.s}`;
+    if (b.vorgehen) LCARDS.push({ id: 'kc-v-' + c.id, sub, top: b.t, front: `${b.t}: Wie gehst du vor?`, back: listHTML(b.vorgehen), src });
+    if (b.zeichen) LCARDS.push({ id: 'kc-z-' + c.id, sub, top: b.t, front: `${b.t}: Welche Hinweise / Symptome?`, back: listHTML(b.zeichen), src });
+    if (b.cave) LCARDS.push({ id: 'kc-c-' + c.id, sub, top: b.t, front: `${b.t}: Welche No-Gos gelten?`, back: listHTML(b.cave), src });
+  });
+
+  const inScope = (scope) => (x) => scope === 'alle' || x.sub === scope || (SUBS[x.sub] && SUBS[x.sub].tf.id === scope);
+  const scopeName = (scope) => scope === 'alle' ? 'Alle Themenfelder' : SUBS[scope] ? SUBS[scope].name : (L.felder.find(f => f.id === scope) || {}).name || scope;
+  const stat = (id) => P.lern[id];
+  const known = (id) => { const s = stat(id); return s && s.ok; };
+  const record = (id, ok) => { const s = P.lern[id] || { r: 0, w: 0 }; if (ok) s.r++; else s.w++; s.ok = ok; s.last = Date.now(); P.lern[id] = s; save(); };
+  // Auswahl: Ungesehenes und zuletzt Falsches zuerst, dann der Rest gemischt
+  const prio = (list) => shuffle(list).sort((a, b) => { const sa = stat(a.id), sb = stat(b.id); const pa = !sa ? 0 : sa.ok ? 2 : 1, pb = !sb ? 0 : sb.ok ? 2 : 1; return pa - pb; });
+  const mastery = (scope) => { const items = [...QUIZ, ...LCARDS].filter(inScope(scope)); return { n: items.length, k: items.filter(x => known(x.id)).length, q: QUIZ.filter(inScope(scope)).length, c: LCARDS.filter(inScope(scope)).length }; };
+  const meter = (m) => { const p = m.n ? Math.round(m.k / m.n * 100) : 0; return `<div class="meter sm" title="${p} % zuletzt richtig"><i class="${p >= 80 ? 'good' : p >= 50 ? 'warn' : 'bad'}" style="width:${p}%"></i></div><span class="pct">${p} %</span>`; };
+
+  // ======================= Tabs „Training“ (tun) und „Wissen“ (lesen) – Schritt 29 =======================
+  route(/^\/lernen$/, () => { location.replace('#/wissen'); });   // alter Sammel-Tab „Lernen“ (bis Version 1.85)
+  route(/^\/training$/, () => {
+    const done = CASES.filter(c => P.best[c.id] != null).length, cpr = ET.CPR_SCEN || [], cprDone = cpr.filter(x => (P.cpr || {})[x.id] != null).length;
+    const skOk = ET.SKILLS ? ET.SKILLS.filter(s => ((P.skills || {})[s.id] || {}).ok).length : 0;
+    app().innerHTML = `<div class="pagehead"><h1>Training</h1><p>Selbst handeln: Einsätze simulieren, Prüfung üben, gezielt drillen.</p></div>
+      ${ET.hubGroup('Simulation & Prüfung', [
+        ['#/faelle', '🚑', 'Fälle', `${done}/${CASES.length} gespielt · Einsätze mit Live-Monitor`],
+        ['#/pruefung', '📝', 'Prüfungssimulation', 'Fall, 30 Fragen und Megacode – wie im Examen'],
+        ['#/reanimation/megacode', '❤️', 'Megacode', `${cprDone}/${cpr.length} Szenarien gespielt · ALS und PLS`]
+      ])}
+      ${ET.hubGroup('Gezielte Drills', [
+        ['#/ekg', '📈', 'EKG-Trainer', 'Rhythmus erkennen, schockbar oder nicht, STEMI lokalisieren'],
+        ['#/skills', '🖐️', 'Skill-Trainer', ET.SKILLS ? `${skOk}/${ET.SKILLS.length} Maßnahmen bestanden` : 'Maßnahmen Schritt für Schritt'],
+        ['#/lernen/quiz/alle/10', '🎓', 'Quiz gemischt', '10 Fragen aus allen Themenfeldern'],
+        ['#/klinische-bilder', '🔎', 'Klinische Bilder', ET.KV ? `${ET.KV.reduce((s, it) => s + it.v.length, 0)} Vignetten: Verdachtsdiagnose erkennen` : 'Vignette → Verdachtsdiagnose']
+      ])}`;
+  });
+  route(/^\/wissen$/, () => {
+    const her = ET.HERAN ? ET.HERAN.topics : [], herSeen = her.filter(t => (P.heranSeen || {})[t.id]).length, g = mastery('alle');
+    app().innerHTML = `<div class="pagehead"><h1>Wissen</h1><p>Nachlesen und verstehen. Medikamente, Scores und Algorithmen stehen im Tab <a href="#/einsatz-ordner">Einsatz</a>.</p></div>
+      ${ET.hubRows([
+        ['#/themenfelder', '🎓', 'Themenfelder', `${L.felder.length} Bereiche: Lernseiten, Quiz, Karten · ${g.n ? Math.round(g.k / g.n * 100) : 0} % sicher`],
+        ['#/krankheitsbilder', '📚', 'Krankheitsbilder', ET.KB ? `${ET.KB.length} Krankheitsbilder mit Prüfungsfragen` : 'Kompendium mit Prüfungsfragen'],
+        ['#/herangehensweise', '🧭', 'Herangehensweise', `Sicherheit bis Übergabe · ${herSeen}/${her.length} gelesen`],
+        ['#/ekg/lex', '📈', 'EKG: Rhythmus-Lexikon', 'Alle Rhythmen mit Kriterien und Beispiel-EKG'],
+        ['#/wissen/pruefungsfallen', '📝', 'Prüfungsfallen & Kollisionsregeln', 'Die häufigsten Verwechslungen im Examen'],
+        ['#/wissen/begriffe', '🔖', `Meine Begriffe${ET.begriffe && ET.begriffe.count() ? ` (${ET.begriffe.count()})` : ''}`, 'Eigene Erklärungen zu Wörtern: Text auswählen → „📝 Notiz“']
+      ])}`;
+  });
+  // Prüfungsfallen & Kollisionsregeln (Score-Eintrag „fallen“ aus data/scores.js): Lesen zuerst, unten „Üben“
+  route(/^\/wissen\/pruefungsfallen$/, () => {
+    const r = SCORES.find(x => x.id === 'fallen'); if (!r) { location.replace('#/wissen'); return; }
+    const D = ET.SCORE_DECK, it = D && D.learnable.find(x => x.id === r.id), [k, n] = it ? D.learnedOf(it) : [0, 0];
+    app().innerHTML = `<div class="pagehead"><h1>${esc(r.name)}</h1><p>${esc(r.kurz || '')}. Bei Abweichungen gilt die SAA/BPR 2025.</p></div>
+      <section class="panel">${ET.scoreFacts(r)}${it ? `<section class="df ueben"><h4>Üben</h4><div class="row"><a class="btn primary sm" href="#/score/karten/${r.id}">🃏 Prüfungsfallen üben</a><span class="note">${n} Karten · ${k}/${n} gelernt · freies Üben, ändert keine Termine</span></div></section>` : ''}</section>`;
+  });
+
+  // Themenfelder: eigene Seite (im Tab Wissen)
+  route(/^\/themenfelder$/, () => {
+    const g = mastery('alle');
+    app().innerHTML = `<div class="pagehead"><h1>Themenfelder</h1><p>${L.felder.length} Bereiche der Prüfung · ${g.q} Fragen · Quiz, 📖 Lernseiten und Karteikarten.</p></div>
+      <div class="tffold tfpage"><div class="tfin">
+        <div class="row tfall"><a class="btn primary" href="#/lernen/quiz/alle/10">Quiz: 10 gemischt</a><a class="btn" href="#/lernen/quiz/alle/30">Quiz: 30 gemischt</a><a class="btn" href="#/pruefung" title="Fall + Fragen + Megacode">📝 Prüfungssimulation</a><a class="btn" href="#/lernen/karten/alle">Karten gemischt</a></div>
+      <div class="tfl">${L.felder.map(f => { const m = mastery(f.id); return `<details class="panel tf"><summary><span class="tfn">${f.n}</span><b>${esc(f.name)}</b>${meter(m)}</summary>
+        <div class="row"><a class="btn primary sm" href="#/lernen/quiz/${f.id}/10">Quiz (10)</a><a class="btn sm" href="#/lernen/quiz/${f.id}/20">Quiz (20)</a><a class="btn sm" href="#/lernen/karten/${f.id}">Karteikarten</a><span class="note">${m.q} Fragen · ${m.c} Karten · ${f.subs.filter(([id]) => THEMEN[id]).length}/${f.subs.length} Lernseiten ausgearbeitet</span></div>
+        <ul class="subl">${f.subs.map(([id, name]) => { const s = mastery(id); return `<li><span class="sn">${esc(name)}<span class="why">${THEMEN[id] ? 'ausgearbeitet · ' : ''}${seen(id) ? 'gelesen ✓ · ' : ''}${s.q} Fragen · ${s.c} Karten</span></span>${meter(s)}<span class="sb"><a class="btn sm${THEMEN[id] ? ' primary' : ' ghost'}" href="#/lernen/thema/${id}">📖 Lernseite</a>${s.q ? `<a class="btn sm" href="#/lernen/quiz/${id}/10">Quiz</a>` : ''}${s.c ? `<a class="btn ghost sm" href="#/lernen/karten/${id}">Karten</a>` : ''}</span></li>`; }).join('')}</ul></details>`; }).join('')}</div>
+      </div></div>`;
+  });
+
+  // ======================= Lernseite je Unterthema =======================
+  // Inhalt aus data/themen/tfNN.js (THEMEN) + automatisch passende Inhalte aus allen Tabs.
+  P.lernSeen = P.lernSeen || {};
+  const seen = (sub) => !!P.lernSeen[sub];
+  const rt = ET.rt;   // **fett** im Lerntext
+  const algoHref = (a) => '#/' + (a.gruppe === 'Reanimation' ? 'reanimation' : 'leitsymptome') + '/zeige/' + a.id;
+  const EKG_LINKS = { lex: ['📈 EKG-Lexikon', '#/ekg/lex'], rhythm: ['📈 EKG-Trainer: Rhythmus erkennen', '#/ekg/rhythm'], shock: ['📈 EKG-Trainer: Schockbar oder nicht?', '#/ekg/shock'], stemi: ['📈 EKG-Trainer: STEMI lokalisieren', '#/ekg/stemi'] };
+  // Link-Arten in data/themen: ['med', id] ['score', id] ['algo', id] ['fall', id] ['mega', id] ['ekg', lex|rhythm|shock|stemi]
+  const LINK = {
+    med: (id) => { const d = DRUGS.find(x => x.id === id); return d && ['💊 ' + d.name, '#/einsatz/' + id]; },
+    score: (id) => { const s = SCORES.find(x => x.id === id); return s && ['Σ ' + s.name, ET.scoreHref(id)]; },
+    algo: (id) => { const a = ALGOS.find(x => x.id === id); return a && ['🧭 ' + a.name, algoHref(a)]; },
+    fall: (id) => { const c = CASES.find(x => x.id === id); return c && ['🚑 Fall: ' + c.title, '#/fall/' + id]; },
+    mega: (id) => { const s = (ET.CPR_SCEN || []).find(x => x.id === id); return s && ['❤️ Megacode: ' + s.title, '#/reanimation/megacode/' + id]; },
+    ekg: (id) => EKG_LINKS[id],
+    inv: (id) => { const v = (window.ET_INVASIV || []).find(x => x.id === id); return v && ['💉 ' + v.name, '#/invasiv/' + id]; }
+  };
+  const resolveLink = ([kind, id]) => (LINK[kind] && LINK[kind](id)) || null;
+  function autoLinks(sub) {
+    const out = [];
+    CASES.filter(c => caseSub(c) === sub).forEach(c => out.push(['fall', c.id]));
+    ALGOS.filter(a => (a.gruppe === 'Leitsymptom' ? 'tf2-ls' : (ALGO_SUB[a.id] || 'tf5-als')) === sub).forEach(a => out.push(['algo', a.id]));
+    if (sub === 'tf2-scores') SCORES.forEach(s => out.push(['score', s.id]));
+    if (sub === 'tf9-saa') DRUGS.forEach(d => out.push(['med', d.id]));
+    (ET.CPR_SCEN || []).filter(s => (s.mode === 'pls' ? 'tf5-pls' : 'tf5-als') === sub).forEach(s => out.push(['mega', s.id]));
+    if (sub === 'tf4-ekg') out.push(['ekg', 'lex'], ['ekg', 'stemi']);
+    if (sub === 'tf4-rhythm') out.push(['ekg', 'rhythm'], ['ekg', 'shock']);
+    return out;
+  }
+  const subLinks = (sub) => {
+    const t = THEMEN[sub], seenK = new Set(), res = [];
+    [...((t && t.links) || []), ...autoLinks(sub)].forEach(l => { const k = l.join(':'); if (seenK.has(k)) return; seenK.add(k); const r = resolveLink(l); if (r) res.push(r); });
+    return res;
+  };
+  const tblHTML = (tab) => `<div class="tblwrap"><table class="stbl"><thead><tr>${tab[0].map(h => `<th>${rt(h)}</th>`).join('')}</tr></thead><tbody>${tab.slice(1).map(r => `<tr>${r.map(c => `<td>${rt(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+
+  route(/^\/lernen\/thema\/([\w-]+)$/, (sub) => {
+    const S = SUBS[sub]; if (!S) { location.hash = '#/themenfelder'; return; }
+    const t = THEMEN[sub], m = mastery(sub), links = subLinks(sub);
+    const i = S.tf.subs.findIndex(([id]) => id === sub), prev = S.tf.subs[i - 1], next = S.tf.subs[i + 1];
+    app().innerHTML = `<div class="pagehead"><a class="btn ghost sm" href="#/themenfelder">← Themenfelder</a><h1>${esc(S.name)}</h1><p>Themenfeld ${S.tf.n}: ${esc(S.tf.name)}${t && t.stand ? ` · ausgearbeitet am ${esc(t.stand)}` : ''}</p></div>
+      ${t ? `${t.kurz ? `<section class="panel lkurz"><p>${rt(t.kurz)}</p></section>` : ''}
+        ${(t.abschnitte || []).map(a => `<section class="panel lab"><h3>${rt(a.t)}</h3>${a.p && a.p.length ? `<ul class="teach">${a.p.map(x => `<li>${rt(x)}</li>`).join('')}</ul>` : ''}${a.tab ? tblHTML(a.tab) : ''}${a.q ? `<p class="note">Quelle: ${esc(a.q)}</p>` : ''}</section>`).join('')}
+        ${t.merke && t.merke.length ? `<section class="panel lmerke"><h3>Merke</h3><ul class="teach">${t.merke.map(x => `<li>${rt(x)}</li>`).join('')}</ul></section>` : ''}
+        ${t.fallen && t.fallen.length ? `<section class="panel lfallen"><h3>Prüfungsfallen</h3><ul class="teach">${t.fallen.map(x => `<li>${rt(x)}</li>`).join('')}</ul></section>` : ''}
+        ${t.quellen && t.quellen.length ? `<p class="note">Quellen: ${t.quellen.map(esc).join(' · ')}. Bei Abweichungen gilt die SAA/BPR 2025.</p>` : ''}`
+      : `<section class="panel"><p><b>Diese Lernseite ist noch nicht ausgearbeitet.</b> Sag Claude im App-Ordner: „Füge Themenfeld ${S.tf.n} zur App hinzu“. Bis dahin findest du unten alles, was die App zu diesem Thema schon hat.</p></section>`}
+      <section class="panel"><h3>Üben</h3><div class="row">${m.q ? `<a class="btn primary" href="#/lernen/quiz/${sub}/10">Quiz (${Math.min(10, m.q)} von ${m.q} Fragen)</a>` : ''}${m.c ? `<a class="btn" href="#/lernen/karten/${sub}">Karteikarten (${m.c})</a>` : ''}${!m.q && !m.c ? '<span class="note">Noch keine Fragen oder Karten.</span>' : ''}</div>${meter(m)}</section>
+      ${links.length ? `<section class="panel"><h3>Passt dazu in der App</h3><div class="chips llinks">${links.map(([l, h]) => `<a class="chip" href="${h}">${esc(l)}</a>`).join('')}</div></section>` : ''}
+      <div class="row"><button class="btn ${seen(sub) ? 'good' : ''}" id="seen">${seen(sub) ? '✓ Als gelesen markiert' : 'Als gelesen markieren'}</button>
+        ${prev ? `<a class="btn ghost" href="#/lernen/thema/${prev[0]}">← ${esc(prev[1])}</a>` : ''}${next ? `<a class="btn ghost" href="#/lernen/thema/${next[0]}">${esc(next[1])} →</a>` : ''}</div>`;
+    $('#seen').onclick = () => { if (seen(sub)) delete P.lernSeen[sub]; else P.lernSeen[sub] = Date.now(); save(); render(); };
+  });
+
+  route(/^\/lernen\/quiz\/([\w-]+)(?:\/(\d+))?$/, (scope, cnt) => {
+    const n = Math.min(+(cnt || 10), 50);
+    const pool = prio(QUIZ.filter(inScope(scope))).slice(0, n).map(x => { const g = x.gen ? x.gen() : { o: x.o, k: x.k }; const order = shuffle(g.o.map((_, i) => i)); return { ...x, o: order.map(i => g.o[i]), k: order.map((i, j) => g.k.includes(i) ? j : -1).filter(j => j >= 0) }; });
+    if (!pool.length) { location.hash = '#/themenfelder'; return; }
+    let i = 0, right = 0; const wrongs = [];
+    const back = '<a class="btn ghost sm" href="#/themenfelder">← Themenfelder</a>';
+    const show = () => {
+      if (i >= pool.length) return end();
+      const x = pool[i], sel = new Set();
+      app().innerHTML = `<div class="pagehead">${back}<h1>Quiz: ${esc(scopeName(scope))}</h1><p>Frage ${i + 1} von ${pool.length} · ${right} richtig</p></div>
+        <div class="qprog"><i style="width:${i / pool.length * 100}%"></i></div>
+        <section class="panel quiz"><p class="eyebrow">${esc(SUBS[x.sub].tf.n + ' · ' + SUBS[x.sub].name)}</p><h2 class="qq">${esc(x.q)}</h2><p class="note">Eine oder mehrere Antworten sind richtig.</p>
+          <div class="mc">${x.o.map((o, j) => `<button type="button" class="mco" data-j="${j}" aria-pressed="false"><span class="box"></span><span>${esc(o)}</span></button>`).join('')}</div>
+          <div class="row"><button class="btn primary" id="chk" disabled>Prüfen</button></div><div id="fb"></div></section>`;
+      $$('.mco').forEach(b => b.onclick = () => { if (b.disabled) return; const j = +b.dataset.j; sel.has(j) ? sel.delete(j) : sel.add(j); b.classList.toggle('on', sel.has(j)); b.setAttribute('aria-pressed', sel.has(j)); $('#chk').disabled = !sel.size; });
+      $('#chk').onclick = () => {
+        const ok = x.k.length === sel.size && x.k.every(j => sel.has(j));
+        $$('.mco').forEach(b => { const j = +b.dataset.j, c = x.k.includes(j), s = sel.has(j); b.disabled = true; b.classList.add(c && s ? 'right' : c ? 'missed' : s ? 'wrong' : 'neutral'); });
+        record(x.id, ok); if (ok) right++; else { wrongs.push(x); gapAdd('q:' + x.id, { src: 'Quiz: ' + SUBS[x.sub].name, top: SUBS[x.sub].name, front: x.q, back: okList(x.o, x.k) + (x.e ? `<p>${esc(x.e)}</p>` : '') }); }
+        $('#chk').hidden = true;
+        $('#fb').innerHTML = `<div class="fb ${ok ? 'ok' : 'no'}"><h3>${ok ? 'Richtig!' : 'Leider nicht ganz.'}</h3>${ok ? '' : `<p><b>Richtig ist:</b></p>${okList(x.o, x.k)}`}${x.e ? `<p>${esc(x.e)}</p>` : ''}<p class="note">Quelle: ${esc(x.src)}${ok ? '' : ' · in die Wissenslücke aufgenommen'}</p><button class="btn primary" id="nq">${i + 1 >= pool.length ? 'Auswertung' : 'Nächste Frage'}</button></div>`;
+        $('#nq').onclick = () => { i++; show(); }; $('#nq').focus();
+      };
+    };
+    const end = () => {
+      const pct = Math.round(right / pool.length * 100);
+      app().innerHTML = `<div class="pagehead">${back}<h1>Quiz-Ergebnis</h1><p>${esc(scopeName(scope))}</p></div>
+        <section class="panel center"><div class="score">${right}<small> / ${pool.length} richtig</small></div><div class="meter"><i class="${pct >= 80 ? 'good' : pct >= 60 ? 'warn' : 'bad'}" style="width:${pct}%"></i></div>
+        <p>${pct >= 90 ? 'Prüfungsreif!' : pct >= 70 ? 'Gut, an den Lücken weiterarbeiten.' : 'Wiederholen lohnt sich.'}</p>
+        <div class="row center"><a class="btn primary" href="#/lernen/quiz/${scope}/${pool.length}" id="again">Neues Quiz</a>${wrongs.length ? `<a class="btn" href="#/luecken/lernen">Wissenslücke lernen</a>` : ''}<a class="btn ghost" href="#/themenfelder">Übersicht</a></div></section>
+        ${wrongs.length ? `<section class="panel"><h3>Falsch beantwortet (${wrongs.length})</h3><ul class="teach">${wrongs.map(x => `<li><b>${esc(x.q)}</b><br>Richtig: ${x.k.map(j => esc(x.o[j])).join(' · ')}</li>`).join('')}</ul></section>` : ''}`;
+      $('#again').onclick = (e) => { e.preventDefault(); render(); };
+    };
+    show();
+  });
+
+  // Karteikarten eines Themenfelds / Unterthemas: fällige + neue Karten aus dem gemeinsamen FSRS-Speicher (js/karten.js)
+  route(/^\/lernen\/karten\/([\w-]+)$/, (scope) => ET.study({ filter: (x) => !!x.sub && inScope(scope)(x), title: 'Karteikarten: ' + scopeName(scope), backHref: '#/themenfelder', backLabel: 'Themenfelder' }));
+
+  updateGapBadge();
+
+  Object.assign(ET, { THEMEN, subLinks, resolveLink, L, SUBS, QUIZ, LCARDS, srcName, okList, clean, pickN, ALGO_SUB, rhyKeys, CASE_SUB, CASE_SUB_ID, caseSub, inScope, scopeName, stat, known, record, prio, mastery, meter });
+})(window.ET);

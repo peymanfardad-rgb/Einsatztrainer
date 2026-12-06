@@ -1,0 +1,430 @@
+/* EinsatzTrainer – Tab „Einsatz“: alle Medikamente mit Dosisrechner (Alter, Gewicht, Weg, Besonderheiten)
+ * Ordner wie im Fälle-Tab (nach Indikation); ein Medikament steht in jedem passenden Ordner, A–Z sortiert.
+ * Aufbau je Anwendung: 1. Gabe → Repetition (Dosis, frühester Abstand, Anzahl) → Höchstdosis gesamt → Dosierschema.
+ * Keine angezeigte Dosis liegt über der Höchstdosis (Begrenzung in data/dosis.js, doseFor).
+ * Außerdem: doseQuiz(d) – Dosis-Fragen für den Lernmodus im Tab Medikamente. */
+window.ET = window.ET || {};
+(function (ET) {
+  'use strict';
+  const { $, $$, esc, app, DRUGS, store, route, pick, gapAdd } = ET;
+  const X = window.ET_DOSIS;
+  const KEY = 'et-einsatz';
+  const S = Object.assign({ age: '', unit: 'j', kg: '', preg: false, hyperkap: false, pick: {}, open: [], fopen: [] }, store.get(KEY, {}));
+  S.fopen = S.fopen || [];
+  const saveS = () => store.set(KEY, S);
+  const byName = (a, b) => a.name.localeCompare(b.name, 'de');
+  const items = DRUGS.slice().sort(byName);
+  const drugName = (id) => (DRUGS.find(d => d.id === id) || { name: id }).name;
+
+  // Zwei Ebenen: Bereich (wie im Fälle-Tab) → Indikation = Behandlungspfad der SAA/BPR 2025 (mit Seite) → Medikamente.
+  // Jedes Medikament ist im BPR dieser Seite genannt (data/drugs.js, Feld bpr; der Selbsttest prüft das).
+  // Einträge 'drug' oder 'drug:anwendung' (Anwendung wird vorausgewählt). Sauerstoff nur, wo der BPR ihm eine eigene Rolle gibt.
+  const AREAS = [
+    { id: 'rea', name: 'Reanimation', icon: '💓', inds: [
+      { t: 'Reanimation Erwachsene – ALS', s: 85, list: ['adre:rea', 'amiodaron:rea', 'lidocain:rea'] },
+      { t: 'Reanimation Kinder – PLS', s: 87, list: ['adre:rea', 'amiodaron:rea', 'lidocain:rea', 'sauerstoff'] },
+      { t: 'Reanimation Neugeborene – NLS', s: 91, list: ['adre:rea'] }] },
+    { id: 'herz', name: 'Herz & Kreislauf', icon: '❤️', inds: [
+      { t: 'Akutes Koronarsyndrom (ACS)', s: 116, list: ['ass:iv', 'dimenhydrinat:iv', 'heparin', 'metoprolol', 'midazolam:analgo', 'morphin', 'sauerstoff'] },
+      { t: 'Akutes Aortensyndrom', s: 114, list: ['urapidil'] },
+      { t: 'Arterieller Verschluss', s: 120, list: ['heparin'] },
+      { t: 'Hypertensiver Notfall', s: 131, list: ['urapidil'] },
+      { t: 'Instabile Bradykardie', s: 137, list: ['atropin', 'adre:brady'] },
+      { t: 'Instabile Tachykardie', s: 139, list: ['sauerstoff'] },
+      { t: 'Kardiales Lungenödem', s: 143, list: ['furosemid', 'nitro'] },
+      { t: 'Lungenarterienembolie', s: 149, list: ['heparin', 'sauerstoff'] },
+      { t: 'Schock', s: 106, list: ['vel'] }] },
+    { id: 'atmung', name: 'Atmung', icon: '🌬️', inds: [
+      { t: 'A-Problem beim Erwachsenen', s: 113, list: ['adre:neb'] },
+      { t: 'Atemnot durch verlegtes Tracheostoma', s: 121, list: ['sauerstoff'] },
+      { t: 'Bronchialobstruktion', s: 123, list: ['adre:neb', 'ipra', 'predni:obstr', 'salbu'] },
+      { t: 'Dyspnoe', s: 96, list: ['sauerstoff'] }] },
+    { id: 'neuro', name: 'Neurologie', icon: '🧠', inds: [
+      { t: 'Krampfanfall Erwachsene', s: 145, list: ['midazolam:nasal', 'vel'] },
+      { t: 'Schlaganfall', s: 155, list: ['glukose', 'sauerstoff', 'urapidil', 'vel'] }] },
+    { id: 'stoff', name: 'Stoffwechsel', icon: '🩸', inds: [
+      { t: 'Dehydratation', s: 125, list: ['vel'] },
+      { t: 'Hyperglykämie', s: 129, list: ['vel'] },
+      { t: 'Hypoglykämie', s: 133, list: ['glucagon', 'glukose'] }] },
+    { id: 'infekt', name: 'Infektion & Sepsis', icon: '🦠', inds: [
+      { t: 'Sepsis', s: 157, list: ['vel'] }] },
+    { id: 'tox', name: 'Toxikologie & Allergie', icon: '☠️', inds: [
+      { t: 'Anaphylaxie', s: 118, list: ['adre:im', 'dimetinden', 'predni:anaph', 'salbu', 'vel'] },
+      { t: 'Intoxikation', s: 141, list: ['naloxon', 'sauerstoff'] }] },
+    { id: 'gyn', name: 'Gynäkologie & Geburtshilfe', icon: '🤰', inds: [
+      { t: 'Geburtsbegleitung (ungeplant, außerklinisch)', s: 127, list: ['vel'] }] },
+    { id: 'kind', name: 'Pädiatrie', icon: '🧸', inds: [
+      { t: 'Krampfanfall Kind', s: 147, list: ['ibuprofen:po', 'midazolam:buccal', 'paracetamol:rektal', 'vel'] },
+      { t: 'Obstruktion der oberen Atemwege Säugling / Kleinkind', s: 151, list: ['adre:neb', 'predni:krupp'] }] },
+    { id: 'trauma', name: 'Trauma & Schmerz', icon: '🚑', inds: [
+      { t: 'Kritische Blutung', s: 98, list: ['txa', 'vel'] },
+      { t: 'Polytrauma', s: 153, list: ['vel'] },
+      { t: 'Schmerzen', s: 104, list: ['butylscopolamin', 'dimenhydrinat:iv', 'esketamin', 'fentanyl', 'ibuprofen', 'midazolam:analgo', 'morphin', 'nalbuphin', 'paracetamol:iv'] }] },
+    { id: 'umwelt', name: 'Thermische & Umweltnotfälle', icon: '🔥', inds: [
+      { t: 'Hypothermie', s: 135, list: ['vel'] },
+      { t: 'Thermische Verletzung', s: 161, list: ['vel'] }] }
+  ].map(a => ({ ...a, inds: a.inds.slice().sort((x, y) => x.t.localeCompare(y.t, 'de')).map(i => ({ ...i,
+    entries: i.list.map(x => { const [id, s] = x.split(':'), d = DRUGS.find(dd => dd.id === id); return { d, s: s || null, note: d && ((d.bpr || []).find(b => b.s === i.s) || {}).note }; }).filter(e => e.d).sort((x, y) => byName(x.d, y.d)) })) }));
+  // flache Sicht für Sprünge / Tests: jede Indikation als „Ordner“, plus alle Medikamente A–Z
+  const FOLDERS = AREAS.flatMap(a => a.inds.map(i => ({ id: 's' + i.s, area: a.id, name: i.t, entries: i.entries })))
+    .concat([{ id: 'alle', area: 'alle', name: 'Alle Medikamente (A–Z)', entries: items.map(d => ({ d, s: null })) }]);
+
+  // Patient aus den Eingaben (leeres Gewicht → aus dem Alter geschätzt)
+  function patient() {
+    const a = parseFloat(String(S.age).replace(',', '.'));
+    const age = isNaN(a) ? null : S.unit === 'm' ? a / 12 : a;
+    const k = parseFloat(String(S.kg).replace(',', '.'));
+    const kg = !isNaN(k) && k > 0 ? k : X.estKg(age == null ? 40 : age);
+    // nur Gewicht eingegeben (< 45 kg): Alter daraus schätzen, damit Alters-Stufen der SAA automatisch greifen
+    const ageEst = age == null && !isNaN(k) && k > 0 ? X.estAge(k) : null;
+    return { age: age != null ? age : ageEst != null ? ageEst : 40, ageKnown: age != null, ageEst: ageEst != null, kg, kgEst: isNaN(k) || k <= 0, preg: !!S.preg, hyperkap: !!S.hyperkap };
+  }
+  // Patient für ein bestimmtes Medikament: Häkchen „Kind“ (S.kid[id]) überschreibt Erwachsener / Kind.
+  // Ohne Altersangabe wird für die Kinderdosis ein Schulkind (8 Jahre) angenommen – Gewicht eintragen!
+  const kidOf = (id, p) => S.kid && S.kid[id] != null ? S.kid[id] : ((p.ageKnown || p.ageEst) && p.age < 18);
+  // 16 und 17 Jahre: Kind oder Erwachsener? Bei Anwendungen ohne Altersgrenze in der SAA wird nachgefragt
+  const greyAge = (p) => p.ageKnown && p.age >= 16 && p.age < 18;
+  const mustAsk = (d, sid) => { const s = (X.D[d.id] || []).find(x => x.id === sid); return !!(s && s.kidBox && !(S.kid && S.kid[d.id] != null) && greyAge(patient())); };
+  const resultOrAsk = (d, sid) => mustAsk(d, sid) ? `<p class="dwarn">Bitte zuerst oben wählen: Kinder- oder Erwachsenendosis.</p>` : resultHTML(d, sid, patientFor(d.id));
+  function patientFor(id) {
+    const p = patient(), k = S.kid && S.kid[id];
+    if (k == null) return p;
+    if (k) { const q = { ...p, kid: true }; if (!p.ageKnown && !p.ageEst) { q.age = 8; if (p.kgEst) q.kg = X.estKg(8); } return q; }
+    return { ...p, kid: false, age: Math.max(p.age, 18) };
+  }
+  const patTxt = (p) => `${p.ageKnown ? X.ageTxt(p.age) : p.ageEst ? `ca. ${X.ageTxt(p.age)} (aus dem Gewicht geschätzt)` : 'Erwachsener (Alter nicht angegeben)'} · ${X.n(p.kg)} kg${p.kgEst ? ' (geschätzt)' : ''}${p.preg ? ' · schwanger' : ''}${p.hyperkap ? ' · Hyperkapnierisiko' : ''}`;
+
+  // Patientenfelder – oben und in jedem geöffneten Medikament, alle synchron (data-k)
+  const patFields = (compact) => {
+    const p = patient();
+    return `<div class="patf ${compact ? 'compact' : ''}">
+      <label><span>Alter</span><span class="pin"><input data-k="age" inputmode="decimal" placeholder="z.B. 4" value="${esc(S.age)}" aria-label="Alter"><select data-k="unit" aria-label="Einheit"><option value="j" ${S.unit === 'j' ? 'selected' : ''}>Jahre</option><option value="m" ${S.unit === 'm' ? 'selected' : ''}>Monate</option></select></span></label>
+      <label><span>Gewicht</span><span class="pin"><input data-k="kg" inputmode="decimal" placeholder="geschätzt ${X.n(p.kg)}" value="${esc(S.kg)}" aria-label="Gewicht in kg"><b>kg</b></span></label>
+      <label class="pchk"><input type="checkbox" data-k="preg" ${S.preg ? 'checked' : ''}> Schwangerschaft</label>
+      ${compact ? '' : `<label class="pchk"><input type="checkbox" data-k="hyperkap" ${S.hyperkap ? 'checked' : ''}> Hyperkapnierisiko (COPD …)</label>`}
+    </div>`;
+  };
+
+  // Schwangerschafts-Hinweise aus den SAA-Listen (mit Zwischenüberschrift, z.B. „bei Analgosedierung“)
+  function pregNotes(d) {
+    const out = [];
+    [['ki', 'Keine Anwendung'], ['vorsicht', 'Nutzen-/Risiko-Abwägung']].forEach(([k, l]) => {
+      let ctx = '';
+      (d[k] || []).forEach(line => {
+        if (line.startsWith('## ')) { ctx = line.slice(3).replace(/:$/, ''); return; }
+        if (/schwanger|trimenon|wehen/i.test(line)) out.push({ ki: k === 'ki', t: `${l}${ctx ? ' (' + ctx + ')' : ''}: ${line}` });
+      });
+    });
+    return out;
+  }
+
+  // Repetition: Dosis (schon auf den Rest bis zur Höchstdosis begrenzt), Zeitpunkt, Anzahl
+  function repHTML(res) {
+    if (!res.rep) return '<b>keine Repetition</b> laut SAA';
+    const e = X.expectedDose(res, 1, res.hi);
+    if (e.none) return `<b>keine weitere Gabe</b> – ${esc(e.none)} (schon mit der 1. Gabe)`;
+    const r = res.rep, u = res.unit;
+    const dose = r.seq ? res.plan.filter(s => s.k > 0).map(s => `${X.n(s.d)} ${u}`).join(', dann ') : X.fmtRange(e.lo, e.hi, u);
+    const nTxt = res.repMaxN != null ? `höchstens ${res.repMaxN}×` : res.maxTot != null ? 'bis zur Höchstdosis' : 'nach Wirkung';
+    const raw = !r.seq && res.repRaw(1), cut = raw && raw[1] > e.hi + 1e-9;
+    return `<b>${esc(dose)}</b>${r.every ? ` · ${esc(r.every)}` : ''} · ${nTxt}${r.txt && !r.seq ? `<span class="dcalc">${esc(r.txt)}${cut ? ` → begrenzt auf den Rest bis zur Höchstdosis: ${X.n(e.hi)} ${u}` : ''}</span>` : ''}`;
+  }
+
+  function resultHTML(d, sid, p) {
+    const res = X.doseFor(d.id, sid, p); if (!res) return '';
+    if (res.info) return `<div class="dres"><ul class="dlist">${res.info.map(t => `<li>${esc(t)}</li>`).join('')}</ul></div>`;
+    const preg = p.preg && !res.stop ? pregNotes(d) : [];
+    const row = (k, v, raw) => v ? `<div class="drow"><span>${k}</span><span>${raw ? v : esc(v)}</span></div>` : '';
+    const u = res.unit;
+    const plan = res.plan.length > 1 ? `<div class="tblwrap"><table class="stbl dplan"><caption>Dosierschema bis zur Höchstdosis</caption><thead><tr><th>Gabe</th><th>Dosis</th><th>Summe</th></tr></thead><tbody>${res.plan.map(s => `<tr><td>${s.k === 0 ? '1. Gabe' : s.k + '. Repetition'}</td><td>${X.n(s.d)} ${u}${s.capped ? ' <small>(Rest bis Höchstdosis)</small>' : ''}</td><td>${X.n(s.sum)} ${u}</td></tr>`).join('')}</tbody></table></div>` : '';
+    return `<div class="dres ${res.stop ? 'stop' : ''}">
+      ${res.stop ? `<p class="dstop">⛔ Laut SAA keine Anwendung: ${esc(res.stop)}</p>` : ''}
+      ${preg.map(x => `<p class="${x.ki ? 'dstop' : 'dwarn'}">${x.ki ? '⛔' : '⚠️'} ${esc(x.t)}</p>`).join('')}
+      <div class="dbig"><span class="dlab">${res.stop ? '1. Gabe laut Schema (hier nicht anwendbar)' : '1. Gabe (Initialdosis)'}</span><b>${esc(X.fmtDose(res))}</b></div>
+      ${res.firstTxt ? `<p class="dcalc">${esc(res.firstTxt)}${res.capped ? ` → begrenzt auf die Höchstdosis ${X.n(res.maxTot)} ${u}` : ''}</p>` : ''}
+      ${res.vols.length ? row('Volumen', res.vols.map(v => `<b>${esc(X.fmtVol(v, res.per))}</b> <span class="muted">bei ${esc(v.l)}</span>`).join('<br>'), true) : ''}
+      ${row('Repetition', repHTML(res), true)}
+      ${row('Höchstdosis gesamt', res.maxTot != null ? `<b>${X.n(res.maxTot)} ${esc(u)}</b>${res.maxTxt ? ` <span class="muted">(${esc(res.maxTxt)})</span>` : ''}` : esc(res.maxTxt || 'SAA nennt keine Höchstdosis'), true)}
+      ${plan}
+      ${row('Applikation', res.how)}
+      ${d.alter && !/^(keine|entfällt)$/i.test(d.alter) ? row('Altersgrenze', d.alter) : ''}
+    </div>`;
+  }
+
+  // Kombinationen / Alternativen mit Sprung zum anderen Medikament (href oder data-Attribute je nach Ort)
+  function comboHTML(id, link) {
+    const list = X.combosFor(id); if (!list.length) return '';
+    return `<section class="df df-combo"><h4>Kombinationen & Alternativen</h4><ul class="combos">${list.map(c => `<li><span class="ck ck-${c.kind}">${esc(X.COMBO_KIND[c.kind])}</span><span>${esc(c.t)}<span class="cgo">${c.others.map(o => link(o)).join('')}</span></span></li>`).join('')}</ul></section>`;
+  }
+  const einsatzLink = (o) => `<a class="chip cchip" href="#/einsatz/${o.id}${o.s ? '/' + o.s : ''}">→ ${esc(drugName(o.id))}</a>`;
+
+  // gewählte Anwendung: im Ordner gewählt > vom Ordner vorgegeben > zuletzt gewählt > erste
+  const schemeOf = (d, fid, fs) => {
+    const sch = X.D[d.id] || [], ok = (s) => s && sch.some(x => x.id === s);
+    const k = fid + ':' + d.id;
+    return ok(S.pick[k]) ? S.pick[k] : ok(fs) ? fs : ok(S.pick[d.id]) ? S.pick[d.id] : (sch[0] || {}).id;
+  };
+  // Häkchen „Kind“ nur bei Anwendungen, deren Kinderdosis in der SAA keine Altersgrenze hat
+  const kidBoxHTML = (d, sid) => {
+    const s = (X.D[d.id] || []).find(x => x.id === sid); if (!s || !s.kidBox) return '';
+    if (mustAsk(d, sid)) return `<div class="kidrow kidask"><p><b>Patient ${X.ageTxt(patient().age)}:</b> Für ${esc(d.name)} (${esc(s.l)}) nennt die SAA keine Altersgrenze zwischen Kinder- und Erwachsenendosis. Welche Dosis soll gelten?</p>
+      <div class="row"><button type="button" class="btn sm" data-kidset="1" data-d="${d.id}">Kinderdosis</button><button type="button" class="btn sm" data-kidset="0" data-d="${d.id}">Erwachsenendosis</button></div></div>`;
+    const p = patient(), on = kidOf(d.id, p), q = patientFor(d.id);
+    const warn = on && p.kgEst ? ` <span class="dwarn kidw">Gewicht ${p.ageKnown ? 'aus dem Alter ' : ''}geschätzt (${X.n(q.kg)} kg) – für die Kinderdosis Gewicht eintragen</span>` : '';
+    return `<div class="kidrow"><label class="pchk kidbox"><input type="checkbox" data-kid="${d.id}" ${on ? 'checked' : ''}> Kind</label><span class="note">Kinderdosis laut SAA (dort ohne Altersgrenze angegeben)</span>${warn}</div>`;
+  };
+  function drugBody(d, p, fid, fs) {
+    const sch = X.D[d.id] || [], sid = schemeOf(d, fid, fs);
+    return `${sch.length > 1 ? `<div class="chips llinks dsch" role="group" aria-label="Anwendung">${sch.map(s => `<button type="button" class="chip ${s.id === sid ? 'on' : ''}" data-s="${s.id}">${esc(s.l)}</button>`).join('')}</div>` : sch.length ? `<p class="dsch1">${esc(sch[0].l)}</p>` : ''}
+      ${kidBoxHTML(d, sid)}
+      <div class="dresw" data-s="${sid || ''}">${sid ? resultOrAsk(d, sid) : ''}</div>
+      ${comboHTML(d.id, einsatzLink)}
+      ${ET.drugFacts(d, true)}
+      ${uebenHTML(d)}`;
+  }
+  // „Üben“ ganz unten im Medikament (Schritt 29: Nachschlagen zuerst, Üben als zweite Tür): freies Üben aller Karten inkl. Dosis-Fragen
+  function uebenHTML(d) {
+    const D = ET.DRUG_DECK, it = D && D.learnable.find(x => x.id === d.id); if (!it) return '';
+    const [k, n] = D.learnedOf(it);
+    return `<section class="df ueben"><h4>Üben</h4><div class="row"><a class="btn primary sm" href="#/medikamente/karten/${d.id}">🃏 ${esc(d.name)} üben</a><span class="note">${n} Karten inkl. Dosis-Fragen · ${k}/${n} gelernt · freies Üben, ändert keine Termine</span></div></section>`;
+  }
+  const drugDetails = (d, fid, fs, note) => {
+    const key = fid + ':' + d.id, sch = fs && (X.D[d.id] || []).find(s => s.id === fs);
+    const sub = [sch ? sch.l : '', note ? 'BPR: ' + note : ''].filter(Boolean).join(' · ') || (d.ind || []).filter(x => !x.startsWith('## ')).slice(0, 2).join(' · ');
+    return `<details class="panel drug" data-id="${d.id}" data-f="${fid}" data-fs="${fs || ''}" id="d-${fid}-${d.id}" ${S.open.includes(key) ? 'open' : ''}><summary><b>${esc(d.name)}</b><span>${esc(sub)}</span></summary><div class="dbody"></div></details>`;
+  };
+  // Bereich → Indikationen (BPR mit Seite) → Medikamente; zusätzlich „Alle Medikamente (A–Z)“
+  // Reihenfolge: „Alle Medikamente (A–Z)“ zuerst, dann Reanimation und die übrigen Bereiche
+  const areaHTML = () => `<details class="panel folder" data-f="alle" ${S.fopen.includes('alle') ? 'open' : ''}><summary><span class="fic" aria-hidden="true">💊</span><b>Alle Medikamente (A–Z)</b><span class="note">${items.length} Medikamente</span></summary>
+      <div class="drugs fdrugs">${items.map(d => drugDetails(d, 'alle', null)).join('')}</div></details>` + AREAS.map(a => `<details class="panel folder" data-f="${a.id}" ${S.fopen.includes(a.id) ? 'open' : ''}><summary><span class="fic" aria-hidden="true">${a.icon}</span><b>${esc(a.name)}</b><span class="note">${a.inds.length} ${a.inds.length === 1 ? 'Indikation' : 'Indikationen'}</span></summary>
+      <div class="inds">${a.inds.map(i => { const fid = 's' + i.s; return `<details class="ind" data-f="${fid}" ${S.fopen.includes(fid) ? 'open' : ''}><summary><b>${esc(i.t)}</b><span class="note">BPR S. ${i.s} · ${i.entries.length} ${i.entries.length === 1 ? 'Medikament' : 'Medikamente'}</span></summary>
+        <div class="drugs fdrugs">${i.entries.map(e => drugDetails(e.d, fid, e.s, e.note)).join('')}</div></details>`; }).join('')}</div></details>`).join('');
+
+  route(/^\/einsatz(?:\/([\w-]+)(?:\/([\w-]+))?)?$/, (focus, fsch) => {
+    let focusKey = null;
+    if (focus && DRUGS.some(d => d.id === focus)) {
+      // Sprung (Kombination, Link): Ordner mit passender Anwendung öffnen, sonst „Alle Medikamente“
+      const okS = fsch && (X.D[focus] || []).some(s => s.id === fsch);
+      // zuerst Indikation mit genau dieser Anwendung, dann eine Indikation ohne festgelegte Anwendung, sonst „Alle“
+      const f = FOLDERS.find(f => f.id !== 'alle' && f.entries.some(e => e.d.id === focus && okS && e.s === fsch))
+        || FOLDERS.find(f => f.id !== 'alle' && f.entries.some(e => e.d.id === focus && !e.s))
+        || FOLDERS.find(f => f.id === 'alle');
+      if (okS) S.pick[f.id + ':' + focus] = fsch;
+      focusKey = f.id + ':' + focus;
+      [f.area, f.id].forEach(x => { if (!S.fopen.includes(x)) S.fopen.push(x); });
+      if (!S.open.includes(focusKey)) S.open.push(focusKey);
+    }
+    saveS();
+    const p = patient();
+    app().innerHTML = `<div class="pagehead"><h1>Medikamente & Dosisrechner</h1><p>Alle ${DRUGS.length} Medikamente nach ${esc(window.ET_DRUGS_SOURCE || 'SAA und BPR 2025')} mit Dosisrechner – in Ordnern nach Indikation wie im Fälle-Tab. Für jede Anwendung: 1. Gabe, Repetition, Höchstdosis und Dosierschema – nie über der Höchstdosis. Alter und Gewicht kannst du oben oder direkt im geöffneten Medikament eingeben.</p></div>
+    <section class="panel pat patbar" aria-label="Patient (bleibt beim Scrollen sichtbar)">${patFields(true)}
+      <div class="patfoot"><label class="pchk sm"><input type="checkbox" data-k="hyperkap" ${S.hyperkap ? 'checked' : ''}> Hyperkapnierisiko</label><span class="note" id="pTxt">Berechnet für: ${esc(patTxt(p))}</span><button type="button" class="btn ghost sm" id="pReset">Zurücksetzen</button></div>
+    </section>
+    <div class="row"><input class="search" id="dq" type="search" placeholder="Medikament oder Indikation suchen (z.B. Krampf, Schmerz, Kind …)" aria-label="Medikamente durchsuchen"><button type="button" class="btn ghost sm" id="fAll">Alle Ordner öffnen</button><button type="button" class="btn ghost sm" id="fNone">Alle schließen</button></div>
+    <div id="dsearch" class="drugs"></div>
+    <div class="folders" id="dfold">${areaHTML()}</div>
+    ${(() => { const n = ET.SRS ? ET.SRS.queue((x) => x.deck === 'med').all.length : 0; return `<section class="panel ueben"><h3>Üben</h3><div class="row"><a class="btn sm" href="#/medikamente/karten" id="medDeck">🃏 Karteikarten Medikamente${n ? ` (${n})` : ''}</a><span class="note">Fällige und neue Karten aller Medikamente inkl. Dosis-Fragen. Ein einzelnes Medikament: im Medikament ganz unten „üben“.</span></div></section>`; })()}
+    <p class="note">Nur zu Ausbildungszwecken. Maßgeblich sind die SAA/BPR 2025 und die Freigaben deines ÄLRD. Ohne Gewicht wird es aus dem Alter geschätzt, ohne Alter gilt ein Erwachsener. Volumenangaben „Beispiel“ sind übliche Verdünnungen, keine SAA-Vorgabe.</p>`;
+
+    const bindPat = (root) => $$('[data-k]', root).forEach(el => {
+      el.addEventListener(el.type === 'checkbox' || el.tagName === 'SELECT' ? 'change' : 'input', () => {
+        S[el.dataset.k] = el.type === 'checkbox' ? el.checked : el.value;
+        // neues Alter / Gewicht: Häkchen „Kind“ wieder automatisch aus Alter / Gewicht ableiten
+        if (['age', 'kg', 'unit'].includes(el.dataset.k)) S.kid = {};
+        saveS(); refresh(el);
+      });
+    });
+    // Antwort auf die Rückfrage (16–17 Jahre): gilt für dieses Medikament, alle offenen Stellen neu
+    const bindKidSet = (root) => $$('[data-kidset]', root).forEach(b => b.onclick = () => {
+      S.kid = S.kid || {}; S.kid[b.dataset.d] = b.dataset.kidset === '1'; saveS();
+      $$(`details.drug[open][data-id="${b.dataset.d}"]`).forEach(fillBody);
+    });
+    const fillBody = (el) => {
+      const d = DRUGS.find(x => x.id === el.dataset.id), body = el.querySelector('.dbody'), fid = el.dataset.f;
+      body.innerHTML = el.open ? drugBody(d, patient(), fid, el.dataset.fs || null) : '';
+      $$('.dsch .chip', body).forEach(b => b.onclick = () => { S.pick[fid + ':' + d.id] = b.dataset.s; S.pick[d.id] = b.dataset.s; saveS(); fillBody(el); });
+      bindPat(body);
+      // „Kind“ gilt für dieses Medikament überall (alle offenen Stellen neu berechnen)
+      $$('[data-kid]', body).forEach(cb => cb.onchange = () => {
+        S.kid = S.kid || {}; S.kid[d.id] = cb.checked; saveS();
+        $$(`details.drug[open][data-id="${d.id}"]`).forEach(fillBody);
+      });
+      bindKidSet(body);
+    };
+    // Eingabe geändert: alle anderen Felder angleichen, Ergebnisse neu rechnen (Fokus bleibt im Feld)
+    function refresh(src) {
+      const p = patient();
+      $('#pTxt').textContent = `Berechnet für: ${patTxt(p)}`;
+      $$('[data-k]').forEach(el => {
+        if (el === src) return; const v = S[el.dataset.k];
+        if (el.type === 'checkbox') el.checked = !!v; else el.value = v == null ? '' : v;
+      });
+      $$('[data-k="kg"]').forEach(el => { el.placeholder = 'geschätzt ' + X.n(X.estKg(p.ageKnown ? p.age : 40)); });
+      $$('details.drug[open]').forEach(el => {
+        const d = DRUGS.find(x => x.id === el.dataset.id), w = el.querySelector('.dresw');
+        if (w && w.dataset.s) {
+          w.innerHTML = resultOrAsk(d, w.dataset.s);
+          // Häkchen / Rückfrage neu zeichnen (Alter kann sich geändert haben)
+          const kb = el.querySelector('.kidrow'), html = kidBoxHTML(d, w.dataset.s);
+          if (kb) kb.outerHTML = html || ''; else if (html) w.insertAdjacentHTML('beforebegin', html);
+          $$('[data-kid]', el).forEach(cb => cb.onchange = () => { S.kid = S.kid || {}; S.kid[d.id] = cb.checked; saveS(); $$(`details.drug[open][data-id="${d.id}"]`).forEach(fillBody); });
+          bindKidSet(el);
+        }
+      });
+    }
+    const bindDrug = (el) => {
+      if (el.open) fillBody(el);
+      el.addEventListener('toggle', () => {
+        const key = el.dataset.f + ':' + el.dataset.id;
+        if (el.dataset.f !== 'suche') { S.open = S.open.filter(x => x !== key); if (el.open) S.open.push(key); saveS(); }
+        fillBody(el);
+      });
+    };
+    bindPat($('.pat'));
+    $$('#dfold details.drug').forEach(bindDrug);
+    $$('#dfold details.folder, #dfold details.ind').forEach(f => f.addEventListener('toggle', () => { S.fopen = S.fopen.filter(x => x !== f.dataset.f); if (f.open) S.fopen.push(f.dataset.f); saveS(); }));
+    $('#pReset').onclick = () => { Object.assign(S, { age: '', unit: 'j', kg: '', preg: false, hyperkap: false, kid: {} }); saveS(); ET.render(); };
+    // „Alle Ordner öffnen“ öffnet Bereiche und Indikationen
+    const setAll = (on) => { $$('#dfold details.folder, #dfold details.ind').forEach(f => { f.open = on; }); S.fopen = on ? $$('#dfold [data-f]').filter(x => x.matches('.folder, .ind')).map(x => x.dataset.f) : []; saveS(); };
+    $('#fAll').onclick = () => setAll(true); $('#fNone').onclick = () => setAll(false);
+    // Suche: flache Trefferliste A–Z (jedes Medikament einmal), Ordner ausgeblendet
+    $('#dq').oninput = () => {
+      const q = $('#dq').value.trim().toLowerCase();
+      $('#dfold').hidden = !!q;
+      const hits = q ? items.filter(d => [d.name, d.wirkstoff, d.gruppe, ...(d.ind || []), ...(d.bpr || []).map(b => b.t), ...(X.D[d.id] || []).map(s => s.l)].join(' ').toLowerCase().includes(q)) : [];
+      $('#dsearch').innerHTML = q ? (hits.length ? hits.map(d => drugDetails(d, 'suche', null)).join('') : '<p class="empty">Kein Medikament gefunden.</p>') : '';
+      $$('#dsearch details.drug').forEach(bindDrug);
+    };
+    if (focusKey) { const el = $('#d-' + focusKey.replace(':', '-')); if (el) setTimeout(() => el.scrollIntoView({ block: 'start' }), 30); }
+  });
+
+  // ======================= Dosis-Fragen für den Lernmodus (Tab Medikamente) =======================
+  // Je Indikation eines Medikaments eine Frage. Beim Anzeigen wird eine Anwendung (Weg) und ein dazu
+  // passender Patient gewählt (Alter / Gewicht innerhalb der SAA-Grenzen, Kind / Erwachsener je nach Anwendung).
+  const POOL = [
+    { age: 0.5, kg: 7, kid: 1 }, { age: 1, kg: 10, kid: 1 }, { age: 2, kg: 12, kid: 1 }, { age: 4, kg: 16, kid: 1 }, { age: 6, kg: 22, kid: 1 },
+    { age: 8, kg: 26, kid: 1 }, { age: 10, kg: 32, kid: 1 }, { age: 13, kg: 45, kid: 1 }, { age: 16, kg: 60, kid: 1 },
+    { age: 24, kg: 62, w: 1 }, { age: 35, kg: 90 }, { age: 48, kg: 72, w: 1 }, { age: 60, kg: 80 }, { age: 67, kg: 95 }, { age: 72, kg: 68, w: 1 }, { age: 84, kg: 55, w: 1 }
+  ];
+  const patLabel = (p) => `${p.kid ? (p.w ? 'Mädchen' : 'Junge') : (p.w ? 'Frau' : 'Mann')}, ${X.ageTxt(p.age)}, ${X.n(p.kg)} kg`;
+  const validFor = (drId, s, p) => { const r = X.doseFor(drId, s.id, p); return r && !r.info && !r.stop; };
+  // 16–17 Jahre nicht bei Anwendungen ohne Altersgrenze (Kind / Erwachsener wäre dort offen)
+  const poolFor = (drId, s) => POOL.filter(p => (s.who === 'adult' ? !p.kid : s.who === 'kid' ? p.kid : true) && !(s.kidBox && p.age >= 16 && p.age < 18) && validFor(drId, s, p));
+  const REP_OPTS = [['0', 'keine Repetition'], ['1', '1 ×'], ['2', '2 ×'], ['3', '3 ×'], ['bis', 'mehrfach bis zur Höchstdosis'], ['wirk', 'nach Wirkung (keine Höchstdosis)']];
+
+  function makeDoseQ(d, ind) {
+    const group = (X.D[d.id] || []).filter(s => s.ind === ind);
+    const usable = group.filter(s => poolFor(d.id, s).length);
+    if (!usable.length) return null;
+    const s = pick(usable), pp = pick(poolFor(d.id, s)), p = { ...pp, w: pp.kid ? Math.random() < 0.5 : pp.w, preg: false };
+    const res = X.doseFor(d.id, s.id, p), u = res.unit;
+    const okRoutes = [...new Set(group.filter(x => validFor(d.id, x, p)).flatMap(x => x.routes || []))];
+    const notRoutes = group.filter(x => !validFor(d.id, x, p)).map(x => `${(x.routes || []).join(' / ')}: ${X.doseFor(d.id, x.id, p).stop}`);
+    const repOk = !res.rep ? ['0'] : res.repMaxN != null ? [String(res.repMaxN)] : res.maxTot != null ? ['bis'] : ['wirk'];
+    // bei „bis zur Höchstdosis“ zählt auch die tatsächliche Anzahl laut Schema
+    if (res.rep && res.repMaxN == null && res.maxTot != null) { const k = res.plan.length - 1; if (k <= 3) repOk.push(String(k)); }
+    if (res.rep && res.repMaxN != null && res.plan.length) { const k = res.plan.length - 1; if (k !== res.repMaxN && k <= 3) repOk.push(String(k)); }
+    const route = (s.l.split(' – ')[1] || (s.routes || []).join(' / '));
+    const text = `${patLabel(p)} – ${X.IND[ind]}. ${d.name} ${route}:`;
+    const html = `<p class="dqcase">${esc(text)}</p>
+      <div class="dqf">
+        <label class="dinp"><span>Initialdosis (1. Gabe)</span><span class="pin"><input id="dq1" inputmode="decimal" autocomplete="off"><b>${esc(u)}</b></span></label>
+        <label class="dinp"><span>Höchstdosis gesamt</span><span class="pin"><input id="dq2" inputmode="decimal" autocomplete="off"><b>${esc(u)}</b></span></label>
+        <label class="pchk"><input type="checkbox" id="dq2n"> SAA nennt keine Höchstdosis</label>
+        <label class="dinp"><span>Wie oft darf wiederholt werden?</span><select id="dq3" class="dqsel"><option value="">– wählen –</option>${REP_OPTS.map(([v, l]) => `<option value="${v}">${esc(l)}</option>`).join('')}</select></label>
+        <fieldset class="dqr"><legend>Welche Applikationswege sind bei dieser Indikation für diesen Patienten laut SAA möglich?</legend>${X.ROUTES.map(r => `<label class="opt"><input type="checkbox" value="${esc(r)}"><span>${esc(r)}</span></label>`).join('')}</fieldset>
+      </div>`;
+    const num = (id) => parseFloat(($(id).value || '').replace(',', '.'));
+    const near = (v, lo, hi) => !isNaN(v) && v >= lo * 0.95 - 1e-9 && v <= hi * 1.05 + 1e-9;
+    function check() {
+      const v1 = num('#dq1'), v2 = num('#dq2'), noMax = $('#dq2n').checked, v3 = $('#dq3').value;
+      const routes = $$('.dqr input:checked').map(x => x.value);
+      const r1 = near(v1, res.lo, res.hi);
+      const r2 = res.maxTot == null ? noMax : !noMax && near(v2, res.maxTot, res.maxTot);
+      const r3 = repOk.includes(v3);
+      const r4 = routes.length === okRoutes.length && okRoutes.every(r => routes.includes(r));
+      const ok = r1 && r2 && r3 && r4;
+      const line = (good, l, yours, right, why) => `<li class="${good ? 'ok' : 'no'}"><span class="ic">${good ? '✓' : '✗'}</span><span>${esc(l)}: <b>${esc(right)}</b>${why ? `<span class="why">${esc(why)}</span>` : ''}</span><span class="pts">${esc(yours)}</span></li>`;
+      const repRight = !res.rep ? 'keine Repetition' : res.rep.seq ? `${res.repMaxN} × (${res.rep.seq.map(x => X.n(x) + ' ' + u).join(', dann ')})` : res.repMaxN != null ? `${res.repMaxN} ×` : res.maxTot != null ? 'mehrfach bis zur Höchstdosis' : 'nach Wirkung, keine Höchstdosis';
+      const html = `<ul class="checks">
+        ${line(r1, 'Initialdosis', isNaN(v1) ? '–' : `${X.n(v1)} ${u}`, X.fmtDose(res), res.firstTxt || '')}
+        ${line(r2, 'Höchstdosis gesamt', noMax ? 'keine' : isNaN(v2) ? '–' : `${X.n(v2)} ${u}`, res.maxTot != null ? `${X.n(res.maxTot)} ${u}` : 'keine Höchstdosis in der SAA', res.maxTxt || '')}
+        ${line(r3, 'Repetition', (REP_OPTS.find(o => o[0] === v3) || ['', '–'])[1], repRight, res.rep ? [res.rep.every, res.plan.length > 1 ? 'Schema: ' + res.plan.map(x => X.n(x.d)).join(' + ') + ' = ' + X.n(res.plan[res.plan.length - 1].sum) + ' ' + u : ''].filter(Boolean).join(' · ') : '')}
+        ${line(r4, 'Applikationswege', routes.join(', ') || '–', okRoutes.join(', '), notRoutes.length ? 'Nicht für diesen Patienten: ' + notRoutes.join('; ') : '')}
+      </ul>`;
+      return { ok, html, front: text + ' Initialdosis, Höchstdosis, Repetition, Wege?', back: html };
+    }
+    // key: Musterlösung (für den Selbsttest)
+    return (ET.lastDoseQ = { html, check, key: { first: res.lo, max: res.maxTot, rep: repOk[0], routes: okRoutes, p, s: s.id } });
+  }
+  // Fragen je Indikation eines Medikaments (Sauerstoff hat keine Dosis → keine Frage)
+  function doseQuiz(d) {
+    const inds = [...new Set((X.D[d.id] || []).map(s => s.ind).filter(Boolean))];
+    return inds.filter(ind => (X.D[d.id] || []).some(s => s.ind === ind && poolFor(d.id, s).length))
+      .map(ind => ({ id: `kq-${d.id}-${ind}`, top: 'Dosierung – ' + X.IND[ind], main: `${d.name}: ${X.IND[ind]}`, a: '', custom: { make: () => makeDoseQ(d, ind) } }));
+  }
+
+  // ======================= Tab „Einsatz“: Suche + Bereiche (Medikamente & Dosisrechner, Scores, Algorithmen, Invasiv) =======================
+  route(/^\/anwendung$/, () => { location.replace('#/einsatz-ordner'); }); // alter Link (Version 1.26)
+  // ======================= Einsatz-Suche (Schritt 29 Teil 6): eine Suche über Medikamente, Scores, Algorithmen und Invasiv =======================
+  // Index wird beim Öffnen des Tabs gebaut (Daten sind dann alle geladen). Treffer: Name beginnt mit … > Name enthält … > Inhalt enthält …
+  const fold = (t) => String(t || '').toLowerCase().replace(/ß/g, 'ss').normalize('NFD').replace(/[̀-ͯ]/g, '');
+  const flat = (v) => Array.isArray(v) ? v.join(' ') : v || '';
+  function searchIndex() {
+    const out = [], add = (type, icon, name, sub, href, extra) => out.push({ type, icon, name, sub, href, n: fold(name), t: fold([name, sub, extra].join(' ')) });
+    DRUGS.forEach(d => add('Medikament', '💊', d.name, d.gruppe || '', '#/einsatz/' + d.id, [d.wirkstoff, flat(d.ind), (d.bpr || []).map(b => b.t).join(' '), (X.D[d.id] || []).map(s => s.l).join(' ')].join(' ')));
+    const SCH = (window.ET_SCHEMATA || { S: [] }).S, REF = window.ET_SCORES || [];
+    REF.filter(r => !(ET.WISSEN_SCORES || {})[r.id]).forEach(r => add('Score', '🧮', r.name, r.kurz || '', '#/einsatz-scores/' + r.id, flat(r.anwendung)));
+    SCH.filter(x => !REF.some(r => r.id === (x.ref || x.id))).forEach(x => add('Score', '🧮', x.name, x.id === 'si' ? 'Herzfrequenz / RR systolisch' : x.kurz || '', '#/einsatz-scores/' + x.id, ''));
+    add('Score', '🗣️', 'SINNHAFT – Übergabe', 'Übergabe in der Klinik Schritt für Schritt', '#/einsatz-scores/sinnhaft', 'uebergabe klinik');
+    (ET.ALGOS || []).forEach(a => add(a.gruppe === 'Reanimation' ? 'Reanimation' : 'Leitsymptom (BPR)', a.gruppe === 'Reanimation' ? '💓' : '🩺', a.name, a.kurz || '', '#/' + (a.gruppe === 'Reanimation' ? 'reanimation' : 'leitsymptome') + '/zeige/' + a.id, [a.def, flat(a.zeichen)].join(' ')));
+    const GR = window.ET_INVASIV_GROUPS || [];
+    (window.ET_INVASIV || []).forEach(v => add('Invasive Maßnahme', '💉', v.name, 'SAA S. ' + v.s + ' · ' + ((GR.find(g => g.id === v.gruppe) || {}).name || ''), '#/invasiv/' + v.id, flat(v.ind)));
+    return out;
+  }
+  function searchHits(IDX, q) {
+    const words = fold(q).split(/\s+/).filter(Boolean); if (!words.length) return [];
+    return IDX.filter(e => words.every(w => e.t.includes(w)))
+      // Gleichstand: wie oft die Suchwörter im Inhalt vorkommen (zentrale Treffer zuerst, z.B. „Krampf“ → Midazolam vor Ibuprofen), dann A–Z
+      .map(e => ({ e, r: e.n.startsWith(words[0]) ? 3 : words.every(w => e.n.includes(w)) ? 2 : 1, k: words.reduce((s, w) => s + e.t.split(w).length - 1, 0) }))
+      .sort((a, b) => b.r - a.r || b.k - a.k || a.e.name.localeCompare(b.e.name, 'de')).map(x => x.e);
+  }
+  route(/^\/einsatz-ordner$/, () => {
+    // Tab „Einsatz“: Sofort-Suche oben, darunter die Bereiche
+    const inv = (window.ET_INVASIV || []).length, IDX = searchIndex(), MAX = 12;
+    app().innerHTML = `<div class="pagehead"><h1>Einsatz</h1><p>Schnell nachschlagen nach SAA/BPR 2025: Dosis, Scores, Algorithmen und invasive Maßnahmen.</p></div>
+      <div class="esearch"><input class="search" id="eq" type="search" enterkeyhint="go" autocomplete="off" placeholder="Suchen: Medikament, Score, Leitsymptom, Maßnahme …" aria-label="Im Einsatz-Tab suchen" aria-controls="ehits"></div>
+      <div id="ehits" aria-live="polite"></div>
+      <div id="ehub">
+      ${ET.hubGroup('Medikamente & Scores', [
+        ['#/einsatz', '💊', 'Medikamente & Dosisrechner', `${DRUGS.length} Medikamente nach Indikation (BPR), Dosis für Alter und Gewicht`],
+        ['#/einsatz-scores', '🧮', 'Scores & Schemata', 'Schnellrechner: GCS, BE-FAST, NEXUS, qSOFA, NEWS2, Schockindex, Wells, sPESI, APGAR']
+      ])}
+      ${ET.hubGroup('Algorithmen', [
+        ['#/reanimation', '💓', 'Reanimation', 'ALS, PLS, Neugeborene, Post-ROSC'],
+        ['#/leitsymptome', '🩺', 'Leitsymptome (BPR)', 'Dyspnoe, Brustschmerz, Synkope, Blutung, Schock, Neuro …']
+      ])}
+      ${ET.hubGroup('Maßnahmen', [
+        ['#/invasiv', '💉', 'Invasive Maßnahmen', `${inv} SAA: Zugänge, Atemweg, Blutung, Elektrotherapie`]
+      ])}</div>`;
+    const inp = $('#eq');
+    let hits = [];
+    const draw = () => {
+      const q = inp.value.trim();
+      $('#ehub').hidden = !!q;
+      hits = q ? searchHits(IDX, q) : [];
+      $('#ehits').innerHTML = !q ? '' : hits.length
+        ? ET.hubRows(hits.slice(0, MAX).map(e => [e.href, e.icon, e.name, e.type + (e.sub ? ' · ' + e.sub : '')])) + (hits.length > MAX ? `<p class="note">${hits.length - MAX} weitere Treffer – genauer suchen.</p>` : '')
+        : `<p class="empty">Nichts gefunden zu „${esc(q)}“. Andere Schreibweise oder einen Wirkstoff / ein Symptom versuchen.</p>`;
+    };
+    inp.oninput = draw;
+    inp.onkeydown = (e) => {
+      if (e.key === 'Enter' && hits[0]) { e.preventDefault(); location.hash = hits[0].href; }
+      else if (e.key === 'Escape') { inp.value = ''; draw(); }
+    };
+    // Tastatur nur mit Maus/Trackpad sofort im Feld (auf dem Handy keine aufspringende Tastatur)
+    if (window.matchMedia && matchMedia('(pointer: fine)').matches) inp.focus({ preventScroll: true });
+  });
+
+  Object.assign(ET, { einsatzSearch: { searchIndex, searchHits }, comboHTML, einsatzLink, einsatzPatient: patient, doseQuiz, EINSATZ_FOLDERS: FOLDERS, EINSATZ_AREAS: AREAS });
+})(window.ET);

@@ -1,0 +1,128 @@
+/* EinsatzTrainer – Wissenslücke: Karten aus Fehlern, geplant mit FSRS (js/srs.js, Fahrplan Schritt 24)
+ * Karten entstehen automatisch aus Fehlern: Fälle, Megacode, EKG-Trainer, Quiz, Prüfungssimulation.
+ * Ein Fehler = Karte wird angelegt und sofort mit „Nochmal“ bewertet (Lernphase, zählt nicht als neue Karte);
+ * ein erneuter Fehler bei derselben Karte = wieder „Nochmal“. Inhalt in P.gaps[key], Planung in P.srs['gap:' + key].
+ * „Nicht gewusst“ bei normalen Karteikarten macht KEINE Kopie mehr – die Karte selbst kommt wieder.
+ */
+window.ET = window.ET || {};
+(function (ET) {
+  'use strict';
+  const { $, $$, esc, shuffle, app, EKG, P, save, store, SET, route, render } = ET;
+  const S = ET.SRS;
+  P.gaps = P.gaps || {}; P.lern = P.lern || {};
+  const DAY = 864e5;
+  const gid = (key) => 'gap:' + key;
+  const isGap = (x) => x.deck === 'luecke';
+  // Wissenslücke-Karten beim FSRS-Register anmelden (nie „neu“, jede Karte ihre eigene Gruppe)
+  const gapSync = () => Object.keys(P.gaps).forEach(k => S.register('luecke', [{ id: gid(k), grp: gid(k), noNew: true }]));
+  gapSync();
+
+  const stOf = (key) => P.srs[gid(key)];
+  const gapList = () => Object.entries(P.gaps).map(([key, g]) => ({ key, ...g, s: stOf(key) }));
+  const isLearned = (g) => g.s && g.s.c.state === S.F.State.Review;
+  // jetzt fällig (Lern- und Wiederholungskarten)
+  const gapDue = () => { const q = S.queue(isGap); return q.learn.concat(q.review).map(id => ({ key: id.slice(4), ...P.gaps[id.slice(4)] })); };
+  function updateGapBadge() {
+    const n = gapDue().length;
+    $$('[data-gapbadge]').forEach(b => { b.textContent = n > 99 ? '99+' : n; b.hidden = !n; });
+  }
+  function gapAdd(key, card) {
+    const g = P.gaps[key], now = Date.now();
+    P.gaps[key] = { ...(g || {}), ...card, n: ((g && g.n) || 0) + 1, added: (g && g.added) || now };
+    S.register('luecke', [{ id: gid(key), grp: gid(key), noNew: true }]);
+    S.fail(gid(key), {}, now);   // speichert auch
+    updateGapBadge();
+  }
+  function gapRemove(key) { delete P.gaps[key]; S.forget(gid(key)); S.unregister(gid(key)); }
+
+  // Vorderseite einer Lückenkarte (EKG-Karten zeigen den Streifen)
+  const gapFront = (g) => (g.ekg ? `<div class="strip zoomable" tabindex="0">${EKG.stripSVG(g.ekg)}</div>` : g.twelve ? `<div class="strip zoomable tw" tabindex="0">${EKG.twelveSVG(g.twelve)}</div>` : '') + `<h2 class="${String(g.front).length > 40 ? 'long' : ''}">${esc(g.front)}</h2>`;
+  // Quiz-Modus: Karten aus Quiz/Prüfungssimulation und EKG-Trainer werden wieder als Frage mit Antworten gestellt
+  // (Quiz: eine oder mehrere richtig, EKG: eine richtig). Die App bewertet selbst: falsch = „Nochmal“, richtig = Schwer/Gut/Einfach.
+  const gapQuizOn = () => SET.gapQuiz !== false;
+  const isQuizGap = (key) => /^(q|fq|sk|ekg:[rks]):/.test(key);
+  function gapQuestion(key) {
+    // Fachwissen-Quiz (js/fallquiz.js) und Skill-Trainer (js/skills.js): die Frage steht in der Karte selbst
+    const fq = /^(fq|sk):/.test(key) && (P.gaps[key] || {}).mc;
+    if (fq) { const ord = shuffle([0, 1, 2, 3]); return { multi: true, q: fq.q, o: ord.map(i => fq.o[i]), k: ord.map((i, j) => fq.k.includes(i) ? j : -1).filter(j => j >= 0), e: fq.e ? `<p>${esc(fq.e)}</p>` : '' }; }
+    let m = /^q:(.+)$/.exec(key);
+    if (m) {
+      const x = (ET.QUIZ || []).find(q => q.id === m[1]); if (!x) return null;
+      const g = x.gen ? x.gen() : { o: x.o, k: x.k }, ord = shuffle(g.o.map((_, i) => i));
+      return { id: x.id, multi: true, q: x.q, o: ord.map(i => g.o[i]), k: ord.map((i, j) => g.k.includes(i) ? j : -1).filter(j => j >= 0), e: x.e ? `<p>${esc(x.e)}</p>` : '' };
+    }
+    m = /^ekg:([rks]):(.+)$/.exec(key); if (!m) return null;
+    const [, t, k] = m, R = EKG.RHYTHMS;
+    if (t === 'k') return EKG.INFO[k] ? { q: 'Ist dieser Rhythmus schockbar?', ekg: k, o: ['Schockbar', 'Nicht schockbar'], k: [EKG.INFO[k].shock ? 0 : 1] } : null;
+    if (t === 'r') {
+      const keys = Object.keys(EKG.INFO).filter(x => x !== 'stemi' && R[x]); if (!keys.includes(k)) return null;
+      const grp = ((EKG.GROUPS || []).find(g => g[1].includes(k)) || ['', []])[1].filter(x => x !== k && keys.includes(x));
+      const near = shuffle(grp).slice(0, 2), rest = shuffle(keys.filter(x => x !== k && !near.includes(x))).slice(0, 3 - near.length);
+      const ks = shuffle([k, ...near, ...rest]);
+      return { q: 'Welcher Rhythmus ist das?', ekg: k, o: ks.map(x => R[x].name), k: [ks.indexOf(k)] };
+    }
+    if (!EKG.INFARCT[k]) return null;
+    const ks = shuffle(Object.keys(EKG.INFARCT));
+    return { q: 'Welcher Infarkt ist das?', twelve: k, o: ks.map(x => EKG.INFARCT[x].name), k: [ks.indexOf(k)] };
+  }
+  // Quizfrage als „custom“-Karte für die Lernansicht (js/karten.js): make() → { html, bind(root), check() → { ok, html } }
+  const quizCustom = (key, g) => ({
+    make: () => {
+      const x = gapQuestion(key); if (!x) return null;
+      const sel = new Set(), pic = x.ekg ? `<div class="strip zoomable" tabindex="0">${EKG.stripSVG(x.ekg)}</div>` : x.twelve ? `<div class="strip zoomable tw" tabindex="0">${EKG.twelveSVG(x.twelve)}</div>` : '';
+      return {
+        html: `${pic}<h2 class="qq">${esc(x.q)}</h2>${x.multi ? '<p class="note">Eine oder mehrere Antworten sind richtig.</p>' : '<p class="note">Eine Antwort ist richtig.</p>'}
+          <div class="mc">${x.o.map((o, j) => `<button type="button" class="mco" data-j="${j}" aria-pressed="false"><span class="box"></span><span>${esc(o)}</span></button>`).join('')}</div>`,
+        bind: (root) => $$('.mco', root).forEach(b => b.onclick = () => {
+          if (b.disabled) return; const j = +b.dataset.j;
+          if (!x.multi) { sel.clear(); $$('.mco', root).forEach(o => { o.classList.remove('on'); o.setAttribute('aria-pressed', 'false'); }); }
+          sel.has(j) ? sel.delete(j) : sel.add(j); b.classList.toggle('on', sel.has(j)); b.setAttribute('aria-pressed', sel.has(j));
+        }),
+        check: () => {
+          const ok = x.k.length === sel.size && x.k.every(j => sel.has(j));
+          if (x.id && ET.record) ET.record(x.id, ok);
+          $$('#card .mco').forEach(b => { const j = +b.dataset.j, c = x.k.includes(j), s = sel.has(j); b.disabled = true; b.classList.add(c && s ? 'right' : c ? 'missed' : s ? 'wrong' : 'neutral'); });
+          const sol = `<ul>${x.k.map(j => `<li>${esc(x.o[j])}</li>`).join('')}</ul>`;
+          return { ok, html: `${ok ? '' : sol}${x.multi ? x.e : (g.back || '')}<p class="note">Quelle des Fehlers: ${esc(g.src || '')}${g.n > 1 ? ` · ${g.n}× falsch` : ''}</p>` };
+        }
+      };
+    }
+  });
+  // Karte für die Lernansicht (js/karten.js fragt hier nach, wenn die id mit „gap:“ beginnt)
+  function gapView(id) {
+    const key = id.slice(4), g = P.gaps[key]; if (!g) return null;
+    const base = { id, deck: 'luecke', grp: id, eyebrow: g.top || g.src || 'Wissenslücke' };
+    // Fehler aus Fall, Fachwissen-Quiz oder Übergabe → „Alle Infos“ zum Krankheitsbild des Falls (Fahrplan 27)
+    const fm = /^(?:f|fq|fw|ue):([\w-]+)/.exec(key), kb = fm && ET.kbForCase && ET.kbForCase(fm[1]);
+    if (kb) base.details = () => ET.kbFacts(kb);
+    if (gapQuizOn() && isQuizGap(key) && gapQuestion(key)) return { ...base, custom: quizCustom(key, g) };
+    return { ...base, front: gapFront(g), back: (g.back || '') + `<p class="note">Quelle des Fehlers: ${esc(g.src || '')}${g.n > 1 ? ` · ${g.n}× falsch` : ''}</p>` };
+  }
+  // „fällig in 3 Tagen“ / „jetzt fällig“
+  const relDue = (t) => { const ms = t - Date.now(); if (ms <= 0) return 'jetzt fällig'; return 'fällig in ' + S.fmtIvl(ms).replace(/ Tage$/, ' Tagen').replace(/ Tag$/, ' Tag'); };
+  const statusOf = (g) => !g.s ? 'neu' : isLearned(g) ? `gelernt · ${relDue(g.s.c.due)}` : relDue(g.s.c.due);
+
+  route(/^\/luecken$/, () => {
+    const all = gapList().sort((a, b) => ((a.s && a.s.c.due) || 0) - ((b.s && b.s.c.due) || 0));
+    const bySrc = {}; all.forEach(g => { const s = (g.src || 'Sonstiges').split(':')[0]; (bySrc[s] = bySrc[s] || []).push(g); });
+    // Schwierige Karten: alle Karten der App (nicht nur Wissenslücke), mind. 2× vergessen
+    const hard = Object.keys(P.srs).filter(id => (P.srs[id].c.lapses || 0) >= 2 && S.info(id)).sort((a, b) => P.srs[b].c.lapses - P.srs[a].c.lapses);
+    const label = (id) => ET.cardLabel ? ET.cardLabel(id) : id;
+    const deckName = (id) => { const x = S.info(id), d = (ET.DECK_NAMES || []).find(n => n[0] === x.deck); return d ? d[2] : x.deck; };
+    app().innerHTML = `<div class="pagehead"><h1>Wissenslücke</h1><p>Hier sammelt die App automatisch alles, was du falsch gemacht hast: Fehler und verpasste Punkte in Fällen und im Megacode, falsche Antworten im EKG-Trainer, im Quiz und in der Prüfungssimulation. Jeder Fehler startet als „Nochmal“ und kommt nach dem FSRS-Plan wieder – zusammen mit allen anderen Karten unter <a href="#/karten">Karten wiederholen</a>.</p></div>
+      ${ET.srsPanel ? ET.srsPanel(isGap, '#/luecken/lernen') : ''}
+      <section class="panel"><label class="field"><input type="checkbox" id="gapquiz" ${gapQuizOn() ? 'checked' : ''}> Fehler aus Quiz und EKG-Trainer als Quiz abfragen (Antworten auswählen, die App bewertet). Aus: alles als Karteikarte.</label></section>
+      <details class="panel" id="hardp"><summary><b>Schwierige Karten (${hard.length})</b><span class="note"> · alle Karten, die du mindestens 2× vergessen hast</span></summary>
+        ${hard.length ? `<ul class="gapl">${hard.map(id => `<li><span>${esc(label(id))}<span class="why">${esc(deckName(id))} · ${P.srs[id].c.lapses}× vergessen · ${relDue(P.srs[id].c.due)}</span></span></li>`).join('')}</ul>` : '<p class="empty">Noch keine – hier landen Karten, die du mindestens zweimal mit „Nochmal“ bewertet hast.</p>'}</details>
+      <div id="gaplist">${Object.keys(bySrc).length ? Object.entries(bySrc).map(([s, list]) => `<section class="panel"><h3>${esc(s)} <small>${list.length}</small></h3><ul class="gapl">${list.map(g => `<li><span>${esc(g.front)}<span class="why">${isQuizGap(g.key) ? 'Quiz · ' : ''}${esc(g.src || '')} · ${statusOf(g)}${g.n > 1 ? ` · ${g.n}× falsch` : ''}</span></span><button class="linkbtn" data-del="${esc(g.key)}" aria-label="Karte löschen">löschen</button></li>`).join('')}</ul></section>`).join('')
+        : '<p class="empty">Noch keine Wissenslücken. Spiele Fälle oder mache ein Quiz im Tab „Lernen“ – Fehler landen automatisch hier.</p>'}</div>
+      ${all.length ? '<div class="row"><button class="btn ghost sm" id="gapclear">Alle Lückenkarten löschen</button></div>' : ''}`;
+    $('#gapquiz').onchange = (e) => { SET.gapQuiz = e.target.checked; store.set('et-settings', SET); };
+    $$('[data-del]').forEach(b => b.onclick = () => { gapRemove(b.dataset.del); save(); updateGapBadge(); render(); });
+    if ($('#gapclear')) $('#gapclear').onclick = () => { if (confirm('Wirklich alle Lückenkarten löschen?')) { Object.keys(P.gaps).forEach(gapRemove); save(); updateGapBadge(); render(); } };
+  });
+  // Lernen: fällige Wissenslücke-Karten (gemeinsame Lernansicht aus js/karten.js)
+  route(/^\/luecken\/(lernen|alle)$/, () => ET.study({ filter: isGap, title: 'Wissenslücke', backHref: '#/luecken', backLabel: 'Wissenslücke' }));
+
+  Object.assign(ET, { DAY, gid, gapSync, gapList, gapDue, updateGapBadge, gapAdd, gapRemove, gapFront, gapView, relDue, gapQuestion, isQuizGap });
+})(window.ET);

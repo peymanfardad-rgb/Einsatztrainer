@@ -1,0 +1,76 @@
+/* EinsatzTrainer – Startseite */
+window.ET = window.ET || {};
+(function (ET) {
+  'use strict';
+  const { $, esc, app, CASES, P, route, gapDue, L, mastery, caseSub, CPR_SCEN, render } = ET;
+  const DAY0 = () => { const d = new Date(); d.setHours(0, 0, 0, 0); return d.getTime(); };
+
+  // ---------- Heute empfohlen: aus Lernstand, Wissenslücke und Fällen ----------
+  function recommendations() {
+    const recs = [];
+    // Karteikarten (FSRS): fällige zuerst, dann neue bis zum Tageslimit – Wissenslücke ist dabei
+    const q = ET.SRS.queue(null), due = q.learn.length + q.review.length, gd = gapDue().length;
+    if (due || q.fresh.length) recs.push({ i: '🃏', t: due ? `${due} ${due === 1 ? 'Karte' : 'Karten'} fällig${q.fresh.length ? ` · ${q.fresh.length} neu` : ''}` : `${q.fresh.length} neue Karten für heute`, d: gd ? `Davon ${gd} aus der Wissenslücke – Fehler wiederholen, solange sie frisch sind.` : 'Karten wiederholen: fällige zuerst, dann neue.', h: '#/karten/lernen' });
+    const tfs = L.felder.map(f => { const m = mastery(f.id); return { f, p: m.n ? m.k / m.n : 0 }; }).sort((a, b) => a.p - b.p);
+    const weak = tfs[0];
+    if (weak) recs.push({ i: '🎓', t: `Quiz: Themenfeld ${weak.f.n} – ${weak.f.name}`, d: `Dein schwächstes Themenfeld (${Math.round(weak.p * 100)} % sicher). 10 Fragen.`, h: `#/lernen/quiz/${weak.f.id}/10` });
+    const subsOf = new Set(weak ? weak.f.subs.map(x => x[0]) : []);
+    const unplayed = CASES.filter(c => P.best[c.id] == null);
+    const c = unplayed.find(x => subsOf.has(caseSub(x))) || unplayed.sort((a, b) => a.level - b.level)[0]
+      || CASES.filter(x => P.best[x.id] < 85).sort((a, b) => P.best[a.id] - P.best[b.id])[0];
+    if (c) recs.push({ i: '🚑', t: `Fall: ${c.title}`, d: P.best[c.id] == null ? `Noch nicht gespielt · ${c.cat}` : `Bestwert ${P.best[c.id]} % – nochmal versuchen`, h: `#/fall/${c.id}` });
+    if (P.ekg.rhythm == null || P.ekg.rhythm < 8) recs.push({ i: '💓', t: 'EKG: Rhythmus erkennen', d: P.ekg.rhythm == null ? '34 Rhythmen – noch keine Runde gespielt.' : `Bestwert ${P.ekg.rhythm}/10 – Ziel 8.`, h: '#/ekg/rhythm' });
+    else if (P.ekg.shock == null || P.ekg.shock < 9) recs.push({ i: '⚡', t: 'EKG: Schockbar oder nicht?', d: 'Inklusive feinem Kammerflimmern und Torsade.', h: '#/ekg/shock' });
+    const cpr = CPR_SCEN.find(x => P.cpr[x.id] == null) || CPR_SCEN.find(x => P.cpr[x.id] < 85);
+    if (cpr) recs.push({ i: '❤️', t: `Megacode: ${cpr.title}`, d: P.cpr[cpr.id] == null ? 'Noch nicht gespielt.' : `Bestwert ${P.cpr[cpr.id]} %.`, h: `#/reanimation/megacode/${cpr.id}` });
+    const lastExam = (P.exams || []).slice(-1)[0];
+    if (P.runs.length >= 5 && (!lastExam || Date.now() - lastExam.at > 7 * 864e5)) recs.push({ i: '📝', t: 'Prüfungssimulation', d: lastExam ? 'Letzte Simulation ist über eine Woche her.' : 'Fall, 30 Fragen und Megacode – wie im Examen.', h: '#/pruefung' });
+    return recs.slice(0, 4);
+  }
+  function todayHTML() {
+    const t0 = DAY0();
+    const runs = P.runs.filter(r => r.at >= t0).length, cpr = (P.cprRuns || []).filter(r => r.at >= t0).length;
+    const ans = Object.values(P.lern || {}).filter(x => x.last >= t0).length;
+    // fällige Karten stehen unten in „Wiederholen“; frische Fehler aus der Wissenslücke bleiben als Empfehlung (max. 3 Karten)
+    const gd = gapDue().length;
+    const recs = [...(gd ? [{ i: '🧩', t: `${gd} Fehler aus der Wissenslücke`, d: 'Wiederholen, solange sie frisch sind.', h: '#/luecken/lernen' }] : []),
+      ...recommendations().filter(r => r.h !== '#/karten/lernen')].slice(0, 3);
+    return `<section class="panel today"><h2>Heute empfohlen</h2>
+      <p class="note">Heute erledigt: ${runs} ${runs === 1 ? 'Einsatz' : 'Einsätze'} · ${cpr} Megacode · ${ans} Fragen / Karten</p>
+      ${recs.length ? `<div class="recs">${recs.map(r => `<a class="rec" href="${r.h}"><span class="ri">${r.i}</span><span><b>${esc(r.t)}</b><span class="why">${esc(r.d)}</span></span></a>`).join('')}</div>` : '<p class="note">Für heute ist alles erledigt.</p>'}</section>`;
+  }
+  // „Wiederholen“: Wissenslücke zuerst, dann fällige Karten, dann alle Decks als kompakte Liste
+  function reviewHTML() {
+    const S = ET.SRS, s = S.summary(null), n = S.queue(null).all.length, gd = gapDue().length, gn = (ET.gapList ? ET.gapList() : []).length;
+    const decks = (ET.DECK_NAMES || []).filter(([k]) => k !== 'luecke');
+    return `<section class="panel wdh"><h2>Wiederholen</h2>
+      ${ET.hubRows([
+        ['#/luecken', '🧩', 'Wissenslücke', gn ? `${gd} fällig · ${gn} Fehler gespeichert` : 'Noch keine Fehler – Falsches landet automatisch hier', 'gap', 'hl'],
+        ['#/karten/lernen', '🃏', n ? `Karten lernen (${n})` : 'Karten lernen', `${s.due} fällig · ${s.fresh} neu · ${s.learned}/${s.total} gelernt`, 'srs']
+      ])}
+      <details class="decks"><summary>Alle Decks (${decks.length})</summary>
+        <ul class="checks srsdecks">${decks.map(([k, ic, name]) => { const f = (x) => x.deck === k, d = S.summary(f), q = S.queue(f).all.length;
+          return `<li class="${q ? 'part' : 'ok'}"><span class="ic" aria-hidden="true">${ic}</span><span><a href="#/karten/lernen/${k}">${esc(name)}</a><span class="why">${d.due} fällig · ${d.fresh} neu · ${d.learned}/${d.total} gelernt</span></span><span class="pts">${q || '✓'}</span></li>`; }).join('')}</ul>
+        <p class="note"><a href="#/karten">Karten-Übersicht und schwierige Karten →</a></p></details></section>`;
+  }
+  // ======================= Tab „Heute“ (Startseite, Schritt 29) =======================
+  // Reihenfolge: Schnellaktionen · Heute empfohlen (max. 3) · Wiederholen. Level/XP, Sicherung (Warnpunkt) und Installieren: Profil-Chip oben.
+  route(/^\/$/, () => {
+    const lastRun = P.runs[P.runs.length - 1];
+    const lastCase = lastRun && CASES.find(c => c.id === lastRun.id);
+    // laufender Fall (gespeichert, js/faelle.js) → „Fall fortsetzen“ zuerst; sonst „Letzter Fall“ (nochmal spielen)
+    const sv = ET.savedCase && ET.savedCase();
+    const resume = sv ? `<a class="btn primary big" href="${sv.href}" id="resumeCase" title="Dort weitermachen, wo du aufgehört hast">▶ Fall fortsetzen: ${esc(sv.title)} · Minute ${sv.t}</a>` : '';
+    app().innerHTML = `<div class="pagehead"><h1>Heute</h1></div>
+    <div class="row qact">${resume}<a class="btn ${sv ? '' : 'primary '}big" href="#/fall/zufall" id="heroDice" title="Zufälliger Fall ohne Titel und Diagnose – wie eine echte Alarmierung">🎲 Zufallsfall</a>${!sv && lastCase ? `<a class="btn big" href="#/fall/${lastCase.id}" id="lastCase" title="Den zuletzt gespielten Fall noch einmal spielen">↺ Letzter Fall: ${esc(lastCase.title)}</a>` : ''}</div>
+    ${P.fsrsNotice ? `<section class="panel backupbar" id="fsrsNote"><span>🃏 <b>Karteikarten neu: Planung wie bei Anki (FSRS).</b> Nach „Antwort zeigen“ bewertest du mit Nochmal / Schwer / Gut / Einfach. Der alte Kartenstand wurde gesichert (Profil → Einstellungen), die Karten beginnen neu – dein Level bleibt.</span>
+      <span class="row"><a class="btn primary sm" href="#/karten">Karten ansehen</a><button class="btn ghost sm" id="fsrsOk">OK</button></span></section>` : ''}
+    ${todayHTML()}
+    ${reviewHTML()}
+`;
+    if ($('#heroDice')) $('#heroDice').onclick = () => { if (ET.fcNewBlind) ET.fcNewBlind(); };   // immer ein neuer Zufallsfall
+    if ($('#fsrsOk')) $('#fsrsOk').onclick = () => { delete P.fsrsNotice; ET.save(); render(); };
+  });
+
+  Object.assign(ET, { recommendations });
+})(window.ET);

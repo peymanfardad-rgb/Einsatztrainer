@@ -1,0 +1,119 @@
+/* EinsatzTrainer – EKG-Trainer und Rhythmus-Lexikon */
+window.ET = window.ET || {};
+(function (ET) {
+  'use strict';
+  const { $, $$, esc, rnd, pick, shuffle, app, EKG, P, save, route, bindZoom, gapAdd } = ET;
+  // ======================= EKG-Trainer =======================
+  const MODES = {
+    rhythm: { t: 'Rhythmus erkennen', d: `Welcher Rhythmus ist das? ${Object.keys(EKG.INFO).length - 1} Rhythmen, 10 Streifen pro Runde.` },
+    shock: { t: 'Schockbar oder nicht?', d: 'Entscheide wie am Defi – auch feines Kammerflimmern, Torsade, P-Wellen-Asystolie und Schrittmacher.' },
+    stemi: { t: 'STEMI lokalisieren', d: 'Wo liegt der Infarkt im 12-Kanal-EKG? Mit Hinterwand posterior und Perikarditis als Differenzialdiagnose.' },
+    lex: { t: 'Lexikon', d: 'Alle Rhythmen nach Gruppen, 12-Kanal-Bilder, systematische Befundung und EKG-Diagnosen.' }
+  };
+  const ROUND = 10;
+  let Q = null;
+  route(/^\/ekg$/, () => {
+    app().innerHTML = `<div class="pagehead"><h1>EKG-Trainer</h1><p>Die Streifen werden jedes Mal neu erzeugt, du lernst die Kriterien und nicht die Bilder auswendig.</p></div>
+    <div class="cards">${Object.entries(MODES).map(([k, m]) => `<a class="case" href="#/ekg/${k}"><h3>${m.t}</h3><p>${m.d}</p><div class="case-bot">${P.ekg[k] != null ? `<span class="best ${P.ekg[k] >= 8 ? 'good' : 'warn'}">Bestwert ${P.ekg[k]}/${ROUND}</span>` : k === 'lex' ? '<span class="best none">Nachschlagen</span>' : '<span class="best none">Noch nicht gespielt</span>'}<span class="go">Öffnen</span></div></a>`).join('')}</div>
+    <section class="panel"><h3>Beispiel: Sinusrhythmus</h3><div class="strip">${EKG.stripSVG('sinus')}</div></section>`;
+  });
+  route(/^\/ekg\/lex$/, () => {
+    const R = EKG.RHYTHMS, I = EKG.INFO;
+    app().innerHTML = `<div class="pagehead"><a class="btn ghost sm" href="#/ekg">← EKG-Trainer</a><h1>Rhythmus-Lexikon</h1></div>
+    <nav class="chips lexnav">${(EKG.GROUPS || []).map((g, i) => `<button type="button" class="chip" data-lx="lx${i}">${esc(g[0])}</button>`).join('')}<button type="button" class="chip" data-lx="lx12">12-Kanal</button><button type="button" class="chip" data-lx="lxbef">Befundung</button><button type="button" class="chip" data-lx="lxdx">EKG-Diagnosen</button></nav>
+    ${(EKG.GROUPS || []).map((g, i) => `<h2 class="lexh" id="lx${i}">${esc(g[0])}</h2><div class="lex">${g[1].filter(k => I[k] && k !== 'stemi').map(k => `<section class="panel"><h3>${esc(R[k].name)} ${I[k].shock ? '<span class="tag bad">schockbar</span>' : ''}</h3><div class="strip zoomable" tabindex="0">${EKG.stripSVG(k)}</div>${crit(k)}</section>`).join('')}</div>`).join('')}
+    <h2 class="lexh" id="lx12">12-Kanal-EKG: Infarkte und Differenzialdiagnose</h2>
+    <div class="lex">
+    ${Object.entries(EKG.INFARCT).filter(([k]) => k !== 'normal').map(([k, v]) => `<section class="panel"><h3>${k === 'perikard' ? '' : 'STEMI: '}${esc(v.name)}</h3><div class="strip zoomable" tabindex="0">${EKG.twelveSVG(k)}</div><p class="note">${esc(stemiText(k))}</p></section>`).join('')}</div>
+    <h2 class="lexh" id="lxbef">EKG systematisch befunden</h2>
+    <section class="panel"><ol class="teach">${EKG_BEFUND.map(x => `<li>${esc(x)}</li>`).join('')}</ol><p class="note">Nach „Die 50 wichtigsten Fälle EKG“ (Checkliste für die EKG-Auswertung). Normwerte: PQ 0,12–0,20 s, QRS &lt; 0,12 s, HF 60–100/min.</p></section>
+    <h2 class="lexh" id="lxdx">EKG-Diagnosen aus dem 12-Kanal-EKG</h2>
+    <div class="lex">${EKG_DX.map(([t, c, m]) => `<section class="panel"><h3>${esc(t)}</h3><dl class="facts"><dt>Kriterien</dt><dd>${esc(c)}</dd><dt>Merke</dt><dd class="hl">${esc(m)}</dd></dl></section>`).join('')}</div>
+    <p class="note">Quelle der Kriterien: „Die 50 wichtigsten Fälle EKG“ (Elsevier) und SAA/BPR 2025. Die Streifen werden von der App erzeugt (Schemabilder, keine Originalaufnahmen).</p>`;
+    bindZoom(app());
+    $$('[data-lx]').forEach(b => b.onclick = () => { const el = document.getElementById(b.dataset.lx); if (el) el.scrollIntoView({ behavior: 'smooth' }); });
+  });
+  const crit = (k) => { const i = EKG.INFO[k]; return `<dl class="facts"><dt>Frequenz</dt><dd>${esc(i.f)}</dd><dt>Rhythmus</dt><dd>${esc(i.r)}</dd><dt>P-Wellen</dt><dd>${esc(i.p)}</dd><dt>PQ</dt><dd>${esc(i.pq)}</dd><dt>QRS</dt><dd>${esc(i.qrs)}</dd><dt>Merke</dt><dd class="hl">${esc(i.merke)}</dd></dl>`; };
+  const EKG_BEFUND = [
+    'Rhythmus: Sinusrhythmus? Vor jedem QRS eine P-Welle, nach jeder P-Welle ein QRS? RR-Abstände regelmäßig?',
+    'Frequenz: 300 / Anzahl der großen Kästchen zwischen zwei R-Zacken (bei 25 mm/s). Normal 60–100/min.',
+    'Lagetyp: größtes R in I → Linkstyp, in II → Indifferenztyp, in III → Rechtstyp. QRS in II negativ → überdrehter Linkstyp, aVR positiv → überdrehter Rechtstyp.',
+    'Zeiten: PQ 0,12–0,20 s, QRS < 0,12 s, QT frequenzabhängig (Normbereich 90–110 % des Sollwerts).',
+    'Erregungsausbreitung: R-Progression in V1–V6, R/S-Umschlag meist V3/V4, pathologische Q-Zacken?',
+    'Erregungsrückbildung: ST-Hebungen / -Senkungen, T-Negativierungen, U-Wellen.',
+    'Befund immer mit Klinik und Vor-EKG vergleichen. Nie nur dem EKG-Computer vertrauen.'
+  ];
+  const EKG_DX = [
+    ['AV-Block I°', 'PQ-Zeit > 0,20 s, jede P-Welle wird übergeleitet.', 'Meist AV-Knoten. Ursachen: Vagotonie (Sportler), Medikamente (Betablocker, Digitalis), Ischämie.'],
+    ['AV-Block II° Mobitz (2:1)', 'Konstante PQ-Zeit, jede 2. P-Welle ohne QRS.', 'Gefahr des Übergangs in AV-Block III°. Atropin oft unwirksam: Pacing-Bereitschaft.'],
+    ['AV-Block III°', 'P-Wellen und QRS ohne Beziehung, Ersatzrhythmus (oft breit, 20–40/min).', 'Adams-Stokes-Anfälle möglich. Bei Hinterwandinfarkt häufig (RCA versorgt AV-Knoten).'],
+    ['Linksanteriorer Hemiblock', 'Überdrehter Linkstyp, QRS nicht oder kaum verbreitert.', 'Häufig bei KHK oder Hypertonie. Allein meist ohne Akutbedeutung.'],
+    ['Rechtsschenkelblock', 'QRS ≥ 0,12 s, rSR′ („M-Form“) in V1, breites S in I und V6.', 'Inkomplett bei QRS 0,10–0,12 s. Neu bei Dyspnoe: an Lungenembolie denken.'],
+    ['Linksschenkelblock', 'QRS ≥ 0,12 s, breites, plumpes R in I, aVL, V5, V6, tiefes S in V1.', 'Neuer LSB mit Ischämiesymptomatik: wie STEMI behandeln. ST-Strecke im LSB kaum beurteilbar.'],
+    ['Linksventrikuläre Hypertrophie', 'Sokolow-Lyon-Index: S in V1 + R in V5/V6 > 3,5 mV, oft ST-Senkung in V5/V6.', 'Wenig sensitiv. Ursachen: arterielle Hypertonie, Aortenstenose.'],
+    ['Rechtsherzbelastung (z.B. LAE)', 'SI/QIII-Typ, (in)kompletter RSB, T-Negativierungen V1–V3, Sinustachykardie.', 'Wenig spezifisch: Fehlen schließt eine Lungenembolie nicht aus.'],
+    ['Hyperkaliämie', 'Hohe, spitze T-Wellen, später P-Verlust, QRS-Verbreiterung, Sinuswellenmuster.', 'Lebensgefahr: Bradykardie, Kammerflimmern, Asystolie. Dialysepatienten!'],
+    ['Hypokaliämie', 'Flache T-Wellen, U-Wellen, T-U-Verschmelzung, ST-Senkung.', 'Ursachen: Erbrechen, Durchfall, Diuretika. Gefahr ventrikulärer Rhythmusstörungen.'],
+    ['WPW-Syndrom', 'PQ < 0,12 s, Delta-Welle, QRS verbreitert.', 'Bei Vorhofflimmern schnelle Überleitung über die Bahn möglich → Kammerflimmern.'],
+    ['Long-QT-Syndrom', 'QT-Zeit > 110 % des frequenzabhängigen Normwerts (z.B. 600 ms bei HF 59).', 'Torsade de pointes, Synkope, plötzlicher Herztod. Auslöser: Medikamente, Elektrolyte.'],
+    ['Perikarditis', 'Konkave ST-Hebungen in fast allen Ableitungen, keine Spiegelbilder, evtl. PQ-Senkung.', 'Schmerz atem- und lageabhängig, besser im Vornüberbeugen.'],
+    ['Perikarderguss', 'Niedervoltage (Extremitäten ≤ 0,5 mV, Brustwand ≤ 0,7 mV), Tachykardie, evtl. elektrischer Alternans.', 'Tamponade: obstruktiver Schock (Beck-Trias), HITS. Perikardpunktion durch den Arzt.'],
+    ['ST-Hebungsinfarkt (STEMI)', 'ST-Hebung ≥ 0,1 mV in 2 benachbarten Ableitungen (V2–V3: ≥ 0,15–0,25 mV) mit Spiegelbild.', '12-Kanal-EKG < 10 min, PCI-Klinik voranmelden. Inferior: V3R/V4R, V1–V3-Senkung: V7–V9.'],
+    ['Digitalis-Wirkung', 'Muldenförmige ST-Senkungen, oft bei Vorhofflimmern.', 'Kein Infarktzeichen. Überdosierung: Bradykardie, AV-Blockierungen, Übelkeit, Farbsehstörungen.']
+  ];
+  const stemiText = (k) => ({
+    inferior: 'ST-Hebungen in II, III, aVF. Spiegelbild in I und aVL. Meist rechte Koronararterie (RCA). An Rechtsherzbeteiligung denken.',
+    anterior: 'ST-Hebungen in V1–V4. Meist Ramus interventricularis anterior (RIVA/LAD). Großes Infarktareal, Gefahr von Pumpversagen.',
+    lateral: 'ST-Hebungen in I, aVL, V5, V6. Meist Ramus circumflexus (RCX) oder Diagonalast.',
+    anterolateral: 'ST-Hebungen in V2–V6, I und aVL. Proximaler Verschluss der LAD möglich: sehr großes Areal.',
+    posterior: 'Nur ST-Senkungen in V1–V3 (Spiegelbild): V7–V9 ableiten! ST-Hebung ≥ 0,05 mV in V7–V9 beweist den posterioren STEMI.',
+    perikard: 'Konkave ST-Hebungen in fast allen Ableitungen, ohne spiegelbildliche Senkungen (nur aVR gesenkt), evtl. PQ-Senkung. Atem- und lageabhängiger Schmerz. Kein STEMI.'
+  }[k] || '');
+
+  route(/^\/ekg\/(rhythm|shock|stemi)$/, (mode) => { Q = { mode, n: 0, ok: 0, cur: null, answered: false }; nextQ(); });
+  function nextQ() {
+    const m = Q.mode, R = EKG.RHYTHMS;
+    if (Q.n >= ROUND) return roundEnd();
+    Q.n++; Q.answered = false;
+    if (m === 'rhythm') { const keys = Object.keys(EKG.INFO).filter(k => k !== 'stemi'); const key = pick(keys); const grp = ((EKG.GROUPS || []).find(g => g[1].includes(key)) || ['', []])[1].filter(k => k !== key && k !== 'stemi'); const near = shuffle(grp).slice(0, 2); const rest = shuffle(keys.filter(k => k !== key && !near.includes(k))).slice(0, 3 - near.length); Q.cur = { key, svg: EKG.stripSVG(key), opts: shuffle([key, ...near, ...rest]), label: k => R[k].name }; }
+    if (m === 'shock') { const keys = ['vf', 'vt', 'vffine', 'vflat', 'torsade', 'vf', 'vt', 'asys', 'pasys', 'idio', 'sinus', 'brady', 'avb3', 'afib', 'tachy', 'svt', 'bigem', 'pace', 'junct', 'bbb', 'afibslow', 'flutter']; const key = pick(keys); Q.cur = { key, svg: EKG.stripSVG(key), opts: ['ja', 'nein'], ans: EKG.INFO[key].shock ? 'ja' : 'nein', label: k => k === 'ja' ? 'Schockbar' : 'Nicht schockbar' }; }
+    if (m === 'stemi') { const keys = Object.keys(EKG.INFARCT); const key = pick(keys); Q.cur = { key, svg: EKG.twelveSVG(key, Math.round(rnd(62, 92))), opts: shuffle(keys), label: k => EKG.INFARCT[k].name, twelve: true }; }
+    drawQ();
+  }
+  function drawQ() {
+    const c = Q.cur, m = MODES[Q.mode];
+    app().innerHTML = `<div class="pagehead"><a class="btn ghost sm" href="#/ekg">← EKG-Trainer</a><h1>${m.t}</h1><p>Frage ${Q.n} von ${ROUND} · ${Q.ok} richtig</p></div>
+    <div class="qprog"><i style="width:${(Q.n - 1) / ROUND * 100}%"></i></div>
+    <section class="panel"><div class="strip zoomable ${c.twelve ? 'tw' : ''}" tabindex="0">${c.svg}</div><p class="note">Antippen zum Vergrößern.</p></section>
+    <div class="answers">${c.opts.map(o => `<button class="ans" data-o="${o}">${esc(c.label(o))}</button>`).join('')}</div>
+    <div id="fb"></div>`;
+    bindZoom(app());
+    $$('.ans').forEach(b => b.onclick = () => answer(b.dataset.o));
+  }
+  function answer(o) {
+    if (Q.answered) return; Q.answered = true;
+    const c = Q.cur, right = Q.mode === 'shock' ? c.ans : c.key, ok = o === right;
+    if (ok) Q.ok++;
+    else {
+      const RR = EKG.RHYTHMS, mt = MODES[Q.mode].t;
+      if (Q.mode === 'stemi') gapAdd('ekg:s:' + c.key, { src: 'EKG-Trainer: ' + mt, top: mt, front: 'Welcher Infarkt ist das?', twelve: c.key, back: `<p><b>${esc(EKG.INFARCT[c.key].name)}</b></p><p>${esc(stemiText(c.key) || 'Keine ST-Hebungen, keine spiegelbildlichen Senkungen.')}</p>` });
+      else if (Q.mode === 'shock') gapAdd('ekg:k:' + c.key, { src: 'EKG-Trainer: ' + mt, top: mt, front: 'Ist dieser Rhythmus schockbar?', ekg: c.key, back: `<p><b>${esc(RR[c.key].name)}: ${EKG.INFO[c.key].shock ? 'schockbar' : 'nicht schockbar'}</b></p>${crit(c.key)}` });
+      else gapAdd('ekg:r:' + c.key, { src: 'EKG-Trainer: ' + mt, top: mt, front: 'Welcher Rhythmus ist das?', ekg: c.key, back: `<p><b>${esc(RR[c.key].name)}</b></p>${crit(c.key)}` });
+    }
+    $$('.ans').forEach(b => { b.disabled = true; if (b.dataset.o === right) b.classList.add('right'); else if (b.dataset.o === o) b.classList.add('wrong'); });
+    const R = EKG.RHYTHMS;
+    const expl = Q.mode === 'stemi' ? `<p>${esc(EKG.INFARCT[c.key].name)}. ${esc(stemiText(c.key) || 'Keine ST-Hebungen, keine spiegelbildlichen Senkungen.')}</p>` : `<p><b>${esc(R[c.key].name)}</b></p>${crit(c.key)}`;
+    $('#fb').innerHTML = `<section class="panel fb ${ok ? 'ok' : 'no'}"><h3>${ok ? 'Richtig!' : 'Leider falsch.'}</h3>${expl}<button class="btn primary" id="nq">${Q.n >= ROUND ? 'Auswertung' : 'Nächste Frage'}</button></section>`;
+    $('#nq').onclick = nextQ; $('#nq').focus();
+  }
+  function roundEnd() {
+    const prev = P.ekg[Q.mode]; if (prev == null || Q.ok > prev) { P.ekg[Q.mode] = Q.ok; save(); }
+    app().innerHTML = `<div class="pagehead"><a class="btn ghost sm" href="#/ekg">← EKG-Trainer</a><h1>${MODES[Q.mode].t}: Ergebnis</h1></div>
+    <section class="panel center"><div class="score">${Q.ok}<small> / ${ROUND}</small></div><div class="meter"><i class="${Q.ok >= 8 ? 'good' : Q.ok >= 6 ? 'warn' : 'bad'}" style="width:${Q.ok * 10}%"></i></div>
+    <p>${Q.ok >= 9 ? 'Ausgezeichnet!' : Q.ok >= 7 ? 'Gut, weiter so.' : 'Schau dir die Kriterien im Lexikon nochmal an.'}</p>
+    <div class="row center"><a class="btn primary" href="#/ekg/${Q.mode}" id="again">Neue Runde</a><a class="btn" href="#/ekg/lex">Lexikon</a></div></section>`;
+    $('#again').onclick = (e) => { e.preventDefault(); Q = { mode: Q.mode, n: 0, ok: 0 }; nextQ(); };
+  }
+
+  Object.assign(ET, { MODES, ROUND, Q, crit, EKG_BEFUND, EKG_DX, stemiText, nextQ, drawQ, answer, roundEnd });
+})(window.ET);

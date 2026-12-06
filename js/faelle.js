@@ -1,0 +1,1093 @@
+/* EinsatzTrainer – Fälle: Übersicht, Fall-Engine, Scores im Fall, Übergabe und Auswertung */
+window.ET = window.ET || {};
+(function (ET) {
+  'use strict';
+  const { $, $$, esc, pad2, rnd, app, EKG, CASES, ACTIONS, GROUPS, TARGETS, ACT, LVL, store, P, save, SET, route, render, listHTML, tableHTML, hashId, bindZoom, gapAdd } = ET;
+  const DOSIS = window.ET_DOSIS;
+  // ======================= Fallübersicht =======================
+  let listCat = 'Alle';
+  // Ordner im Fälle-Tab: Kategorien (c.cat) zusammengefasst; einzelne Fälle per id umsortiert.
+  // Neue Kategorie ohne Ordner landet automatisch in „Weitere Fälle“.
+  const FOLDERS = [
+    { id: 'herz', name: 'Herz & Kreislauf', icon: '❤️', cats: ['Kardiologie', 'Gefäße'] },
+    { id: 'atmung', name: 'Atmung', icon: '🌬️', cats: ['Atmung'] },
+    { id: 'neuro', name: 'Neurologie', icon: '🧠', cats: ['Neurologie'] },
+    { id: 'stoff', name: 'Stoffwechsel', icon: '🩸', cats: ['Stoffwechsel'] },
+    { id: 'infekt', name: 'Infektion & Sepsis', icon: '🦠', cats: ['Infektion'] },
+    { id: 'tox', name: 'Toxikologie & Allergie', icon: '☠️', cats: ['Toxikologie', 'Allergie'] },
+    { id: 'abdomen', name: 'Abdomen', icon: '🩺', cats: ['Abdomen'] },
+    { id: 'gyn', name: 'Gynäkologie & Geburtshilfe', icon: '🤰', cats: ['Gynäkologie', 'Geburtshilfe'] },
+    { id: 'kind', name: 'Pädiatrie', icon: '🧸', cats: ['Pädiatrie'] },
+    { id: 'trauma', name: 'Trauma', icon: '🚑', cats: ['Trauma'] },
+    { id: 'umwelt', name: 'Thermische & Umweltnotfälle', icon: '🔥', cats: ['Umwelt'], ids: ['strom', 'verbrennung'] }
+  ];
+  const folderOf = (c) => (FOLDERS.find(f => (f.ids || []).includes(c.id)) || FOLDERS.find(f => f.cats.includes(c.cat)) || { id: 'rest' }).id;
+  const OPEN_KEY = 'et-faelle-open';
+  const openSet = () => { try { return new Set(JSON.parse(localStorage.getItem(OPEN_KEY) || '[]')); } catch (e) { return new Set(); } };
+  const saveOpen = (s) => { try { localStorage.setItem(OPEN_KEY, JSON.stringify([...s])); } catch (e) { /* privater Modus */ } };
+  const caseCard = (c) => { const b = P.best[c.id]; return `
+      <a class="case" href="#/fall/${c.id}">
+        <div class="case-top"><span class="tag">${esc(c.cat)}</span>${ET.fqHas && ET.fqHas(c.id) ? `<span class="fqtag" title="Fachwissen-Quiz nach dem Fall">🧠 Quiz${ET.fqBest(c.id) != null ? ' ' + ET.fqBest(c.id) + ' %' : ''}</span>` : ''}${lvlDots(c.level)}</div>
+        <h3>${esc(c.title)}</h3>
+        <p>${esc(c.alarm.replace(/^[^:]+:\s*/, ''))}</p>
+        <div class="case-bot">${b != null ? `<span class="best ${b >= 85 ? 'good' : b >= 65 ? 'warn' : 'bad'}">Bestwert ${b} %</span>` : '<span class="best none">Noch nicht gespielt</span>'}<span class="go">Starten</span></div>
+      </a>`; };
+
+  route(/^\/faelle$/, () => {
+    const groups = [...FOLDERS, { id: 'rest', name: 'Weitere Fälle', icon: '📁', cats: [] }]
+      .map(f => ({ ...f, list: CASES.filter(c => folderOf(c) === f.id).sort((a, b) => a.level - b.level || a.title.localeCompare(b.title, 'de')) }))
+      .filter(f => f.list.length);
+    const open = openSet();
+    const played = CASES.filter(c => P.best[c.id] != null).length;
+    app().innerHTML = `<div class="pagehead"><h1>Fälle</h1><p>Einsätze mit Live-Monitor: Jede Maßnahme kostet Zeit, der Patient reagiert. Ordner nach Fachgebiet, leicht → schwer.</p></div>
+    <div class="row"><a class="btn primary" href="#/fall/zufall" id="dice" title="Zufälliger Fall ohne Titel und Diagnose – wie eine echte Alarmierung">🎲 Zufälliger Einsatz</a></div>
+    <div class="row"><input class="search" id="fq" type="search" placeholder="Fall suchen (z.B. Brustschmerz, Kind, Sepsis …)" aria-label="Fälle durchsuchen"></div>
+    <div class="row"><span class="note">${CASES.length} Fälle in ${groups.length} Ordnern · ${played} gespielt</span><button type="button" class="btn ghost sm" id="fopen">Alle öffnen</button><button type="button" class="btn ghost sm" id="fclose">Alle schließen</button></div>
+    <div id="fsearch"></div>
+    <div class="folders" id="folders">${groups.map(f => {
+      const done = f.list.filter(c => P.best[c.id] != null), avg = done.length ? Math.round(done.reduce((s, c) => s + P.best[c.id], 0) / done.length) : null;
+      return `<details class="panel folder" data-f="${f.id}" ${open.has(f.id) ? 'open' : ''}><summary><span class="fic" aria-hidden="true">${f.icon}</span><b>${esc(f.name)}</b><span class="note">${f.list.length} ${f.list.length === 1 ? 'Fall' : 'Fälle'} · ${done.length} gespielt${avg != null ? ` · Ø ${avg} %` : ''}</span></summary>
+        <div class="cards">${f.list.map(caseCard).join('')}</div></details>`; }).join('')}</div>`;
+    $$('#folders details').forEach(d => d.addEventListener('toggle', () => { const s = openSet(); d.open ? s.add(d.dataset.f) : s.delete(d.dataset.f); saveOpen(s); }));
+    const setAll = (on) => { $$('#folders details').forEach(d => { d.open = on; }); saveOpen(new Set(on ? groups.map(f => f.id) : [])); };
+    $('#dice').onclick = () => { NEW_BLIND = true; };
+    $('#fopen').onclick = () => setAll(true); $('#fclose').onclick = () => setAll(false);
+    $('#fq').oninput = () => {
+      const q = $('#fq').value.trim().toLowerCase();
+      $('#folders').hidden = !!q;
+      const hits = q ? CASES.filter(c => [c.title, c.alarm, c.scene, c.cat, (c.dx && c.dx.opts[c.dx.ok]) || ''].join(' ').toLowerCase().includes(q)) : [];
+      $('#fsearch').innerHTML = q ? (hits.length ? `<div class="cards">${hits.map(caseCard).join('')}</div>` : '<p class="empty">Kein Fall gefunden.</p>') : '';
+    };
+  });
+  const lvlDots = (n) => `<span class="lvl" title="Schwierigkeit: ${LVL[n]}"><span class="dots">${[1, 2, 3].map(i => `<i class="${i <= n ? 'on' : ''}"></i>`).join('')}</span>${LVL[n]}</span>`;
+
+  // ======================= Fall-Engine =======================
+  let RUN = null, CASE = null;
+  const NORMAL = { hf: [60, 100], rrs: [100, 160], spo2: [94, 100], af: [10, 20], gcs: [15, 15], bz: [70, 180], temp: [36, 38], etco2: [35, 45] };
+  const BOUNDS = { hf: [0, 230], rrs: [40, 260], rrd: [20, 150], spo2: [50, 100], af: [4, 50], gcs: [3, 15], bz: [15, 600], temp: [30, 42], nrs: [0, 10], etco2: [5, 99] };
+  CASES.forEach(c => { if (c.start.etco2 == null) c.start.etco2 = 38; Object.assign(c, (window.ET_CASE_EXTRA || {})[c.id] || {}); });   // Zusatzfelder: data/case-extra.js
+  // Schutzreflexe (Lidschlussreflex, Guedel / Wendl): Fall-Vorgabe c.reflex, sonst aus dem aktuellen GCS (≥ 9 vorhanden, 6–8 abgeschwächt, ≤ 5 erloschen)
+  const reflexOf = (c, r) => c.reflex || (r.v.gcs >= 8.5 ? 'vorhanden' : r.v.gcs >= 5.5 ? 'abgeschwächt' : 'erloschen');   // etCO₂ (Kapnografie): Standard Normokapnie, sonst start.etco2 im Fall
+  // ---------- GCS aus Augen / Verbal / Motorik (Fahrplan 28) ----------
+  // Fall-Vorgabe c.evm = [E, V, M] (Summe = start.gcs); GCS 15 = [4, 5, 6]; sonst (noch nicht umgestellt) wie bisher geschätzt.
+  // Verlauf: schlechter → zuerst Verbal, dann Augen, Motorik zuletzt; besser → umgekehrt (c.gcsDown / c.gcsUp = feste Reihenfolge, z.B. 'mve').
+  const GMAX = [4, 5, 6];
+  function evmStart(c) {
+    if (c.evm) return c.evm.slice();
+    const g = Math.round(c.start.gcs); if (g >= 15) return [4, 5, 6];
+    const e = g >= 14 ? 4 : g >= 11 ? 3 : g >= 7 ? 2 : 1, rest = g - e, m = Math.min(6, rest - 1);
+    return [e, rest - m, m];
+  }
+  function evmAt(c, g) {
+    g = Math.max(3, Math.min(15, Math.round(g)));
+    const x = evmStart(c), fr = (i) => (x[i] - 1) / (GMAX[i] - 1) * (i === 2 ? 0.5 : 1), ord = (s) => s.split('').map(ch => 'evm'.indexOf(ch));
+    let s = x[0] + x[1] + x[2];
+    while (s > g) { const can = ord(c.gcsDown || 'vem').filter(i => x[i] > 1); const i = c.gcsDown ? can[0] : can.reduce((b, j) => fr(j) > fr(b) + 1e-9 ? j : b, can[0]); x[i]--; s--; }
+    while (s < g) { const can = ord(c.gcsUp || 'mev').filter(i => x[i] < GMAX[i]); const i = c.gcsUp ? can[0] : can.reduce((b, j) => fr(j) < fr(b) - 1e-9 ? j : b, can[0]); x[i]++; s++; }
+    return x;
+  }
+  // Kinder < 36 Monate: modifizierte Kinder-GCS (SAA/BPR 2025, data/scores.js)
+  const gcsKid = (c) => { const p = DOSIS && DOSIS.casePatient(c); return !!(p && p.age != null && p.age < 3); };
+  const GTXT = {
+    e: ['', 'öffnet die Augen auch auf Schmerzreiz nicht', 'öffnet die Augen nur auf Schmerzreiz', 'öffnet die Augen erst auf Ansprache', 'hat die Augen spontan geöffnet'],
+    v: ['', 'keine verbale Reaktion', 'nur unverständliche Laute', 'inadäquate Äußerungen (Wortsalat)', 'kommunikationsfähig, aber desorientiert', 'kommunikationsfähig und orientiert'],
+    m: ['', 'keine motorische Reaktion auf Schmerzreiz', 'auf Schmerzreiz Strecksynergismen', 'auf Schmerzreiz Beugesynergismen', 'auf Schmerzreiz ungezielte Beugeabwehr', 'wehrt Schmerzreize gezielt ab', 'befolgt Aufforderungen'] };
+  const GTXT_KID = {
+    e: ['', 'öffnet die Augen auch auf Schmerzreiz nicht', 'öffnet die Augen nur auf Schmerzreiz', 'öffnet die Augen erst auf Schreien / lautes Ansprechen', 'hat die Augen spontan geöffnet'],
+    v: ['', 'keine Lautäußerung', 'stöhnt, nur unverständliche Laute', 'schreit untröstbar', 'schreit, ist aber tröstbar', 'plappert und brabbelt'],
+    m: ['', 'keine motorische Reaktion auf Schmerzreiz', 'auf Schmerzreiz Strecksynergismen', 'auf Schmerzreiz abnorme Abwehr', 'auf Schmerzreiz normale Beugeabwehr', 'wehrt Schmerzreize gezielt ab', 'bewegt sich spontan'] };
+  // A: Augen spontan und ansprechbar (antwortet oder befolgt); V: reagiert auf Ansprache; P: nur auf Schmerz; U: keine Reaktion
+  const avpuOf = (x) => x[0] === 4 && (x[1] >= 4 || x[2] === 6) ? 'A' : (x[0] === 3 || x[1] >= 4 || x[2] === 6) ? 'V' : x[0] + x[1] + x[2] > 3 ? 'P' : 'U';
+  const AVPU_T = { A: 'wach', V: 'reagiert auf Ansprache', P: 'reagiert nur auf Schmerzreiz', U: 'reagiert nicht' };
+  // Befund „Bewusstsein prüfen“ ohne Zahl: AVPU + E/V/M als Text
+  function gcsFind(c, g) {
+    const x = evmAt(c, g), L = gcsKid(c) ? GTXT_KID : GTXT, A = avpuOf(x), s = `${L.e[x[0]]}, ${L.v[x[1]]}, ${L.m[x[2]]}.`;
+    return `AVPU: ${A} – ${AVPU_T[A]}. ${s[0].toUpperCase() + s.slice(1)}`;
+  }
+  // Fall mit eigenem Befundtext, aber noch ohne c.evm: Text bleibt, nur die GCS-Zahl fällt weg
+  const gcsOwn = (c) => { const g = c.res && c.res.gcs; return g == null ? '' : typeof g === 'string' ? g : g.t || ''; };
+  const gcsExact = (c) => !!c.evm || !/[a-zäöüß]{3}/i.test(stripGcs(gcsOwn(c)));   // eigener Text nur „GCS {gcs}.“ → erzeugter Befund
+  const stripGcs = (t) => { const s = String(t).replace(/[:,;]?\s*\(?GCS\s*(\{gcs\}|\d{1,2})\)?/g, '').replace(/\s+([.,])/g, '$1').replace(/^\s*[,:;]\s*/, '').trim(); return s ? s[0].toUpperCase() + s.slice(1) : s; };
+  function gcsResult(c, r) {
+    const own = gcsOwn(c), t = gcsExact(c) ? gcsFind(c, r.v.gcs) + (c.evm && own ? ' ' + own : '') : stripGcs(own);
+    return t + ' Den GCS berechnest du selbst: Scores → „GCS berechnen“.';
+  }
+  // GCS-Zahl in anderen Texten erst, wenn sie mit dem GCS-Werkzeug berechnet wurde
+  const gcsWord = (r, g) => r.meas.gcsN ? `GCS ${g}` : `Bewusstsein ${g >= 15 ? 'wach, orientiert' : 'verändert'}`;
+  ET.GCS = { evmAt, find: gcsFind, kid: gcsKid, avpu: avpuOf, exact: gcsExact, strip: stripGcs };
+  // Sofortwirkung: Elektrotherapie wirkt sofort (HF, RR ganz, GCS zur Hälfte, Rest in ~2 min); Fälle können res.now setzen (['gcs'] oder { gcs: 0.5 })
+  const ELEC_NOW = { hf: 1, rrs: 1, rrd: 1, gcs: 0.5 }, NOW_BY = { kardioversion: ELEC_NOW, pacing: ELEC_NOW };
+  const nowOf = (n) => Array.isArray(n) ? Object.fromEntries(n.map(k => [k, 1])) : (n || {});
+  // Zahlen im Protokolltext, die einen Vitalwert behaupten (für den Abgleich Text ↔ Monitor, auch im Selbsttest)
+  const NUM_RX = [['hf', /(?:HF|Herzfrequenz|Sinusrhythmus|Frequenz(?: um)?|Puls)\D{0,12}?(\d{2,3})\s?\/min/g], ['gcs', /GCS\D{0,4}(\d{1,2})\b/g], ['spo2', /SpO₂\D{0,12}?(\d{2,3})\s?%/g],
+    ['etco2', /etCO₂\D{0,6}?(\d{2})/g], ['af', /(?:AF|Atemfrequenz)\D{0,6}?(\d{1,2})\s?\/min/g], ['rrs', /(?:RR|Blutdruck)\D{0,6}?(\d{2,3})\s?\//g]];
+  const NUM_TOL = { hf: (x) => Math.max(6, x * 0.1), gcs: () => 1, spo2: () => 2, etco2: () => 3, af: () => 3, rrs: (x) => Math.max(8, x * 0.1) };
+  const numClaims = (t) => { const out = []; NUM_RX.forEach(([k, re]) => { for (const m of String(t).matchAll(re)) out.push({ k, x: +m[1], at: m.index + m[0].lastIndexOf(m[1]), len: m[1].length }); }); return out; };
+  const numOff = (k, x, y) => y == null || Math.abs(y - x) > NUM_TOL[k](x);
+  // Messung: feste Zahl im Falltext, die nicht mehr zum aktuellen Wert passt → aktuellen Wert einsetzen (z.B. „GCS 7“ nach Besserung)
+  function syncNums(t, keys) {
+    const SHOW = { rrs: 'rr' };
+    return numClaims(t).filter(n => keys.includes(SHOW[n.k] || n.k) && numOff(n.k, n.x, RUN.v[n.k])).sort((a, b) => b.at - a.at)
+      .reduce((s, n) => s.slice(0, n.at) + Math.round(RUN.v[n.k]) + s.slice(n.at + n.len), t);
+  }
+  const clampV = (k, x) => BOUNDS[k] ? Math.max(BOUNDS[k][0], Math.min(BOUNDS[k][1], x)) : x;
+  const out = (k, x) => { const n = (CASE && CASE.normal && CASE.normal[k]) || NORMAL[k]; return n && (x < n[0] || x > n[1]); };
+
+  function startCase(c) {
+    const v = { ...c.start };
+    for (const k of ['hf', 'rrs', 'rrd', 'af']) v[k] = Math.round(v[k] * (1 + rnd(-0.04, 0.04)));
+    RUN = { t: 0, v, fx: {}, dr: {}, done: {}, seq: {}, n: 0, cnt: {}, seen: {}, meas: {}, log: [], shown: 0, dose: {}, doses: [], errs: [], warned: {}, fired: {}, hist: [{ t: 0, hf: v.hf, rrs: v.rrs, spo2: v.spo2 }], dx: null, tg: null, ekgs: [], finished: false };
+    CASE = c; UNDO = [];
+  }
+  // „Fall fortsetzen“ (Schritt 29 Teil 7): laufender Fall nach jeder Änderung in localStorage (et-runcase), damit er ein
+  // Neuladen / App-Neustart übersteht. Nur mit mindestens einer Maßnahme; abgeschlossen oder neu gestartet = gelöscht. 7 Tage gültig.
+  const RUN_KEY = 'et-runcase', RUN_MAX_AGE = 7 * 864e5;
+  function saveRun() {
+    if (!RUN || !CASE) return;
+    const cur = store.get(RUN_KEY, null);
+    if (RUN.finished || !RUN.log.length) { if (cur && cur.id === CASE.id) { try { localStorage.removeItem(RUN_KEY); } catch (e) { } } return; }
+    store.set(RUN_KEY, { id: CASE.id, at: Date.now(), run: RUN });
+  }
+  function savedRun() {
+    const sv = store.get(RUN_KEY, null), c = sv && CASES.find(x => x.id === sv.id);
+    if (!c || !sv.run || sv.run.finished || !Array.isArray(sv.run.log) || Date.now() - sv.at > RUN_MAX_AGE) return null;
+    return { c, run: sv.run, at: sv.at };
+  }
+  // gespeicherten Fall übernehmen, wenn er passt (id = dieser Fall bzw. blind = Zufallsfall)
+  function restoreRun(match) {
+    const sv = savedRun(); if (!sv || !match(sv)) return false;
+    try { RUN = sv.run; RUN.shown = RUN.log.length; CASE = sv.c; UNDO = []; return true; } catch (e) { return false; }
+  }
+  // Rückgängig: Stand vor jeder Maßnahme merken (max. 60 Schritte)
+  let UNDO = [];
+  function snapshot(label) { UNDO.push({ label, s: JSON.stringify(RUN) }); if (UNDO.length > 60) UNDO.shift(); }
+  function undoStep() {
+    const u = UNDO.pop(); if (!u || RUN.finished) return;
+    RUN = JSON.parse(u.s); RUN.shown = RUN.log.length;
+    const fb = $('#fbt'); if (fb) fb.hidden = true;
+    updatePlay();
+    if (fb) { fb.innerHTML = `<p class="info"><b>Rückgängig.</b> ${esc(u.label)} – Zeit zurück auf Minute ${RUN.t}.</p><button type="button" class="fbx" aria-label="Schließen">×</button>`; fb.hidden = false; fb.querySelector('.fbx').onclick = () => { fb.hidden = true; }; clearTimeout(fb._t); fb._t = setTimeout(() => { fb.hidden = true; }, 4000); }
+  }
+  function restartCase() {
+    if (RUN.log.length && !confirm('Fall neu starten? Alle bisherigen Maßnahmen und die Zeit werden zurückgesetzt.')) return;
+    const blind = RUN.blind; MON && MON.stop(); startCase(CASE); RUN.blind = blind; curGroup = 'org'; renderPlay(); window.scrollTo(0, 0);
+  }
+  const isDone = (id) => RUN.done[id] != null;
+  const tgt = (k) => clampV(k, CASE.start[k] + (RUN.fx[k] || 0) + (RUN.dr[k] || 0));
+  function tick() {
+    const c = CASE, r = RUN;
+    (c.drift || []).forEach((d, i) => {
+      if ((d.until || []).some(isDone)) return;
+      const cur = r.dr[d.k] || 0, nxt = cur + d.d;
+      r.dr[d.k] = d.lim < 0 ? Math.max(d.lim, nxt) : Math.min(d.lim, nxt);
+    });
+    for (const k in c.start) { const T = tgt(k); r.v[k] = clampV(k, r.v[k] + (T - r.v[k]) * 0.45); }
+    r.t++;
+    // NIBP automatisch im gewählten Abstand (nach der ersten manuellen Messung), kostet keine Zeit
+    if (r.nibp && r.meas.rr && r.t - r.meas.rr.m >= r.nibp) { r.meas.rr = { s: Math.round(r.v.rrs), d: Math.round(r.v.rrd), m: r.t }; logIt('info', 'NIBP (auto)', `RR ${r.meas.rr.s}/${r.meas.rr.d} mmHg.`); }
+    r.hist.push({ t: r.t, hf: r.v.hf, rrs: r.v.rrs, spo2: r.v.spo2 });
+    r.gmin = Math.min(r.gmin == null ? c.start.gcs : r.gmin, r.v.gcs);   // tiefster GCS (Pflicht Absaugbereitschaft)
+    fireEvents();
+  }
+  // Protokoll chronologisch: neueste Einträge unten
+  function logIt(kind, b, x, extra) { RUN.log.push({ m: RUN.t, kind, b, x, ...extra }); }
+  function fireEvents() {
+    const c = CASE, r = RUN;
+    (c.events || []).forEach((e, i) => {
+      if (r.fired[i]) return;
+      if (e.unless && e.unless.some(isDone)) return;
+      const ok = e.after ? (isDone(e.after) && r.t >= r.done[e.after] + (e.d || 0)) : r.t >= e.t;
+      if (ok) { r.fired[i] = 1; logIt('event', 'Lage', e.text); if (e.err) { r.errs.push({ t: 'Lage', w: e.err, sev: 'err' }); logIt('err', 'Fehler', e.err); } }
+    });
+    if (isDone('na') && !r.fired.na && r.t >= r.done.na + 8) { r.fired.na = 1; logIt('event', 'Notarzt trifft ein', 'Kurze Übergabe, ihr arbeitet im Team weiter.'); }
+  }
+  const val = (k) => { const x = RUN.v[k]; return k === 'temp' ? x.toFixed(1).replace('.', ',') : String(Math.round(x)); };
+  const fill = (s) => String(s).replace(/\{(\w+)\}/g, (_, k) => RUN.v[k] != null ? val(k) : '?');
+
+  // Medikamenten-Knopf mit Dosisabfrage? (Einstellung SET.doseAsk, Standard: an)
+  const doseAsk = () => SET.doseAsk !== false;
+  const doseMap = (id) => DOSIS && DOSIS.ACT_DOSE[id];
+  const actLabel = (a) => doseAsk() && doseMap(a.id) ? doseMap(a.id).lk : a.l;
+  // anderer Applikationsweg (alias) zählt wie die Grundmaßnahme des Falls
+  const aliasOf = (a) => [].concat(typeof a.alias === 'function' ? a.alias(CASE, DOSIS.casePatient(CASE)) : (a.alias || [])).filter(x => x && ACT[x]);
+  const onceDone = (a) => a.once && (isDone(a.id) || aliasOf(a).some(x => ACT[x].once && isDone(x)));
+  const canRun = (a) => !onceDone(a) && !(a.iv && !isDone('iv') && !isDone('io'));
+
+  // dz = { d: Medikament, s: Anwendung, val: eingegebene Dosis } – fehlt dz, wird ohne Dosis gegeben
+  function doAction(id, dz, scoreMsgs) {
+    if (!ACT[id] || RUN.finished) return;
+    snapshot(dz ? `${doseMap(id) ? doseMap(id).lk : ACT[id].l}, ${DOSIS.n(dz.val)}` : actLabel(ACT[id]));
+    const a = ACT[id], c = CASE, r = RUN;
+    const al = aliasOf(a);
+    if (onceDone(a)) { logIt('info', actLabel(a), isDone(id) ? 'Ist bereits erledigt.' : `Ist bereits erledigt (${ACT[al.find(isDone)].l}).`); return updatePlay(); }
+    if (a.iv && !isDone('iv') && !isDone('io')) { logIt('warn', actLabel(a), 'Nicht möglich: Es liegt noch kein Zugang.'); return updatePlay(); }
+    for (let i = 0; i < (a.min || 0); i++) tick();
+    let res = c.res && c.res[id];
+    // anderer Weg: Wirkung / Fehler / Hinweise aus dem Fall übernehmen, Text des eigenen Wegs
+    const viaAlias = res == null && al.find(x => c.res && c.res[x] != null);
+    if (viaAlias) { const ar = c.res[viaAlias]; res = { ...(typeof ar === 'string' ? {} : ar), t: typeof a.def === 'string' ? a.def : a.def.t }; }
+    if (res == null) res = a.calc && SCALC[a.calc] ? SCALC[a.calc](c, r) : a.def; if (typeof res === 'string') res = { t: res };
+    if (id === 'gcs') res = { ...res, t: gcsResult(c, r) };   // D: Bewusstsein ohne GCS-Zahl (Fahrplan 28)
+    // Dosis prüfen (vor der Wirkung: Unterdosierung wirkt schwächer)
+    const dv = dz ? judgeDose(a, dz) : null;
+    // Wirkung (bei Wiederholung abgeschwächt, auch über einen anderen Weg)
+    // Regel Beutel-Masken-Beatmung (wenn der Fall nichts anderes vorgibt): Bradypnoe → AF normal (sofort), Hyperkapnie → etCO₂ Richtung 40
+    if (id === 'beutel' && !res.err) {
+      const add = {}, lo = ((c.normal && c.normal.af) || NORMAL.af)[0];
+      if (!(res.fx && res.fx.af != null) && tgt('af') < lo) add.af = lo + 2 - tgt('af');
+      if (!(res.fx && res.fx.etco2 != null) && tgt('etco2') > 45) add.etco2 = 40 - tgt('etco2');
+      if (Object.keys(add).length) res = { ...res, fx: { ...(res.fx || {}), ...add }, now: { af: 1, ...nowOf(res.now) } };
+    }
+    const again = (r.cnt[id] || 0) || al.some(x => r.cnt[x]);
+    if (res.fx) { const f = (again ? 0.5 : 1) * (dv && dv.j === 'low' ? 0.5 : 1); for (const k in res.fx) r.fx[k] = (r.fx[k] || 0) + res.fx[k] * f; }
+    // Allgemeine Sicherheitsregeln, wenn der Fall nichts anderes vorgibt
+    if (!res.err) {
+      if (id === 'nitro' && r.v.rrs < 100) res = { ...res, err: `SAA: keine Anwendung bei RRsys < 100 mmHg (aktuell ${Math.round(r.v.rrs)} mmHg).` };
+      else if (id === 'nitro' && r.v.rrs <= 120 && !res.warn) res = { ...res, warn: `SAA: bei RRsys ≤ 120 mmHg nur nach Nutzen-/Risiko-Abwägung (aktuell ${Math.round(r.v.rrs)} mmHg).` };
+      else if (id === 'nitro' && !isDone('iv') && !isDone('io') && !res.warn) res = { ...res, warn: 'SAA: vor Glyceroltrinitrat einen sicheren i.v.-Zugang anlegen.' };
+      if (id === 'glukose_oral' && r.v.gcs < 13) res = { ...res, err: 'Keine orale Gabe bei Bewusstseinsstörung: Aspirationsgefahr.' };
+      if (id === 'glukose' && r.v.bz > 120 && !(c.res && c.res.glukose)) res = { ...res, err: 'Glukose ohne nachgewiesene Hypoglykämie.' };
+      if (id === 'midazolam_analgo' && !isDone('esketamin') && !isDone('esketamin_nasal') && !res.warn) res = { ...res, warn: 'SAA: Midazolam zur Analgosedierung nur in Kombination mit Esketamin.' };
+      if (id === 'metoprolol' && (r.v.rrs < 120 || r.v.hf < 60)) res = { ...res, err: `SAA Metoprolol: keine Anwendung bei RRsys < 120 mmHg oder HF < 60/min (aktuell ${Math.round(r.v.rrs)} mmHg, ${Math.round(r.v.hf)}/min).` };
+      if (c.lag && c.lag.bad && c.lag.bad[id]) res = { ...res, err: 'Falsche Lagerung: ' + c.lag.bad[id] };   // data/case-extra.js
+    }
+    ++r.n; (r.own = r.own || {})[id] = 1;
+    [id, ...al].forEach(x => {
+      if (!r.done[x] && r.done[x] !== 0) r.done[x] = r.t;
+      (r.seq[x] = r.seq[x] || []).push(r.n);
+      r.cnt[x] = (r.cnt[x] || 0) + 1;
+    });
+    // sofortige Teilwirkung, damit die nächste Messung etwas zeigt (Sofortwirkung: Elektrotherapie / res.now → größerer Anteil)
+    const now = res.fx ? { ...(NOW_BY[id] || {}), ...nowOf(res.now) } : {};
+    for (const k in c.start) { const T = tgt(k); r.v[k] = clampV(k, r.v[k] + (T - r.v[k]) * Math.max(0.25, now[k] || 0)); }
+    if ((a.show || []).length && !res.fx) res = { ...res, t: syncNums(fill(res.t), a.show) };
+    r.gmin = Math.min(r.gmin == null ? c.start.gcs : r.gmin, r.v.gcs);
+    (a.show || []).forEach(k => { r.seen[k] = 1; });
+    if (id === 'rr') r.meas.rr = { s: Math.round(r.v.rrs), d: Math.round(r.v.rrd), m: r.t };
+    ['af', 'bz', 'temp', 'gcs', 'nrs'].forEach(k => { if ((a.show || []).includes(k)) r.meas[k] = { v: r.v[k], m: r.t }; });
+    if (id === 'gcsscore' && r.meas.gcs) r.meas.gcsN = { v: r.meas.gcs.v, m: r.t };   // GCS-Zahl gilt als gemessen (richtiger Wert der letzten Prüfung)
+    // erster Messwert je Größe (Fahrplan 31: Protokoll in der Übergabe – „Beginn → aktuell“)
+    r.m0 = r.m0 || {};
+    (a.show || []).forEach(k => { if (k === 'ekg' || r.m0[k]) return; r.m0[k] = k === 'rr' ? { ...r.meas.rr } : { v: r.v[k], m: r.t }; });
+    if (r.meas.gcsN && !r.m0.gcsN) r.m0.gcsN = { ...r.meas.gcsN };
+    const extra = {};
+    if (id === 'ekg12') { const rh = monitorRhythm(); const ok12 = EKG.canTwelve(rh); r.ekgs.push({ t: r.t, rh, hf: Math.round(r.v.hf), k: ok12 ? '12' : 'strip', ...(ok12 ? {} : { ar: 1 }) }); extra.ekg = 1; }
+    const lab = dv ? `${doseMap(id).lk}, ${dv.given}` : a.l;
+    (r.acts = r.acts || []).push({ id, m: r.t, lab, li: r.log.length }); // für die SINNHAFT-Übergabe (js/uebergabe.js); li = Protokolleintrag
+    logIt(res.err ? 'err' : res.warn ? 'warn' : 'info', lab, fill(res.t), extra);
+    if (res.err) { r.errs.push({ t: a.l, w: res.err, sev: 'err' }); logIt('err', 'Fehler', res.err); }
+    else if (res.warn && !r.warned[id]) { r.warned[id] = 1; r.errs.push({ t: a.l, w: res.warn, sev: 'warn' }); logIt('warn', 'Hinweis', res.warn); }
+    if (dv) {
+      // Fehler, die der Fall selbst schon bewertet (res.err), nicht doppelt abziehen
+      dv.msgs.forEach(([kind, txt]) => {
+        const k = kind === 'err' && res.err ? 'warn' : kind;
+        logIt(k, 'Dosis', txt);
+        if (k !== 'info') r.errs.push({ t: `${dv.name} (Dosis)`, w: txt, sev: k });
+      });
+      r.doses.push({ m: r.t, name: dv.name, how: dv.scheme, given: dv.given, should: dv.should, j: dv.j, stop: dv.stop });
+    }
+    // Rückmeldung zum selbst berechneten Score (Fehler werden Hinweise und landen in der Wissenslücke)
+    (scoreMsgs || []).forEach(([kind, b, txt]) => { logIt(kind, b, txt); if (kind !== 'info') r.errs.push({ t: a.l, w: txt, sev: 'warn' }); });
+    fireEvents();
+    updatePlay(a.show || []);
+  }
+
+  // Eingegebene Dosis gegen SAA prüfen → Meldungen fürs Protokoll
+  // Bewertet wird gegen die k-te Gabe dieses Medikaments in dieser Anwendung: 1. Gabe, dann Repetition
+  // (Dosis, Anzahl, frühester Abstand) und die Höchstdosis gesamt.
+  function judgeDose(a, dz) {
+    const r = RUN, p = { ...DOSIS.casePatient(CASE), ...(dz.kid != null ? { kid: dz.kid } : {}) }, res = DOSIS.doseFor(dz.d, dz.s, p);
+    const drug = (ET.DRUGS || []).find(x => x.id === dz.d) || { name: dz.d };
+    if (!res || res.info) return null;
+    const u = res.unit, n = DOSIS.n, given = `${n(dz.val)} ${u}`;
+    const hk = dz.d + ':' + dz.s, hist = (r.dose[hk] = r.dose[hk] || []);
+    const k = hist.length, prev = hist.reduce((s, x) => s + x.val, 0), tot = prev + dz.val, last = hist[k - 1];
+    hist.push({ t: r.t, val: dz.val });
+    const pt = `${p.ageKnown ? DOSIS.ageTxt(p.age) : 'Erwachsener'}, ${n(p.kg)} kg${p.kgSrc === 'geschätzt' ? ' geschätzt' : ''}`;
+    const nr = k === 0 ? '1. Gabe' : `${k}. Repetition`;
+    const exp = DOSIS.expectedDose(res, k, prev), msgs = [];
+    const should = exp.none ? 'keine weitere Gabe' : DOSIS.fmtRange(exp.lo, exp.hi, u);
+    const calc = k === 0 ? res.firstTxt : res.rep && res.rep.txt;
+    const why = `SAA ${nr}: ${should}${calc ? ' (' + calc + ')' : ''} für ${pt}${res.maxTot != null ? `; Höchstdosis ${n(res.maxTot)} ${u}` : ''}`;
+    let j;
+    if (res.stop) { j = 'stop'; msgs.push(['err', `${given} gegeben – laut SAA keine Anwendung: ${res.stop}.`]); }
+    else if (exp.none) { j = 'high'; msgs.push(['err', `${nr}: ${given} gegeben, aber ${exp.none}.`]); }
+    else {
+      j = DOSIS.judge(exp, dz.val);
+      if (j === 'ok') msgs.push(['info', `${nr}: ${given} – richtig. ${why}.`]);
+      else if (j === 'low') msgs.push(['warn', `${nr} unterdosiert: ${given} statt ${should}. ${why}. Die Wirkung bleibt schwächer.`]);
+      else msgs.push(['err', `${nr} überdosiert: ${given} statt ${should}. ${why}.`]);
+      if (k > 0 && res.rep && res.rep.gap && last && r.t - last.t < res.rep.gap) msgs.push(['warn', `Zu früh wiederholt: nach ${r.t - last.t} min (SAA: ${res.rep.every}).`]);
+    }
+    if (!res.stop && j === 'ok' && res.maxTot != null && tot > res.maxTot * 1.1 + 1e-9) msgs.push(['err', `Höchstdosis überschritten: insgesamt ${n(tot)} ${u} (SAA: max. ${n(res.maxTot)} ${u}).`]);
+    return { j, msgs, given, should, name: drug.name, scheme: `${res.scheme.l} · ${nr}`, stop: res.stop };
+  }
+
+  // Kombinationen im Dialog: Sprung zum Dosis-Dialog des anderen Medikaments in diesem Fall
+  function comboAct(o) {
+    const vis = (id) => { const a = ACT[id]; return a && (!a.kit || [].concat(a.kit).some(k => (CASE.kits || []).includes(k))); };
+    const cands = Object.entries(DOSIS.ACT_DOSE).filter(([id, m]) => m.d === o.id && vis(id) && !ACT[id].alias);
+    const sOf = ([, m]) => typeof m.s === 'function' ? m.s(CASE) : m.s;
+    const hit = (o.s && cands.find(x => sOf(x).includes(o.s))) || cands[0];
+    return hit ? hit[0] : null;
+  }
+
+  // ---------- Dosis-Dialog: Anweisung lesen, Dosis eingeben oder überspringen ----------
+  function askDose(id, preSid, alts) {
+    const a = ACT[id], m = doseMap(id), c = CASE, d = $('#dosedlg');
+    const drug = (ET.DRUGS || []).find(x => x.id === m.d); if (!drug || !d) return doAction(id);
+    const list = (typeof m.s === 'function' ? m.s(c) : m.s).map(s => (DOSIS.D[m.d] || []).find(x => x.id === s)).filter(Boolean);
+    const p = DOSIS.casePatient(c);
+    const chosen = preSid && list.find(s => s.id === preSid);
+    let sid = chosen ? chosen.id : list[0].id;
+    const unitOf = (s) => (DOSIS.doseFor(m.d, s, p) || {}).unit || '';
+    // 16–17 Jahre bei Anwendung ohne Altersgrenze: nachfragen, ob Kinder- oder Erwachsenendosis
+    const greyAsk = p.ageKnown && p.age >= 16 && p.age < 18 && list.some(s => s.kidBox);
+    const sec = (k, l) => drug[k] && (Array.isArray(drug[k]) ? drug[k].length : drug[k]) ? `<section class="df df-${k}"><h4>${l}</h4>${ET.listHTML(drug[k])}</section>` : '';
+    // bereits gegebene Dosen dieses Medikaments (alle Wege) – wichtig für Repetition und Höchstdosis
+    const given = Object.entries(RUN.dose).filter(([hk, h]) => hk.startsWith(m.d + ':') && h.length).map(([hk, h]) => {
+      const sc = (DOSIS.D[m.d] || []).find(x => x.id === hk.split(':')[1]), u = (DOSIS.doseFor(m.d, sc.id, p) || {}).unit || '';
+      return `${sc.l}: ${h.map(x => `${DOSIS.n(x.val)} ${u} (Min. ${x.t})`).join(', ')}`;
+    });
+    const combo = ET.comboHTML ? ET.comboHTML(m.d, (o) => { const t = comboAct(o); return t ? `<button type="button" class="chip cchip" data-act="${t}">→ ${esc((ET.DRUGS.find(x => x.id === o.id) || {}).name || o.id)}</button>` : ''; }) : '';
+    const comboN = (combo.match(/<li>/g) || []).length;
+    const seg = (name, items) => `<div class="dseg" role="radiogroup">${items.map(([v, l], i) => `<label><input type="radio" name="${name}" value="${v}" ${i === 0 ? 'checked' : ''}><span>${esc(l)}</span></label>`).join('')}</div>`;
+    // Aufbau: Kopf (Wirkstoff, Anwendung, Patient) → Auswahl (falls nötig) → Dosis → Stand → Nachschlagen (zugeklappt) → Knöpfe
+    d.innerHTML = `<form method="dialog" class="ho dose">
+      <header class="dhead">
+        <div><h2>${esc(drug.name)}</h2>${alts || (list.length > 1 && !chosen) ? '' : `<p class="dsch1">${esc((chosen || list[0]).l)}</p>`}</div>
+        <button class="dx" value="cancel" id="dcancel" aria-label="Abbrechen">×</button>
+      </header>
+      <p class="dpat">${p.ageKnown ? DOSIS.ageTxt(p.age) : 'Erwachsener, Alter unbekannt'} · ca. ${DOSIS.n(p.kg)} kg <span>(${esc(p.kgSrc)})</span>${p.preg ? ' · schwanger' : ''}</p>
+      ${alts ? `<fieldset class="dpick"><legend>Anwendung</legend>${seg('alt', alts.map((x, i) => [i, x.use]))}</fieldset>`
+        : list.length > 1 && !chosen ? `<fieldset class="dpick"><legend>Applikationsweg</legend>${seg('sch', list.map(s => [s.id, s.l]))}</fieldset>` : ''}
+      ${greyAsk ? `<fieldset id="kidq" class="dpick"><legend>${DOSIS.ageTxt(p.age)}: Kinder- oder Erwachsenendosis?</legend>${seg('kidq', [[1, 'Kinderdosis'], [0, 'Erwachsenendosis']])}<p class="note">Die SAA nennt hierfür keine Altersgrenze.</p></fieldset>` : ''}
+      <label class="dinp"><span>Deine Dosis</span><span class="pin"><input id="dval" inputmode="decimal" autocomplete="off" placeholder="0" aria-label="Dosis"><b id="dunit">${esc(unitOf(sid))}</b></span><span class="dvol" id="dvol" aria-live="polite"></span></label>
+      <div id="dstat"></div>
+      ${given.length ? `<p class="dgiven">Bisher: ${given.map(g => esc(g)).join(' · ')}</p>` : ''}
+      <div class="dmore">
+        <details class="dinstr"><summary>Anweisung laut SAA <span>S. ${drug.s}</span></summary><div class="dfacts">
+          ${drug.konz ? `<div class="dmeta"><span><b>Konzentration:</b> ${esc(drug.konz)}</span></div>` : ''}
+          ${sec('dosis', 'Durchführung / Dosierung')}${sec('alter', 'Altersbegrenzung')}${sec('ki', 'Keine Anwendung, wenn')}${sec('vorsicht', 'Nutzen-/Risiko-Abwägung, wenn')}${sec('bes', 'Besonderheiten')}
+        </div></details>
+        ${comboN ? `<details class="dinstr dcombo"><summary>Kombinationen & Alternativen <span>${comboN}</span></summary>${combo}</details>` : ''}
+      </div>
+      <div class="dact"><button class="btn" value="skip" id="dskip">Ohne Dosis geben</button><button class="btn primary" value="ok" id="dok">Geben</button></div>
+      <label class="dnever"><input type="checkbox" id="dnever"> Dosis künftig nicht mehr abfragen</label>
+    </form>`;
+    // Vorauswahl Kinder-/Erwachsenendosis bewusst leer lassen: muss festgelegt werden
+    $$('input[name=kidq]', d).forEach(x => { x.checked = false; });
+    const volHint = () => {
+      const v = parseFloat(($('#dval').value || '').replace(',', '.')), res = DOSIS.doseFor(m.d, sid, p);
+      const cc = res && (res.scheme.calc(p).conc || [])[0];
+      $('#dvol').textContent = !isNaN(v) && cc ? `≙ ${DOSIS.n(v / cc[1])} ${res.per || 'ml'} bei ${cc[0]}` : '';
+    };
+    // Gesamtmenge bisher (alle Wege dieses Medikaments, gleiche Einheit) + Hinweis bei erreichter /
+    // überschrittener Höchstdosis bzw. Anzahl der Repetitionen (für die gewählte Anwendung)
+    const status = () => {
+      const res = DOSIS.doseFor(m.d, sid, p); if (!res || res.info) { $('#dstat').innerHTML = ''; return; }
+      const u = res.unit, n = DOSIS.n;
+      const tot = Object.entries(RUN.dose).filter(([hk]) => hk.startsWith(m.d + ':') && (DOSIS.doseFor(m.d, hk.split(':')[1], p) || {}).unit === u)
+        .reduce((s, [, h]) => s + h.reduce((a, x) => a + x.val, 0), 0);
+      const cnt = (RUN.dose[m.d + ':' + sid] || []).length, reps = Math.max(0, cnt - 1);
+      const max = res.maxTot, repMax = !res.rep ? 0 : res.repMaxN;
+      const msgs = [];
+      if (max != null && tot > max + 1e-9) msgs.push(`⛔ Höchstdosis überschritten: ${n(tot)} ${u} gegeben, erlaubt sind ${n(max)} ${u}.`);
+      else if (max != null && tot >= max - 1e-9 && cnt) msgs.push(`⛔ Höchstdosis erreicht (${n(max)} ${u}) – keine weitere Gabe.`);
+      if (cnt && repMax != null && reps > repMax) msgs.push(`⛔ Anzahl der Repetitionen überschritten: ${reps} gegeben, erlaubt ${repMax === 0 ? 'keine' : repMax + ' ×'}.`);
+      else if (cnt && repMax != null && reps >= repMax) msgs.push(`⛔ ${repMax === 0 ? 'Laut SAA keine Repetition' : `Alle ${repMax} erlaubte${repMax > 1 ? 'n' : ''} Repetition${repMax > 1 ? 'en' : ''} gegeben`} – keine weitere Gabe auf diesem Weg.`);
+      const pct = max ? Math.min(100, tot / max * 100) : 0;
+      $('#dstat').innerHTML = `<div class="dsum"><span class="dnext">${cnt ? cnt + '. Repetition' : '1. Gabe'}${repMax != null && res.rep ? ` <i>· ${repMax === 0 ? 'keine' : repMax} Repetition${repMax === 1 ? '' : 'en'} erlaubt</i>` : ''}</span><span class="dtot">${n(tot)}${max != null ? ` / ${n(max)}` : ''} ${esc(u)}${max != null ? ' max.' : ' bisher'}</span>${max != null ? `<span class="dbar"><i class="${tot > max + 1e-9 ? 'over' : pct >= 100 ? 'full' : ''}" style="width:${pct}%"></i></span>` : ''}</div>${msgs.map(x => `<p class="dstop">${esc(x)}</p>`).join('')}`;
+    };
+    status();
+    $$('input[name=sch]', d).forEach(x => x.onchange = () => { sid = x.value; $('#dunit').textContent = unitOf(sid); volHint(); status(); });
+    // gleicher Weg, andere Anwendung (z.B. Midazolam i.v. Krampfanfall / Analgosedierung)
+    $$('input[name=alt]', d).forEach(x => x.onchange = () => { const al = alts[+x.value]; id = al.id; sid = al.s; $('#dunit').textContent = unitOf(sid); volHint(); status(); });
+    $('#dval').oninput = volHint;
+    // Enter im Dosisfeld = „Geben“ (sonst würde das Formular den ersten Knopf „Abbrechen“ auslösen)
+    $('#dval').onkeydown = (e) => { if (e.key === 'Enter') { e.preventDefault(); $('#dok').click(); } };
+    const never = () => { if ($('#dnever').checked) { SET.doseAsk = false; store.set('et-settings', SET); } };
+    $('#dcancel').onclick = (e) => { e.preventDefault(); d.close(); };
+    // Kombination antippen → Dialog des anderen Medikaments (Rx-Gruppe wird geöffnet)
+    $$('[data-act]', d).forEach(b => b.onclick = (e) => {
+      e.preventDefault(); d.close();
+      const t = b.dataset.act, g = ACT[t].g;
+      if (curGroup !== g) { curGroup = g; $$('#groups .grp').forEach(x => x.classList.toggle('on', x.dataset.g === g)); drawActs(); }
+      pressAct(t);
+    });
+    $('#dskip').onclick = (e) => { e.preventDefault(); never(); d.close(); doAction(id); };
+    $('#dok').onclick = (e) => {
+      e.preventDefault();
+      const v = parseFloat(($('#dval').value || '').replace(',', '.'));
+      if (isNaN(v) || v <= 0) { $('#dval').focus(); $('#dvol').textContent = 'Bitte eine Dosis eingeben – oder „Ohne Dosis geben“.'; return; }
+      let kid = null;
+      if (greyAsk) { const k = d.querySelector('input[name=kidq]:checked'); if (!k) { $('#dvol').textContent = 'Bitte zuerst festlegen: Kinder- oder Erwachsenendosis.'; return; } kid = k.value === '1'; }
+      never(); d.close(); doAction(id, { d: m.d, s: sid, val: v, kid });
+    };
+    d.showModal();
+    // Fokus: am Computer direkt ins Dosisfeld; am Handy keine Tastatur, bevor man gelesen hat
+    if (window.matchMedia && matchMedia('(pointer: fine)').matches) $('#dval').focus(); else if (document.activeElement) document.activeElement.blur();
+  }
+  // sid: im Auswahlfenster gewählter Weg → im Dosis-Fenster vorausgewählt
+  // alts: weitere Anwendungen desselben Wegs (im Dosis-Fenster wählbar)
+  const energyAsk = () => SET.energyAsk === true;
+  // Maßnahme ohne Wirkung (z.B. Energie zu niedrig): Zeit vergeht, Hinweis, gilt nicht als erledigt
+  function failAct(id, lab, t, w) {
+    if (RUN.finished) return;
+    snapshot(lab); for (let i = 0; i < (ACT[id].min || 0); i++) tick();
+    logIt('warn', lab, t); RUN.errs.push({ t: ACT[id].l, w, sev: 'warn' }); logIt('warn', 'Hinweis', w); updatePlay();
+  }
+  function askEnergy(id) {
+    const d = $('#endlg'), kv = id === 'kardioversion';
+    d.innerHTML = `<form method="dialog" class="ho"><h2>${kv ? 'Synchronisierte Kardioversion' : 'Transkutanes Pacing'}</h2>
+      ${kv ? '<label class="field">Energie (Joule) <input type="number" id="enJ" min="1" max="400" inputmode="numeric" required></label><p class="note">Synchronisierter Modus ist angewählt.</p>'
+        : '<label class="field">Frequenz (/min) <input type="number" id="enF" min="30" max="180" inputmode="numeric" required></label><label class="field">Stromstärke (mA) <input type="number" id="enA" min="0" max="200" inputmode="numeric" required></label><p class="note">Stromstärke = der Wert, bei dem du stehen bleibst (Start, Steigerung und Sicherheitszuschlag nach SAA).</p>'}
+      <div class="row end"><button class="btn ghost" value="cancel">Abbrechen</button><button class="btn primary" value="ok" id="enOk">${kv ? 'Schock auslösen' : 'Stimulation starten'}</button></div></form>`;
+    d.showModal();
+    $('#enOk').onclick = (e) => {
+      e.preventDefault();
+      const J = +($('#enJ') || {}).value, F = +($('#enF') || {}).value, mA = +($('#enA') || {}).value;
+      if (kv ? !(J > 0) : !(F > 0 && mA >= 0 && ($('#enA').value !== ''))) return;
+      d.close(); judgeEnergy(id, kv ? { J } : { F, mA });
+    };
+  }
+  function judgeEnergy(id, en) {
+    const cres = CASE.res && CASE.res[id], works = cres && typeof cres === 'object' && cres.fx && !cres.err;
+    if (id === 'kardioversion') {
+      const lab = `Kardioversion, ${en.J} J`;
+      if (!works) return doAction(id, null, [['info', 'Energie', `${en.J} J`]]);
+      if (en.J < 100) return failAct(id, lab, `Synchronisierter Schock mit ${en.J} J: keine Rhythmusänderung.`, 'Energie zu niedrig – SAA: Erwachsene 150 J.');
+      const m = en.J < 150 ? ['warn', 'Energie', `${en.J} J – SAA: Erwachsene 150 J. Mit weniger Energie ist der Erfolg unsicher.`]
+        : en.J > 200 ? ['warn', 'Energie', `${en.J} J – SAA: Erwachsene 150 J.`] : ['info', 'Energie', `${en.J} J – SAA: Erwachsene 150 J.`];
+      return doAction(id, null, [m]);
+    }
+    const lab = `Pacing, ${en.F}/min, ${en.mA} mA`, thr = CASE.paceThr || 55, msgs = [];
+    if (!works) return doAction(id, null, [['info', 'Einstellung', `${en.F}/min, ${en.mA} mA`]]);
+    if (en.mA < thr) return failAct(id, lab, `Stimulation mit ${en.mA} mA: Schrittmacher-Spikes ohne Captures, kein tastbarer Puls.`, `Keine Captures: Stromstärke zügig in 10-mA-Schritten steigern (SAA: Start 25 mA), hier Captures ab ${thr} mA.`);
+    msgs.push(en.mA < thr + 15 ? ['warn', 'Stromstärke', `Captures ab ${thr} mA – SAA: danach um weitere 15 mA steigern (Sicherheitsabstand), also ${thr + 15} mA.`]
+      : ['info', 'Stromstärke', `${en.mA} mA: durchgehende Captures mit Sicherheitsabstand (Schwelle ${thr} mA + 15 mA nach SAA).`]);
+    if (en.F !== 70) msgs.push(['warn', 'Frequenz', `${en.F}/min – SAA: Frequenz 70/min.`]);
+    doAction(id, null, msgs);
+    if (en.F !== 70 && isDone('pacing')) { RUN.fx.hf = (RUN.fx.hf || 0) + (en.F - 70); RUN.v.hf = clampV('hf', RUN.v.hf + (en.F - 70)); updatePlay(); }
+  }
+  function pressAct(id, sid, alts) {
+    const a = ACT[id];
+    if ((id === 'kardioversion' || id === 'pacing') && energyAsk() && !RUN.finished && !(DOSIS.casePatient(CASE).ageKnown && DOSIS.casePatient(CASE).age < 12)) return askEnergy(id);   // Kinder: keine SAA-Energieangabe
+    if (a && a.g === 'sc' && scoreAsk() && SCH_DEF(id) && !RUN.finished) return askScore(id);
+    if (a && doseAsk() && doseMap(id) && canRun(a) && !RUN.finished) askDose(id, sid, alts); else doAction(id);
+  }
+
+  // ---------- Scores & Schemata selbst berechnen (Einstellung SET.scoreAsk, Standard: an) ----------
+  const SCH = window.ET_SCHEMATA || { S: [], FACTS: {}, fits: () => [] };
+  const scoreAsk = () => SET.scoreAsk !== false;
+  const SCH_DEF = (id) => SCH.S.find(s => s.id === id);
+  const NEED_NAME = { hf: 'Herzfrequenz', rr: 'Blutdruck', spo2: 'SpO₂', af: 'Atemfrequenz', gcs: 'Bewusstsein (GCS)', temp: 'Temperatur' };
+  // Patient für die Scores: gemessene Werte so, wie sie auf dem Monitor / im Protokoll stehen
+  function scorePt() {
+    const c = CASE, r = RUN, m = r.meas, P0 = DOSIS.casePatient(c);
+    return { age: P0.age, hf: Math.round(r.v.hf), spo2: Math.round(r.v.spo2), rrs: m.rr ? m.rr.s : Math.round(r.v.rrs), af: m.af ? Math.round(m.af.v) : Math.round(r.v.af),
+      gcs: m.gcs ? Math.round(m.gcs.v) : Math.round(r.v.gcs), temp: m.temp ? m.temp.v : r.v.temp, o2: ['o2', 'o2nasal', 'cpap', 'beutel', 'o2_tracheo'].some(isDone),
+      copd: c.id === 'copd', facts: SCH.FACTS[c.id] || {}, seen: { hf: !!r.seen.hf, rr: !!m.rr, spo2: !!r.seen.spo2, af: !!m.af, gcs: !!m.gcs, temp: !!m.temp },
+      // GCS: E/V/M der letzten Bewusstseinsprüfung; Zahl erst nach dem GCS-Werkzeug (gcsN)
+      evm: m.gcs ? evmAt(c, m.gcs.v) : null, gcsExact: gcsExact(c), kid: gcsKid(c), gcsN: !!m.gcsN };
+  }
+  const itemsOf = (def, pt) => def.id === 'news2' && pt.copd ? def.items.map(it => it.k === 'spo2' ? def.spo2Scale2 : it) : def.kidItems && pt.kid ? def.kidItems : def.items;
+  const sumOf = (def, items, sel) => def.type === 'input' ? sel.si : items.reduce((s, it) => s + (def.type === 'toggle' ? (sel[it.k] ? it.pts : 0) : (sel[it.k] != null ? it.opts[sel[it.k]][1] : 0)), 0);
+  const known = (it, pt) => (!it.need || pt.seen[it.need]) && (!it.need2 || pt.seen[it.need2]);
+
+  function askScore(id) {
+    const a = ACT[id], def = SCH_DEF(id), c = CASE, d = $('#scoredlg'), pt = scorePt();
+    const items = itemsOf(def, pt), applies = !def.applies || def.applies(c, pt);
+    const sel = {}; let auto = false;
+    const valTxt = { hf: `${pt.hf}/min`, rr: `${pt.rrs} mmHg`, spo2: `${pt.spo2} %`, af: `${pt.af}/min`, gcs: pt.gcsN && id !== 'gcsscore' ? `GCS ${pt.gcs}` : pt.gcs >= 15 ? 'wach, orientiert' : 'verändert – siehe Befund', temp: `${String(pt.temp.toFixed ? pt.temp.toFixed(1) : pt.temp).replace('.', ',')} °C` };
+    const needs = [...new Set(items.flatMap(it => [it.need, it.need2]).filter(Boolean))];
+    // Befunde aus dem Einsatz (Untersuchung, Anamnese, Lage) – Grundlage für die eigene Berechnung
+    const scLabels = ACTIONS.filter(x => x.g === 'sc').map(x => x.l);
+    const finds = RUN.log.filter(l => (l.kind === 'info' || l.kind === 'event') && l.b && !['Dosis', 'Fehler', 'Hinweis', 'Schema'].includes(l.b) && !scLabels.includes(l.b) && !/bereits erledigt/.test(l.x));
+    const P0 = DOSIS.casePatient(c);
+    d.innerHTML = `<form method="dialog" class="ho scd">
+      <div class="scres" id="scres"><span class="scn">${esc(def.name)}</span><b id="scbig">–</b><span id="sctxt"></span></div>
+      ${applies ? '' : `<p class="dwarn">${esc(def.na || 'Hier nicht anwendbar.')}</p>`}
+      <details class="dinstr" open><summary>Informationen aus dem Einsatz</summary><div class="scinfo">
+        <p><b>Patient:</b> ${P0.ageKnown ? DOSIS.ageTxt(P0.age) : 'Alter unbekannt'}${/weiblich/.test(c.alarm) ? ', weiblich' : /männlich/.test(c.alarm) ? ', männlich' : ''}${pt.o2 ? ' · erhält Sauerstoff' : ''}${pt.copd ? ' · COPD (SpO₂-Skala 2)' : ''}</p>
+        ${needs.length ? `<ul class="scvals">${needs.map(k => `<li class="${pt.seen[k] ? '' : 'miss'}"><span>${NEED_NAME[k]}</span><b>${pt.seen[k] ? esc(valTxt[k]) : 'nicht gemessen – erst messen'}</b></li>`).join('')}</ul>` : ''}
+        <p class="note">${esc(c.alarm)} ${esc(c.scene)}</p>
+        ${finds.length ? `<ul class="scfind">${finds.slice(-12).map(l => `<li><span class="m">${pad2(l.m)}′</span> <b>${esc(l.b)}.</b> ${esc(l.x)}</li>`).join('')}</ul>` : '<p class="note">Noch keine Befunde erhoben (Untersuchung, Anamnese).</p>'}
+      </div></details>
+      <div class="scitems">${def.type === 'toggle' ? items.map(it => `<button type="button" class="scb" data-k="${it.k}" aria-pressed="false">${esc(it.l)}<small>${it.pts > 0 ? '+' : ''}${String(it.pts).replace('.', ',')}</small></button>`).join('')
+        : def.type === 'levels' ? items.map(it => `<div class="sclev"><span>${esc(it.l)}</span><div class="scopts">${it.opts.map((o, i) => `<button type="button" class="scb sm" data-k="${it.k}" data-i="${i}" aria-pressed="false">${esc(o[0])}<small>${o[1]}</small></button>`).join('')}</div></div>`).join('')
+        : `<label class="dinp"><span>${esc(items[0].l)}</span><span class="pin"><input id="scval" inputmode="decimal" autocomplete="off" placeholder="z.B. 0,8"></span></label>`}</div>
+      <div class="row end"><button class="btn ghost" id="sccancel">Abbrechen</button><button class="btn" id="scauto" ${applies ? '' : 'disabled'}>Automatisch ausfüllen</button><button class="btn primary" id="scok">Übernehmen</button></div>
+    </form>`;
+    const draw = () => {
+      if (def.type === 'input') { const v = parseFloat(($('#scval').value || '').replace(',', '.')); sel.si = isNaN(v) ? null : v; }
+      $$('.scb', d).forEach(b => { const on = b.dataset.i != null ? sel[b.dataset.k] === +b.dataset.i : !!sel[b.dataset.k]; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
+      const res = def.result(sumOf(def, items, sel), sel, { ...def, items });
+      $('#scbig').textContent = res.big; $('#sctxt').textContent = res.txt;
+      $('#scres').classList.toggle('bad', !!res.bad); $('#scres').classList.toggle('good', !res.bad && res.big !== '–');
+    };
+    $$('.scb', d).forEach(b => b.onclick = () => { auto = false; if (b.dataset.i != null) sel[b.dataset.k] = sel[b.dataset.k] === +b.dataset.i ? null : +b.dataset.i; else sel[b.dataset.k] = !sel[b.dataset.k]; draw(); });
+    if ($('#scval')) { $('#scval').oninput = () => { auto = false; draw(); }; $('#scval').onkeydown = (e) => { if (e.key === 'Enter') { e.preventDefault(); $('#scok').click(); } }; }
+    // Enter im Score-Fenster = „Übernehmen“, nicht „Abbrechen“
+    d.querySelector('form').onkeydown = (e) => { if (e.key === 'Enter' && e.target.tagName !== 'BUTTON') { e.preventDefault(); $('#scok').click(); } };
+    // Automatisch: Musterlösung eintragen (nicht gemessene Werte bleiben leer)
+    $('#scauto').onclick = (e) => {
+      e.preventDefault(); const t = def.truth(pt);
+      items.forEach(it => { sel[it.k] = known(it, pt) ? t[it.k] : (def.type === 'toggle' ? false : null); });
+      if (def.type === 'input') $('#scval').value = known(items[0], pt) ? String(t.si).replace('.', ',') : '';
+      auto = true; draw();
+    };
+    $('#sccancel').onclick = (e) => { e.preventDefault(); d.close(); };
+    $('#scok').onclick = (e) => {
+      e.preventDefault(); d.close();
+      doAction(id, null, applies ? gradeScore(def, items, sel, pt, auto) : []);
+    };
+    draw(); d.showModal();
+  }
+  // Eigene Berechnung mit der Musterlösung vergleichen
+  function gradeScore(def, items, sel, pt, auto) {
+    const t = def.truth(pt), res = (s) => def.result(sumOf(def, items, s), s, { ...def, items });
+    const mine = res(sel), right = {}, wrong = [], miss = [];
+    // nur die Summe bewertbar (GCS bei Fällen mit eigenem Befundtext ohne c.evm): Teilwerte stehen im Fall nicht fest
+    if (def.totalOnly && !t.exact) {
+      if (!items.every(it => known(it, pt))) return [['warn', 'Schema', `${def.name}: Nicht gemessen – erst das Bewusstsein prüfen (GCS).`]];
+      const sum = sumOf(def, items, sel), all = items.every(it => sel[it.k] != null);
+      if (auto) return [['info', 'Schema', `${def.name} automatisch ausgefüllt: ${mine.big} – ${mine.txt}.`]];
+      return all && sum === t.total ? [['info', 'Schema', `${def.name}: deine Berechnung GCS ${sum} – richtig (${mine.txt}).`]]
+        : [['warn', 'Schema', `${def.name}: deine Berechnung ${all ? 'GCS ' + sum : 'unvollständig'}, gemessen GCS ${t.total}.`]];
+    }
+    items.forEach(it => {
+      if (!known(it, pt)) { miss.push(NEED_NAME[it.need2 && pt.seen[it.need] ? it.need2 : it.need]); right[it.k] = sel[it.k]; return; }
+      right[it.k] = t[it.k];
+      const show = (v) => def.type === 'toggle' ? (v ? 'ja' : 'nein') : def.type === 'input' ? (v == null ? '–' : String(v).replace('.', ',')) : (v == null ? '–' : `${it.opts[v][0]} = ${it.opts[v][1]}`);
+      const same = def.type === 'input' ? sel.si != null && Math.abs(sel.si - t.si) <= 0.05 : def.type === 'toggle' ? !!sel[it.k] === !!t[it.k] : sel[it.k] === t[it.k];
+      if (!same) wrong.push(`${it.l}: du ${show(sel[it.k])}, richtig ${show(t[it.k])}${it.need && it.need !== 'gcs' && pt.seen[it.need] ? ' (' + ({ hf: pt.hf + '/min', rr: pt.rrs + ' mmHg', spo2: pt.spo2 + ' %', af: pt.af + '/min', gcs: 'GCS ' + pt.gcs, temp: pt.temp.toFixed(1).replace('.', ',') + ' °C' }[it.need]) + ')' : ''}`);
+    });
+    const ok = res(right), out = [];
+    const missTxt = miss.length ? ` Nicht gemessen: ${[...new Set(miss)].join(', ')} – erst messen.` : '';
+    if (auto) out.push(['info', 'Schema', `${def.name} automatisch ausgefüllt: ${mine.big} – ${mine.txt}.${missTxt}`]);
+    else if (!wrong.length) out.push([miss.length ? 'warn' : 'info', 'Schema', `${def.name}: deine Berechnung ${mine.big} – richtig (${mine.txt}).${missTxt}`]);
+    else out.push(['warn', 'Schema', `${def.name}: deine Berechnung ${mine.big}, richtig wäre ${ok.big} (${ok.txt}). ${wrong.join('; ')}.${missTxt}`]);
+    return out;
+  }
+
+  // ---------- Scores & Schemata im Fall: Berechnung aus den gemessenen Werten ----------
+  const SEEN_NAME = { af: 'Atemfrequenz', spo2: 'SpO₂', hf: 'Herzfrequenz (Puls / Monitor)', rr: 'Blutdruck', gcs: 'Bewusstsein (GCS)', temp: 'Temperatur' };
+  const missing = (r, keys) => keys.filter(k => !r.seen[k]).map(k => SEEN_NAME[k]);
+  const V = (r, k) => Math.round(r.v[k]);
+  const fmt = (x) => String(x).replace('.', ',');
+  const ageOf = (c) => { const m = String(c.alarm).match(/(\d+)\s*Jahre/); return m ? +m[1] : null; };
+  const needMsg = (name, miss) => `${name}: Erst messen – es fehlen noch ${miss.join(', ')}.`;
+  const SCALC = {
+    // Atemweg nach Prüfungswissen 11.4.3 / 11.4.4 (Schutzreflexe aus dem GCS: Grundlagen)
+    lidreflex(c, r) {
+      const s = reflexOf(c, r);
+      return { t: s === 'vorhanden' ? 'Lidschlussreflex vorhanden: Beim Berühren der Wimpern schließt sich das Lid. Schutzreflexe erhalten.'
+        : s === 'abgeschwächt' ? 'Lidschlussreflex abgeschwächt: Das Lid zuckt nur träge. Schutzreflexe vermindert – Aspirationsgefahr, ein Guedel-Tubus würde nicht toleriert.'
+        : 'Lidschlussreflex erloschen: keine Reaktion. Schutzreflexe fehlen – Atemweg aktiv sichern, Aspirationsgefahr.' };
+    },
+    guedel(c, r) {
+      const s = reflexOf(c, r);
+      if (s !== 'erloschen') return { t: 'Guedel-Tubus eingelegt: Der Patient würgt und wehrt ab, du entfernst ihn wieder.', err: `Guedel-Tubus nur bei tief Bewusstlosen mit erloschenen Schutzreflexen – sonst Erbrechen, Aspiration, Laryngospasmus. Hier: Schutzreflexe ${s}. Alternative: Wendl-Tubus.` };
+      return { t: 'Guedel-Tubus (Größe Mundwinkel bis Ohrläppchen) eingelegt und toleriert: Schutzreflexe erloschen. Kein Aspirationsschutz.',
+        ...(isDone('agb') || isDone('absaugen') ? {} : { warn: 'Vor dem Guedel-Tubus soll die Absaugbereitschaft hergestellt sein (Erbrechen).' }) };
+    },
+    wendl(c, r) {
+      const res = r.v.gcs >= 14.5 ? { t: 'Wendl-Tubus eingelegt. Der Patient ist wach und empfindet ihn als unangenehm.', warn: 'Wacher Patient mit freiem Atemweg: kein Wendl-Tubus nötig.' }
+        : { t: 'Wendl-Tubus (Größe Nasenspitze bis Ohrläppchen, mit Gleitgel) eingelegt und toleriert. Die Atmung wird freier.' };
+      if (c.sb && !res.warn) res.warn = 'V.a. Schädelbasis- / Mittelgesichtsverletzung: Wendl-Tubus nur mit Vorsicht (keine absolute Kontraindikation).';
+      return res;
+    },
+    qsofa(c, r) {
+      const miss = missing(r, ['af', 'rr', 'gcs']); if (miss.length) return needMsg('qSOFA', miss);
+      const af = V(r, 'af'), rrs = V(r, 'rrs'), g = V(r, 'gcs');
+      const p = (af >= 22) + (rrs <= 100) + (g < 15);
+      return { t: `qSOFA ${p} / 3: AF ${af}/min (${af >= 22 ? '+1' : '0'}), RRsys ${rrs} mmHg (${rrs <= 100 ? '+1' : '0'}), ${gcsWord(r, g)} (${g < 15 ? '+1' : '0'}). ${p >= 2 ? 'Positiv (≥ 2): hohes Risiko – bei Infektverdacht BPR Sepsis.' : 'Unter 2 Punkten: schließt eine Sepsis nicht aus – NEWS2 ergänzen.'}` };
+    },
+    news2(c, r) {
+      const miss = missing(r, ['af', 'spo2', 'rr', 'hf', 'gcs', 'temp']); if (miss.length) return needMsg('NEWS2', miss);
+      const af = V(r, 'af'), sp = V(r, 'spo2'), rrs = V(r, 'rrs'), hf = V(r, 'hf'), g = V(r, 'gcs'), t = r.v.temp;
+      const o2 = ['o2', 'o2nasal', 'cpap', 'beutel', 'o2_tracheo'].some(isDone);
+      const copd = c.id === 'copd' || (c.risk && c.risk.copd);
+      const pAf = af <= 8 ? 3 : af <= 11 ? 1 : af <= 20 ? 0 : af <= 24 ? 2 : 3;
+      const pSp = !copd ? (sp <= 91 ? 3 : sp <= 93 ? 2 : sp <= 95 ? 1 : 0)
+        : (sp <= 83 ? 3 : sp <= 85 ? 2 : sp <= 87 ? 1 : sp <= 92 || !o2 ? 0 : sp <= 94 ? 1 : sp <= 96 ? 2 : 3);
+      const pO2 = o2 ? 2 : 0;
+      const pT = t <= 35 ? 3 : t <= 36 ? 1 : t <= 38 ? 0 : t <= 39 ? 1 : 2;
+      const pRr = rrs <= 90 ? 3 : rrs <= 100 ? 2 : rrs <= 110 ? 1 : rrs <= 219 ? 0 : 3;
+      const pHf = hf <= 40 ? 3 : hf <= 50 ? 1 : hf <= 90 ? 0 : hf <= 110 ? 1 : hf <= 130 ? 2 : 3;
+      const pB = g < 15 ? 3 : 0;
+      const parts = [pAf, pSp, pO2, pT, pRr, pHf, pB], sum = parts.reduce((a, b) => a + b, 0), red = parts.some(x => x === 3);
+      const lvl = sum >= 7 ? 'hohes Risiko (Red Flag)' : sum >= 5 ? 'moderates Risiko – Trigger BPR Sepsis bei Infektverdacht' : 'leichtes Risiko';
+      return { t: `NEWS2 ${sum} Punkte: AF ${af} (${pAf}), SpO₂ ${sp} % ${copd ? 'Skala 2 ' : ''}(${pSp}), O₂ ${o2 ? 'ja' : 'nein'} (${pO2}), Temp ${fmt(t.toFixed(1))} °C (${pT}), RRsys ${rrs} (${pRr}), HF ${hf} (${pHf}), Bewusstsein ${g < 15 ? 'verändert' : 'wach'} (${pB}). → ${lvl}.${red && sum < 5 ? ' Achtung: 3 Punkte in einem Einzelparameter = mindestens moderates Risiko.' : ''}` };
+    },
+    si(c, r) {
+      const miss = missing(r, ['hf', 'rr']); if (miss.length) return needMsg('Schockindex', miss);
+      const hf = V(r, 'hf'), rrs = V(r, 'rrs'), si = hf / rrs;
+      return { t: `Schockindex = ${hf} / ${rrs} = ${fmt(si.toFixed(2))}. ${si >= 1 ? 'Ab 1,0: manifester Schock.' : si > 0.9 ? 'Über 0,9: Schockgefahr (Schockraum-Kriterium).' : 'Normal (0,5–0,7) bis grenzwertig.'}` };
+    },
+    spesi(c, r) {
+      const miss = missing(r, ['hf', 'rr', 'spo2']); if (miss.length) return needMsg('sPESI', miss);
+      const age = ageOf(c), hf = V(r, 'hf'), rrs = V(r, 'rrs'), sp = V(r, 'spo2'), rk = c.risk || {};
+      const items = [['Alter > 80', age != null && age > 80], ['Krebserkrankung', !!rk.tumor], ['chron. Herz- / Lungenerkrankung', !!(rk.herzlunge || rk.copd || c.id === 'copd')], ['HF ≥ 110', hf >= 110], ['RRsys < 100', rrs < 100], ['SpO₂ < 90 %', sp < 90]];
+      const p = items.filter(x => x[1]).length;
+      return { t: `sPESI ${p}: ${items.map(([l, ok]) => `${l} ${ok ? '+1' : '0'}`).join(', ')}${age != null ? ` (Alter ${age})` : ''}.${isDone('sampler') ? '' : ' Tumor / Vorerkrankungen: Anamnese noch nicht erhoben.'} ${p >= 1 ? '≥ 1: erhöhtes 30-Tage-Risiko (ca. 10,5 %).' : '0: niedriges Risiko.'} Heparin durch den NotSan nur bei Wells ≥ 5 UND sPESI ≥ 1.` };
+    },
+    wells(c, r) {
+      const hf = r.seen.hf ? V(r, 'hf') : null;
+      return { t: `Wells (LAE): Hier besteht kein klinischer Verdacht auf eine Lungenembolie – keine TVT-Zeichen, keine OP / Immobilisation, keine frühere TVT / LAE, keine Hämoptyse, kein Tumor bekannt, andere Diagnose wahrscheinlicher.${hf != null ? ` HF > 100: ${hf > 100 ? '1,5' : '0'}.` : ''} → unter 5 Punkten (LAE unwahrscheinlich).` };
+    },
+    wellstvt() { return 'Wells (TVT): Keine Beinschwellung, kein Druckschmerz entlang der tiefen Venen, keine Umfangsdifferenz – keine Hinweise auf eine tiefe Venenthrombose.'; },
+    nexus(c) { return /Trauma|Sturz|Unfall/i.test(c.cat + ' ' + c.alarm + ' ' + c.title) ? 'NEXUS: Bitte die fünf Kriterien am Patienten prüfen (Mittelliniendruckschmerz, Neurologie, GCS 15, Intoxikation, ablenkende Verletzung).' : 'NEXUS: Kein Trauma – die HWS-Kriterien sind hier nicht anwendbar.'; },
+    apgar() { return 'APGAR: Hier gibt es kein Neugeborenes zu beurteilen.'; },
+    gcsscore(c, r) {
+      const miss = missing(r, ['gcs']); if (miss.length) return needMsg('GCS', miss);
+      const g = Math.round(r.meas.gcs ? r.meas.gcs.v : r.v.gcs), x = evmAt(c, g);   // Wert der letzten Bewusstseinsprüfung
+      return { t: `GCS ${g}${gcsExact(c) ? ` (E${x[0]} V${x[1]} M${x[2]}${gcsKid(c) ? ', Kinder-GCS' : ''})` : ''}${g >= 15 ? ': wach, orientiert.' : `: ${g >= 13 ? 'leichtes' : g >= 9 ? 'mittelschweres' : 'schweres'} SHT nach GCS.${g <= 8 ? ' Red Flag: Schutzreflexe gefährdet, Atemweg sichern.' : ''}`}` };
+    },
+    befastscore(c) {
+      const t = (c.res && c.res.befast) ? (typeof c.res.befast === 'string' ? c.res.befast : c.res.befast.t) : 'Balance, Eyes, Face, Arms, Speech unauffällig.';
+      return `BE-FAST: ${t}`;
+    }
+  };
+
+  // ======================= Fall spielen =======================
+  let MON = null, curGroup = 'org', showLog = true;
+  // Blindmodus (Fahrplan 25 Teil 5): eigene Adresse, damit die Fall-id die Diagnose nicht verrät; bevorzugt ungespielte / schwache Fälle
+  let NEW_BLIND = false;
+  ET.fcNewBlind = () => { NEW_BLIND = true; };
+  ET.fcDropMemory = () => { RUN = null; CASE = null; UNDO = []; };   // Selbsttest: Neuladen nachstellen (Lauf nur noch in localStorage)
+  // für Heute → „Fall fortsetzen“: { href, title, t } oder null
+  ET.savedCase = () => { const sv = savedRun(); return sv && { href: sv.run.blind ? '#/fall/zufall' : '#/fall/' + sv.c.id, title: sv.run.blind ? '🎲 Einsatz' : sv.c.title, t: sv.run.t || 0, blind: !!sv.run.blind }; };   // Startseite „🎲 Zufälliger Einsatz“ (Fahrplan 28)
+  function pickBlind() {
+    const lastId = (P.runs[P.runs.length - 1] || {}).id, pool = CASES.filter(c => c.id !== lastId);
+    const wt = (c) => P.best[c.id] == null || P.best[c.id] < 65 ? 3 : 1, sum = pool.reduce((a, c) => a + wt(c), 0);
+    let x = Math.random() * sum; for (const c of pool) { x -= wt(c); if (x < 0) return c; } return pool[0];
+  }
+  route(/^\/fall\/([\w-]+)$/, (id) => {
+    if (id === 'zufall') {
+      const keep = !NEW_BLIND && ((RUN && RUN.blind && !RUN.finished) || restoreRun(sv => !!sv.run.blind));
+      if (!keep) { NEW_BLIND = false; startCase(pickBlind()); RUN.blind = true; }
+      curGroup = 'org'; renderPlay(); return;
+    }
+    const c = CASES.find(x => x.id === id);
+    if (!c) { app().innerHTML = `<div class="pagehead"><h1>Fall nicht gefunden</h1></div><a class="btn" href="#/faelle">Zur Übersicht</a>`; return; }
+    // gespeicherter, nicht abgeschlossener Durchgang dieses Falls (z.B. nach Neuladen) wird fortgesetzt
+    if (!RUN || CASE !== c || RUN.finished) { if (!restoreRun(sv => sv.c === c && !sv.run.blind)) startCase(c); }
+    curGroup = 'org';
+    renderPlay();
+  });
+
+  function monitorRhythm() {
+    const r = RUN; let base = CASE.rhythm || 'sinus';
+    (CASE.rhythmAfter || []).forEach(x => { if (isDone(x.after)) base = x.r; });
+    if (['sinus', 'tachy', 'brady'].includes(base)) return r.v.hf > 100 ? 'tachy' : r.v.hf < 60 ? 'brady' : 'sinus';
+    return base;
+  }
+
+  // Ein EKG-Ausdruck: 12-Kanal (aktueller Rhythmus + ST-Muster des Falls) oder Rhythmusstreifen
+  function ekgHTML(e, i, all) {
+    const strip = e.k === 'strip', head = strip ? (e.ar ? 'Rhythmusstreifen (kein 12-Kanal-EKG möglich)' : 'Rhythmusstreifen') : '12-Kanal-EKG';
+    const svg = strip ? EKG.stripSVG(e.rh, { hf: e.hf, dur: 8 }) : EKG.twelveSVG(EKG.INFARCT[CASE.ekg12] ? CASE.ekg12 : 'normal', e.hf, e.rh);
+    const note = strip ? 'Befunde selbst: Frequenz, Regelmäßigkeit, P-Wellen, QRS-Breite.' : 'Befunde selbst: Rhythmus, Frequenz, QRS-Breite, ST-Hebungen und -Senkungen.';
+    const body = `<div class="strip zoomable" tabindex="0">${svg}</div><p class="note">${note} Antippen zum Vergrößern.</p>`;
+    return i === all.length - 1 ? `<div class="ekgp" data-k="${e.k}"><h4>${head} <small>Minute ${pad2(e.t)}</small></h4>${body}</div>`
+      : `<details class="ekgp" data-k="${e.k}"><summary>${head} · Minute ${pad2(e.t)}</summary>${body}</details>`;
+  }
+  // Rhythmusstreifen vom Monitor drucken: kostet keine Zeit, landet bei den EKG-Ausdrucken
+  function printStrip() {
+    const r = RUN; if (!r.seen.ekg || r.finished) return;
+    snapshot('Rhythmusstreifen');
+    r.ekgs.push({ t: r.t, rh: monitorRhythm(), hf: Math.round(r.v.hf), k: 'strip' });
+    logIt('info', 'Rhythmusstreifen', 'Vom Monitor ausgedruckt.', { ekg: 1 });
+    updatePlay();
+  }
+
+  function renderPlay() {
+    const c = CASE;
+    app().innerHTML = `
+    <div class="playbar">
+      <a class="btn ghost sm" href="#/faelle" aria-label="Zur Übersicht">←</a>
+      <div class="pt">${RUN.blind ? '<b>🎲 Einsatz</b><span>Titel und Diagnose verborgen</span>' : `<b>${esc(c.title)}</b><span>${esc(c.cat)} · ${LVL[c.level]}</span>`}</div>
+      <div class="clock" id="clock" title="Einsatzzeit">00′</div>
+      <button class="btn primary sm" id="finish">Übergabe</button>
+      <div class="logbar" id="logbar" role="button" tabindex="0" aria-expanded="false" aria-controls="logdrop"><span class="lgt">Protokoll ▾</span><span class="lastlog" id="lastlog">Noch keine Maßnahmen.</span></div>
+      <ol class="logdrop" id="logdrop" hidden></ol>
+    </div>
+    <div class="play">
+      <div class="col-l">
+        <details class="panel scene" open><summary><b>Alarmierung</b></summary><p class="alarm">${esc(c.alarm)}</p><p>${esc(c.scene)}</p></details>
+        <section class="monitor" aria-label="Patientenmonitor">
+          <canvas id="mon"></canvas>
+          <div class="nums" id="nums"></div>
+          <div class="mon-tools"><button class="mt" id="beep" aria-pressed="${SET.beep}">${SET.beep ? '🔊' : '🔈'} Ton</button><button class="mt" id="strip" hidden title="Rhythmusstreifen ausdrucken – kostet keine Zeit">🖨 Streifen drucken</button><label class="mt nibpsel" id="nibpw" hidden title="Automatische Blutdruckmessung – kostet keine Zeit">NIBP auto <select id="nibp" aria-label="Intervall der automatischen Blutdruckmessung"><option value="0">aus</option><option value="3">3 min</option><option value="5">5 min</option><option value="10">10 min</option></select></label></div>
+        </section>
+        <section class="panel twelve-wrap" id="twelve" hidden></section>
+        <section class="panel log" id="logp"><h3>Einsatzprotokoll</h3><ol id="log"></ol></section>
+      </div>
+      <div class="col-r">
+        <div class="casetools"><button type="button" class="btn sm" id="undo" disabled>↶ Rückgängig</button><button type="button" class="btn ghost sm" id="restart">↺ Fall neu starten</button></div>
+        <div class="actsearch"><input id="actq" type="search" autocomplete="off" placeholder="Maßnahme suchen – z.B. Zugang, Puls, Adrenalin" aria-label="Maßnahme in allen Gruppen suchen"></div>
+        <nav class="groups" id="groups">${GROUPS.map(g => `<button class="grp ${g[0] === curGroup ? 'on' : ''}" data-g="${g[0]}"><span class="gk">${g[1]}</span><span class="gl">${g[2]}</span></button>`).join('')}</nav>
+        <div class="acts" id="acts"></div>
+        <p class="hint">Jede Maßnahme kostet Zeit. Vitalwerte siehst du erst, wenn du sie misst oder das Gerät angeschlossen ist.</p>
+        <label class="pchk hint"><input type="checkbox" id="doseAsk" ${doseAsk() ? 'checked' : ''}> Bei Medikamenten die Dosis abfragen (Anweisung lesen, Dosis eingeben – überspringbar)</label>
+        <label class="pchk hint"><input type="checkbox" id="scoreAsk" ${scoreAsk() ? 'checked' : ''}> Scores & Schemata selbst ausfüllen (mit „Automatisch ausfüllen“, ★ = passt zum Fall)</label>
+        <label class="pchk hint"><input type="checkbox" id="flAsk" ${firstLook() ? 'checked' : ''}> Ersteindruck zu Beginn selbst einschätzen (kritisch / zeitkritisch / nicht kritisch)</label>
+        <label class="pchk hint"><input type="checkbox" id="enAsk" ${energyAsk() ? 'checked' : ''}> Energie bei Kardioversion / Pacing selbst eingeben (Joule, Frequenz, mA)</label>
+      </div>
+    </div>
+    <div class="fbtoast" id="fbt" aria-live="polite" hidden></div>
+    <dialog id="handover" class="dlg"></dialog>
+    <dialog id="dosedlg" class="dlg"></dialog>
+    <dialog id="scoredlg" class="dlg"></dialog>
+    <dialog id="formdlg" class="dlg"></dialog>
+    <dialog id="endlg" class="dlg"></dialog>`;
+    $('#doseAsk').onchange = () => { SET.doseAsk = $('#doseAsk').checked; store.set('et-settings', SET); drawActs(); };
+    $('#scoreAsk').onchange = () => { SET.scoreAsk = $('#scoreAsk').checked; store.set('et-settings', SET); drawActs(); };
+    $('#flAsk').onchange = () => { SET.firstLook = $('#flAsk').checked; store.set('et-settings', SET); drawActs(); };
+    $('#enAsk').onchange = () => { SET.energyAsk = $('#enAsk').checked; store.set('et-settings', SET); };
+    RUN.shown = RUN.log.length;
+    $$('#groups .grp').forEach(b => b.onclick = () => { actQ = ''; $('#actq').value = ''; curGroup = b.dataset.g; $$('#groups .grp').forEach(x => x.classList.toggle('on', x === b)); drawActs(); });
+    // Suche über alle Gruppen (Escape leert die Suche)
+    actQ = '';
+    $('#actq').oninput = () => { actQ = $('#actq').value.trim(); $$('#groups .grp').forEach(x => x.classList.toggle('on', !actQ && x.dataset.g === curGroup)); drawActs(); };
+    $('#actq').onkeydown = (e) => { if (e.key === 'Escape') { $('#actq').value = ''; $('#actq').oninput(); } };
+    $('#finish').onclick = openHandover;
+    $('#undo').onclick = undoStep;
+    $('#restart').onclick = restartCase;
+    // Einsatzprotokoll-Leiste: immer sichtbar, Antippen klappt das ganze Protokoll auf / zu
+    const tglLog = () => { const dr = $('#logdrop'), open = dr.hidden; dr.hidden = !open; $('#logbar').setAttribute('aria-expanded', open); $('#logbar .lgt').textContent = open ? 'Protokoll ▴' : 'Protokoll ▾'; updatePlay(); };
+    $('#logbar').onclick = tglLog; $('#logbar').onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); tglLog(); } };
+    $('#strip').onclick = printStrip;
+    $('#nibp').onchange = () => { const v = +$('#nibp').value; RUN.nibp = v; logIt('info', 'NIBP', v ? `Automatische Messung alle ${v} Minuten.` : 'Automatische Messung aus.'); updatePlay(); };
+    $('#beep').onclick = () => { SET.beep = !SET.beep; store.set('et-settings', SET); MON.setBeep(SET.beep); $('#beep').textContent = (SET.beep ? '🔊' : '🔈') + ' Ton'; $('#beep').setAttribute('aria-pressed', SET.beep); };
+    MON = EKG.Monitor($('#mon'), () => ({ rhythm: monitorRhythm(), hf: RUN.v.hf, spo2: RUN.v.spo2, showEkg: !!RUN.seen.ekg, showPleth: !!RUN.seen.spo2,
+      showCapno: !!RUN.seen.etco2, etco2: RUN.v.etco2, af: RUN.v.af, capForm: CASE.kapnoForm }));
+    MON.setBeep(SET.beep);
+    ET.setCleanup(() => { MON && MON.stop(); MON = null; });
+    drawActs(); updatePlay();
+  }
+  // ---------- Rx: ein Knopf je Medikament (nur der Name), Darreichungsform wird danach gewählt ----------
+  const RX_FORM = {
+    ass: 'Injektion i.v.', ass_oral: 'Tablette oral', heparin: 'Injektion i.v.', nitro: 'Spray sublingual',
+    salbu: 'Inhalation (Vernebler)', ipra: 'Inhalation (Vernebler)', predni: 'Injektion i.v.', prednison_rek: 'Zäpfchen rektal',
+    adre_im: 'Injektion i.m. (unverdünnt, 1 mg/ml)', adre_neb: 'Inhalation (Vernebler)', adre_brady: 'Bolus i.v. verdünnt (1 mg / 100 ml)', adre_rea: 'Bolus i.v. / i.o. (1 mg/ml)',
+    dimetinden: 'Injektion i.v.', glukose: 'Injektion i.v. (in laufende VEL)', glukose_oral: 'Gel / Saft oral', txa: 'Kurzinfusion i.v.',
+    esketamin: 'Injektion i.v.', esketamin_nasal: 'nasal (MAD) / i.m.', paracetamol: 'Kurzinfusion i.v.', fieber_rek: 'Zäpfchen rektal',
+    dimenhydrinat: 'Injektion i.v.', dimenhydrinat_rek: 'Zäpfchen rektal', nalbuphin: 'Injektion i.v.', nalbuphin_nasal: 'nasal (MAD) / i.m.',
+    butylscop: 'Injektion i.v.', morphin: 'Injektion i.v. (fraktioniert)', fentanyl: 'Injektion i.v. (fraktioniert)', fentanyl_nasal: 'nasal (MAD) / i.m.',
+    midazolam: 'nasal (MAD)', midazolam_kind: 'buccal / nasal (Kind)', midazolam_buccal: 'buccal (Applikationsspritze)', midazolam_iv: 'Injektion i.v.',
+    midazolam_im: 'Injektion i.m.', midazolam_analgo: 'Injektion i.v., 1–2 mg (mit Esketamin)', atropin: 'Injektion i.v.', urapidil: 'Injektion i.v. (titriert)',
+    furosemid: 'Injektion i.v.', naloxon: 'Injektion i.v. (fraktioniert)', glucagon: 'Injektion i.m.', glucagon_nasal: 'Nasenpulver (nasal)',
+    ibuprofen: 'Saft / Zäpfchen', ibuprofen_iv: 'Kurzinfusion i.v.', metoprolol: 'Injektion i.v.', amiodaron: 'Bolus i.v. / i.o.', lidocain: 'Bolus i.v. / i.o.'
+  };
+  const drugOfAct = (id) => (DOSIS.ACT_DOSE[id] || {}).d || ({ glukose_oral: 'glukose' })[id] || id;
+  const drugName = (dr) => ((ET.DRUGS || []).find(x => x.id === dr) || { name: (ACT[dr] || { l: dr }).l }).name;
+  const visibleActs = (g) => ACTIONS.filter(a => a.g === g && (!a.kit || [].concat(a.kit).some(k => (CASE.kits || []).includes(k))));
+  // Auswahl wie im Dosisrechner: nach Indikation gruppiert, je Weg ein Eintrag (Anwendungen aus data/dosis.js).
+  // Deckt mehr als ein Knopf denselben Weg ab (z.B. Midazolam nasal: Erwachsene / Kind), wird passend zum Patienten gewählt.
+  function formOptions(dr) {
+    const acts = visibleActs('med').filter(a => drugOfAct(a.id) === dr), kid = DOSIS.casePatient(CASE).age < 18;
+    const schemesOf = (id) => { const m = DOSIS.ACT_DOSE[id]; return m ? (typeof m.s === 'function' ? m.s(CASE) : m.s) : []; };
+    // Jeder Weg nur einmal: gleicher Weg bei mehreren Anwendungen (Midazolam i.v.: Krampfanfall / Analgosedierung)
+    // → ein Eintrag mit mehreren Anwendungen; die passende wird aus dem Fall gewählt, im Dosis-Fenster änderbar
+    const opts = [], used = new Set();
+    (DOSIS.D[dr] || []).forEach(s => {
+      const cands = acts.filter(a => schemesOf(a.id).includes(s.id)); if (!cands.length) return;
+      const pref = (a) => (/_kind$/.test(a.id) ? (kid ? 0 : 2) : 1) + (a.alias ? 0.5 : 0);
+      const a = cands.slice().sort((x, y) => pref(x) - pref(y))[0]; cands.forEach(x => used.add(x.id));
+      const route = (s.l.includes(' – ') ? s.l.split(' – ')[1] : s.l).replace(/\s*\((Erwachsene|Kind)\)$/, '');
+      let o = opts.find(x => x.label === route);
+      if (!o) opts.push(o = { label: route, pairs: [] });
+      o.pairs.push({ a, s: s.id, use: s.l });
+    });
+    // Knöpfe ohne SAA-Dosierung (z.B. Glukose oral)
+    acts.filter(a => !used.has(a.id)).forEach(a => opts.push({ label: RX_FORM[a.id] || a.l, pairs: [{ a, s: null, use: '' }] }));
+    // passende Anwendung zuerst: im Fall vorgesehen (Bewertung / Befunde), sonst Analgosedierung nach Esketamin, sonst die erste
+    const inCase = (id) => !!((CASE.res || {})[id] || (CASE.score || []).some(x => [...(x.any || []), ...(x.all || [])].includes(id)));
+    opts.forEach(o => o.pairs.sort((x, y) => (inCase(y.a.id) - inCase(x.a.id)) || ((y.s === 'analgo' && (isDone('esketamin') || isDone('esketamin_nasal'))) - (x.s === 'analgo' && (isDone('esketamin') || isDone('esketamin_nasal'))))));
+    return opts;
+  }
+  function pickForm(dr) {
+    const d = $('#formdlg'), own = RUN.own || {}, opts = formOptions(dr);
+    // nur ein Weg → kein Auswahlfenster, direkt weiter
+    if (opts.length === 1) { d.innerHTML = ''; const o = opts[0], p0 = o.pairs[0]; return pressAct(p0.a.id, p0.s, o.pairs.length > 1 ? o.pairs.map(p => ({ id: p.a.id, s: p.s, use: p.use })) : null); }
+    // Darstellung wie im Dosisrechner (Einsatz-Tab): Wege als Chips, Angaben zum gewählten Weg darunter
+    const info = opts.map(o => { const a = o.pairs[0].a, blocked = a.iv && !isDone('iv') && !isDone('io'), given = o.pairs.some(p => own[p.a.id]);
+      return { blocked, given, txt: `${a.min ? a.min + ' min' : 'sofort'}${a.iv ? ' · braucht Zugang' + (blocked ? ' – noch keiner gelegt' : '') : ''}${given ? ' · schon gegeben' : ''}` }; });
+    d.innerHTML = `<form method="dialog" class="ho dose rpick">
+      <header class="dhead"><div><h2>${esc(drugName(dr))}</h2><p class="rsub">Applikationsweg wählen</p></div><button class="dx" id="fcancel" aria-label="Abbrechen">×</button></header>
+      <div class="chips llinks rchips" role="radiogroup" aria-label="Applikationsweg">${opts.map((o, i) => `<label class="chip rchip ${i === 0 ? 'on' : ''} ${info[i].blocked ? 'blk' : ''}"><input type="radio" name="form" value="${i}" data-a="${o.pairs.map(p => p.a.id).join(' ')}" ${i === 0 ? 'checked' : ''}><span>${esc(o.label)}</span>${info[i].given ? '<i aria-label="schon gegeben">✓</i>' : ''}</label>`).join('')}</div>
+      <p class="rinfo" id="rinfo" aria-live="polite"></p>
+      <button class="btn primary rgo" id="fok">Weiter</button>
+    </form>`;
+    const sel = () => { const i = +((d.querySelector('input[name=form]:checked') || {}).value || 0); $$('.rchip', d).forEach((l, k) => l.classList.toggle('on', k === i)); $('#rinfo').textContent = info[i].txt; $('#rinfo').classList.toggle('warn', info[i].blocked); };
+    $$('input[name=form]', d).forEach(x => x.onchange = sel); sel();
+    $('#fcancel').onclick = (e) => { e.preventDefault(); d.close(); };
+    d.querySelector('form').onkeydown = (e) => { if (e.key === 'Enter' && e.target.tagName !== 'BUTTON') { e.preventDefault(); $('#fok').click(); } };
+    $('#fok').onclick = (e) => {
+      e.preventDefault(); const v = (d.querySelector('input[name=form]:checked') || {}).value; d.close(); if (v == null) return;
+      const o = opts[+v], p0 = o.pairs[0];
+      pressAct(p0.a.id, p0.s, o.pairs.length > 1 ? o.pairs.map(p => ({ id: p.a.id, s: p.s, use: p.use })) : null);
+    };
+    d.showModal(); if (!(window.matchMedia && matchMedia('(pointer: fine)').matches) && document.activeElement) document.activeElement.blur();
+  }
+  let actQ = '';
+  // Suchergebnis: passende Maßnahmen aus allen Gruppen (mit Gruppenname), Medikamente als Wirkstoff-Knopf
+  function drawSearch() {
+    const q = actQ.toLowerCase(), gName = (g) => (GROUPS.find(x => x[0] === g) || [, , g])[2];
+    const non = ACTIONS.filter(a => a.g !== 'med' && (!a.kit || [].concat(a.kit).some(k => (CASE.kits || []).includes(k))) && (actLabel(a).toLowerCase().includes(q) || a.id.includes(q)));
+    const drugs = {};
+    visibleActs('med').forEach(a => { const dr = drugOfAct(a.id); if (drugName(dr).toLowerCase().includes(q) || (RX_FORM[a.id] || '').toLowerCase().includes(q)) (drugs[dr] = drugs[dr] || []).push(a); });
+    const html = non.map(a => { const d = isDone(a.id), blocked = a.iv && !isDone('iv') && !isDone('io');
+      return `<button class="act ${d ? 'done' : ''} ${blocked ? 'blocked' : ''}" data-a="${a.id}"><span class="al">${esc(actLabel(a))}</span><span class="am">${esc(gName(a.g))} · ${a.min ? a.min + ' min' : 'sofort'}${d && RUN.cnt[a.id] ? ' · ✓' : ''}</span></button>`; })
+      .concat(Object.entries(drugs).sort((x, y) => drugName(x[0]).localeCompare(drugName(y[0]), 'de')).map(([dr, acts]) => `<button class="act" data-drug="${dr}"><span class="al">${esc(drugName(dr))}</span><span class="am">Medikamente · ${acts.length} ${acts.length === 1 ? 'Form' : 'Formen'}</span></button>`)).join('');
+    $('#acts').innerHTML = html || `<p class="empty">Keine Maßnahme zu „${esc(actQ)}“. Andere Schreibweise versuchen oder eine Gruppe wählen.</p>`;
+    // nach dem Antippen die Suche leeren, damit der nächste Schritt frisch gesucht werden kann
+    const done = () => { actQ = ''; const i = $('#actq'); if (i) i.value = ''; $$('#groups .grp').forEach(x => x.classList.toggle('on', x.dataset.g === curGroup)); };
+    $$('#acts [data-a]').forEach(b => b.onclick = () => { const id = b.dataset.a; done(); pressAct(id); });
+    $$('#acts [data-drug]').forEach(b => b.onclick = () => { const dr = b.dataset.drug; done(); drawActs(); pickForm(dr); });
+  }
+  // ---------- Ersteindruck (First Look): vor der ersten Maßnahme selbst einschätzen (Einstellung SET.firstLook, Standard: an) ----------
+  const firstLook = () => SET.firstLook !== false;
+  const FL_NAME = { kritisch: 'kritisch', zeitkritisch: 'nicht kritisch, aber zeitkritisch (ABC stabil)', nicht: 'nicht kritisch' };
+  const FL_OPTS = [['kritisch', 'Kritisch', 'ABCDE-Problem – sofort handeln'], ['zeitkritisch', 'Nicht kritisch, aber zeitkritisch', 'ABC stabil, das Krankheitsbild braucht schnell die Klinik'], ['nicht', 'Nicht kritisch', 'ABC stabil, kein Zeitdruck']];
+  const needFL = () => firstLook() && CASE.krit && RUN.fl == null && !RUN.finished;
+  function drawFL() {
+    $('#acts').innerHTML = `<div class="panel flpanel" id="fl"><p class="eyebrow">Ersteindruck (First Look)</p><p><b>Wie wirkt der Patient auf den ersten Blick?</b> Lies Alarmierung und Lage – erst entscheiden, dann handeln.</p>
+      <div class="flopts">${FL_OPTS.map(([k, l, d]) => `<button type="button" class="btn flopt" data-fl="${k}"><b>${l}</b><span>${d}</span></button>`).join('')}</div></div>`;
+    $$('#fl [data-fl]').forEach(b => { b.onclick = () => chooseFL(b.dataset.fl); });
+  }
+  function chooseFL(k) {
+    if (!needFL()) return;
+    RUN.fl = k;
+    doAction('ersteindruck');                         // Auflösung: Ersteindruck-Text des Falls
+    const ok = k === CASE.krit;
+    logIt(ok ? 'info' : 'warn', 'Deine Einschätzung', ok ? `${FL_NAME[k]} – richtig.` : `${FL_NAME[k]}. Richtig wäre: ${FL_NAME[CASE.krit]}.`);
+    updatePlay();
+  }
+  function drawActs() {
+    if (needFL()) return drawFL();
+    if (actQ) return drawSearch();
+    if (curGroup === 'med') {
+      // Medikamente: je Wirkstoff ein Knopf, A–Z
+      const own = RUN.own || {}, groups = {};
+      visibleActs('med').forEach(a => { (groups[drugOfAct(a.id)] = groups[drugOfAct(a.id)] || []).push(a); });
+      const list = Object.entries(groups).map(([dr, acts]) => ({ dr, acts, name: drugName(dr) })).sort((x, y) => x.name.localeCompare(y.name, 'de'));
+      $('#acts').innerHTML = list.map(e => {
+        const n = e.acts.reduce((s, a) => s + (own[a.id] ? RUN.cnt[a.id] || 1 : 0), 0), blocked = e.acts.every(a => a.iv && !isDone('iv') && !isDone('io'));
+        // Zeitbedarf wie früher: „sofort“, „1 min“ oder Spanne über alle Darreichungsformen; „i.v.“ wenn alle einen Zugang brauchen
+        const mins = e.acts.map(a => a.min || 0), lo = Math.min(...mins), hi = Math.max(...mins);
+        const t = (x) => x ? x + ' min' : 'sofort', time = lo === hi ? t(lo) : `${t(lo)} – ${hi} min`;
+        return `<button class="act ${n ? 'done' : ''} ${blocked ? 'blocked' : ''}" data-drug="${e.dr}"><span class="al">${esc(e.name)}</span><span class="am">${time}${e.acts.every(a => a.iv) ? ' · i.v.' : ''}${n ? ` · ✓${n > 1 ? '×' + n : ''}` : ''}</span></button>`;
+      }).join('');
+      $$('#acts .act').forEach(b => b.onclick = () => pickForm(b.dataset.drug));
+      return;
+    }
+    const list = visibleActs(curGroup);
+    // Scores: passende zuerst (★)
+    const fit = curGroup === 'sc' ? SCH.fits(CASE) : [];
+    if (fit.length) list.sort((x, y) => fit.includes(y.id) - fit.includes(x.id));
+    $('#acts').innerHTML = list.map(a => {
+      const d = isDone(a.id), blocked = a.iv && !isDone('iv') && !isDone('io');
+      const ask = doseAsk() && doseMap(a.id), star = fit.includes(a.id), selfSc = a.g === 'sc' && scoreAsk() && SCH_DEF(a.id);
+      return `<button class="act ${d ? 'done' : ''} ${blocked ? 'blocked' : ''} ${star ? 'fit' : ''}" data-a="${a.id}"><span class="al">${star ? '★ ' : ''}${esc(actLabel(a))}</span><span class="am">${a.min ? a.min + ' min' : 'sofort'}${a.iv ? ' · i.v.' : ''}${ask ? ' · Dosis eingeben' : ''}${selfSc ? ' · selbst ausfüllen' : ''}${star ? ' · passt zum Fall' : ''}${d && RUN.cnt[a.id] ? ` · ✓${RUN.cnt[a.id] > 1 ? '×' + RUN.cnt[a.id] : ''}` : ''}</span></button>`;
+    }).join('');
+    $$('#acts .act').forEach(b => b.onclick = () => pressAct(b.dataset.a));
+  }
+  function tile(cls, label, value, unit, alarm, sub) {
+    return `<div class="num ${cls} ${alarm ? 'alarm' : ''}"><span class="nl">${label}</span><span class="nv">${value}</span><span class="nu">${unit}${sub ? ' · ' + sub : ''}</span></div>`;
+  }
+  function updatePlay(flash = []) {
+    const r = RUN; if (!$('#nums')) return;
+    $('#clock').textContent = pad2(r.t) + '′';
+    const hfVis = r.seen.ekg || r.seen.spo2, sp = r.seen.spo2;
+    const m = r.meas;
+    $('#nums').innerHTML =
+      tile('hf', 'HF', hfVis ? Math.round(r.v.hf) : '--', '/min', hfVis && out('hf', r.v.hf)) +
+      tile('sp', 'SpO₂', sp ? Math.round(r.v.spo2) : '--', '%', sp && out('spo2', r.v.spo2)) +
+      tile('rr', 'NIBP', m.rr ? `${m.rr.s}/${m.rr.d}` : '--/--', 'mmHg', m.rr && out('rrs', m.rr.s), m.rr ? pad2(m.rr.m) + '′' : '') +
+      (r.seen.etco2 ? tile('af', 'etCO₂', Math.round(r.v.etco2), 'mmHg', out('etco2', r.v.etco2) || out('af', r.v.af), 'AF ' + Math.round(r.v.af) + '/min')
+        : tile('af', 'AF', m.af ? Math.round(m.af.v) : '--', '/min', m.af && out('af', m.af.v))) +
+      `<div class="num misc"><span class="nl">BZ</span><span class="nv s">${m.bz ? Math.round(m.bz.v) : '--'}</span><span class="nl">GCS</span><span class="nv s">${m.gcsN ? Math.round(m.gcsN.v) : '--'}</span><span class="nl">Temp</span><span class="nv s">${m.temp ? m.temp.v.toFixed(1).replace('.', ',') : '--'}</span></div>`;
+    const map = { ekg: '.hf', hf: '.hf', spo2: '.sp', rr: '.rr', af: '.af', etco2: '.af', bz: '.misc', gcs: '.misc', temp: '.misc' };
+    flash.forEach(k => { const el = map[k] && $('#nums ' + map[k]); if (el) el.classList.add('flash'); });
+    // Protokoll: chronologisch, neueste Einträge unten (automatisch nach unten gescrollt)
+    const fresh = r.shown || 0;
+    $('#log').innerHTML = r.log.length ? r.log.map((l, i) => `<li class="${l.kind}${i >= fresh ? ' new' : ''}"><span class="m">${pad2(l.m)}′</span><span>${l.b ? `<b>${esc(l.b)}.</b> ` : ''}${esc(l.x)}${l.ekg ? ' <button class="linkbtn" data-ekg="1">EKG ansehen</button>' : ''}</span></li>`).join('') : '<li class="empty">Noch keine Maßnahmen. Beginne mit der Lage.</li>';
+    $('#log').scrollTop = $('#log').scrollHeight;
+    // Leiste unter der Kopfzeile: letzter Eintrag; aufgeklappt das ganze Protokoll (neueste unten)
+    const last = r.log[r.log.length - 1], lb = $('#logbar');
+    if (lb) {
+      lb.className = 'logbar ' + (last ? last.kind : '');
+      $('#lastlog').textContent = last ? `${pad2(last.m)}′ ${last.b ? last.b + '. ' : ''}${last.x}` : 'Noch keine Maßnahmen.';
+      const dr = $('#logdrop');
+      if (!dr.hidden) { dr.innerHTML = r.log.map(l => `<li class="${l.kind}"><span class="m">${pad2(l.m)}′</span><span>${l.b ? `<b>${esc(l.b)}.</b> ` : ''}${esc(l.x)}</span></li>`).join('') || '<li>Noch keine Maßnahmen.</li>'; dr.scrollTop = dr.scrollHeight; }
+    }
+    $$('#log [data-ekg]').forEach(b => b.onclick = () => { const t = $('#twelve'); t.scrollIntoView({ behavior: 'smooth', block: 'center' }); });
+    // Rückmeldung auf dem Bildschirm: was die letzte Maßnahme ergeben hat
+    const neu = r.log.slice(fresh); r.shown = r.log.length;
+    const fb = $('#fbt');
+    if (fb && neu.length) {
+      fb.innerHTML = neu.map(l => `<p class="${l.kind}">${l.b ? `<b>${esc(l.b)}.</b> ` : ''}${esc(l.x)}</p>`).join('') + '<button type="button" class="fbx" aria-label="Schließen">×</button>';
+      fb.hidden = false; fb.classList.remove('show'); void fb.offsetWidth; fb.classList.add('show');
+      fb.querySelector('.fbx').onclick = () => { fb.hidden = true; };
+      clearTimeout(fb._t); fb._t = setTimeout(() => { fb.hidden = true; }, neu.some(l => l.kind === 'err' || l.kind === 'warn') ? 9000 : 5000);
+    }
+    // EKG-Ausdrucke: jeder Ausdruck einzeln, neuester oben offen, ältere zugeklappt (neu gezeichnet nur, wenn sich die Anzahl ändert)
+    const tw = $('#twelve');
+    if (tw && tw.dataset.n !== String(r.ekgs.length)) {
+      tw.dataset.n = r.ekgs.length; tw.hidden = !r.ekgs.length;
+      tw.innerHTML = r.ekgs.length ? `<h3>EKG-Ausdrucke <small>${r.ekgs.length}</small></h3>` + r.ekgs.map(ekgHTML).reverse().join('') : '';
+      if (r.ekgs.length) bindZoom(tw);
+    }
+    const sb = $('#strip'); if (sb) sb.hidden = !r.seen.ekg;
+    const nw = $('#nibpw'); if (nw) { nw.hidden = !r.meas.rr; $('#nibp').value = String(r.nibp || 0); }
+    drawActs();
+    const ub = $('#undo'); if (ub) { ub.disabled = !UNDO.length; ub.title = UNDO.length ? 'Rückgängig: ' + UNDO[UNDO.length - 1].label : 'Noch nichts rückgängig zu machen'; }
+    saveRun();
+  }
+
+  // ---------- Übergabe ----------
+  // Verdachtsdiagnosen gemischt anzeigen (in den Daten steht die richtige immer an erster Stelle); Reihenfolge bleibt je Durchgang gleich
+  const dxOrder = () => RUN.dxOrder || (RUN.dxOrder = ET.shuffle(CASE.dx.opts.map((_, i) => i)));
+  function openHandover() {
+    const c = CASE, d = $('#handover');
+    d.innerHTML = `<form method="dialog" class="ho">
+      <h2>Übergabe & Transport</h2>
+      <fieldset><legend>Verdachtsdiagnose</legend>${dxOrder().map(i => `<label class="opt"><input type="radio" name="dx" value="${i}" ${RUN.dx === i ? 'checked' : ''}><span>${esc(c.dx.opts[i])}</span></label>`).join('')}</fieldset>
+      <fieldset><legend>Transportziel</legend>${Object.entries(TARGETS).map(([k, l]) => `<label class="opt"><input type="radio" name="tg" value="${k}" ${RUN.tg === k ? 'checked' : ''}><span>${esc(l)}</span></label>`).join('')}</fieldset>
+      <div class="row end"><button class="btn ghost" value="cancel">Weiter versorgen</button><button class="btn primary" value="ok" id="hoOk">Einsatz beenden & auswerten</button></div>
+    </form>`;
+    d.showModal();
+    $('#hoOk').onclick = (e) => {
+      e.preventDefault();
+      const f = d.querySelector('form'); const dx = f.dx.value, tg = f.tg.value;
+      RUN.dx = dx === '' ? null : +dx; RUN.tg = tg || null;
+      d.close(); finishCase();
+    };
+  }
+
+  function evaluate() {
+    const c = CASE, r = RUN, items = [];
+    const first = (ids) => Math.min(...ids.filter(isDone).map(i => r.done[i]));
+    for (const s of c.score || []) {
+      let ok = false, time = 0;
+      if (s.any) { ok = s.any.some(isDone); if (ok) time = first(s.any); }
+      if (s.all) { const sets = [s.all, ...(s.alt || [])]; const hit = sets.find(set => set.every(isDone)); ok = !!hit; if (ok) time = Math.max(...hit.map(i => r.done[i])); }
+      if (s.none) { ok = !s.none.some(isDone); }
+      if (s.after) { const [a, b] = s.after; ok = !!(r.seq[a] && r.seq[b] && Math.max(...r.seq[a]) > Math.min(...r.seq[b])); }
+      if (s.maxTime) { ok = r.t <= s.maxTime; }
+      if (s.keep) { ok = Math.min(...r.hist.map(h => h[s.keep.k])) >= s.keep.min; }
+      let pts = ok ? s.pts : 0, why = s.why || '';
+      if (ok && s.by != null && time > s.by) { pts = Math.ceil(s.pts / 2); why = `Erst in Minute ${time} (Ziel: bis Minute ${s.by}). ` + why; }
+      items.push({ label: s.l, pts, max: s.pts, why });
+    }
+    // Pflichtpunkte für alle Fälle (Fahrplan 25 Teil 4) – nur, wenn der Fall den Punkt nicht schon selbst bewertet
+    const scored = (ids) => (c.score || []).some(s => [...(s.any || []), ...(s.all || []), ...(s.alt || []).flat()].some(i => ids.includes(i)));
+    if (c.krit && (firstLook() || r.fl != null)) { const ok = r.fl === c.krit; items.push({ label: 'Ersteindruck', pts: ok ? 2 : 0, max: 2, why: ok ? 'Richtig eingeschätzt: ' + FL_NAME[c.krit] + '.' : `Deine Einschätzung: ${r.fl ? FL_NAME[r.fl] : 'keine'}. Richtig: ${FL_NAME[c.krit]}.` }); }
+    if (c.lag && !scored(c.lag.ok)) { const ok = c.lag.ok.some(isDone); items.push({ label: 'Lagerung', pts: ok ? 2 : 0, max: 2, why: ok ? '' : 'Richtig: ' + c.lag.ok.map(i => ACT[i] ? ACT[i].l : i).join(' oder ') + '.' }); }
+    if (!scored(['sampler'])) { const ok = isDone('sampler'); items.push({ label: 'SAMPLER-Anamnese', pts: ok ? 2 : 0, max: 2, why: ok ? '' : 'Jeder Einsatz braucht eine SAMPLER-Anamnese – beim bewusstlosen Patienten als Fremdanamnese.' }); }
+    if ((c.agb || c.start.gcs <= 12 || (r.gmin != null && r.gmin < 12.5)) && !scored(['agb', 'absaugen'])) {
+      const ok = isDone('agb') || isDone('absaugen');
+      items.push({ label: 'Absaugbereitschaft', pts: ok ? 2 : 0, max: 2, why: ok ? '' : c.agb ? 'Aspirationsgefahr in diesem Fall: Absaugung griffbereit am Kopf.' : 'Bewusstseinsstörung (GCS ≤ 12): Schutzreflexe vermindert – Absaugung griffbereit am Kopf.' });
+    }
+    items.push({ label: 'Verdachtsdiagnose', pts: r.dx === c.dx.ok ? c.dx.pts : 0, max: c.dx.pts, why: r.dx === c.dx.ok ? c.dx.opts[c.dx.ok] : `Deine Wahl: ${r.dx == null ? 'keine' : c.dx.opts[r.dx]}. Richtig: ${c.dx.opts[c.dx.ok]}.` });
+    const tp = c.targetPts || 2;
+    items.push({ label: 'Transportziel', pts: r.tg === c.target ? tp : 0, max: tp, why: r.tg === c.target ? TARGETS[c.target] : `Deine Wahl: ${r.tg ? TARGETS[r.tg] : 'keine'}. Richtig: ${TARGETS[c.target]}.` });
+    return items;
+  }
+
+  function finishCase() {
+    const c = CASE, r = RUN; r.finished = true; document.body.classList.remove('playing'); saveRun();
+    const items = evaluate();
+    {
+      const dxN = c.dx.opts[c.dx.ok], src = 'Fall: ' + c.title, top = 'Fall „' + c.title + '“';
+      const vg = c.bpr && c.bpr.vorgehen ? `<details><summary>Vorgehen</summary>${listHTML(c.bpr.vorgehen)}</details>` : '';
+      items.forEach(i => {
+        if (i.pts >= i.max) return;
+        if (i.label === 'Verdachtsdiagnose') gapAdd(`f:${c.id}:dx`, { src, top, front: `${c.alarm.replace(/^[^:]+:\s*/, '')} – Welche Verdachtsdiagnose?`, back: `<p><b>${esc(dxN)}</b></p>${listHTML((c.teach || []).slice(0, 3))}` });
+        else if (i.label === 'Transportziel') gapAdd(`f:${c.id}:tg`, { src, top, front: `${dxN}: Welches Transportziel?`, back: `<p><b>${esc(TARGETS[c.target])}</b></p>` });
+        else gapAdd(`f:${c.id}:${hashId(i.label)}`, { src, top, front: `${dxN}: ${i.label} – was und warum?`, back: `<p><b>${esc(i.label)}</b></p>${i.why ? `<p>${esc(i.why)}</p>` : ''}${vg}` });
+      });
+      r.errs.forEach(e => gapAdd(`f:${c.id}:e:${hashId(e.t + e.w)}`, { src, top, front: `${dxN}: Was ist bei „${e.t}“ zu beachten?`, back: `<p>${esc(e.w)}</p>` }));
+    }
+    const max = items.reduce((s, i) => s + i.max, 0);
+    const errN = r.errs.filter(e => e.sev === 'err').length;
+    const pts = Math.max(0, items.reduce((s, i) => s + i.pts, 0) - 2 * errN);
+    const pct = Math.round(pts / max * 100);
+    const newBest = P.best[c.id] == null || pct > P.best[c.id];
+    if (newBest) P.best[c.id] = pct;
+    P.runs.push({ id: c.id, pct, t: r.t, err: errN, at: Date.now(), v: 2 });   // v 2 = Bewertung mit Pflichtpunkten (1.77) if (P.runs.length > 300) P.runs.shift();
+    save();
+    ET.runCleanup();
+    // Auswertung merken: eigene Adresse #/fall/<id>/auswertung, damit „Zurück“ (z.B. aus dem Fachwissen-Quiz) wieder hierher führt
+    LASTD = { c, r, items, max, errN, pts, pct, newBest };
+    history.replaceState(null, '', '#/fall/' + c.id + '/auswertung');
+    renderDebrief(true);
+  }
+  let LASTD = null;   // nur im Speicher: nach Neuladen der Seite führt die Adresse zurück zum Fall
+  const hasDebrief = (id) => !!(LASTD && LASTD.c.id === id && RUN === LASTD.r && RUN.finished);
+  route(/^\/fall\/([\w-]+)\/auswertung$/, (id) => { if (hasDebrief(id)) renderDebrief(false); else location.replace('#/fall/' + id); });
+  function renderDebrief(first) {
+    const { c, r, items, max, errN, pts, pct, newBest } = LASTD;
+    const verdict = pct >= 85 ? 'Sehr gut versorgt.' : pct >= 65 ? 'Solide, mit Lücken.' : 'Diesen Fall nochmal üben.';
+    const idx = CASES.indexOf(c), next = CASES[(idx + 1) % CASES.length];
+    const meds = ACTIONS.filter(a => a.drug && (r.own || {})[a.id]).map(a => a.l);
+    app().innerHTML = `<div class="pagehead"><a class="btn ghost sm" href="#/faelle">← Übersicht</a><h1>Auswertung: ${esc(c.title)}</h1>${r.blind ? `<p><span class="tag">🎲 Blindeinsatz</span> Aufgelöst: ${esc(c.cat)} · ${LVL[c.level]}</p>` : ''}</div>
+    <div class="result">
+      <div class="stack">
+        <section class="panel"><h3>Ergebnis</h3><div class="score">${pts}<small> / ${max} Punkte</small></div>
+          <div class="meter"><i class="${pct >= 85 ? 'good' : pct >= 65 ? 'warn' : 'bad'}" style="width:${pct}%"></i></div>
+          <div class="verdict">${pct} % · ${verdict}${newBest ? ' <span class="tag good">Neuer Bestwert</span>' : ''}</div>
+          <p class="note">Einsatzdauer ${r.t} min · ${Object.keys(r.done).length} Maßnahmen${errN ? ` · ${errN} Fehler (je −2 Punkte)` : ''}${meds.length ? ` · Medikamente: ${esc(meds.join(', '))}` : ''}</p>
+          <div class="row"><button class="btn primary" id="again">Nochmal spielen</button><a class="btn" href="#/fall/${next.id}">Nächster Fall</a><a class="btn" href="#/fall/zufall" id="dice2">🎲 Zufälliger Einsatz</a></div>
+          ${ET.fqHas && ET.fqHas(c.id) ? `<div class="row"><a class="btn primary" href="#/fallquiz/${c.id}" id="fqgo">🧠 Fachwissen-Quiz zu diesem Fall</a>${ET.fqBest(c.id) != null ? `<span class="note">Bestwert ${ET.fqBest(c.id)} %</span>` : ''}</div>` : ''}
+          ${ET.skillsUsed ? ET.skillsUsed(r.own).map(s => `<div class="row"><a class="btn sm" href="#/skills/${s.id}">🖐️ Skill üben: ${esc(s.name)}</a><span class="note">${ET.skRecTxt(s)}</span></div>`).join('') : ''}</section>
+        ${ET.ueHTML ? ET.ueHTML(c, r) : ''}
+        <section class="panel"><h3>Verlauf der Vitalwerte</h3><p class="note">Tatsächliche Werte, auch wenn du sie nicht gemessen hast. Grün = Zielbereich.</p>
+          <div class="lbl">Herzfrequenz /min</div>${trendSVG('hf', ...((c.ziel && c.ziel.hf) || [60, 100]))}
+          <div class="lbl">RR systolisch mmHg</div>${trendSVG('rrs', ...((c.ziel && c.ziel.rrs) || [100, 160]))}
+          <div class="lbl">SpO₂ %</div>${trendSVG('spo2', ...((c.ziel && c.ziel.spo2) || [94, 100]))}</section>
+        <section class="panel"><h3>Lernpunkte</h3><ul class="teach">${c.teach.map(t => `<li>${esc(t)}</li>`).join('')}</ul></section>
+        ${ET.kbBox && ET.kbForCase && ET.kbForCase(c.id) ? `<section class="panel kbdeb">${ET.kbBox(ET.kbForCase(c.id), { label: 'Krankheitsbild nachlesen', link: true })}</section>` : ''}
+        ${bprPanel(c)}
+      </div>
+      <div class="stack">
+        <section class="panel"><h3>Bewertung</h3><ul class="checks">${items.map(i => { const cl = i.pts === i.max ? 'ok' : i.pts > 0 ? 'part' : 'no'; return `<li class="${cl}"><span class="ic">${cl === 'ok' ? '✓' : cl === 'part' ? '◐' : '✗'}</span><span>${esc(i.label)}${i.why ? `<span class="why">${esc(i.why)}</span>` : ''}</span><span class="pts">${i.pts}/${i.max}</span></li>`; }).join('')}</ul></section>
+        ${r.errs.length ? `<section class="panel"><h3>Fehler & Hinweise</h3><ul class="checks">${r.errs.map(e => `<li class="${e.sev === 'err' ? 'no' : 'part'}"><span class="ic">${e.sev === 'err' ? '✗' : '!'}</span><span>${esc(e.t)}<span class="why">${esc(e.w)}</span></span><span class="pts">${e.sev === 'err' ? '−2' : ''}</span></li>`).join('')}</ul></section>` : ''}
+        ${c.ekg12 && c.ekg12 !== 'normal' && EKG.INFARCT[c.ekg12] ? `<section class="panel"><h3>12-Kanal-EKG dieses Falls</h3><div class="strip zoomable" tabindex="0">${EKG.twelveSVG(c.ekg12)}</div><p class="note">${esc(EKG.INFARCT[c.ekg12].name)}</p></section>` : ''}
+        ${r.doses.length ? `<section class="panel"><h3>Medikamente & Dosen</h3><ul class="checks">${r.doses.map(x => { const cl = x.j === 'ok' ? 'ok' : x.j === 'low' ? 'part' : 'no'; return `<li class="${cl}"><span class="ic">${cl === 'ok' ? '✓' : cl === 'part' ? '◐' : '✗'}</span><span>${esc(x.name)}: ${esc(x.given)}<span class="why">${esc(x.how)} · Minute ${x.m} · ${x.stop ? 'keine Anwendung: ' + esc(x.stop) : 'SAA: ' + esc(x.should)}</span></span><span class="pts">${x.j === 'ok' ? 'richtig' : x.j === 'low' ? 'zu wenig' : x.j === 'high' ? 'zu viel' : 'KI'}</span></li>`; }).join('')}</ul></section>` : ''}
+        <section class="panel log"><h3>Dein Einsatzprotokoll</h3><ol>${r.log.map(l => `<li class="${l.kind}"><span class="m">${pad2(l.m)}′</span><span>${l.b ? `<b>${esc(l.b)}.</b> ` : ''}${esc(l.x)}</span></li>`).join('') || '<li class="empty">Keine Maßnahmen.</li>'}</ol></section>
+      </div>
+    </div>`;
+    $('#dice2').onclick = () => { NEW_BLIND = true; };
+    $('#again').onclick = () => { startCase(c); location.hash = '#/fall/' + c.id; render(); };
+    if (ET.ueBind) ET.ueBind(c, r);
+    bindZoom(app());
+    if (first && ET.gameCheck) ET.gameCheck(); // neue Abzeichen / Level sofort melden
+    window.scrollTo(0, 0);
+  }
+  function bprPanel(c) {
+    const b = c.bpr; if (!b) return '';
+    const sec = (h, arr) => arr && arr.length ? `<h4>${esc(h)}</h4><ul class="teach">${arr.map(t => `<li>${esc(t)}</li>`).join('')}</ul>` : '';
+    const src = b.src ? `${b.src}${b.s ? ', ' + b.s : ''}` : `${window.ET_DRUGS_SOURCE || 'SAA und BPR 2025'}, S. ${b.s}`;
+    return `<section class="panel bprcase"><h3>${b.src ? 'Krankheitsbild' : 'Behandlungspfad'}: ${esc(b.t)} <small>${esc(src)}</small></h3>
+      ${b.def ? `<p>${esc(b.def)}</p>` : ''}${b.patho ? `<p><b>Pathophysiologie:</b> ${esc(b.patho)}</p>` : ''}${sec('Hinweise / Symptome', b.zeichen)}${sec(b.src ? 'Vorgehen' : 'Vorgehen nach BPR', b.vorgehen)}${(b.tabellen || []).map(tableHTML).join('')}${sec('Wichtig', b.merke)}${sec('No-Gos', b.cave)}</section>`;
+  }
+  function trendSVG(k, lo, hi) {
+    const h = RUN.hist, W = 300, H = 70;
+    const vals = h.map(p => p[k]); const mn = Math.min(lo, ...vals) - 8, mx = Math.max(hi, ...vals) + 8;
+    const tm = Math.max(1, h[h.length - 1].t);
+    const X = t => 6 + t / tm * (W - 12), Y = v => H - 6 - (v - mn) / (mx - mn) * (H - 12);
+    const d = h.map((p, i) => (i ? 'L' : 'M') + X(p.t).toFixed(1) + ' ' + Y(p[k]).toFixed(1)).join('');
+    const meds = ACTIONS.filter(a => a.drug && isDone(a.id)).map(a => RUN.done[a.id]);
+    return `<svg class="trend" viewBox="0 0 ${W} ${H}" role="img" aria-label="Verlauf ${k}"><rect x="6" y="${Y(hi)}" width="${W - 12}" height="${Y(lo) - Y(hi)}" fill="var(--good-soft)"/>
+      <path d="${d}" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linejoin="round"/>
+      ${meds.map(t => `<path d="M${X(t)} ${H - 2}l-3 -5h6z" fill="var(--warn)"/>`).join('')}
+      <text x="${W - 6}" y="12" text-anchor="end" font-size="10" fill="var(--muted)">${Math.round(vals[vals.length - 1])}</text></svg>`;
+  }
+
+  Object.assign(ET, { listCat, lvlDots, RUN, CASE, NORMAL, BOUNDS, clampV, out, startCase, isDone, tgt, tick, logIt, fireEvents, val, fill, doAction, askDose, pressAct, judgeDose, doseAsk, SEEN_NAME, missing, V, fmt, ageOf, needMsg, SCALC, MON, curGroup, showLog, monitorRhythm, renderPlay, drawActs, tile, updatePlay, openHandover, evaluate, finishCase, bprPanel, trendSVG, fcHasDebrief: hasDebrief, run: () => RUN, curCase: () => CASE, numClaims, numOff, FL_NAME });
+})(window.ET);
