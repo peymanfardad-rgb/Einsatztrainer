@@ -722,6 +722,7 @@ window.ET = window.ET || {};
           <div class="nums" id="nums"></div>
           <div class="mon-tools"><button class="mt" id="beep" aria-pressed="${SET.beep}">${SET.beep ? '🔊' : '🔈'} Ton</button><button class="mt" id="strip" hidden title="Rhythmusstreifen ausdrucken – kostet keine Zeit">🖨 Streifen drucken</button><label class="mt nibpsel" id="nibpw" hidden title="Automatische Blutdruckmessung – kostet keine Zeit">NIBP auto <select id="nibp" aria-label="Intervall der automatischen Blutdruckmessung"><option value="0">aus</option><option value="3">3 min</option><option value="5">5 min</option><option value="10">10 min</option></select></label></div>
         </section>
+        <p class="monoff">Monitor: noch nichts angeschlossen.</p>
         <section class="panel twelve-wrap" id="twelve" hidden></section>
         <section class="panel log" id="logp"><h3>Einsatzprotokoll</h3><ol id="log"></ol></section>
       </div>
@@ -731,10 +732,12 @@ window.ET = window.ET || {};
         <nav class="groups" id="groups">${GROUPS.map(g => `<button class="grp ${g[0] === curGroup ? 'on' : ''}" data-g="${g[0]}"><span class="gk">${g[1]}</span><span class="gl">${g[2]}</span></button>`).join('')}</nav>
         <div class="acts" id="acts"></div>
         <p class="hint">Jede Maßnahme kostet Zeit. Vitalwerte siehst du erst, wenn du sie misst oder das Gerät angeschlossen ist.</p>
+        <details class="casesets"><summary>⚙ Fall-Einstellungen</summary>
         <label class="pchk hint"><input type="checkbox" id="doseAsk" ${doseAsk() ? 'checked' : ''}> Bei Medikamenten die Dosis abfragen (Anweisung lesen, Dosis eingeben – überspringbar)</label>
         <label class="pchk hint"><input type="checkbox" id="scoreAsk" ${scoreAsk() ? 'checked' : ''}> Scores & Schemata selbst ausfüllen (mit „Automatisch ausfüllen“, ★ = passt zum Fall)</label>
         <label class="pchk hint"><input type="checkbox" id="flAsk" ${firstLook() ? 'checked' : ''}> Ersteindruck zu Beginn selbst einschätzen (kritisch / zeitkritisch / nicht kritisch)</label>
         <label class="pchk hint"><input type="checkbox" id="enAsk" ${energyAsk() ? 'checked' : ''}> Energie bei Kardioversion / Pacing selbst eingeben (Joule, Frequenz, mA)</label>
+        </details>
       </div>
     </div>
     <div class="fbtoast" id="fbt" aria-live="polite" hidden></div>
@@ -855,7 +858,7 @@ window.ET = window.ET || {};
   const FL_OPTS = [['kritisch', 'Kritisch', 'ABCDE-Problem – sofort handeln'], ['zeitkritisch', 'Nicht kritisch, aber zeitkritisch', 'ABC stabil, das Krankheitsbild braucht schnell die Klinik'], ['nicht', 'Nicht kritisch', 'ABC stabil, kein Zeitdruck']];
   const needFL = () => firstLook() && CASE.krit && RUN.fl == null && !RUN.finished;
   function drawFL() {
-    $('#acts').innerHTML = `<div class="panel flpanel" id="fl"><p class="eyebrow">Ersteindruck (First Look)</p><p><b>Wie wirkt der Patient auf den ersten Blick?</b> Lies Alarmierung und Lage – erst entscheiden, dann handeln.</p>
+    $('#acts').innerHTML = `<div class="panel flpanel" id="fl"><h2 class="flh">Ersteindruck: Wie wirkt der Patient auf den ersten Blick?</h2><p>Lies Alarmierung und Lage – erst entscheiden, dann handeln. Monitor und Maßnahmen erscheinen nach deiner Einschätzung.</p>
       <div class="flopts">${FL_OPTS.map(([k, l, d]) => `<button type="button" class="btn flopt" data-fl="${k}"><b>${l}</b><span>${d}</span></button>`).join('')}</div></div>`;
     $$('#fl [data-fl]').forEach(b => { b.onclick = () => chooseFL(b.dataset.fl); });
   }
@@ -868,6 +871,7 @@ window.ET = window.ET || {};
     updatePlay();
   }
   function drawActs() {
+    const pl = $('.play'); if (pl) pl.classList.toggle('flmode', needFL());   // Ersteindruck offen: nur Alarm + Auswahl zeigen
     if (needFL()) return drawFL();
     if (actQ) return drawSearch();
     if (curGroup === 'med') {
