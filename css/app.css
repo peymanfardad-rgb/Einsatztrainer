@@ -974,3 +974,15 @@ mark.ub:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
 h2.sh{font-size:1.1rem;font-weight:600}
 /* Sprungziel unter der festen Kopfzeile (Impeccable F3) */
 .panel.drug{scroll-margin-top:76px}
+
+/* Medikamente nachschlagen 1.99.2 (Impeccable F4, F6): Suche zuerst, Patient als eine Zeile */
+.msearch{margin-bottom:10px}
+.msearch .search{flex:1 1 100%}
+.patbar>.patsum{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer;list-style:none}
+.patbar>.patsum::-webkit-details-marker{display:none}
+.patbar>.patsum #pTxt{flex:1;min-width:0;font-size:.88rem;font-weight:600;color:var(--ink)}
+.patbar .psedit::before{content:"✎ ändern";color:var(--accent);font-weight:700;font-size:.85rem;white-space:nowrap}
+.patbar[open] .psedit::before{content:"▴ fertig"}
+.patbar[open]>.patsum{margin-bottom:6px;border-bottom:1px solid var(--line)}
+.frow{margin-bottom:10px}
+.patbar>.patsum::after{content:none}

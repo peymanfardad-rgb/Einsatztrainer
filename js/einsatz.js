@@ -216,15 +216,17 @@ window.ET = window.ET || {};
     }
     saveS();
     const p = patient();
-    app().innerHTML = `<div class="pagehead"><h1>Medikamente & Dosisrechner</h1><p>Alle ${DRUGS.length} Medikamente nach ${esc(window.ET_DRUGS_SOURCE || 'SAA und BPR 2025')} mit Dosisrechner – in Ordnern nach Indikation wie im Fälle-Tab. Für jede Anwendung: 1. Gabe, Repetition, Höchstdosis und Dosierschema – nie über der Höchstdosis. Alter und Gewicht kannst du oben oder direkt im geöffneten Medikament eingeben.</p></div>
-    <section class="panel pat patbar" aria-label="Patient (bleibt beim Scrollen sichtbar)">${patFields(true)}
-      <div class="patfoot"><label class="pchk sm"><input type="checkbox" data-k="hyperkap" ${S.hyperkap ? 'checked' : ''}> Hyperkapnierisiko</label><span class="note" id="pTxt">Berechnet für: ${esc(patTxt(p))}</span><button type="button" class="btn ghost sm" id="pReset">Zurücksetzen</button></div>
-    </section>
-    <div class="row"><input class="search" id="dq" type="search" placeholder="Medikament oder Indikation suchen (z.B. Krampf, Schmerz, Kind …)" aria-label="Medikamente durchsuchen"><button type="button" class="btn ghost sm" id="fAll">Alle Ordner öffnen</button><button type="button" class="btn ghost sm" id="fNone">Alle schließen</button></div>
+    // Nachschlagen im Dienst (Impeccable F4, F6): Suche zuerst, Patient als eine Zeile (antippen zum Ändern), Erklärung unten
+    app().innerHTML = `<div class="pagehead"><h1>Medikamente & Dosisrechner</h1><p>${DRUGS.length} Medikamente nach ${esc(window.ET_DRUGS_SOURCE || 'SAA und BPR 2025')} · nie über der Höchstdosis</p></div>
+    <div class="row msearch"><input class="search" id="dq" type="search" placeholder="Medikament oder Indikation" aria-label="Medikamente oder Indikation suchen, z.B. Krampf, Schmerz, Kind"></div>
+    <details class="panel pat patbar"><summary class="patsum" aria-label="Patient ändern"><span class="note" id="pTxt">Berechnet für: ${esc(patTxt(p))}</span><span class="psedit" aria-hidden="true"></span></summary>${patFields(true)}
+      <div class="patfoot"><label class="pchk sm"><input type="checkbox" data-k="hyperkap" ${S.hyperkap ? 'checked' : ''}> Hyperkapnierisiko</label><button type="button" class="btn ghost sm" id="pReset">Zurücksetzen</button></div>
+    </details>
+    <div class="row frow"><button type="button" class="btn ghost sm" id="fAll">Alle Ordner öffnen</button><button type="button" class="btn ghost sm" id="fNone">Alle schließen</button></div>
     <div id="dsearch" class="drugs"></div>
     <div class="folders" id="dfold">${areaHTML()}</div>
     ${(() => { const n = ET.SRS ? ET.SRS.queue((x) => x.deck === 'med').all.length : 0; return `<section class="panel ueben"><h3>Üben</h3><div class="row"><a class="btn sm" href="#/medikamente/karten" id="medDeck">🃏 Karteikarten Medikamente${n ? ` (${n})` : ''}</a><span class="note">Fällige und neue Karten aller Medikamente inkl. Dosis-Fragen. Ein einzelnes Medikament: im Medikament ganz unten „üben“.</span></div></section>`; })()}
-    <p class="note">Nur zu Ausbildungszwecken. Maßgeblich sind die SAA/BPR 2025 und die Freigaben deines ÄLRD. Ohne Gewicht wird es aus dem Alter geschätzt, ohne Alter gilt ein Erwachsener. Volumenangaben „Beispiel“ sind übliche Verdünnungen, keine SAA-Vorgabe.</p>`;
+    <p class="note">Für jede Anwendung: 1. Gabe, Repetition, Höchstdosis und Dosierschema – nie über der Höchstdosis. Alter und Gewicht kannst du oben („Berechnet für …“ antippen) oder direkt im geöffneten Medikament eingeben. Nur zu Ausbildungszwecken. Maßgeblich sind die SAA/BPR 2025 und die Freigaben deines ÄLRD. Ohne Gewicht wird es aus dem Alter geschätzt, ohne Alter gilt ein Erwachsener. Volumenangaben „Beispiel“ sind übliche Verdünnungen, keine SAA-Vorgabe.</p>`;
 
     const bindPat = (root) => $$('[data-k]', root).forEach(el => {
       el.addEventListener(el.type === 'checkbox' || el.tagName === 'SELECT' ? 'change' : 'input', () => {
