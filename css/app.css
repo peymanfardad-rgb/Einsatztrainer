@@ -63,7 +63,7 @@ main.wrap{padding-top:16px;padding-bottom:24px;min-height:60vh}
 
 /* Tabbar unten (Handy) */
 .tabbar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--surface);border-top:1px solid var(--line);display:grid;grid-auto-flow:column;grid-auto-columns:minmax(58px,1fr);overflow-x:auto;scrollbar-width:none;padding-bottom:env(safe-area-inset-bottom)}
-.tabbar a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 0 7px;font-size:.66rem;min-width:0;overflow:hidden;font-weight:600;color:var(--muted);text-decoration:none}
+.tabbar a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 0 7px;font-size:.7rem;min-width:0;overflow:hidden;font-weight:600;color:var(--muted);text-decoration:none}
 .tabbar svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .tabbar a.on{color:var(--accent)}
 body.playing .tabbar{display:none} body.playing{padding-bottom:0}
