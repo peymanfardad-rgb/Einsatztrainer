@@ -969,3 +969,8 @@ mark.ub:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
 .casesets{border-top:1px solid var(--line);padding-top:4px}
 .casesets>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600;color:var(--muted)}
 .casesets[open]>summary{color:var(--ink)}
+
+/* Überschriften-Ebenen 1.99.1 (Impeccable F20): Abschnitte als h2, gleiche Optik wie h3 */
+h2.sh{font-size:1.1rem;font-weight:600}
+/* Sprungziel unter der festen Kopfzeile (Impeccable F3) */
+.panel.drug{scroll-margin-top:76px}

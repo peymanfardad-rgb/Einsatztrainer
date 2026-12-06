@@ -300,11 +300,12 @@
       if (lb && lb.t !== lastBeat) { lastBeat = lb.t; if (st.showEkg || st.showPleth) { beep(st.showPleth ? st.spo2 : null); st.onBeat && st.onBeat(); } }
       // Beschriftung
       const plLab = H * (cap ? 0.42 : 0.6);
-      ctx.fillStyle = '#05090a'; ctx.fillRect(0, 0, 70, 16); ctx.fillRect(0, plLab, 70, 16); if (cap) ctx.fillRect(0, H * 0.7, 70, 16);
+      // Hintergrund über die volle Textbreite löschen: sonst überlagern sich alte Glyphen und die Kurve (Impeccable F9)
       ctx.font = '600 11px system-ui, sans-serif';
-      ctx.fillStyle = st.showEkg ? '#3EE06E' : '#5c6b6d'; ctx.fillText(st.showEkg ? 'II  ×1' : 'EKG – keine Elektroden', 6, 12);
-      ctx.fillStyle = st.showPleth ? '#3CC6EE' : '#5c6b6d'; ctx.fillText(st.showPleth ? 'Pleth' : 'SpO₂ – kein Sensor', 6, plLab + 12);
-      if (cap) { ctx.fillStyle = '#F2D14B'; ctx.fillText('CO₂', 6, H * 0.7 + 12); }
+      const label = (txt, color, y) => { ctx.fillStyle = '#05090a'; ctx.fillRect(0, y, Math.ceil(Math.max(ctx.measureText(txt).width, ctx.measureText('EKG – keine Elektroden').width)) + 12, 16); ctx.fillStyle = color; ctx.fillText(txt, 6, y + 12); };
+      label(st.showEkg ? 'II  ×1' : 'EKG – keine Elektroden', st.showEkg ? '#3EE06E' : '#5c6b6d', 0);
+      label(st.showPleth ? 'Pleth' : 'SpO₂ – kein Sensor', st.showPleth ? '#3CC6EE' : '#5c6b6d', plLab);
+      if (cap) label('CO₂', '#F2D14B', H * 0.7);
     }
     const ro = new ResizeObserver(resize); ro.observe(canvas); resize();
     raf = requestAnimationFrame(frame);

@@ -191,13 +191,13 @@ window.ET = window.ET || {};
   const drugDetails = (d, fid, fs, note) => {
     const key = fid + ':' + d.id, sch = fs && (X.D[d.id] || []).find(s => s.id === fs);
     const sub = [sch ? sch.l : '', note ? 'BPR: ' + note : ''].filter(Boolean).join(' · ') || (d.ind || []).filter(x => !x.startsWith('## ')).slice(0, 2).join(' · ');
-    return `<details class="panel drug" data-id="${d.id}" data-f="${fid}" data-fs="${fs || ''}" id="d-${fid}-${d.id}" ${S.open.includes(key) ? 'open' : ''}><summary><b>${esc(d.name)}</b><span>${esc(sub)}</span></summary><div class="dbody"></div></details>`;
+    return `<details class="panel drug" data-id="${d.id}" data-f="${fid}" data-fs="${fs || ''}" id="d-${fid}-${d.id}" ${S.open.includes(key) ? 'open' : ''}><summary><b role="heading" aria-level="${fid === 'alle' ? 3 : 4}">${esc(d.name)}</b><span>${esc(sub)}</span></summary><div class="dbody"></div></details>`;
   };
   // Bereich → Indikationen (BPR mit Seite) → Medikamente; zusätzlich „Alle Medikamente (A–Z)“
   // Reihenfolge: „Alle Medikamente (A–Z)“ zuerst, dann Reanimation und die übrigen Bereiche
-  const areaHTML = () => `<details class="panel folder" data-f="alle" ${S.fopen.includes('alle') ? 'open' : ''}><summary><span class="fic" aria-hidden="true">💊</span><b>Alle Medikamente (A–Z)</b><span class="note">${items.length} Medikamente</span></summary>
-      <div class="drugs fdrugs">${items.map(d => drugDetails(d, 'alle', null)).join('')}</div></details>` + AREAS.map(a => `<details class="panel folder" data-f="${a.id}" ${S.fopen.includes(a.id) ? 'open' : ''}><summary><span class="fic" aria-hidden="true">${a.icon}</span><b>${esc(a.name)}</b><span class="note">${a.inds.length} ${a.inds.length === 1 ? 'Indikation' : 'Indikationen'}</span></summary>
-      <div class="inds">${a.inds.map(i => { const fid = 's' + i.s; return `<details class="ind" data-f="${fid}" ${S.fopen.includes(fid) ? 'open' : ''}><summary><b>${esc(i.t)}</b><span class="note">BPR S. ${i.s} · ${i.entries.length} ${i.entries.length === 1 ? 'Medikament' : 'Medikamente'}</span></summary>
+  const areaHTML = () => `<details class="panel folder" data-f="alle" ${S.fopen.includes('alle') ? 'open' : ''}><summary><span class="fic" aria-hidden="true">💊</span><b role="heading" aria-level="2">Alle Medikamente (A–Z)</b><span class="note">${items.length} Medikamente</span></summary>
+      <div class="drugs fdrugs">${items.map(d => drugDetails(d, 'alle', null)).join('')}</div></details>` + AREAS.map(a => `<details class="panel folder" data-f="${a.id}" ${S.fopen.includes(a.id) ? 'open' : ''}><summary><span class="fic" aria-hidden="true">${a.icon}</span><b role="heading" aria-level="2">${esc(a.name)}</b><span class="note">${a.inds.length} ${a.inds.length === 1 ? 'Indikation' : 'Indikationen'}</span></summary>
+      <div class="inds">${a.inds.map(i => { const fid = 's' + i.s; return `<details class="ind" data-f="${fid}" ${S.fopen.includes(fid) ? 'open' : ''}><summary><b role="heading" aria-level="3">${esc(i.t)}</b><span class="note">BPR S. ${i.s} · ${i.entries.length} ${i.entries.length === 1 ? 'Medikament' : 'Medikamente'}</span></summary>
         <div class="drugs fdrugs">${i.entries.map(e => drugDetails(e.d, fid, e.s, e.note)).join('')}</div></details>`; }).join('')}</div></details>`).join('');
 
   route(/^\/einsatz(?:\/([\w-]+)(?:\/([\w-]+))?)?$/, (focus, fsch) => {
@@ -295,7 +295,11 @@ window.ET = window.ET || {};
       $('#dsearch').innerHTML = q ? (hits.length ? hits.map(d => drugDetails(d, 'suche', null)).join('') : '<p class="empty">Kein Medikament gefunden.</p>') : '';
       $$('#dsearch details.drug').forEach(bindDrug);
     };
-    if (focusKey) { const el = $('#d-' + focusKey.replace(':', '-')); if (el) setTimeout(() => el.scrollIntoView({ block: 'start' }), 30); }
+    // Sprung zum Medikament: nach kurzem Warten erneut prüfen (die Seite kann beim Start noch einmal neu gezeichnet werden);
+    // nur scrollen, wenn das Medikament nicht schon oben sichtbar ist (Impeccable F3)
+    if (focusKey) { const sel = '#d-' + focusKey.replace(':', '-'), h = location.hash;
+      [30, 300, 900].forEach(ms => setTimeout(() => { if (location.hash !== h) return; const el = $(sel); if (!el) return;
+        const t = el.getBoundingClientRect().top; if (t < 0 || t > window.innerHeight * 0.4) el.scrollIntoView({ block: 'start' }); }, ms)); }
   });
 
   // ======================= Dosis-Fragen für den Lernmodus (Tab Medikamente) =======================

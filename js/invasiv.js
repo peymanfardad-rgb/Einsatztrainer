@@ -41,7 +41,7 @@ window.ET = window.ET || {};
       <p class="note">Quelle: ${esc(window.ET_INVASIV_SOURCE || '')}, SAA S. ${it.s}</p>
       ${sk ? `<section class="df ueben"><h4>Üben</h4><div class="row"><a class="btn primary sm" href="#/skills/${sk.id}">🖐️ Skill üben: ${esc(sk.name)}</a><span class="note">Schritte in der richtigen Reihenfolge – Lernmodus oder Prüfung</span></div></section>` : ''}</div>`;
   }
-  const itemHTML = (it, fid) => `<details class="panel drug" data-id="${it.id}" data-f="${fid}" id="i-${fid}-${it.id}" ${S.open.includes(fid + ':' + it.id) ? 'open' : ''}><summary><b>${esc(it.name)}</b><span>SAA S. ${it.s}</span></summary><div class="dbody"></div></details>`;
+  const itemHTML = (it, fid) => `<details class="panel drug" data-id="${it.id}" data-f="${fid}" id="i-${fid}-${it.id}" ${S.open.includes(fid + ':' + it.id) ? 'open' : ''}><summary><b role="heading" aria-level="3">${esc(it.name)}</b><span>SAA S. ${it.s}</span></summary><div class="dbody"></div></details>`;
 
   route(/^\/invasiv(?:\/([\w-]+))?$/, (focus) => {
     const fit = focus && ITEMS.find(x => x.id === focus);
@@ -49,7 +49,7 @@ window.ET = window.ET || {};
     app().innerHTML = `<div class="pagehead"><h1>Invasive Maßnahmen</h1><p>Alle ${ITEMS.length} Standardarbeitsanweisungen „invasive Maßnahme“ der ${esc(window.ET_INVASIV_SOURCE || 'SAA und BPR 2025')} (S. 20–38): Indikation, Kontraindikationen, Alternativen, Aufklärung, Durchführung, Erfolgsprüfung, Gegenmaßnahmen und Verlaufskontrolle.</p></div>
       <div class="row"><input class="search" id="iq" type="search" placeholder="Maßnahme suchen (z.B. Zugang, Atemweg, Blutung …)" aria-label="Maßnahmen durchsuchen"><button type="button" class="btn ghost sm" id="iAll">Alle öffnen</button><button type="button" class="btn ghost sm" id="iNone">Alle schließen</button></div>
       <div id="isearch" class="drugs"></div>
-      <div class="folders" id="ifold">${GROUPS.map(g => { const list = ITEMS.filter(x => x.gruppe === g.id).sort(byName); return `<details class="panel folder" data-f="${g.id}" ${S.fopen.includes(g.id) ? 'open' : ''}><summary><span class="fic" aria-hidden="true">${g.icon}</span><b>${esc(g.name)}</b><span class="note">${list.length} ${list.length === 1 ? 'Maßnahme' : 'Maßnahmen'}</span></summary>
+      <div class="folders" id="ifold">${GROUPS.map(g => { const list = ITEMS.filter(x => x.gruppe === g.id).sort(byName); return `<details class="panel folder" data-f="${g.id}" ${S.fopen.includes(g.id) ? 'open' : ''}><summary><span class="fic" aria-hidden="true">${g.icon}</span><b role="heading" aria-level="2">${esc(g.name)}</b><span class="note">${list.length} ${list.length === 1 ? 'Maßnahme' : 'Maßnahmen'}</span></summary>
         <div class="drugs fdrugs">${list.map(it => itemHTML(it, g.id)).join('')}</div></details>`; }).join('')}</div>
       <p class="note">Nur zu Ausbildungszwecken. Maßgeblich sind die SAA/BPR 2025 und die Freigaben deines ÄLRD. Größentabellen für Larynxtubus und i-gel® stehen in der SAA nur als Abbildung (S. 24 / 26).</p>`;
     const fill = (el) => {
