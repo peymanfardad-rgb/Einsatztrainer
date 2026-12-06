@@ -1,0 +1,961 @@
+/* EinsatzTrainer – Stylesheet (helles und dunkles Design über Tokens)
+ * Gestaltung 1.31 (frontend-design): Schrift Barlow (DIN-1451-nah, wie Fahrzeug- und Schilderbeschriftung),
+ * kühles Klinik-Papier, „Blaulicht“-Blau für Aktionen, „Leuchtrot“ nur für die Warnmarkierung unter der Kopfzeile
+ * (rot-weiße Diagonalstreifen wie am Heck eines RTW). Schatten nur für schwebende Elemente. */
+@font-face{font-family:"Barlow";font-weight:400;font-style:normal;font-display:swap;src:url(../fonts/Barlow-400.woff2) format("woff2")}
+@font-face{font-family:"Barlow";font-weight:500;font-style:normal;font-display:swap;src:url(../fonts/Barlow-500.woff2) format("woff2")}
+@font-face{font-family:"Barlow";font-weight:600;font-style:normal;font-display:swap;src:url(../fonts/Barlow-600.woff2) format("woff2")}
+@font-face{font-family:"Barlow";font-weight:700;font-style:normal;font-display:swap;src:url(../fonts/Barlow-700.woff2) format("woff2")}
+@font-face{font-family:"Barlow Semi Condensed";font-weight:600;font-style:normal;font-display:swap;src:url(../fonts/BarlowSemiCondensed-600.woff2) format("woff2")}
+@font-face{font-family:"Barlow Semi Condensed";font-weight:700;font-style:normal;font-display:swap;src:url(../fonts/BarlowSemiCondensed-700.woff2) format("woff2")}
+:root{
+  --bg:#EEF2F5; --surface:#FFFFFF; --surface-2:#F4F7F9; --ink:#14232B; --muted:#55666F; --line:#D3DCE2;
+  --accent:#1F5BD6; --accent-2:#1849AE; --accent-soft:#E2EAFB; --accent-ink:#FFFFFF;
+  --signal:#E1251B;
+  --good:#1B7A45; --good-soft:#DCF0E3; --warn:#8F5A0E; --warn-soft:#F6E9D2; --bad:#B3261E; --bad-soft:#F7DDDA;
+  --paper:#FFF8F6; --grid-fine:#F4D3CC; --grid-bold:#E3A597; --trace:#1A1A1A;
+  --r:12px; --shadow:none; --lift:0 10px 30px rgba(20,35,43,.18);
+  --f:"Barlow",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --fd:"Barlow Semi Condensed","Barlow",system-ui,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0F171C; --surface:#16222A; --surface-2:#1C2A33; --ink:#E5EDF1; --muted:#97A8B0; --line:#2B3A43;
+  --accent:#7FA6FF; --accent-2:#A3C0FF; --accent-soft:#1B2C4D; --accent-ink:#0B1630;
+  --signal:#F0473D;
+  --good:#4CC27E; --good-soft:#15301F; --warn:#E0A84A; --warn-soft:#33270F; --bad:#F0675D; --bad-soft:#3A1916;
+  --paper:#1B1513; --grid-fine:#3A2723; --grid-bold:#6A3E35; --trace:#F3EDEA; --lift:0 10px 30px rgba(0,0,0,.5); color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --bg:#0F171C; --surface:#16222A; --surface-2:#1C2A33; --ink:#E5EDF1; --muted:#97A8B0; --line:#2B3A43;
+  --accent:#7FA6FF; --accent-2:#A3C0FF; --accent-soft:#1B2C4D; --accent-ink:#0B1630;
+  --signal:#F0473D;
+  --good:#4CC27E; --good-soft:#15301F; --warn:#E0A84A; --warn-soft:#33270F; --bad:#F0675D; --bad-soft:#3A1916;
+  --paper:#1B1513; --grid-fine:#3A2723; --grid-bold:#6A3E35; --trace:#F3EDEA; --lift:0 10px 30px rgba(0,0,0,.5); color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--f);padding-bottom:calc(72px + env(safe-area-inset-bottom));-webkit-tap-highlight-color:transparent}
+a{color:var(--accent)}
+h1,h2,h3{line-height:1.2;margin:0 0 .4em}
+h1{font-size:clamp(1.45rem,4vw,2rem)} h3{font-size:1.05rem}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+main.wrap{padding-top:16px;padding-bottom:24px;min-height:60vh}
+.empty{color:var(--muted)}
+.note{color:var(--muted);font-size:.88rem}
+.muted{color:var(--muted)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:.6em 0}
+.row.end{justify-content:flex-end} .row.center,.center{justify-content:center;text-align:center}
+.stack{display:grid;gap:16px;align-content:start}
+
+/* Kopf */
+.top{background:var(--surface);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20;padding-top:env(safe-area-inset-top)}
+.top .wrap{display:flex;align-items:center;gap:20px;height:56px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;color:var(--ink);text-decoration:none;font-size:1.08rem;letter-spacing:-.01em}
+.mark{width:32px;height:32px;border-radius:9px;background:var(--accent);display:grid;place-items:center}
+.mark svg{width:22px;height:22px}
+.nav{display:none;gap:4px;margin-left:auto}
+.nav a{color:var(--muted);text-decoration:none;padding:8px 12px;border-radius:8px;font-weight:600}
+.nav a.on,.nav a:hover{background:var(--accent-soft);color:var(--accent)}
+.offline{margin-left:auto;background:var(--warn-soft);color:var(--warn);font-size:.8rem;font-weight:700;padding:3px 10px;border-radius:99px}
+.nav ~ .offline{margin-left:8px}
+@media (min-width:760px){.nav{display:flex}.tabbar{display:none!important}body{padding-bottom:0}}
+
+/* Tabbar unten (Handy) */
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--surface);border-top:1px solid var(--line);display:grid;grid-auto-flow:column;grid-auto-columns:minmax(58px,1fr);overflow-x:auto;scrollbar-width:none;padding-bottom:env(safe-area-inset-bottom)}
+.tabbar a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 0 7px;font-size:.66rem;min-width:0;overflow:hidden;font-weight:600;color:var(--muted);text-decoration:none}
+.tabbar svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.tabbar a.on{color:var(--accent)}
+body.playing .tabbar{display:none} body.playing{padding-bottom:0}
+body.playing .site{display:none}
+
+.site{border-top:1px solid var(--line);color:var(--muted);font-size:.8rem;padding:16px 0 24px}
+.site .credit{margin:10px 0 0;text-align:center;font-weight:600;letter-spacing:.03em}
+
+/* Knöpfe */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-weight:650;text-decoration:none;cursor:pointer;touch-action:manipulation}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn.primary:hover{background:var(--accent-2)}
+.btn.ghost{background:transparent;border-color:transparent;color:var(--muted)}
+.btn.good{background:var(--good);border-color:var(--good);color:#fff}
+.btn.bad{background:var(--bad-soft);border-color:transparent;color:var(--bad)}
+.btn.big{min-height:52px;padding:0 22px;font-size:1.05rem}
+.btn.sm{min-height:38px;padding:0 12px;font-size:.92rem}
+.linkbtn{background:none;border:0;color:var(--accent);font:inherit;font-weight:700;text-decoration:underline;cursor:pointer;padding:0}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+
+/* Startseite */
+
+.eyebrow{text-transform:uppercase;letter-spacing:.08em;font-size:.75rem;font-weight:800;color:var(--accent);margin:0 0 6px}
+
+/* Seitenkopf, Chips, Karten */
+.pagehead{margin:4px 0 14px}
+.pagehead p{color:var(--muted);margin:0;max-width:70ch}
+.pagehead .btn.ghost{margin-left:-12px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:12px;scrollbar-width:none}
+.chip{flex:none;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:99px;padding:8px 14px;font:inherit;font-weight:600;font-size:.9rem;cursor:pointer;min-height:40px}
+.chip.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.cards{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));margin-bottom:16px}
+.case{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px;text-decoration:none;color:var(--ink);display:flex;flex-direction:column;gap:6px;box-shadow:var(--shadow);transition:border-color .15s,transform .15s}
+.case:hover{border-color:var(--accent)} .case:active{transform:scale(.99)}
+.case h3{margin:0} .case p{margin:0;color:var(--muted);font-size:.92rem;flex:1}
+.case-top,.case-bot{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.case-bot{margin-top:6px}
+.go{color:var(--accent);font-weight:700;font-size:.92rem}
+.tag{display:inline-block;background:var(--accent-soft);color:var(--accent);font-weight:700;font-size:.74rem;padding:2px 9px;border-radius:99px;text-transform:uppercase;letter-spacing:.04em}
+.tag.good{background:var(--good-soft);color:var(--good)} .tag.bad{background:var(--bad-soft);color:var(--bad)}
+.lvl{display:inline-flex;align-items:center;gap:6px;color:var(--muted);font-size:.8rem}
+.dots{display:inline-flex;gap:3px}.dots i{width:7px;height:7px;border-radius:50%;background:var(--line)}.dots i.on{background:var(--accent)}
+.best{font-size:.82rem;font-weight:700;padding:2px 9px;border-radius:99px}
+.best.good{background:var(--good-soft);color:var(--good)}.best.warn{background:var(--warn-soft);color:var(--warn)}.best.bad{background:var(--bad-soft);color:var(--bad)}.best.none{color:var(--muted);padding-left:0}
+
+/* Panels */
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;box-shadow:var(--shadow)}
+.panel h3 small{color:var(--muted);font-weight:500;font-size:.8rem}
+details.panel>summary{cursor:pointer;list-style:none;display:flex;gap:10px;align-items:center}
+details.panel>summary::-webkit-details-marker{display:none}
+details.panel>summary::after{content:"▾";margin-left:auto;color:var(--muted);transition:transform .2s}
+details.panel[open]>summary::after{transform:rotate(180deg)}
+.scene p{margin:.5em 0 0}
+.alarm{font-weight:600;background:var(--warn-soft);color:var(--warn);padding:8px 10px;border-radius:8px;font-size:.92rem}
+
+/* Spielansicht */
+.playbar{position:sticky;top:56px;z-index:15;display:flex;align-items:center;gap:10px;background:var(--bg);padding:8px 0;margin:-8px 0 8px}
+.playbar .pt{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.2}
+.playbar .pt b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.playbar .pt span{color:var(--muted);font-size:.8rem}
+.clock{font:800 1.25rem/1 ui-monospace,SFMono-Regular,Consolas,monospace;background:#05090a;color:#F3D23F;padding:8px 12px;border-radius:8px}
+.play{display:grid;gap:14px}
+.col-l,.col-r{display:grid;gap:14px;align-content:start;min-width:0}
+@media (min-width:900px){
+  .play{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
+  .col-r{position:sticky;top:170px;max-height:calc(100vh - 186px);overflow:auto;padding-bottom:8px}
+}
+.monitor{background:#05090a;border-radius:14px;padding:8px;display:grid;gap:8px;border:1px solid #1c272a;position:relative}
+.monitor canvas{width:100%;height:190px;display:block;border-radius:8px;background:#05090a}
+.nums{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}
+@media (min-width:520px){.nums{grid-template-columns:repeat(5,1fr)}}
+.num{background:#0b1214;border:1px solid #182326;border-radius:8px;padding:6px 8px;display:flex;flex-direction:column;min-height:72px;font-family:ui-monospace,SFMono-Regular,Consolas,monospace}
+.nl{font:700 .68rem/1.2 var(--f);letter-spacing:.06em;text-transform:uppercase;opacity:.85}
+.nv{font-size:1.9rem;font-weight:800;line-height:1.05}
+.nv.s{font-size:1.02rem;line-height:1.2}
+.nu{font:600 .7rem/1.2 var(--f);opacity:.7}
+.num.hf{color:#3EE06E}.num.sp{color:#3CC6EE}.num.rr{color:#F4F4F0}.num.af{color:#F3D23F}.num.misc{color:#C9D3D4;display:grid;grid-template-columns:auto 1fr;gap:0 8px;align-items:baseline}
+.num.rr .nv{font-size:1.45rem}
+.num.alarm{animation:alarm 1s steps(2) infinite}
+@keyframes alarm{50%{background:#5a1010;border-color:#FF4D4D}}
+.num.flash{animation:flash .9s ease-out}
+@keyframes flash{0%{box-shadow:0 0 0 3px #ffffffaa}100%{box-shadow:0 0 0 0 transparent}}
+.mon-tools{position:absolute;top:12px;right:12px}
+.mt{background:#0b1214cc;color:#C9D3D4;border:1px solid #2a3a3e;border-radius:8px;padding:4px 10px;font:600 .8rem var(--f);cursor:pointer;min-height:32px}
+@media (prefers-reduced-motion: reduce){.num.alarm{animation:none;background:#5a1010}.num.flash{animation:none}}
+
+.groups{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.grp{display:flex;flex-direction:column;align-items:center;gap:2px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:10px;padding:8px 4px;cursor:pointer;font:inherit;min-height:56px}
+.grp .gk{font-weight:900;font-size:1.1rem;line-height:1}
+.grp .gl{font-size:.68rem;color:var(--muted);text-align:center;line-height:1.15}
+.grp.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.grp.on .gl{color:var(--accent-ink);opacity:.9}
+.acts{display:grid;gap:8px;grid-template-columns:1fr}
+@media (min-width:520px){.acts{grid-template-columns:1fr 1fr}}
+@media (min-width:900px){.acts{grid-template-columns:1fr}}
+@media (min-width:1150px){.acts{grid-template-columns:1fr 1fr}}
+.act{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:2px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:10px;padding:10px 12px;cursor:pointer;font:inherit;min-height:56px;touch-action:manipulation}
+.act:hover{border-color:var(--accent)} .act:active{background:var(--accent-soft)}
+.act .al{font-weight:650;font-size:.95rem;line-height:1.25}
+.act .am{font-size:.76rem;color:var(--muted)}
+.act.done{background:var(--surface-2)} .act.done .am{color:var(--good);font-weight:700}
+.act.blocked{opacity:.55}
+.hint{color:var(--muted);font-size:.82rem;margin:0}
+
+.log ol{list-style:none;margin:0;padding:0;display:grid;gap:6px;max-height:420px;overflow:auto}
+.log li{display:grid;grid-template-columns:38px 1fr;gap:8px;font-size:.92rem;padding:7px 9px;border-radius:8px;background:var(--surface-2)}
+.log li.empty{display:block;background:none;color:var(--muted)}
+.log .m{font-family:ui-monospace,Consolas,monospace;color:var(--muted);font-size:.82rem;padding-top:1px}
+.log li.event{background:var(--accent-soft)}
+.log li.warn{background:var(--warn-soft)}
+.log li.err{background:var(--bad-soft)}
+
+.strip{border-radius:8px;overflow:hidden;border:1px solid var(--line);background:var(--paper);cursor:zoom-in}
+.strip svg{display:block;width:100%;height:auto}
+.strip:not(.zoomable){cursor:default}
+
+/* Dialoge */
+.dlg{border:0;border-radius:16px;padding:0;background:var(--surface);color:var(--ink);width:min(560px,calc(100vw - 24px));max-height:calc(100vh - 32px);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.dlg::backdrop{background:rgba(5,12,15,.6)}
+.ho{padding:18px;display:grid;gap:12px}
+fieldset{border:1px solid var(--line);border-radius:10px;margin:0;padding:8px 10px;display:grid;gap:4px}
+legend{font-weight:800;padding:0 4px}
+.opt{display:flex;gap:10px;align-items:flex-start;padding:8px;border-radius:8px;cursor:pointer}
+.opt:hover{background:var(--surface-2)}
+.opt input{margin-top:4px;width:18px;height:18px;accent-color:var(--accent);flex:none}
+.zoom{width:calc(100vw - 16px);max-width:none;height:calc(100vh - 16px);max-height:none;display:flex;flex-direction:column}
+.zoom[open]{display:flex}
+.zoom-bar{display:flex;justify-content:space-between;align-items:center;padding:8px 12px;border-bottom:1px solid var(--line);gap:8px}
+.zoom-bar span{display:flex;gap:6px}
+.zoom-body{flex:1;overflow:auto;background:var(--paper)}
+.zoom-inner svg{display:block;width:100%;height:auto}
+
+/* Auswertung */
+.result{display:grid;gap:16px}
+@media (min-width:900px){.result{grid-template-columns:1fr 1fr}}
+.score{font-size:2.6rem;font-weight:900;line-height:1}
+.score small{font-size:1rem;color:var(--muted);font-weight:600}
+.meter{height:12px;background:var(--surface-2);border-radius:99px;overflow:hidden;margin:10px 0;border:1px solid var(--line)}
+.meter i{display:block;height:100%;background:var(--accent);border-radius:99px}
+.meter i.good{background:var(--good)}.meter i.warn{background:var(--warn)}.meter i.bad{background:var(--bad)}
+.verdict{font-weight:700}
+.checks{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.checks li{display:grid;grid-template-columns:26px 1fr auto;gap:8px;align-items:start;padding:8px 10px;border-radius:8px;background:var(--surface-2)}
+.checks .ic{font-weight:900;text-align:center}
+.checks li.ok .ic{color:var(--good)}.checks li.part .ic{color:var(--warn)}.checks li.no .ic{color:var(--bad)}.checks li.none .ic{color:var(--muted)}
+.checks .why{display:block;color:var(--muted);font-size:.84rem}
+.checks .pts{font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.teach{margin:0;padding-left:20px;display:grid;gap:6px}
+.lbl{font-size:.82rem;font-weight:700;color:var(--muted);margin-top:8px}
+.trend{width:100%;height:auto;display:block;background:var(--surface-2);border-radius:8px}
+
+/* EKG-Trainer */
+.qprog{height:6px;background:var(--surface-2);border-radius:99px;overflow:hidden;margin-bottom:12px}
+.qprog i{display:block;height:100%;background:var(--accent)}
+.answers{display:grid;gap:8px;margin:12px 0;grid-template-columns:1fr}
+@media (min-width:600px){.answers{grid-template-columns:1fr 1fr}}
+.ans{min-height:56px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:10px;font:inherit;font-weight:650;padding:10px 14px;cursor:pointer;text-align:left}
+.ans:hover:not(:disabled){border-color:var(--accent)}
+.ans.right{background:var(--good-soft);border-color:var(--good);color:var(--good)}
+.ans.wrong{background:var(--bad-soft);border-color:var(--bad);color:var(--bad)}
+.ans:disabled{cursor:default}
+.fb.ok{border-color:var(--good)} .fb.no{border-color:var(--bad)}
+.facts{display:grid;grid-template-columns:max-content 1fr;gap:4px 14px;margin:.5em 0;font-size:.92rem}
+.facts dt{color:var(--muted);font-weight:700}
+.facts dd{margin:0}
+.facts .hl{font-weight:650}
+.lex{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,460px),1fr))}
+
+/* Medikamente */
+.search{flex:1;min-width:200px;min-height:44px;border:1px solid var(--line);border-radius:10px;padding:0 12px;font:inherit;background:var(--surface);color:var(--ink)}
+.boxes{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:10px 0 14px}
+.boxes div,.boxes button{background:var(--surface);border:1px solid var(--line);border-radius:10px;text-align:center;padding:8px 4px;display:flex;flex-direction:column;align-items:center;color:var(--ink);font:inherit;cursor:pointer;min-height:56px;touch-action:manipulation}
+.boxes button:hover{border-color:var(--accent)}
+.boxes button.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.boxes button.on span{color:var(--accent-ink)}
+.boxinfo{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;background:var(--accent-soft);color:var(--ink);border-radius:10px;padding:8px 12px;margin:-4px 0 12px}
+.boxes b{font-size:1.2rem}.boxes span{font-size:.75rem;color:var(--muted)}
+.drugs{display:grid;gap:8px}
+.drug summary{flex-wrap:wrap}
+.drug summary span{color:var(--muted);font-size:.88rem}
+.drug .fach{background:var(--surface-2);border-radius:99px;padding:1px 8px;font-size:.75rem!important}
+.flash{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:28px 20px;text-align:center;max-width:640px;margin:0 auto;box-shadow:var(--shadow)}
+.flash h2{font-size:1.8rem}
+.answer{font-size:1.1rem;font-weight:650;background:var(--accent-soft);border-radius:10px;padding:12px;text-align:left}
+.flash details{text-align:left;margin:10px 0}
+.flash summary{cursor:pointer;color:var(--accent);font-weight:700}
+.field{display:flex;gap:10px;align-items:center;margin:8px 0;flex-wrap:wrap}
+.field select{min-height:40px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;padding:0 8px}
+.field input[type=checkbox]{width:20px;height:20px;accent-color:var(--accent)}
+/* Medikamenten-Steckbrief (SAA) */
+.dfacts{display:grid;gap:10px;margin-top:10px;font-size:.93rem}
+.dmeta{display:grid;gap:2px;background:var(--surface-2);border-radius:8px;padding:8px 10px}
+.df{border-left:4px solid var(--line);padding:2px 0 2px 10px}
+.df h4{margin:0 0 2px;font-size:.78rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.df ul{margin:0;padding-left:18px}
+.df p{margin:0}
+.df .sub,.answer .sub{font-weight:700;margin:6px 0 0}
+.df-ind{border-color:var(--accent)} .df-ki{border-color:var(--bad)} .df-ki h4{color:var(--bad)}
+.df-vorsicht,.df-ueber{border-color:var(--warn)} .df-dosis{border-color:var(--good)} .df-dosis h4{color:var(--good)}
+.answer ul{margin:0;padding-left:20px}
+.answer p{margin:0}
+/* Krankheitsbilder (BPR) und Medikamenten-Auswahl */
+.df-bpr{border-color:var(--accent)} .df-bpr h4{color:var(--accent)}
+.bpr{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.bpr li{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:baseline}
+.bpr .area{font-size:.68rem;font-weight:800;text-transform:uppercase;letter-spacing:.04em;padding:1px 7px;border-radius:99px;white-space:nowrap}
+.a-kb{background:var(--accent-soft);color:var(--accent)} .a-ls{background:var(--warn-soft);color:var(--warn)} .a-ks{background:var(--bad-soft);color:var(--bad)}
+.bpr .pg{color:var(--muted);font-size:.8rem;white-space:nowrap}
+.answer .bpr{text-align:left}
+.picker{display:flex;gap:8px;align-items:center;flex-wrap:wrap;flex:1;min-width:260px}
+.picker span{font-weight:650;font-size:.92rem}
+.picker select{flex:1;min-width:160px;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;padding:0 10px}
+@media (max-width:520px){.bpr{gap:0}.bpr li{display:block;padding:6px 0;border-bottom:1px solid var(--line)}.bpr li:last-child{border-bottom:0}.bpr .area{display:inline-block;margin-right:6px;vertical-align:1px}.bpr .pg{float:right;margin-left:8px}}
+/* Scores & Schemata */
+.tblwrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px}
+.stbl{width:100%;border-collapse:collapse;font-size:.9rem}
+@media (max-width:520px){.stbl{font-size:.84rem}.stbl th,.stbl td{padding:6px 7px}}
+.stbl caption{text-align:left;font-weight:800;font-size:.78rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);padding:8px 10px 4px}
+.stbl th{text-align:left;background:var(--surface-2);padding:7px 10px;font-size:.82rem;border-bottom:1px solid var(--line)}
+.stbl td{padding:6px 10px;border-top:1px solid var(--line);vertical-align:top}
+.stbl tr:not(.trg) td{border-top-color:transparent}
+.stbl tbody tr:first-child td{border-top-color:var(--line)}
+.stbl td:first-child{font-weight:650}
+.df-fehlt{border-color:var(--muted)} .df-fehlt h4{color:var(--muted)} .df-fehlt{color:var(--muted)}
+.flash h2.long{font-size:1.3rem;line-height:1.3}
+
+/* BPR-Panel in der Fallauswertung */
+.bprcase h4{margin:12px 0 6px;font-size:.8rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.bprcase p{margin:0 0 4px}
+
+/* Leitsymptome & Reanimation */
+.cpr{display:grid;gap:14px}
+@media (min-width:900px){.cpr{grid-template-columns:1.1fr 1fr;grid-template-areas:"a b" "c b";align-items:start}.cpr .c-a{grid-area:a}.cpr .c-b{grid-area:b}.cpr .c-c{grid-area:c}}
+.cprq .strip{margin:6px 0 10px}
+.cprq .row{flex-wrap:wrap}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+
+/* Lernen & Wissenslücke */
+.nav{flex-wrap:wrap;justify-content:flex-end}
+.nav a{padding:8px 10px}
+.tabbar::-webkit-scrollbar{display:none}
+.tabbar a{position:relative}
+.badge{display:inline-block;min-width:18px;padding:0 5px;margin-left:5px;border-radius:99px;background:var(--bad);color:#fff;font-size:.7rem;font-weight:800;line-height:18px;text-align:center;vertical-align:1px}
+.tabbar .badge{position:absolute;top:3px;left:calc(50% + 4px);margin:0}
+.meter.sm{height:8px;flex:1;min-width:60px;max-width:160px;margin:0}
+.pct{font-weight:800;font-size:.85rem;color:var(--muted);min-width:3.2em;text-align:right}
+.tf summary{display:flex;align-items:center;gap:10px;flex-wrap:wrap;cursor:pointer}
+.tf summary b{flex:1 1 220px}
+.tfn{display:grid;place-items:center;width:28px;height:28px;border-radius:8px;background:var(--accent-soft);color:var(--accent);font-weight:800;flex:none}
+.tfl{display:grid;gap:10px}
+.subl{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px}
+.subl li{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:8px 10px;border:1px solid var(--line);border-radius:10px}
+.subl .sn{flex:1 1 200px;font-weight:600}
+.subl .why,.gapl .why{display:block;font-weight:400;font-size:.82rem;color:var(--muted)}
+.subl .sb{display:flex;gap:6px}
+.quiz .qq{font-size:1.15rem;line-height:1.4;margin:4px 0}
+.mc{display:grid;gap:8px;margin:12px 0}
+.mco{display:flex;align-items:flex-start;gap:10px;text-align:left;width:100%;padding:12px;border:2px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink,inherit);font:inherit;cursor:pointer}
+.mco .box{flex:none;width:20px;height:20px;border:2px solid var(--muted);border-radius:5px;margin-top:1px}
+.mco.on{border-color:var(--accent);background:var(--accent-soft)}
+.mco.on .box{background:var(--accent);border-color:var(--accent)}
+.mco.right{border-color:var(--good);background:var(--good-soft)}
+.mco.right .box{background:var(--good);border-color:var(--good)}
+.mco.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.mco.wrong .box{background:var(--bad);border-color:var(--bad)}
+.mco.missed{border-color:var(--good);border-style:dashed}
+.mco.neutral{opacity:.6}
+.mco:disabled{cursor:default}
+.fb{margin-top:10px;padding:12px;border-radius:10px}
+.fb.ok{background:var(--good-soft)} .fb.no{background:var(--bad-soft)}
+.fb h3{margin:0 0 6px}
+.gapl{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.gapl li{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:8px 10px;border:1px solid var(--line);border-radius:10px}
+.gapsum .score{margin-right:10px}
+.flash .strip{margin:8px 0 12px}
+
+/* EKG-Lexikon */
+.lexnav{position:sticky;top:56px;z-index:5;background:var(--bg);padding:6px 0}
+.lexh{font-size:1.1rem;margin:22px 0 10px;scroll-margin-top:110px}
+
+/* Heute empfohlen, Sicherung, Prüfung */
+.today h2{margin:0 0 4px;font-size:1.1rem}
+.recs{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin-top:8px}
+.rec{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid var(--line);border-radius:12px;color:inherit;text-decoration:none;background:var(--surface-2)}
+.rec:hover{border-color:var(--accent)}
+.rec .ri{font-size:1.4rem;line-height:1}
+.rec .why{display:block;font-size:.85rem;color:var(--muted)}
+.backupbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;background:var(--warn-soft);border-color:transparent}
+.exambar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(80px + env(safe-area-inset-bottom));z-index:40;background:var(--accent);color:var(--accent-ink);padding:8px 14px;border-radius:99px;font-weight:700;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.25);max-width:calc(100% - 32px);text-align:center}
+@media (min-width:760px){.exambar{bottom:16px}}
+body.playing .exambar{bottom:calc(16px + env(safe-area-inset-bottom))}
+
+.badge[hidden]{display:none}
+/* Lernseiten (Lernen → Unterthema) */
+.llinks{flex-wrap:wrap;overflow:visible;margin-bottom:0}
+.llinks .chip{text-decoration:none;display:inline-flex;align-items:center}
+.lkurz p{margin:0;font-size:1.02rem}
+.lmerke{border-left:4px solid var(--good)}
+.lfallen{border-left:4px solid var(--bad)}
+.lab .tblwrap{margin-top:8px}
+/* Fälle-Tab: Ordner */
+.folders{display:grid;gap:10px;margin-bottom:16px}
+.folder>summary{flex-wrap:wrap}
+.folder>summary b{flex:1 1 180px;font-size:1.05rem}
+.fic{display:grid;place-items:center;width:34px;height:34px;border-radius:9px;background:var(--accent-soft);font-size:1.1rem;flex:none}
+.folder .cards{margin:12px 0 2px}
+.instbox{margin-top:10px;padding:10px 12px;border-left:4px solid var(--accent);background:var(--accent-soft);border-radius:8px}
+.instbox p{margin:6px 0}
+/* Einsatz-Tab: Dosisrechner */
+.pat{margin-bottom:12px}
+.patf{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:flex-end}
+.patf label,.dinp{display:flex;flex-direction:column;gap:3px;font-weight:650;font-size:.88rem}
+.pin{display:flex;align-items:center;gap:6px}
+.pin input,.pin select{min-height:44px;border:1px solid var(--line);border-radius:10px;padding:0 10px;font:inherit;font-size:1rem;background:var(--surface);color:var(--ink);width:7.5em}
+.pin select{width:auto}
+.patf .pchk,.pchk{flex-direction:row;align-items:center;gap:8px;min-height:44px;font-weight:600}
+.pchk input{width:20px;height:20px;accent-color:var(--accent);flex:none}
+.dsch{margin:10px 0 6px}
+.dsch .chip{font-size:.84rem;min-height:36px;padding:6px 12px;text-align:left}
+.dsch1{margin:10px 0 6px;font-weight:700;color:var(--accent)}
+.dres{border:2px solid var(--good);background:var(--good-soft);border-radius:12px;padding:10px 12px;display:grid;gap:6px}
+.dres.stop{border-color:var(--bad);background:var(--surface-2)}
+.dres.stop .dbig b{color:var(--muted);text-decoration:line-through}
+.dbig{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.dbig b{font-size:1.7rem;line-height:1.1;color:var(--good)}
+.dlab{font-size:.75rem;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.dcalc{margin:0;font-size:.88rem;color:var(--muted)}
+.drow{display:grid;grid-template-columns:9.5em 1fr;gap:8px;font-size:.9rem}
+.drow>span:first-child{color:var(--muted);font-weight:700}
+@media (max-width:520px){.drow{grid-template-columns:1fr;gap:0}}
+.dstop{margin:0;padding:6px 10px;border-radius:8px;background:var(--bad-soft);color:var(--bad);font-weight:700}
+.dwarn{margin:0;padding:6px 10px;border-radius:8px;background:var(--warn-soft);color:var(--warn);font-weight:650}
+.dlist{margin:0;padding-left:18px}
+.drug .dbody .dfacts{margin-top:14px}
+.pinline{margin:12px 0 4px;padding:8px 10px;border-radius:10px;background:var(--accent-soft)}
+.patf.compact{gap:6px 12px}
+.patf.compact .pin input{width:5.5em;min-height:40px}
+.patf.compact .pin select{min-height:40px}
+.dres .dcalc{display:block}
+.dplan{font-size:.86rem}
+.dplan td:first-child{font-weight:650}
+.df-combo{border-color:var(--accent);margin-top:12px} .df-combo h4{color:var(--accent)}
+.combos{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.combos li{display:grid;grid-template-columns:auto 1fr;gap:8px;align-items:start;font-size:.9rem}
+.ck{justify-self:start;font-size:.68rem;font-weight:800;text-transform:uppercase;letter-spacing:.04em;padding:2px 8px;border-radius:99px;white-space:nowrap;margin-top:2px}
+.ck-kombi{background:var(--good-soft);color:var(--good)} .ck-alt{background:var(--accent-soft);color:var(--accent)} .ck-cave{background:var(--bad-soft);color:var(--bad)} .ck-antidot{background:var(--warn-soft);color:var(--warn)}
+.cgo{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.cchip{text-decoration:none;min-height:36px;padding:6px 12px;font-size:.85rem;display:inline-flex;align-items:center}
+@media (max-width:420px){.combos li{grid-template-columns:1fr}}
+.dsum{display:flex;flex-wrap:wrap;gap:4px 16px;padding:8px 10px;border-radius:8px;background:var(--surface-2);font-size:.92rem}
+#dstat{display:grid;gap:6px}
+.fdrugs{margin:12px 0 2px}
+/* Einsatz: Indikationen (2. Ebene) */
+.inds{display:grid;gap:8px;margin-top:12px}
+details.ind{border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--surface-2)}
+details.ind>summary{cursor:pointer;list-style:none;display:flex;flex-wrap:wrap;gap:2px 10px;align-items:baseline}
+details.ind>summary::-webkit-details-marker{display:none}
+details.ind>summary::after{content:"▾";margin-left:auto;color:var(--muted);transition:transform .2s}
+details.ind[open]>summary::after{transform:rotate(180deg)}
+details.ind>summary b{flex:1 1 200px}
+details.ind .drug{background:var(--surface)}
+/* Scores & Schemata im Fall (Selbstberechnung) */
+.scres{display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--surface-2)}
+.scres .scn{color:var(--muted);font-weight:650}
+.scres b{font-size:1.7rem;line-height:1.15;color:var(--ink)}
+.scres.good b{color:var(--good)} .scres.bad b{color:var(--bad)}
+.scres #sctxt{font-size:.95rem}
+.scitems{display:grid;gap:8px}
+.scb{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;min-height:46px;padding:8px 12px;border:1.5px solid var(--warn);border-radius:10px;background:var(--surface);color:var(--ink);font:inherit;font-weight:600;text-align:left;cursor:pointer;touch-action:manipulation}
+.scb small{color:var(--muted);font-weight:700;white-space:nowrap}
+.scb.on{background:var(--warn);border-color:var(--warn);color:var(--surface)}
+.scb.on small{color:var(--surface)}
+.scb.sm{min-height:40px;width:auto;flex:1 1 auto;font-size:.88rem}
+.sclev{display:grid;gap:4px}
+.sclev>span{font-weight:700;font-size:.88rem}
+.scopts{display:flex;flex-wrap:wrap;gap:6px}
+.scinfo{display:grid;gap:6px;font-size:.9rem}
+.scinfo p{margin:0}
+.scvals,.scfind{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.scvals li{display:flex;justify-content:space-between;gap:10px;padding:4px 8px;border-radius:6px;background:var(--surface-2)}
+.scvals li.miss b{color:var(--bad)}
+.scfind li{font-size:.86rem}
+.scfind .m{font-family:ui-monospace,Consolas,monospace;color:var(--muted)}
+.act.fit{border-color:var(--warn)}
+.opt .why{display:block;color:var(--muted);font-size:.84rem}
+/* Tab „Anwendung“ hervorgehoben: Kreis um das Symbol (unten) bzw. Rahmen (oben) */
+.tabbar a.hl .ring{display:grid;place-items:center;width:36px;height:36px;margin:-6px 0 -2px;border-radius:50%;border:2px solid var(--accent);background:var(--accent-soft)}
+.tabbar a.hl .ring svg{width:22px;height:22px}
+.tabbar a.hl.on .ring{background:var(--accent);color:var(--accent-ink)}
+.nav a.hl{box-shadow:inset 0 0 0 2px var(--accent)}
+.swatch{display:inline-block;width:14px;height:14px;border-radius:4px;border:1px solid var(--line);margin-right:6px;vertical-align:-2px}
+.stbl tr.szhit td{background:var(--good-soft);font-weight:700}
+.szres{font-weight:650}
+/* Dosisrechner: Patientenleiste bleibt beim Scrollen sichtbar */
+.patbar{position:sticky;top:calc(56px + env(safe-area-inset-top));z-index:12;padding:8px 10px;margin-bottom:12px;box-shadow:0 4px 14px rgba(10,30,40,.12)}
+.patbar .patf{gap:4px 10px}
+.patbar .patf label>span:first-child{font-size:.72rem}
+.patbar .pin input,.patbar .pin select{min-height:36px;padding:0 8px}
+.patbar .patf.compact .pin input{width:4.6em}
+.patbar .pchk{min-height:30px;font-size:.84rem;font-weight:600}
+.patbar .pchk input{width:16px;height:16px}
+.patbar .patfoot .btn{min-height:28px;padding:0 8px;font-size:.8rem}
+@media (max-width:520px){.patbar .patf{display:grid;grid-template-columns:auto auto;align-items:end}.patbar .patf .pchk{grid-column:span 2;min-height:24px}}
+.patfoot{display:flex;flex-wrap:wrap;align-items:center;gap:2px 10px;margin-top:4px}
+.patfoot .note{flex:1 1 180px;font-size:.8rem}
+.patfoot .btn{min-height:32px}
+.pchk.sm{min-height:32px;font-size:.82rem}
+.pchk.sm input{width:16px;height:16px}
+/* Fall: Einsatzprotokoll als Leiste unter der Kopfzeile (immer sichtbar, aufklappbar) */
+.playbar{flex-wrap:wrap}
+.logbar{flex:1 1 100%;display:flex;align-items:center;gap:8px;min-width:0;padding:6px 10px;border-radius:10px;background:var(--surface);border:1px solid var(--line);font-size:.86rem;cursor:pointer}
+.logbar .lastlog{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.logbar.warn{background:var(--warn-soft)} .logbar.err{background:var(--bad-soft)} .logbar.event{background:var(--accent-soft)}
+.logbar .lgt{font-weight:800;color:var(--accent);white-space:nowrap}
+.logdrop{flex:1 1 100%;max-height:45vh;overflow:auto;margin:0;padding:6px;list-style:none;display:grid;gap:6px;background:var(--surface);border:1px solid var(--line);border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.18)}
+.logdrop[hidden]{display:none}
+.logdrop li{display:grid;grid-template-columns:38px 1fr;gap:8px;font-size:.88rem;padding:6px 8px;border-radius:8px;background:var(--surface-2)}
+.logdrop li.warn{background:var(--warn-soft)} .logdrop li.err{background:var(--bad-soft)} .logdrop li.event{background:var(--accent-soft)}
+.logdrop .m{font-family:ui-monospace,Consolas,monospace;color:var(--muted);font-size:.8rem}
+/* ===== UX-Überarbeitung 1.30: kompaktere Kacheln, Ordnerzeilen, Startseite ===== */
+
+.folder>summary{flex-wrap:nowrap}
+.folder>summary b{flex:1 1 auto;min-width:0}
+.folder>summary .note{white-space:nowrap;font-size:.8rem}
+.pagehead p{font-size:.95rem}
+
+/* ===== Gamification ===== */
+.gchip{display:flex;align-items:center;gap:6px;margin-left:auto;padding:4px 10px;border-radius:99px;background:var(--accent-soft);color:var(--accent);text-decoration:none;font-weight:800;font-size:.8rem;white-space:nowrap}
+.nav ~ .gchip{margin-left:12px}
+.gchip:empty{display:none}
+.gchip .gx{color:var(--muted);font-weight:700}
+.gchip .gs{color:var(--warn)}
+.gpanel{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;margin:12px 0}
+.glv{display:flex;align-items:center;gap:14px;flex:1 1 260px;min-width:0}
+.gring{--p:0;flex:none;width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--accent) calc(var(--p) * 1%),var(--surface-2) 0)}
+.gring span{display:grid;place-items:center;width:50px;height:50px;border-radius:50%;background:var(--surface);font-weight:900;font-size:1.35rem;color:var(--accent)}
+.gtxt{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1}
+.gtxt .eyebrow{margin:0}
+.gtxt b{font-size:1.08rem}
+.meter.sm.gbar{flex:none;height:8px;width:100%;max-width:none;margin:4px 0 2px}
+.gside{display:flex;flex-direction:column;gap:6px;flex:1 1 200px}
+.gstreak{display:flex;align-items:baseline;gap:8px;padding:6px 10px;border-radius:10px;background:var(--surface-2)}
+.gstreak b{font-size:1.15rem}
+.gstreak span{color:var(--muted);font-size:.85rem}
+.gstreak.on{background:var(--warn-soft)}
+.gbadges{display:flex;align-items:center;gap:6px;flex-wrap:wrap;text-decoration:none;color:inherit;font-size:1.3rem}
+.gbadges .go{font-size:.85rem;margin-left:auto}
+.gdays{display:grid;grid-template-columns:repeat(14,1fr);gap:4px}
+.gdays span{display:grid;place-items:center;aspect-ratio:1;border-radius:8px;background:var(--surface-2);color:var(--muted);font-size:.7rem;font-weight:700}
+.gdays span.on{background:var(--warn);color:var(--surface)}
+.gbgrid{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+.gb{display:flex;flex-direction:column;gap:2px;padding:10px;border-radius:12px;border:1px solid var(--line);background:var(--surface-2);opacity:.55;filter:grayscale(1)}
+.gb.on{opacity:1;filter:none;background:var(--surface);border-color:var(--warn)}
+.gb .gbi{font-size:1.6rem}
+.gb b{font-size:.92rem}
+.gb span{font-size:.8rem;color:var(--muted)}
+.gb small{font-size:.72rem;color:var(--muted)}
+.gtoast{position:fixed;left:50%;top:calc(64px + env(safe-area-inset-top));transform:translateX(-50%);z-index:60;display:flex;flex-direction:column;gap:2px;padding:10px 16px;border-radius:14px;background:var(--surface);border:2px solid var(--warn);box-shadow:0 10px 30px rgba(0,0,0,.25);max-width:calc(100vw - 32px);text-align:center}
+.gtoast[hidden]{display:none}
+.gtoast.show{animation:gin .35s ease-out}
+.gtoast span{font-size:.88rem;color:var(--muted)}
+@keyframes gin{from{opacity:0;transform:translate(-50%,-10px)}to{opacity:1;transform:translate(-50%,0)}}
+@media (prefers-reduced-motion: reduce){.gtoast.show{animation:none}}
+.tileh{font-size:1rem;margin:18px 0 8px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+/* Lernen als Sammel-Tab */
+
+.crumb{display:inline-block;margin:0 0 6px;font-size:.88rem;font-weight:700;text-decoration:none;color:var(--muted)}
+.crumb:hover{color:var(--accent)}
+/* Einsatz: Häkchen „Kind“ */
+.kidrow{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;margin:2px 0 8px}
+.kidbox{min-height:36px;font-weight:800}
+.kidw{padding:4px 8px;font-size:.85rem}
+/* Medikamente: Sprung zum Dosisrechner */
+.dcalcbtn{margin-left:auto;text-decoration:none;font-size:.8rem!important;font-weight:700;color:var(--accent)!important;border:1px solid var(--accent);border-radius:99px;padding:2px 10px;white-space:nowrap}
+.dcalcbtn:hover{background:var(--accent-soft)}
+/* Invasive Maßnahmen: Ablauf Standardvorgehen */
+.flow{list-style:none;margin:0;padding:0;display:grid;gap:6px;counter-reset:fl}
+.flow li{counter-increment:fl;display:grid;grid-template-columns:28px 1fr;gap:2px 8px;padding:8px 10px;border-radius:8px;background:var(--surface-2);border-left:4px solid var(--accent)}
+.flow li::before{content:counter(fl);grid-row:span 2;font-weight:800;color:var(--accent)}
+.flow li span{color:var(--muted);font-size:.88rem}
+.cchip small{color:var(--muted);font-weight:500;margin-left:4px}
+/* Dosis-Frage im Lernmodus */
+.dqcard{text-align:left}
+.dqcase{font-size:1.1rem;font-weight:700;margin:4px 0 12px;line-height:1.4}
+.dqf{display:grid;gap:10px}
+.dqsel{min-height:44px;border:1px solid var(--line);border-radius:10px;padding:0 10px;font:inherit;background:var(--surface);color:var(--ink)}
+.dqr{grid-template-columns:repeat(auto-fill,minmax(120px,1fr))}
+.dqr legend{font-size:.92rem}
+/* Dosis-Dialog im Fall */
+.dose h2{margin:0}
+.dpat{margin:0;padding:8px 10px;border-radius:8px;background:var(--accent-soft)}
+.dinstr{border:1px solid var(--line);border-radius:10px;padding:8px 10px;max-height:38vh;overflow:auto}
+.dinstr summary{cursor:pointer;font-weight:700;color:var(--accent)}
+.dinp .pin input{width:9em;font-size:1.15rem;font-weight:700}
+.dose .row.end{flex-wrap:wrap}
+@media (max-width:420px){.dose .row.end .btn{flex:1 1 auto}}
+/* Rückmeldung auf dem Bildschirm während des Falls */
+.fbtoast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom));z-index:45;width:min(560px,calc(100vw - 32px));background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:0 8px 28px rgba(0,0,0,.28);padding:8px 36px 8px 10px;display:grid;gap:4px;max-height:40vh;overflow:auto}
+.fbtoast[hidden]{display:none}
+.fbtoast.show{animation:fbin .25s ease-out}
+@keyframes fbin{from{opacity:0;transform:translate(-50%,10px)}to{opacity:1;transform:translate(-50%,0)}}
+.fbtoast p{margin:0;padding:5px 8px;border-radius:8px;background:var(--surface-2);font-size:.9rem}
+.fbtoast p.event{background:var(--accent-soft)} .fbtoast p.warn{background:var(--warn-soft)} .fbtoast p.err{background:var(--bad-soft)}
+.fbx{position:absolute;top:6px;right:6px;width:28px;height:28px;border:0;border-radius:8px;background:transparent;color:var(--muted);font-size:1.2rem;cursor:pointer}
+.log li.new{animation:flash .9s ease-out}
+@media (prefers-reduced-motion: reduce){.fbtoast.show,.log li.new{animation:none}}
+
+/* ===== Gestaltung 1.31 (frontend-design) – steht bewusst am Ende und überschreibt Älteres ===== */
+body{font-family:var(--f);font-size:16.5px;line-height:1.5;-webkit-font-smoothing:antialiased}
+h1,h2,h3,.brand,.tileh,.gtxt b,.scres b,.dbig b,.score{font-family:var(--fd)}
+h1{font-size:clamp(1.65rem,4.6vw,2.25rem);font-weight:700;letter-spacing:-.005em;line-height:1.1}
+h2{font-size:1.3rem;font-weight:700}
+h3{font-size:1.1rem;font-weight:600}
+.brand{font-weight:700;font-size:1.2rem;letter-spacing:.01em}
+/* Signatur: rot-weiße Warnmarkierung wie am RTW-Heck unter der Kopfzeile */
+.top{border-bottom:0}
+.top::after{content:"";display:block;height:5px;background:repeating-linear-gradient(-45deg,var(--signal) 0 9px,#fff 9px 18px)}
+.playbar{top:61px}
+.patbar{top:calc(61px + env(safe-area-inset-top))}
+@media (min-width:900px){.col-r{top:175px}}
+/* Beschriftungen in Satzschreibung statt Versalien */
+.eyebrow{text-transform:none;letter-spacing:0;font-size:.9rem;font-weight:700}
+.tileh{text-transform:none;letter-spacing:0;font-size:1.15rem;color:var(--ink);font-weight:700;margin:22px 0 8px}
+.df h4,.bprcase h4{text-transform:none;letter-spacing:0;font-size:.9rem;font-weight:700}
+.dlab{text-transform:none;letter-spacing:0;font-size:.9rem}
+.stbl caption{text-transform:none;letter-spacing:0;font-size:.9rem}
+.tag,.ck,.bpr .area{text-transform:none;letter-spacing:0}
+.tag{font-size:.8rem}
+/* Hierarchie der Rundungen: Flächen 14 · Kacheln 12 · Knöpfe 8 · Chips rund */
+.panel{border-radius:14px}
+.case,.act,.grp{border-radius:12px}
+.btn,.scb,.mco,.ans,.search,.pin input,.pin select,.dqsel{border-radius:8px}
+/* Schatten nur für Schwebendes */
+.dlg,.fbtoast,.gtoast,.logdrop{box-shadow:var(--lift)}
+.patbar{box-shadow:0 6px 18px rgba(20,35,43,.10)}
+.case:hover,.act:hover{border-color:var(--accent)}
+.btn.primary{font-weight:700}
+/* Startseite: der Monitor ist das Kennzeichen – auf dem Handy als schmaler Streifen sichtbar */
+
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .top::after{background:repeating-linear-gradient(-45deg,var(--signal) 0 9px,#D9DEE1 9px 18px)}}
+:root[data-theme="dark"] .top::after{background:repeating-linear-gradient(-45deg,var(--signal) 0 9px,#D9DEE1 9px 18px)}
+
+/* ===== Barrierefreiheit 1.32: Kontrast, Tippflächen, Eingabefelder ===== */
+:root{--good:#17703F;--field:#7A8A94}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--good:#4CC27E;--field:#6B7F8A}}
+:root[data-theme="dark"]{--good:#4CC27E;--field:#6B7F8A}
+/* Eingabefelder brauchen eine erkennbare Grenze (WCAG 1.4.11: mind. 3 : 1) */
+input:not([type=checkbox]):not([type=radio]),select,textarea,.search,.dqsel{border-color:var(--field)!important}
+/* Fall: Suche über alle Gruppen */
+.actsearch input{width:100%;min-height:44px;border:1px solid var(--field);border-radius:8px;padding:0 12px;font:inherit;background:var(--surface);color:var(--ink)}
+/* Tippflächen mind. 44 px auf Touch-Geräten (Apple / Material, WCAG 2.5.5) */
+@media (pointer: coarse){
+  .btn.sm,.btn{min-height:44px}
+  .crumb{display:inline-flex;align-items:center;min-height:44px;padding:0 4px;margin:-6px 0 0 -4px}
+  .brand{min-height:44px}
+  .gchip{min-height:40px;padding:0 12px}
+  .gbadges{min-height:44px}
+  details>summary{min-height:44px}
+  .logbar{min-height:44px}
+  .mt{min-height:44px;min-width:44px}
+  .pin input,.pin select,.patbar .pin input,.patbar .pin select,.dqsel,.field select{min-height:44px}
+  .chip,.cchip,.scb.sm{min-height:44px}
+  .dcalcbtn{display:inline-flex;align-items:center;min-height:36px;padding:2px 12px}
+  .linkbtn{min-height:44px}
+  .fbx{width:44px;height:44px;top:2px;right:2px}
+  .patfoot .btn,.patbar .patfoot .btn{min-height:40px}
+}
+
+/* ===== Lernstand 1.33: ein Ordner „Lernfortschritt“ mit aufklappbaren Bereichen ===== */
+.lsecs{display:grid;gap:8px;margin-top:12px}
+details.lsec{border:1px solid var(--line);border-radius:12px;background:var(--surface-2)}
+details.lsec>summary{cursor:pointer;list-style:none;display:grid;grid-template-columns:auto 1fr auto;grid-template-areas:"i t c" "i n m";gap:2px 10px;align-items:center;padding:10px 12px;min-height:44px}
+details.lsec>summary::-webkit-details-marker{display:none}
+details.lsec>summary::after{content:"▾";grid-area:c;color:var(--muted);transition:transform .2s}
+details.lsec[open]>summary::after{transform:rotate(180deg)}
+.lsec .lsi{grid-area:i;font-size:1.3rem}
+.lsec summary b{grid-area:t;font-family:var(--fd);font-size:1.05rem}
+.lsec .lsn{grid-area:n;color:var(--muted);font-size:.86rem}
+.lsec summary .meter.sm{grid-area:m;width:90px;min-width:0;flex:none;height:8px;margin:0}
+.lsb{padding:0 12px 12px}
+.folder>.lsb{padding:12px 0 2px}
+.lsfold{margin-top:12px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+details.lsec>summary::after{justify-self:end}
+.lsec .lsb .checks li{background:var(--surface)}
+
+/* ===== Dosis-Fenster 1.34: klare Reihenfolge, Nachschlagen zugeklappt ===== */
+.dose{gap:12px}
+.dose .dhead{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.dose .dhead h2{margin:0;font-size:1.45rem;line-height:1.15}
+.dose .dsch1{margin:2px 0 0;font-weight:600;color:var(--accent);font-size:.95rem}
+.dose .dx{flex:none;width:44px;height:44px;margin:-8px -8px 0 0;border:0;border-radius:8px;background:transparent;color:var(--muted);font-size:1.7rem;line-height:1;cursor:pointer}
+.dose .dx:hover,.dose .dx:focus-visible{background:var(--surface-2);color:var(--ink)}
+.dose .dpat{margin:-4px 0 0;padding:0;background:none;color:var(--muted);font-size:.9rem}
+.dose .dpat span{opacity:.85}
+.dose .dpick{border:0;padding:0;margin:0}
+.dose .dpick legend{padding:0;margin-bottom:6px;font-weight:650;font-size:.88rem}
+.dose .dpick .note{margin:6px 0 0}
+.dseg{display:flex;flex-wrap:wrap;gap:6px}
+.dseg label{flex:1 1 auto;position:relative}
+.dseg input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.dseg span{display:flex;align-items:center;justify-content:center;text-align:center;min-height:44px;padding:6px 12px;border:1px solid var(--field);border-radius:8px;background:var(--surface);font-weight:600;font-size:.92rem}
+.dseg input:checked+span{border-color:var(--accent);background:var(--accent-soft);color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.dseg input:focus-visible+span{outline:2px solid var(--accent);outline-offset:2px}
+.dose .dinp{gap:6px}
+.dose .dinp .pin{display:flex;align-items:center;gap:10px}
+.dose .dinp .pin input{flex:1;width:auto;min-height:56px;font-size:1.6rem;font-weight:700;padding:0 14px}
+.dose .dinp .pin b{font-size:1.15rem;min-width:2.5em}
+.dose .dvol{font-weight:500;color:var(--muted);font-size:.88rem;min-height:1.2em}
+.dose .dsum{display:grid;grid-template-columns:1fr auto;gap:6px 12px;align-items:baseline;padding:10px 12px;border-radius:10px;background:var(--surface-2)}
+.dose .dnext{font-weight:700}
+.dose .dnext i{font-style:normal;font-weight:500;color:var(--muted)}
+.dose .dtot{font-variant-numeric:tabular-nums;color:var(--muted);font-size:.9rem}
+.dose .dbar{grid-column:1/-1;height:6px;border-radius:3px;background:var(--line);overflow:hidden}
+.dose .dbar i{display:block;height:100%;background:var(--accent);border-radius:3px}
+.dose .dbar i.full{background:var(--warn)}
+.dose .dbar i.over{background:var(--bad)}
+.dose .dstop{margin:6px 0 0;font-size:.9rem}
+.dose .dgiven{margin:-4px 0 0;color:var(--muted);font-size:.86rem}
+.dose .dmore{display:grid;gap:0;border-top:1px solid var(--line)}
+.dose .dmore .dinstr{border:0;border-bottom:1px solid var(--line);border-radius:0;padding:0;max-height:none;overflow:visible}
+.dose .dmore .dinstr>summary{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:48px;list-style:none;font-weight:650;color:var(--ink)}
+.dose .dmore .dinstr>summary::-webkit-details-marker{display:none}
+.dose .dmore .dinstr>summary span{margin-left:auto;color:var(--muted);font-weight:500;font-size:.88rem}
+.dose .dmore .dinstr>summary::after{content:"▾";color:var(--muted);transition:transform .2s}
+.dose .dmore .dinstr[open]>summary::after{transform:rotate(180deg)}
+.dose .dmore .dinstr>.dfacts,.dose .dmore .dcombo>.df{max-height:40vh;overflow:auto;padding:0 0 12px}
+.dose .dcombo .df{border:0;padding-left:0;margin:0}
+.dose .dcombo .df h4{display:none}
+.dose .dact{display:grid;grid-template-columns:1fr 1.4fr;gap:8px}
+.dose .dact .btn{min-height:48px}
+.dose .dnever{display:flex;align-items:center;justify-content:center;gap:8px;color:var(--muted);font-size:.85rem;font-weight:500;min-height:36px}
+.dose,.dose>*{min-width:0;max-width:100%}
+.dose .dinp .pin{min-width:0;width:100%}
+.dose .dinp .pin input{min-width:0;width:100%}
+.dose .dx{margin:-8px -4px 0 0}
+.dose .dact{grid-template-columns:1fr 1fr}
+.dose .dact .btn{white-space:nowrap;padding:0 10px;font-size:.95rem}
+.dose .dcombo .combos{padding-left:0}
+.dose .dcombo .combos li{padding-left:0}
+
+/* ===== Rx-Wegauswahl + Rückgängig 1.35: Chips wie im Dosisrechner ===== */
+.rpick .rsub{margin:2px 0 0;color:var(--muted);font-size:.92rem}
+.rchips{margin:4px 0 0;gap:8px}
+.rchip{position:relative;display:inline-flex;align-items:center;gap:6px;min-height:44px;font-size:.92rem}
+.rchip input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
+.rchip i{font-style:normal;font-size:.85em;opacity:.8}
+.rchip.blk:not(.on){border-style:dashed;color:var(--muted)}
+.rchip:has(input:focus-visible){outline:2px solid var(--accent);outline-offset:2px}
+.rpick .rinfo{margin:0;min-height:1.3em;color:var(--muted);font-size:.9rem}
+.rpick .rinfo.warn{color:var(--warn);font-weight:600}
+.rpick .rgo{width:100%;min-height:48px}
+/* gleiche Chips für die Auswahl im Dosis-Fenster */
+.dseg{gap:8px}
+.dseg label{flex:0 1 auto}
+.dseg span{border-radius:99px;border-color:var(--line);padding:8px 14px;justify-content:flex-start;text-align:left}
+.dseg input:checked+span{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);box-shadow:none}
+/* Fall: Rückgängig / Neustart */
+.casetools{display:flex;gap:8px;margin-bottom:10px}
+.casetools .btn{flex:1}
+.casetools .btn:disabled{opacity:.45;cursor:default}
+.dose.rpick .rinfo{color:var(--muted);font-weight:500}
+.dose.rpick .rinfo.warn{color:var(--warn);font-weight:600}
+
+/* ===== Lernen 1.36: Themenfelder in einem Ordner ===== */
+details.tffold>summary{display:grid;grid-template-columns:auto 1fr auto;grid-template-areas:"i t c" "i n m";gap:2px 12px;align-items:center;min-height:56px;cursor:pointer;list-style:none}
+details.tffold>summary::-webkit-details-marker{display:none}
+details.tffold>summary::after{content:"▾";grid-area:c;justify-self:end;color:var(--muted);transition:transform .2s}
+details.tffold[open]>summary::after{transform:rotate(180deg)}
+.tffold .fic{grid-area:i;font-size:1.4rem}
+.tffold>summary>b{grid-area:t;font-family:var(--fd);font-size:1.15rem}
+.tffold .tfsum{grid-area:n;color:var(--muted);font-size:.86rem}
+.tffold .tfm{grid-area:m;display:flex;align-items:center;gap:6px;justify-self:end}
+.tffold .tfm .meter.sm{width:70px;flex:none;height:8px;margin:0}
+.tffold .tfm .pct{font-size:.82rem;color:var(--muted)}
+.tffold .tfin{margin-top:12px;display:grid;gap:10px}
+.tffold .tfall{flex-wrap:wrap;gap:8px}
+.tffold .tfl{display:grid;gap:8px;margin:0}
+.tffold .tf{background:var(--surface-2);box-shadow:none;border:1px solid var(--line);margin:0}
+.tffold .tfall{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tffold .tfall .btn{justify-content:center;text-align:center;margin:0}
+.tffold .tfall .btn{white-space:nowrap;font-size:.88rem;padding:0 8px;min-height:44px}
+/* 1.42: Themenfelder + Herangehensweise als eigene Seiten (Kacheln im Lernen-Tab) */
+.tfpage>.tfin{margin-top:0}
+.herl+.note{margin:12px 0 0}
+
+/* ===== Herangehensweise 1.37 + SINNHAFT im Einsatz ===== */
+.herl{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.herl a{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;min-height:56px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--surface-2);color:var(--ink);text-decoration:none}
+.herl a:hover,.herl a:focus-visible{border-color:var(--accent)}
+.herl .hi{font-size:1.3rem}
+.herl b{display:block;font-family:var(--fd);font-size:1rem}
+.herl .why{display:block;color:var(--muted);font-size:.84rem}
+.herl .hgo{color:var(--muted);font-size:1.4rem}
+.scb.sinn{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:center;text-align:left;width:100%;padding:8px 12px;min-height:56px}
+.scb.sinn .sl{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--accent-soft);color:var(--accent);font-family:var(--fd);font-weight:700;font-size:1.2rem}
+.scb.sinn.on .sl{background:var(--accent-ink);color:var(--accent)}
+.scb.sinn .st b{display:block;font-size:.98rem}
+.scb.sinn .st small{display:block;font-weight:500;opacity:.85;font-size:.84rem;margin:0}
+.scitems:has(.sinn){display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+.scb.sinn{white-space:normal;min-width:0;max-width:100%;box-sizing:border-box}
+.scb.sinn .st{min-width:0;overflow-wrap:anywhere}
+.scb.sinn.on{background:var(--good-soft);border-color:var(--good);color:var(--ink)}
+.scb.sinn.on .sl{background:var(--good);color:#fff}
+#sc-sinnhaft summary span{overflow:hidden;text-overflow:ellipsis}
+#sc-sinnhaft .scres span[data-txt]{overflow-wrap:anywhere}
+.scb.sinn .st small,.scb.sinn.on .st small{white-space:normal;color:var(--muted);opacity:1}
+.scb.sinn:not(.on){border-color:var(--line)}
+.scb.sinn .st b{color:var(--ink)}
+
+/* ===== Karteikarten FSRS 1.44: Bewertungsknöpfe mit Intervall, Übersicht fällig · neu · gelernt ===== */
+.rate{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:8px;margin:16px 0 4px}
+.rbtn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:56px;padding:8px 4px;border-radius:8px;border:1px solid transparent;font:inherit;cursor:pointer;touch-action:manipulation}
+.rbtn b{font-family:var(--fd);font-size:1rem;font-weight:700}
+.rbtn span{font-size:.8rem;opacity:.85;font-variant-numeric:tabular-nums}
+.rbtn.r-again{background:var(--bad-soft);color:var(--bad)}
+.rbtn.r-hard{background:var(--warn-soft);color:var(--warn)}
+.rbtn.r-good{background:var(--accent);color:var(--accent-ink)}
+.rbtn.r-easy{background:var(--good-soft);color:var(--good)}
+.rbtn:hover{filter:brightness(.96)}
+.rbtn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.srsum .srstats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}
+.srsum .srstats div{display:flex;flex-direction:column;align-items:center;padding:8px 4px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.srsum .srstats b{font-family:var(--fd);font-size:1.6rem;line-height:1.1;font-variant-numeric:tabular-nums}
+.srsum .srstats span{font-size:.78rem;color:var(--muted);text-align:center}
+/* hidden-Attribut gilt immer (sonst blieb z.B. „Antwort zeigen“ bei .btn mit display:inline-flex sichtbar) */
+[hidden]{display:none !important}
+.srsum{margin-bottom:10px}
+/* Startseite: kleiner Installieren-Knopf ganz unten */
+
+/* Fachwissen-Quiz nach dem Fall (js/fallquiz.js) */
+.fqtag{font-size:.75rem;font-weight:600;color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:2px 8px;margin-left:auto;margin-right:6px}
+.fqpts{display:flex;flex-direction:column;gap:6px;margin:8px 0 12px}
+.fqp{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);cursor:pointer;min-height:44px}
+.fqp input{margin-top:3px;width:18px;height:18px;flex:none}
+.fqp:has(input:checked){border-color:var(--good);background:var(--good-soft)}
+#fqtxt{width:100%;margin-top:6px;font:inherit;padding:10px;border:1px solid var(--field);border-radius:8px;background:var(--surface);color:var(--ink);resize:vertical}
+/* ===== SINNHAFT-Übergabe nach dem Fall (js/uebergabe.js) 1.56 ===== */
+.answer .uemodel,.uehelp .uemodel{margin:0;font-size:.95rem;font-weight:400;display:grid;grid-template-columns:auto 1fr;gap:6px 12px}
+.uemodel dt{font-weight:650;white-space:nowrap}
+.uemodel dt b{display:inline-block;width:1.2em;color:var(--accent)}
+.uemodel dd{margin:0;overflow-wrap:anywhere}
+@media (max-width:480px){.answer .uemodel,.uehelp .uemodel{grid-template-columns:1fr;gap:2px}.uemodel dd{margin-bottom:8px}}
+#uetxt{width:100%}
+/* ===== Skill-Trainer (js/skills.js) 1.57 ===== */
+.sklist{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+.skcard{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink);margin:0}
+.skcard .ti{font-size:1.5rem}
+.skcard > span:nth-child(2){display:flex;flex-direction:column;gap:2px;flex:1;min-width:0}
+.skflow{margin:0;padding-left:0;list-style:none;display:flex;flex-direction:column;gap:6px}
+.skflow li{padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+.skflow li.skb{border-left:4px solid var(--accent)}
+.skflow li.skbh{border:none;background:none;padding:4px 0 0;font-size:.8rem;font-weight:650;color:var(--accent)}
+.skflow li.skmiss{border-color:var(--bad);background:var(--bad-soft)}
+.skflow .why{display:block;font-size:.85rem;color:var(--muted);margin-top:2px}
+.skcrit{color:var(--warn);font-weight:700}
+.skdone{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:4px}
+.skdone li{display:flex;gap:8px;align-items:flex-start;font-size:.92rem}
+.skdone li .ic{flex:none;width:1.2em;font-weight:700}
+.skdone li.ok .ic{color:var(--good)}
+.skdone li.miss .ic{color:var(--bad)}
+.skdone li.empty{color:var(--muted)}
+.skopts{display:flex;flex-direction:column;gap:8px;margin:8px 0 12px}
+.skopt{text-align:left;width:100%;min-height:48px;padding:12px;border:2px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font:inherit;cursor:pointer}
+.skopt:hover,.skopt:focus-visible{border-color:var(--accent)}
+.fb.part{background:var(--warn-soft,var(--accent-soft));border:1px solid var(--warn)}
+.uehelp{margin:10px 0}
+.uehelp summary{cursor:pointer}
+.uehelp .uemodel{margin:10px 0}
+.uehelp ul{margin:4px 0 8px;padding-left:20px}
+/* EKG-Ausdrucke im Fall (1.74): neuester offen, ältere zugeklappt */
+.ekgp{margin-top:10px}
+.ekgp h4{margin:0 0 6px}
+details.ekgp{border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--surface-2)}
+details.ekgp>summary{cursor:pointer;font-weight:600}
+details.ekgp[open]>summary{margin-bottom:8px}
+/* Ersteindruck (First Look) vor der ersten Maßnahme (1.77) */
+.flpanel{margin:0}
+.flpanel p{margin:4px 0 10px}
+.flopts{display:grid;gap:8px}
+.flopt{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:2px;white-space:normal;padding:10px 12px}
+.flopt span{font-size:.85rem;color:var(--muted);font-weight:400}
+.lsold{margin:4px 0 10px}
+/* NIBP-Intervall am Monitor (1.78) */
+.nibpsel:not([hidden]){display:inline-flex;align-items:center;gap:4px}
+.nibpsel select{font:inherit;color:inherit;background:transparent;border:1px solid currentColor;border-radius:6px;padding:0 2px}
+/* Krankheitsbilder (1.79): Kennzahlen, Fall auf der Karte, vollständiger Text, Musterlösung */
+.kbzahlen{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
+.kbz{border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--surface-2)}
+.kbz span{display:block;font-size:.75rem;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.kbz b{display:block;font-size:.95rem;margin-top:2px}
+.kbfall{text-align:left;font-size:.9rem;background:var(--surface-2);border-left:3px solid var(--accent);border-radius:8px;padding:8px 10px;margin:6px 0 10px}
+details.kbvoll{margin-top:12px;border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+details.kbvoll>summary{cursor:pointer;font-weight:700}
+details.kbsec{margin:8px 0 0;padding-left:4px}
+details.kbsec>summary{cursor:pointer;font-weight:600}
+details.kbsec p,details.kbsec li,details.kblang p,details.kblang li{font-size:.92rem;line-height:1.5}
+details.kblang{margin-top:8px;text-align:left}
+details.kblang>summary{cursor:pointer;font-weight:600}
+.dfold>.drugs{margin-top:8px;grid-template-columns:minmax(0,1fr)}
+.drugs>details,.dfacts>*{min-width:0}
+.kbfacts li,.kbsec p,.kbsec li{overflow-wrap:anywhere}
+/* Krankheitsbild-Kasten in Fallkarten, Fachwissen-Quiz und Auswertung (1.81) */
+details.kbinfo{margin-top:10px;text-align:left}
+details.kbinfo>summary{cursor:pointer;font-weight:700}
+.kbdeb details.kbinfo{margin-top:0}
+.kbfaelle ul{margin:4px 0 0;padding-left:18px}
+/* Klinische Bilder (Fahrplan 28): MC-Vignetten */
+.kvtxt{text-align:left;font-size:1rem;line-height:1.5;background:var(--surface-2);border-left:3px solid var(--accent);border-radius:8px;padding:10px 12px;margin:6px 0 10px}
+.kvopts{display:grid;gap:8px;margin:10px 0;text-align:left}
+.kvopt{display:flex;gap:10px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);cursor:pointer;min-height:44px}
+.kvopt input{width:18px;height:18px;flex:none;margin:0}
+.kvopt.on{border-color:var(--accent);background:var(--accent-soft)}
+.kvopt.right{border-color:var(--good);background:var(--good-soft)}
+.kvopt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.kvopt.off{opacity:.6}
+
+/* ===== Struktur 29: 4 Tabs Heute | Training | Wissen | Einsatz – Hubs als kompakte Listenzeilen ===== */
+.hubg{margin:0 0 6px}
+.hubg>.tileh{margin:18px 0 8px}
+.hubl{display:grid;gap:8px;grid-template-columns:1fr;margin:0 0 12px}
+@media (min-width:760px){.hubl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.hrow{display:grid;grid-template-columns:36px 1fr auto;gap:10px;align-items:center;min-height:56px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);text-decoration:none;box-shadow:var(--shadow)}
+.hrow:hover{border-color:var(--accent)}
+.hrow .ti{font-size:1.45rem;line-height:1;text-align:center}
+.hrow .ht{min-width:0}
+.hrow b{display:flex;align-items:center;gap:6px;font-size:1rem}
+.hrow .why{display:block;color:var(--muted);font-size:.86rem;margin-top:1px}
+.hrow .go{color:var(--muted);font-size:1.4rem;line-height:1}
+.hrow.hl{border-color:var(--accent);background:var(--accent-soft)}
+.qact{margin:0 0 14px}
+.qact .btn{flex:1 1 220px;max-width:100%;text-align:center}
+.wdh{margin-top:12px}
+.wdh h2{margin:0 0 10px;font-size:1.1rem}
+.wdh .hubl{margin-bottom:8px}
+.wdh .hrow{box-shadow:none}
+.decks>summary{cursor:pointer;font-weight:700;padding:10px 2px;min-height:44px;display:flex;align-items:center}
+.decks>summary::-webkit-details-marker{display:none}
+.decks>summary::before{content:"▸";width:18px;color:var(--muted)}
+.decks[open]>summary::before{content:"▾"}
+.decks .srsdecks{margin:4px 0 8px}
+.today .recs{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.today .rec{padding:8px 12px}
+/* ===== Profil 29.2: Warnpunkt am Chip (Sicherung fehlt / > 7 Tage), Erfolge als Ordner ===== */
+.gdot{width:9px;height:9px;border-radius:50%;background:var(--bad);box-shadow:0 0 0 2px var(--accent-soft);flex:none}
+.folder .note.bkdue{color:var(--bad);font-weight:700}
+.gsec{margin:4px 0 16px}
+.gsec:last-child{margin-bottom:4px}
+.gsec h3{font-size:1rem;margin:8px 0 8px}
+.lsb .gsec .checks li{background:var(--surface-2)}
+/* ===== Eine Seite, zwei Türen 29.3: „Üben“ unten auf Nachschlage-Seiten ===== */
+.df.ueben{border-top:1px dashed var(--line);padding-top:10px;margin-top:12px}
+.panel.ueben h3{margin:0 0 4px;font-size:1rem}
+/* Algorithmen 29.5: „Passend dazu“ – lange Fall-Titel umbrechen statt überlaufen */
+.passend .cgo{max-width:100%}
+.passend .cchip{white-space:normal;max-width:100%;text-align:left;height:auto;line-height:1.3}
+/* Einsatz-Suche 29.6 */
+.esearch{margin:0 0 12px}
+.esearch .search{width:100%;min-height:48px;font-size:1.05rem}
+#ehits .hubl{margin-top:0}
+
+/* Übergabe: Protokoll „Patientendaten & aktueller Zustand“ (Fahrplan 31) */
+.uprot{margin:10px 0}
+.uprot summary{cursor:pointer}
+.uprot .uemodel{margin:4px 0;font-size:.95rem;font-weight:400;display:grid;grid-template-columns:auto 1fr;gap:6px 12px}
+.uprot .uemodel ul{margin:0;padding-left:18px}
+@media (max-width:480px){.uprot .uemodel{grid-template-columns:1fr;gap:2px}}
+.uprot .ppat{margin:10px 0 4px;font-weight:600}
+.uprot h4{margin:14px 0 4px}
+.ptabw{overflow-x:auto}
+.ptab{border-collapse:collapse;width:100%;font-size:.95rem}
+.ptab th,.ptab td{padding:4px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.ptab thead th{font-size:.8rem;color:var(--muted);font-weight:600}
+.ptab tbody th{white-space:nowrap;font-weight:650}
+.ptab td.bad{color:var(--bad);font-weight:650}
+.ptab td.ne{color:var(--muted);font-style:italic}
+.ptab .pv{white-space:nowrap}
+.ptab .pmin{display:block;font-size:.78rem;color:var(--muted);font-weight:400;white-space:nowrap}
+
+/* Meine Begriffe (Fahrplan 30): Markierung, Knopf an der Auswahl, Info-Fenster, Bottom-Sheet, Übersicht */
+mark.ub{background:var(--warn-soft);color:inherit;border-bottom:1.5px dotted var(--warn);border-radius:3px;padding:0 1px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+mark.ub:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.ubfab{position:fixed;z-index:70;border:0;border-radius:999px;padding:8px 14px;min-height:40px;background:var(--accent);color:var(--accent-ink);font:inherit;font-weight:650;box-shadow:var(--lift);cursor:pointer}
+.ubpop{position:fixed;z-index:71;width:max-content;max-width:min(320px,calc(100vw - 16px));background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:12px;box-shadow:var(--lift);padding:10px 12px}
+.ubpop p{margin:4px 0 6px;overflow-wrap:anywhere}
+.ubpop .row{margin:0;gap:6px}
+.ubsheet{margin:auto auto 0;width:min(560px,100vw);max-width:100vw;border-radius:16px 16px 0 0}
+.ubsheet form{padding:16px 16px calc(16px + env(safe-area-inset-bottom))}
+.ubsheet h3{margin:0 0 8px}
+.ubf{display:block;margin:10px 0;font-weight:600}
+.ubf input,.ubf textarea{display:block;box-sizing:border-box;width:100%;margin-top:4px;padding:8px 10px;font:inherit;font-weight:400;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:8px}
+.ubf textarea{resize:vertical;min-height:96px}
+.ublist{list-style:none;margin:0;padding:0}
+.ublist li p{margin:4px 0 8px;overflow-wrap:anywhere}

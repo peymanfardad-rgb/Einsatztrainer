@@ -1,0 +1,390 @@
+/* Themenfeld 6: Neurologische, metabolische, abdominelle & toxikologische Notfälle – ausgearbeitet am 06.12.2026 (Lernseiten, Quizfragen, Karteikarten)
+ * Aufbau siehe .claude/skills/themenfeld/SKILL.md. Bei Abweichungen gilt die SAA/BPR 2025.
+ * Hauptquelle: Sources/Themenfelder/Themenfeld_6_….pdf (Kompendium, 26 PDF-Seiten; Text in Sources/_Text/Themenfeld_6.txt):
+ * Block 1 Schlaganfall S. 4–6, Block 2 Krampfanfall S. 7–9, Block 3 Endokrinologie S. 10–12, Block 4 Abdomen/Urologie S. 13–15,
+ * Block 5 Toxikologie S. 16–18, Block 6 Anaphylaxie S. 19–21, Antwort-Block S. 22–26.
+ * Werte abgeglichen mit den SAA-geprüften App-Daten (data/drugs.js, data/dosis.js, data/krankheitsbilder/) und dem SAA/BPR-Text
+ * (BPR Schmerzen S. 104, Aortensyndrom S. 114, Anaphylaxie S. 118, Hyperglykämie S. 129–130, Hypoglykämie S. 133, Intoxikation S. 141,
+ * Krampfanfall S. 145/147, Schlaganfall S. 155–156). Abweichungen des Kompendiums (als Prüfungsfalle gelehrt, SAA-Wert gilt):
+ * – Ziel-SpO₂ 94–98 % auch beim Krampfanfall (SAA Sauerstoff 92–96 %; 94–98 % nur beim Schlaganfall / neurologischen Defizit)
+ * – Urapidil-KI „Kinder < 6 J.“ (SAA: keine Anwendung < 12 Jahren)
+ * – Glucose 8–12 g (SAA Glucose 8–10 g; BPR Schlaganfall nennt selbst 8–12 g – SAA-intern uneinheitlich, beides genannt)
+ * – Prednisolon bei Anaphylaxie Kind „2 mg/kg i.v., max. 80 mg“ (das ist die Dosis der Bronchialobstruktion; SAA Anaphylaxie:
+ *   15–30 kgKG 50 mg i.v., 30–60 kgKG 100 mg i.v., alternativ 100 mg rektal; > 12 J. 250 mg)
+ * – VEL Kind 20 ml/kgKG bzw. „10 ml/kgKG/h“ (SAA VEL: Pat. ≤ 12 J. 10 ml/kgKG, Repetition möglich)
+ * – Butylscopolamin-KI „Prostatahyperplasie“ (SAA: Harnverhalt nur Vorsicht; KI u.a. Tachyarrhythmie, Engwinkelglaukom, Ileus, Schwangerschaft)
+ * – Morphin-KI „RRsys < 90“ (nicht in der SAA-KI-Liste)
+ * – „Transportverweigerung nach Naloxon unzulässig“ (rechtlich zu absolut: einwilligungsfähige Pat. dürfen ablehnen – Aufklärung, NA, Doku)
+ * – BPR Anaphylaxie: Epinephrin i.m. schon bei A-, B-, C- ODER D-Problem (Kompendium nennt nur A/B/C). */
+window.ET_LERN.quellen.TF6 = 'Themenfeld-6-Kompendium (Sources/Themenfelder)';
+window.ET_LERN.themen.push(
+  // ======================= 6.1 Neurologische Notfälle =======================
+  {
+    sub: 'tf6-neuro', stand: '06.12.2026',
+    kurz: 'Schlaganfall und Krampfanfall: **Time is Brain**. Bei jedem neurologischen Defizit wird der **Blutzucker** gemessen, der Symptombeginn (**Last-Seen-Well**) gesichert und der Blutdruck nach festen BPR-Grenzen behandelt – nicht nach Gefühl.',
+    abschnitte: [
+      { t: 'Schlaganfall: Formen und Penumbra', p: [
+        '**Ischämisch** ca. 80–85 %, **intrazerebrale Blutung (ICB)** ca. 15 %, **Subarachnoidalblutung (SAB)** ca. 5 % – präklinisch **nicht sicher unterscheidbar** (nur CT / MRT).',
+        'Die **TIA** wird präklinisch wie ein Infarkt behandelt: Ein erneuter Verschluss droht jederzeit.',
+        '**Infarktkern** (Hirndurchblutung < 10–12 ml/100 g/min): ATP-Mangel, Na⁺/K⁺-ATPase versagt → zytotoxisches Ödem, Zelltod (~1,9 Mio. Neurone pro Minute).',
+        '**Penumbra** (12–22 ml/100 g/min): Funktion erloschen, Struktur noch erhalten – **rettbares Gewebe**. Die Autoregulation ist gelähmt, die Durchblutung hängt passiv vom Blutdruck ab (**Erfordernishochdruck**).',
+        'Bei Blutungen steigt der Hirndruck (Monro-Kellie): **CPP = MAP − ICP**. Drohende Einklemmung: **Cushing-Trias** (Hypertonie, Bradykardie, pathologische Atmung) und einseitig weite Pupille.'
+      ], q: 'Themenfeld-6-Kompendium, PDF-S. 4' },
+      { t: 'Leitsymptome nach Stromgebiet', tab: [['Gebiet', 'Typische Zeichen'],
+        ['vorne (A. cerebri media)', 'kontralaterale, arm- / gesichtsbetonte Hemiparese, Fazialisparese, Sensibilitätsstörung; links **Aphasie**, rechts **Neglect**'],
+        ['hinten (vertebrobasilär)', 'Drehschwindel, **Ataxie**, Doppelbilder, Hemianopsie, Dysarthrie, rasche Vigilanzminderung'],
+        ['SAB', 'perakuter **Vernichtungskopfschmerz**, Meningismus, Übelkeit / Erbrechen, Bewusstseinstrübung']
+      ], q: 'Themenfeld-6-Kompendium, PDF-S. 4–5' },
+      { t: 'BE-FAST', tab: [['Buchstabe', 'Prüfung', 'Auffällig'],
+        ['B Balance', 'Gang- / Standprüfung', 'neue Gleichgewichtsstörung, Schwindel, Ataxie'],
+        ['E Eyes', 'nach Sehstörung fragen', 'Doppelbilder, Sehverlust, Gesichtsfeldausfall'],
+        ['F Face', 'lächeln, Zähne zeigen', 'hängender Mundwinkel'],
+        ['A Arms', 'Arm-Vorhalteversuch (10 s)', 'einseitiges Absinken / Pronation'],
+        ['S Speech', 'Satz nachsprechen', 'verwaschen (Dysarthrie) oder Wortfindungsstörung (Aphasie)'],
+        ['T Time', 'Symptombeginn erfragen', '**Last-Seen-Well** dokumentieren – 1 auffällige Kategorie = V.a. Schlaganfall']
+      ], q: 'Themenfeld-6-Kompendium, PDF-S. 5; SAA/BPR 2025, PDF-S. 155' },
+      { t: 'Versorgung nach BPR Schlaganfall', tab: [['Situation', 'Maßnahme (SAA/BPR 2025)'],
+        ['Sauerstoff', 'titrierend, **Ziel-SpO₂ 94–98 %** (Sonderfall Schlaganfall / neurologisches Defizit)'],
+        ['Lagerung / Zugang', 'Oberkörper 30°, Kopf mittig; Zugang und RR-Manschette am **nicht gelähmten Arm**, **keine i.m.-Injektion**'],
+        ['BZ < 60 mg/dl', 'Glucose i.v. (SAA Glucose: 8–10 g; das BPR Schlaganfall nennt 8–12 g)'],
+        ['RRsys < 120 mmHg', '**500 ml VEL** i.v. (Cave Herzinsuffizienz)'],
+        ['RR ≤ 220/120 mmHg', '**tolerieren** – nicht senken'],
+        ['RRsys > 220 und / oder RRdia > 120', '**Urapidil 5 mg** langsam i.v., Repetition möglich, max. 25 mg – Ziel 180–200 mmHg, **nicht < 180**'],
+        ['präklinisch verboten', 'ASS, Heparin (Blutung erst im CT ausgeschlossen), Insulin']
+      ], q: 'SAA/BPR 2025, PDF-S. 155–156, 70 (Urapidil), 54 (Glucose)' },
+      { t: 'Notarzt, Transport, Voranmeldung', p: [
+        'Notarzt bei Instabilität: **GCS < 11**, starker Kopfschmerz, epileptischer Anfall, kritische SpO₂, **RRsys > 220 oder < 120**, relevante Tachy- / Bradykardie, Hypo- / kritische Hyperglykämie, relevante Verletzungen.',
+        'Zügig in die nächste geeignete **Stroke Unit**, kurze Versorgungszeit vor Ort.',
+        'Voranmeldung: BE-FAST-Befund, **Symptombeginn / Last-Seen-Well**, **Antikoagulation** (DOAK, Marcumar), Vorerkrankungen, Alter, **Telefonnummer Angehöriger**.',
+        'Klinik-Zeitfenster (Leitlinie): i.v.-Lyse bis ca. 4,5 h, Thrombektomie bis 6 h, nach Bildgebung bis 24 h.'
+      ], q: 'SAA/BPR 2025, PDF-S. 155–156; Themenfeld-6-Kompendium, PDF-S. 6' },
+      { t: 'Krampfanfall und Status epilepticus', p: [
+        '**Status epilepticus**: Anfall **> 5 min** oder mehrere Anfälle ohne Wiedererlangen des Bewusstseins. Mit der Dauer verlieren Benzodiazepine an Wirkung (GABA-A-Rezeptoren werden internalisiert).',
+        'Grand mal: Sturz, **tonische Phase** (Initialschrei, Streckkrampf, Apnoe, Zyanose), **klonische Phase** (rhythmische Zuckungen, Schaum, lateraler Zungenbiss, Einnässen), danach **postiktal** (Terminalschlaf, Verwirrtheit, ggf. Todd’sche Parese).',
+        'Ursachen: **metabolisch** (Hypoglykämie!, Hyponatriämie), **hypoxisch**, **strukturell / infektiös** (SHT, Blutung, Tumor, Meningitis), **toxisch / Entzug** (Alkohol, Benzodiazepine, Kokain), Eklampsie, Fieber beim Kind.',
+        'Immer: **BZ messen**, Temperatur, Verletzungen, Zungenbiss, Anamnese (Epilepsie? Medikamente eingenommen? Laienmedikation?).',
+        'Anfall beendet → Seitenlage, Atemweg, O₂ nach Bedarf, **keine prophylaktischen Benzodiazepine**.'
+      ], q: 'SAA/BPR 2025, PDF-S. 145; Themenfeld-6-Kompendium, PDF-S. 7' },
+      { t: 'Midazolam beim Krampfanfall (SAA)', tab: [['Weg', 'Dosis', 'Repetition'],
+        ['i.v. (BPR: erste Wahl, wenn Zugang möglich)', '0,1 mg/kgKG', 'einmal, max. 20 mg'],
+        ['i.m. (Erwachsene)', '10 mg', 'einmal, max. 20 mg'],
+        ['nasal (MAD, nach Gewicht)', '≤ 10 kg 2,5 mg · 10–20 kg 5 mg · > 20 kg 10 mg', '≤ 10 kg **keine** Repetition'],
+        ['buccal (Buccolam®, nach Alter)', '3–11 Mon. 2,5 mg · 1–4 J. 5 mg · 5–9 J. 7,5 mg · ab 10 J. 10 mg', 'unter 5 J. **keine** Repetition'],
+        ['Kontraindikation', 'Überempfindlichkeit, **primär hypoxischer Krampfanfall**', 'keine Gabe unter 3 Monaten']
+      ], q: 'SAA/BPR 2025, PDF-S. 61, 145, 147' },
+      { t: 'Was ist es sonst? (DD Krampfanfall)', tab: [['DD', 'Woran erkennen'],
+        ['konvulsive Synkope', 'kurze Zuckungen (10–20 s), rasch wieder orientiert, selten Zungenbiss → 12-Kanal-EKG'],
+        ['dissoziativer Anfall', 'asynchrone Bewegungen über viele Minuten, zugekniffene Augen, kein Zungenbiss / Einnässen'],
+        ['Hyperventilationstetanie', 'wach, Pfötchenstellung, Kribbeln → Beruhigen, Atemanleitung'],
+        ['Affektkrampf (Kind)', 'nach Schreck / Wut: Atemanhalten, Zyanose, kurz bewusstlos, spontan reversibel']
+      ], q: 'Themenfeld-6-Kompendium, PDF-S. 8' }
+    ],
+    merke: [
+      'Jedes neurologische Defizit: **BZ messen** – die Hypoglykämie ist der wichtigste Stroke Mimic.',
+      '**Last-Seen-Well** und Telefonnummer der Angehörigen sichern – davon hängen Lyse und Thrombektomie ab.',
+      'Schlaganfall: RR bis 220/120 tolerieren, < 120 mmHg Volumen geben, unter Urapidil nie unter 180 mmHg.',
+      'Status epilepticus: Midazolam **adäquat hoch** dosieren, nicht ängstlich titrieren; max. eine Repetition.',
+      'Anfall vorbei = keine Antikonvulsiva „zur Sicherheit“.'
+    ],
+    fallen: [
+      'Urapidil beim Schlaganfall schon bei 190/100 mmHg – falsch: erst ab > 220 systolisch oder > 120 diastolisch (Penumbra lebt vom Druck).',
+      'Zugang oder RR-Manschette am gelähmten Arm, i.m.-Spritzen – falsch (Lyse-Blutung, falsche Messwerte).',
+      'Kompendium: Ziel-SpO₂ 94–98 % auch beim Krampfanfall – die SAA Sauerstoff nennt 92–96 %; 94–98 % nur beim Schlaganfall / neurologischen Defizit.',
+      'Kompendium: Urapidil „keine Gabe < 6 J.“ – die SAA sagt: keine Anwendung bei Kindern < 12 Jahren.',
+      'Midazolam bei einem Krampfanfall durch Ersticken (Bolus) – Kontraindikation „primär hypoxisch“: erst Atemweg und Sauerstoff.'
+    ],
+    links: [['fall', 'stroke'], ['fall', 'stroke2'], ['fall', 'sab'], ['fall', 'krampf'], ['fall', 'fieberkrampf'], ['algo', 'neuro'], ['score', 'befast'], ['score', 'gcs'], ['med', 'urapidil'], ['med', 'glukose'], ['med', 'vel'], ['med', 'midazolam'], ['med', 'sauerstoff']],
+    quellen: ['Themenfeld-6-Kompendium, PDF-S. 4–9', 'SAA/BPR 2025, PDF-S. 145–147 (Krampfanfall), 155–156 (Schlaganfall), 61 (Midazolam), 70 (Urapidil)']
+  },
+
+  // ======================= 6.2 Endokrinologische Notfälle =======================
+  {
+    sub: 'tf6-endo', stand: '06.12.2026',
+    kurz: 'Hypoglykämie ist schnell zu erkennen und schnell zu behandeln – wenn man misst. Die Hyperglykämie (DKA, HHS) braucht präklinisch vor allem **Volumen**, **kein Insulin**.',
+    abschnitte: [
+      { t: 'Warum der Blutzucker so wichtig ist', p: [
+        'Das Gehirn braucht ständig Glukose und hat kaum Reserven. Unter ~60 mg/dl: **autonome Gegenregulation** (Adrenalin, Glukagon → Schwitzen, Zittern, Tachykardie, Heißhunger) und **Neuroglykopenie** (Verwirrtheit, Aggressivität, Krampfanfall, Hemiparese, Koma).',
+        'Die Warnzeichen können **fehlen**: Betablocker, diabetische Neuropathie, lange Diabetesdauer.',
+        'Häufige Ursachen: Insulin oder Sulfonylharnstoffe zu viel, Mahlzeit ausgelassen, körperliche Belastung, **Alkohol** (hemmt die Glukoneogenese).',
+        'Ab ~180 mg/dl wird die Nierenschwelle überschritten: Glukosurie → Polyurie → **Exsikkose** bis zum hypovolämischen Schock.'
+      ], q: 'Themenfeld-6-Kompendium, PDF-S. 10' },
+      { t: 'Hypo, DKA oder HHS?', tab: [['', 'Hypoglykämie', 'Ketoazidose (DKA)', 'Hyperosmolares Syndrom (HHS)'],
+        ['BZ', '< 60 mg/dl (< 3,3 mmol/l)', 'meist 250–500 mg/dl', 'oft > 600 mg/dl'],
+        ['Beginn', 'Minuten bis Stunden', 'Stunden bis Tage', 'Tage bis Wochen'],
+        ['Haut', 'blass, **kaltschweißig**', 'trocken, stehende Hautfalten', 'massiv ausgetrocknet'],
+        ['Atmung', 'normal / schnell', '**Kussmaul-Atmung**, **Azetongeruch**', 'ohne Azetongeruch'],
+        ['typisch', 'Zittern, Krampf, Hemiparese', 'Durst, Übelkeit, **Pseudoperitonitis** (Bauchschmerz)', 'ältere Typ-2-Diabetiker, neurologische Ausfälle']
+      ], q: 'Themenfeld-6-Kompendium, PDF-S. 10' },
+      { t: 'BPR Hypoglykämie (BZ < 60 mg/dl)', p: [
+        '**Wach und schluckfähig** → Glucose **oral** (Traubenzucker, Saft), BZ-Kontrolle nach ca. **10 min**.',
+        '**Nicht wach / nicht schluckfähig** → i.v.-Zugang, **Glucose i.v.**: Erwachsene und Kinder > 30 kgKG **8–10 g**, Kinder 0,2 g/kgKG; **max. 20 %ig**, in eine **laufende VEL**, sichere intravasale Lage; BZ-Kontrolle nach ca. **5 min**.',
+        'Kein Zugang → **Glucagon**: > 25 kgKG 1 mg i.m., < 25 kgKG 0,5 mg i.m., ab 4 Jahren 3 mg nasal.',
+        'Ziel: **BZ > 90 mg/dl** (> 5 mmol/l), danach regelmäßig nachmessen; wird der Patient nicht wach → weitere (notärztliche) Versorgung.'
+      ], q: 'SAA/BPR 2025, PDF-S. 133, 53 (Glucagon), 54 (Glucose)' },
+      { t: 'BPR Hyperglykämie', p: [
+        'Kritisch: **Erwachsene > 250 mg/dl**, **Kinder > 200 mg/dl** plus Allgemeinsymptome, ggf. Vigilanzminderung bis Koma.',
+        'Basismaßnahmen, O₂ nach Bedarf, **12-Kanal-EKG** (Kalium-Verschiebungen, Infarkt als Auslöser), i.v.-Zugang, **angepasste Volumengabe mit VEL** (Kinder 10 ml/kgKG, vorsichtig).',
+        'Anamnese: bekannter Diabetes? Erstmanifestation? Infekt? Therapie- oder Diätfehler? Kortison? **Insulinpumpe defekt?**',
+        '**Kein Insulin** im Rettungsdienst: Insulin schiebt auch **Kalium** in die Zellen → lebensbedrohliche Hypokaliämie; zu schnelle Osmolaritätsänderung → Hirnödem (v.a. Kinder).'
+      ], q: 'SAA/BPR 2025, PDF-S. 129–130, 71 (VEL)' }
+    ],
+    merke: [
+      'BZ messen bei **jeder** Bewusstseinsstörung, jedem Krampfanfall, jedem neurologischen Defizit und unklarem Bauchschmerz.',
+      'Glucose i.v. nur **max. 20 %ig** und in eine laufende Infusion – Paravasate machen Nekrosen.',
+      'Glucagon wirkt nicht bei leeren Glykogenspeichern (Alkoholiker, schwere Lebererkrankung).',
+      'Hyperglykämie: Volumen ja, Insulin nein.',
+      'Nach Sulfonylharnstoff- oder Alkohol-Hypoglykämie drohen Rückfälle → Transport und Überwachung empfehlen.'
+    ],
+    fallen: [
+      'Glukose 5 % bei Hypoglykämie – zu wenig Zucker, viel freies Wasser (Hirnödem).',
+      'Orale Glukose beim eingetrübten Patienten – Aspiration.',
+      'Kussmaul-Atmung als „Hyperventilation“ abtun – bei Azetongeruch an die DKA denken.',
+      'DKA mit Bauchschmerz als akutes Abdomen fehldeuten – beim Bauchschmerz immer BZ messen.',
+      'Kompendium: Kinder-VEL „10 ml/kgKG/h“ – die SAA nennt 10 ml/kgKG je Gabe (Repetition möglich).'
+    ],
+    links: [['fall', 'hypo'], ['fall', 'hyperglyk'], ['fall', 'dka2'], ['fall', 'dehydratation'], ['med', 'glukose'], ['med', 'glucagon'], ['med', 'vel'], ['score', 'gcs'], ['algo', 'neuro']],
+    quellen: ['Themenfeld-6-Kompendium, PDF-S. 10–12', 'SAA/BPR 2025, PDF-S. 129–130 (Hyperglykämie), 133 (Hypoglykämie), 53–54, 71']
+  },
+
+  // ======================= 6.3 Abdominelle & urologische Notfälle =======================
+  {
+    sub: 'tf6-abd', stand: '06.12.2026',
+    kurz: 'Beim Bauchschmerz zählt nicht die Diagnose, sondern die **Gefahr**: Schock, Peritonitis, Blutung, Aorta. Schmerztherapie nach **BPR Schmerzen** ist erlaubt und erwünscht – vorher Befund dokumentieren.',
+    abschnitte: [
+      { t: 'Schmerzarten', tab: [['Art', 'Entstehung', 'Charakter'],
+        ['viszeral', 'Dehnung / Spasmus glatter Muskulatur', 'dumpf, krampfartig, schlecht lokalisierbar, Mittellinie'],
+        ['somatisch (parietal)', 'Reizung des Bauchfells (Entzündung, Perforation, Blut)', 'scharf, gut lokalisierbar, Schonhaltung'],
+        ['übertragen', 'gemeinsame Rückenmarkssegmente (Head-Zonen)', 'z.B. linke Schulter bei Milzruptur'],
+        ['Kolik', 'Kontraktion gegen ein Hindernis', 'wellenförmig, Unruhe'],
+        ['Perforation', 'Durchbruch eines Hohlorgans', 'Vernichtungsschmerz, kurze Pause, dann Peritonitis']
+      ], q: 'Themenfeld-6-Kompendium, PDF-S. 13' },
+      { t: 'Akutes Abdomen', p: [
+        'Bauchschmerz + **Abwehrspannung** + Peristaltikstörung + Kreislaufinstabilität.',
+        'Volumenverlust in den „dritten Raum“ → **Schock**; bei Bakterien → septische Peritonitis.',
+        '**Mechanischer Ileus**: hochgestellte, „klingende“ Darmgeräusche, Erbrechen (bis Koterbrechen), Stuhl- und Windverhalt. **Paralytischer Ileus**: „Totenstille“.',
+        '**Mesenterialinfarkt**: starker Initialschmerz, dann „fauler Friede“ (Stunden), dann Peritonitis und Multiorganversagen – oft ältere Pat. mit Vorhofflimmern.',
+        'Im **Alter** fehlt die Abwehrspannung trotz schwerer Peritonitis oft.'
+      ], q: 'Themenfeld-6-Kompendium, PDF-S. 13' },
+      { t: 'Wo tut es weh?', tab: [['Region', 'abdominell', 'nicht abdominell / urologisch / gynäkologisch'],
+        ['rechter Oberbauch', 'Gallenkolik, Cholezystitis, Ulcus duodeni', 'Nierenkolik rechts, basale Pneumonie'],
+        ['linker Oberbauch', 'Pankreatitis, Magenulkus-Perforation, Milzruptur', '**Hinterwandinfarkt**, Nierenkolik links'],
+        ['rechter Unterbauch', 'Appendizitis, eingeklemmte Leistenhernie', '**Extrauteringravidität**, Ovarial- / Hodentorsion, Harnleiterstein'],
+        ['linker Unterbauch', 'Divertikulitis', 'EUG, Adnexitis, Nierenkolik links'],
+        ['diffus / Mitte', 'Ileus, Mesenterialinfarkt, Peritonitis', '**Aortenaneurysma-Ruptur**, Harnverhalt, **diabetische Ketoazidose**']
+      ], q: 'Themenfeld-6-Kompendium, PDF-S. 13–14' },
+      { t: 'Untersuchung', p: [
+        'Inspektion, **Auskultation vor Palpation**, Perkussion, Palpation (vom schmerzfernen Punkt aus), Nierenlager-Klopfschmerz; beim Mann das Skrotum ansehen.',
+        '**12-Kanal-EKG** bei Oberbauchschmerz (Hinterwandinfarkt), **BZ** bei diffusem Bauchschmerz (DKA), Temperatur (Sepsis / Urosepsis).',
+        'V.a. Aortensyndrom: Pulse und RR an **beiden Armen** (Differenz > 20 mmHg), Leistenpulse.',
+        'Anamnese: Erbrechen (Kaffeesatz / Blut / Kot?), Stuhl (Teerstuhl?), letzte Regelblutung, Medikamente (Antikoagulation, NSAR).'
+      ], q: 'Themenfeld-6-Kompendium, PDF-S. 14' },
+      { t: 'Therapie nach SAA/BPR', p: [
+        'Lagerung: Knierolle, Oberkörper leicht hoch (Bauchdecke entspannt); bei Schock flach. Nichts essen, trinken, rauchen.',
+        '**BPR Schmerzen**: ab **NRS ≥ 3** Paracetamol oder Ibuprofen, bei **Koliken ggf. Butylscopolamin**, ab **NRS ≥ 6** Opioid (Morphin, Nalbuphin, Fentanyl) oder Esketamin / Midazolam; bei NRS ≥ 9 darf das Opioid zuerst kommen.',
+        '**Butylscopolamin**: 0,3 mg/kgKG langsam i.v., Repetition nach 5 min, max. 20 mg; nicht < 12 Jahre; KI u.a. Tachykardie / Tachyarrhythmie, Engwinkelglaukom, **Ileus**, Schwangerschaft.',
+        'Übelkeit: **Dimenhydrinat** (> 14 J. 62 mg i.v.; 6–14 J. 40 mg i.v. oder rektal; < 6 J. 40 mg rektal).',
+        '**Nalbuphin** nicht bei Opioid-Dauertherapie oder Substitution (löst Entzug aus).',
+        'Innere Blutung (Ruptur, GI-Blutung): Volumen zurückhaltend, **permissive Hypotonie** (RRsys um 80–90 mmHg). **Aortensyndrom ohne Schock**: ab RRsys > 140 mmHg Urapidil, Ziel 100–120 mmHg.'
+      ], q: 'SAA/BPR 2025, PDF-S. 104 (Schmerzen), 114 (Aortensyndrom), 46 (Butylscopolamin), 47 (Dimenhydrinat)' },
+      { t: 'Urologische Notfälle', p: [
+        '**Nierenkolik**: wellenförmiger Flankenschmerz mit Ausstrahlung in Leiste / Genitale, Unruhe, oft Blut im Urin → Analgesie, ggf. Butylscopolamin, Urologie.',
+        '**Hodentorsion**: plötzlicher Hodenschmerz, oft Jugendliche, Übelkeit – nach etwa **6 Stunden** droht der Verlust des Hodens → sofort Urologie.',
+        '**Harnverhalt**: pralle, schmerzhafte Blase (oft Prostatavergrößerung, Medikamente) → Urologie.',
+        '**Akutes Nierenversagen**: wenig oder kein Urin; Gefahr von Überwässerung, Azidose und **Hyperkaliämie** (EKG!).'
+      ], q: 'Themenfeld-6-Kompendium, PDF-S. 13–15' }
+    ],
+    merke: [
+      'Jeder unklare Oberbauchschmerz bekommt ein **12-Kanal-EKG**, jeder diffuse Bauchschmerz eine **BZ-Messung**.',
+      'Analgesie ist erlaubt – Schmerzort und -stärke **vorher** dokumentieren.',
+      'Auskultation **vor** Palpation; Butylscopolamin nicht bei Ileus.',
+      'Bauchschmerz + Schock bei älteren Pat.: an **Aortenaneurysma-Ruptur** denken.',
+      'Bei Frauen im gebärfähigen Alter an die **Extrauteringravidität** denken.'
+    ],
+    fallen: [
+      'Analgesie „erst nach dem Chirurgen“ – veraltet; die BPR Schmerzen gilt auch beim Bauchschmerz.',
+      'Viel Volumen bei Aortenruptur oder GI-Blutung – erhöht den Druck und spült Gerinnsel weg.',
+      'ASS, Heparin oder Ibuprofen bei Aortensyndrom oder GI-Blutung.',
+      'Kompendium: Butylscopolamin-KI „Prostatahyperplasie“ – laut SAA ist ein Harnverhalt nur Vorsicht; KI sind u.a. Tachyarrhythmie, Glaukom, Ileus, Schwangerschaft.'
+    ],
+    links: [['fall', 'kolik'], ['fall', 'aorta'], ['fall', 'eug'], ['fall', 'dka2'], ['fall', 'stemi'], ['algo', 'schmerzen'], ['algo', 'schock'], ['med', 'butylscopolamin'], ['med', 'paracetamol'], ['med', 'ibuprofen'], ['med', 'morphin'], ['med', 'nalbuphin'], ['med', 'fentanyl'], ['med', 'dimenhydrinat'], ['med', 'urapidil'], ['med', 'vel']],
+    quellen: ['Themenfeld-6-Kompendium, PDF-S. 13–15', 'SAA/BPR 2025, PDF-S. 104 (Schmerzen), 114 (Aortensyndrom), 46–47']
+  },
+
+  // ======================= 6.4 Intoxikationen & Anaphylaxie =======================
+  {
+    sub: 'tf6-tox', stand: '06.12.2026',
+    kurz: 'Erst **Eigenschutz**, dann ABCDE. Toxidrome geben die Richtung, die meisten Vergiftungen werden **symptomatisch** behandelt. Spezifisch handelt der NotSan bei Opioiden (**Naloxon**), Rauchgas / CO (**FiO₂ 1,0**) und Anaphylaxie (**Epinephrin i.m.**).',
+    abschnitte: [
+      { t: 'BPR Intoxikation', p: [
+        '**Eigenschutz**: Rückzug? Feuerwehr (CO-Warner)? Schutzkleidung bei Kontaktgiften? Giftexposition beenden.',
+        'Basismaßnahmen, venöser Zugang, **BZ**, 12-Kanal-EKG, Temperatur, Kapnografie.',
+        'Opioides Toxidrom erkennbar → Naloxon nach SAA (nach den primären Maßnahmen).',
+        'Rauchgas / CO → **hochdosiert Sauerstoff, Ziel FiO₂ 1,0**, ggf. CPAP.',
+        'Sonst: symptomorientiert, **Hinweise sichern / asservieren** (Blister, Spritzen, Erbrochenes), Giftnotrufzentrale – das Telefonat darf die Erstversorgung **nicht verzögern**.',
+        'Anamnese mit den **W-Fragen**: wer, was, wann, wie (Weg), wie viel, wo, warum.'
+      ], q: 'SAA/BPR 2025, PDF-S. 141; Themenfeld-6-Kompendium, PDF-S. 16–17' },
+      { t: 'Toxidrome', tab: [['Toxidrom', 'Pupillen', 'Kreislauf', 'Leitzeichen'],
+        ['Opioid (Heroin, Fentanyl)', '**Miosis** (bei Hypoxie auch weit)', 'Bradykardie, Hypotonie', 'Koma + **Atemdepression** + Miosis, Einstichstellen, Pflaster'],
+        ['cholinerg (Alkylphosphate, E605)', 'Miosis', 'Bradykardie', '**SLUDGE**: Speichel, Tränen, Urin, Stuhl, Krämpfe, **Bronchorrhoe**'],
+        ['anticholinerg (Atropin, Tollkirsche, Antidepressiva)', 'Mydriasis', 'Tachykardie, Fieber', 'trockene, heiße, rote Haut, Delir, Harnverhalt'],
+        ['CO (Brand, Grill, Therme)', 'unauffällig', 'Tachykardie', 'Kopfschmerz, Schwindel, Übelkeit, Verwirrtheit – **SpO₂ falsch normal**']
+      ], q: 'Themenfeld-6-Kompendium, PDF-S. 16' },
+      { t: 'Opioid-Überdosierung: Stufen nach SAA Naloxon', p: [
+        '1. **Kommandoatmung** – 2. bei SpO₂-Abfall **Sauerstoff** (Esmarch) – 3. **Beutel-Masken-Beatmung** – 4. erst dann **Naloxon titrieren**.',
+        'Naloxon: Erwachsene **0,1 mg** langsam i.v. alle 2 min (z.B. 0,4 mg auf 4 ml verdünnt = 0,1 mg/ml), Kinder 0,01 mg/kgKG.',
+        'Ziel: **ausreichende Spontanatmung und Schutzreflexe** – nicht „hellwach“: ein Bolus löst Entzug, Erbrechen, Aggression und Lungenödem aus.',
+        'Naloxon wirkt **kürzer** als viele Opioide → erneute Atemdepression möglich: **Überwachung zwingend**, Transport dringend empfehlen. Lehnt ein einwilligungsfähiger Patient ab: ausführlich aufklären, Notarzt, dokumentieren.'
+      ], q: 'SAA/BPR 2025, PDF-S. 64 (Naloxon), 141' },
+      { t: 'CO und Alkylphosphate', p: [
+        'CO bindet etwa **200-fach stärker** an Hämoglobin als O₂ und blockiert die Zellatmung – Zellhypoxie **ohne Zyanose**.',
+        'Normales Pulsoxymeter unterscheidet O₂-Hb und CO-Hb nicht → **SpO₂ 98–100 % trotz Vergiftung**; CO-Oxymetrie nutzen.',
+        'Therapie: Rettung durch Feuerwehr, **15 l/min über Reservoirmaske (FiO₂ 1,0)** unabhängig von der SpO₂; schwere Fälle (Bewusstlosigkeit, Schwangere) ggf. Druckkammer.',
+        'Alkylphosphate: Kontaktgift → **Eigenschutz**, Kleidung entfernen, Haut spülen; keine Mund-zu-Mund-Beatmung. Hochdosiertes Atropin und Obidoxim sind **notärztlich**.'
+      ], q: 'SAA/BPR 2025, PDF-S. 68 (Sauerstoff), 141; Themenfeld-6-Kompendium, PDF-S. 16–18' },
+      { t: 'Anaphylaxie: Schweregrade', tab: [['Grad', 'Zeichen'],
+        ['I', 'nur Haut: Juckreiz, Flush, Urtikaria, Angioödem'],
+        ['II', 'zusätzlich Übelkeit / Krämpfe, Heiserkeit, Dyspnoe, Tachykardie, RR-Abfall'],
+        ['III', 'Larynxödem (Stridor), Bronchospasmus, Zyanose, **Schock**'],
+        ['IV', 'Atem- / Kreislaufstillstand']
+      ], q: 'Themenfeld-6-Kompendium, PDF-S. 19 (Ring & Messmer)' },
+      { t: 'BPR Anaphylaxie', tab: [['Schritt', 'Maßnahme (SAA/BPR 2025)'],
+        ['immer', 'Allergenexposition stoppen, Basismaßnahmen, O₂ nach Bedarf, Lagerung nach Problem'],
+        ['A-, B-, C- oder D-Problem (Grad II/III)', '**Epinephrin i.m.** (M. vastus lateralis): > 12 J. 0,5 mg · 6–12 J. 0,3 mg · < 6 J. 0,15 mg; **Repetition alle 5 min**'],
+        ['Stridor, Dysphonie, Uvulaschwellung', '**Epinephrin vernebeln** (4 mg)'],
+        ['Dyspnoe, Giemen', '**Salbutamol** vernebeln'],
+        ['danach', 'i.v.-Zugang, **VEL** (> 12 J. 500–1.000 ml, ≤ 12 J. 10 ml/kgKG), **Dimetinden** (nur > 12 J.: 4–8 mg), **Prednisolon** (> 12 J. 250 mg; 30–60 kg 100 mg; 15–30 kg 50 mg i.v. oder 100 mg rektal)'],
+        ['Grad IV', 'BPR Reanimation']
+      ], q: 'SAA/BPR 2025, PDF-S. 118, 49 (Epinephrin), 48 (Dimetinden), 66 (Prednisolon), 71 (VEL)' },
+      { t: 'Anaphylaxie: worauf es ankommt', p: [
+        'Histamin & Co. → Gefäßweitstellung und **Kapillarleck** (bis 35 % Plasma in 10 min) → **distributiver Schock**, oft mit **warmer, roter Haut**.',
+        'Kreislaufreaktion auch **ohne** Hautzeichen möglich.',
+        '**Epinephrin i.m. zuerst** – Antihistaminikum und Kortison wirken erst nach 15–30 min und sind Zweitlinie.',
+        'Biphasischer Verlauf in 5–20 % nach Stunden → **immer Klinik** zur Überwachung.',
+        'DD: vasovagale Synkope (Bradykardie, blass), Asthmaanfall, ACE-Hemmer-Angioödem (ohne Urtikaria, ohne Juckreiz).'
+      ], q: 'Themenfeld-6-Kompendium, PDF-S. 19–20' }
+    ],
+    merke: [
+      'Erst Eigenschutz – bei CO oder Kontaktgift ist der Retter das nächste Opfer.',
+      'Opioid: Beatmen geht vor Naloxon; Naloxon **titrieren**, nicht wachspritzen.',
+      'CO: SpO₂ glaubt man nicht – 15 l/min über Reservoirmaske.',
+      'Anaphylaxie ab A-, B-, C- oder D-Problem: **Epinephrin i.m.**, alle 5 min wiederholbar.',
+      'Dimetinden erst ab 12 Jahren; Prednisolon beim Kind nach Gewicht (50 / 100 mg) oder 100 mg rektal.'
+    ],
+    fallen: [
+      'Naloxon 0,4 mg unverdünnt als Bolus – Entzug, Erbrechen, Aspiration, Lungenödem.',
+      'Bei CO „SpO₂ 99 %, alles gut“ – das Pulsoxymeter misst CO-Hb mit.',
+      'Kortison oder Dimetinden vor Epinephrin – tödliche Verzögerung.',
+      'Kompendium: Prednisolon bei Anaphylaxie Kind „2 mg/kg, max. 80 mg“ – das ist die Dosis bei Bronchialobstruktion; SAA Anaphylaxie: 50 mg (15–30 kg), 100 mg (30–60 kg) oder 100 mg rektal.',
+      'Kompendium: VEL Kind 20 ml/kgKG – die SAA VEL nennt 10 ml/kgKG (Repetition möglich).',
+      'Kompendium: „Transportverweigerung nach Naloxon unzulässig“ – ein einwilligungsfähiger Patient darf ablehnen; dann aufklären, Notarzt, dokumentieren.'
+    ],
+    links: [['fall', 'opioid'], ['fall', 'co'], ['fall', 'alkylphosphat'], ['fall', 'anaphylaxie'], ['fall', 'aproblem'], ['med', 'naloxon'], ['med', 'sauerstoff'], ['med', 'adre'], ['med', 'salbu'], ['med', 'dimetinden'], ['med', 'predni'], ['med', 'vel'], ['inv', 'cpap'], ['inv', 'im']],
+    quellen: ['Themenfeld-6-Kompendium, PDF-S. 16–21', 'SAA/BPR 2025, PDF-S. 118 (Anaphylaxie), 141 (Intoxikation), 48–49, 64, 66, 68, 71']
+  }
+);
+
+window.ET_LERN.fragen.push(
+  // ---- tf6-neuro
+  ['tf6-neuro', 'Welche Aussagen zur Penumbra beim ischämischen Schlaganfall stimmen?', ['rettbares Hirngewebe rund um den Infarktkern', 'Funktion erloschen, Struktur noch erhalten', 'Autoregulation gelähmt – die Durchblutung hängt vom Blutdruck ab', 'Gewebe, das bereits irreversibel abgestorben ist'], [0, 1, 2], 'Deshalb wird ein Erfordernishochdruck bis 220/120 mmHg nicht gesenkt.', 'TF6'],
+  ['tf6-neuro', 'Wofür steht das „B“ in BE-FAST?', ['Balance – neue Gleichgewichtsstörung, Ataxie, Schwindel', 'Blutdruck', 'Bewusstsein', 'Blutzucker'], [0], 'B Balance, E Eyes, F Face, A Arms, S Speech, T Time.', 'SAA/BPR 2025, PDF-S. 155'],
+  ['tf6-neuro', 'Welche Zeichen sprechen für einen Schlaganfall im hinteren (vertebrobasilären) Stromgebiet?', ['Drehschwindel und Ataxie', 'Doppelbilder', 'Dysarthrie und rasche Vigilanzminderung', 'isolierte Aphasie mit rechtsseitiger Armlähmung'], [0, 1, 2], 'Aphasie mit rechtsseitiger Lähmung passt zur linken A. cerebri media (vordere Zirkulation).', 'TF6'],
+  ['tf6-neuro', 'Ein Patient mit akuter Hemiparese hat RR 105/70 mmHg. Was sieht das BPR Schlaganfall vor?', ['500 ml VEL i.v. (RRsys < 120 mmHg)', 'Urapidil 5 mg i.v.', 'nichts, niedriger Druck schützt vor Blutung', 'Oberkörper 90° hochlagern'], [0], 'Die Penumbra braucht Druck. Cave Herzinsuffizienz.', 'SAA/BPR 2025, PDF-S. 155–156'],
+  ['tf6-neuro', 'Welche Befunde sind beim Schlaganfall laut BPR eine Instabilität mit Notarzt-Nachforderung?', ['GCS < 11', 'starker Kopfschmerz', 'epileptischer Anfall', 'RR 175/95 mmHg'], [0, 1, 2], 'Auch RRsys > 220 oder < 120 mmHg, kritische SpO₂, relevante Tachy- / Bradykardie, Hypo- / kritische Hyperglykämie, relevante Verletzungen.', 'SAA/BPR 2025, PDF-S. 155–156'],
+  ['tf6-neuro', 'Was gehört in die Voranmeldung an die Stroke Unit?', ['Symptombeginn bzw. Last-Seen-Well', 'Antikoagulation (DOAK, Marcumar)', 'Telefonnummer von Angehörigen', 'die Versichertennummer'], [0, 1, 2], 'Dazu BE-FAST-Befund, Vorerkrankungen, Alter.', 'SAA/BPR 2025, PDF-S. 155–156'],
+  ['tf6-neuro', 'Welche Zeichen bilden die Cushing-Trias bei drohender Einklemmung?', ['Hypertonie', 'Bradykardie', 'pathologische Atmung (z.B. Cheyne-Stokes)', 'Tachykardie mit Hypotonie'], [0, 1, 2], 'Oft mit einseitig weiter Pupille (Okulomotoriuskompression).', 'TF6'],
+  ['tf6-neuro', 'Ein 3-jähriges Kind krampft seit 6 Minuten. Wie viel Midazolam buccal gibst du nach SAA?', ['5 mg, keine Repetition', '2,5 mg, einmal Repetition', '7,5 mg', '10 mg wie bei Erwachsenen'], [0], 'Buccal nach Alter: 1–4 Jahre 5 mg; unter 5 Jahren keine Repetition.', 'SAA/BPR 2025, PDF-S. 61'],
+  ['tf6-neuro', 'Welcher Weg für Midazolam steht im BPR Krampfanfall Erwachsene an erster Stelle?', ['i.v., wenn ein Zugang möglich ist', 'rektal', 'oral', 's.c.'], [0], 'Alternativ nasal, buccal oder i.m. – wenn der Zugang Zeit kostet, nicht warten.', 'SAA/BPR 2025, PDF-S. 145'],
+  ['tf6-neuro', 'Was ist die Maximaldosis Midazolam beim Krampfanfall eines Erwachsenen?', ['20 mg (erste Gabe plus eine Repetition)', '10 mg', '5 mg', 'keine Höchstdosis, bis der Anfall endet'], [0], 'z.B. 10 mg i.m. oder nasal, einmal wiederholen.', 'SAA/BPR 2025, PDF-S. 61'],
+  ['tf6-neuro', 'Welche Befunde sprechen eher für einen dissoziativen (psychogenen) Anfall?', ['zugekniffene Augen, Widerstand beim Öffnen', 'asynchrone, wechselnde Bewegungen über viele Minuten', 'kein Zungenbiss, kein Einnässen', 'Initialschrei, dann Apnoe mit Zyanose'], [0, 1, 2], 'Initialschrei und Apnoe gehören zur tonischen Phase des Grand mal.', 'TF6'],
+  ['tf6-neuro', 'Der Anfall ist beim Eintreffen vorbei, der Patient ist postiktal. Was ist richtig?', ['Seitenlage, Atemweg freihalten, BZ messen', 'keine prophylaktische Midazolam-Gabe', 'nach Verletzungen, Zungenbiss und Ursache suchen', 'sofort 10 mg Midazolam, damit kein neuer Anfall kommt'], [0, 1, 2], 'Midazolam nur bei anhaltendem Anfall / Status.', 'SAA/BPR 2025, PDF-S. 145'],
+  ['tf6-neuro', 'Ein Mann krampft, nachdem er sich an einem Stück Fleisch verschluckt hat. Was ist richtig?', ['primär hypoxischer Krampfanfall: Midazolam ist kontraindiziert', 'zuerst Atemweg frei machen und oxygenieren', 'sofort 10 mg Midazolam i.m.', 'Glucagon i.m.'], [0, 1], 'SAA Midazolam: KI „primär hypoxisch bedingter Krampfanfall“.', 'SAA/BPR 2025, PDF-S. 61'],
+
+  // ---- tf6-endo
+  ['tf6-endo', 'Ein Patient mit BZ 45 mg/dl ist wach und kann sicher schlucken. Was empfiehlt das BPR Hypoglykämie?', ['Glucose oral, BZ-Kontrolle nach ca. 10 min', 'sofort Glucose i.v.', 'Glucagon i.m.', 'abwarten bis zur Klinik'], [0], 'Nicht wach / nicht schluckfähig → i.v.-Gabe, Kontrolle nach ca. 5 min.', 'SAA/BPR 2025, PDF-S. 133'],
+  ['tf6-endo', 'Welcher Zielwert gilt nach dem BPR Hypoglykämie?', ['BZ > 90 mg/dl (> 5 mmol/l)', 'BZ > 60 mg/dl', 'BZ > 200 mg/dl', 'BZ zwischen 60 und 70 mg/dl'], [0], 'Wird er nicht erreicht → weitere, ggf. notärztliche Versorgung.', 'SAA/BPR 2025, PDF-S. 133'],
+  ['tf6-endo', 'Welche Glucagon-Dosis ist nach SAA richtig?', ['> 25 kgKG: 1 mg i.m.', '< 25 kgKG: 0,5 mg i.m.', 'ab 4 Jahren: 3 mg nasal', '0,1 mg/kgKG i.v.'], [0, 1, 2], 'Glucagon ist die Alternative ohne i.v.-Zugang.', 'SAA/BPR 2025, PDF-S. 53'],
+  ['tf6-endo', 'Wann wirkt Glucagon schlecht oder ist kontraindiziert?', ['leere Glykogenspeicher (Alkoholmissbrauch)', 'schwere Leberfunktionsstörung', 'gleichzeitige Einnahme von Indometacin', 'Typ-1-Diabetes'], [0, 1, 2], 'Glucagon setzt Glukose aus der Leber frei – ohne Speicher keine Wirkung.', 'SAA/BPR 2025, PDF-S. 53'],
+  ['tf6-endo', 'Ab welchem Blutzucker spricht das BPR von einer kritischen Hyperglykämie?', ['Erwachsene > 250 mg/dl', 'Kinder > 200 mg/dl', 'Erwachsene > 140 mg/dl', 'Kinder > 300 mg/dl'], [0, 1], 'Plus Allgemeinsymptome, ggf. Vigilanzminderung.', 'SAA/BPR 2025, PDF-S. 129–130'],
+  ['tf6-endo', 'Warum gibt der Rettungsdienst bei Hyperglykämie kein Insulin?', ['Insulin schiebt Kalium in die Zellen – lebensbedrohliche Hypokaliämie', 'zu schnelle Osmolaritätsänderung kann ein Hirnödem auslösen', 'präklinisch schlecht steuerbar (kein Labor)', 'Insulin erhöht den Blutzucker'], [0, 1, 2], 'Präklinisch: Volumen mit VEL, EKG, Transport.', 'SAA/BPR 2025, PDF-S. 130'],
+  ['tf6-endo', 'Welche Maßnahmen gehören zum BPR Hyperglykämie?', ['12-Kanal-EKG', 'i.v.-Zugang und angepasste Volumengabe mit VEL', 'Anamnese: Infekt, Diätfehler, Insulinpumpe', 'Natriumbicarbonat zur Pufferung'], [0, 1, 2], 'Keine Blindpufferung, kein Insulin.', 'SAA/BPR 2025, PDF-S. 129–130'],
+  ['tf6-endo', 'Warum fehlen bei manchen Hypoglykämien Schwitzen und Zittern?', ['Betablocker dämpfen die Adrenalin-Zeichen', 'diabetische Neuropathie', 'lange Diabetesdauer mit gestörter Gegenregulation', 'weil der Blutzucker zu hoch ist'], [0, 1, 2], 'Dann zeigt sich die Hypoglykämie direkt mit Verwirrtheit, Krampf oder Koma.', 'TF6'],
+  ['tf6-endo', 'Ein 19-Jähriger hat Bauchschmerzen, tiefe schnelle Atmung und riecht nach Aceton. Woran denkst du zuerst?', ['diabetische Ketoazidose mit Pseudoperitonitis', 'Appendizitis', 'Hyperventilationssyndrom', 'Hypoglykämie'], [0], 'Kussmaul-Atmung + Azetongeruch + Bauchschmerz = DKA; BZ messen.', 'TF6'],
+  ['tf6-endo', 'Was ist typisch für das hyperosmolare hyperglykämische Syndrom (HHS)?', ['schleichender Beginn über Tage bis Wochen', 'sehr hohe BZ-Werte, oft > 600 mg/dl', 'kein Azetongeruch', 'kaltschweißige Haut mit Zittern'], [0, 1, 2], 'Kaltschweißig und Zittern passt zur Hypoglykämie.', 'TF6'],
+
+  // ---- tf6-abd
+  ['tf6-abd', 'Welche Zeichen gehören zum akuten Abdomen?', ['akuter Bauchschmerz', 'Abwehrspannung', 'Kreislaufinstabilität bis zum Schock', 'Fieber ist zwingend nötig'], [0, 1, 2], 'Dazu Peristaltikstörung. Fieber kann fehlen.', 'TF6'],
+  ['tf6-abd', 'Was beschreibt den „faulen Frieden“ beim Mesenterialinfarkt?', ['nach starkem Initialschmerz eine Phase mit weniger Schmerz, während der Darm abstirbt', 'eine Besserung, weil der Verschluss sich löst', 'Schmerzfreiheit nach Analgesie', 'den Normalbefund im EKG'], [0], 'Danach Peritonitis und Multiorganversagen – oft ältere Pat. mit Vorhofflimmern.', 'TF6'],
+  ['tf6-abd', 'In welcher Reihenfolge untersuchst du den Bauch?', ['Inspektion – Auskultation – Perkussion – Palpation', 'Palpation – Auskultation – Inspektion', 'Perkussion – Palpation – Auskultation', 'nur Palpation reicht'], [0], 'Auskultation vor Palpation, sonst verändert sich die Peristaltik.', 'TF6'],
+  ['tf6-abd', 'Welche Erkrankungen außerhalb des Bauchs können Bauchschmerzen machen?', ['Hinterwandinfarkt', 'diabetische Ketoazidose', 'basale Pneumonie', 'Gastroenteritis'], [0, 1, 2], 'Gastroenteritis ist abdominell. Deshalb: EKG, BZ, Auskultation der Lunge.', 'TF6'],
+  ['tf6-abd', 'Ab welcher Schmerzstärke sieht das BPR Schmerzen ein Opioid vor?', ['NRS ≥ 6', 'NRS ≥ 3', 'NRS ≥ 9', 'nie beim Bauchschmerz'], [0], 'Ab NRS ≥ 3 Paracetamol oder Ibuprofen; bei NRS ≥ 9 darf das Opioid zuerst kommen.', 'SAA/BPR 2025, PDF-S. 104'],
+  ['tf6-abd', 'Wie dosierst du Butylscopolamin nach SAA?', ['0,3 mg/kgKG langsam i.v.', 'Repetition nach 5 min möglich', 'maximal 20 mg', 'ab 6 Jahren'], [0, 1, 2], 'Keine Anwendung bei Kindern < 12 Jahren.', 'SAA/BPR 2025, PDF-S. 46'],
+  ['tf6-abd', 'Warum ist Nalbuphin bei einem Patienten mit Fentanylpflaster kontraindiziert?', ['Nalbuphin hemmt den µ-Rezeptor teilweise und kann einen Entzug auslösen', 'Nalbuphin wirkt bei ihm stärker als Morphin', 'Nalbuphin ist ein Betäubungsmittel', 'wegen der Hautreizung durch das Pflaster'], [0], 'SAA Nalbuphin: KI Dauertherapie mit µ-Agonisten, Opioidabhängigkeit / Substitution.', 'SAA/BPR 2025, PDF-S. 63'],
+  ['tf6-abd', 'Welche Dimenhydrinat-Dosis gilt nach SAA?', ['Erwachsene und Kinder > 14 J.: 62 mg langsam i.v.', '6–14 Jahre: 40 mg i.v. oder rektal', 'unter 6 Jahren: 40 mg rektal', 'unter 1 Jahr: 40 mg rektal'], [0, 1, 2], 'Keine rektale Anwendung unter 1 Jahr.', 'SAA/BPR 2025, PDF-S. 47'],
+  ['tf6-abd', 'Welcher Blutdruck gilt bei innerer Blutung (z.B. Aortenruptur) als Ziel?', ['permissive Hypotonie, RRsys etwa 80–90 mmHg', 'normaler Blutdruck, viel Volumen geben', 'RRsys > 140 mmHg', 'RRsys 180–200 mmHg'], [0], 'Viel Volumen erhöht die Blutung und verdünnt die Gerinnung.', 'TF6'],
+  ['tf6-abd', 'Ein 15-Jähriger hat seit 2 Stunden starke Hodenschmerzen und Übelkeit. Was ist richtig?', ['V.a. Hodentorsion – zeitkritisch', 'schnell in eine Klinik mit Urologie', 'nach etwa 6 Stunden droht der Verlust des Hodens', 'abwarten, das ist meist harmlos'], [0, 1, 2], 'Hoden hochlagern, Analgesie, zügiger Transport.', 'TF6'],
+  ['tf6-abd', 'Welche Gefahr droht beim akuten Nierenversagen?', ['Hyperkaliämie mit Herzrhythmusstörungen', 'Überwässerung bis Lungenödem', 'metabolische Azidose', 'Hypoglykämie durch Glukoseverlust im Urin'], [0, 1, 2], '12-Kanal-EKG: hohe spitze T-Wellen, breite QRS.', 'TF6'],
+
+  // ---- tf6-tox
+  ['tf6-tox', 'Was steht im BPR Intoxikation vor allen anderen Maßnahmen?', ['Eigenschutz (Rückzug? Feuerwehr? Schutzkleidung?)', 'Giftnotruf anrufen', 'Naloxon geben', 'Aktivkohle geben'], [0], 'Danach Giftexposition beenden und Basismaßnahmen.', 'SAA/BPR 2025, PDF-S. 141'],
+  ['tf6-tox', 'Welche Aussagen zum Giftnotruf sind laut BPR Intoxikation richtig?', ['das Telefonat darf die Erstversorgung nicht verzögern', 'Hinweise sichern und Material asservieren', 'erst nach dem Anruf mit der Versorgung beginnen', 'nur der Notarzt darf anrufen'], [0, 1], 'Symptomorientierte Therapie läuft parallel.', 'SAA/BPR 2025, PDF-S. 141'],
+  ['tf6-tox', 'Welche Zeichen passen zum anticholinergen Toxidrom?', ['weite Pupillen', 'trockene, heiße, rote Haut', 'Tachykardie und Delir', 'Speichelfluss und Bronchorrhoe'], [0, 1, 2], 'Speichelfluss und Bronchorrhoe sind cholinerg (SLUDGE).', 'TF6'],
+  ['tf6-tox', 'In welcher Reihenfolge gehst du bei einer Opioid-Überdosierung nach SAA vor?', ['Kommandoatmung – Sauerstoff – Beutel-Masken-Beatmung – Naloxon titrieren', 'Naloxon – Sauerstoff – Beatmung', 'Intubation – Naloxon', 'Naloxon 0,4 mg Bolus – dann Seitenlage'], [0], 'Naloxon erst nach den primären Maßnahmen.', 'SAA/BPR 2025, PDF-S. 64'],
+  ['tf6-tox', 'Was ist das Ziel der Naloxon-Gabe?', ['suffiziente Spontanatmung', 'erhaltene Schutzreflexe', 'Patient voll wach und orientiert', 'Pupillen wieder weit'], [0, 1], 'Voll wach machen → Entzug, Erbrechen, Aggression.', 'SAA/BPR 2025, PDF-S. 64'],
+  ['tf6-tox', 'Welche Naloxon-Dosis gilt für ein Kind nach SAA?', ['0,01 mg/kgKG, max. 0,1 mg je Gabe', '0,1 mg/kgKG', '0,4 mg pauschal', 'Naloxon ist bei Kindern verboten'], [0], 'Alle 2 min wiederholen, bis die Atmung reicht.', 'SAA/BPR 2025, PDF-S. 64'],
+  ['tf6-tox', 'Wie wird Rauchgas- bzw. CO-Intoxikation nach BPR behandelt?', ['hochdosiert Sauerstoff, Ziel FiO₂ 1,0', 'unabhängig von der gemessenen SpO₂', 'ggf. CPAP', 'Sauerstoff nach Ziel-SpO₂ 92–96 %'], [0, 1, 2], 'Die SpO₂ ist bei CO falsch hoch – kein Zielwert.', 'SAA/BPR 2025, PDF-S. 141'],
+  ['tf6-tox', 'Ab welchem Problem gibt der NotSan bei Anaphylaxie Epinephrin i.m.?', ['A-Problem (Schwellung, Stridor)', 'B-Problem (Dyspnoe, Giemen, SpO₂ < 92 %)', 'C- oder D-Problem (Schock, Vigilanzminderung)', 'nur Juckreiz und Quaddeln'], [0, 1, 2], 'BPR Anaphylaxie: A-, B-, C- oder D-Problem = Grad II/III → Epinephrin i.m.', 'SAA/BPR 2025, PDF-S. 118'],
+  ['tf6-tox', 'Wie oft darfst du Epinephrin i.m. bei Anaphylaxie wiederholen?', ['alle 5 Minuten', 'nur einmal', 'alle 15 Minuten', 'gar nicht, danach nur i.v.'], [0], 'Repetition i.m. alle 5 Minuten bis zur Stabilisierung.', 'SAA/BPR 2025, PDF-S. 118'],
+  ['tf6-tox', 'Ein 8-jähriges Kind (26 kg) mit Anaphylaxie Grad III. Welche Medikamente sind nach SAA richtig?', ['Epinephrin 0,3 mg i.m.', 'Prednisolon 50 mg i.v. oder 100 mg rektal', 'VEL 10 ml/kgKG', 'Dimetinden 4 mg i.v.'], [0, 1, 2], 'Dimetinden erst ab 12 Jahren.', 'SAA/BPR 2025, PDF-S. 118, 48, 66, 71'],
+  ['tf6-tox', 'Warum zeigen Patienten im anaphylaktischen Schock oft eine warme, rote Haut?', ['Histamin weitet die Gefäße (distributiver Schock)', 'Kapillarleck mit relativem Volumenmangel', 'Fieber durch die Allergie', 'weil kein Schock vorliegt'], [0, 1], 'Anders als im hämorrhagischen Schock fehlt anfangs die Zentralisation.', 'TF6'],
+  ['tf6-tox', 'Warum gehört ein stabilisierter Anaphylaxie-Patient trotzdem in die Klinik?', ['biphasischer Verlauf in 5–20 % nach Stunden', 'Epinephrin wirkt nur kurz', 'Überwachung über mehrere Stunden nötig', 'nur wegen der Dokumentation'], [0, 1, 2], 'Spätreaktion ohne erneuten Allergenkontakt möglich.', 'TF6']
+);
+
+window.ET_LERN.karten.push(
+  // ---- tf6-neuro
+  ['tf6-neuro', 'BE-FAST – was prüfst du?', ['B Balance: Gang, Stand, Ataxie', 'E Eyes: Doppelbilder, Sehverlust', 'F Face: hängender Mundwinkel', 'A Arms: Arm-Vorhalteversuch', 'S Speech: Dysarthrie / Aphasie', 'T Time: Last-Seen-Well'], 'SAA/BPR 2025, PDF-S. 155'],
+  ['tf6-neuro', 'Infarktkern vs. Penumbra?', ['Kern: < 10–12 ml/100 g/min, Zelltod', 'Penumbra: 12–22 ml/100 g/min, Funktion aus, Struktur erhalten', 'Penumbra = rettbar, Autoregulation gelähmt', '→ Erfordernishochdruck nicht senken'], 'TF6'],
+  ['tf6-neuro', 'BPR Schlaganfall: Blutdruck-Regeln?', ['RRsys < 120 → 500 ml VEL', '≤ 220/120 tolerieren', '> 220 sys. und / oder > 120 dia. → Urapidil 5 mg langsam i.v., max. 25 mg', 'Ziel 180–200 mmHg, nicht < 180'], 'SAA/BPR 2025, PDF-S. 155–156'],
+  ['tf6-neuro', 'Stroke Mimics?', ['Hypoglykämie (immer BZ!)', 'postiktale Todd’sche Parese', 'Migräne mit Aura', 'Intoxikation, Sepsis, Hypovolämie', 'chronisches Subduralhämatom'], 'TF6'],
+  ['tf6-neuro', 'Schlaganfall: wann Notarzt (BPR)?', ['GCS < 11', 'starker Kopfschmerz', 'epileptischer Anfall', 'RRsys > 220 oder < 120, kritische SpO₂, relevante Tachy- / Bradykardie', 'Hypo- / kritische Hyperglykämie, relevante Verletzungen'], 'SAA/BPR 2025, PDF-S. 155–156'],
+  ['tf6-neuro', 'Schlaganfall: was ist präklinisch verboten?', ['ASS und Heparin (Blutung nicht ausgeschlossen)', 'i.m.-Injektionen (Lyse)', 'Zugang / RR-Manschette am gelähmten Arm', 'RR ≤ 220/120 senken', 'Insulin'], 'SAA/BPR 2025, PDF-S. 155–156'],
+  ['tf6-neuro', 'Status epilepticus – Definition?', ['Krampfanfall > 5 Minuten', 'oder mehrere Anfälle ohne Wiedererlangen des Bewusstseins'], 'SAA/BPR 2025, PDF-S. 145'],
+  ['tf6-neuro', 'Midazolam buccal – Dosis nach Alter (SAA)?', ['3–11 Monate: 2,5 mg', '1–4 Jahre: 5 mg', '5–9 Jahre: 7,5 mg', 'ab 10 Jahre: 10 mg', 'unter 5 Jahren keine Repetition, unter 3 Monaten keine Gabe'], 'SAA/BPR 2025, PDF-S. 61'],
+  ['tf6-neuro', 'Midazolam nasal – Dosis nach Gewicht (SAA)?', ['bis 10 kgKG: 2,5 mg (keine Repetition)', '10–20 kgKG: 5 mg', '> 20 kgKG / Erwachsene: 10 mg (5 mg je Nasenloch)', 'max. eine Repetition, max. 20 mg'], 'SAA/BPR 2025, PDF-S. 61'],
+  ['tf6-neuro', 'Ursachen eines Krampfanfalls?', ['metabolisch: Hypoglykämie, Hyponatriämie', 'hypoxisch: Ersticken, Kreislaufstillstand, CO', 'strukturell: SHT, Blutung, Tumor, Meningitis', 'toxisch / Entzug: Alkohol, Benzodiazepine, Kokain', 'Eklampsie, Fieber (Kind)'], 'TF6'],
+  ['tf6-neuro', 'Konvulsive Synkope oder Grand mal?', ['Synkope: Zuckungen nur 10–20 s', 'rasch wieder orientiert (1–2 min)', 'selten Zungenbiss', '→ 12-Kanal-EKG (kardiale Ursache?)'], 'TF6'],
+  ['tf6-neuro', 'Typische Fehler beim Krampfanfall?', ['Midazolam bei hypoxischem Anfall (Bolus)', 'zu ängstlich titrieren (1–2 mg)', 'Beißkeil / Festhalten', 'BZ-Messung vergessen', 'Konzentrationen verwechseln (5 mg/ml vs. 1 mg/ml)'], 'TF6'],
+
+  // ---- tf6-endo
+  ['tf6-endo', 'BPR Hypoglykämie – Ablauf?', ['BZ < 60 mg/dl', 'wach + schluckfähig: Glucose oral, Kontrolle nach ca. 10 min', 'sonst: i.v.-Zugang, Glucose i.v., Kontrolle nach ca. 5 min', 'kein Zugang: Glucagon', 'Ziel BZ > 90 mg/dl'], 'SAA/BPR 2025, PDF-S. 133'],
+  ['tf6-endo', 'Glucose i.v. – wie genau (SAA)?', ['Erw. / Kinder > 30 kg: 8–10 g', 'Kinder: 0,2 g/kgKG', 'max. 20 %ig', 'in laufende VEL, sichere intravasale Lage', 'Repetition nach BZ-Kontrolle'], 'SAA/BPR 2025, PDF-S. 54'],
+  ['tf6-endo', 'Glucagon – Dosis und KI (SAA)?', ['> 25 kgKG: 1 mg i.m.', '< 25 kgKG: 0,5 mg i.m.', 'ab 4 Jahren: 3 mg nasal', 'KI: leere Glykogenspeicher (Alkohol, Leber), Indometacin', 'Charge dokumentieren'], 'SAA/BPR 2025, PDF-S. 53'],
+  ['tf6-endo', 'Hypoglykämie: autonome Zeichen?', ['Schwitzen, kaltschweißige Haut', 'Zittern, Unruhe', 'Tachykardie', 'Heißhunger', 'können unter Betablockern fehlen'], 'TF6'],
+  ['tf6-endo', 'Hypoglykämie: neuroglykopene Zeichen?', ['Verwirrtheit, Aggressivität', 'Sprach- und Sehstörungen', 'Hemiparese („Stroke Mimic“)', 'Krampfanfall', 'Koma'], 'TF6'],
+  ['tf6-endo', 'DKA – typische Zeichen?', ['BZ meist 250–500 mg/dl', 'Kussmaul-Atmung, Azetongeruch', 'Exsikkose, Durst, Polyurie', 'Übelkeit, Bauchschmerz (Pseudoperitonitis)', 'meist Typ-1-Diabetes'], 'TF6'],
+  ['tf6-endo', 'HHS – typische Zeichen?', ['BZ oft > 600 mg/dl', 'schleichend über Tage bis Wochen', 'massive Exsikkose', 'kein Azetongeruch', 'meist ältere Typ-2-Diabetiker'], 'TF6'],
+  ['tf6-endo', 'BPR Hyperglykämie – Maßnahmen?', ['kritisch: Erw. > 250, Kinder > 200 mg/dl + Symptome', '12-Kanal-EKG', 'i.v.-Zugang, angepasste Volumengabe (VEL)', 'Ursache: Infekt, Diätfehler, Insulinpumpe?', 'kein Insulin, keine Blindpufferung'], 'SAA/BPR 2025, PDF-S. 129–130'],
+  ['tf6-endo', 'Warum kein Insulin im Rettungsdienst?', ['Kalium wandert in die Zellen → Hypokaliämie, Rhythmusstörungen', 'Osmolarität fällt zu schnell → Hirnödem (Kinder!)', 'ohne Labor nicht steuerbar'], 'SAA/BPR 2025, PDF-S. 130'],
+
+  // ---- tf6-abd
+  ['tf6-abd', 'Viszeraler vs. parietaler Schmerz?', ['viszeral: dumpf, krampfartig, schlecht lokalisierbar', 'parietal: scharf, gut lokalisierbar, Schonhaltung', 'parietal = Bauchfell gereizt (Peritonitis)'], 'TF6'],
+  ['tf6-abd', 'Akutes Abdomen – Definition?', ['akuter Bauchschmerz', 'Abwehrspannung', 'Peristaltikstörung', 'Kreislaufinstabilität bis Schock'], 'TF6'],
+  ['tf6-abd', 'Mechanischer vs. paralytischer Ileus?', ['mechanisch: klingende, hochgestellte Darmgeräusche', 'paralytisch: „Totenstille“', 'beide: Erbrechen, Stuhl- und Windverhalt', 'Butylscopolamin bei Ileus kontraindiziert'], 'TF6'],
+  ['tf6-abd', 'Bauchschmerz – welche Diagnostik ist Pflicht?', ['12-Kanal-EKG (Hinterwandinfarkt)', 'BZ (Ketoazidose)', 'Temperatur (Sepsis)', 'RR an beiden Armen bei V.a. Aorta', 'Auskultation vor Palpation'], 'TF6'],
+  ['tf6-abd', 'BPR Schmerzen – Stufen?', ['NRS ≥ 3: Paracetamol oder Ibuprofen', 'Kolik: ggf. Butylscopolamin', 'NRS ≥ 6: Opioid oder Esketamin / Midazolam', 'NRS ≥ 9: Opioid darf zuerst', 'O₂ prüfen, Atemfrequenz überwachen'], 'SAA/BPR 2025, PDF-S. 104'],
+  ['tf6-abd', 'Butylscopolamin – Dosis und KI (SAA)?', ['0,3 mg/kgKG langsam i.v., Repetition nach 5 min, max. 20 mg', 'nicht < 12 Jahre', 'KI: Tachykardie / Tachyarrhythmie, Engwinkelglaukom, Ileus, Stenosen im Magen-Darm-Trakt, Myasthenie, Schwangerschaft'], 'SAA/BPR 2025, PDF-S. 46'],
+  ['tf6-abd', 'Blutdruckziele bei Bauch- / Gefäßnotfall?', ['innere Blutung / Ruptur: permissive Hypotonie, RRsys um 80–90 mmHg', 'Aortensyndrom ohne Schock: ab > 140 mmHg Urapidil, Ziel 100–120 mmHg', 'kein ASS, kein Heparin, kein Ibuprofen'], 'SAA/BPR 2025, PDF-S. 114'],
+  ['tf6-abd', 'Hodentorsion?', ['plötzlicher Hodenschmerz, oft Jugendliche', 'Übelkeit, Erbrechen', 'nach etwa 6 h Hodenverlust', '→ sofort Urologie'], 'TF6'],
+  ['tf6-abd', 'Akutes Nierenversagen – Gefahren?', ['Hyperkaliämie (EKG!)', 'Überwässerung, Lungenödem', 'metabolische Azidose', 'Ursachen: prärenal (Schock), renal, postrenal (Abflussstörung)'], 'TF6'],
+
+  // ---- tf6-tox
+  ['tf6-tox', 'BPR Intoxikation – Ablauf?', ['Eigenschutz: Rückzug, Feuerwehr, Schutzkleidung', 'Giftexposition beenden', 'Basismaßnahmen, Zugang', 'Opioid → Naloxon; CO → FiO₂ 1,0', 'asservieren, Giftnotruf ohne Verzögerung der Versorgung'], 'SAA/BPR 2025, PDF-S. 141'],
+  ['tf6-tox', 'Opioides Toxidrom?', ['Miosis (Stecknadelkopf)', 'Bradypnoe bis Apnoe', 'Bewusstseinsstörung', 'Hypotonie, Bradykardie', 'Einstichstellen, Opiatpflaster'], 'SAA/BPR 2025, PDF-S. 141'],
+  ['tf6-tox', 'Naloxon nach SAA?', ['erst Kommandoatmung, O₂, Beutel-Maske', 'Erw. 0,1 mg langsam i.v. alle 2 min', 'Kind 0,01 mg/kgKG', 'Ziel: Spontanatmung + Schutzreflexe', 'kürzer wirksam als Opioide → überwachen'], 'SAA/BPR 2025, PDF-S. 64'],
+  ['tf6-tox', 'Cholinerges Toxidrom (SLUDGE)?', ['Salivation (Speichel)', 'Lacrimation (Tränen)', 'Urination, Defäkation', 'GI-Krämpfe, Emesis', 'Bronchorrhoe, Miosis, Bradykardie'], 'TF6'],
+  ['tf6-tox', 'Anticholinerges Toxidrom?', ['weite Pupillen', 'trockene, heiße, rote Haut', 'Tachykardie, Fieber', 'Delir, Harnverhalt'], 'TF6'],
+  ['tf6-tox', 'CO-Vergiftung – worauf achten?', ['Eigenschutz, CO-Warner, Feuerwehr', 'SpO₂ falsch normal', 'Kopfschmerz, Schwindel, Übelkeit, Verwirrtheit', '15 l/min über Reservoirmaske (FiO₂ 1,0)', 'schwere Fälle: Druckkammer prüfen'], 'SAA/BPR 2025, PDF-S. 68, 141'],
+  ['tf6-tox', 'Anaphylaxie – Schweregrade?', ['I: nur Haut', 'II: + Magen-Darm, Dyspnoe, RR-Abfall, Tachykardie', 'III: Stridor, Bronchospasmus, Schock', 'IV: Atem- / Kreislaufstillstand'], 'TF6'],
+  ['tf6-tox', 'Epinephrin i.m. bei Anaphylaxie (SAA)?', ['ab A-, B-, C- oder D-Problem', '> 12 J.: 0,5 mg', '6–12 J.: 0,3 mg', '< 6 J.: 0,15 mg', 'M. vastus lateralis, Repetition alle 5 min'], 'SAA/BPR 2025, PDF-S. 118, 49'],
+  ['tf6-tox', 'Anaphylaxie – Zusatztherapie (SAA)?', ['Stridor: Epinephrin vernebeln', 'Giemen: Salbutamol vernebeln', 'VEL: > 12 J. 500–1.000 ml, ≤ 12 J. 10 ml/kgKG', 'Dimetinden 4–8 mg i.v. (nur > 12 J.)', 'Prednisolon: > 12 J. 250 mg; 30–60 kg 100 mg; 15–30 kg 50 mg i.v. / 100 mg rektal'], 'SAA/BPR 2025, PDF-S. 118, 48, 66, 71'],
+  ['tf6-tox', 'Anaphylaxie – typische Fehler?', ['Kortison / Antihistaminikum vor Epinephrin', 'Zeit mit Venenpunktion statt i.m.-Gabe verlieren', 'Dimetinden unter 12 Jahren', 'stabilen Patienten vor Ort lassen (biphasisch!)'], 'TF6']
+);
