@@ -19,7 +19,7 @@
  */
 window.ET_GROUPS = [
   ['org', '!', 'Lage & Organisation'],
-  ['x', 'x', 'Kritische Blutung'],
+  ['x', '&lt;c&gt;', 'Kritische Blutung'],
   ['A', 'A', 'Airway'],
   ['B', 'B', 'Breathing'],
   ['C', 'C', 'Circulation'],

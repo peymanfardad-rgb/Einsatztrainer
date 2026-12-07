@@ -41,7 +41,7 @@ window.ET = window.ET || {};
     const played = CASES.filter(c => P.best[c.id] != null).length;
     app().innerHTML = `<div class="pagehead"><h1>Fälle</h1><p>Einsätze mit Live-Monitor: Jede Maßnahme kostet Zeit, der Patient reagiert. Ordner nach Fachgebiet, leicht → schwer.</p></div>
     <div class="row"><a class="btn primary" href="#/fall/zufall" id="dice" title="Zufälliger Fall ohne Titel und Diagnose – wie eine echte Alarmierung">🎲 Zufälliger Einsatz</a></div>
-    <div class="row"><input class="search" id="fq" type="search" placeholder="Fall suchen (z.B. Brustschmerz, Kind, Sepsis …)" aria-label="Fälle durchsuchen"></div>
+    <div class="row"><input class="search" id="fq" type="search" placeholder="Fall suchen, z.B. Sepsis" aria-label="Fälle durchsuchen"></div>
     <div class="row"><span class="note">${CASES.length} Fälle in ${groups.length} Ordnern · ${played} gespielt</span><button type="button" class="btn ghost sm" id="fopen">Alle öffnen</button><button type="button" class="btn ghost sm" id="fclose">Alle schließen</button></div>
     <div id="fsearch"></div>
     <div class="folders" id="folders">${groups.map(f => {
@@ -728,7 +728,7 @@ window.ET = window.ET || {};
       </div>
       <div class="col-r">
         <div class="casetools"><button type="button" class="btn sm" id="undo" disabled>↶ Rückgängig</button><button type="button" class="btn ghost sm" id="restart">↺ Fall neu starten</button></div>
-        <div class="actsearch"><input id="actq" type="search" autocomplete="off" placeholder="Maßnahme suchen – z.B. Zugang, Puls, Adrenalin" aria-label="Maßnahme in allen Gruppen suchen"></div>
+        <div class="actsearch"><input id="actq" type="search" autocomplete="off" placeholder="Maßnahme suchen" aria-label="Maßnahme in allen Gruppen suchen, z.B. Zugang, Puls, Adrenalin"></div>
         <nav class="groups" id="groups">${GROUPS.map(g => `<button class="grp ${g[0] === curGroup ? 'on' : ''}" data-g="${g[0]}"><span class="gk">${g[1]}</span><span class="gl">${g[2]}</span></button>`).join('')}</nav>
         <div class="acts" id="acts"></div>
         <p class="hint">Jede Maßnahme kostet Zeit. Vitalwerte siehst du erst, wenn du sie misst oder das Gerät angeschlossen ist.</p>

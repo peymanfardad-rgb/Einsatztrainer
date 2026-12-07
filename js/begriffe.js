@@ -160,7 +160,7 @@ window.ET = window.ET || {};
 
   // ---------- Übersicht ----------
   route(/^\/wissen\/begriffe$/, () => {
-    app().innerHTML = `<div class="pagehead"><h1>🔖 Meine Begriffe</h1><p>Deine eigenen Erklärungen. Auf den Wissen-Seiten (Lernseiten, Krankheitsbilder, Herangehensweise, Prüfungsfallen, EKG-Lexikon) ist jeder Begriff markiert – antippen zeigt die Notiz. Neuen Begriff: Text auswählen → „📝 Notiz“.</p></div>
+    app().innerHTML = `<div class="pagehead"><h1>🔖 Meine Begriffe</h1><p>Deine eigenen Erklärungen. Auf den Wissen-Seiten (Lernseiten, Krankheitsbilder, Herangehensweise, Prüfungsfallen, EKG-Lexikon) ist jeder Begriff markiert – antippen zeigt die Notiz. Neuer Begriff: Wort markieren, dann „📝 Notiz“ tippen.</p></div>
       <div class="row"><input class="search" id="ubq" type="search" placeholder="Begriffe durchsuchen" aria-label="Begriffe durchsuchen"><button type="button" class="btn primary" id="ubAdd">+ Begriff hinzufügen</button></div>
       <div id="ubl"></div>`;
     const draw = () => {

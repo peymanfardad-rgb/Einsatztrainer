@@ -99,7 +99,7 @@ window.ET = window.ET || {};
     const p = patient();
     return `<div class="patf ${compact ? 'compact' : ''}">
       <label><span>Alter</span><span class="pin"><input data-k="age" inputmode="decimal" placeholder="z.B. 4" value="${esc(S.age)}" aria-label="Alter"><select data-k="unit" aria-label="Einheit"><option value="j" ${S.unit === 'j' ? 'selected' : ''}>Jahre</option><option value="m" ${S.unit === 'm' ? 'selected' : ''}>Monate</option></select></span></label>
-      <label><span>Gewicht</span><span class="pin"><input data-k="kg" inputmode="decimal" placeholder="geschätzt ${X.n(p.kg)}" value="${esc(S.kg)}" aria-label="Gewicht in kg"><b>kg</b></span></label>
+      <label><span>Gewicht</span><span class="pin"><input data-k="kg" inputmode="decimal" placeholder="≈ ${X.n(p.kg)}" value="${esc(S.kg)}" aria-label="Gewicht in kg"><b>kg</b></span></label>
       <label class="pchk"><input type="checkbox" data-k="preg" ${S.preg ? 'checked' : ''}> Schwangerschaft</label>
       ${compact ? '' : `<label class="pchk"><input type="checkbox" data-k="hyperkap" ${S.hyperkap ? 'checked' : ''}> Hyperkapnierisiko (COPD …)</label>`}
     </div>`;
@@ -137,7 +137,10 @@ window.ET = window.ET || {};
     const row = (k, v, raw) => v ? `<div class="drow"><span>${k}</span><span>${raw ? v : esc(v)}</span></div>` : '';
     const u = res.unit;
     const plan = res.plan.length > 1 ? `<div class="tblwrap"><table class="stbl dplan"><caption>Dosierschema bis zur Höchstdosis</caption><thead><tr><th>Gabe</th><th>Dosis</th><th>Summe</th></tr></thead><tbody>${res.plan.map(s => `<tr><td>${s.k === 0 ? '1. Gabe' : s.k + '. Repetition'}</td><td>${X.n(s.d)} ${u}${s.capped ? ' <small>(Rest bis Höchstdosis)</small>' : ''}</td><td>${X.n(s.sum)} ${u}</td></tr>`).join('')}</tbody></table></div>` : '';
-    return `<div class="dres ${res.stop ? 'stop' : ''}">
+    // Gewicht nur geschätzt und Dosis hängt vom Gewicht ab: neutral statt grün + Hinweis (Impeccable F5); Kinder haben eigenen Hinweis
+    const est = !res.stop && p.kgEst && p.age >= 18 && /\/kg ×/.test(res.firstTxt || '');
+    return `<div class="dres ${res.stop ? 'stop' : ''}${est ? ' est' : ''}">
+      ${est ? `<p class="dwarn">⚠️ Gewicht geschätzt (${X.n(p.kg)} kg) – für die genaue Dosis oben Gewicht eintragen.</p>` : ''}
       ${res.stop ? `<p class="dstop">⛔ Laut SAA keine Anwendung: ${esc(res.stop)}</p>` : ''}
       ${preg.map(x => `<p class="${x.ki ? 'dstop' : 'dwarn'}">${x.ki ? '⛔' : '⚠️'} ${esc(x.t)}</p>`).join('')}
       <div class="dbig"><span class="dlab">${res.stop ? '1. Gabe laut Schema (hier nicht anwendbar)' : '1. Gabe (Initialdosis)'}</span><b>${esc(X.fmtDose(res))}</b></div>
@@ -261,7 +264,7 @@ window.ET = window.ET || {};
         if (el === src) return; const v = S[el.dataset.k];
         if (el.type === 'checkbox') el.checked = !!v; else el.value = v == null ? '' : v;
       });
-      $$('[data-k="kg"]').forEach(el => { el.placeholder = 'geschätzt ' + X.n(X.estKg(p.ageKnown ? p.age : 40)); });
+      $$('[data-k="kg"]').forEach(el => { el.placeholder = '≈ ' + X.n(X.estKg(p.ageKnown ? p.age : 40)); });
       $$('details.drug[open]').forEach(el => {
         const d = DRUGS.find(x => x.id === el.dataset.id), w = el.querySelector('.dresw');
         if (w && w.dataset.s) {
@@ -399,7 +402,7 @@ window.ET = window.ET || {};
     // Tab „Einsatz“: Sofort-Suche oben, darunter die Bereiche
     const inv = (window.ET_INVASIV || []).length, IDX = searchIndex(), MAX = 12;
     app().innerHTML = `<div class="pagehead"><h1>Einsatz</h1><p>Schnell nachschlagen nach SAA/BPR 2025: Dosis, Scores, Algorithmen und invasive Maßnahmen.</p></div>
-      <div class="esearch"><input class="search" id="eq" type="search" enterkeyhint="go" autocomplete="off" placeholder="Suchen: Medikament, Score, Leitsymptom, Maßnahme …" aria-label="Im Einsatz-Tab suchen" aria-controls="ehits"></div>
+      <div class="esearch"><input class="search" id="eq" type="search" enterkeyhint="go" autocomplete="off" placeholder="Medikament, Score, Maßnahme …" aria-label="Im Einsatz-Tab suchen" aria-controls="ehits"></div>
       <div id="ehits" aria-live="polite"></div>
       <div id="ehub">
       ${ET.hubGroup('Medikamente & Scores', [

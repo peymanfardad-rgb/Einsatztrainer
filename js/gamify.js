@@ -115,7 +115,7 @@ window.ET = window.ET || {};
     const chip = document.getElementById('gchip');
     if (chip) {
       const s = streak(), bk = ET.needsBackup && ET.needsBackup();
-      chip.innerHTML = `<span class="gl">Lv ${lv.n}</span><span class="gx">${xp} XP</span>${s.n ? `<span class="gs" title="Tage in Folge">🔥 ${s.n}</span>` : ''}${bk ? '<span class="gdot" aria-hidden="true"></span>' : ''}`;
+      chip.innerHTML = `<span class="gpro">Profil</span><span class="gl">Lv ${lv.n}</span><span class="gx">${xp} XP</span>${s.n ? `<span class="gs" title="Tage in Folge">🔥 ${s.n}</span>` : ''}${bk ? '<span class="gdot" aria-hidden="true"></span>' : ''}`;
       chip.title = `${lv.name} – ${xp} XP${bk ? ' · Sicherung fehlt oder ist älter als 7 Tage' : ''}`;
       chip.setAttribute('aria-label', `Profil: Level ${lv.n}, ${xp} XP${bk ? ' – Lernstand sichern!' : ''}`);
     }

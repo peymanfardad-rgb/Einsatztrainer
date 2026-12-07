@@ -66,7 +66,7 @@ window.ET_HERAN = {
     },
     {
       id: 'instab', icon: '⚠️', t: '<c>ABCDE – Instabilitäten', sub: 'tf2-abcde', s: '76',
-      kurz: 'Diese Befunde zeigen einen **kritischen Patienten** an. Jede Instabilität verlangt sofortige Behandlung und spricht im Regelfall für die Nachforderung des Notarztes.',
+      kurz: 'Diese Befunde zeigen einen **kritischen Patienten** an. Jede Instabilität verlangt sofortige Behandlung und spricht im Regelfall für die Nachforderung des Notarztes. Manche Lehrbücher schreiben **xABCDE** – gemeint ist dasselbe: zuerst die kritische Blutung (<c> = critical bleeding, x = eXsanguination).',
       abschnitte: [
         { t: 'Kritische Befunde nach Buchstaben', tab: [['', 'Instabil, wenn …'],
           ['<c>', 'anhaltend „spritzende“ Blutung (offene Wunden, Extremitätenstümpfe), ausgeprägte Blässe'],

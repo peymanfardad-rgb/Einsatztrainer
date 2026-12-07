@@ -986,3 +986,8 @@ h2.sh{font-size:1.1rem;font-weight:600}
 .patbar[open]>.patsum{margin-bottom:6px;border-bottom:1px solid var(--line)}
 .frow{margin-bottom:10px}
 .patbar>.patsum::after{content:none}
+
+/* Klarere Texte 1.99.3 (Impeccable F5, F8): geschätztes Gewicht neutral statt grün, „Profil“ im Chip */
+.dres.est{border-color:var(--warn);background:var(--surface-2)}
+.dres.est .dbig b{color:var(--ink)}
+.gchip .gpro{font-weight:700;margin-right:2px}
