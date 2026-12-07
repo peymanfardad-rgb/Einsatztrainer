@@ -6,7 +6,7 @@ window.ET = window.ET || {};
   const { $, esc, app, route, store, P, save, render, CASES, SCORES, ALGOS } = ET;
   const H = window.ET_HERAN || { topics: [] }, T = H.topics;
   const rt = ET.rt;
-  const tbl = (tab) => `<div class="tblwrap"><table class="stbl"><thead><tr>${tab[0].map(h => `<th>${rt(h)}</th>`).join('')}</tr></thead><tbody>${tab.slice(1).map(r => `<tr>${r.map(c => `<td>${rt(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+  const tbl = (tab) => `<div class="tblwrap"><table class="stbl${tab[0].length >= 3 ? ' stack' : ''}"><thead><tr>${tab[0].map(h => `<th>${rt(h)}</th>`).join('')}</tr></thead><tbody>${tab.slice(1).map(r => `<tr>${r.map((c, i) => `<td data-l="${esc(String(tab[0][i] || '').replace(/\*\*/g, ''))}">${rt(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
   P.heranSeen = P.heranSeen || {};
   const seen = (id) => !!P.heranSeen[id];
   const LINK = {

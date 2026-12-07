@@ -1025,3 +1025,18 @@ details.ind .drug{background:var(--surface-2);box-shadow:none}
 .lmerke h2.sh::before{content:"✓ "} .lfallen h2.sh::before{content:"⚠ "}
 .df.df-combo{border:1px solid var(--accent);border-radius:10px;background:var(--accent-soft);padding:8px 12px}
 .panel .tblwrap{border:0;border-radius:0}
+
+/* Handy 1.99.9 (Impeccable Kritik 2: F1 Tabellen, F8 Profil) */
+/* Tabellen ab 3 Spalten auf dem Handy als gestapelte Zeilen: erste Zelle = Titel, übrige mit Spaltenkopf als Etikett */
+@media (max-width:600px){
+  .stbl.stack thead{display:none}
+  .stbl.stack tr{display:block;padding:8px 10px;border-top:1px solid var(--line)}
+  .stbl.stack tbody tr:first-child{border-top:0}
+  .stbl.stack td{display:block;padding:2px 0;border:0}
+  .stbl.stack td:first-child{font-weight:700;padding-bottom:4px}
+  .stbl.stack td:not(:first-child)::before{content:attr(data-l);display:block;font-size:.72rem;font-weight:700;color:var(--muted)}
+  .stbl.stack td:not(:first-child)[data-l=""]::before{content:none}
+}
+/* 14-Tage-Leiste darf schrumpfen (sonst 4 px breiter als das Handy) */
+.gdays{grid-template-columns:repeat(14,minmax(0,1fr))}
+.folders{grid-template-columns:minmax(0,1fr)}

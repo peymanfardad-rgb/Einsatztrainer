@@ -163,7 +163,7 @@ window.ET = window.ET || {};
     links.forEach(l => { const i = LINK_GROUPS.findIndex(([, re]) => re.test(l[1])); out[i < 0 ? out.length - 1 : i][1].push(l); });
     return out.filter(([, ls]) => ls.length);
   };
-  const tblHTML = (tab) => `<div class="tblwrap"><table class="stbl"><thead><tr>${tab[0].map(h => `<th>${rt(h)}</th>`).join('')}</tr></thead><tbody>${tab.slice(1).map(r => `<tr>${r.map(c => `<td>${rt(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+  const tblHTML = (tab) => `<div class="tblwrap"><table class="stbl${tab[0].length >= 3 ? ' stack' : ''}"><thead><tr>${tab[0].map(h => `<th>${rt(h)}</th>`).join('')}</tr></thead><tbody>${tab.slice(1).map(r => `<tr>${r.map((c, i) => `<td data-l="${esc(String(tab[0][i] || '').replace(/\*\*/g, ''))}">${rt(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
 
   route(/^\/lernen\/thema\/([\w-]+)$/, (sub) => {
     const S = SUBS[sub]; if (!S) { location.hash = '#/themenfelder'; return; }
