@@ -36,7 +36,7 @@ window.ET = window.ET || {};
     const recs = [...(gd ? [{ i: '🧩', t: `${gd} Fehler aus der Wissenslücke`, d: 'Wiederholen, solange sie frisch sind.', h: '#/luecken/lernen' }] : []),
       ...recommendations().filter(r => r.h !== '#/karten/lernen')].slice(0, 3);
     return `<section class="panel today"><h2>Heute empfohlen</h2>
-      <p class="note">Heute erledigt: ${runs} ${runs === 1 ? 'Einsatz' : 'Einsätze'} · ${cpr} Megacode · ${ans} Fragen / Karten</p>
+      ${runs + cpr + ans ? `<p class="note">Heute erledigt: ${runs} ${runs === 1 ? 'Einsatz' : 'Einsätze'} · ${cpr} Megacode · ${ans} Fragen / Karten</p>` : ''}
       ${recs.length ? `<div class="recs">${recs.map(r => `<a class="rec" href="${r.h}"><span class="ri">${r.i}</span><span><b>${esc(r.t)}</b><span class="why">${esc(r.d)}</span></span></a>`).join('')}</div>` : '<p class="note">Für heute ist alles erledigt.</p>'}</section>`;
   }
   // „Wiederholen“: Wissenslücke zuerst, dann fällige Karten, dann alle Decks als kompakte Liste

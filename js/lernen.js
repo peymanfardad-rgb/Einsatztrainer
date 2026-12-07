@@ -78,7 +78,7 @@ window.ET = window.ET || {};
     const skOk = ET.SKILLS ? ET.SKILLS.filter(s => ((P.skills || {})[s.id] || {}).ok).length : 0;
     app().innerHTML = `<div class="pagehead"><h1>Training</h1><p>Selbst handeln: Einsätze simulieren, Prüfung üben, gezielt drillen.</p></div>
       ${ET.hubGroup('Simulation & Prüfung', [
-        ['#/faelle', '🚑', 'Fälle', `${done}/${CASES.length} gespielt · Einsätze mit Live-Monitor`],
+        ['#/faelle', '🚑', 'Fälle', `${done}/${CASES.length} gespielt · Einsätze mit Live-Monitor`, '', 'hl'],
         ['#/pruefung', '📝', 'Prüfungssimulation', 'Fall, 30 Fragen und Megacode – wie im Examen'],
         ['#/reanimation/megacode', '❤️', 'Megacode', `${cprDone}/${cpr.length} Szenarien gespielt · ALS und PLS`]
       ])}
@@ -93,7 +93,7 @@ window.ET = window.ET || {};
     const her = ET.HERAN ? ET.HERAN.topics : [], herSeen = her.filter(t => (P.heranSeen || {})[t.id]).length, g = mastery('alle');
     app().innerHTML = `<div class="pagehead"><h1>Wissen</h1><p>Nachlesen und verstehen. Medikamente, Scores und Algorithmen stehen im Tab <a href="#/einsatz-ordner">Einsatz</a>.</p></div>
       ${ET.hubRows([
-        ['#/themenfelder', '🎓', 'Themenfelder', `${L.felder.length} Bereiche: Lernseiten, Quiz, Karten · ${g.n ? Math.round(g.k / g.n * 100) : 0} % sicher`],
+        ['#/themenfelder', '🎓', 'Themenfelder', `${L.felder.length} Bereiche: Lernseiten, Quiz, Karten · ${g.n ? Math.round(g.k / g.n * 100) : 0} % sicher`, '', 'hl'],
         ['#/krankheitsbilder', '📚', 'Krankheitsbilder', ET.KB ? `${ET.KB.length} Krankheitsbilder mit Prüfungsfragen` : 'Kompendium mit Prüfungsfragen'],
         ['#/herangehensweise', '🧭', 'Herangehensweise', `Sicherheit bis Übergabe · ${herSeen}/${her.length} gelesen`],
         ['#/ekg/lex', '📈', 'EKG: Rhythmus-Lexikon', 'Alle Rhythmen mit Kriterien und Beispiel-EKG'],
@@ -155,6 +155,14 @@ window.ET = window.ET || {};
     [...((t && t.links) || []), ...autoLinks(sub)].forEach(l => { const k = l.join(':'); if (seenK.has(k)) return; seenK.add(k); const r = resolveLink(l); if (r) res.push(r); });
     return res;
   };
+  // „Passt dazu“ nach Art gruppiert (Impeccable F12): Reihenfolge Fälle → Reanimation → Medikamente → Maßnahmen → Scores → Algorithmen → EKG → Sonstiges
+  const LINK_GROUPS = [['Fälle', /^#\/fall\//], ['Reanimation (Megacode)', /^#\/reanimation\/megacode/], ['Medikamente', /^#\/(einsatz|medikamente)\//], ['Maßnahmen', /^#\/(invasiv|skills)/],
+    ['Scores', /score/], ['Algorithmen', /^#\/(leitsymptome|reanimation|herangehensweise)/], ['EKG', /^#\/ekg/]];
+  const linkGroups = (links) => {
+    const out = LINK_GROUPS.map(([g]) => [g, []]).concat([['Sonstiges', []]]);
+    links.forEach(l => { const i = LINK_GROUPS.findIndex(([, re]) => re.test(l[1])); out[i < 0 ? out.length - 1 : i][1].push(l); });
+    return out.filter(([, ls]) => ls.length);
+  };
   const tblHTML = (tab) => `<div class="tblwrap"><table class="stbl"><thead><tr>${tab[0].map(h => `<th>${rt(h)}</th>`).join('')}</tr></thead><tbody>${tab.slice(1).map(r => `<tr>${r.map(c => `<td>${rt(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
 
   route(/^\/lernen\/thema\/([\w-]+)$/, (sub) => {
@@ -169,7 +177,7 @@ window.ET = window.ET || {};
         ${t.quellen && t.quellen.length ? `<p class="note">Quellen: ${t.quellen.map(esc).join(' · ')}. Bei Abweichungen gilt die SAA/BPR 2025.</p>` : ''}`
       : `<section class="panel"><p><b>Diese Lernseite ist noch nicht ausgearbeitet.</b> Sag Claude im App-Ordner: „Füge Themenfeld ${S.tf.n} zur App hinzu“. Bis dahin findest du unten alles, was die App zu diesem Thema schon hat.</p></section>`}
       <section class="panel"><h2 class="sh">Üben</h2><div class="row">${m.q ? `<a class="btn primary" href="#/lernen/quiz/${sub}/10">Quiz (${Math.min(10, m.q)} von ${m.q} Fragen)</a>` : ''}${m.c ? `<a class="btn" href="#/lernen/karten/${sub}">Karteikarten (${m.c})</a>` : ''}${!m.q && !m.c ? '<span class="note">Noch keine Fragen oder Karten.</span>' : ''}</div>${meter(m)}</section>
-      ${links.length ? `<section class="panel"><h2 class="sh">Passt dazu in der App</h2><div class="chips llinks">${links.map(([l, h]) => `<a class="chip" href="${h}">${esc(l)}</a>`).join('')}</div></section>` : ''}
+      ${links.length ? `<section class="panel"><h2 class="sh">Passt dazu in der App</h2>${linkGroups(links).map(([g, ls]) => `<div class="lgrp"><h3 class="lgh">${g}</h3><div class="chips llinks">${ls.map(([l, h]) => `<a class="chip" href="${h}">${esc(l)}</a>`).join('')}</div></div>`).join('')}</section>` : ''}
       <div class="row"><button class="btn ${seen(sub) ? 'good' : ''}" id="seen">${seen(sub) ? '✓ Als gelesen markiert' : 'Als gelesen markieren'}</button>
         ${prev ? `<a class="btn ghost" href="#/lernen/thema/${prev[0]}">← ${esc(prev[1])}</a>` : ''}${next ? `<a class="btn ghost" href="#/lernen/thema/${next[0]}">${esc(next[1])} →</a>` : ''}</div>`;
     $('#seen').onclick = () => { if (seen(sub)) delete P.lernSeen[sub]; else P.lernSeen[sub] = Date.now(); save(); render(); };

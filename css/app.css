@@ -995,3 +995,12 @@ h2.sh{font-size:1.1rem;font-weight:600}
 /* Schrift 1.99.4 (Impeccable F19, F21): keine Beschriftung unter 11 px; Zeilenumbruch ohne einzelne Wörter in der letzten Zeile */
 h1,h2,h3,h4,.pagehead h1,.tileh,.flh{text-wrap:balance}
 p,li,.note,.hint,summary span{text-wrap:pretty}
+
+/* Entschlacken 1.99.5 (Impeccable F11, F12, F22) */
+body.lookup .gchip{display:none}
+.lgrp+.lgrp{margin-top:10px}
+.lgh{font-size:.78rem;font-weight:700;color:var(--muted);margin:0 0 4px;text-transform:none}
+/* Medikamenten-Ordner flacher: Indikation als Abschnitt mit Trennlinie statt Karte in der Karte */
+.inds{gap:0;margin-top:8px}
+details.ind{border:0;border-top:1px solid var(--line);border-radius:0;background:transparent;padding:10px 2px}
+details.ind .drug{background:var(--surface-2);box-shadow:none}

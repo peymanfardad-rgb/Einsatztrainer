@@ -76,6 +76,7 @@ window.ET = window.ET || {};
     const t = tabOf(path);
     $$('[data-tab]').forEach(a => a.classList.toggle('on', !!t && a.dataset.tab === t.id));
     document.body.classList.toggle('playing', /^\/fall\//.test(path));
+    document.body.classList.toggle('lookup', !!t && t.id === 'einsatz');   // Nachschlagen im Dienst: ohne XP-Chip (Impeccable F11)
   }
   // Hub-Seiten (Training, Wissen, Einsatz): Gruppen mit kompakten Listenzeilen statt Kachelraster
   // row: [href, icon, Titel, Untertitel, badge ('srs' | 'gap' | ''), extra Klasse ('hl' = hervorgehoben)]

@@ -406,7 +406,7 @@ window.ET = window.ET || {};
       <div id="ehits" aria-live="polite"></div>
       <div id="ehub">
       ${ET.hubGroup('Medikamente & Scores', [
-        ['#/einsatz', '💊', 'Medikamente & Dosisrechner', `${DRUGS.length} Medikamente nach Indikation (BPR), Dosis für Alter und Gewicht`],
+        ['#/einsatz', '💊', 'Medikamente & Dosisrechner', `${DRUGS.length} Medikamente nach Indikation (BPR), Dosis für Alter und Gewicht`, '', 'hl'],
         ['#/einsatz-scores', '🧮', 'Scores & Schemata', 'Schnellrechner: GCS, BE-FAST, NEXUS, qSOFA, NEWS2, Schockindex, Wells, sPESI, APGAR']
       ])}
       ${ET.hubGroup('Algorithmen', [
