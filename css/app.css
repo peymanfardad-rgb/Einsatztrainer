@@ -1045,3 +1045,20 @@ details.ind .drug{background:var(--surface-2);box-shadow:none}
 .kijump{display:block;width:100%;text-align:left;margin:8px 0;padding:8px 12px;min-height:44px;border:1px solid var(--bad);border-radius:10px;background:var(--bad-soft);color:var(--bad);font:inherit;font-weight:700;cursor:pointer}
 .df-ki{scroll-margin-top:140px}
 .df-ki:focus{outline:2px solid var(--bad);outline-offset:4px}
+
+/* Layout Runde 2 1.99.13 (Impeccable Kritik 2: F7, F9, F17) */
+.ljump{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.ljump .chip{font:inherit;font-size:.85rem;cursor:pointer}
+.panel.lab,.panel.lmerke,.panel.lfallen,#ls-ueben{scroll-margin-top:72px}
+#dsearch:empty{display:none}
+@media (min-width:1000px){body.read .wrap{max-width:760px}}
+/* Sprung-Chips eingeklappt: „Inhalt · N Abschnitte“ + „Üben ↓“ in einer Zeile */
+.ljump{align-items:flex-start}
+.ljtoc{flex:1 1 auto;min-width:0}
+.ljtoc>summary{cursor:pointer;min-height:36px;display:inline-flex;align-items:center;font-weight:700;color:var(--accent)}
+.ljchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.ljump .chip{white-space:normal;height:auto;min-height:36px;text-align:left;line-height:1.25}
+.ljtoc>summary{list-style:none}
+.ljtoc>summary::-webkit-details-marker{display:none}
+.ljtoc>summary::after{content:"▾";margin-left:6px;transition:transform .2s}
+.ljtoc[open]>summary::after{transform:rotate(180deg)}

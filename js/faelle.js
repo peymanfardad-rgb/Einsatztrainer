@@ -710,7 +710,7 @@ window.ET = window.ET || {};
       <a class="btn ghost sm" href="#/faelle" aria-label="Zur Übersicht">←</a>
       <div class="pt">${RUN.blind ? '<b>🎲 Einsatz</b><span>Titel und Diagnose verborgen</span>' : `<b>${esc(c.title)}</b><span>${esc(c.cat)} · ${LVL[c.level]}</span>`}</div>
       <div class="clock" id="clock" title="Einsatzzeit">00′</div>
-      <button class="btn primary sm" id="finish">Übergabe</button>
+      <button class="btn sm" id="finish">Übergabe</button>
       <div class="logbar" id="logbar" role="button" tabindex="0" aria-expanded="false" aria-controls="logdrop"><span class="lgt">Protokoll ▾</span><span class="lastlog" id="lastlog">Noch keine Maßnahmen.</span></div>
       <ol class="logdrop" id="logdrop" hidden></ol>
     </div>
@@ -906,6 +906,7 @@ window.ET = window.ET || {};
   function updatePlay(flash = []) {
     const r = RUN; if (!$('#nums')) return;
     $('#clock').textContent = pad2(r.t) + '′';
+    $('#finish').classList.toggle('primary', Object.keys(r.done).some(k => k !== 'ersteindruck'));   // Übergabe erst nach der ersten Maßnahme betont (Impeccable Kritik 2, F12)
     const hfVis = r.seen.ekg || r.seen.spo2, sp = r.seen.spo2;
     const m = r.meas;
     $('#nums').innerHTML =
