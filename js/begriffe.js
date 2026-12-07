@@ -76,7 +76,7 @@ window.ET = window.ET || {};
   const hideFab = () => { fab.hidden = true; };
   function checkSel() {
     const s = window.getSelection(), txt = s && !s.isCollapsed && s.rangeCount ? s.toString().replace(/\s+/g, ' ').trim() : '';
-    if (!txt || txt.length < 2 || !active() || document.querySelector('dialog.ubsheet')) return hideFab();
+    if (!txt || txt.length < 2 || !active() || document.querySelector('dialog.ubsheet[open]')) return hideFab();   // nur ein offenes Notiz-Fenster blockiert (das geschlossene bleibt im DOM)
     const r = s.getRangeAt(0), c = r.commonAncestorContainer, host = c.nodeType === 1 ? c : c.parentElement;
     if (!host || !app().contains(host) || host.closest('input,textarea,a,button,summary')) return hideFab();
     const mk = host.closest('mark.ub'); selKey = mk ? mk.dataset.k : '';   // markiertes Wort ausgewählt → dessen Notiz bearbeiten

@@ -76,7 +76,9 @@ window.ET = window.ET || {};
     const t = tabOf(path);
     $$('[data-tab]').forEach(a => a.classList.toggle('on', !!t && a.dataset.tab === t.id));
     document.body.classList.toggle('playing', /^\/fall\//.test(path));
-    document.body.classList.toggle('lookup', !!t && t.id === 'einsatz');   // Nachschlagen im Dienst: ohne XP-Chip (Impeccable F11)
+    document.body.classList.toggle('lookup', !!t && t.id === 'einsatz');
+    document.body.classList.toggle('read', /^\/(lernen\/thema|herangehensweise|krankheitsbilder|wissen\/pruefungsfallen)/.test(path));   // Lese-Seiten: Zeilenlänge ~75 Zeichen
+    document.body.classList.toggle('wide', /^\/(fall\/|reanimation\/megacode\/|pruefung)/.test(path));   // Seiten mit Spalten-Layout behalten die volle Breite (Impeccable F16)   // Nachschlagen im Dienst: ohne XP-Chip (Impeccable F11)
   }
   // Hub-Seiten (Training, Wissen, Einsatz): Gruppen mit kompakten Listenzeilen statt Kachelraster
   // row: [href, icon, Titel, Untertitel, badge ('srs' | 'gap' | ''), extra Klasse ('hl' = hervorgehoben)]

@@ -1010,3 +1010,12 @@ details.ind .drug{background:var(--surface-2);box-shadow:none}
 .welcome h2{font-size:1.2rem;margin-bottom:6px}
 .welcome p{margin:0 0 10px}
 .welcome .note{margin:10px 0 0}
+
+/* Desktop-Breite 1.99.7 (Impeccable F16): normale Seiten als lesbare Spalte, Fall / Megacode / Prüfung behalten die volle Breite; Heute zweispaltig */
+@media (min-width:1000px){
+  body:not(.wide) .wrap{max-width:1080px}
+  .homegrid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:16px;align-items:start}
+  .homegrid>.panel{margin:0}
+}
+@media (min-width:1000px){body.read .wrap{max-width:860px}}
+.welcome{margin-bottom:12px}
