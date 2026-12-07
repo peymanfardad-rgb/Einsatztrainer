@@ -21,7 +21,7 @@ window.ET_KB.push({
       'S: okzipitaler, hämmernder Kopfschmerz, Schwindel, Übelkeit, Seh- / Hörstörungen, Angina pectoris, Dyspnoe, Epistaxis, Verwirrtheit, Paresen, Krampfanfall.',
       'M: antihypertensive Dauermedikation – Einnahmetreue / Absetzen? Drogen? Vor Nitrat **PDE-5-Hemmer** abfragen.',
       'P: Hypertonie, KHK, Schlaganfall, Aortenaneurysma, Niereninsuffizienz, **Schwangerschaft**.',
-      'Schemata: cABCDE (Fokus C / D), **BE-FAST**, GCS, Cushing-Trias (Hypertonie, Bradykardie, pathologische Atmung = Hirndruck).'
+      'Schemata: <c>ABCDE (Fokus C / D), **BE-FAST**, GCS, Cushing-Trias (Hypertonie, Bradykardie, pathologische Atmung = Hirndruck).'
     ],
     symptome: [
       'Zerebral (BPR): starke Kopfschmerzen, Schwindel / Übelkeit, Hör- / Sehstörungen, Krampfanfall, neurologische Ausfälle, Somnolenz.',
@@ -70,7 +70,7 @@ window.ET_KB.push({
       '• **A (Allergien):** Unverträglichkeiten gegen Antihypertensiva (insbesondere Urapidil) oder Nitrate.',
       '• **M (Medikation):** Antihypertensive Dauermedikation (ACE-Hemmer, Sartane, Betablocker, Kalziumantagonisten, Diuretika), Einnahmetreue bzw. Absetzen; Drogen / Sympathomimetika; vor Nitratgabe obligat PDE-5-Hemmer abfragen.',
       '• **P / L / E / R:** Bekannte Hypertonie, KHK, Apoplex, Aortenaneurysma, Niereninsuffizienz, Schwangerschaft; letzte Medikamenteneinnahme; akute Trigger (Streit, Schmerz, Entzug); kardiovaskuläre Risikofaktoren.',
-      '**OPQRST & relevante Schemata:** O: Rascher Anstieg. P: Keine Besserung in Ruhe. Q: Hämmernd / pulsierend oder reißend. R: Okzipital, retrosternal oder zwischen die Schulterblätter (Aortendissektion). S / T: Hoher Leidensdruck, anhaltend. Schemata: cABCDE (Fokus C / D), BE-FAST zum Schlaganfall-Screening, Cushing-Trias (Hypertonie, Bradykardie, pathologische Atmung bei Hirndruck) sowie GCS.'
+      '**OPQRST & relevante Schemata:** O: Rascher Anstieg. P: Keine Besserung in Ruhe. Q: Hämmernd / pulsierend oder reißend. R: Okzipital, retrosternal oder zwischen die Schulterblätter (Aortendissektion). S / T: Hoher Leidensdruck, anhaltend. Schemata: <c>ABCDE (Fokus C / D), BE-FAST zum Schlaganfall-Screening, Cushing-Trias (Hypertonie, Bradykardie, pathologische Atmung bei Hirndruck) sowie GCS.'
     ] },
     { h: '3. Symptome & Diagnostik', t: [
       '• **Leitsymptome nach Organsystem:** Zerebral (Enzephalopathie, Somnolenz, Verwirrtheit, Paresen, Aphasie, Krampfanfall), kardial (Angina pectoris, Dyspnoe, Lungenödem, Arrhythmien), vaskulär (reißender Rückenschmerz, unstillbare Epistaxis) und ophthalmologisch (Sehstörungen).',

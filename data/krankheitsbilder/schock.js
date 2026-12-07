@@ -89,7 +89,7 @@ window.ET_KB.push({
     ] },
     { h: '2. Anamnese (SAMPLER / OPQRST) & relevante Schemata', t: [
       '**SAMPLER-Fokus:** S: Schwindel, Durst, Dyspnoe, Thoraxschmerz, Fieber, Urtikaria, Blutungen. A: Allergien (Insektengift, Medikamente), Notfallset. M: Antikoagulanzien (DOAK, VKA, ASS, Heparin), Betablocker (maskieren Tachykardie!), Antihypertensiva. P: KHK, Bauchaortenaneurysma, Infekte, Dialyse, Morbus Addison (Notfallausweis). L: Trinkmenge, Erbrechen / Diarrhö, Nüchternheit. E: Traumakinematik, Insektenstich, Medikamentengabe. R: Kardiovaskuläre Risiken, Immunsuppression. OPQRST: Bei Thorax- / Abdominalschmerz Beginn, Verstärkung / Linderung, Charakter, Ausstrahlung, NRS und Verlauf erfassen.',
-      '• **cABCDE-Instabilitäten (SAA/BPR 2025):** c: kritische Blutung stoppen; A: Stridor / Angioödem; B: AF < 8 oder > 30/min, SpO₂ < 90 %; C: schwache / fehlende periphere Pulse, RRsyst < 80 (< 90 im Schock), HF < 40 oder > 130/min, Blässe / Zyanose, kaltschweißige Haut, Rekap-Zeit > 2 s, Durst; D: Vigilanzabfall; E: KKT / Exanthem.',
+      '• **<c>ABCDE-Instabilitäten (SAA/BPR 2025):** c: kritische Blutung stoppen; A: Stridor / Angioödem; B: AF < 8 oder > 30/min, SpO₂ < 90 %; C: schwache / fehlende periphere Pulse, RRsyst < 80 (< 90 im Schock), HF < 40 oder > 130/min, Blässe / Zyanose, kaltschweißige Haut, Rekap-Zeit > 2 s, Durst; D: Vigilanzabfall; E: KKT / Exanthem.',
       '• **Scores (SAA/BPR 2025):** Schockindex (HF / RRsyst; normal 0,5–0,7; ≥ 1,0 manifeste Insuffizienz; > 0,9 S3-Schockraumtrigger). qSOFA (AF ≥ 22/min, RRsyst ≤ 100 mmHg, GCS < 15; Trigger ab ≥ 2 Pkt.). NEWS2 (Trigger ab ≥ 5 Pkt. oder 3 Pkt. in einer Kategorie; HF 91–110 = 1 Pkt.). Ring & Messmer (Anaphylaxie): I (Haut), II (Haut + Nausea / Dyspnoe / HF +20 / RR −20), III (Schock / Larynxödem / Bronchospasmus), IV (Stillstand).',
       '**ATLS-Klassen (Blutverlust · Herzfrequenz · Blutdruck / Pulsdruck · AF & ZNS):**',
       '• **Klasse I:** < 750 ml (< 15 %) · < 100/min · normal / normal oder erhöht · 14–20, etwas ängstlich.',
@@ -118,7 +118,7 @@ window.ET_KB.push({
       '• **Tranexamsäure (TXA):** schwere traumatische Blutung im Schock (≤ 3 h) · Überempfindlichkeit, Schwangerschaft, isoliertes SHT, Alter < 6 J. · 15 mg/kgKG (max. 1.000 mg = 1 g) als Kurzinfusion über 15 min (Lehrbuch: 10 min); kein Bolus · Hypotonie bei Schnellinjektion, Thrombembolie.',
       '• **Dimetinden & Prednisolon:** Anaphylaxie (ergänzend zu Epinephrin i.m. und VEL) · Überempfindlichkeit gegen Wirkstoff (Dimetinden < 1 J. beachten) [SAA Dimetinden: keine Anwendung < 12 J. sowie in Schwangerschaft / Stillzeit] · Dimetinden: 4 mg (0,1 mg/kgKG) i.v. [SAA: 4–8 mg, max. 8 mg]; Prednisolon: 250 mg (Erw.) bzw. 2 mg/kgKG i.v. [SAA Anaphylaxie: 30–60 kg 100 mg, 15–30 kg 50 mg] · Dimetinden: Müdigkeit / Sedierung; Prednisolon: Hyperglykämie.',
       '• **Noradrenalin / Dobutamin (NA):** katecholaminpflichtiger septischer oder kardiogener Schock · Hypertonie, Phäochromozytom (Noradrenalin) · NA-Perfusor: Noradrenalin 5 mg / 50 ml (Ziel-MAP ≥ 65 mmHg); kardiogen + Dobutamin 250 mg / 50 ml · Arrhythmien, Myokardischämie, Akren-Nekrosen.',
-      '**Re-Evaluation:** Regelmäßige cABCDE-Kontrolle inkl. NIBP (≤ 3 min unter Katecholaminen), HF, SpO₂, Rekap-Zeit, AF, GCS und KKT.',
+      '**Re-Evaluation:** Regelmäßige <c>ABCDE-Kontrolle inkl. NIBP (≤ 3 min unter Katecholaminen), HF, SpO₂, Rekap-Zeit, AF, GCS und KKT.',
       '(Im PDF: grafischer Behandlungsalgorithmus nach BPR Schock, SAA/BPR 2025 S. 106–107.)'
     ] },
     { h: '6. Besondere Patientengruppen, NA-Nachforderung & Red Flags', t: [
@@ -141,7 +141,7 @@ window.ET_KB.push({
       '• **I:** Polytrauma mit V. a. instabile Beckenfraktur & Abdominaltrauma.',
       '• **S:** Initial RR 75/40 mmHg, HF 135/min, Rekap 4 s, GCS 13; aktuell permissiv hypotens RR 85/55 mmHg, HF 115/min.',
       '• **T:** Beckenschlinge, 2× 14G, 1.000 ml VEL, 1 g TXA i.v., Wärmeerhalt.',
-      '**Quellen des Kompendiums:** SAA/BPR 2025 (BPR Schock S. 106–107, BPR Basismaßnahmen / cABCDE S. 73–76, BPR Kritische Blutung S. 98–99, BPR Anaphylaxie S. 118–119, BPR Sepsis S. 157–158, BPR Dehydratation S. 125–126, BPR Polytrauma S. 153–154, SAA Epinephrin S. 49, SAA Tranexamsäure S. 69, SAA VEL S. 71, SAA Dimetinden S. 48, SAA Prednisolon S. 66, SAA Sauerstoff S. 68, SAA i.v.-Zugang S. 21); Krankheitsbilder.pdf Block 3 – Schockformen (S. 2–4); Notfallmedizinische Schemata & Scores (GCS, NEWS2, qSOFA, Fallstricke); Notfallsanitäter – Retten Kap. 27, 30.13, 39; Notfallsanitäter Heute Kap. 20.3, 27, 32, 47; Prüfungswissen Kap. 3.1.12–3.1.13.'
+      '**Quellen des Kompendiums:** SAA/BPR 2025 (BPR Schock S. 106–107, BPR Basismaßnahmen / <c>ABCDE S. 73–76, BPR Kritische Blutung S. 98–99, BPR Anaphylaxie S. 118–119, BPR Sepsis S. 157–158, BPR Dehydratation S. 125–126, BPR Polytrauma S. 153–154, SAA Epinephrin S. 49, SAA Tranexamsäure S. 69, SAA VEL S. 71, SAA Dimetinden S. 48, SAA Prednisolon S. 66, SAA Sauerstoff S. 68, SAA i.v.-Zugang S. 21); Krankheitsbilder.pdf Block 3 – Schockformen (S. 2–4); Notfallmedizinische Schemata & Scores (GCS, NEWS2, qSOFA, Fallstricke); Notfallsanitäter – Retten Kap. 27, 30.13, 39; Notfallsanitäter Heute Kap. 20.3, 27, 32, 47; Prüfungswissen Kap. 3.1.12–3.1.13.'
     ] }
   ],
   faelle_kurz: {
@@ -201,7 +201,7 @@ window.ET_KB.push({
         'Notarzt: **jeder manifeste Schock** (POCUS / eFAST), **Katecholamine** (Noradrenalin 5 mg / 50 ml septisch / kardiogen, Dobutamin 250 mg / 50 ml kardiogen), höhergradige Anaphylaxie mit drohender Intubation / Koniotomie, Trauma mit Schockraumindikation.'],
       lang: ['**Eigenverantwortliche NotSan-Maßnahmen (§ 2a NotSanG / SAA/BPR 2025):** Bei akuter Lebensbedrohung und nach Ausschluss von Kontraindikationen führt der NotSan eigenverantwortlich durch: Basismaßnahmen, Blutstillung (Kompression, Tourniquet, Packing), Anlage Beckenschlinge, Thoraxentlastungspunktion beim Spannungspneumothorax (Monaldi), i.v.- / i.o.-Zugang, Vollelektrolytlösung, Tranexamsäure (1 g bei kritischer Blutung innerhalb 3 h) sowie Epinephrin i.m. (0,5 mg) inkl. Dimetinden / Prednisolon bei Anaphylaxie ab Grad II.',
         '**Zwingende Notarztindikation:** Jeder manifeste Schock zur POCUS- / eFAST-Diagnostik, jede Katecholaminpflichtigkeit (Noradrenalin 5 mg / 50 ml beim septischen / kardiogenen Schock, Dobutamin 250 mg / 50 ml beim kardiogenen Low-Output), höhergradige Anaphylaxie mit drohender Intubation / Koniotomie sowie alle Traumapatienten mit Schockraumindikation.'] },
-    { n: 'c1', typ: 'Fallfrage', fall: 'c1', q: 'Beurteile Herrn M. bei t = 0 nach cABCDE und benenne alle Instabilitätskriterien.',
+    { n: 'c1', typ: 'Fallfrage', fall: 'c1', q: 'Beurteile Herrn M. bei t = 0 nach <c>ABCDE und benenne alle Instabilitätskriterien.',
       a: ['**c**: keine äußere Blutung, aber V. a. **kritische innere Blutung** (Becken, Abdomen, Oberschenkel).',
         'A frei; **B**: **AF 32** (> 29), SpO₂ 91 %, Thorax stabil, AG beidseits.',
         '**C**: **HF 132** (> 130), fadenförmig, **RR 82/48**, **Rekap 4 s**, kaltschweißig, Durst, Halsvenen flach.',

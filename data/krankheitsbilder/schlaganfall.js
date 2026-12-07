@@ -80,7 +80,7 @@ window.ET_KB.push({
       '• **A – Arms:** Armhalteversuch 10 s (Augen zu, Supination) · Absinken, Pronation oder Kraftminderung eines Armes.',
       '• **S – Speech:** einfachen Satz nachsprechen lassen · Aphasie (Wortfindungs- / Verständnisstörung), Dysarthrie.',
       '• **T – Time:** „Last seen normal“ exakt erfassen · bereits 1 Auffälligkeit = V. a. Schlaganfall; sofort Stroke Unit.',
-      '**Weitere Schemata:** Im cABCDE-Schema liegt der Fokus unter D auf WASB / GCS (ein GCS < 11 definiert nach BPR 2025 eine Instabilität), Orientierung, Pupillen, pDMS / Kreuzgriff / Beinmotorik und zeitnaher BZ-Messung (bei Kindern < 36 Monaten modifizierte Kinder-GCS). Für BE-FAST ist in den Quellen keine numerische Punktewertung dokumentiert.'
+      '**Weitere Schemata:** Im <c>ABCDE-Schema liegt der Fokus unter D auf WASB / GCS (ein GCS < 11 definiert nach BPR 2025 eine Instabilität), Orientierung, Pupillen, pDMS / Kreuzgriff / Beinmotorik und zeitnaher BZ-Messung (bei Kindern < 36 Monaten modifizierte Kinder-GCS). Für BE-FAST ist in den Quellen keine numerische Punktewertung dokumentiert.'
     ] },
     { h: '3. Symptome nach Gefäßterritorium & Diagnostik', t: [
       '• **A. cerebri media (häufigst) – Großhirn (parietal, temporal):** Kontralaterale arm- / gesichtsbetonte Hemiparese & -hypästhesie, Blickdeviation zur Infarktseite; links: Aphasie; rechts: Neglect, Apraxie.',
@@ -122,7 +122,7 @@ window.ET_KB.push({
       '• **B:** „Last seen normal“ vor 40 min; VHF und Hypertonie bekannt, keine Antikoagulation, Angehörigen-Tel. liegt vor.',
       '• **A:** BE-FAST positiv (Fazialisparese re, Arm-Absinken re, Aphasie), GCS 14, RR li 195/105 mmHg (belassen), HF 92/min (VHF), SpO₂ 96 %, BZ 112 mg/dl, Temp. 36,8 °C; 18G li, 30°-OK-Hochlagerung.',
       '• **R:** Direkte Stroke-Unit-Übernahme zur unverzüglichen cCT und Prüfung von Lyse / Thrombektomie.',
-      '**Quellen des Kompendiums:** SAA/BPR 2025 (BPR Schlaganfall S. 155–156, BPR Zentrales neurologisches Defizit S. 108–109, BPR Basismaßnahmen / cABCDE S. 73–76, BPR Hypoglykämie S. 133–134, Handreichung SINNHAFT S. 82–83, SAA Urapidil S. 70, SAA Glucose S. 54, SAA VEL S. 71, SAA Sauerstoff S. 68, SAA i.v.-Zugang S. 21); Krankheitsbilder.pdf Block 5 – Neurologische Notfälle (S. 1, 3–4); Notfallmedizinische Schemata & Scores (BE-FAST & Zeitfenster S. 2–3, GCS / PGCS S. 3–4, Fallstricke S. 10); Notfallsanitäter – Retten Kap. 28.3.8, 28.6.3–28.6.5; Notfallsanitäter Heute Kap. 33.4, 47; Prüfungswissen Kap. 7.1; Prüfungstrainer Fallbeispiel 5.1.'
+      '**Quellen des Kompendiums:** SAA/BPR 2025 (BPR Schlaganfall S. 155–156, BPR Zentrales neurologisches Defizit S. 108–109, BPR Basismaßnahmen / <c>ABCDE S. 73–76, BPR Hypoglykämie S. 133–134, Handreichung SINNHAFT S. 82–83, SAA Urapidil S. 70, SAA Glucose S. 54, SAA VEL S. 71, SAA Sauerstoff S. 68, SAA i.v.-Zugang S. 21); Krankheitsbilder.pdf Block 5 – Neurologische Notfälle (S. 1, 3–4); Notfallmedizinische Schemata & Scores (BE-FAST & Zeitfenster S. 2–3, GCS / PGCS S. 3–4, Fallstricke S. 10); Notfallsanitäter – Retten Kap. 28.3.8, 28.6.3–28.6.5; Notfallsanitäter Heute Kap. 33.4, 47; Prüfungswissen Kap. 7.1; Prüfungstrainer Fallbeispiel 5.1.'
     ] }
   ],
   faelle_kurz: {
@@ -183,11 +183,11 @@ window.ET_KB.push({
       lang: ['**Notarztindikation (6 Instabilitätskriterien BPR Schlaganfall 2025):** (1) Bewusstseinsstörung (GCS < 11), (2) starker Kopfschmerz (V. a. SAB / ICB), (3) epileptischer Anfall, (4) kardiorespiratorische Störung (SpO₂-Abfall, RRsyst > 220 oder < 120 mmHg, relevante Tachy- / Bradykardie), (5) Hypoglykämie oder kritische Hyperglykämie, (6) relevante äußere Verletzungen. Der Notarzt darf den Transport nicht verzögern (ggf. Rendezvous).',
         '**§ 2a NotSanG:** Eigenverantwortlich durchführbar sind Basismaßnahmen, BE-FAST, BZ / Temp, 12-Kanal-EKG, O₂-Titration (94–98 %), i.v.-Zugang, 500 ml VEL (< 120 mmHg), 8–12 g Glukose (< 60 mg/dl) und Urapidil-Titration (ab > 220/120 mmHg).',
         '**Seitenverbot (gelähmte Extremität):** Kein i.v.-Zugang, keine Blutdruckmessung und keine Lagerung auf der paretischen Seite, da durch die fehlende Muskelvenenpumpe der venöse Rückstrom vermindert ist (verzögerte Medikamentenwirkung, erhöhtes Thrombose- und Druckschadenrisiko).'] },
-    { n: 'c1', typ: 'Fallfrage', fall: 'c1', q: 'Beurteile Frau H. nach cABCDE. Auf welcher Seite legst du Monitoring, RR-Manschette und Zugang an?',
+    { n: 'c1', typ: 'Fallfrage', fall: 'c1', q: 'Beurteile Frau H. nach <c>ABCDE. Auf welcher Seite legst du Monitoring, RR-Manschette und Zugang an?',
       a: ['**Kritisch, zeitkritisch** (Stroke-Alarm).',
         'B: leichte Hypoxämie (SpO₂ 91 %); C: **tachykardes VHF 112** mit **hypertensiver Entgleisung 235/125**, kein Schock; D: fokales Defizit, GCS 14.',
         'Lähmung **rechts** → Monitoring, NIBP und i.v.-Zugang **am linken Arm**.'],
-      lang: ['**cABCDE-Bewertung:** Kritischer, zeitgebundener Zustand (Stroke-Alarm). C: Tachykardes Vorhofflimmern (112/min) mit hypertensiver Entgleisung (235/125 mmHg), aber ohne Schock. B: Leichte Hypoxämie (SpO₂ 91 %). D: Akutes fokales neurologisches Defizit mit leichter Vigilanzminderung (GCS 14).',
+      lang: ['**<c>ABCDE-Bewertung:** Kritischer, zeitgebundener Zustand (Stroke-Alarm). C: Tachykardes Vorhofflimmern (112/min) mit hypertensiver Entgleisung (235/125 mmHg), aber ohne Schock. B: Leichte Hypoxämie (SpO₂ 91 %). D: Akutes fokales neurologisches Defizit mit leichter Vigilanzminderung (GCS 14).',
         '**Seitenwahl:** Da die Lähmung rechtsseitig besteht (hängender rechter Mundwinkel, Fallenlassen der Tasse rechts), werden Monitoring, NIBP-Manschette und der periphere i.v.-Zugang zwingend am linken (nicht gelähmten) Arm etabliert.'] },
     { n: 'c2', typ: 'Fallfrage', fall: 'c1', q: 'Welche Anamnese-Informationen sicherst du bei Frau H. für Lyse und Thrombektomie, und welche Angabe zu den Angehörigen fordert der BPR?',
       a: ['**„Last seen normal“ vor 45 min** – tief im 4,5-h-Lysefenster.',

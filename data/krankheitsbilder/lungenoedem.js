@@ -23,7 +23,7 @@ window.ET_KB.push({
       'M: Diuretika, ACE-Hemmer, Betablocker, Digitalis – Non-Compliance? **PDE-5-Hemmer** (Nitrat-KI!).',
       'P: Herzinsuffizienz, KHK, Hypertonie, Klappenvitien, Niereninsuffizienz / **Dialyse**.',
       'Typisch: Beginn **nachts im Liegen**, Besserung nur aufrecht sitzend mit hängenden Beinen.',
-      'Schemata: cABCDE mit führendem B-Problem; Killip III (Lungenödem) / IV (kardiogener Schock).'
+      'Schemata: <c>ABCDE mit führendem B-Problem; Killip III (Lungenödem) / IV (kardiogener Schock).'
     ],
     symptome: [
       'Leitsymptom Atemnot (BPR), Tachypnoe > 25–30/min, Atemhilfsmuskulatur, **Rasselgeräusche – evtl. auf Distanz hörbar**, Zyanose, Kaltschweißigkeit.',
@@ -75,7 +75,7 @@ window.ET_KB.push({
       '• **M (Medikation):** Herzinsuffizienz- und Hypertoniemedikation (Diuretika, ACE-Hemmer, Betablocker, Digitalis), Non-Compliance? Zwingend: PDE-5-Hemmer in den letzten 48 h (Nitrat-KI!).',
       '• **P (Patientengeschichte):** Chronische Herzinsuffizienz, KHK, arterielle Hypertonie, Klappenvitien oder Niereninsuffizienz (Dialysepatient?).',
       '• **L / E / R:** Letzte Flüssigkeitsaufnahme / Dialyse; Beginn oft nachts aus dem Schlaf heraus im Liegen; kardiovaskuläre Risikofaktoren und Infekte als Auslöser.',
-      '**OPQRST & Schemata:** O: Perakut oder rasch progredient. P: Besserung nur im aufrechten Sitz mit herabhängenden Beinen; Verschlechterung im Liegen. Q: Erstickungsgefühl, Beklemmung. R: Thorakal, bei Ischämie retrosternal. S: Maximale Atemnot und Todesangst. T: Minuten bis Stunden. Schemata: cABCDE mit führendem B-Problem (Hypoxie, Tachypnoe) und C-Problem (Hypertonie vs. Schock); Killip-Stadium III (Lungenödem) bzw. IV (kardiogener Schock); klinische Einteilung „warm / feucht“ vs. „kalt / feucht“.'
+      '**OPQRST & Schemata:** O: Perakut oder rasch progredient. P: Besserung nur im aufrechten Sitz mit herabhängenden Beinen; Verschlechterung im Liegen. Q: Erstickungsgefühl, Beklemmung. R: Thorakal, bei Ischämie retrosternal. S: Maximale Atemnot und Todesangst. T: Minuten bis Stunden. Schemata: <c>ABCDE mit führendem B-Problem (Hypoxie, Tachypnoe) und C-Problem (Hypertonie vs. Schock); Killip-Stadium III (Lungenödem) bzw. IV (kardiogener Schock); klinische Einteilung „warm / feucht“ vs. „kalt / feucht“.'
     ] },
     { h: '3. Symptome & Diagnostik', t: [
       '**Leitsymptome:** Hochgradige Dyspnoe bis hin zur schwersten Orthopnoe, Tachypnoe (AF > 25–30/min), Einsatz der Atemhilfsmuskulatur, brodelnde Atmung (teils Distanzrasseln), Zyanose und Kaltschweißigkeit.',

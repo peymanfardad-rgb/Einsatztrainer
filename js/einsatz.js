@@ -176,9 +176,13 @@ window.ET = window.ET || {};
     const warn = on && p.kgEst ? ` <span class="dwarn kidw">Gewicht ${p.ageKnown ? 'aus dem Alter ' : ''}geschätzt (${X.n(q.kg)} kg) – für die Kinderdosis Gewicht eintragen</span>` : '';
     return `<div class="kidrow"><label class="pchk kidbox"><input type="checkbox" data-kid="${d.id}" ${on ? 'checked' : ''}> Kind</label><span class="note">Kinderdosis laut SAA (dort ohne Altersgrenze angegeben)</span>${warn}</div>`;
   };
+  // Erst die Kontraindikationen (Impeccable Kritik 2, F2): rote Zeile über der Dosis, springt zu „Keine Anwendung, wenn …“ im selben Medikament
+  const kiJump = (d) => { const n = (d.ki || []).filter(x => !x.startsWith('## ') && !/^entfällt$/i.test(x)).length;
+    return n ? `<button type="button" class="kijump" data-ki>⚠ Erst prüfen: ${n} ${n === 1 ? 'Kontraindikation' : 'Kontraindikationen'} ↓</button>` : ''; };
   function drugBody(d, p, fid, fs) {
     const sch = X.D[d.id] || [], sid = schemeOf(d, fid, fs);
     return `${sch.length > 1 ? `<div class="chips llinks dsch" role="group" aria-label="Anwendung">${sch.map(s => `<button type="button" class="chip ${s.id === sid ? 'on' : ''}" data-s="${s.id}">${esc(s.l)}</button>`).join('')}</div>` : sch.length ? `<p class="dsch1">${esc(sch[0].l)}</p>` : ''}
+      ${kiJump(d)}
       ${kidBoxHTML(d, sid)}
       <div class="dresw" data-s="${sid || ''}">${sid ? resultOrAsk(d, sid) : ''}</div>
       ${comboHTML(d.id, einsatzLink)}
@@ -255,6 +259,7 @@ window.ET = window.ET || {};
         $$(`details.drug[open][data-id="${d.id}"]`).forEach(fillBody);
       });
       bindKidSet(body);
+      $$('[data-ki]', body).forEach(b => b.onclick = () => { const k = body.querySelector('.df-ki'); if (k) { k.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); k.setAttribute('tabindex', '-1'); k.focus({ preventScroll: true }); } });
     };
     // Eingabe geändert: alle anderen Felder angleichen, Ergebnisse neu rechnen (Fokus bleibt im Feld)
     function refresh(src) {

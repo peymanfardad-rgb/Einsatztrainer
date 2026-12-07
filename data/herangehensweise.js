@@ -175,7 +175,7 @@ window.ET_HERAN = {
           ['S Start', '**RUHE!** Bereit für die Übergabe? Face-to-Face; möglichst keine Tätigkeiten am Patienten'],
           ['I Identifikation', 'Geschlecht, Nachname und Alter; pädiatrisch zusätzlich **Gewicht**'],
           ['N Notfallereignis', '1. Was? (Leitsymptom / Verdachtsdiagnose) 2. Wie? (Ursache) 3. Wann? (Zeitpunkt); optional Wo / Woher? (Ort, Auffindesituation)'],
-          ['N Notfallpriorität', 'nach **cABCDE** mit pathologischen Befunden und pathologischen Vitalparametern'],
+          ['N Notfallpriorität', 'nach **<c>ABCDE** mit pathologischen Befunden und pathologischen Vitalparametern'],
           ['H Handlung', 'durchgeführte Maßnahmen: Maßnahme, Dosis / Umfang / Zeitpunkt, Wirkung, bewusst unterlassene Handlungen'],
           ['A Anamnese', 'Allergien, Medikation, Vorerkrankungen, Infektionen, Soziales / Organisatorisches, Besonderheiten'],
           ['F Fazit', 'Wiederholung durch das aufnehmende Personal: Identifikation, Notfallereignis, Notfallpriorität (ohne Vitalparameter) gekoppelt an die Handlung (ohne Wirkung)'],
@@ -199,7 +199,7 @@ window.ET_HERAN = {
     ['S', 'Start', 'Ruhe! Bereit? Face-to-Face, keine Tätigkeiten am Patienten'],
     ['I', 'Identifikation', 'Geschlecht, Nachname, Alter (Kind: + Gewicht)'],
     ['N', 'Notfallereignis', 'Was? Wie? Wann? (optional Wo / Woher?)'],
-    ['N', 'Notfallpriorität', 'cABCDE mit pathologischen Befunden und Vitalparametern'],
+    ['N', 'Notfallpriorität', '<c>ABCDE mit pathologischen Befunden und Vitalparametern'],
     ['H', 'Handlung', 'Maßnahme, Dosis / Umfang / Zeit, Wirkung, bewusst Unterlassenes'],
     ['A', 'Anamnese', 'Allergien, Medikation, Vorerkrankungen, Infektionen, Soziales, Besonderheiten'],
     ['F', 'Fazit', 'Aufnehmendes Team wiederholt; Fehler sofort korrigieren'],
@@ -239,6 +239,6 @@ window.ET_LERN.karten.push(
   ['tf2-anam', 'SAMPLER?', ['Symptome / Schmerzen', 'Allergien', 'Medikamente', 'Patientengeschichte', 'Letzte … (Mahlzeit, Stuhlgang, KH, Regel)', 'Ereignis', 'Risikofaktoren'], 'SAA'],
   ['tf2-anam', 'OPQRST?', ['Onset (Beginn)', 'Provocation / Palliation', 'Quality', 'Radiation (Ort, Ausstrahlung)', 'Severity (NRS 0–10)', 'Time (Verlauf)'], 'SAA'],
   ['tf2-anam', 'Patientenanmeldung – Buchstaben?', ['Z: Zeiten', 'O: Opening', 'A: Airway', 'B: Breathing', 'C: Circulation', 'D: Disability', 'E: Extras'], 'SAA'],
-  ['tf2-anam', 'SINNHAFT?', ['Start (Ruhe!)', 'Identifikation', 'Notfallereignis (Was? Wie? Wann?)', 'Notfallpriorität (cABCDE)', 'Handlung', 'Anamnese', 'Fazit (Team wiederholt)', 'Teamfragen'], 'SAA'],
+  ['tf2-anam', 'SINNHAFT?', ['Start (Ruhe!)', 'Identifikation', 'Notfallereignis (Was? Wie? Wann?)', 'Notfallpriorität (<c>ABCDE)', 'Handlung', 'Anamnese', 'Fazit (Team wiederholt)', 'Teamfragen'], 'SAA'],
   ['tf2-anam', 'SINNHAFT: Was gehört zur „Handlung“?', ['Maßnahme', 'Dosis / Umfang / Zeitpunkt', 'Wirkung', 'bewusst unterlassene Handlungen'], 'SAA']
 );

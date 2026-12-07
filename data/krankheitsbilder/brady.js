@@ -47,7 +47,7 @@ window.ET_KB.push({
       '**Externes Pacing** bei Instabilität + **anhaltender Bewusstseinsstörung**: Elektroden anterior-posterior (oder rechts-pektoral-apikal), **Demand**, **70/min**, Start **25 mA**, **+10 mA** bis Capture + tastbarer Puls, dann **+15 mA**.',
       'Pacing-KI: technisch unmöglich, absolute Intoleranz, **wacher, stabiler** Patient.',
       'Unter Pacing Schmerztherapie (BPR Schmerzen, analog ACS): **Morphin 2 mg** alle 3–4 min, max. 10 mg ab NRS ≥ 6.',
-      'Re-Evaluation: bei jedem Capture **Puls tasten** (PEA?), cABCDE, HF, NIBP, SpO₂, AF, GCS, NRS.'
+      'Re-Evaluation: bei jedem Capture **Puls tasten** (PEA?), <c>ABCDE, HF, NIBP, SpO₂, AF, GCS, NRS.'
     ],
     redflags: [
       '**Capture ≠ Auswurf**: Spike + QRS beweisen keine Zirkulation → Puls tasten; Monitor zählt Spikes oft als HF.',
@@ -74,7 +74,7 @@ window.ET_KB.push({
     { h: '2. Anamnese & Schemata', t: [
       '**SAMPLER & OPQRST:** S: Schwindel, Schwarzwerden vor den Augen, Synkope (mit / ohne Prodromi), Dyspnoe, Thoraxdruck, Schwäche. A: Medikamentenallergien (Atropin, Analgetika). M: Negativ chronotrope / dromotrope Medikation (Betablocker, Verapamil, Digitalis, Amiodaron) sowie kaliumsteigernde Medikamente oder Opioide. P: KHK, Z. n. Infarkt, Herzinsuffizienz, Niereninsuffizienz / Dialyse (Hyperkaliämie), Hypothyreose, Schrittmacher / ICD, Engwinkelglaukom. L: Letzte Mahlzeit / Medikamenteneinnahme (Doppel-Einnahme?), Anurie. E: Auslöser (Ruhe, Belastung, plötzlicher Kollaps ohne Aura, Kälte, Trauma). R: Kardiovaskuläre Risikofaktoren. Bei Thoraxschmerz / Dyspnoe zusätzlich OPQRST.',
       '**Schemata & Grenzwerte (SAA/BPR 2025):**',
-      '• **cABCDE-Instabilitäten:** C: HF < 40/min, RRsyst < 80 (bzw. < 90) mmHg, schwache / fehlende Pulse, Rekap > 2 s, kaltschweißige Haut. D: Vigilanzminderung, Synkope.',
+      '• **<c>ABCDE-Instabilitäten:** C: HF < 40/min, RRsyst < 80 (bzw. < 90) mmHg, schwache / fehlende Pulse, Rekap > 2 s, kaltschweißige Haut. D: Vigilanzminderung, Synkope.',
       '• **Instabilitätskriterien (BPR):** HF < 40/min und / oder Schock, Bewusstseinsstörung, Synkope, Myokardischämie, schwere Herzinsuffizienz (Lungenödem / Halsvenenstauung).',
       '• **Asystolie-Risikozeichen:** Kürzliche Asystolie | AV-Block II° Typ 2 (Mobitz) | AV-Block III° mit breitem QRS-Komplex | Ventrikuläre Pausen > 3 Sekunden.',
       '• **EVA-Akronym & CHESS:** EVA: EKG, Vormedikation, Anamnese (V. a. Hyperkaliämie). CHESS: High-Risk-Synkope bei Herzkrankheit, niedrigem Hb, EKG-Anomalie, Dyspnoe, RRsyst < 90 mmHg.'
@@ -101,7 +101,7 @@ window.ET_KB.push({
       '• **Atropin:** instabile Bradykardie · Überempfindlichkeit; Engwinkelglaukom; < 18 J. · 0,5 mg i.v.; Repetition alle 3–5 min bis max. 3 mg bei Teilwirkung; bei Wirkungslosigkeit sofort Epinephrin · Tachykardie, Arrhythmie, Mydriasis, Glaukomanfall, Unruhe.',
       '• **Epinephrin:** instabile Bradykardie (Atropin wirkungslos / Asystoliegefahr) · entfällt bei vitaler Gefährdung; keine Altersgrenze · 1 mg in 100 ml NaCl 0,9 % (10 µg/ml): 0,5 ml (5 µg)/min i.v. bis HF-Anstieg; oder Perfusor 30 ml/h (= 5 µg/min) · Tachyarrhythmien, Angina pectoris, Hypertonie, Akren-Nekrosen.',
       '• **Morphin (bei Pacing):** starke Schmerzen (NRS ≥ 6) unter Pacing · Überempfindlichkeit; Sopor / Koma; Atemdepression; < 21 kgKG · 2 mg langsam fraktioniert i.v. alle 3–4 min; Maximaldosis 10 mg · Atemdepression, RR-Abfall, Bradykardie, Übelkeit, Miosis.',
-      '**Re-Evaluation:** Zwingende zeitgleiche manuelle Pulskontrolle bei jedem Pacing-Capture (Ausschluss einer PEA!). Engmaschige Kontrolle von cABCDE, HF, NIBP, SpO₂, AF, GCS und Schmerzniveau.',
+      '**Re-Evaluation:** Zwingende zeitgleiche manuelle Pulskontrolle bei jedem Pacing-Capture (Ausschluss einer PEA!). Engmaschige Kontrolle von <c>ABCDE, HF, NIBP, SpO₂, AF, GCS und Schmerzniveau.',
       '(Im PDF: Abbildung – strukturierter Behandlungsalgorithmus Instabile Bradykardie nach SAA/BPR 2025.)'
     ] },
     { h: '6. Besondere Patientengruppen, NA-Nachforderung & Red Flags', t: [
@@ -123,7 +123,7 @@ window.ET_KB.push({
       '• **B:** KHK, Bisoprolol; vor 20 min plötzlich ohne Prodromi synkopiert.',
       '• **A:** Initial HF 28/min, RR 65/40 mmHg, GCS 9; 0,5 mg Atropin i.v. wirkungslos; unter externem Pacing (Demand, 70/min, Capture 65 mA + 15 mA = 80 mA) stabiler Radialispuls, RR 110/70 mmHg, GCS 14.',
       '• **R:** Sofortige Übernahme in Schockraum / Kardiologie zur transvenösen Schrittmacherversorgung.',
-      '**Quellen des Kompendiums:** SAA/BPR 2025 (BPR Instabile Bradykardie S. 137–138, BPR Basismaßnahmen / cABCDE / Instabilitäten S. 73–76, BPR Schmerzen S. 104–105, BPR Reanimation Kinder PLS S. 87–88, SAA Externe Schrittmacheranlage S. 35, SAA Atropin S. 45, SAA Epinephrin S. 49, SAA Morphin S. 62, SAA Sauerstoff S. 68, SAA i.v.-Zugang S. 21); Krankheitsbilder.pdf Block 3 Abschnitt 1 (S. 8); Notfallsanitäter – Retten Kap. 24.9, Kap. 26, Kap. 35; Notfallsanitäter Heute Kap. 17.4.8–17.4.9, 23.5.1, 27.2.9; Prüfungswissen Kap. 3.1.7, 10.2, 11.3.1; Prüfungstrainer Fallbeispiel 5.5.'
+      '**Quellen des Kompendiums:** SAA/BPR 2025 (BPR Instabile Bradykardie S. 137–138, BPR Basismaßnahmen / <c>ABCDE / Instabilitäten S. 73–76, BPR Schmerzen S. 104–105, BPR Reanimation Kinder PLS S. 87–88, SAA Externe Schrittmacheranlage S. 35, SAA Atropin S. 45, SAA Epinephrin S. 49, SAA Morphin S. 62, SAA Sauerstoff S. 68, SAA i.v.-Zugang S. 21); Krankheitsbilder.pdf Block 3 Abschnitt 1 (S. 8); Notfallsanitäter – Retten Kap. 24.9, Kap. 26, Kap. 35; Notfallsanitäter Heute Kap. 17.4.8–17.4.9, 23.5.1, 27.2.9; Prüfungswissen Kap. 3.1.7, 10.2, 11.3.1; Prüfungstrainer Fallbeispiel 5.5.'
     ] }
   ],
   faelle_kurz: {
@@ -145,7 +145,7 @@ window.ET_KB.push({
         'Asystoliegefahr: **kürzliche Asystolie**, **AV-Block II° Mobitz**, **AV-Block III° mit breitem QRS**, **ventrikuläre Pausen > 3 s** → Pads kleben.',
         'Monitor-EKG zeigt nur die elektrische Aktivität → **A. radialis / carotis tasten**: Pulsdefizit, **PEA**.',
         'Auch HF 45 ist therapiebedürftig, wenn ein Instabilitätskriterium vorliegt.'],
-      lang: ['**Fünf Instabilitätskriterien (BPR Instabile Bradykardie, SAA/BPR 2025):** (1) HF < 40/min und / oder Schock (RRsyst < 90 mmHg bzw. < 80 mmHg in cABCDE, blasse / kaltschweißige Haut, Rekap-Zeit > 2 s), (2) Bewusstseinsstörung (Vigilanzminderung, GCS-Abfall), (3) Synkope, (4) Myokardischämie (Angina pectoris oder Ischämiezeichen im EKG) und (5) schwere Herzinsuffizienz (manifestes Lungenödem und / oder deutliche Halsvenenstauung).',
+      lang: ['**Fünf Instabilitätskriterien (BPR Instabile Bradykardie, SAA/BPR 2025):** (1) HF < 40/min und / oder Schock (RRsyst < 90 mmHg bzw. < 80 mmHg in <c>ABCDE, blasse / kaltschweißige Haut, Rekap-Zeit > 2 s), (2) Bewusstseinsstörung (Vigilanzminderung, GCS-Abfall), (3) Synkope, (4) Myokardischämie (Angina pectoris oder Ischämiezeichen im EKG) und (5) schwere Herzinsuffizienz (manifestes Lungenödem und / oder deutliche Halsvenenstauung).',
         '**Vier Asystolie-Risikozeichen (SAA/BPR 2025):** (1) Kürzliche Asystolie, (2) AV-Block II° Typ 2 (Mobitz), (3) AV-Block III° mit breitem QRS-Komplex und (4) ventrikuläre Pausen > 3 Sekunden.',
         '**Zwingende manuelle Pulspalpation:** Das Monitor-EKG bildet ausschließlich die elektrische Erregungsausbreitung ab, beweist aber keine mechanische Auswurfleistung des Herzens. Durch Palpation der A. radialis oder A. carotis werden periphere Pulsdefizite sowie eine pulslose elektrische Aktivität (PEA) sicher aufgedeckt.',
         '**Prüfer-Fallstrick:** Alleinige Betrachtung der Herzfrequenz auf dem Monitor ohne Klinikcheck: Auch eine Bradykardie von 45/min ist therapiebedürftig, sobald eines der Instabilitätskriterien vorliegt.'] },
@@ -197,11 +197,11 @@ window.ET_KB.push({
         '**Schwangere (ab 20. SSW):** In Rückenlage komprimiert der gravide Uterus die V. cava inferior (Vena-cava-Kompressionssyndrom), was Vorlast und HZV weiter einbrechen lässt. Zwingend ist eine 15–30° Linksseitenlage (oder manuelle Uterusverlagerung) herzustellen.',
         '**Rechtliche Abgrenzung (§ 2a NotSanG / SAA/BPR 2025):** Bei akuter Lebensgefahr führt der NotSan Basismaßnahmen, 12-Kanal-EKG, O₂-Gabe, i.v.-Zugang, Atropin, Epinephrin-Titration sowie bei Bewusstlosigkeit die externe Schrittmacheranlage eigenverantwortlich durch. Eine Notarztindikation besteht dennoch zwingend bei jeder instabilen Bradykardie mit Schock, Bewusstseinsstörung, Asystoliegefahr, Ischämie oder notwendiger Analgosedierung beim wachen Pacing-Patienten.',
         '**Prüfer-Fallstrick:** Abwarten auf Pulslosigkeit bei einem hypoxisch-bradykarden Kleinkind mit HF 45/min – nach BPR PLS 2025 muss trotz tastbarem Puls sofort reanimiert werden.'] },
-    { n: 'c1', typ: 'Fallfrage', fall: 'c1', q: 'Bewerte Herrn K. nach cABCDE. Welche Instabilitätskriterien und welches Asystolie-Risikozeichen liegen vor?',
+    { n: 'c1', typ: 'Fallfrage', fall: 'c1', q: 'Bewerte Herrn K. nach <c>ABCDE. Welche Instabilitätskriterien und welches Asystolie-Risikozeichen liegen vor?',
       a: ['A frei; **B**: SpO₂ 89 %; **führendes C**: HF 32, RR 70/40, Rekap 4 s, Radialis kaum tastbar, kaltschweißig; **D**: GCS 11 nach Synkope → **kritisch / instabil**.',
         'Drei Instabilitätskriterien: **HF < 40 + Schock**, **Bewusstseinsstörung**, **Synkope**.',
         'Asystoliegefahr: **AV-Block III° mit breitem QRS** (150 ms) → **Pads prophylaktisch kleben**.'],
-      lang: ['**cABCDE-Status:** A frei; B-Problem (Hypoxämie SpO₂ 89 %); führendes kritisches C-Problem (HF 32/min, RR 70/40 mmHg, Rekap-Zeit 4 s, Radialispuls kaum tastbar, kaltschweißig); D-Problem (Vigilanzminderung GCS 11 nach vorangegangener Synkope). Herr K. ist eindeutig kritisch / instabil.',
+      lang: ['**<c>ABCDE-Status:** A frei; B-Problem (Hypoxämie SpO₂ 89 %); führendes kritisches C-Problem (HF 32/min, RR 70/40 mmHg, Rekap-Zeit 4 s, Radialispuls kaum tastbar, kaltschweißig); D-Problem (Vigilanzminderung GCS 11 nach vorangegangener Synkope). Herr K. ist eindeutig kritisch / instabil.',
         '**Instabilitätskriterien nach SAA/BPR 2025:** Es liegen gleich drei Kriterien vor: (1) HF < 40/min und Schock (RR 70/40 mmHg, Rekap 4 s), (2) Bewusstseinsstörung (GCS 11) und (3) stattgehabte Synkope.',
         '**Asystolie-Risikozeichen nach SAA/BPR 2025:** Es liegt ein AV-Block III° mit breitem QRS-Komplex (150 ms) vor, wodurch ein akutes Asystolierisiko besteht.',
         '**Prüfer-Fallstrick:** Übersehen des Asystolie-Risikozeichens: Bei AV-Block III° mit breitem QRS müssen die Schrittmacher-Pads bereits prophylaktisch aufgeklebt werden.'] },
@@ -258,11 +258,11 @@ window.ET_KB.push({
         '**Obligate Sicherheitsmaßnahmen:** Laufende O₂-Gabe, engmaschige Kontrolle von Atemfrequenz, SpO₂ (ggf. Kapnometrie) und Blutdruck (Atemdepression und Vasodilatation / Hypotonie möglich), Beatmungsbeutel und Absaugbereitschaft griffbereit sowie BtM-Dokumentation.',
         '**Prüfer-Fallstrick:** Esketamin wäre bei einem Patienten mit Z. n. Myokardinfarkt und potenzieller myokardialer Ischämie durch den Sympathikusanstieg (erhöhter myokardialer O₂-Bedarf) nach SAA Esketamin 2025 kontraindiziert [SAA Esketamin: KI „ACS, Myokardinfarkt, Herzinsuffizienz mit kardialer Dekompensation“].'] },
     { n: 'c8', typ: 'Fallfrage', fall: 'c5', q: 'Was re-evaluierst du während des Pacings, und wie schließt du trotz Spike und QRS auf dem Monitor eine PEA aus?',
-      a: ['cABCDE: NIBP, SpO₂, AF, GCS, NRS; **Elektrodenhaftung** und Pacing-Schwelle.',
+      a: ['<c>ABCDE: NIBP, SpO₂, AF, GCS, NRS; **Elektrodenhaftung** und Pacing-Schwelle.',
         'Spike + breiter QRS = nur **elektrisches** Capture.',
         'Bei jedem Capture **Puls an A. radialis / carotis tasten** und mit der eingestellten Frequenz (70/min) abgleichen; dazu NIBP- und SpO₂-Kurve.',
         'Monitor-HF nicht trauen – Spikes werden oft mitgezählt.'],
-      lang: ['**Laufende Re-Evaluation:** Regelmäßige Überprüfung nach cABCDE (NIBP, SpO₂, Atemfrequenz, GCS, Schmerzscore NRS sowie Prüfung der korrekten Elektrodenhaftung und Pacing-Schwelle).',
+      lang: ['**Laufende Re-Evaluation:** Regelmäßige Überprüfung nach <c>ABCDE (NIBP, SpO₂, Atemfrequenz, GCS, Schmerzscore NRS sowie Prüfung der korrekten Elektrodenhaftung und Pacing-Schwelle).',
         '**PEA-Ausschluss:** Ein sichtbarer Schrittmacher-Spike mit folgendem breitem QRS-Komplex auf dem Monitor beweist lediglich die elektrische Erregung (elektrisches Capture), aber keine mechanische Pumpleistung. Um eine PEA sicher auszuschließen, muss bei jedem Capture zwingend zeitgleich der Puls an der A. radialis oder A. carotis manuell getastet und mit der eingestellten Schrittmacherfrequenz (70/min) abgeglichen werden (zusätzlich NIBP- und SpO₂-Kurve).',
         '**Prüfer-Fallstrick:** Verlassen auf die automatisch vom Monitor gezählte Herzfrequenz: Viele Monitore zählen die Schrittmacher-Spikes fälschlicherweise als eigene Herzaktionen.'] },
     { n: 'c9', typ: 'Fallfrage', fall: 'c5', q: 'Wann forderst du bei Herrn K. den Notarzt nach, welche Zielklinik wählst du, und wie lautet die ISBAR-Übergabe?',

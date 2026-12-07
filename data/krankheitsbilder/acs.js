@@ -20,7 +20,7 @@ window.ET_KB.push({
       'SAMPLER – M: Antikoagulanzien (DOAK, VKA), Thrombozytenhemmer; **Pflichtfrage PDE-5-Hemmer** (Sildenafil / Vardenafil < 24 h, Tadalafil < 48 h) → Nitrat kontraindiziert.',
       'P: KHK, Z. n. Infarkt / PCI / Bypass, Hypertonie, Diabetes, kürzliche OP oder Blutung (KI für ASS / Heparin).',
       'OPQRST: plötzlich, oft in Ruhe; nicht atem- / lageabhängig; drückend, brennend, einschnürend; Ausstrahlung Arme, Schultern, Hals, Kiefer, Rücken, Oberbauch; NRS 6–10; > 20 min.',
-      'Schemata: cABCDE (C: Pulse, Rekap-Zeit, RR an beiden Armen, 12-Kanal-EKG); Killip I–IV (II basale RG, III Lungenödem, IV kardiogener Schock).'
+      'Schemata: <c>ABCDE (C: Pulse, Rekap-Zeit, RR an beiden Armen, 12-Kanal-EKG); Killip I–IV (II basale RG, III Lungenödem, IV kardiogener Schock).'
     ],
     symptome: [
       'Leitsymptom: retrosternaler Druck / Schmerz, Enge, Dyspnoe, vegetativ (Blässe, Kaltschweißigkeit, Übelkeit, Todesangst).',
@@ -79,7 +79,7 @@ window.ET_KB.push({
       '• **P (Patientengeschichte):** KHK, Z. n. Infarkt / PCI / CABG, Hypertonie, Diabetes mellitus, Niereninsuffizienz, kürzliche OPs / Blutungen.',
       '• **L / E / R:** Letzte Mahlzeit (Intervention / Narkose); Ereignisauslöser (Ruhe / Belastung / frühe Morgenstunden); Risikofaktoren (Nikotin, Hyperlipidämie, Adipositas, familiäre Belastung).',
       '**OPQRST-Schema:** O: Plötzlicher oder akut progredienter Beginn (oft in Ruhe). P: Meist nicht atem- / lageabhängig; keine ausreichende Besserung durch Ruhe oder Nitrospray. Q: Dumpf, drückend, brennend, einschnürend („Vernichtungsschmerz“). R: Retrosternal mit Ausstrahlung in linken Arm (auch beide Arme), Schultern, Hals, Unterkiefer, Rücken oder Epigastrium. S: Meist stark bis stärkstens (NRS 6–10). T: Anhaltend > 20 Minuten oder zunehmend.',
-      '**Relevante Schemata & Scores:** cABCDE-Schema (C-Fokus: Pulsstatus, Rekap-Zeit, NIBP an beiden Armen, 12-Kanal-EKG < 10 Min.); Killip-Klassifikation (I: keine Insuffizienz, II: basale Rasselgeräusche / 3. Herzton, III: Lungenödem, IV: kardiogener Schock); CCS-Klassifikation (I–IV; Stadium IV in Ruhe markiert den Übergang zur IAP).'
+      '**Relevante Schemata & Scores:** <c>ABCDE-Schema (C-Fokus: Pulsstatus, Rekap-Zeit, NIBP an beiden Armen, 12-Kanal-EKG < 10 Min.); Killip-Klassifikation (I: keine Insuffizienz, II: basale Rasselgeräusche / 3. Herzton, III: Lungenödem, IV: kardiogener Schock); CCS-Klassifikation (I–IV; Stadium IV in Ruhe markiert den Übergang zur IAP).'
     ] },
     { h: '3. Symptome & Diagnostik', t: [
       '• **Leitsymptome:** Länger anhaltender retrosternaler Druck- oder Vernichtungsschmerz, thorakale Enge, Dyspnoe sowie vegetative Alarmreaktion (fahle Blässe, kalter Schweiß, Todesangst).',
@@ -112,7 +112,7 @@ window.ET_KB.push({
     ] },
     { h: '6. Besondere Patientengruppen, NA-Nachforderung & Red Flags', t: [
       '• **Besondere Patientengruppen:** Frauen, Diabetiker, geriatrische Patienten, Patienten mit Niereninsuffizienz oder Demenz zeigen oft stumme / atypische Verläufe ohne Brustschmerz (diabetische Neuropathie); Warnzeichen sind Dyspnoe, Übelkeit, epigastrischer Schmerz, Delir oder Synkope. Bei vorbestehender Antikoagulation (DOAK / VKA) gilt beim ACS die Ausnahme, dass Heparin (5.000 I.E. i.v.) dennoch gegeben wird. Bei Kindern gelten strikte Alters- / Gewichtsgrenzen (ASS / Metoprolol < 18 J., Nitrat < 12 J., Morphin < 21 kgKG kontraindiziert); bei Schwangeren ist ASS im 3. Trimenon absolut kontraindiziert.',
-      '• **NA-Nachforderung & Recht (§ 2a NotSanG):** Notarztindikation zwingend bei jedem STEMI / OMI, hämodynamischer Instabilität (RRsyst < 90 mmHg, kardiogener Schock), malignen Arrhythmien, schwerer respiratorischer Insuffizienz oder therapierefraktären Schmerzen. Bis zum Eintreffen führt der NotSan cABCDE, 12-Kanal-EKG inkl. Telemetrie, Basismaßnahmen, O₂-Gabe, i.v.-Zugang sowie die Gabe von ASS, Heparin und Morphin (BtMG § 13 Abs. 1b) eigenverantwortlich durch.',
+      '• **NA-Nachforderung & Recht (§ 2a NotSanG):** Notarztindikation zwingend bei jedem STEMI / OMI, hämodynamischer Instabilität (RRsyst < 90 mmHg, kardiogener Schock), malignen Arrhythmien, schwerer respiratorischer Insuffizienz oder therapierefraktären Schmerzen. Bis zum Eintreffen führt der NotSan <c>ABCDE, 12-Kanal-EKG inkl. Telemetrie, Basismaßnahmen, O₂-Gabe, i.v.-Zugang sowie die Gabe von ASS, Heparin und Morphin (BtMG § 13 Abs. 1b) eigenverantwortlich durch.',
       '**Red Flags & Prüfungsfallstricke:**',
       '• **Die Aortendissektion-Falle:** Eine Typ-A-Dissektion kann das rechte Koronarostium verlegen und im EKG einen inferioren STEMI vortäuschen. Vor jeder Gabe von ASS / Heparin zwingend Blutdruck an beiden Armen vergleichen!',
       '• **Die Rechtsherzinfarkt-Falle:** Bei inferiorem STEMI (II, III, aVF) mit RV-Beteiligung führt unbedachte Nitratgabe zum massiven Vorlastabfall und kardiogenen Schock. Vor Nitratgabe zwingend V2R–V4R ableiten!',

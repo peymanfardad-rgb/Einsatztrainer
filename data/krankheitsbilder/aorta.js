@@ -71,7 +71,7 @@ window.ET_KB.push({
       '• **M (Medikation):** Antihypertensiva (oft abgesetzt!), Antikoagulanzien und Thrombozytenaggregationshemmer.',
       '• **P / L / E / R:** Hypertonie, bekanntes Aneurysma, Marfan-Syndrom, Klappenfehler, Vor-OPs / Herzkatheter, Familienanamnese; letzte Mahlzeit (Notfall-OP); Beginn aus Ruhe / Blutdruckspitze; Alter 50–70 J. (BAA > 65 J.), männlich, Nikotin.',
       '**OPQRST-Schema:** O: Abrupt innerhalb von Sekunden. P: Atem- und lageunabhängig, keine Besserung durch Ruhe oder Nitrospray. Q: Reißend, schneidend, messerstichartig. R: Retrosternal oder zwischen den Schulterblättern (Typ A / B) bzw. Bauch / Flanke / LWS (BAA) mit typischem Wandern des Schmerzes. S: Maximal (NRS 8–10). T: Sofortige Maximalintensität ab Beginn.',
-      '**„Thoraxschmerz plus 1“-Regel & cABCDE (BPR 2025):** Hochrisiko-Schmerz (Brust / Rücken / Bauch, abrupt, reißend) + mind. 1 Hochrisikobefund: (1) Pulsdefizit / Pulsdifferenz (stärkerer Hinweis als RR-Differenz!), (2) RR-Differenz > 20 mmHg an den Armen, (3) akute neurologische Symptomatik oder (4) Hypotension / Schock.'
+      '**„Thoraxschmerz plus 1“-Regel & <c>ABCDE (BPR 2025):** Hochrisiko-Schmerz (Brust / Rücken / Bauch, abrupt, reißend) + mind. 1 Hochrisikobefund: (1) Pulsdefizit / Pulsdifferenz (stärkerer Hinweis als RR-Differenz!), (2) RR-Differenz > 20 mmHg an den Armen, (3) akute neurologische Symptomatik oder (4) Hypotension / Schock.'
     ] },
     { h: '3. Symptome & Diagnostik', t: [
       '• **Leitsymptome:** Plötzlicher Zerreißungs- / Vernichtungsschmerz, Schmerzwanderung, Blutdruck- oder Pulsdifferenzen; initial oft Hypertonie (v. a. Typ B) oder rascher Schock (Ruptur / Perikardtamponade); neurologische Ausfälle (15–40 %) und kalte Extremitäten.',
@@ -98,7 +98,7 @@ window.ET_KB.push({
     ] },
     { h: '6. Besondere Patientengruppen, NA-Nachforderung & Red Flags', t: [
       '• **Besondere Patientengruppen:** Patienten mit Marfan-Syndrom erleiden Dissektionen oft schon im jungen Erwachsenenalter. Bei Schwangeren ist Urapidil laut SAA 2025 absolut kontraindiziert. Urapidil gilt erst ab 12 Jahren, Opioide ab 21 kgKG.',
-      '• **NA-Nachforderung & Recht (§ 2a NotSanG):** Zwingende Notarztindikation bei jedem V. a. AAS (höchste Letalität, Schockraum / OP), Transport darf jedoch nicht durch Abwarten verzögert werden (Rendezvous). Eigenverantwortlich: cABCDE, RR beidseits, Pulsstatus, 12-Kanal-EKG, i.v.-Zugang, Analgesie sowie Urapidil ab RRsyst > 140 mmHg.',
+      '• **NA-Nachforderung & Recht (§ 2a NotSanG):** Zwingende Notarztindikation bei jedem V. a. AAS (höchste Letalität, Schockraum / OP), Transport darf jedoch nicht durch Abwarten verzögert werden (Rendezvous). Eigenverantwortlich: <c>ABCDE, RR beidseits, Pulsstatus, 12-Kanal-EKG, i.v.-Zugang, Analgesie sowie Urapidil ab RRsyst > 140 mmHg.',
       '**Red Flags & Prüfungsfallstricke:**',
       '• **Die ASS / Heparin-Falle:** Verlegt eine Typ-A-Dissektion das RCA-Ostium, zeigt das EKG einen Hinterwand-STEMI (II, III, aVF). Eine Gabe von ASS oder Heparin führt zum inneren Verbluten! Vor jeder ACS-Medikation zwingend RR beidseits & Pulsstatus prüfen.',
       '• **Überwässerung bei Ruptur:** Zu viel VEL sprengt das abdichtende Hämatom (Dilutionskoagulopathie).',
@@ -199,10 +199,10 @@ window.ET_KB.push({
         '• **Sofortmaßnahmen:** Hochdosierte O₂-Gabe, sofortige Notarztintervention (bzw. unmittelbare Schockraumalarmierung mit Thoraxchirurgie / Perikardiozentese-Bereitschaft) und Aufrechterhaltung der Reanimationsbereitschaft.'] },
     { n: 'c5', typ: 'Fallfrage', fall: 'c1', q: 'Welche Taktik und welches Ziel wählst du für Herrn M., was durftest du nach § 2a NotSanG selbst tun, und wie lautet die ISBAR-Voranmeldung (vor der Dekompensation)?',
       a: ['**Load-go-and-treat**; Ziel: Maximalversorger mit 24/7-**Herz-Thorax-Chirurgie**, Notfall-CT-Angiographie, Schockraum.',
-        '§ 2a NotSanG: cABCDE, RR beidseits und Pulsstatus, 12-Kanal-EKG, i.v.-Zugang, **Morphin** fraktioniert, **Urapidil** in 5-mg-Schritten.',
+        '§ 2a NotSanG: <c>ABCDE, RR beidseits und Pulsstatus, 12-Kanal-EKG, i.v.-Zugang, **Morphin** fraktioniert, **Urapidil** in 5-mg-Schritten.',
         'ISBAR: V.a. AAS Typ A mit RCA-Beteiligung – abrupter Schmerz vor 25 min, Ramipril abgesetzt – RR 195/105 vs. 155/85, Pulsdefizit links, ST-Hebungen; **kein ASS / Heparin** – nach Therapie RR 118/72 – Schockraum, CT-Angiographie, Herzchirurgie.'],
       lang: ['**1. Einsatztaktik & Transportziel:** Es gilt die Strategie „Load-go-and-treat“ (maximal zügiger, erschütterungsarmer Transport ohne unnötige Verzögerung vor Ort). Zielklinik ist ein Maximalversorger mit 24/7-Herz-Thorax-Chirurgie, Notfall-CT-Angiographie und direkter Schockraumbereitschaft.',
-        '**2. Eigenverantwortliche Maßnahmen (§ 2a NotSanG / SAA/BPR 2025):** Bis zum Eintreffen des Notarztes (Rendezvous) durfte der Notfallsanitäter cABCDE-Assessment, beidseitige Blutdruck- und Pulsstatus-Erhebung, 12-Kanal-EKG, peripheren i.v.-Zugang, fraktionierte Morphin-Gabe (BtMG § 13 Abs. 1b) sowie die kontrollierte Urapidil-Titration (5 mg-Schritte) zur Abwendung einer lebensbedrohlichen Aortenruptur eigenverantwortlich durchführen.',
+        '**2. Eigenverantwortliche Maßnahmen (§ 2a NotSanG / SAA/BPR 2025):** Bis zum Eintreffen des Notarztes (Rendezvous) durfte der Notfallsanitäter <c>ABCDE-Assessment, beidseitige Blutdruck- und Pulsstatus-Erhebung, 12-Kanal-EKG, peripheren i.v.-Zugang, fraktionierte Morphin-Gabe (BtMG § 13 Abs. 1b) sowie die kontrollierte Urapidil-Titration (5 mg-Schritte) zur Abwendung einer lebensbedrohlichen Aortenruptur eigenverantwortlich durchführen.',
         '**3. Muster-Übergabe nach ISBAR:**',
         '• **I:** NotSan [Name], RTW [Funkrufname], Voranmeldung Herr M., 63 Jahre.',
         '• **S:** Dringender Verdacht auf akutes Aortensyndrom (Stanford Typ A) mit sekundärer RCA-Beteiligung.',

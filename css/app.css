@@ -1040,3 +1040,8 @@ details.ind .drug{background:var(--surface-2);box-shadow:none}
 /* 14-Tage-Leiste darf schrumpfen (sonst 4 px breiter als das Handy) */
 .gdays{grid-template-columns:repeat(14,minmax(0,1fr))}
 .folders{grid-template-columns:minmax(0,1fr)}
+
+/* KI zuerst 1.99.11 (Impeccable Kritik 2, F2) */
+.kijump{display:block;width:100%;text-align:left;margin:8px 0;padding:8px 12px;min-height:44px;border:1px solid var(--bad);border-radius:10px;background:var(--bad-soft);color:var(--bad);font:inherit;font-weight:700;cursor:pointer}
+.df-ki{scroll-margin-top:140px}
+.df-ki:focus{outline:2px solid var(--bad);outline-offset:4px}

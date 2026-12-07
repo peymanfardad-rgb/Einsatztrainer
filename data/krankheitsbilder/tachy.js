@@ -72,7 +72,7 @@ window.ET_KB.push({
     ] },
     { h: '2. Anamnese (SAMPLER / OPQRST) & relevante Schemata', t: [
       '**SAMPLER & OPQRST:** Symptome (plötzlicher Beginn / On-Off-Phänomen, Palpitationen, Schwindel, Synkope, Dyspnoe, Thoraxschmerz via OPQRST); Allergien (insbesondere Jod-Allergie bei Amiodaron); Medikamente (Antiarrhythmika, Betablocker, Kalziumantagonisten, Digitalis, Schilddrüsenhormone, QT-verlängernde Psychopharmaka / Makrolide, Stimulanzien); Patientengeschichte (KHK, Myokardinfarkt, Herzinsuffizienz, WPW- / Long-QT-Syndrom, Dialyse, Schrittmacher / ICD); Letzte Mahlzeit (Nüchternheit für notärztliche Kurznarkose, Flüssigkeitsverluste); Ereignis (Belastung, Stress, Fieber, Stromunfall); Risikofaktoren (kardiovaskulär, plötzlicher Herztod in der Familie).',
-      '**Schemata & Instabilitätskriterien (BPR Instabile Tachykardie 2025):** Beurteilung im cABCDE-Schema mit Fokus auf die 5 Instabilitätszeichen: (1) Schock (RRsyst < 90 mmHg, kaltschweißig, Rekap > 2 s), (2) Bewusstseinsstörung, (3) Synkope, (4) Myokardischämie (Angina pectoris, ST-Veränderungen) und (5) schwere Herzinsuffizienz (manifestes Lungenödem und / oder deutliche Halsvenenstauung). EKG-Strukturierung nach der 7-Schritt-Methode (Frequenz, QRS-Breite, Regelmäßigkeit, P-Welle, PQ, ST-Strecke).'
+      '**Schemata & Instabilitätskriterien (BPR Instabile Tachykardie 2025):** Beurteilung im <c>ABCDE-Schema mit Fokus auf die 5 Instabilitätszeichen: (1) Schock (RRsyst < 90 mmHg, kaltschweißig, Rekap > 2 s), (2) Bewusstseinsstörung, (3) Synkope, (4) Myokardischämie (Angina pectoris, ST-Veränderungen) und (5) schwere Herzinsuffizienz (manifestes Lungenödem und / oder deutliche Halsvenenstauung). EKG-Strukturierung nach der 7-Schritt-Methode (Frequenz, QRS-Breite, Regelmäßigkeit, P-Welle, PQ, ST-Strecke).'
     ] },
     { h: '3. Symptome & klinische / apparative Diagnostik', t: [
       '**Klinik:** Bei stabiler Tachykardie stehen Palpitationen, Unruhe und Angst bei warmer Haut und Normotension im Vordergrund. Bei instabiler Tachykardie zeigen sich ein schwacher / fehlender Radialispuls (peripheres Pulsdefizit), Hypotonie, blasse kaltschweißige Haut, Rekap-Zeit > 2 s, gestaute Halsvenen, feuchte Rasselgeräusche, Angina pectoris sowie Schwindel, Synkope (MAS-Anfall) oder Bewusstlosigkeit.',
@@ -183,11 +183,11 @@ window.ET_KB.push({
         '**(c) Schrittmacher / ICD-Träger:** Mindestens 10 cm Sicherheitsabstand der Defi-Pads zum Aggregat einhalten, bevorzugt anterior-posteriore Position wählen; klinische Aggregatkontrolle veranlassen.',
         '**Recht (§ 2a NotSanG):** Eigenverantwortliche Kardioversion (150 J SYNC) ist ausschließlich bei Instabilität UND Bewusstlosigkeit gedeckt.',
         '**Prüfer-Fallstrick:** Bei Schwangeren ab 20. SSW in Rückenlage droht durch Vena-cava-Kompression der zusätzliche Vorlastverlust!'] },
-    { n: 'c1', typ: 'Fallfrage', fall: 'c1', q: 'Bewerte Herrn M. nach cABCDE. Welche Instabilitätskriterien sind bei Eintreffen erfüllt?',
+    { n: 'c1', typ: 'Fallfrage', fall: 'c1', q: 'Bewerte Herrn M. nach <c>ABCDE. Welche Instabilitätskriterien sind bei Eintreffen erfüllt?',
       a: ['c: keine Blutung; A frei; **B**: AF 24, SpO₂ 91 %, Lunge frei; **C (führend)**: HF 190, RR 78/45, schwacher Radialis, Rekap 3,5 s, kaltschweißig; **D**: GCS 13; E: normotherm, kein SM.',
         'Erfüllt: **Schock**, **Bewusstseinsstörung** (GCS 13), **Myokardischämie** (Brustdruck NRS 7 bei KHK).',
         'Schon **ein** Kriterium macht den Patienten instabil – hier sind es drei.'],
-      lang: ['**cABCDE:** c: Keine kritische äußere Blutung. A: Frei. B: Tachypnoe (AF 24/min), beginnende Hypoxie (SpO₂ 91 %), Lunge auskultatorisch frei (noch kein Lungenödem). C (führendes Problem): Kritische Kreislaufinstabilität mit HF 190/min, RR 78/45 mmHg, schwachem Radialispuls, Rekap-Zeit 3,5 s und Kaltschweißigkeit. D: Vigilanzminderung (GCS 13). E: Normotherm (36,6 °C), kein Schrittmacher.',
+      lang: ['**<c>ABCDE:** c: Keine kritische äußere Blutung. A: Frei. B: Tachypnoe (AF 24/min), beginnende Hypoxie (SpO₂ 91 %), Lunge auskultatorisch frei (noch kein Lungenödem). C (führendes Problem): Kritische Kreislaufinstabilität mit HF 190/min, RR 78/45 mmHg, schwachem Radialispuls, Rekap-Zeit 3,5 s und Kaltschweißigkeit. D: Vigilanzminderung (GCS 13). E: Normotherm (36,6 °C), kein Schrittmacher.',
         '**Erfüllte Instabilitätskriterien (BPR 2025):** (1) Schock (RR < 90 mmHg, Rekap > 2 s, kaltschweißig), (2) Bewusstseinsstörung (GCS 13) und (3) Myokardischämie (Thoraxdruck NRS 7 bei bekannter KHK).',
         '**Prüfer-Fallstrick:** Bereits ein einziges Instabilitätskriterium definiert den kritischen Zustand – hier liegen drei gleichzeitig vor!'] },
     { n: 'c2', typ: 'Fallfrage', fall: 'c1', q: 'Welche SAMPLER- / OPQRST-Angaben sind bei Herrn M. für die Therapie wichtig, und welche Zusatzfragen (Nüchternheit, Aggregate) sind entscheidend?',
@@ -252,7 +252,7 @@ window.ET_KB.push({
         'D / E: Normoglykämie, Temperatur messen.'],
       lang: ['**Musterlösung:** Unmittelbar nach Erreichen des ROSC gemäß BPR Postreanimationstherapie (Post-ROSC) 2025:',
         '1. Manuelle Pulskontrolle (< 10 s) zur Bestätigung des mechanischen Auswurfs.',
-        '2. cABCDE-Re-Evaluation: Atemweg / Beatmung kontrollieren (Kapnographie-Kurve, Normoventilation, Ziel-SpO₂ 94–98 % zur Vermeidung von Hyperoxie), Blutdruckkontrolle (Ziel RRsyst ≥ 100 mmHg) [BPR Post-ROSC: RRsys > 100 mmHg, etCO₂ 35–45 mmHg].',
+        '2. <c>ABCDE-Re-Evaluation: Atemweg / Beatmung kontrollieren (Kapnographie-Kurve, Normoventilation, Ziel-SpO₂ 94–98 % zur Vermeidung von Hyperoxie), Blutdruckkontrolle (Ziel RRsyst ≥ 100 mmHg) [BPR Post-ROSC: RRsys > 100 mmHg, etCO₂ 35–45 mmHg].',
         '3. 12-Kanal-EKG sofort ableiten: Suche nach ST-Streckenhebungen (STEMI als Ursache der VT!) sowie Beurteilung von QRS / QT-Zeit; telemetrische Übermittlung ans Zielkrankenhaus.',
         '**Prüfer-Fallstrick:** Nach ROSC droht bei Hyperoxie (SpO₂ 100 %) und Hyperventilation ein sekundärer Reperfusionsschaden!'] },
     { n: 'c9', typ: 'Fallfrage', fall: 'c6', q: 'Beurteile Taktik, Notarztindikation und Zielklinik für Herrn M. und formuliere die ISBAR-Übergabe.',
