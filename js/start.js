@@ -61,14 +61,22 @@ window.ET = window.ET || {};
     // laufender Fall (gespeichert, js/faelle.js) → „Fall fortsetzen“ zuerst; sonst „Letzter Fall“ (nochmal spielen)
     const sv = ET.savedCase && ET.savedCase();
     const resume = sv ? `<a class="btn primary big" href="${sv.href}" id="resumeCase" title="Dort weitermachen, wo du aufgehört hast">▶ Fall fortsetzen: ${esc(sv.title)} · Minute ${sv.t}</a>` : '';
+    // Erster Besuch (Impeccable F18 / Onboarding): ein Weg zum ersten Fall statt leerer Zähler; weg nach dem ersten Fall oder „Später“
+    const firstCase = CASES.filter(c => !c.kits || !c.kits.length).sort((a, b) => a.level - b.level)[0] || CASES[0];
+    const welcome = !P.runs.length && !P.welcomeDone && !sv && firstCase;
     app().innerHTML = `<div class="pagehead"><h1>Heute</h1></div>
-    <div class="row qact">${resume}<a class="btn ${sv ? '' : 'primary '}big" href="#/fall/zufall" id="heroDice" title="Zufälliger Fall ohne Titel und Diagnose – wie eine echte Alarmierung">🎲 Zufallsfall</a>${!sv && lastCase ? `<a class="btn big" href="#/fall/${lastCase.id}" id="lastCase" title="Den zuletzt gespielten Fall noch einmal spielen">↺ Letzter Fall: ${esc(lastCase.title)}</a>` : ''}</div>
+    ${welcome ? `<section class="panel welcome" id="welcome"><h2>Willkommen im EinsatzTrainer</h2>
+      <p>Du übst echte Einsätze nach SAA/BPR 2025: Alarmierung lesen, einschätzen, handeln, übergeben. Ein Fall dauert 5–10 Minuten, danach siehst du deine Bewertung.</p>
+      <div class="row"><a class="btn primary" href="#/fall/${firstCase.id}" id="welcomeGo">▶ Ersten Fall spielen</a><button type="button" class="btn ghost sm" id="welcomeOk">Später</button></div>
+      <p class="note">Fehler landen automatisch in der Wissenslücke. Nachschlagen im Dienst: Tab Einsatz.</p></section>` : ''}
+    <div class="row qact">${resume}<a class="btn ${sv || welcome ? '' : 'primary '}big" href="#/fall/zufall" id="heroDice" title="Zufälliger Fall ohne Titel und Diagnose – wie eine echte Alarmierung">🎲 Zufallsfall</a>${!sv && lastCase ? `<a class="btn big" href="#/fall/${lastCase.id}" id="lastCase" title="Den zuletzt gespielten Fall noch einmal spielen">↺ Letzter Fall: ${esc(lastCase.title)}</a>` : ''}</div>
     ${P.fsrsNotice ? `<section class="panel backupbar" id="fsrsNote"><span>🃏 <b>Karteikarten neu: Planung wie bei Anki (FSRS).</b> Nach „Antwort zeigen“ bewertest du mit Nochmal / Schwer / Gut / Einfach. Der alte Kartenstand wurde gesichert (Profil → Einstellungen), die Karten beginnen neu – dein Level bleibt.</span>
       <span class="row"><a class="btn primary sm" href="#/karten">Karten ansehen</a><button class="btn ghost sm" id="fsrsOk">OK</button></span></section>` : ''}
     ${todayHTML()}
     ${reviewHTML()}
 `;
     if ($('#heroDice')) $('#heroDice').onclick = () => { if (ET.fcNewBlind) ET.fcNewBlind(); };   // immer ein neuer Zufallsfall
+    if ($('#welcomeOk')) $('#welcomeOk').onclick = () => { P.welcomeDone = 1; ET.save(); render(); };
     if ($('#fsrsOk')) $('#fsrsOk').onclick = () => { delete P.fsrsNotice; ET.save(); render(); };
   });
 

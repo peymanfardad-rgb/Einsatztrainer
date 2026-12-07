@@ -1004,3 +1004,9 @@ body.lookup .gchip{display:none}
 .inds{gap:0;margin-top:8px}
 details.ind{border:0;border-top:1px solid var(--line);border-radius:0;background:transparent;padding:10px 2px}
 details.ind .drug{background:var(--surface-2);box-shadow:none}
+
+/* Erster Besuch 1.99.6 (Impeccable Onboarding) */
+.welcome{border-color:var(--accent)}
+.welcome h2{font-size:1.2rem;margin-bottom:6px}
+.welcome p{margin:0 0 10px}
+.welcome .note{margin:10px 0 0}
