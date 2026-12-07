@@ -362,8 +362,6 @@ body.playing .exambar{bottom:calc(16px + env(safe-area-inset-bottom))}
 .llinks{flex-wrap:wrap;overflow:visible;margin-bottom:0}
 .llinks .chip{text-decoration:none;display:inline-flex;align-items:center}
 .lkurz p{margin:0;font-size:1.02rem}
-.lmerke{border-left:4px solid var(--good)}
-.lfallen{border-left:4px solid var(--bad)}
 .lab .tblwrap{margin-top:8px}
 /* Fälle-Tab: Ordner */
 .folders{display:grid;gap:10px;margin-bottom:16px}
@@ -1019,3 +1017,11 @@ details.ind .drug{background:var(--surface-2);box-shadow:none}
 }
 @media (min-width:1000px){body.read .wrap{max-width:860px}}
 .welcome{margin-bottom:12px}
+
+/* Merke / Prüfungsfallen / Kombinationen 1.99.8 (Impeccable F23, Wahl des Nutzers: getönte Box statt Seitenbalken) */
+.panel.lmerke{border:1px solid var(--good);background:var(--good-soft)}
+.panel.lfallen{border:1px solid var(--bad);background:var(--bad-soft)}
+.lmerke h2.sh{color:var(--good)} .lfallen h2.sh{color:var(--bad)}
+.lmerke h2.sh::before{content:"✓ "} .lfallen h2.sh::before{content:"⚠ "}
+.df.df-combo{border:1px solid var(--accent);border-radius:10px;background:var(--accent-soft);padding:8px 12px}
+.panel .tblwrap{border:0;border-radius:0}
