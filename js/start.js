@@ -13,7 +13,10 @@ window.ET = window.ET || {};
     if (due || q.fresh.length) recs.push({ i: '🃏', t: due ? `${due} ${due === 1 ? 'Karte' : 'Karten'} fällig${q.fresh.length ? ` · ${q.fresh.length} neu` : ''}` : `${q.fresh.length} neue Karten für heute`, d: gd ? `Davon ${gd} aus der Wissenslücke – Fehler wiederholen, solange sie frisch sind.` : 'Karten wiederholen: fällige zuerst, dann neue.', h: '#/karten/lernen' });
     const tfs = L.felder.map(f => { const m = mastery(f.id); return { f, p: m.n ? m.k / m.n : 0 }; }).sort((a, b) => a.p - b.p);
     const weak = tfs[0];
-    if (weak) recs.push({ i: '🎓', t: `Quiz: Themenfeld ${weak.f.n} – ${weak.f.name}`, d: `Dein schwächstes Themenfeld (${Math.round(weak.p * 100)} % sicher). 10 Fragen.`, h: `#/lernen/quiz/${weak.f.id}/10` });
+    // noch nichts geübt: kein „schwächstes Themenfeld (0 %)“, sondern ein Einstieg (Impeccable Kritik 2, F5)
+    const noData = tfs.every(t => !t.p);
+    if (weak) recs.push(noData ? { i: '🎓', t: `Guter Einstieg: Themenfeld ${L.felder[0].n} – ${L.felder[0].name}`, d: 'Noch nichts geübt – 10 Fragen zum Start.', h: `#/lernen/quiz/${L.felder[0].id}/10` }
+      : { i: '🎓', t: `Quiz: Themenfeld ${weak.f.n} – ${weak.f.name}`, d: `Dein schwächstes Themenfeld (${Math.round(weak.p * 100)} % sicher). 10 Fragen.`, h: `#/lernen/quiz/${weak.f.id}/10` });
     const subsOf = new Set(weak ? weak.f.subs.map(x => x[0]) : []);
     const unplayed = CASES.filter(c => P.best[c.id] == null);
     const c = unplayed.find(x => subsOf.has(caseSub(x))) || unplayed.sort((a, b) => a.level - b.level)[0]
@@ -27,15 +30,15 @@ window.ET = window.ET || {};
     if (P.runs.length >= 5 && (!lastExam || Date.now() - lastExam.at > 7 * 864e5)) recs.push({ i: '📝', t: 'Prüfungssimulation', d: lastExam ? 'Letzte Simulation ist über eine Woche her.' : 'Fall, 30 Fragen und Megacode – wie im Examen.', h: '#/pruefung' });
     return recs.slice(0, 4);
   }
-  function todayHTML() {
+  function todayHTML(first) {   // first = erster Besuch: nur eine Empfehlung (Impeccable Kritik 2, F4)
     const t0 = DAY0();
     const runs = P.runs.filter(r => r.at >= t0).length, cpr = (P.cprRuns || []).filter(r => r.at >= t0).length;
     const ans = Object.values(P.lern || {}).filter(x => x.last >= t0).length;
     // fällige Karten stehen unten in „Wiederholen“; frische Fehler aus der Wissenslücke bleiben als Empfehlung (max. 3 Karten)
     const gd = gapDue().length;
     const recs = [...(gd ? [{ i: '🧩', t: `${gd} Fehler aus der Wissenslücke`, d: 'Wiederholen, solange sie frisch sind.', h: '#/luecken/lernen' }] : []),
-      ...recommendations().filter(r => r.h !== '#/karten/lernen')].slice(0, 3);
-    return `<section class="panel today"><h2>Heute empfohlen</h2>
+      ...recommendations().filter(r => r.h !== '#/karten/lernen')].slice(0, first ? 1 : 3);
+    return `<section class="panel today"><h2>${first ? 'Danach' : 'Heute empfohlen'}</h2>
       ${runs + cpr + ans ? `<p class="note">Heute erledigt: ${runs} ${runs === 1 ? 'Einsatz' : 'Einsätze'} · ${cpr} Megacode · ${ans} Fragen / Karten</p>` : ''}
       ${recs.length ? `<div class="recs">${recs.map(r => `<a class="rec" href="${r.h}"><span class="ri">${r.i}</span><span><b>${esc(r.t)}</b><span class="why">${esc(r.d)}</span></span></a>`).join('')}</div>` : '<p class="note">Für heute ist alles erledigt.</p>'}</section>`;
   }
@@ -72,8 +75,8 @@ window.ET = window.ET || {};
     <div class="row qact">${resume}<a class="btn ${sv || welcome ? '' : 'primary '}big" href="#/fall/zufall" id="heroDice" title="Zufälliger Fall ohne Titel und Diagnose – wie eine echte Alarmierung">🎲 Zufallsfall</a>${!sv && lastCase ? `<a class="btn big" href="#/fall/${lastCase.id}" id="lastCase" title="Den zuletzt gespielten Fall noch einmal spielen">↺ Letzter Fall: ${esc(lastCase.title)}</a>` : ''}</div>
     ${P.fsrsNotice ? `<section class="panel backupbar" id="fsrsNote"><span>🃏 <b>Karteikarten neu: Planung wie bei Anki (FSRS).</b> Nach „Antwort zeigen“ bewertest du mit Nochmal / Schwer / Gut / Einfach. Der alte Kartenstand wurde gesichert (Profil → Einstellungen), die Karten beginnen neu – dein Level bleibt.</span>
       <span class="row"><a class="btn primary sm" href="#/karten">Karten ansehen</a><button class="btn ghost sm" id="fsrsOk">OK</button></span></section>` : ''}
-    <div class="homegrid">${todayHTML()}
-    ${reviewHTML()}</div>
+    ${welcome ? todayHTML(true) : `<div class="homegrid">${todayHTML()}
+    ${reviewHTML()}</div>`}
 `;
     if ($('#heroDice')) $('#heroDice').onclick = () => { if (ET.fcNewBlind) ET.fcNewBlind(); };   // immer ein neuer Zufallsfall
     if ($('#welcomeOk')) $('#welcomeOk').onclick = () => { P.welcomeDone = 1; ET.save(); render(); };
