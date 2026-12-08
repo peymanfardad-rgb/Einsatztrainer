@@ -18,7 +18,7 @@ window.ET = window.ET || {};
   const nl2br = (s) => esc(s).replace(/\n/g, '<br>');
 
   // Seiten mit Markierung: Lernseiten, Krankheitsbilder, Herangehensweise, EKG-Lexikon, Prüfungsfallen (nicht: Hubs, Karteikarten, Übersicht)
-  const ON = [/^\/lernen\/thema\/[\w-]+$/, /^\/krankheitsbilder(\/zeige\/[\w-]+)?$/, /^\/herangehensweise(\/[\w-]+)?$/, /^\/ekg\/lex$/, /^\/wissen\/pruefungsfallen$/];
+  const ON = [/^\/lernen\/thema\/[\w-]+(\/ls-[\w-]+)?$/, /^\/krankheitsbilder(\/zeige\/[\w-]+)?$/, /^\/herangehensweise(\/[\w-]+)?$/, /^\/ekg\/lex$/, /^\/wissen\/pruefungsfallen$/];
   const path = () => (location.hash || '#/').slice(1) || '/';
   const active = () => ON.some(re => re.test(path()));
   const SKIP = 'a,button,summary,input,textarea,select,label,option,svg,canvas,script,style,mark,.ueben,.ubpop,.ubsheet';

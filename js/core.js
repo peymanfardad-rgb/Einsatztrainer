@@ -78,8 +78,27 @@ window.ET = window.ET || {};
     document.body.classList.toggle('playing', /^\/fall\//.test(path));
     document.body.classList.toggle('lookup', !!t && t.id === 'einsatz');
     document.body.classList.toggle('read', /^\/(lernen\/thema|herangehensweise|krankheitsbilder|wissen\/pruefungsfallen)/.test(path));   // Lese-Seiten: Zeilenlänge ~75 Zeichen
-    document.body.classList.toggle('wide', /^\/(fall\/|reanimation\/megacode\/|pruefung)/.test(path));   // Seiten mit Spalten-Layout behalten die volle Breite (Impeccable F16)   // Nachschlagen im Dienst: ohne XP-Chip (Impeccable F11)
+    document.body.classList.toggle('wide', /^\/(fall\/|reanimation\/megacode\/|pruefung)/.test(path));   // Seiten mit Spalten-Layout behalten die volle Breite (Impeccable F16)
+    const look = lookupHref(path); if (look) noteRecent(look);
   }
+  // „Zuletzt“ im Tab Einsatz (Impeccable Kritik 2, F16): zuletzt geöffnete Medikamente, Scores, Algorithmen, invasive Maßnahmen (nur auf dem Gerät, im Backup)
+  function lookupHref(path, id) {
+    const m = /^\/(einsatz|einsatz-scores|invasiv)\/([\w-]+)/.exec(path) || /^\/(reanimation|leitsymptome)\/zeige\/([\w-]+)/.exec(path)
+      || (id && /^\/(einsatz-scores|einsatz|invasiv|reanimation|leitsymptome)(\/|$)/.exec(path));
+    if (!m) return null;
+    const kind = m[1], key = id || m[2];
+    if (!key || key === 'medikamente' || key === 'megacode') return null;
+    return kind === 'reanimation' || kind === 'leitsymptome' ? `#/${kind}/zeige/${key}` : `#/${kind}/${key}`;
+  }
+  function noteRecent(h) { P.recent = [h, ...(P.recent || []).filter(x => x !== h)].slice(0, 8); save(); }
+  // Eintrag in einer Nachschlage-Liste aufgeklappt – nur nach echter Eingabe (beim Neuzeichnen geöffnete Einträge zählen nicht)
+  let lastInput = 0;
+  ['pointerdown', 'keydown'].forEach(ev => document.addEventListener(ev, () => { lastInput = Date.now(); }, true));
+  document.addEventListener('toggle', (e) => {
+    const d = e.target;
+    if (!d.open || Date.now() - lastInput > 1500 || !d.matches || !d.matches('details.panel.drug[data-id]') || !document.body.classList.contains('lookup')) return;
+    const h = lookupHref(location.hash.slice(1), d.dataset.id); if (h) noteRecent(h);
+  }, true);
   // Hub-Seiten (Training, Wissen, Einsatz): Gruppen mit kompakten Listenzeilen statt Kachelraster
   // row: [href, icon, Titel, Untertitel, badge ('srs' | 'gap' | ''), extra Klasse ('hl' = hervorgehoben)]
   const hubRows = (rows) => `<div class="hubl">${rows.map(([h, ic, t, s, badge, cls]) => `<a class="hrow${cls ? ' ' + cls : ''}" href="${h}"><span class="ti" aria-hidden="true">${ic}</span><span class="ht"><b>${esc(t)}${badge ? `<span class="badge" data-${badge}badge hidden></span>` : ''}</b>${s ? `<span class="why">${esc(s)}</span>` : ''}</span><span class="go" aria-hidden="true">›</span></a>`).join('')}</div>`;

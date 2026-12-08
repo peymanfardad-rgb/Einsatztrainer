@@ -1062,3 +1062,9 @@ details.ind .drug{background:var(--surface-2);box-shadow:none}
 .ljtoc>summary::-webkit-details-marker{display:none}
 .ljtoc>summary::after{content:"▾";margin-left:6px;transition:transform .2s}
 .ljtoc[open]>summary::after{transform:rotate(180deg)}
+
+/* Wissen-Suche + „Zuletzt“ 1.99.14 (Impeccable Kritik 2, F6, F16) */
+.erecent{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 14px}
+.erecent .note{margin:0 4px 0 0;font-weight:700}
+.erecent .chip{white-space:normal;height:auto;min-height:36px;line-height:1.25}
+.erecent .chip{text-decoration:none;color:var(--ink)}

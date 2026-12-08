@@ -89,17 +89,55 @@ window.ET = window.ET || {};
         ['#/klinische-bilder', '🔎', 'Klinische Bilder', ET.KV ? `${ET.KV.reduce((s, it) => s + it.v.length, 0)} Vignetten: Verdachtsdiagnose erkennen` : 'Vignette → Verdachtsdiagnose']
       ])}`;
   });
+  // ---------- Suche im Tab Wissen (Impeccable Kritik 2, F6): Lernseiten (Seite + Abschnitte), Krankheitsbilder, Herangehensweise, Prüfungsfallen, eigene Begriffe ----------
+  const wFold = (t) => String(t || '').toLowerCase().replace(/ß/g, 'ss').normalize('NFD').replace(/[̀-ͯ]/g, '');
+  const wFlat = (x) => Array.isArray(x) ? x.map(wFlat).join(' ') : x && typeof x === 'object' ? Object.values(x).map(wFlat).join(' ') : String(x == null ? '' : x);
+  const wClean = (s) => String(s || '').replace(/\*\*/g, '');
+  function wissenIndex() {
+    const out = [], add = (type, icon, name, sub, href, extra) => out.push({ type, icon, name: wClean(name), sub: wClean(sub), href, n: wFold(wClean(name)), t: wFold([name, sub, extra].map(wClean).join(' ')) });
+    Object.keys(SUBS).forEach(sid => {
+      const S = SUBS[sid], t = THEMEN[sid], pg = `Themenfeld ${S.tf.n}`;
+      add('Lernseite', '🎓', S.name, pg, '#/lernen/thema/' + sid, t ? [t.kurz, (t.abschnitte || []).map(a => a.t)].join(' ') : '');
+      if (!t) return;
+      (t.abschnitte || []).forEach((a, i) => add('Abschnitt', '📄', a.t, `${S.name} · ${pg}`, `#/lernen/thema/${sid}/ls-${i}`, wFlat([a.p, a.tab])));
+      if ((t.merke || []).length) add('Merke', '✓', 'Merke: ' + S.name, pg, `#/lernen/thema/${sid}/ls-merke`, wFlat(t.merke));
+      if ((t.fallen || []).length) add('Prüfungsfallen', '⚠', 'Prüfungsfallen: ' + S.name, pg, `#/lernen/thema/${sid}/ls-fallen`, wFlat(t.fallen));
+    });
+    (ET.KB || []).forEach(k => add('Krankheitsbild', '📚', k.name, k.kurz || '', '#/krankheitsbilder/zeige/' + k.id, wFlat(k)));
+    (ET.HERAN ? ET.HERAN.topics : []).forEach(h => add('Herangehensweise', '🧭', h.t, h.kurz || '', '#/herangehensweise/' + h.id, wFlat(h.abschnitte)));
+    const fa = SCORES.find(x => x.id === 'fallen'); if (fa) add('Prüfungsfallen', '📝', fa.name, fa.kurz || '', '#/wissen/pruefungsfallen', wFlat(fa));
+    Object.values(P.notizen || {}).forEach(nz => add('Mein Begriff', '🔖', nz.t, nz.n || '', '#/wissen/begriffe', ''));
+    return out;
+  }
   route(/^\/wissen$/, () => {
     const her = ET.HERAN ? ET.HERAN.topics : [], herSeen = her.filter(t => (P.heranSeen || {})[t.id]).length, g = mastery('alle');
     app().innerHTML = `<div class="pagehead"><h1>Wissen</h1><p>Nachlesen und verstehen. Medikamente, Scores und Algorithmen stehen im Tab <a href="#/einsatz-ordner">Einsatz</a>.</p></div>
-      ${ET.hubRows([
+      <div class="esearch"><input class="search" id="wq" type="search" enterkeyhint="go" autocomplete="off" placeholder="Thema, Begriff, Krankheitsbild …" aria-label="Im Tab Wissen suchen: Lernseiten, Krankheitsbilder, Herangehensweise, Prüfungsfallen, eigene Begriffe" aria-controls="whits"></div>
+      <div id="whits" aria-live="polite"></div>
+      <div id="whub">${ET.hubRows([
         ['#/themenfelder', '🎓', 'Themenfelder', `${L.felder.length} Bereiche: Lernseiten, Quiz, Karten · ${g.n ? Math.round(g.k / g.n * 100) : 0} % sicher`, '', 'hl'],
         ['#/krankheitsbilder', '📚', 'Krankheitsbilder', ET.KB ? `${ET.KB.length} Krankheitsbilder mit Prüfungsfragen` : 'Kompendium mit Prüfungsfragen'],
         ['#/herangehensweise', '🧭', 'Herangehensweise', `Sicherheit bis Übergabe · ${herSeen}/${her.length} gelesen`],
         ['#/ekg/lex', '📈', 'EKG: Rhythmus-Lexikon', 'Alle Rhythmen mit Kriterien und Beispiel-EKG'],
         ['#/wissen/pruefungsfallen', '📝', 'Prüfungsfallen & Kollisionsregeln', 'Die häufigsten Verwechslungen im Examen'],
         ['#/wissen/begriffe', '🔖', `Meine Begriffe${ET.begriffe && ET.begriffe.count() ? ` (${ET.begriffe.count()})` : ''}`, 'Eigene Erklärungen: Wort markieren, dann „📝 Notiz“ tippen']
-      ])}`;
+      ])}</div>`;
+    const inp = $('#wq'), MAX = 12, srch = ET.einsatzSearch;
+    let IDX = null, hits = [];
+    const draw = () => {
+      const q = inp.value.trim();
+      $('#whub').hidden = !!q;
+      if (q && !IDX) IDX = wissenIndex();   // erst beim ersten Tippen aufbauen
+      hits = q && srch ? srch.searchHits(IDX, q) : [];
+      $('#whits').innerHTML = !q ? '' : hits.length
+        ? ET.hubRows(hits.slice(0, MAX).map(e => [e.href, e.icon, e.name, e.type + (e.sub ? ' · ' + e.sub : '')])) + (hits.length > MAX ? `<p class="note">${hits.length - MAX} weitere Treffer – genauer suchen.</p>` : '')
+        : `<p class="empty">Nichts gefunden zu „${esc(q)}“. Weniger Wörter versuchen. Medikamente und Scores findest du im Tab <a href="#/einsatz-ordner">Einsatz</a>.</p>`;
+    };
+    inp.oninput = draw;
+    inp.onkeydown = (e) => {
+      if (e.key === 'Enter' && hits[0]) { e.preventDefault(); location.hash = hits[0].href; }
+      else if (e.key === 'Escape') { inp.value = ''; draw(); }
+    };
   });
   // Prüfungsfallen & Kollisionsregeln (Score-Eintrag „fallen“ aus data/scores.js): Lesen zuerst, unten „Üben“
   route(/^\/wissen\/pruefungsfallen$/, () => {
@@ -165,7 +203,8 @@ window.ET = window.ET || {};
   };
   const tblHTML = (tab) => `<div class="tblwrap"><table class="stbl${tab[0].length >= 3 ? ' stack' : ''}"><thead><tr>${tab[0].map(h => `<th>${rt(h)}</th>`).join('')}</tr></thead><tbody>${tab.slice(1).map(r => `<tr>${r.map((c, i) => `<td data-l="${esc(String(tab[0][i] || '').replace(/\*\*/g, ''))}">${rt(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
 
-  route(/^\/lernen\/thema\/([\w-]+)$/, (sub) => {
+  // optional …/ls-<abschnitt>: Treffer der Wissen-Suche springt direkt zum Abschnitt
+  route(/^\/lernen\/thema\/([\w-]+)(?:\/(ls-[\w-]+))?$/, (sub, jump) => {
     const S = SUBS[sub]; if (!S) { location.hash = '#/themenfelder'; return; }
     const t = THEMEN[sub], m = mastery(sub), links = subLinks(sub);
     const i = S.tf.subs.findIndex(([id]) => id === sub), prev = S.tf.subs[i - 1], next = S.tf.subs[i + 1];
@@ -184,6 +223,8 @@ window.ET = window.ET || {};
     $('#seen').onclick = () => { if (seen(sub)) delete P.lernSeen[sub]; else P.lernSeen[sub] = Date.now(); save(); render(); };
     // Sprung-Chips (Impeccable Kritik 2, F7): Abschnitt ansteuern, ohne die Hash-Route zu ändern
     $$('.ljump [data-jump]').forEach(b => b.onclick = () => { const el = document.getElementById(b.dataset.jump); if (el) el.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); });
+    // Sprung aus der Wissen-Suche: kurz warten (Seite kann neu gezeichnet werden), nur scrollen, wenn der Abschnitt nicht schon oben ist
+    if (jump) { const h = location.hash; [30, 300].forEach(ms => setTimeout(() => { if (location.hash !== h) return; const el = document.getElementById(jump); if (!el) return; const tp = el.getBoundingClientRect().top; if (tp < 0 || tp > innerHeight * 0.4) el.scrollIntoView({ block: 'start' }); }, ms)); }
   });
 
   route(/^\/lernen\/quiz\/([\w-]+)(?:\/(\d+))?$/, (scope, cnt) => {
