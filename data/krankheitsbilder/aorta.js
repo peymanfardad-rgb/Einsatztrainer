@@ -3,9 +3,9 @@
  * geprüft gegen SAA/BPR 2025 (BPR Akutes Aortensyndrom S. 114–115, BPR Hypertensiver Notfall S. 131–132, SAA Urapidil S. 70,
  * Morphin S. 62, Fentanyl S. 51, ASS S. 43, Heparin S. 56, Sauerstoff S. 68). Format: data/krankheitsbilder/_index.js */
 window.ET_KB.push({
-  id: 'aorta', block: 2, blockName: 'Kardiozirkulatorische Notfälle II & Gefäßnotfälle', name: 'Akutes Aortensyndrom', kurz: 'Aortendissektion (Stanford A / B), symptomatisches / rupturiertes Aneurysma',
-  src: ['Kompendium Block 2: Akutes Aortensyndrom + Fragen & Antworten', 'SAA/BPR 2025: BPR Akutes Aortensyndrom S. 114–115, BPR Hypertensiver Notfall S. 131–132, SAA Urapidil S. 70, Morphin S. 62, Fentanyl S. 51, ASS S. 43, Heparin S. 56'],
-  pdf: ['Akutes_Aortensyndrom.pdf', 'Akutes_Aortensyndrom_Fragen_und_Antworten.pdf'],
+  id: 'aorta', gebiet: 'gefaesse', name: 'Akutes Aortensyndrom', kurz: 'Aortendissektion (Stanford A / B), symptomatisches / rupturiertes Aneurysma',
+  src: ['Kompendium Themenbloecke: A2_Gefaesse_Akutes_Aortensyndrom (Hauptteil + Fragen & Antworten)', 'SAA/BPR 2025: BPR Akutes Aortensyndrom S. 114–115, BPR Hypertensiver Notfall S. 131–132, SAA Urapidil S. 70, Morphin S. 62, Fentanyl S. 51, ASS S. 43, Heparin S. 56'],
+  pdf: ['A2_Gefaesse_Akutes_Aortensyndrom.pdf'],
   faelle: ['aorta'],
   zahlen: [['RR-Seitendifferenz', '> 20 mmHg – höherer Wert zählt'], ['Ziel-RRsys (Urapidil)', '100–120 mmHg, Senkung ab > 140'], ['Permissive Hypotonie', 'möglichst nicht < 80 mmHg'], ['Kontraindiziert', 'ASS und Heparin (STEMI-Mimic!)']],
   saa: ['Sauerstoff: Das Kompendium schreibt „bedarfsgerechte O₂-Gabe nur bei SpO₂ < 90 %“. BPR: bedarfsgerechte Gabe nach SAA Sauerstoff – **Ziel-SpO₂ 92–96 %** (mit Hyperkapnierisiko 88–92 %).',

@@ -3,9 +3,9 @@
  * geprüft gegen SAA/BPR 2025 (BPR Instabile Tachykardie S. 139–140, BPR Postreanimationstherapie S. 93–94, SAA Manuelle Defibrillation S. 33,
  * Kardioversion S. 34, Amiodaron S. 44, Lidocain S. 59, Metoprolol S. 60, Sauerstoff S. 68). Format: data/krankheitsbilder/_index.js */
 window.ET_KB.push({
-  id: 'tachy', block: 3, blockName: 'Rhythmusstörungen & Schockformen', name: 'Instabile Tachykardien', kurz: 'HF > 100 mit Instabilität – VT-Regel, Valsalva, Kardioversion 150 J SYNC',
-  src: ['Kompendium Block 3: Instabile Tachykardien + Fragen & Antworten', 'SAA/BPR 2025: BPR Instabile Tachykardie S. 139–140, BPR Postreanimationstherapie S. 93–94, SAA Manuelle Defibrillation S. 33, Kardioversion S. 34, Amiodaron S. 44, Lidocain S. 59, Metoprolol S. 60, Sauerstoff S. 68'],
-  pdf: ['Instabile_Tachykardien.pdf', 'Instabile_Tachykardien_Fragen_und_Antworten.pdf'],
+  id: 'tachy', gebiet: 'kardio', name: 'Instabile Tachykardien', kurz: 'HF > 100 mit Instabilität – VT-Regel, Valsalva, Kardioversion 150 J SYNC',
+  src: ['Kompendium Themenbloecke: A2_Kardio_Instabile_Tachykardien (Hauptteil + Fragen & Antworten)', 'SAA/BPR 2025: BPR Instabile Tachykardie S. 139–140, BPR Postreanimationstherapie S. 93–94, SAA Manuelle Defibrillation S. 33, Kardioversion S. 34, Amiodaron S. 44, Lidocain S. 59, Metoprolol S. 60, Sauerstoff S. 68'],
+  pdf: ['A2_Kardio_Instabile_Tachykardien.pdf'],
   faelle: ['tachy'],
   zahlen: [['Tachykardie', '> 100/min – instabil meist > 150/min'], ['Breitkomplex', 'QRS > 120 ms = VT bis zum Beweis des Gegenteils'], ['Kardioversion (SAA)', '150 J SYNC – nur instabil + bewusstlos, max. 3 Schocks'], ['Valsalva (REVERT)', 'nur stabil + regelmäßig schmal'], ['Medikamente', 'mit Puls nur NA; NotSan Amiodaron / Lidocain nur in der CPR']],
   saa: ['Sauerstoff: Das Kompendium nennt „bedarfsgerecht bei SpO₂ < 90 %, Dyspnoe oder Schock“. SAA Sauerstoff: **Ziel-SpO₂ 92–96 %** (mit Hyperkapnierisiko 88–92 %); nach ROSC 94–98 % (BPR Post-ROSC).',

@@ -1,5 +1,5 @@
 /* EinsatzTrainer – Krankheitsbilder (Fahrplan Schritt 27, entschieden 25.11.2026).
- * Daten: data/krankheitsbilder/<id>.js (window.ET_KB, Format im Kopf von data/krankheitsbilder/_index.js), Quelle Sources/Krankheitsbilder.
+ * Daten: data/krankheitsbilder/<id>.js (window.ET_KB, Format im Kopf von data/krankheitsbilder/_index.js), Quelle Sources/Themenbloecke (seit Schritt 35; früher Sources/Krankheitsbilder).
  * Deck wie Leitsymptome (makeDeck, js/decks.js): Ordner nach Block, Nachschlagen = verdichtete Abschnitte + „Vollständiger Text“,
  * Karteikarten (FSRS, Deck 'kb'): Kernpunkte + „Ausführliche Musterlösung“ + „Alle Infos“. Muss vor js/karten.js geladen werden.
  * SAA/BPR 2025 gewinnt: Abweichungen des Kompendiums stehen in it.saa und werden mit ⚠ angezeigt. */
@@ -7,7 +7,7 @@ window.ET = window.ET || {};
 (function (ET) {
   'use strict';
   const { esc, rt, makeDeck } = ET;
-  const KB = (window.ET_KB || []).slice().sort((a, b) => a.block - b.block || a.name.localeCompare(b.name, 'de'));
+  const KB = (window.ET_KB || []).slice().sort((a, b) => a.name.localeCompare(b.name, 'de'));
   const SEC = [['def', 'Definition & Pathophysiologie', 'df-ind'], ['anamnese', 'Anamnese & Schemata', 'df-ind'], ['symptome', 'Symptome & Diagnostik', 'df-ind'],
     ['dd', 'Differenzialdiagnosen', 'df-ki'], ['therapie', 'Therapie nach SAA/BPR 2025', 'df-dosis'], ['redflags', 'Red Flags, besondere Gruppen & Notarzt', 'df-vorsicht'],
     ['transport', 'Transportziel, Taktik & Übergabe', 'df-ind']];
@@ -47,13 +47,15 @@ window.ET = window.ET || {};
       };
     });
   }
-  const BLOCKS = [...new Set(KB.map(it => it.block))].sort((a, b) => a - b);
-  const groups = (list) => BLOCKS.map(b => { const items = list.filter(it => it.block === b); return items.length ? { name: `Block ${b}: ${items[0].blockName}`, items, icon: '📚' } : null; }).filter(Boolean);
+  // Ordner nach Fachgebiet (Fahrplan Schritt 35, ENTSCHIEDEN 09.12.2026; wie die Dateinamen in Sources/Themenbloecke, Symbole wie im Tab Einsatz)
+  const GEBIETE = [['kardio', 'Kardio', '❤️'], ['gefaesse', 'Gefäße', '🩸'], ['neuro', 'Neuro', '🧠'], ['schock', 'Schock & Anaphylaxie', '⚡'], ['trauma', 'Trauma', '🚑'],
+    ['gyn', 'Gyn & Geburt', '🤰'], ['paed', 'Pädiatrie', '🧸'], ['tox', 'Toxikologie', '☠️'], ['umwelt', 'Umwelt', '🔥']];
+  const groups = (list) => GEBIETE.map(([g, name, icon]) => { const items = list.filter(it => it.gebiet === g); return items.length ? { name, items, icon } : null; }).filter(Boolean);
 
   makeDeck({
     key: 'kb', base: '/krankheitsbilder', title: 'Krankheitsbilder', one: 'Krankheitsbild', many: 'Krankheitsbilder',
     items: KB,
-    intro: () => `${KB.length} Krankheitsbilder mit Prüfungsfragen aus deinem Kompendium (Ordner „Krankheitsbilder“), geprüft gegen SAA/BPR 2025. Nachschlagen oder mit Karteikarten lernen.`,
+    intro: () => `${KB.length} Krankheitsbilder mit Prüfungsfragen aus deinem Kompendium (Ordner „Themenbloecke“), geprüft gegen SAA/BPR 2025. Nachschlagen oder mit Karteikarten lernen.`,
     searchPh: 'Suchen (z.B. Heparin, Killip, V2R …)', pickLabel: 'Ein Krankheitsbild lernen', learnLabel: 'Nur dieses Krankheitsbild lernen',
     sub: (it) => it.kurz || '', details: kbFacts, more: kbMore, questions: kbQ, groups
   });
@@ -61,7 +63,7 @@ window.ET = window.ET || {};
   // Selbsttest: Datenprüfung
   function kbValidate(it) {
     const bad = [], n = it.id || '?';
-    if (!it.id || !it.name || !it.block || !it.blockName) bad.push(n + ': id, Name oder Block fehlt');
+    if (!it.id || !it.name || !GEBIETE.some(([g]) => g === it.gebiet)) bad.push(n + ': id, Name oder Fachgebiet (gebiet) fehlt / unbekannt');
     SEC.forEach(([k]) => { if (!(it.info && it.info[k] && it.info[k].length)) bad.push(n + ': Abschnitt ' + k + ' fehlt'); });
     if (!(it.voll && it.voll.length >= 5)) bad.push(n + ': vollständiger Text fehlt');
     const ks = it.karten || [], ids = ks.map(k => k.n);

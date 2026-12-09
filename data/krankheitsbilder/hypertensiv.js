@@ -3,9 +3,9 @@
  * geprüft gegen SAA/BPR 2025 (BPR Hypertensiver Notfall S. 131–132, BPR Schlaganfall S. 155–156, BPR Akutes Aortensyndrom S. 114–115,
  * SAA Urapidil S. 70, Glyceroltrinitrat S. 55, Sauerstoff S. 68). Format: data/krankheitsbilder/_index.js */
 window.ET_KB.push({
-  id: 'hypertensiv', block: 1, blockName: 'Kardiozirkulatorische Notfälle I', name: 'Hypertensiver Notfall', kurz: 'RRsys > 220 mmHg mit akuter Organschädigung',
-  src: ['Kompendium Block 1: Hypertensiver Notfall + Fragen & Antworten', 'SAA/BPR 2025: BPR Hypertensiver Notfall S. 131–132, BPR Schlaganfall S. 155–156, BPR Akutes Aortensyndrom S. 114–115, SAA Urapidil S. 70, Glyceroltrinitrat S. 55, Sauerstoff S. 68'],
-  pdf: ['Hypertensiver_Notfall.pdf', 'Hypertensiver_Notfall_Fragen_und_Antworten.pdf'],
+  id: 'hypertensiv', gebiet: 'kardio', name: 'Hypertensiver Notfall', kurz: 'RRsys > 220 mmHg mit akuter Organschädigung',
+  src: ['Kompendium Themenbloecke: A2_Kardio_Hypertensiver_Notfall (Hauptteil + Fragen & Antworten)', 'SAA/BPR 2025: BPR Hypertensiver Notfall S. 131–132, BPR Schlaganfall S. 155–156, BPR Akutes Aortensyndrom S. 114–115, SAA Urapidil S. 70, Glyceroltrinitrat S. 55, Sauerstoff S. 68'],
+  pdf: ['A2_Kardio_Hypertensiver_Notfall.pdf'],
   faelle: ['hypertensiv'],
   zahlen: [['Schwelle (BPR)', 'RRsys > 220 mmHg + Organsymptome'], ['Regelsenkung', 'max. 20 % des Ausgangswertes'], ['Urapidil', '5 mg langsam i.v., Rep. nach 5 min, max. 25 mg'], ['RR-Kontrolle', 'alle 5 min, initial an beiden Armen']],
   saa: ['Schwellenwert: Das Kompendium definiert den hypertensiven Notfall mit „> 220 mmHg systolisch **und/oder > 120 mmHg diastolisch**“. BPR Hypertensiver Notfall: **RRsys > 220 mmHg** mit klinischen Symptomen; die Grenze RRdiast > 120 mmHg nennt nur der BPR Schlaganfall.',

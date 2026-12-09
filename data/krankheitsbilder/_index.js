@@ -1,9 +1,11 @@
 /* Krankheitsbilder (Fahrplan Schritt 27) – eine Datei je Krankheitsbild: data/krankheitsbilder/<id>.js → window.ET_KB.push({ … }).
- * Quelle: Sources/Krankheitsbilder (Haupt-PDF + „…_Fragen_und_Antworten“-PDF), eingepflegt mit dem Skill /krankheitsbild.
+ * Quelle: Sources/Themenbloecke (seit 09.12.2026, Fahrplan Schritt 35; je Thema EINE PDF = Hauptteil + Teil A/B/C), eingepflegt mit /krankheitsbild.
+ *   (Früher Sources/Krankheitsbilder mit Haupt-PDF + „…_Fragen_und_Antworten“-PDF – inhaltlich gleich, nur zusammengelegt.)
  * Neue Datei: in index.html (vor js/krankheitsbilder.js) und in sw.js (FILES) eintragen.
  *
  * Felder:
- *   id, name, kurz (Untertitel), block (Nr.), blockName, src: [Quellen], pdf: [Dateinamen im Ordner]
+ *   id, name, kurz (Untertitel), gebiet ('kardio' | 'gefaesse' | 'neuro' | 'schock' | 'trauma' | 'gyn' | 'paed' | 'tox' | 'umwelt' = Ordner),
+ *   src: [Quellen], pdf: [Dateiname in Sources/Themenbloecke]
  *   faelle: [Fall-ids aus data/cases*.js] (Fahrplan 27 Teil 3)
  *   zahlen: [[Bezeichnung, Wert]]           Kennzahl-Kacheln (oben im PDF)
  *   saa:    ['…']                            Abweichungen Kompendium ↔ SAA/BPR 2025 (App zeigt den SAA-Wert, ⚠-Hinweis)

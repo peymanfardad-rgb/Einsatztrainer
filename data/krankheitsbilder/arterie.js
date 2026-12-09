@@ -3,9 +3,9 @@
  * geprüft gegen SAA/BPR 2025 (BPR Akuter arterieller Verschluss peripherer Arterien S. 120, BPR Schmerzen S. 104–105,
  * SAA Heparin S. 56, Morphin S. 62, Sauerstoff S. 68, Vollelektrolytlösung S. 71). Format: data/krankheitsbilder/_index.js */
 window.ET_KB.push({
-  id: 'arterie', block: 2, blockName: 'Kardiozirkulatorische Notfälle II & Gefäßnotfälle', name: 'Akuter peripherer arterieller Verschluss', kurz: 'Embolie oder Thrombose einer Extremitätenarterie – „6 P“, Time is Limb',
-  src: ['Kompendium Block 2: Akuter peripherer arterieller Verschluss + Fragen & Antworten', 'SAA/BPR 2025: BPR Akuter arterieller Verschluss peripherer Arterien S. 120, BPR Schmerzen S. 104–105, SAA Heparin S. 56, Morphin S. 62, Sauerstoff S. 68, VEL S. 71'],
-  pdf: ['Akuter_peripherer_arterieller_Verschluss.pdf', 'Akuter_peripherer_arterieller_Verschluss_Fragen_un.pdf'],
+  id: 'arterie', gebiet: 'gefaesse', name: 'Akuter peripherer arterieller Verschluss', kurz: 'Embolie oder Thrombose einer Extremitätenarterie – „6 P“, Time is Limb',
+  src: ['Kompendium Themenbloecke: A2_Gefaesse_Akuter_peripherer_arterieller_Verschluss (Hauptteil + Fragen & Antworten)', 'SAA/BPR 2025: BPR Akuter arterieller Verschluss peripherer Arterien S. 120, BPR Schmerzen S. 104–105, SAA Heparin S. 56, Morphin S. 62, Sauerstoff S. 68, VEL S. 71'],
+  pdf: ['A2_Gefaesse_Akuter_peripherer_arterieller_Verschluss.pdf'],
   faelle: ['arterie'],
   zahlen: [['Golden Period', '< 6 Stunden (Muskulatur)'], ['Heparin (SAA)', '5.000 I.E. i.v., einmalig'], ['Morphin', 'ab NRS ≥ 6: 2 mg i.v., max. 10 mg'], ['Lagerung', 'Tieflagerung – keine Hochlagerung!'], ['Heparin-KI', 'therapeutische Antikoagulation (keine ACS-Ausnahme)']],
   saa: ['Sauerstoff: Das Kompendium schreibt „bedarfsgerecht nur bei SpO₂ < 90 %“. SAA Sauerstoff: Indikation Hypoxämie, **Ziel-SpO₂ 92–96 %** (mit Hyperkapnierisiko 88–92 %).',

@@ -3,9 +3,9 @@
  * geprüft gegen SAA/BPR 2025 (BPR ACS S. 116–117, SAA ASS S. 43, Heparin S. 56, Morphin S. 62, Glyceroltrinitrat S. 55, Metoprolol S. 60, Sauerstoff S. 68).
  * Format: data/krankheitsbilder/_index.js */
 window.ET_KB.push({
-  id: 'acs', block: 1, blockName: 'Kardiozirkulatorische Notfälle I', name: 'Akutes Koronarsyndrom (ACS)', kurz: 'STEMI / OMI, NSTEMI, instabile Angina pectoris',
-  src: ['Kompendium Block 1: ACS + Fragen & Antworten', 'SAA/BPR 2025: BPR ACS S. 116–117, SAA ASS S. 43, Heparin S. 56, Morphin S. 62, Glyceroltrinitrat S. 55, Metoprolol S. 60, Sauerstoff S. 68'],
-  pdf: ['Akutes_Koronarsyndrom_ACS-v2.pdf', 'ACS_Fragen_und_Antworten.pdf'],
+  id: 'acs', gebiet: 'kardio', name: 'Akutes Koronarsyndrom (ACS)', kurz: 'STEMI / OMI, NSTEMI, instabile Angina pectoris',
+  src: ['Kompendium Themenbloecke: A2_Kardio_ACS (Hauptteil + Fragen & Antworten)', 'SAA/BPR 2025: BPR ACS S. 116–117, SAA ASS S. 43, Heparin S. 56, Morphin S. 62, Glyceroltrinitrat S. 55, Metoprolol S. 60, Sauerstoff S. 68'],
+  pdf: ['A2_Kardio_ACS.pdf'],
   faelle: ['stemi', 'rechtsherz', 'kardiogen'],
   zahlen: [['12-Kanal-EKG', '< 10 min nach Erstkontakt'], ['Contact-to-Balloon', '< 90 min (primäre PCI)'], ['Ziel-SpO₂ (wenn O₂ indiziert)', '94–96 %'], ['Morphin', 'ab NRS ≥ 6: 2 mg i.v., max. 10 mg'], ['ASS / Heparin', '250 mg i.v. / 5.000 I.E. i.v.']],
   saa: ['Sauerstoff: Das Kompendium schreibt „keine O₂-Gabe bei SpO₂ ≥ 90 %“. BPR ACS 2025: keine **routinemäßige** Gabe bei SpO₂ **über** 90 %; Gabe bei Hypoxie, Dyspnoe oder Herzinsuffizienz, dann Ziel-SpO₂ 94–96 %.'],

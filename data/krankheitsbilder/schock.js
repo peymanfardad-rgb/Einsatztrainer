@@ -4,9 +4,9 @@
  * BPR Sepsis S. 157–158, SAA Dimetinden S. 48, Epinephrin S. 49, Esketamin S. 50, Morphin S. 62, Prednisolon S. 66, Sauerstoff S. 68,
  * Tranexamsäure S. 69, VEL S. 71). Format: data/krankheitsbilder/_index.js */
 window.ET_KB.push({
-  id: 'schock', block: 3, blockName: 'Rhythmusstörungen & Schockformen', name: 'Schockformen', kurz: 'Kardiogen, hypovolämisch / hämorrhagisch, distributiv (Anaphylaxie, Sepsis, neurogen), obstruktiv',
-  src: ['Kompendium Block 3: Schockformen + Fragen & Antworten', 'SAA/BPR 2025: BPR Schock S. 106–107, BPR Kritische Blutung S. 98–99, BPR Anaphylaxie S. 118–119, BPR Polytrauma S. 153–154, BPR Sepsis S. 157–158, SAA Epinephrin S. 49, Tranexamsäure S. 69, VEL S. 71, Dimetinden S. 48, Prednisolon S. 66'],
-  pdf: ['Schockformen.pdf', 'Schockformen_Fragen_und_Antworten.pdf'],
+  id: 'schock', gebiet: 'schock', name: 'Schockformen', kurz: 'Kardiogen, hypovolämisch / hämorrhagisch, distributiv (Anaphylaxie, Sepsis, neurogen), obstruktiv',
+  src: ['Kompendium Themenbloecke: A2_Schock_Schockformen (Hauptteil + Fragen & Antworten)', 'SAA/BPR 2025: BPR Schock S. 106–107, BPR Kritische Blutung S. 98–99, BPR Anaphylaxie S. 118–119, BPR Polytrauma S. 153–154, BPR Sepsis S. 157–158, SAA Epinephrin S. 49, Tranexamsäure S. 69, VEL S. 71, Dimetinden S. 48, Prednisolon S. 66'],
+  pdf: ['A2_Schock_Schockformen.pdf'],
   faelle: ['sepsis', 'sepsis2', 'anaphylaxie', 'dehydratation', 'becken'],
   zahlen: [['Schock-Leitsymptom', 'RRsys < 90 mmHg, Rekap > 2 s'], ['Schockindex', 'HF / RRsys: ≥ 1,0 manifest, > 0,9 Schockraum'], ['Sepsis-Trigger', 'qSOFA ≥ 2 (GCS < 15 zählt) / NEWS2 ≥ 5'], ['Anaphylaxie ab Grad II', 'Epinephrin 0,5 mg i.m. + VEL'], ['Permissive Hypotonie', 'RRsys 80–90 – nicht bei SHT (≥ 100)']],
   saa: ['Sauerstoff: Das Kompendium nennt „kardiogen / ACS Ziel 94–96 %, keine Routine-O₂ ab SpO₂ ≥ 90 %“ und „Trauma-Schock 10–15 l/min über Reservoirmaske“. SAA Sauerstoff: bedarfsgerecht, **Ziel-SpO₂ 92–96 %**; hochdosiert ohne Zielwert nur bei fehlendem SpO₂-Signal und kritischer Erkrankung, schwerer Atemnot, CO, Tauchunfall. BPR Polytrauma: „bedarfsgerechte O₂-Gabe“.',

@@ -3,9 +3,9 @@
  * geprüft gegen SAA/BPR 2025 (BPR Instabile Bradykardie S. 137–138, BPR Reanimation Kinder PLS S. 87–88, SAA Externe Schrittmacheranlage S. 35,
  * Atropin S. 45, Epinephrin S. 49, Esketamin S. 50, Morphin S. 62, Sauerstoff S. 68). Format: data/krankheitsbilder/_index.js */
 window.ET_KB.push({
-  id: 'brady', block: 3, blockName: 'Rhythmusstörungen & Schockformen', name: 'Instabile Bradykardie', kurz: 'HF < 60 mit Instabilität – Atropin, Epinephrin, externes Pacing',
-  src: ['Kompendium Block 3: Instabile Bradykardie + Fragen & Antworten', 'SAA/BPR 2025: BPR Instabile Bradykardie S. 137–138, BPR Reanimation Kinder PLS S. 87–88, SAA Externe Schrittmacheranlage S. 35, Atropin S. 45, Epinephrin S. 49, Morphin S. 62, Sauerstoff S. 68'],
-  pdf: ['Instabile_Bradykardie.pdf', 'Instabile_Bradykardie_Fragen_und_Antworten.pdf'],
+  id: 'brady', gebiet: 'kardio', name: 'Instabile Bradykardie', kurz: 'HF < 60 mit Instabilität – Atropin, Epinephrin, externes Pacing',
+  src: ['Kompendium Themenbloecke: A2_Kardio_Instabile_Bradykardie (Hauptteil + Fragen & Antworten)', 'SAA/BPR 2025: BPR Instabile Bradykardie S. 137–138, BPR Reanimation Kinder PLS S. 87–88, SAA Externe Schrittmacheranlage S. 35, Atropin S. 45, Epinephrin S. 49, Morphin S. 62, Sauerstoff S. 68'],
+  pdf: ['A2_Kardio_Instabile_Bradykardie.pdf'],
   faelle: ['brady'],
   zahlen: [['Bradykardie', '< 60/min – instabil meist < 40/min'], ['Atropin (SAA)', '0,5 mg i.v., Rep. 3–5 min, max. 3 mg'], ['Epinephrin (SAA)', '1 mg / 100 ml: 0,5 ml (5 µg) je min'], ['Pacing (SAA)', 'Demand, 70/min, Start 25 mA, +10 mA, +15 mA'], ['Kinder', 'HF < 60 + Hypoxie → CPR trotz Puls']],
   saa: ['Sauerstoff: Das Kompendium nennt „bei begleitendem ACS Ziel-SpO₂ 94–96 %, keine Routine-O₂ ab SpO₂ ≥ 90 %“ und hält 92–96 % für eine Lehrbuchangabe. SAA Sauerstoff: bedarfsgerecht bei Hypoxämie, **Ziel-SpO₂ 92–96 %** (mit Hyperkapnierisiko 88–92 %).',

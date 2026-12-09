@@ -3,9 +3,9 @@
  * geprüft gegen SAA/BPR 2025 (BPR Schlaganfall S. 155–156, SAA Urapidil S. 70, Glucose S. 54, VEL S. 71, Sauerstoff S. 68).
  * Format: data/krankheitsbilder/_index.js */
 window.ET_KB.push({
-  id: 'schlaganfall', block: 5, blockName: 'Neurologische Notfälle', name: 'Ischämischer Schlaganfall & TIA', kurz: 'Fokales Defizit durch Minderperfusion – BE-FAST, Erfordernishochdruck, Stroke Unit',
-  src: ['Kompendium Block 5: Ischämischer Schlaganfall & TIA + Fragen & Antworten', 'SAA/BPR 2025: BPR Schlaganfall S. 155–156, SAA Urapidil S. 70, Glucose S. 54, VEL S. 71, Sauerstoff S. 68'],
-  pdf: ['Ischaemischer_Schlaganfall_TIA.pdf', 'Ischaemischer_Schlaganfall_TIA_Fragen_und_Antworte.pdf'],
+  id: 'schlaganfall', gebiet: 'neuro', name: 'Ischämischer Schlaganfall & TIA', kurz: 'Fokales Defizit durch Minderperfusion – BE-FAST, Erfordernishochdruck, Stroke Unit',
+  src: ['Kompendium Themenbloecke: A2_Neuro_Ischaemischer_Schlaganfall_TIA (Hauptteil + Fragen & Antworten)', 'SAA/BPR 2025: BPR Schlaganfall S. 155–156, SAA Urapidil S. 70, Glucose S. 54, VEL S. 71, Sauerstoff S. 68'],
+  pdf: ['A2_Neuro_Ischaemischer_Schlaganfall_TIA.pdf'],
   faelle: ['stroke', 'stroke2'],
   zahlen: [['Neuronenverlust', '~1,9 Mio. pro Minute'], ['RR tolerieren', 'bis 220/120 mmHg – nicht senken'], ['Urapidil', 'ab > 220 und / oder > 120 diast.: Ziel 180–200, nicht < 180'], ['Hypotonie', 'RRsys < 120 → 500 ml VEL'], ['Sauerstoff', 'Ziel-SpO₂ 94–98 %, keine Hyperoxie']],
   saa: ['Urapidil: Das Kompendium nennt „Repetition alle 5 min“ und „Senkung max. 15–20 %“. Die SAA Urapidil sagt nur „**Repetition möglich**, max. 25 mg“ und beim Schlaganfall „moderate Senkung, **nicht unter RRsys 180 mmHg**“ (BPR: Zielwert 180–200 mmHg) – das 5-min-Intervall und die 15–20 %-Grenze sind Lehrbuch- / Leitlinienwerte, keine SAA-Vorgabe.'],

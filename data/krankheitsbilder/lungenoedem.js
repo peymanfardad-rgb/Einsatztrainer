@@ -3,9 +3,9 @@
  * geprüft gegen SAA/BPR 2025 (BPR Kardiales Lungenödem S. 143–144, BPR Hypertensiver Notfall S. 131–132, SAA Furosemid S. 52,
  * Glyceroltrinitrat S. 55, Urapidil S. 70, VEL S. 71, Morphin S. 62, CPAP/NIV S. 28). Format: data/krankheitsbilder/_index.js */
 window.ET_KB.push({
-  id: 'lungenoedem', block: 1, blockName: 'Kardiozirkulatorische Notfälle I', name: 'Kardiales Lungenödem', kurz: 'akutes Linksherzversagen mit Flüssigkeit in den Alveolen',
-  src: ['Kompendium Block 1: Kardiales Lungenödem + Fragen & Antworten', 'SAA/BPR 2025: BPR Kardiales Lungenödem S. 143–144, BPR Hypertensiver Notfall S. 131–132, SAA Furosemid S. 52, Glyceroltrinitrat S. 55, Urapidil S. 70, VEL S. 71, CPAP/NIV S. 28'],
-  pdf: ['Kardiales_Lungenoedem.pdf', 'Kardiales_Lungenoedem_Fragen_und_Antworten.pdf'],
+  id: 'lungenoedem', gebiet: 'kardio', name: 'Kardiales Lungenödem', kurz: 'akutes Linksherzversagen mit Flüssigkeit in den Alveolen',
+  src: ['Kompendium Themenbloecke: A2_Kardio_Kardiales_Lungenoedem (Hauptteil + Fragen & Antworten)', 'SAA/BPR 2025: BPR Kardiales Lungenödem S. 143–144, BPR Hypertensiver Notfall S. 131–132, SAA Furosemid S. 52, Glyceroltrinitrat S. 55, Urapidil S. 70, VEL S. 71, CPAP/NIV S. 28'],
+  pdf: ['A2_Kardio_Kardiales_Lungenoedem.pdf'],
   faelle: ['lungenoedem'],
   zahlen: [['CPAP-Start (BPR)', 'FiO₂ 1,0 · PEEP 5 · PS 0 mbar'], ['PEEP-Steigerung', '5–10 mbar, dann PS 5 (8–12) mbar'], ['Furosemid', '20 mg langsam i.v., 1× Rep. nach 15 min'], ['Glyceroltrinitrat', '0,4 mg s.l. – KI RRsys < 100 mmHg'], ['Vollelektrolytlösung', 'kontraindiziert']],
   saa: ['Urapidil: Das Kompendium gibt Urapidil beim „hypertensiven Lungenödem“ (im Fallbeispiel bei RR 215 mmHg). BPR: hypertensiver Notfall erst ab **RRsys > 220 mmHg** mit Organsymptomen; der BPR Kardiales Lungenödem selbst sieht O₂, Glyceroltrinitrat, Furosemid und CPAP / NIV vor – Urapidil nur über den BPR Hypertensiver Notfall (dann Ziel RRsys < 180 mmHg, max. 20 % Senkung).',

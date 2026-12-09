@@ -5,9 +5,9 @@
  * Geprüft gegen SAA/BPR 2025 (BPR Lungenarterienembolie S. 149–150, SAA Heparin S. 56, Morphin S. 62, Sauerstoff S. 68, VEL S. 71).
  * Format: data/krankheitsbilder/_index.js */
 window.ET_KB.push({
-  id: 'lae', block: 2, blockName: 'Kardiozirkulatorische Notfälle II & Gefäßnotfälle', name: 'Lungenarterienembolie (LAE)', kurz: 'Wells-Score, sPESI, Heparin-Kombipflicht, fulminante LAE',
-  src: ['Kompendium Block 2: Lungenarterienembolie + zwei Fragen-&-Antworten-Dateien', 'SAA/BPR 2025: BPR Lungenarterienembolie S. 149–150, SAA Heparin S. 56, Morphin S. 62, Sauerstoff S. 68, VEL S. 71'],
-  pdf: ['Lungenarterienembolie_LAE.pdf', 'Lungenarterienembolie_LAE_Fragen_und_Antworten.pdf', 'Lungenarterienembolie_Fragen_und_Antworten.pdf'],
+  id: 'lae', gebiet: 'gefaesse', name: 'Lungenarterienembolie (LAE)', kurz: 'Wells-Score, sPESI, Heparin-Kombipflicht, fulminante LAE',
+  src: ['Kompendium Themenbloecke: A2_Gefaesse_LAE (Hauptteil + Fragen & Antworten)', 'SAA/BPR 2025: BPR Lungenarterienembolie S. 149–150, SAA Heparin S. 56, Morphin S. 62, Sauerstoff S. 68, VEL S. 71'],
+  pdf: ['A2_Gefaesse_LAE.pdf'],
   faelle: ['lae', 'lae2'],
   zahlen: [['Heparin nur wenn', 'Wells ≥ 5 UND sPESI ≥ 1'], ['Heparin', '5.000 I.E. i.v., keine Repetition'], ['sPESI-Herzfrequenz', '≥ 110/min (nicht 100!)'], ['CPR nach Lysebeginn', 'mind. 60–90 min']],
   saa: ['Sauerstoff: Das Kompendium nennt hochdosiert 10–15 l/min über Reservoirmaske für alle. BPR Lungenarterienembolie: **bedarfsgerechte** Sauerstoffgabe nach SAA Sauerstoff (Ziel-SpO₂ 92–96 %) – hochdosiert bei schwerer Hypoxie ist damit vereinbar, aber keine Routine.',
