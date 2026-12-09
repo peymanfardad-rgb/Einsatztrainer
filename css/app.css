@@ -1098,4 +1098,10 @@ body.lookup .top .wrap:has(.offline:not([hidden]))::after{margin-left:0}
 .ljchips .chip,.llinks .chip{flex:0 1 auto;min-width:0;max-width:100%;white-space:normal;height:auto;line-height:1.25;text-align:left}
 .folder>summary b{min-width:min-content}
 .folder>summary .note{white-space:normal;min-width:0;text-align:right}
+/* Update-Hinweis 1.100.0 (Schritt 32): Leiste über der Tab-Leiste, nie im Fall */
+.updbar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(68px + env(safe-area-inset-bottom));z-index:50;width:min(560px,calc(100vw - 24px));display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 8px 8px 16px;background:var(--surface);color:var(--ink);border:1px solid var(--accent);border-radius:14px;box-shadow:0 8px 28px rgba(10,30,40,.18)}
+.updbar[hidden],body.playing .updbar{display:none}
+.updbar .btn{flex:none;min-height:44px}
+@media (min-width:760px){.updbar{bottom:16px}}
+.updrow .note{flex-basis:100%;margin:0}
 .field input[type=number]{min-height:44px;width:6em;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;padding:0 8px}

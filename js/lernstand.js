@@ -56,7 +56,7 @@ window.ET = window.ET || {};
           <p class="note" id="msg"></p>
         </div></details>
         <details class="panel folder" data-o="einstellungen" ${op('einstellungen')}><summary><span class="fic" aria-hidden="true">⚙️</span><b>Einstellungen</b><span class="note">Darstellung, Ton, Karteikarten</span></summary><div class="lsb">
-          <h3 class="sr-only">Einstellungen</h3>
+          <h3 class="sr-only">Einstellungen</h3>${ET.updateRowHTML ? ET.updateRowHTML() : ''}
           <label class="field">Darstellung <select id="theme"><option value="auto">Wie das Gerät</option><option value="light">Hell</option><option value="dark">Dunkel</option></select></label>
           <label class="field"><input type="checkbox" id="beepSet" ${SET.beep ? 'checked' : ''}> Monitor-Ton standardmäßig an</label>
           <h4>Karteikarten (FSRS)</h4>
