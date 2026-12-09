@@ -1098,6 +1098,18 @@ body.lookup .top .wrap:has(.offline:not([hidden]))::after{margin-left:0}
 .ljchips .chip,.llinks .chip{flex:0 1 auto;min-width:0;max-width:100%;white-space:normal;height:auto;line-height:1.25;text-align:left}
 .folder>summary b{min-width:min-content}
 .folder>summary .note{white-space:normal;min-width:0;text-align:right}
+/* „Meine Notiz“ je Medikament 1.101.0 (Schritt 33): zugeklappte Zeile unter der Dosis, eigene Farbe = eigener Text */
+.dnote{margin:10px 0 4px;border:1px dashed var(--line);border-radius:10px;background:var(--surface)}
+.dnote>summary{list-style:none;cursor:pointer;display:flex;align-items:baseline;gap:8px;min-height:44px;padding:10px 12px;flex-wrap:wrap}
+.dnote>summary::-webkit-details-marker{display:none}
+.dnote>summary b{font-size:.92rem}
+.dnote .dnprev{flex:1 1 140px;min-width:0;color:var(--muted);font-size:.88rem;overflow-wrap:anywhere}
+.dnote[open]>summary .dnprev{display:none}
+.dnote .dntext{display:block;width:calc(100% - 24px);margin:0 12px;min-height:96px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface-2);color:var(--ink);font:inherit;font-size:.95rem;line-height:1.45;resize:vertical}
+.dnote .dntext:focus-visible{outline:3px solid var(--accent);outline-offset:1px}
+.dnote .dnst{margin:6px 12px 10px}
+.drug summary .dnmark{font-size:.85rem;color:inherit}
+.ubh{font-size:1.05rem;margin:22px 0 8px}
 /* Update-Hinweis 1.100.0 (Schritt 32): Leiste über der Tab-Leiste, nie im Fall */
 .updbar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(68px + env(safe-area-inset-bottom));z-index:50;width:min(560px,calc(100vw - 24px));display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 8px 8px 16px;background:var(--surface);color:var(--ink);border:1px solid var(--accent);border-radius:14px;box-shadow:0 8px 28px rgba(10,30,40,.18)}
 .updbar[hidden],body.playing .updbar{display:none}

@@ -176,6 +176,28 @@ window.ET = window.ET || {};
     const warn = on && p.kgEst ? ` <span class="dwarn kidw">Gewicht ${p.ageKnown ? 'aus dem Alter ' : ''}geschätzt (${X.n(q.kg)} kg) – für die Kinderdosis Gewicht eintragen</span>` : '';
     return `<div class="kidrow"><label class="pchk kidbox"><input type="checkbox" data-kid="${d.id}" ${on ? 'checked' : ''}> Kind</label><span class="note">Kinderdosis laut SAA (dort ohne Altersgrenze angegeben)</span>${warn}</div>`;
   };
+  // „Meine Notiz“ je Medikament (Fahrplan Schritt 33, ENTSCHIEDEN 09.12.2026): eine Freitext-Notiz je Medikament in P.drugNotes
+  // = { <id>: { n, at } } (et-progress → Sicherung). Direkt unter der Dosis, zugeklappt mit erster Zeile; nur im Einsatz-Tab, nie in Fällen / Prüfung.
+  const dnote = (id) => ((ET.P.drugNotes || {})[id] || {}).n || '';
+  const firstLine = (s) => { const l = String(s).trim().split(/\n/)[0]; return l.length > 70 ? l.slice(0, 68) + ' …' : l; };
+  const dnMark = (id) => dnote(id) ? '<span class="dnmark" role="img" aria-label="mit eigener Notiz" title="Meine Notiz">📝</span>' : '';
+  const noteHTML = (d) => { const n = dnote(d.id);
+    return `<details class="dnote" data-dn="${d.id}"><summary><span aria-hidden="true">📝</span><b>Meine Notiz</b><span class="dnprev">${n ? esc(firstLine(n)) : 'hinzufügen'}</span></summary>
+      <textarea class="dntext" rows="4" aria-label="Meine Notiz zu ${esc(d.name)}" placeholder="z. B. auf unserer Wache als Fertigspritze, Fach 3">${esc(n)}</textarea>
+      <p class="note dnst">Wird automatisch gespeichert – nur auf diesem Gerät (und in der Sicherung).</p></details>`; };
+  let dnTimer = null;
+  function setNote(id, val) {
+    const P = ET.P; P.drugNotes = P.drugNotes || {};
+    const v = String(val).replace(/\s+$/, ''), has = !!v.trim();
+    if (has) P.drugNotes[id] = { n: v, at: Date.now() }; else delete P.drugNotes[id];
+    clearTimeout(dnTimer); dnTimer = setTimeout(() => ET.save(), 400);
+    $$(`.dnote[data-dn="${id}"] .dnprev`).forEach(e => { e.textContent = has ? firstLine(v) : 'hinzufügen'; });
+    $$(`details.drug[data-id="${id}"] > summary`).forEach(s => {
+      const m = s.querySelector('.dnmark');
+      if (has && !m) s.querySelector('b').insertAdjacentHTML('afterend', dnMark(id));
+      if (!has && m) m.parentNode.removeChild(m);
+    });
+  }
   // Erst die Kontraindikationen (Impeccable Kritik 2, F2): rote Zeile über der Dosis, springt zu „Keine Anwendung, wenn …“ im selben Medikament
   const kiJump = (d) => { const n = (d.ki || []).filter(x => !x.startsWith('## ') && !/^entfällt$/i.test(x)).length;
     return n ? `<button type="button" class="kijump" data-ki>⚠ Erst prüfen: ${n} ${n === 1 ? 'Kontraindikation' : 'Kontraindikationen'} ↓</button>` : ''; };
@@ -185,6 +207,7 @@ window.ET = window.ET || {};
       ${kiJump(d)}
       ${kidBoxHTML(d, sid)}
       <div class="dresw" data-s="${sid || ''}">${sid ? resultOrAsk(d, sid) : ''}</div>
+      ${noteHTML(d)}
       ${comboHTML(d.id, einsatzLink)}
       ${ET.drugFacts(d, true)}
       ${uebenHTML(d)}`;
@@ -198,7 +221,7 @@ window.ET = window.ET || {};
   const drugDetails = (d, fid, fs, note) => {
     const key = fid + ':' + d.id, sch = fs && (X.D[d.id] || []).find(s => s.id === fs);
     const sub = [sch ? sch.l : '', note ? 'BPR: ' + note : ''].filter(Boolean).join(' · ') || (d.ind || []).filter(x => !x.startsWith('## ')).slice(0, 2).join(' · ');
-    return `<details class="panel drug" data-id="${d.id}" data-f="${fid}" data-fs="${fs || ''}" id="d-${fid}-${d.id}" ${S.open.includes(key) ? 'open' : ''}><summary><b role="heading" aria-level="${fid === 'alle' ? 3 : 4}">${esc(d.name)}</b><span>${esc(sub)}</span></summary><div class="dbody"></div></details>`;
+    return `<details class="panel drug" data-id="${d.id}" data-f="${fid}" data-fs="${fs || ''}" id="d-${fid}-${d.id}" ${S.open.includes(key) ? 'open' : ''}><summary><b role="heading" aria-level="${fid === 'alle' ? 3 : 4}">${esc(d.name)}</b>${dnMark(d.id)}<span>${esc(sub)}</span></summary><div class="dbody"></div></details>`;
   };
   // Bereich → Indikationen (BPR mit Seite) → Medikamente; zusätzlich „Alle Medikamente (A–Z)“
   // Reihenfolge: „Alle Medikamente (A–Z)“ zuerst, dann Reanimation und die übrigen Bereiche
@@ -259,6 +282,10 @@ window.ET = window.ET || {};
         $$(`details.drug[open][data-id="${d.id}"]`).forEach(fillBody);
       });
       bindKidSet(body);
+      $$('.dntext', body).forEach(ta => ta.addEventListener('input', () => {
+        setNote(d.id, ta.value);
+        $$(`.dnote[data-dn="${d.id}"] .dntext`).forEach(o => { if (o !== ta) o.value = ta.value; });   // dasselbe Medikament in einem anderen Ordner
+      }));
       $$('[data-ki]', body).forEach(b => b.onclick = () => { const k = body.querySelector('.df-ki'); if (k) { k.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); k.setAttribute('tabindex', '-1'); k.focus({ preventScroll: true }); } });
     };
     // Eingabe geändert: alle anderen Felder angleichen, Ergebnisse neu rechnen (Fokus bleibt im Feld)
@@ -301,7 +328,7 @@ window.ET = window.ET || {};
     $('#dq').oninput = () => {
       const q = $('#dq').value.trim().toLowerCase();
       $('#dfold').hidden = !!q;
-      const hits = q ? items.filter(d => [d.name, d.wirkstoff, d.gruppe, ...(d.ind || []), ...(d.bpr || []).map(b => b.t), ...(X.D[d.id] || []).map(s => s.l)].join(' ').toLowerCase().includes(q)) : [];
+      const hits = q ? items.filter(d => [d.name, d.wirkstoff, d.gruppe, ...(d.ind || []), ...(d.bpr || []).map(b => b.t), ...(X.D[d.id] || []).map(s => s.l), dnote(d.id)].join(' ').toLowerCase().includes(q)) : [];
       $('#dsearch').innerHTML = q ? (hits.length ? hits.map(d => drugDetails(d, 'suche', null)).join('') : '<p class="empty">Kein Medikament gefunden.</p>') : '';
       $$('#dsearch details.drug').forEach(bindDrug);
     };
@@ -386,7 +413,7 @@ window.ET = window.ET || {};
   const flat = (v) => Array.isArray(v) ? v.join(' ') : v || '';
   function searchIndex() {
     const out = [], add = (type, icon, name, sub, href, extra) => out.push({ type, icon, name, sub, href, n: fold(name), t: fold([name, sub, extra].join(' ')) });
-    DRUGS.forEach(d => add('Medikament', '💊', d.name, d.gruppe || '', '#/einsatz/' + d.id, [d.wirkstoff, flat(d.ind), (d.bpr || []).map(b => b.t).join(' '), (X.D[d.id] || []).map(s => s.l).join(' ')].join(' ')));
+    DRUGS.forEach(d => add('Medikament', '💊', d.name, d.gruppe || '', '#/einsatz/' + d.id, [d.wirkstoff, flat(d.ind), (d.bpr || []).map(b => b.t).join(' '), (X.D[d.id] || []).map(s => s.l).join(' '), dnote(d.id)].join(' ')));
     const SCH = (window.ET_SCHEMATA || { S: [] }).S, REF = window.ET_SCORES || [];
     REF.filter(r => !(ET.WISSEN_SCORES || {})[r.id]).forEach(r => add('Score', '🧮', r.name, r.kurz || '', '#/einsatz-scores/' + r.id, flat(r.anwendung)));
     SCH.filter(x => !REF.some(r => r.id === (x.ref || x.id))).forEach(x => add('Score', '🧮', x.name, x.id === 'si' ? 'Herzfrequenz / RR systolisch' : x.kurz || '', '#/einsatz-scores/' + x.id, ''));
@@ -442,5 +469,5 @@ window.ET = window.ET || {};
     if (window.matchMedia && matchMedia('(pointer: fine)').matches) inp.focus({ preventScroll: true });
   });
 
-  Object.assign(ET, { einsatzSearch: { searchIndex, searchHits }, comboHTML, einsatzLink, einsatzPatient: patient, doseQuiz, EINSATZ_FOLDERS: FOLDERS, EINSATZ_AREAS: AREAS });
+  Object.assign(ET, { drugNote: dnote, einsatzSearch: { searchIndex, searchHits }, comboHTML, einsatzLink, einsatzPatient: patient, doseQuiz, EINSATZ_FOLDERS: FOLDERS, EINSATZ_AREAS: AREAS });
 })(window.ET);

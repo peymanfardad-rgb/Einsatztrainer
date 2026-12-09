@@ -168,6 +168,11 @@ window.ET = window.ET || {};
       $('#ubl').innerHTML = xs.length ? `<ul class="ublist">${xs.map((x, i) => `<li class="panel"><b>${esc(x.t)}</b><p>${nl2br(x.n)}</p>
           <div class="row"><button type="button" class="btn sm" data-e="${i}">✏️ Bearbeiten</button><button type="button" class="btn sm ghost" data-d="${i}">🗑 Löschen</button></div></li>`).join('')}</ul>`
         : `<p class="empty">${all().length ? 'Nichts gefunden.' : 'Noch keine Begriffe. Wähle auf einer Wissen-Seite ein Wort aus und tippe auf „📝 Notiz“ – oder füge oben einen Begriff hinzu.'}</p>`;
+      // Schritt 33: eigene Notizen zu Medikamenten (bearbeiten im Medikament, Tab Einsatz)
+      const dn = Object.entries(P.drugNotes || {}).map(([id, x]) => ({ id, n: x.n || '', name: (ET.DRUGS.find(d => d.id === id) || {}).name }))
+        .filter(x => x.name && x.n && (!q || fold(x.name + ' ' + x.n).includes(q))).sort((a, b) => a.name.localeCompare(b.name, 'de'));
+      if (dn.length) $('#ubl').insertAdjacentHTML('beforeend', `<h2 class="ubh">📝 Notizen zu Medikamenten</h2><ul class="ublist">${dn.map(x => `<li class="panel"><b>${esc(x.name)}</b><p>${nl2br(x.n)}</p>
+          <div class="row"><a class="btn sm" href="#/einsatz/${x.id}">💊 Im Medikament bearbeiten</a></div></li>`).join('')}</ul>`);
       $('#ubl').querySelectorAll('[data-e]').forEach(b => { b.onclick = () => openSheet(xs[+b.dataset.e].t); });
       $('#ubl').querySelectorAll('[data-d]').forEach(b => { b.onclick = () => del(keyOf(xs[+b.dataset.d].t)); });
     };
