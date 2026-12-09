@@ -6,7 +6,7 @@ window.ET_KB.push({
   id: 'icb', gebiet: 'neuro', name: 'Intrazerebrale Blutung (ICB) & Hirndruck', kurz: 'Blutung ins Hirngewebe – Monro-Kellie, CPP, Cushing-Trias, Blutdruck nach BPR Schlaganfall',
   src: ['Kompendium Themenbloecke: A2_Neuro_ICB_Hirndruckmanagement (Hauptteil + Fragen & Antworten)', 'SAA/BPR 2025: BPR Schlaganfall S. 155–156, BPR Atemwegsmanagement, SAA Urapidil S. 70, VEL S. 71, Glucose S. 54, Morphin S. 62, Dimenhydrinat S. 47, Esketamin S. 50, Sauerstoff S. 68'],
   pdf: ['A2_Neuro_ICB_Hirndruckmanagement.pdf'],
-  faelle: [],
+  faelle: ['icb'],
   zahlen: [['Anteil an Insulten', '10–15 % (~30.000 / Jahr in DE)'], ['30-Tage-Letalität', 'fast 50 %'], ['RR-Schwelle', '> 220/120 mmHg → Urapidil, Ziel 180–200'], ['Ziel-etCO₂', '35–40 mmHg (strikte Normokapnie)'], ['Ziel-SpO₂', '94–98 % (titrierend)']],
   saa: ['Urapidil: Das Kompendium nennt „Rep. nach 5 min“ und „max. −15–20 %“. SAA Urapidil: 5 mg langsam i.v., **Repetition möglich**, max. 25 mg; beim Schlaganfall moderate Senkung, **nicht unter RRsys 180 mmHg** (BPR Schlaganfall: Ziel 180–200 mmHg). Das 5-min-Intervall und die %-Grenze sind Lehrbuchwerte (sinnvoll: Wirkeintritt 2–5 min abwarten).'],
   info: {

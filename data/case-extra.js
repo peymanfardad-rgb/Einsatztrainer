@@ -34,6 +34,7 @@ window.ET_CASE_EXTRA = {
   // ---------------- Neurologie
   stroke: { krit: 'zeitkritisch', agb: true, lag: { ok: ['ohl', 'ohl_leicht'], bad: { schocklage: 'Schlaganfall: 30° Oberkörper, keine Kopftieflage.' } }, meds: ['Apixaban', 'Metoprolol'] },
   stroke2: { krit: 'kritisch', lag: { ok: ['ohl_leicht', 'ohl', 'seitenlage'], bad: { schocklage: 'Schlaganfall mit Hypertonie: keine Kopftieflage.' } }, meds: ['Hydrochlorothiazid (Esidrix)', 'Ramipril (Delix)'] },
+  icb: { krit: 'kritisch', agb: true, lag: { ok: ['ohl', 'ohl_leicht', 'seitenlage'], bad: { schocklage: 'Hirndruck: Beine hoch / Kopftieflage behindert den venösen Abfluss.', flach: 'Hirndruck: Oberkörper 30°, nicht flach.' } }, meds: ['Ramipril', 'Bisoprolol', 'Apixaban (Eliquis)'] },
   sab: { krit: 'kritisch', agb: true, lag: { ok: ['ohl', 'ohl_leicht'], bad: { schocklage: 'SAB: Beine hoch / Kopftieflage erhöht den Hirndruck.' } }, meds: [] },
   krampf: { krit: 'kritisch', lag: { ok: ['seitenlage'], bad: { schocklage: 'Krampfanfall: nach dem Anfall stabile Seitenlage.' } }, meds: ['Levetiracetam (die letzten Tage vergessen)'] },
   // ---------------- Stoffwechsel

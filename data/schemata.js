@@ -127,6 +127,7 @@
     // BE-FAST aus den Befundtexten der Fälle
     stroke: { befast: ['b', 'e', 'f', 'a', 's'] },
     stroke2: { befast: ['b', 'e', 'f', 'a', 's'] },
+    icb: { befast: ['b', 'e', 'f', 'a', 's'] },
     sab: { befast: ['e', 's'] },
     hypertensiv: { befast: ['e'] },
     hypo: { befast: ['s'] }
