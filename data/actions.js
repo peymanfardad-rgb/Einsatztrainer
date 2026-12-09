@@ -108,7 +108,7 @@ window.ET_ACTIONS = [
   { id: 'rr', g: 'C', l: 'Blutdruck messen (NIBP)', min: 1, show: ['rr'], def: 'RR {rrs}/{rrd} mmHg.' },
   { id: 'monitor', g: 'C', l: 'EKG-Monitoring (3-/6-Kanal)', min: 0, once: true, show: ['ekg', 'hf'], def: 'Monitor-EKG angelegt: Sinusrhythmus.' },
   { id: 'ekg12', g: 'C', l: '12-Kanal-EKG schreiben', min: 2, show: ['ekg', 'hf'], def: '12-Kanal-EKG: Sinusrhythmus, keine ST-Hebungen.' },
-  { id: 'ekg_rechts', g: 'C', l: 'Erweiterte Ableitungen V3R–V6R / V7–V9', min: 1, once: true, def: 'Rechtspräkordiale und posteriore Ableitungen ohne ST-Hebung.' },
+  { id: 'ekg_rechts', g: 'C', l: 'Erweiterte Ableitungen V2R–V4R / V7–V9', min: 1, once: true, def: 'Rechtspräkordiale und posteriore Ableitungen ohne ST-Hebung.' },
   { id: 'iv', g: 'C', l: 'Venösen Zugang legen', min: 2, once: true, def: 'Venöser Zugang (18 G) liegt am Unterarm.' },
   { id: 'io', g: 'C', l: 'Intraossären Zugang legen', min: 2, once: true, def: 'Intraossärer Zugang liegt an der proximalen Tibia.' },
   { id: 'vel', g: 'C', l: 'Infusion VEL 500 ml', min: 0, iv: true, drug: true, def: 'Vollelektrolytlösung 500 ml läuft.' },

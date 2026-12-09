@@ -50,7 +50,7 @@
       ],
       score: [
         { l: '12-Kanal-EKG innerhalb von 10 min', any: ['ekg12'], pts: 3, by: 10, why: 'Bei jedem unklaren Oberbauchschmerz gehört ein 12-Kanal-EKG zur Basisdiagnostik (Hinterwandinfarkt!).' },
-        { l: 'Rechtsventrikuläre Ableitungen', any: ['ekg_rechts'], pts: 3, why: 'Bei ST-Hebungen in II, III, aVF zwingend V3R–V6R ableiten (Rechtsherzinfarkt ausschließen).' },
+        { l: 'Rechtsventrikuläre Ableitungen', any: ['ekg_rechts'], pts: 3, why: 'Bei ST-Hebungen in II, III, aVF zwingend V2R–V4R ableiten (Rechtsherzinfarkt ausschließen).' },
         { l: 'Kein Nitrat', none: ['nitro'], pts: 3, why: 'Nitrat bei Rechtsherzbeteiligung führt zum Kreislaufkollaps.' },
         { l: 'RR an beiden Armen', any: ['rr_beide'], pts: 1, why: 'Vor ASS / Heparin ein Aortensyndrom bedenken (10-for-10).' },
         { l: 'Venöser Zugang', any: ['iv'], pts: 1, why: '' },
@@ -64,7 +64,7 @@
       target: 'pci', targetPts: 3,
       teach: [
         'Hinterwandinfarkte zeigen sich oft mit Oberbauchschmerz, Übelkeit und Erbrechen und werden als Gastritis verkannt.',
-        'ST-Hebungen in II, III, aVF → V3R–V6R ableiten. Bei ST-Senkungen in V1–V3 → V7–V9 (Hinterwand).',
+        'ST-Hebungen in II, III, aVF → V2R–V4R ableiten. Bei ST-Senkungen in V2–V4 → V7–V9 (Hinterwand).',
         'Der rechte Ventrikel ist rein passiv auf eine hohe Vorlast angewiesen. Nitrat → venöses Pooling → Schock.',
         'Plan B nach Nitro-Kollaps: Flach- / Schocklage, rascher Volumenbolus 250–500 ml VEL, Notarzt (Noradrenalin).',
         'Rechtsherzinfarkt: Hypotonie, gestaute Halsvenen, freie Lunge.'
@@ -120,7 +120,7 @@
         { l: '12-Kanal-EKG', any: ['ekg12'], pts: 2, by: 10, why: 'Ursache des Schocks: Vorderwand-STEMI.' },
         { l: 'Sauerstoff', any: ['o2'], pts: 2, by: 5, why: 'SpO₂ < 90 % und Lungenödem.' },
         { l: 'Oberkörper 15–30°', any: ['ohl', 'ohl_leicht'], pts: 2, why: 'Lungenstauung: nicht flach lagern.' },
-        { l: 'Kein Nitrat, kein Furosemid', none: ['nitro', 'furosemid'], pts: 3, why: 'RRsys < 90 mmHg.' },
+        { l: 'Kein Nitrat, kein Furosemid', none: ['nitro', 'furosemid'], pts: 3, why: 'RRsys < 90 mmHg: Nitrat ist ab RRsys < 100 kontraindiziert; Furosemid bei Hypotonie nur nach Nutzen-Risiko-Abwägung (SAA) – im Schock praktisch nie.' },
         { l: 'Keine Beine-hoch-Lage', none: ['schocklage'], pts: 1, why: '' },
         { l: 'ASS und Heparin', all: ['ass', 'heparin'], pts: 2, why: 'Basistherapie ACS.' },
         { l: 'Defibrillationsbereitschaft', any: ['pads'], pts: 1, why: '' },
@@ -142,7 +142,7 @@
         zeichen: ['Hypotonie (RRsys < 90 mmHg), Tachykardie, Schockindex > 1', 'kalte, blasse, marmorierte Haut, Rekap > 2 s, Vigilanzminderung, Oligurie', 'gestaute Halsvenen, feuchte Rasselgeräusche, Orthopnoe'],
         vorgehen: ['Oberkörper 15–30°', 'Sauerstoff bedarfsgerecht', '12-Kanal-EKG, ACS-Therapie (ASS, Heparin)', 'max. 125–250 ml VEL als Testbolus', 'Notarzt für Inotropie / Vasopressoren, Transport zur PCI'],
         tabellen: [{ titel: 'Schockformen', kopf: ['Schockform', 'Halsvenen', 'Haut', 'Therapie'], zeilen: [['kardiogen', 'gestaut', 'kalt, blass', 'OK 15–30°, Flüssigkeitsrestriktion, NA'], ['hypovolämisch', 'eingefallen', 'kalt, marmoriert', 'Schocklage, VEL, ggf. TXA'], ['distributiv', 'normal bis flach', 'früh warm, rot', 'VEL, Adrenalin i.m. (Anaphylaxie)'], ['obstruktiv', 'massiv gestaut', 'zyanotisch, kalt', 'Ursache beheben (Entlastung, Lyse)']] }],
-        cave: ['Kein Nitrat und kein Furosemid bei RRsys < 90 mmHg.', 'Keine großen Volumenmengen.']
+        cave: ['Kein Nitrat bei RRsys < 100 mmHg (KI). Furosemid bei Hypotonie nur nach Nutzen-Risiko-Abwägung – im Schock praktisch nie.', 'Keine großen Volumenmengen.']
       }
     },
     // =====================================================================
@@ -992,6 +992,6 @@
   // Rechtspräkordiale Ableitungen im bestehenden STEMI-Fall (Hinterwand ohne RV-Beteiligung)
   const OLD = window.ET_CASES;
   const st = OLD.find(c => c.id === 'stemi');
-  if (st && st.res && !st.res.ekg_rechts) st.res.ekg_rechts = 'V3R–V6R: keine ST-Hebung. Keine Rechtsherzbeteiligung, Nitrat ist bei ausreichendem Blutdruck möglich.';
+  if (st && st.res && !st.res.ekg_rechts) st.res.ekg_rechts = 'V2R–V4R: keine ST-Hebung. Keine Rechtsherzbeteiligung, Nitrat ist bei ausreichendem Blutdruck möglich.';
   NEW.forEach(c => OLD.push(c));
 })();

@@ -1,5 +1,5 @@
 /* Krankheitsbild: Ischämischer Schlaganfall & TIA – Block 5.
- * Quelle: Sources/Krankheitsbilder/Ischaemischer_Schlaganfall_TIA.pdf und Ischaemischer_Schlaganfall_TIA_Fragen_und_Antworte.pdf,
+ * Quelle: Sources/Themenbloecke/A2_Neuro_Ischaemischer_Schlaganfall_TIA.pdf (Hauptteil + Fragen & Antworten; früher Sources/Krankheitsbilder, Inhalt gleich),
  * geprüft gegen SAA/BPR 2025 (BPR Schlaganfall S. 155–156, SAA Urapidil S. 70, Glucose S. 54, VEL S. 71, Sauerstoff S. 68).
  * Format: data/krankheitsbilder/_index.js */
 window.ET_KB.push({

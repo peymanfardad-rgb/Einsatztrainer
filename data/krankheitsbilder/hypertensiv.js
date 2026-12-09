@@ -1,5 +1,5 @@
 /* Krankheitsbild: Hypertensiver Notfall – Block 1.
- * Quelle: Sources/Krankheitsbilder/Hypertensiver_Notfall.pdf und Hypertensiver_Notfall_Fragen_und_Antworten.pdf,
+ * Quelle: Sources/Themenbloecke/A2_Kardio_Hypertensiver_Notfall.pdf (Hauptteil + Fragen & Antworten; früher Sources/Krankheitsbilder, Inhalt gleich),
  * geprüft gegen SAA/BPR 2025 (BPR Hypertensiver Notfall S. 131–132, BPR Schlaganfall S. 155–156, BPR Akutes Aortensyndrom S. 114–115,
  * SAA Urapidil S. 70, Glyceroltrinitrat S. 55, Sauerstoff S. 68). Format: data/krankheitsbilder/_index.js */
 window.ET_KB.push({
@@ -8,7 +8,8 @@ window.ET_KB.push({
   pdf: ['A2_Kardio_Hypertensiver_Notfall.pdf'],
   faelle: ['hypertensiv'],
   zahlen: [['Schwelle (BPR)', 'RRsys > 220 mmHg + Organsymptome'], ['Regelsenkung', 'max. 20 % des Ausgangswertes'], ['Urapidil', '5 mg langsam i.v., Rep. nach 5 min, max. 25 mg'], ['RR-Kontrolle', 'alle 5 min, initial an beiden Armen']],
-  saa: ['Schwellenwert: Das Kompendium definiert den hypertensiven Notfall mit „> 220 mmHg systolisch **und/oder > 120 mmHg diastolisch**“. BPR Hypertensiver Notfall: **RRsys > 220 mmHg** mit klinischen Symptomen; die Grenze RRdiast > 120 mmHg nennt nur der BPR Schlaganfall.',
+  saa: ['Zwei Zielwerte in der SAA beim Aortensyndrom: BPR Akutes Aortensyndrom (S. 115) und SAA Urapidil (S. 70) nennen **RRsys 100–120 mmHg**, der BPR Hypertensiver Notfall (S. 132, Ausnahmen) nennt **RRsys < 140 mmHg**. Die App lehrt 100–120 (spezifischer BPR) – im Examen 100–120 nennen, < 140 als Obergrenze kennen.',
+    'Schwellenwert: Das Kompendium definiert den hypertensiven Notfall mit „> 220 mmHg systolisch **und/oder > 120 mmHg diastolisch**“. BPR Hypertensiver Notfall: **RRsys > 220 mmHg** mit klinischen Symptomen; die Grenze RRdiast > 120 mmHg nennt nur der BPR Schlaganfall.',
     'Sauerstoff: Das Kompendium schreibt „Sauerstoffgabe nur bei SpO₂ < 90 %“. BPR: **bedarfsgerechte** Sauerstoffgabe nach SAA Sauerstoff – Ziel-SpO₂ 92–96 % (mit Hyperkapnierisiko 88–92 %).'],
   info: {
     def: [

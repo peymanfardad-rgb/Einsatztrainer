@@ -1,5 +1,5 @@
 /* Krankheitsbild: Instabile Bradykardie – Block 3.
- * Quelle: Sources/Krankheitsbilder/Instabile_Bradykardie.pdf und Instabile_Bradykardie_Fragen_und_Antworten.pdf,
+ * Quelle: Sources/Themenbloecke/A2_Kardio_Instabile_Bradykardie.pdf (Hauptteil + Fragen & Antworten; früher Sources/Krankheitsbilder, Inhalt gleich),
  * geprüft gegen SAA/BPR 2025 (BPR Instabile Bradykardie S. 137–138, BPR Reanimation Kinder PLS S. 87–88, SAA Externe Schrittmacheranlage S. 35,
  * Atropin S. 45, Epinephrin S. 49, Esketamin S. 50, Morphin S. 62, Sauerstoff S. 68). Format: data/krankheitsbilder/_index.js */
 window.ET_KB.push({

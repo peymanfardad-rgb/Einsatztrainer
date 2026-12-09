@@ -58,7 +58,7 @@ window.ET = window.ET || {};
     ['Long-QT-Syndrom', 'QT-Zeit > 110 % des frequenzabhängigen Normwerts (z.B. 600 ms bei HF 59).', 'Torsade de pointes, Synkope, plötzlicher Herztod. Auslöser: Medikamente, Elektrolyte.'],
     ['Perikarditis', 'Konkave ST-Hebungen in fast allen Ableitungen, keine Spiegelbilder, evtl. PQ-Senkung.', 'Schmerz atem- und lageabhängig, besser im Vornüberbeugen.'],
     ['Perikarderguss', 'Niedervoltage (Extremitäten ≤ 0,5 mV, Brustwand ≤ 0,7 mV), Tachykardie, evtl. elektrischer Alternans.', 'Tamponade: obstruktiver Schock (Beck-Trias), HITS. Perikardpunktion durch den Arzt.'],
-    ['ST-Hebungsinfarkt (STEMI)', 'ST-Hebung ≥ 0,1 mV in 2 benachbarten Ableitungen (V2–V3: ≥ 0,15–0,25 mV) mit Spiegelbild.', '12-Kanal-EKG < 10 min, PCI-Klinik voranmelden. Inferior: V3R/V4R, V1–V3-Senkung: V7–V9.'],
+    ['ST-Hebungsinfarkt (STEMI)', 'ST-Hebung ≥ 0,1 mV in 2 benachbarten Ableitungen (V2–V3: ≥ 0,15–0,25 mV) mit Spiegelbild.', '12-Kanal-EKG < 10 min, PCI-Klinik voranmelden. Inferior: V2R–V4R, V2–V4-Senkung: V7–V9.'],
     ['Digitalis-Wirkung', 'Muldenförmige ST-Senkungen, oft bei Vorhofflimmern.', 'Kein Infarktzeichen. Überdosierung: Bradykardie, AV-Blockierungen, Übelkeit, Farbsehstörungen.']
   ];
   const stemiText = (k) => ({
@@ -66,7 +66,7 @@ window.ET = window.ET || {};
     anterior: 'ST-Hebungen in V1–V4. Meist Ramus interventricularis anterior (RIVA/LAD). Großes Infarktareal, Gefahr von Pumpversagen.',
     lateral: 'ST-Hebungen in I, aVL, V5, V6. Meist Ramus circumflexus (RCX) oder Diagonalast.',
     anterolateral: 'ST-Hebungen in V2–V6, I und aVL. Proximaler Verschluss der LAD möglich: sehr großes Areal.',
-    posterior: 'Nur ST-Senkungen in V1–V3 (Spiegelbild): V7–V9 ableiten! ST-Hebung ≥ 0,05 mV in V7–V9 beweist den posterioren STEMI.',
+    posterior: 'Nur ST-Senkungen in V2–V4 (Spiegelbild): V7–V9 ableiten! ST-Hebung ≥ 0,05 mV in V7–V9 beweist den posterioren STEMI.',
     perikard: 'Konkave ST-Hebungen in fast allen Ableitungen, ohne spiegelbildliche Senkungen (nur aVR gesenkt), evtl. PQ-Senkung. Atem- und lageabhängiger Schmerz. Kein STEMI.'
   }[k] || '');
 

@@ -1,5 +1,5 @@
 /* Krankheitsbild: Akutes Aortensyndrom – Block 2.
- * Quelle: Sources/Krankheitsbilder/Akutes_Aortensyndrom.pdf und Akutes_Aortensyndrom_Fragen_und_Antworten.pdf,
+ * Quelle: Sources/Themenbloecke/A2_Gefaesse_Akutes_Aortensyndrom.pdf (Hauptteil + Fragen & Antworten; früher Sources/Krankheitsbilder, Inhalt gleich),
  * geprüft gegen SAA/BPR 2025 (BPR Akutes Aortensyndrom S. 114–115, BPR Hypertensiver Notfall S. 131–132, SAA Urapidil S. 70,
  * Morphin S. 62, Fentanyl S. 51, ASS S. 43, Heparin S. 56, Sauerstoff S. 68). Format: data/krankheitsbilder/_index.js */
 window.ET_KB.push({
@@ -8,7 +8,8 @@ window.ET_KB.push({
   pdf: ['A2_Gefaesse_Akutes_Aortensyndrom.pdf'],
   faelle: ['aorta'],
   zahlen: [['RR-Seitendifferenz', '> 20 mmHg – höherer Wert zählt'], ['Ziel-RRsys (Urapidil)', '100–120 mmHg, Senkung ab > 140'], ['Permissive Hypotonie', 'möglichst nicht < 80 mmHg'], ['Kontraindiziert', 'ASS und Heparin (STEMI-Mimic!)']],
-  saa: ['Sauerstoff: Das Kompendium schreibt „bedarfsgerechte O₂-Gabe nur bei SpO₂ < 90 %“. BPR: bedarfsgerechte Gabe nach SAA Sauerstoff – **Ziel-SpO₂ 92–96 %** (mit Hyperkapnierisiko 88–92 %).',
+  saa: ['Zwei Zielwerte in der SAA beim Aortensyndrom: BPR Akutes Aortensyndrom (S. 115) und SAA Urapidil (S. 70) nennen **RRsys 100–120 mmHg**, der BPR Hypertensiver Notfall (S. 132, Ausnahmen) nennt **RRsys < 140 mmHg**. Die App lehrt 100–120 (spezifischer BPR) – im Examen 100–120 nennen, < 140 als Obergrenze kennen.',
+    'Sauerstoff: Das Kompendium schreibt „bedarfsgerechte O₂-Gabe nur bei SpO₂ < 90 %“. BPR: bedarfsgerechte Gabe nach SAA Sauerstoff – **Ziel-SpO₂ 92–96 %** (mit Hyperkapnierisiko 88–92 %).',
     'Fentanyl: Das Kompendium nennt es für „starke Schmerzen bei hämodynamischer Instabilität“. SAA Fentanyl: Indikation **starker Schmerz NRS ≥ 6**; zusätzliche SAA-Kontraindikation **Schwangerschaft** (fehlt im Kompendium).'],
   info: {
     def: [

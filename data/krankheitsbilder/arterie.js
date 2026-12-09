@@ -1,5 +1,5 @@
 /* Krankheitsbild: Akuter peripherer arterieller Verschluss – Block 2.
- * Quelle: Sources/Krankheitsbilder/Akuter_peripherer_arterieller_Verschluss.pdf und …_Fragen_un.pdf (Fragen & Antworten),
+ * Quelle: Sources/Themenbloecke/A2_Gefaesse_Akuter_peripherer_arterieller_Verschluss.pdf (Hauptteil + Fragen & Antworten; früher Sources/Krankheitsbilder, Inhalt gleich),
  * geprüft gegen SAA/BPR 2025 (BPR Akuter arterieller Verschluss peripherer Arterien S. 120, BPR Schmerzen S. 104–105,
  * SAA Heparin S. 56, Morphin S. 62, Sauerstoff S. 68, Vollelektrolytlösung S. 71). Format: data/krankheitsbilder/_index.js */
 window.ET_KB.push({

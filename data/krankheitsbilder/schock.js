@@ -1,5 +1,5 @@
 /* Krankheitsbild: Schockformen (kardiogen, hypovolämisch, distributiv) – Block 3.
- * Quelle: Sources/Krankheitsbilder/Schockformen.pdf und Schockformen_Fragen_und_Antworten.pdf,
+ * Quelle: Sources/Themenbloecke/A2_Schock_Schockformen.pdf (Hauptteil + Fragen & Antworten; früher Sources/Krankheitsbilder, Inhalt gleich),
  * geprüft gegen SAA/BPR 2025 (BPR Schock S. 106–107, BPR Kritische Blutung S. 98–99, BPR Anaphylaxie S. 118–119, BPR Polytrauma S. 153–154,
  * BPR Sepsis S. 157–158, SAA Dimetinden S. 48, Epinephrin S. 49, Esketamin S. 50, Morphin S. 62, Prednisolon S. 66, Sauerstoff S. 68,
  * Tranexamsäure S. 69, VEL S. 71). Format: data/krankheitsbilder/_index.js */

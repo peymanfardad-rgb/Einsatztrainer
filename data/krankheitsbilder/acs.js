@@ -1,5 +1,5 @@
 /* Krankheitsbild: Akutes Koronarsyndrom (ACS) – Block 1.
- * Quelle: Sources/Krankheitsbilder/Akutes_Koronarsyndrom_ACS-v2.pdf und ACS_Fragen_und_Antworten.pdf,
+ * Quelle: Sources/Themenbloecke/A2_Kardio_ACS.pdf (Hauptteil + Fragen & Antworten; früher Sources/Krankheitsbilder, Inhalt gleich),
  * geprüft gegen SAA/BPR 2025 (BPR ACS S. 116–117, SAA ASS S. 43, Heparin S. 56, Morphin S. 62, Glyceroltrinitrat S. 55, Metoprolol S. 60, Sauerstoff S. 68).
  * Format: data/krankheitsbilder/_index.js */
 window.ET_KB.push({

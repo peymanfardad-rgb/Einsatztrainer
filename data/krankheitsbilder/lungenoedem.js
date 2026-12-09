@@ -1,5 +1,5 @@
 /* Krankheitsbild: Kardiales Lungenödem – Block 1.
- * Quelle: Sources/Krankheitsbilder/Kardiales_Lungenoedem.pdf und Kardiales_Lungenoedem_Fragen_und_Antworten.pdf,
+ * Quelle: Sources/Themenbloecke/A2_Kardio_Kardiales_Lungenoedem.pdf (Hauptteil + Fragen & Antworten; früher Sources/Krankheitsbilder, Inhalt gleich),
  * geprüft gegen SAA/BPR 2025 (BPR Kardiales Lungenödem S. 143–144, BPR Hypertensiver Notfall S. 131–132, SAA Furosemid S. 52,
  * Glyceroltrinitrat S. 55, Urapidil S. 70, VEL S. 71, Morphin S. 62, CPAP/NIV S. 28). Format: data/krankheitsbilder/_index.js */
 window.ET_KB.push({

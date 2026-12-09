@@ -1,5 +1,5 @@
 /* Krankheitsbild: Instabile Tachykardien – Block 3.
- * Quelle: Sources/Krankheitsbilder/Instabile_Tachykardien.pdf und Instabile_Tachykardien_Fragen_und_Antworten.pdf,
+ * Quelle: Sources/Themenbloecke/A2_Kardio_Instabile_Tachykardien.pdf (Hauptteil + Fragen & Antworten; früher Sources/Krankheitsbilder, Inhalt gleich),
  * geprüft gegen SAA/BPR 2025 (BPR Instabile Tachykardie S. 139–140, BPR Postreanimationstherapie S. 93–94, SAA Manuelle Defibrillation S. 33,
  * Kardioversion S. 34, Amiodaron S. 44, Lidocain S. 59, Metoprolol S. 60, Sauerstoff S. 68). Format: data/krankheitsbilder/_index.js */
 window.ET_KB.push({

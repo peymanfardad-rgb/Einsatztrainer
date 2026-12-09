@@ -1,6 +1,6 @@
 /* Krankheitsbild: Lungenarterienembolie (LAE / fulminante LAE) – Block 2.
- * Quelle: Sources/Krankheitsbilder/Lungenarterienembolie_LAE.pdf, Lungenarterienembolie_LAE_Fragen_und_Antworten.pdf
- * (Fall Herr R., Karten a1, b1–b5, c1–c5) und Lungenarterienembolie_Fragen_und_Antworten.pdf (Fall Frau H., Karten d1–d5, e1–e3;
+ * Quelle: Sources/Themenbloecke/A2_Gefaesse_LAE.pdf (Hauptteil + Fragen & Antworten; früher Sources/Krankheitsbilder, Inhalt gleich)
+ * Alte Aufteilung: LAE_Fragen_und_Antworten (Fall Herr R., Karten a1, b1–b5, c1–c5) und Lungenarterienembolie_Fragen_und_Antworten (Fall Frau H., Karten d1–d5, e1–e3;
  * gleiche Warum-Frage → in a1 zusammengeführt, doppelte Theoriefragen weggelassen).
  * Geprüft gegen SAA/BPR 2025 (BPR Lungenarterienembolie S. 149–150, SAA Heparin S. 56, Morphin S. 62, Sauerstoff S. 68, VEL S. 71).
  * Format: data/krankheitsbilder/_index.js */
