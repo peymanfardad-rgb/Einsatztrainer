@@ -1405,7 +1405,7 @@
       t: 'Schlaganfall', s: '155–156',
       def: 'Präklinisch ist eine sichere Unterscheidung zwischen Ischämie und Blutung nicht möglich.',
       zeichen: ['Bewusstseinsstörung, Vernichtungskopfschmerz, Halbseitensymptomatik', 'Sprach- und Sprechstörungen, Persönlichkeitsveränderung, Sehstörungen', 'neuer Schwindel, Gleichgewichts- / Koordinationsstörung, Übelkeit', 'BE-FAST pathologisch'],
-      vorgehen: ['Atemwege sichern, Ziel-SpO₂ 94–98 %, 30°-Oberkörperhochlagerung', 'i.v.-Zugang am nicht gelähmten Arm', 'BZ < 60 mg/dl → 8–12 g Glucose i.v. (BPR Hypoglykämie)', 'RRsys > 220 / RRdia > 120 → Urapidil (Ziel 180–200 mmHg); RRsys < 120 → 500 ml VEL', 'Temperatur > 38 °C → physikalische Temperatursenkung', 'Voranmeldung Stroke Unit, früh RTH erwägen'],
+      vorgehen: ['Atemwege sichern, Ziel-SpO₂ 94–98 %, 30°-Oberkörperhochlagerung', 'i.v.-Zugang am nicht gelähmten Arm', 'BZ < 60 mg/dl → 8–10 g Glucose i.v. (SAA Glucose; BPR Schlaganfall nennt 8–12 g)', 'RRsys > 220 / RRdia > 120 → Urapidil (Ziel 180–200 mmHg); RRsys < 120 → 500 ml VEL', 'Temperatur > 38 °C → physikalische Temperatursenkung', 'Voranmeldung Stroke Unit, früh RTH erwägen'],
       merke: ['NA-Indikation (instabil): GCS < 11, starker Kopfschmerz, Krampfanfall, RRsys > 220 oder < 120, relevante Tachy- / Bradykardie, SpO₂-Störung, Hypo- / kritische Hyperglykämie, relevante Verletzungen.', 'Differenzialdiagnosen: Hypoglykämie, Hypovolämie, Epilepsie, Intoxikation, Sepsis.']
     },
     trauma: {

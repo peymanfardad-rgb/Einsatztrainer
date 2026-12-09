@@ -34,7 +34,7 @@ window.ET_KB.push({
     dd: [
       'BPR-Pflicht-DD: **Hypoglykämie, Hypovolämie, Epilepsie** (Todd-Parese), **Intoxikation, Sepsis**.',
       '**ICB / SAB**: Vernichtungskopfschmerz, rasche Eintrübung, Erbrechen, Meningismus – präklinisch **nicht sicher abgrenzbar** (nur cCT / cMRT).',
-      '**Hypoglykämie**: BZ < 60 mg/dl → 8–12 g Glukose i.v., rasche Besserung.',
+      '**Hypoglykämie**: BZ < 60 mg/dl → 8–10 g Glukose i.v. (BPR Schlaganfall: 8–12 g), rasche Besserung.',
       'Epilepsie: Anfallsbeschreibung, Zungenbiss, postiktale, flüchtige Halbseitenlähmung.',
       'Sepsis / Hypovolämie / Intox: Fieber, Exsikkose, Hypotonie, Pupillen; im Zweifel immer Stroke Unit.'
     ],
@@ -44,7 +44,7 @@ window.ET_KB.push({
       'i.v.-Zugang **am nicht gelähmten Arm** – dort auch NIBP.',
       '**RRsys < 120 mmHg → 500 ml VEL** (Cave Herzinsuffizienz).',
       'RR **≤ 220/120 tolerieren**; erst **> 220 systolisch und / oder > 120 diastolisch**: **Urapidil 5 mg** langsam i.v., Repetition möglich, max. 25 mg → **Ziel 180–200 mmHg, nicht < 180**.',
-      '**BZ < 60 mg/dl → 8–12 g Glukose i.v.** (max. 20 %, über laufende VEL).',
+      '**BZ < 60 mg/dl → 8–10 g Glukose i.v.** (SAA Glucose; BPR Schlaganfall: 8–12 g; max. 20 %, über laufende VEL).',
       'Temperatur **> 38 °C**: physikalisch senken.',
       'Re-Evaluation alle 5 min: BE-FAST, GCS, Pupillen, NIBP; neue Verschlechterung unter Urapidil → **Senkung sofort stoppen**.'
     ],
@@ -93,7 +93,7 @@ window.ET_KB.push({
     ] },
     { h: '4. Differentialdiagnostik (Stroke Mimics & Hirnblutungen)', t: [
       '• **ICB / SAB:** Vernichtungskopfschmerz (SAB), rasche Eintrübung, Erbrechen, Meningismus · Abgrenzung: Präklinisch nicht sicher von Ischämie trennbar (nur via cCT / cMRT); ASS & Heparin strikt verboten.',
-      '• **Hypoglykämie:** Kaltschweißigkeit, Tachykardie, Verwirrtheit, Krampf oder fokale Paresen · Abgrenzung: Obligate BZ-Messung (< 60 mg/dl bzw. < 3,3 mmol/l); rasche Besserung auf 8–12 g Glukose i.v.',
+      '• **Hypoglykämie:** Kaltschweißigkeit, Tachykardie, Verwirrtheit, Krampf oder fokale Paresen · Abgrenzung: Obligate BZ-Messung (< 60 mg/dl bzw. < 3,3 mmol/l); rasche Besserung auf 8–10 g Glukose i.v. (BPR Schlaganfall: 8–12 g)',
       '• **Epilepsie / Toddsche Parese:** Krampfgeschehen, Zungenbiss, Urinabgang, postiktale Desorientiertheit · Abgrenzung: Anfallsbeschreibung, flüchtige postiktale Halbseitenlähmung.',
       '• **Sepsis / Hypovolämie / Intox:** Fieber, Infektfokus, Exsikkose, Hypotonie oder Miosis / Mydriasis · Abgrenzung: qSOFA (≥ 2) / NEWS2 (≥ 5), Temperatur, Umfeldinspektion; im Zweifel stets Stroke Unit.'
     ] },
@@ -104,7 +104,7 @@ window.ET_KB.push({
       '**Medikamente (Indikation · absolute KI NotSan · Dosierung & Applikation · wichtigste UAW):**',
       '• **Urapidil:** Schlaganfall mit RRsyst > 220 und / oder RRdiast > 120 mmHg · Überempfindlichkeit; Aortenisthmusstenose; Schwangerschaft; < 12 Jahre · 5 mg langsam i.v.; Rep. alle 5 min [SAA: „Repetition möglich“]; max. 25 mg; Ziel: 180–200 mmHg · starker RR-Abfall (Penumbra-Untergang!), Schwindel, Übelkeit.',
       '• **VEL (balanciert):** Hypotonie beim Schlaganfall (RRsyst < 120 mmHg) · Hypervolämie, Lungenödem, Nierenversagen mit Oligo- / Anurie · 500 ml i.v. (Cave: Herzinsuffizienzzeichen) · Hyperhydratation, Lungenödem.',
-      '• **Glucose (max. 20 %):** Hypoglykämie (BZ < 60 mg/dl bzw. < 3,3 mmol/l) · entfällt bei vitaler Hypoglykämie (sichere i.v.-Lage prüfen!) · 8–12 g i.v. (SAA Glucose: 8–10 g über laufende VEL; Kind 0,2 g/kgKG) · Venenreizung, Nekrosen bei Paravasat, Hyperglykämie.',
+      '• **Glucose (max. 20 %):** Hypoglykämie (BZ < 60 mg/dl bzw. < 3,3 mmol/l) · entfällt bei vitaler Hypoglykämie (sichere i.v.-Lage prüfen!) · 8–10 g i.v. über laufende VEL (SAA Glucose; BPR Schlaganfall: 8–12 g; Kind 0,2 g/kgKG) · Venenreizung, Nekrosen bei Paravasat, Hyperglykämie.',
       '**Re-Evaluation:** Engmaschige Kontrolle von BE-FAST, GCS, Pupillen und NIBP alle 5 Minuten. Bei neuer neurologischer Verschlechterung unter Urapidil sofortiger Abbruch der Blutdrucksenkung!',
       '(Im PDF: Abb. 1 – präklinischer Behandlungsalgorithmus „Schlaganfall“ nach SAA/BPR 2025.)'
     ] },
@@ -178,10 +178,10 @@ window.ET_KB.push({
         '**(c) Kinder & Säuglinge:** Auch Kinder können Schlaganfälle erleiden. Bei Kindern < 36 Monaten ist die modifizierte Kinder-GCS (PGCS) anzuwenden; bei Kindern < 12 Jahren ist Urapidil durch den NotSan absolut kontraindiziert.'] },
     { n: 'b6', typ: 'Theorie', q: 'Nenne die sechs Instabilitätskriterien des BPR Schlaganfall (Notarzt), deine eigenverantwortlichen Maßnahmen nach § 2a NotSanG und die drei Verbote an der gelähmten Seite.',
       a: ['Instabil: **GCS < 11**, **starker Kopfschmerz**, **epileptischer Anfall**, **kardiorespiratorische Störung** (SpO₂, RRsys > 220 oder < 120, relevante Tachy- / Bradykardie), **Hypo- / kritische Hyperglykämie**, **relevante Verletzungen** – Transport nicht verzögern (Rendezvous).',
-        'Selbst: Basismaßnahmen, BE-FAST, BZ / Temperatur, 12-Kanal-EKG, O₂ (94–98 %), i.v.-Zugang, **500 ml VEL**, **8–12 g Glukose**, **Urapidil-Titration**.',
+        'Selbst: Basismaßnahmen, BE-FAST, BZ / Temperatur, 12-Kanal-EKG, O₂ (94–98 %), i.v.-Zugang, **500 ml VEL**, **8–10 g Glukose** (BPR: 8–12 g), **Urapidil-Titration**.',
         'Gelähmte Seite: **kein i.v.-Zugang, keine RR-Messung, keine Lagerung** darauf – fehlende Muskelpumpe (verzögerte Wirkung, Thrombose, Druckschaden).'],
       lang: ['**Notarztindikation (6 Instabilitätskriterien BPR Schlaganfall 2025):** (1) Bewusstseinsstörung (GCS < 11), (2) starker Kopfschmerz (V. a. SAB / ICB), (3) epileptischer Anfall, (4) kardiorespiratorische Störung (SpO₂-Abfall, RRsyst > 220 oder < 120 mmHg, relevante Tachy- / Bradykardie), (5) Hypoglykämie oder kritische Hyperglykämie, (6) relevante äußere Verletzungen. Der Notarzt darf den Transport nicht verzögern (ggf. Rendezvous).',
-        '**§ 2a NotSanG:** Eigenverantwortlich durchführbar sind Basismaßnahmen, BE-FAST, BZ / Temp, 12-Kanal-EKG, O₂-Titration (94–98 %), i.v.-Zugang, 500 ml VEL (< 120 mmHg), 8–12 g Glukose (< 60 mg/dl) und Urapidil-Titration (ab > 220/120 mmHg).',
+        '**§ 2a NotSanG:** Eigenverantwortlich durchführbar sind Basismaßnahmen, BE-FAST, BZ / Temp, 12-Kanal-EKG, O₂-Titration (94–98 %), i.v.-Zugang, 500 ml VEL (< 120 mmHg), 8–10 g Glukose (< 60 mg/dl; BPR Schlaganfall: 8–12 g) und Urapidil-Titration (ab > 220/120 mmHg).',
         '**Seitenverbot (gelähmte Extremität):** Kein i.v.-Zugang, keine Blutdruckmessung und keine Lagerung auf der paretischen Seite, da durch die fehlende Muskelvenenpumpe der venöse Rückstrom vermindert ist (verzögerte Medikamentenwirkung, erhöhtes Thrombose- und Druckschadenrisiko).'] },
     { n: 'c1', typ: 'Fallfrage', fall: 'c1', q: 'Beurteile Frau H. nach <c>ABCDE. Auf welcher Seite legst du Monitoring, RR-Manschette und Zugang an?',
       a: ['**Kritisch, zeitkritisch** (Stroke-Alarm).',
@@ -257,7 +257,7 @@ window.ET_KB.push({
     { n: 'k3', typ: 'Kurzabfrage', q: 'Schlaganfall: Therapie nach BPR mit Grenzwerten?',
       a: ['30° Oberkörper, Zugang am **nicht gelähmten** Arm, O₂ Ziel **94–98 %**.',
         '**RRsys < 120 → 500 ml VEL**; **> 220 / > 120 → Urapidil**, Ziel **180–200**.',
-        '**BZ < 60 → 8–12 g Glukose**; Temperatur **> 38 °C** physikalisch senken; Stroke Unit.'] },
+        '**BZ < 60 → 8–10 g Glukose** (BPR: 8–12 g); Temperatur **> 38 °C** physikalisch senken; Stroke Unit.'] },
     { n: 'k4', typ: 'Kurzabfrage', q: 'Schlaganfall: Welche Fallen und Verbote musst du kennen?',
       a: ['RR **≤ 220/120 senken** oder unter **180** drücken.',
         '**ASS / Heparin** präklinisch; **TIA verharmlosen**.',

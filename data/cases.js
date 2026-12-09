@@ -341,7 +341,7 @@ window.ET_CASES = [
       'Rechtsseitige Lähmung + Sprachstörung (Aphasie) + Blick nach links = linke Hirnhälfte betroffen.',
       'Der Zeitpunkt „zuletzt gesund gesehen“ ist entscheidend für die Therapie in der Klinik.',
       'Kein ASS, kein Heparin. Blutdruck erst ab RRsys > 220 / RRdia > 120 mmHg mit Urapidil auf 180–200 mmHg senken; RRsys < 120 mmHg → 500 ml VEL (Cave Herzinsuffizienz).',
-      'Basis: Ziel-SpO₂ 94–98 %, 30°-Oberkörperhochlagerung, Zugang am nicht gelähmten Arm, BZ < 60 mg/dl → 8–12 g Glukose, Temperatur > 38 °C → physikalisch senken.',
+      'Basis: Ziel-SpO₂ 94–98 %, 30°-Oberkörperhochlagerung, Zugang am nicht gelähmten Arm, BZ < 60 mg/dl → 8–10 g Glukose (BPR Schlaganfall: 8–12 g), Temperatur > 38 °C → physikalisch senken.',
       'NA-Indikation (instabil): GCS < 11, starker Kopfschmerz, Krampfanfall, RRsys > 220 oder < 120 mmHg, relevante Tachy-/Bradykardie, SpO₂-Störung, Hypo-/kritische Hyperglykämie, relevante Verletzungen. Herr M. ist stabil.',
       'Antikoagulanzien (Apixaban, Rivaroxaban, Marcumar) immer mit Uhrzeit der letzten Einnahme übergeben.',
       'Voranmeldung in der Stroke Unit spart wertvolle Minuten.'
