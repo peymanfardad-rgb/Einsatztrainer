@@ -915,7 +915,7 @@ details.kbinfo>summary{cursor:pointer;font-weight:700}
 .lsb .gsec .checks li{background:var(--surface-2)}
 /* ===== Eine Seite, zwei Türen 29.3: „Üben“ unten auf Nachschlage-Seiten ===== */
 .df.ueben{border-top:1px dashed var(--line);padding-top:10px;margin-top:12px}
-.panel.ueben h3{margin:0 0 4px;font-size:1rem}
+.panel.ueben h2,.panel.ueben h3{margin:0 0 4px;font-size:1rem}
 /* Algorithmen 29.5: „Passend dazu“ – lange Fall-Titel umbrechen statt überlaufen */
 .passend .cgo{max-width:100%}
 .passend .cchip{white-space:normal;max-width:100%;text-align:left;height:auto;line-height:1.3}
@@ -1093,3 +1093,9 @@ body.lookup .top .wrap:has(.offline:not([hidden]))::after{margin-left:0}
 /* Pfeil ▾ bleibt rechts mittig, auch wenn die Beschreibung zweizeilig umbricht */
 .drug>summary{position:relative;padding-right:24px}
 .drug>summary::after{position:absolute;right:2px;top:0;bottom:0;display:flex;align-items:center}
+
+/* Audit 2 1.99.17: kein Querscrollen durch lange Chips, keine Überlappung im Ordnerkopf, Zahlenfeld groß genug */
+.ljchips .chip,.llinks .chip{flex:0 1 auto;min-width:0;max-width:100%;white-space:normal;height:auto;line-height:1.25;text-align:left}
+.folder>summary b{min-width:min-content}
+.folder>summary .note{white-space:normal;min-width:0;text-align:right}
+.field input[type=number]{min-height:44px;width:6em;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;padding:0 8px}

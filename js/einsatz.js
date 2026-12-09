@@ -232,7 +232,7 @@ window.ET = window.ET || {};
     <div class="row frow"><button type="button" class="btn ghost sm" id="fAll">Alle Ordner öffnen</button><button type="button" class="btn ghost sm" id="fNone">Alle schließen</button></div>
     <div id="dsearch" class="drugs"></div>
     <div class="folders" id="dfold">${areaHTML()}</div>
-    ${(() => { const n = ET.SRS ? ET.SRS.queue((x) => x.deck === 'med').all.length : 0; return `<section class="panel ueben"><h3>Üben</h3><div class="row"><a class="btn sm" href="#/medikamente/karten" id="medDeck">🃏 Karteikarten Medikamente${n ? ` (${n})` : ''}</a><span class="note">Fällige und neue Karten aller Medikamente inkl. Dosis-Fragen. Ein einzelnes Medikament: im Medikament ganz unten „üben“.</span></div></section>`; })()}
+    ${(() => { const n = ET.SRS ? ET.SRS.queue((x) => x.deck === 'med').all.length : 0; return `<section class="panel ueben"><h2>Üben</h2><div class="row"><a class="btn sm" href="#/medikamente/karten" id="medDeck">🃏 Karteikarten Medikamente${n ? ` (${n})` : ''}</a><span class="note">Fällige und neue Karten aller Medikamente inkl. Dosis-Fragen. Ein einzelnes Medikament: im Medikament ganz unten „üben“.</span></div></section>`; })()}
     <p class="note">Für jede Anwendung: 1. Gabe, Repetition, Höchstdosis und Dosierschema – nie über der Höchstdosis. Alter und Gewicht kannst du oben („Berechnet für …“ antippen) oder direkt im geöffneten Medikament eingeben. Nur zu Ausbildungszwecken. Maßgeblich sind die SAA/BPR 2025 und die Freigaben deines ÄLRD. Ohne Gewicht wird es aus dem Alter geschätzt, ohne Alter gilt ein Erwachsener. Volumenangaben „Beispiel“ sind übliche Verdünnungen, keine SAA-Vorgabe.</p>`;
 
     const bindPat = (root) => $$('[data-k]', root).forEach(el => {
