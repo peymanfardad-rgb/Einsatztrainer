@@ -1068,3 +1068,18 @@ details.ind .drug{background:var(--surface-2);box-shadow:none}
 .erecent .note{margin:0 4px 0 0;font-weight:700}
 .erecent .chip{white-space:normal;height:auto;min-height:36px;line-height:1.25}
 .erecent .chip{text-decoration:none;color:var(--ink)}
+
+/* Entschlacken Runde 2 1.99.15 (Impeccable Kritik 2, F13): keine Karte in der Karte */
+/* Einträge in Ordnern (Medikamente, Invasiv, Scores, Kartenstapel) = Zeilen mit Trennlinie */
+.folder .drugs{gap:0}
+.folder .drugs>details.panel.drug{background:transparent;border:0;border-top:1px solid var(--line);border-radius:0;box-shadow:none;padding:10px 2px}
+.folder .drugs>details.panel.drug>summary{min-height:44px}
+.folder .drugs>details.panel.drug[open]>summary b{color:var(--accent)}
+.folder .drugs>details.panel.drug[open]{padding-bottom:16px}
+details.ind .drugs{margin:6px 0 0;padding-left:10px}
+/* Profil „Lernfortschritt“: Bereiche als Abschnitte statt umrandeter Karten */
+.lsecs{gap:0;margin-top:8px}
+details.lsec{border:0;border-top:1px solid var(--line);border-radius:0;background:transparent}
+details.lsec>summary{padding:10px 2px}
+.lsec>.lsb{padding:0 2px 12px}
+.lsec .lsb .checks li{background:var(--surface-2)}
