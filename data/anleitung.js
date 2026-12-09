@@ -1,0 +1,78 @@
+/* EinsatzTrainer – Seite „So funktioniert's“ (Fahrplan Schritt 34, ENTSCHIEDEN 09.12.2026): Einstieg für neue Nutzer.
+ * AKTUELL HALTEN: Jede sichtbare Änderung an der App (neuer Hub-Eintrag, neuer Tab, neue Funktion) hier nachtragen –
+ * der Skill /release fragt danach, und der Selbsttest prüft, dass jeder Eintrag der Hubs Training, Wissen und Einsatz
+ * hier mit seinem Namen vorkommt (Schritt 8zc in tests/run.html).
+ * Aufbau: abschnitte[] mit t (Überschrift), icon, p[] (Absätze), optional tabs[] (Rundgang), schritte[] (nummeriert),
+ * links[] ([href, Text]), install: true (Installationshilfe für das aktuelle Gerät einfügen). **fett** ist erlaubt. */
+window.ET_ANLEITUNG = {
+  intro: 'Der EinsatzTrainer ist dein Übungs-Rettungswagen: echte Einsätze spielen, Wissen nachlesen und im Dienst schnell nachschlagen – alles nach SAA/BPR 2025 und komplett offline. Hier siehst du in drei Minuten, wie alles zusammenhängt.',
+  abschnitte: [
+    {
+      id: 'start', icon: '📲', t: 'Installieren, offline, Updates',
+      p: [
+        'Installiere die App auf deinem Handy: Dann startet sie wie eine normale App vom Startbildschirm und funktioniert **ohne Internet**.',
+        'Nach dem ersten Öffnen liegt alles auf deinem Gerät – Fälle, Lernseiten, Karten, Medikamente. Im Funkloch auf der Wache geht alles weiter.',
+        'Neue Versionen lädt die App selbst. Ist eine bereit, erscheint unten **„Jetzt aktualisieren“** – antippen, fertig. Mitten im Fall oder in der Prüfung stört der Hinweis nicht, er kommt danach. Von Hand: Profil → Einstellungen → „Nach Update suchen“.'
+      ],
+      install: true,
+      links: [['#/profil/install', '📲 App installieren']]
+    },
+    {
+      id: 'tabs', icon: '🧭', t: 'Die vier Tabs',
+      p: ['Unten (am PC oben) wechselst du zwischen vier Bereichen. Oben rechts ist dein **Profil**.'],
+      tabs: [
+        { name: 'Heute', href: '#/', icon: '☀️', text: 'Dein Startpunkt: Fall fortsetzen, 🎲 Zufallsfall (ohne Titel – wie eine echte Alarmierung), Empfehlungen für heute und „Wiederholen“ mit Wissenslücke und fälligen Karten.' },
+        { name: 'Training', href: '#/training', icon: '🚑', text: 'Selbst handeln und üben.', items: [
+          ['Fälle', 'Einsätze mit Live-Monitor – von der Alarmierung bis zur Übergabe, mit Auswertung'],
+          ['Prüfungssimulation', 'Fall, 30 Fragen und Megacode – wie im Examen'],
+          ['Megacode', 'Reanimation nach ALS und PLS'],
+          ['EKG-Trainer', 'Rhythmus erkennen, schockbar oder nicht, STEMI lokalisieren'],
+          ['Skill-Trainer', 'Maßnahmen Schritt für Schritt, mit den typischen Fallen'],
+          ['Quiz gemischt', '10 Fragen aus allen Themenfeldern'],
+          ['Klinische Bilder', 'kurze Fallvignette → Verdachtsdiagnose']
+        ] },
+        { name: 'Wissen', href: '#/wissen', icon: '📖', text: 'Nachlesen und verstehen. Die Suche oben findet Lernseiten, Abschnitte, Krankheitsbilder und deine eigenen Notizen.', items: [
+          ['Themenfelder', 'Lernseiten, Quiz und Karteikarten je Themenfeld der Ausbildung'],
+          ['Krankheitsbilder', 'Kompendium mit Prüfungsfragen'],
+          ['Herangehensweise', 'von der Einsatzstelle (Sicherheit) bis zur Übergabe'],
+          ['EKG: Rhythmus-Lexikon', 'alle Rhythmen mit Kriterien und Beispiel-EKG'],
+          ['Prüfungsfallen & Kollisionsregeln', 'die häufigsten Verwechslungen im Examen'],
+          ['Meine Begriffe', 'deine eigenen Erklärungen und Notizen zu Medikamenten']
+        ] },
+        { name: 'Einsatz', href: '#/einsatz-ordner', icon: '💊', text: 'Schnell nachschlagen im Dienst. Die Suche oben findet Medikamente, Scores, Algorithmen und Maßnahmen.', items: [
+          ['Medikamente & Dosisrechner', 'jede Anwendung nach SAA/BPR 2025, Dosis für Alter und Gewicht – nie über der Höchstdosis; zuerst die Kontraindikationen prüfen'],
+          ['Scores & Schemata', 'Schnellrechner: GCS, BE-FAST, NEXUS, qSOFA, NEWS2 und mehr'],
+          ['Reanimation', 'ALS, PLS, Neugeborene, Post-ROSC'],
+          ['Leitsymptome (BPR)', 'Dyspnoe, Brustschmerz, Synkope, Blutung, Schock, Neuro …'],
+          ['Invasive Maßnahmen', 'Zugänge, Atemweg, Blutung, Elektrotherapie nach SAA']
+        ] }
+      ],
+      links: [['#/profil', '👤 Profil: Level, Lernfortschritt, Erfolge, Sicherung, Einstellungen']]
+    },
+    {
+      id: 'lernen', icon: '🔁', t: 'So lernst du mit der App',
+      schritte: [
+        '**Fall spielen:** Alarmierung lesen, Patient untersuchen (xABCDE), Maßnahmen und Medikamente wählen, übergeben nach SINNHAFT.',
+        '**Auswertung lesen:** was gut war, was gefehlt hat, die Musterübergabe – und danach das Fachwissen-Quiz zum Fall.',
+        '**Wissenslücke:** Jeder Fehler aus Fällen, Quiz und Prüfung landet automatisch dort und kommt wieder, bis er sitzt.',
+        '**Karteikarten:** Planung wie bei Anki (FSRS). Nach „Antwort zeigen“ bewertest du mit Nochmal / Schwer / Gut / Einfach – die App plant die nächste Wiederholung. Fällige Karten findest du unter Heute → „Wiederholen“.',
+        '**XP und Level:** Für Fälle, Quiz und Karten gibt es XP. Level, Abzeichen und deine Lernserie (🔥 Tage in Folge) siehst du im Profil.'
+      ],
+      p: [
+        '**Meine Begriffe:** Auf einer Wissen-Seite ein Wort markieren → „📝 Notiz“ → eigene Erklärung schreiben. Das Wort ist danach überall markiert; antippen zeigt deine Notiz.',
+        '**Meine Notiz:** Im Medikament (Tab Einsatz) direkt unter der Dosis kannst du eigene Hinweise speichern – z. B. wo es auf deiner Wache liegt. Die Suche findet sie wieder.'
+      ],
+      links: [['#/faelle', '🚑 Zu den Fällen'], ['#/luecken', '🧩 Wissenslücke'], ['#/karten/lernen', '🃏 Karten lernen']]
+    },
+    {
+      id: 'sicherung', icon: '💾', t: 'Dein Lernstand und die Sicherung',
+      p: [
+        'Dein Fortschritt liegt **nur auf diesem Gerät** – kein Konto, keine Cloud.',
+        'Sichere ihn regelmäßig: Profil → „Sicherung & Übertragen“ → **„Lernstand sichern (Datei)“**. Wird es Zeit, zeigt der Profil-Chip oben einen Punkt.',
+        '**Neues Handy:** die Sicherungsdatei auf das neue Gerät schicken (Messenger, E-Mail, Cloud) und dort „Sicherung laden“. Karten-Plan, Begriffe und Notizen kommen mit.',
+        'Achtung: Browserdaten löschen oder die App deinstallieren löscht den Lernstand – vorher sichern.'
+      ],
+      links: [['#/profil/sicherung', '💾 Zur Sicherung']]
+    }
+  ]
+};

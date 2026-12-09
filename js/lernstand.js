@@ -24,7 +24,7 @@ window.ET = window.ET || {};
     const sec = (id, icon, title, sumTxt, pct, body) => `<details class="lsec" data-o="${id}" ${op(id)}><summary><span class="lsi" aria-hidden="true">${icon}</span><b>${title}</b><span class="lsn">${sumTxt}</span>${pct != null ? bar(pct) : ''}</summary><div class="lsb">${body}</div></details>`;
     const days = daysSinceBackup(), bkTxt = days == null ? 'noch nie gesichert' : days === 0 ? 'heute gesichert' : `vor ${days} ${days === 1 ? 'Tag' : 'Tagen'} gesichert`;
     const got = (ET.BADGES || []).filter(b => (P.badges || {})[b[0]]).length, st = ET.streak ? ET.streak() : { n: 0 };
-    app().innerHTML = `<div class="pagehead"><h1>Profil</h1><p>Level, Lernfortschritt, Erfolge, Sicherung und Einstellungen – alles liegt nur auf diesem Gerät.</p></div>
+    app().innerHTML = `<div class="pagehead"><h1>Profil</h1><p>Level, Lernfortschritt, Erfolge, Sicherung und Einstellungen – alles liegt nur auf diesem Gerät.</p><p class="aprof"><a href="#/anleitung">📖 So funktioniert's – Einstieg in die App</a></p></div>
       ${!played.length && !tfK && !cprDone.length && !skDone.length && !exams.length ? `<section class="panel welcome"><h2>Noch nichts geübt</h2><p>Nach deinem ersten Fall stehen hier Bestwerte, Fortschritt je Themenfeld und deine Abzeichen.</p><div class="row"><a class="btn primary" href="#/faelle">▶ Fall auswählen</a></div></section>` : ''}
       ${ET.gamePanel ? ET.gamePanel() : ''}
       ${needsBackup() ? `<section class="panel backupbar" id="bkWarn"><span>💾 <b>${days == null ? 'Dein Lernstand wurde noch nie gesichert.' : `Letzte Sicherung vor ${days} Tagen.`}</b> Er liegt nur in diesem Browser – sichere ihn regelmäßig.</span>
@@ -155,6 +155,6 @@ window.ET = window.ET || {};
   const net = () => { const o = $('#offline'); if (o) o.hidden = navigator.onLine; };
   window.addEventListener('online', net); window.addEventListener('offline', net); net();
 
-  Object.assign(ET, { net, installApp, isInstalled });
+  Object.assign(ET, { net, installApp, isInstalled, installHelp });
   render();
 })(window.ET);

@@ -107,6 +107,7 @@ window.ET = window.ET || {};
     (ET.HERAN ? ET.HERAN.topics : []).forEach(h => add('Herangehensweise', '🧭', h.t, h.kurz || '', '#/herangehensweise/' + h.id, wFlat(h.abschnitte)));
     const fa = SCORES.find(x => x.id === 'fallen'); if (fa) add('Prüfungsfallen', '📝', fa.name, fa.kurz || '', '#/wissen/pruefungsfallen', wFlat(fa));
     Object.values(P.notizen || {}).forEach(nz => add('Mein Begriff', '🔖', nz.t, nz.n || '', '#/wissen/begriffe', ''));
+    if (ET.anleitung) add('Anleitung', '📖', "So funktioniert's", 'Anleitung: Tabs, Lernen, Sicherung', '#/anleitung', ET.anleitung.plain());   // Schritt 34
     Object.entries(P.drugNotes || {}).forEach(([id, x]) => { const dr = ET.DRUGS.find(d => d.id === id); if (dr && x.n) add('Meine Notiz', '📝', dr.name, x.n.trim().split(/\n/)[0], '#/einsatz/' + id, x.n); });   // Schritt 33
     return out;
   }

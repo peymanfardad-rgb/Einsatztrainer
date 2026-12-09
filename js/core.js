@@ -54,7 +54,7 @@ window.ET = window.ET || {};
     { id: 'wissen', href: '#/wissen', name: 'Wissen', hub: '/wissen', paths: ['/themenfelder', '/lernen/thema', '/lernen/karten', '/krankheitsbilder', '/herangehensweise', '/ekg/lex'] },
     { id: 'einsatz', href: '#/einsatz-ordner', name: 'Einsatz', hub: '/einsatz-ordner', paths: ['/einsatz', '/invasiv', '/reanimation', '/leitsymptome', '/score', '/medikamente'] }
   ];
-  const PROFIL = ['/profil', '/lernstand', '/erfolge'];   // Profil (Chip oben, kein Tab) – Rücksprung nach Heute
+  const PROFIL = ['/profil', '/lernstand', '/erfolge', '/anleitung'];   // Profil (Chip oben, kein Tab) – Rücksprung nach Heute
   function tabOf(path) {
     let best = null, len = -1;
     for (const t of TABS) {
@@ -77,7 +77,7 @@ window.ET = window.ET || {};
     $$('[data-tab]').forEach(a => a.classList.toggle('on', !!t && a.dataset.tab === t.id));
     document.body.classList.toggle('playing', /^\/fall\//.test(path));
     document.body.classList.toggle('lookup', !!t && t.id === 'einsatz');
-    document.body.classList.toggle('read', /^\/(lernen\/thema|herangehensweise|krankheitsbilder|wissen\/pruefungsfallen)/.test(path));   // Lese-Seiten: Zeilenlänge ~75 Zeichen
+    document.body.classList.toggle('read', /^\/(lernen\/thema|herangehensweise|krankheitsbilder|wissen\/pruefungsfallen|anleitung)/.test(path));   // Lese-Seiten: Zeilenlänge ~75 Zeichen
     document.body.classList.toggle('wide', /^\/(fall\/|reanimation\/megacode\/|pruefung)/.test(path));   // Seiten mit Spalten-Layout behalten die volle Breite (Impeccable F16)
     const look = lookupHref(path); if (look) noteRecent(look);
   }
@@ -154,7 +154,7 @@ window.ET = window.ET || {};
   }
   const daysSinceBackup = () => META.lastBackup ? Math.floor((Date.now() - META.lastBackup) / 864e5) : null;
   // Sicherung nötig: es gibt einen Lernstand und er wurde noch nie oder vor 7+ Tagen gesichert (Warnpunkt am Profil-Chip)
-  const needsBackup = () => !!(P.runs.length || Object.keys(P.lern || {}).length > 10 || Object.keys(P.gaps || {}).length || Object.keys(P.notizen || {}).length) && (daysSinceBackup() == null || daysSinceBackup() >= 7);
+  const needsBackup = () => !!(P.runs.length || Object.keys(P.lern || {}).length > 10 || Object.keys(P.gaps || {}).length || Object.keys(P.notizen || {}).length || Object.keys(P.drugNotes || {}).length) && (daysSinceBackup() == null || daysSinceBackup() >= 7);
   const setCleanup = (fn) => { cleanup = fn; };
   const runCleanup = () => { if (cleanup) { try { cleanup(); } catch (e) { } cleanup = null; } };
   Object.assign(ET, { $, $$, esc, rt, pad2, rnd, pick, shuffle, app, EKG, CASES, ACTIONS, GROUPS, TARGETS, DRUGS, ACT, LVL, store, P, save, SET, applyTheme, route, render, navState, TABS, tabOf, hubRows, hubGroup, listHTML, tableHTML, hashId, bindZoom, setCleanup, runCleanup, META, backupData, exportProgress, shareProgress, canShareFile, daysSinceBackup, needsBackup });

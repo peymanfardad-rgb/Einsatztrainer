@@ -1110,6 +1110,22 @@ body.lookup .top .wrap:has(.offline:not([hidden]))::after{margin-left:0}
 .dnote .dnst{margin:6px 12px 10px}
 .drug summary .dnmark{font-size:.85rem;color:inherit}
 .ubh{font-size:1.05rem;margin:22px 0 8px}
+/* So funktioniert's 1.102.0 (Schritt 34): Lese-Seite */
+.ajump{margin:4px 0 14px}
+.asec{margin-bottom:14px}
+.asec h2{font-size:1.15rem;margin:0 0 8px}
+.asec p{margin:8px 0}
+.asteps{margin:6px 0 10px;padding-left:1.4em}
+.asteps li{margin:6px 0;padding-left:2px}
+.atab{border-top:1px solid var(--line);padding:12px 0 4px;margin-top:10px}
+.atab h3{font-size:1.02rem;margin:0 0 4px}
+.aitems{margin:6px 0 8px;padding-left:1.2em}
+.aitems li{margin:4px 0}
+.alink{display:inline-flex;align-items:center;min-height:44px;font-weight:700;color:var(--accent);text-decoration:none}
+.alinks{margin-top:10px;flex-wrap:wrap}
+.ainst p{margin:0}
+.aprof{margin:6px 0 0}
+.aprof a{font-weight:700;color:var(--accent);text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
 /* Update-Hinweis 1.100.0 (Schritt 32): Leiste über der Tab-Leiste, nie im Fall */
 .updbar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(68px + env(safe-area-inset-bottom));z-index:50;width:min(560px,calc(100vw - 24px));display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 8px 8px 16px;background:var(--surface);color:var(--ink);border:1px solid var(--accent);border-radius:14px;box-shadow:0 8px 28px rgba(10,30,40,.18)}
 .updbar[hidden],body.playing .updbar{display:none}
