@@ -403,8 +403,79 @@ window.ET_SCORES = [
     ]
   },
   {
-    id: 'fallen', name: 'Prüfungsfallen & Kollisionsregeln', kurz: 'Die häufigsten Verwechslungen im Examen', s: '10–11',
-    anwendung: ['Zusammenfassung der Abweichungen zwischen Lehrbüchern / Nachschlagewerken und der SAA/BPR 2025. Im Staatsexamen gilt die SAA/BPR 2025.'],
+    id: 'fallen', name: 'Prüfungsfallen & Kollisionsregeln', kurz: 'Die häufigsten Verwechslungen im Examen', s: '10–11; ergänzt aus Kompendium Themenbloecke A1 (GCS & Kollisionsregeln) und A7 (SAA/BPR-Kollisionsregeln)',
+    anwendung: [
+      'Zusammenfassung der Abweichungen zwischen Lehrbüchern / Nachschlagewerken und der SAA/BPR 2025. Im Staatsexamen gilt die SAA/BPR 2025.',
+      'Warum weichen SAA/BPR ab? Im Pyramidenprozess hat die 6-Länder-AG der ÄLRD die Leitlinien der Fachgesellschaften für nichtärztliches Personal unter präklinischen Bedingungen angepasst. Indikationen, Kontraindikationen, Altersgrenzen und Dosierungen können deshalb bewusst von Fachinformation und Lehrbuch abweichen.',
+      'Die Kontraindikationen der SAA gelten für NotSan als absolut, solange kein NA / TNA eingebunden ist.',
+      'Vorab-Delegation (§ 4 Abs. 2 Nr. 2c NotSanG, Handeln nach SAA/BPR): Die Anordnungsverantwortung liegt beim ÄLRD, der NotSan trägt die Durchführungsverantwortung.',
+      '§ 2a NotSanG (eigenverantwortliche Heilkunde ohne Delegation): Indikations- und Durchführungsverantwortung liegen beim NotSan. Es gelten 4 Bedingungen, die alle erfüllt sein müssen: in der Ausbildung erlernt, sicher beherrscht, nötig gegen Lebensgefahr oder wesentliche Folgeschäden, kein NA rechtzeitig verfügbar.'
+    ],
+    tabellen: [
+      { titel: 'GCS & Bewusstsein: SAA/BPR 2025 vs. Lehrbuch', kopf: ['Thema', 'SAA/BPR 2025', 'Lehrbuch / Kompendium (nachrangig)', 'Prüfungskonsequenz'], zeilen: [
+        ['SHT-Schweregrad', '15–13 leicht, 12–9 mittelschwer, 8–3 schwer', 'teils 12–8 mittelschwer, 7–3 schwer', 'Die Grenze liegt zwischen 9 und 8: GCS 8 = schweres SHT'],
+        ['Schwere Bewusstseinsstörung', 'GCS ≤ 8 (Scores-Übersicht / S3-Leitlinie); BPR: Koma = keine Schutzreflexe', 'teils GCS < 8 oder < 9', 'Schon bei genau 8 Punkten: Atemweg sichern, NA nachfordern'],
+        ['qSOFA (Bewusstsein)', 'Punkt bei GCS < 15', 'teils erst ab GCS ≤ 13', 'Schon GCS 14 ergibt 1 Punkt'],
+        ['Einwilligungsfähigkeit', 'GCS < 15, Desorientierung, Alkohol / Drogen oder Zustand direkt nach Krampfanfall / Hypoglykämie sprechen gegen Einwilligungsfähigkeit (BPR)', 'teils nur „klinische Gesamtschau“', 'Eine Verweigerung bei GCS < 15 ist nicht wirksam: NA / TNA hinzuziehen, nach mutmaßlichem Willen handeln'],
+        ['Morphin und Bewusstsein', 'KI: Sopor, Koma, Atemdepression; Somnolenz = Vorsicht', 'Kompendium: „absolute KI ab GCS < 14“', 'Entscheidend ist der WASB-Befund, nicht ein fester GCS-Wert'],
+        ['Schlaganfall', 'instabil (NA) u. a. bei GCS < 11 (BPR Schlaganfall)', '–', 'NA nachfordern'],
+        ['Schockraum nach Trauma', 'D-Problem: GCS ≤ 12 (S3-Kriterien im BPR Polytrauma)', '–', 'Schockraum voranmelden'],
+        ['HWS bei schwerem SHT', 'MILS, Headblocks, Vakuummatratze; ein starrer Kragen staut die Halsvenen und erhöht den Hirndruck', 'teils Kragen bei jedem Trauma', 'Kragen zurückhaltend einsetzen, Immobilisation nicht erzwingen'],
+        ['Kinder-GCS (< 36 Monate)', 'V: Plappern / Brabbeln 5, Schreien aber tröstbar 4, untröstbar 3, Stöhnen 2, keine Reaktion 1; E3 = auf Schreien; M6 = spontane Bewegungen', 'Erwachsenen-GCS', 'Bei Kleinkindern immer die Kinder-GCS verwenden']
+      ] },
+      { titel: 'Sauerstoff, Kreislauf und Trauma', kopf: ['Bereich', 'SAA/BPR 2025', 'Lehrbuch / Kompendium (nachrangig)', 'Prüfungskonsequenz'], zeilen: [
+        ['O₂ allgemein', 'bedarfsgerecht, Ziel-SpO₂ 92–96 % (SAA Sauerstoff)', 'pauschal 94–98 % oder 95–98 %', 'Sauerstoff ist ein Medikament: titrieren'],
+        ['O₂ mit Hyperkapnierisiko', '88–92 % (COPD, Mukoviszidose, Thoraxdeformität, neuromuskulär, BMI > 40)', '–', 'Haldane-Effekt: zu viel O₂ setzt CO₂ frei → CO₂-Narkose'],
+        ['O₂ beim ACS', 'keine Routinegabe bei SpO₂ über 90 %; bei Hypoxie, Dyspnoe oder Herzinsuffizienz Ziel 94–96 % (BPR ACS)', 'pauschale O₂-Gabe', 'Hyperoxie verengt die Koronarien'],
+        ['O₂ Schlaganfall / nach ROSC', '94–98 % (BPR)', '–', 'Sonderfälle im BPR'],
+        ['O₂ ohne Zielwert', '15 l/min bei CO-Intoxikation, Tauchunfall, schwerer Atemnot, kritisch krank ohne SpO₂-Signal', '–', 'Bei CO zeigt das Pulsoxymeter falsch-normale Werte'],
+        ['Neugeborene (NLS)', 'Start mit Raumluft; präduktale SpO₂ rechter Arm: 2 min 60 %, 3 min 70 %, 4 min 80 %, 5 min 85 %, 10 min 90 %', 'teils sofort O₂', 'Nicht routinemäßig 100 % O₂'],
+        ['Permissive Hypotonie', 'isolierte Blutung RRsyst 80–90 mmHg; mit SHT RRsyst ≥ 90–100 (S3-Leitlinie, der BPR nennt keine Zahl)', 'teils > 110–120 bei SHT', 'Bei SHT ist permissive Hypotonie verboten (CPP = MAP − ICP)'],
+        ['Beckenschlinge', 'Kompression in Höhe der Trochanteren majores; im Rettungsdienst nicht öffnen', 'manuelle Stabilitätsprüfung, Anlage über den Beckenkämmen', 'Kein Kompressionstest; zu hoch angelegt sprengt sie das Becken auf'],
+        ['Akuter arterieller Verschluss', 'Extremität tief und weich lagern, keine Wärme oder Kälte', 'Hochlagerung (Verwechslung mit Ödem)', 'Hochlagern oder Gehen beendet die Restdurchblutung'],
+        ['Akutes Aortensyndrom', 'RRsyst > 140 mmHg: Urapidil, Ziel RRsyst 100–120 mmHg', '–', 'Kein ASS, kein Heparin'],
+        ['Schlaganfall-Blutdruck', 'erst über 220/120 mmHg senken, nicht unter 180 mmHg', '–', 'Penumbra braucht Perfusionsdruck'],
+        ['Kardioversion (NotSan)', 'nur Tachykardie mit Instabilität UND Bewusstlosigkeit; 150 J synchronisiert, bis zu 2× wiederholen', '–', 'Bei wachem Patienten KI für NotSan'],
+        ['CPAP / NIV', 'Abbruch bei zunehmender Bewusstseinstrübung, Kreislaufdepression, Erschöpfung oder Intoleranz', 'Kompendium: feste Grenze „RR < 90“', 'Abbruchkriterien kennen']
+      ] },
+      { titel: 'Medikamente: SAA 2025 vs. Lehrbuch', kopf: ['Wirkstoff', 'SAA 2025', 'Lehrbuch / Kompendium (nachrangig)', 'Falle / Kontraindikation'], zeilen: [
+        ['ASS', '250 mg langsam i.v. oder 200 mg p.o., keine Repetition', '150–500 mg', 'KI: V. a. Aortensyndrom, letztes Trimenon; nicht < 18 J.'],
+        ['Heparin', '5.000 I.E. i.v., keine Repetition', '70–100 I.E./kgKG', 'LAE nur bei Wells ≥ 5 UND sPESI ≥ 1; KI: OP / schweres Trauma < 4 Wochen, Aortensyndrom, ICB / Schlaganfall'],
+        ['Prednisolon', 'Bronchialobstruktion > 12 J. 80 mg i.v., ≤ 12 J. 2 mg/kgKG (max. 80 mg) oder 100 mg rektal; Anaphylaxie > 12 J. 250 mg; Pseudokrupp 100 mg rektal', 'pauschal 100 oder 250 mg', 'Die Dosis hängt von der Indikation ab'],
+        ['Salbutamol', '> 12 J. 2,5 mg, 4–12 J. 1,25 mg inhalativ; 1× Repetition nach 10 min', 'teils 5 mg', 'Nicht < 4 J.; Ipratropium nicht < 6 J.'],
+        ['Morphin', 'ab NRS ≥ 6; 2 mg langsam i.v. alle 3–4 min, max. 10 mg', 'teils ab NRS ≥ 4', 'KI: Sopor / Koma, Atemdepression; nicht < 21 kgKG'],
+        ['Nalbuphin', 'ab NRS ≥ 6; < 65 J. 0,2 mg/kgKG, ≥ 65 J. 0,1 mg/kgKG, max. 20 mg', '„universeller Morphin-Ersatz“', 'KI: Dauertherapie mit µ-Agonisten / Methadon (Entzug!), Schwangerschaft; nicht < 21 kgKG'],
+        ['Midazolam (Krampfanfall)', 'Erwachsene 10 mg i.m. / nasal / buccal oder 0,1 mg/kgKG i.v.; 1× Repetition, max. 20 mg; Kinder buccal 3 Monate–4 J. ohne Repetition, nasal Repetition erst > 10 kgKG', 'Kompendium: „5 mg i.v.“, „Repetition nach 5 min“', 'KI: primär hypoxischer Krampf; keine Anwendung < 3 Monate'],
+        ['Urapidil', '5 mg langsam i.v., Repetition möglich, max. 25 mg', '12,5–50 mg, Nitrendipin', 'KI: Schwangerschaft, nicht korrigierte Aortenisthmusstenose; nicht < 12 J.'],
+        ['Tranexamsäure', '15 mg/kgKG (max. 1 g) als Kurzinfusion über 15 min, nur innerhalb von 3 h nach Trauma', 'i.v.-Bolus; Kompendium: „10–15 min“', 'KI: Schwangerschaft; nicht < 6 J.; bei isoliertem SHT nicht empfohlen'],
+        ['Epinephrin (Anaphylaxie ab Stadium II)', '0,5 mg i.m. (> 12 J.), 0,3 mg (6–12 J.), 0,15 mg (< 6 J.)', 'i.v.-Gabe', 'Sofort i.m., kein Zeitverlust durch Venenzugang; keine unverdünnten i.v.-Boli'],
+        ['Naloxon', 'erst Kommandoatmung, O₂, Beutel-Maske; dann 0,1 mg langsam i.v. alle 2 min (Kinder 0,01 mg/kgKG) bis Spontanatmung und Schutzreflexe', 'voller Bolus 0,4 mg', 'Nicht wach spritzen (Entzug); Opioid wirkt länger → weiter überwachen'],
+        ['Glucose', 'BZ < 60 mg/dl; 8–10 g i.v. (Kinder 0,2 g/kgKG); wach und schluckfähig → p.o.', 'Kompendium: 8–12 g', 'Bei jeder Bewusstseinsstörung BZ messen'],
+        ['Esketamin', 'ab NRS ≥ 6', '–', 'KI u. a.: RR > 180/100, ACS, gesteigerter Hirndruck, Schwangerschaft, Sopor / Koma'],
+        ['Butylscopolamin', '0,3 mg/kgKG langsam i.v., max. 20 mg', 'bei Nierenkolik', 'Bei Nierenkolik laut Leitlinie nicht mehr angezeigt; KI: Ileus, Engwinkelglaukom, Tachyarrhythmie; nicht < 12 J.']
+      ] },
+      { titel: 'Alters- und Gewichtsgrenzen (SAA 2025)', kopf: ['Grenze', 'keine Anwendung durch NotSan'], zeilen: [
+        ['< 3 Monate', 'Midazolam'],
+        ['< 4 Jahre', 'Salbutamol'],
+        ['< 6 Jahre', 'Ipratropiumbromid, Tranexamsäure'],
+        ['< 10 kgKG', 'Esketamin; Midazolam zur Analgosedierung'],
+        ['< 12 Jahre', 'Urapidil, Dimetinden, Butylscopolamin, Furosemid, Glyceroltrinitrat'],
+        ['< 18 Jahre', 'ASS, Metoprolol'],
+        ['< 21 kgKG (ca. 6 J.)', 'Morphin, Fentanyl, Nalbuphin'],
+        ['Einwilligung Minderjähriger', 'Kinder < 14 J. nicht einwilligungsfähig, Jugendliche > 16 J. oft schon (Einzelfall)']
+      ] },
+      { titel: 'Abweichende Angaben in den Kompendien A1 / A7 (SAA gilt)', kopf: ['Kompendium', 'SAA/BPR 2025'], zeilen: [
+        ['Morphin: „absolute KI bei GCS < 14“', 'KI nur Sopor / Koma und Atemdepression; Somnolenz = Vorsicht'],
+        ['Midazolam Status: „5 mg i.v. (> 60 J. / < 50 kg: 1 mg), Repetition nach 5 min“', '0,1 mg/kgKG i.v. oder 10 mg i.m. / nasal / buccal; 1× Repetition ohne festes Intervall, max. 20 mg (1 mg / 2 mg gilt für die Analgosedierung)'],
+        ['Glucose: „8–12 g“, KI Hyperglykämie', '8–10 g; KI: entfällt'],
+        ['Tranexamsäure: „KI isoliertes SHT, vor der Geburt“; Kurzinfusion „10–15 min“', 'KI Schwangerschaft (gesamte), < 6 J.; isoliertes SHT „nicht empfohlen“; Kurzinfusion über 15 min'],
+        ['O₂ „Stroke / ROSC 94–98 %“ als Regel für alle', 'allgemein 92–96 %; 94–98 % nur in den BPR Schlaganfall / Post-ROSC'],
+        ['„NA bei GCS ≤ 8“, „Intubation ab GCS ≤ 8“', 'GCS ≤ 8 steht in der Scores-Übersicht / S3-Leitlinie; der BPR beschreibt Schutzreflexe, keine GCS-Zahl'],
+        ['SHT: RRsyst ≥ 90–100 / MAP ≥ 80–90, kurze Hyperventilation etCO₂ 30–35 mmHg', 'S3-Leitlinie / Lehrbuch; der BPR fordert Normoventilation und nennt keine Zahl'],
+        ['Naloxon: 0,4 mg auf 4 ml verdünnen, „mindestens 6 h Klinik“', 'SAA: 0,1 mg fraktioniert alle 2 min, fortgesetzte Überwachung; Verdünnung / 6 h = Lehrbuch'],
+        ['CPAP / NIV: Abbruch bei „RR < 90 mmHg“', 'Abbruch bei zunehmender Kreislaufdepression / Bewusstseinstrübung (keine Zahl)']
+      ] }
+    ],
     ergebnis: [
       'sPESI: HF ≥ 110/min (nicht ≥ 100). HF 105 ohne weitere Punkte → kein Heparin.',
       'Heparin bei LAE: erst Wells ≥ 5 UND sPESI ≥ 1. Vorher Aortensyndrom, OP / Trauma < 4 Wochen, HIT, therapeutische Antikoagulation ausschließen.',
@@ -414,13 +485,60 @@ window.ET_SCORES = [
       'Schlaganfall: ≤ 220/120 mmHg nicht senken; Ziel 180–200 mmHg; Lyse bis 9 h, Thrombektomie bis 24 h im erweiterten Fenster.',
       'Wells LAE vs. TVT nie vermischen; bei schwerem SHT ICP-Anstieg durch starren Kragen bedenken; Immobilisation nicht erzwingen.'
     ],
+    merke: [
+      '## Die 5 größten Prüfungs-Red-Flags',
+      'ASS / Heparin ohne RR-Messung an beiden Armen (Aortensyndrom) oder bei Schlaganfall vor der Bildgebung.',
+      'Unverdünnte Epinephrin-i.v.-Boli bei Anaphylaxie, statt sofort i.m.',
+      'Heparin bei LAE ohne Wells ≥ 5 UND sPESI ≥ 1 (HF ≥ 110/min!).',
+      'Permissive Hypotonie bei SHT, starrer Kragen bei schwerem SHT, Beckenschlinge über den Beckenkämmen.',
+      'Transportverweigerung bei GCS < 15 akzeptieren.',
+      '## Weitere Fallen',
+      'Cushing-Trias (Hypertonie + Bradykardie + Atemstörung) mit einseitig weiter, lichtstarrer Pupille = Einklemmung. Den Blutdruck nicht senken.',
+      'Inferiorer STEMI + Rücken- / Schulterblattschmerz + RR-Differenz > 20 mmHg = Aortensyndrom, bis das Gegenteil bewiesen ist (Dissektion in die rechte Koronararterie).',
+      'Bei jeder Bewusstseinsstörung den BZ messen. Eine gefundene Ursache schließt eine zweite nie aus (z. B. Hypoglykämie + Sturz).',
+      'Scores nie ohne klinischen Kontext: qSOFA nur bei Infektverdacht, Wells / sPESI nicht bei Hinweisen auf ein Aortensyndrom.',
+      'Nalbuphin bei Dauertherapie mit µ-Opioiden (Oxycodon, Fentanyl-Pflaster, Methadon) löst einen Entzug aus.',
+      'Kinder: kein Heimlich-Manöver < 1 J. (5 Rückenschläge + 5 Thoraxkompressionen); bei Verdacht auf Epiglottitis keine Racheninspektion mit Spatel.',
+      'Notgeburt: nicht vaginal tasten, nicht an der Nabelschnur ziehen.',
+      'NotSan-Analgesie erst ab NRS ≥ 6; Naloxon nur bis zur Spontanatmung titrieren, danach weiter überwachen.'
+    ],
     karten: [
       { q: 'Patient mit V.a. LAE, HF 105/min, sonst keine sPESI-Kriterien. Heparin?', a: ['nein', 'sPESI = 0 (Grenze HF ≥ 110/min)', 'Wells ≥ 5 allein reicht nicht'] },
       { q: 'Infektpatient, GCS 14, AF 23/min, RR 118/70. qSOFA?', a: ['2 Punkte (GCS < 15 und AF ≥ 22)', 'positiv → BPR Sepsis'] },
       { q: 'NEWS2-Summe 4, aber Atemfrequenz 26/min. Risiko?', a: ['mindestens moderat', '3 Punkte in einer Kategorie (AF ≥ 25)'] },
       { q: 'Schlaganfall, RR 210/115 mmHg. Senken?', a: ['nein', 'erst ab > 220 / > 120 mmHg'] },
       { q: 'GCS 12 nach Sturz. Welcher SHT-Grad nach SAA/BPR 2025?', a: ['mittelschweres SHT (12–9)'] },
-      { q: 'Unfallopfer verweigert vehement den Stiffneck. Was gilt?', a: ['absolute Intoleranz = Kontraindikation, nicht erzwingen', 'Alternativen (Headblocks, Vakuummatratze), engmaschige pDMS-Kontrolle'] }
+      { q: 'Unfallopfer verweigert vehement den Stiffneck. Was gilt?', a: ['absolute Intoleranz = Kontraindikation, nicht erzwingen', 'Alternativen (Headblocks, Vakuummatratze), engmaschige pDMS-Kontrolle'] },
+      { q: 'Monro-Kellie-Doktrin: Warum steigt der Hirndruck plötzlich steil an?', a: ['Schädel starr: Hirn ~80 %, Blut ~10 %, Liquor ~10 %, Gesamtvolumen konstant', 'zuerst werden Liquor und venöses Blut verdrängt', 'sind die Reserven erschöpft, steigt der ICP schon bei wenigen ml exponentiell (normal < 15, pathologisch > 20–25 mmHg)', 'CPP = MAP − ICP (Ziel ≥ 60–70 mmHg) bricht ein → sekundäre Hirnischämie'] },
+      { q: 'Cushing-Trias und einseitig weite Pupille: Was bedeutet das?', a: ['Hypertonie (hält den CPP gegen den ICP), Bradykardie (Barorezeptoren), pathologische Atmung (Cheyne-Stokes, Biot)', 'weite, lichtstarre Pupille auf der Seite der Läsion: Herniation drückt auf den N. oculomotorius (III)', '= drohende Einklemmung', 'Blutdruck nicht senken, sonst bricht der CPP ein'] },
+      { q: 'Nenne die 4 GCS-Kollisionsregeln SAA/BPR 2025 vs. Lehrbuch.', a: ['SHT: 15–13 leicht, 12–9 mittelschwer, 8–3 schwer', 'schwere Bewusstseinsstörung / Schutzreflexverlust: GCS ≤ 8 (nicht < 8)', 'qSOFA-Punkt schon bei GCS < 15', 'Kinder < 36 Monate: Kinder-GCS (Plappern 5, tröstbar 4, untröstbar 3, Stöhnen 2, nichts 1)'] },
+      { q: 'Akute Bewusstseinsstörung: Welche 5 Ursachengruppen klärst du ab (BPR Zentrales neurologisches Defizit)?', a: ['A/B: Hypoxie, Hyperkapnie, Atemwegsverlegung', 'C: Schock, instabile Brady- / Tachykardie, Synkope', 'neurologisch: Schlaganfall, ICB / SAB, SHT, Krampfanfall', 'metabolisch: Hypoglykämie < 60 mg/dl, Hyperglykämie', 'toxisch / sonstige: Opioide, Alkohol, CO, Sepsis, Hypo- / Hyperthermie, Delir'] },
+      { q: 'Generalisierter Anfall, konvulsive Synkope, dissoziativer Anfall: Wie unterscheidest du sie?', a: ['generalisiert: 1–3 min, synchrone Kloni, Augen offen, lateraler Zungenbiss, langsame Reorientierung (> 5–15 min)', 'Synkope: < 15–30 s, asynchrone Zuckungen, blass, rasch wieder orientiert (< 1–2 min)', 'dissoziativ: lange Dauer, Beckenheben / Kopfschütteln, Augen zugekniffen (Widerstand beim Öffnen), rasches Aufklaren'] },
+      { q: 'Kinder < 36 Monate, Demenz, Schwangere: Was beachtest du bei Bewusstseinsstörung?', a: ['Kleinkind: Pädiatrisches Beurteilungsdreieck, AVPU, Kinder-GCS, immer BZ (1. Lebensjahr an der Ferse)', 'Demenz / Aphasie: verbaler Score kaum verwertbar, entscheidend ist die Änderung zum Ausgangszustand (Fremdanamnese)', 'Schwangere ab 20. SSW: 15–30° Linksseitenlage; an Präeklampsie / Eklampsie denken', 'Urapidil in der Schwangerschaft = KI (SAA)'] },
+      { q: 'Verwirrter, alkoholisierter Patient (GCS 14) nach Sturz auf den Kopf lehnt alles ab. Was gilt?', a: ['nicht einwilligungsfähig (BPR: GCS < 15, Alkohol, Desorientierung)', 'Unterschrift unter einer Verweigerung ist unwirksam', 'Garantenstellung (§ 13 StGB): nach mutmaßlichem Willen handeln, ggf. § 34 StGB', 'NA / TNA und ggf. Polizei hinzuziehen, alles dokumentieren'] },
+      { q: 'Fall Fahrradsturz: 58 J., ohne Helm, öffnet die Augen auf Aufforderung, desorientiert, wehrt Schmerz gezielt ab. GCS und SHT-Grad?', a: ['E3 + V4 + M5 = GCS 12', 'mittelschweres SHT (12–9)', 'NEXUS nicht erfüllt (GCS ≠ 15) → achsengerecht immobilisieren', 'Vakuummatratze + Headblocks, MILS, kein starrer Kragen'] },
+      { q: 'Fall Fahrradsturz (GCS 12, Kopfschmerz NRS 7): Welche gezielten SAMPLER-Fragen?', a: ['M: Gerinnungshemmer (DOAK, Marcumar, ASS, Clopidogrel) → Blutungsrisiko', 'E / P: Ging dem Sturz etwas voraus (Synkope, Krampf, Brustschmerz, Hypoglykämie)? Amnesie?', 'L: letzte Mahlzeit (Aspirationsrisiko bei Narkose)'] },
+      { q: 'Fall Fahrradsturz: Arbeitsdiagnose und welche Sturzursachen klärst du ab?', a: ['mittelschweres SHT, V. a. intrakranielle Blutung (Epiduralhämatom nach freiem Intervall, Subduralhämatom)', 'Hypoglykämie (BZ 102 → ausgeschlossen)', 'kardiale Synkope / Rhythmusstörung → 12-Kanal-EKG', 'Schlaganfall / SAB oder Intoxikation'] },
+      { q: 'Fall Fahrradsturz (GCS 12, RR 145/85, SpO₂ 93 %, NRS 7): Basismaßnahmen und Analgesie?', a: ['30° Oberkörper hoch in Neutralposition (kreislaufstabil)', 'O₂ bedarfsgerecht, Ziel 92–96 % (SAA)', 'i.v.-Zugang, Monitoring, GCS und Pupillen engmaschig', 'Morphin: nur mit Vorsicht (Somnolenz); Esketamin: KI bei Zeichen von Hirndruck → Analgesie mit NA absprechen'] },
+      { q: 'Fall Fahrradsturz, Verlauf: Augen auf Schmerz, Stöhnen, Beugesynergismen, RR 195/105, HF 48, AF 10, linke Pupille weit. Bewertung und Sofortmaßnahmen?', a: ['E2 + V2 + M3 = GCS 7 → schweres SHT, Lebensgefahr', 'Cushing-Trias + Anisokorie = Einklemmung', 'Atemweg freimachen (Esmarch, Wendl / Guedel unter MILS), Absaugbereitschaft', 'Beutel-Masken-Beatmung FiO₂ 1,0, ggf. EGA, Kapnographie; NA sofort'] },
+      { q: 'Fall Fahrradsturz (GCS 7, Einklemmung): Ziel-Blutdruck und Ziel-etCO₂?', a: ['keine permissive Hypotonie: RRsyst ≥ 90–100 mmHg (S3-Leitlinie)', 'den Cushing-Hochdruck nicht senken', 'Normoventilation etCO₂ 35–40 mmHg', 'kurze milde Hyperventilation (30–35 mmHg) nur bei manifester Einklemmung, mit NA (Lehrbuch)'] },
+      { q: 'Fall Fahrradsturz (GCS 7): Taktik, Zielklinik und ISBAR?', a: ['NA mit höchster Dringlichkeit, RTH prüfen', 'Vakuummatratze + Headblocks ohne Kragen, Intubation durch NA vorbereiten', 'überregionales Traumazentrum mit CT, Schockraum, Neurochirurgie', 'ISBAR: Identifikation – Situation (GCS 12 → 7, Anisokorie) – Background – Assessment / Recommendation'] },
+      { q: 'Warum darf die SAA/BPR 2025 von Lehrbuch und Fachinformation abweichen?', a: ['Pyramidenprozess: Leitlinien für nichtärztliches Personal präklinisch angepasst', 'Indikation, KI, Altersgrenzen und Dosis bewusst verändert', 'SAA-KI sind für NotSan ohne NA / TNA absolut', 'im Examen gilt ausnahmslos die SAA/BPR 2025'] },
+      { q: 'Vorab-Delegation oder § 2a NotSanG: Was ist der Unterschied?', a: ['Vorab-Delegation (§ 4 Abs. 2 Nr. 2c): Handeln nach SAA/BPR, NotSan trägt die Durchführungsverantwortung', '§ 2a: eigenverantwortlich, NotSan trägt Indikations- und Durchführungsverantwortung', '§ 2a nur, wenn alle 4 erfüllt: erlernt, beherrscht, Lebensgefahr / wesentlicher Folgeschaden, kein NA rechtzeitig'] },
+      { q: 'Inferiorer STEMI (II, III, aVF): Warum misst du vor ASS / Heparin den RR an beiden Armen?', a: ['eine Typ-A-Dissektion kann die rechte Koronararterie verlegen → inferiores STEMI-Bild', 'Verlegung der A. subclavia links → RR-Differenz > 20 mmHg, Pulsdefizit', 'ASS / Heparin würden die Blutung verstärken (Ruptur)', 'Aortensyndrom: RRsyst > 140 → Urapidil, Ziel 100–120 mmHg'] },
+      { q: 'Permissive Hypotonie, Beckenschlinge, TXA: Was sind die Trauma-Fallen?', a: ['isolierte Blutung: RRsyst 80–90 mmHg; mit schwerem SHT verboten (CPP)', 'Beckenschlinge auf Höhe der Trochanteren majores, kein Kompressionstest', 'TXA 15 mg/kgKG (max. 1 g) über 15 min, nur ≤ 3 h nach Trauma', 'TXA-KI: Schwangerschaft, < 6 J.; bei isoliertem SHT nicht empfohlen'] },
+      { q: 'Nenne die SpO₂-Zielbereiche nach SAA/BPR 2025.', a: ['allgemein 92–96 %, mit Hyperkapnierisiko (COPD) 88–92 %', 'ACS: keine Routine über 90 %, bei Indikation 94–96 %', 'Schlaganfall und nach ROSC 94–98 %', 'NLS: Start mit Raumluft, präduktal 5 min 85 %, 10 min 90 %', 'CO-Intoxikation: 15 l/min ohne Zielwert (SpO₂ falsch normal)'] },
+      { q: 'Morphin, Nalbuphin, Naloxon: Was sind die SAA-Fallen?', a: ['Morphin: ab NRS ≥ 6, 2 mg alle 3–4 min, max. 10 mg; KI Sopor / Koma, Atemdepression; nicht < 21 kgKG', 'Nalbuphin: < 65 J. 0,2 / ≥ 65 J. 0,1 mg/kgKG; KI µ-Opioid-Dauertherapie / Methadon, Schwangerschaft', 'Naloxon: 0,1 mg alle 2 min bis Spontanatmung; Opioid wirkt länger → Überwachung'] },
+      { q: 'ASS, Prednisolon, Salbutamol, Epinephrin: Welche SAA-Dosis gilt (Erwachsene)?', a: ['ASS 250 mg i.v. / 200 mg p.o.; KI Aortensyndrom, letztes Trimenon, < 18 J.', 'Prednisolon > 12 J.: Bronchialobstruktion 80 mg, Anaphylaxie 250 mg i.v.', 'Salbutamol > 12 J. 2,5 mg (4–12 J. 1,25 mg), nicht < 4 J.', 'Epinephrin Anaphylaxie 0,5 mg i.m. (6–12 J. 0,3, < 6 J. 0,15 mg)'] },
+      { q: 'Nenne Alters- und Gewichtsgrenzen der SAA 2025.', a: ['Midazolam nicht < 3 Monate; Krampf-Repetition buccal erst ab 5 J., nasal erst > 10 kgKG', 'Ipratropium und TXA nicht < 6 J.', 'Urapidil, Dimetinden, Butylscopolamin, Furosemid, Glyceroltrinitrat nicht < 12 J.', 'ASS, Metoprolol nicht < 18 J.; Morphin, Fentanyl, Nalbuphin nicht < 21 kgKG'] },
+      { q: 'Kinder und Notgeburt: Welche absoluten Verbote gelten?', a: ['Säugling < 1 J.: kein Heimlich-Manöver (5 Rückenschläge + 5 Thoraxkompressionen)', 'V. a. Epiglottitis: keine Racheninspektion mit Spatel (Laryngospasmus)', 'Notgeburt: nicht vaginal tasten, nicht an der Nabelschnur ziehen', 'Verweigerung bei GCS < 15 ist unwirksam'] },
+      { q: 'Fall Einkaufsmarkt: 62 J., Kollaps, reißender Schmerz zwischen den Schulterblättern, RR re 195/105, li 155/85, ST-Hebung II/III/aVF. Diagnose?', a: ['akutes Aortensyndrom Typ A (Dissektion)', 'Beteiligung der rechten Koronararterie → inferiores STEMI-Bild', 'A. subclavia links → RR-Differenz 40 mmHg, schwacher Puls links', 'DD: isoliertes ACS, LAE, Pneumothorax'] },
+      { q: 'Fall Einkaufsmarkt: Nimmt Oxycodon retard, Knie-TEP vor 2 Wochen. Welche Medikamente sind KI?', a: ['ASS: V. a. Aortensyndrom', 'Heparin: Aortensyndrom und OP < 4 Wochen', 'Nalbuphin: µ-Opioid-Dauertherapie → Entzug', 'Esketamin: RR > 180/100 und ACS-Bild'] },
+      { q: 'Fall Einkaufsmarkt (GCS 14, RR 195/105, NRS 8): Was gibst du?', a: ['Urapidil 5 mg langsam i.v., Repetition möglich, max. 25 mg; Ziel RRsyst 100–120 mmHg', 'Analgesie: Morphin 2 mg alle 3–4 min (max. 10 mg) oder Fentanyl 50 µg-Schritte (max. 2 µg/kgKG)', 'Somnolenz = Vorsicht, engmaschig Atmung und RR kontrollieren', '30–45° Oberkörper hoch, absolute Ruhe'] },
+      { q: 'Fall Einkaufsmarkt: qSOFA rein rechnerisch – und warum hilft er hier nicht?', a: ['AF 24 (≥ 22) = 1, GCS 14 (< 15) = 1 → 2 Punkte', 'aber kein Infektverdacht – Kreislauf / Gefäß führend', 'sPESI: HF 106 < 110 → 0 Punkte', 'Scores nie ohne klinischen Kontext anwenden'] },
+      { q: 'Fall Einkaufsmarkt, Verlauf: GCS 7, Schnarchen, SpO₂ 86 %, RR 82/50. Was jetzt?', a: ['Urapidil sofort stoppen', 'Atemweg: Esmarch, Absaugen, Beutel-Maske FiO₂ 1,0, EGA / Intubation durch NA vorbereiten', 'V. a. Ruptur / Tamponade: zurückhaltend Volumen, RRsyst 80–90 mmHg (Leitlinie)', 'flach bzw. stabile Seitenlage; Load-go-and-treat, NA sofort'] },
+      { q: 'Fall Einkaufsmarkt: Zielklinik und SINNHAFT-Übergabe?', a: ['Maximalversorger mit Herz- / Gefäßchirurgie, Schockraum, 24/7-CT-Angiographie', 'direkte Schockraum-Voranmeldung', 'Übergabe: Aortensyndrom Typ A, RR-Differenz 40 mmHg, Verschlechterung auf GCS 7 / RR 82/50', 'kein ASS / Heparin (Dissektion, Knie-TEP), Oxycodon-Dauertherapie'] },
+      { q: 'Patient GCS 14 lehnt den Transport ab („Ich nehme zu Hause meine Tablette“). Darf er das?', a: ['nein, die Verweigerung ist unwirksam', 'BPR: GCS < 15 / Desorientierung → nicht einwilligungsfähig', 'nach mutmaßlichem Willen versorgen', 'NA / TNA, ggf. Polizei; dokumentieren'] }
     ]
   }
 ];
