@@ -8,7 +8,7 @@ window.ET_KB.push({
   pdf: ['A2_Neuro_Ischaemischer_Schlaganfall_TIA.pdf'],
   faelle: ['stroke', 'stroke2'],
   zahlen: [['Neuronenverlust', '~1,9 Mio. pro Minute'], ['RR tolerieren', 'bis 220/120 mmHg – nicht senken'], ['Urapidil', 'ab > 220 und / oder > 120 diast.: Ziel 180–200, nicht < 180'], ['Hypotonie', 'RRsys < 120 → 500 ml VEL'], ['Sauerstoff', 'Ziel-SpO₂ 94–98 %, keine Hyperoxie']],
-  saa: ['Glucose: Kompendium und SAA Glucose nennen 8–10 g. Das **BPR Schlaganfall** nennt **8–12 g** – für das Krankheitsbild gilt der BPR (die SAA Glucose beschreibt den allgemeinen Fall, z.B. BPR Hypoglykämie).',
+  saa: ['Glucose: Kompendium und SAA Glucose nennen **8–10 g**, das **BPR Schlaganfall** nennt **8–12 g**. In der App gilt auch hier **8–10 g i.v.** – die Schnittmenge (mit SAA und BPR konform) und weniger Risiko einer überschießenden Hyperglykämie. 1. Wahl auf dem RTW: **Glucose 10 % = 80–100 ml** mit laufender VEL (aus der 250- / 500-ml-Flasche Volumen aktiv begrenzen); Glucose 5 % möglichst nicht (160–200 ml = doppelt so viel freies Wasser). Keine orale Glucose vor Ausschluss einer Schluckstörung; danach BZ und Neurologie neu beurteilen.',
     'Urapidil: Das Kompendium nennt „Repetition alle 5 min“ und „Senkung max. 15–20 %“. Die SAA Urapidil sagt nur „**Repetition möglich**, max. 25 mg“ und beim Schlaganfall „moderate Senkung, **nicht unter RRsys 180 mmHg**“ (BPR: Zielwert 180–200 mmHg) – das 5-min-Intervall und die 15–20 %-Grenze sind Lehrbuch- / Leitlinienwerte, keine SAA-Vorgabe.'],
   info: {
     def: [
@@ -35,7 +35,7 @@ window.ET_KB.push({
     dd: [
       'BPR-Pflicht-DD: **Hypoglykämie, Hypovolämie, Epilepsie** (Todd-Parese), **Intoxikation, Sepsis**.',
       '**ICB / SAB**: Vernichtungskopfschmerz, rasche Eintrübung, Erbrechen, Meningismus – präklinisch **nicht sicher abgrenzbar** (nur cCT / cMRT).',
-      '**Hypoglykämie**: BZ < 60 mg/dl → 8–12 g Glukose i.v. (BPR Schlaganfall; SAA Glucose allgemein 8–10 g), rasche Besserung.',
+      '**Hypoglykämie**: BZ < 60 mg/dl → 8–10 g Glukose i.v. (BPR Schlaganfall nennt 8–12 g), rasche Besserung.',
       'Epilepsie: Anfallsbeschreibung, Zungenbiss, postiktale, flüchtige Halbseitenlähmung.',
       'Sepsis / Hypovolämie / Intox: Fieber, Exsikkose, Hypotonie, Pupillen; im Zweifel immer Stroke Unit.'
     ],
@@ -45,7 +45,7 @@ window.ET_KB.push({
       'i.v.-Zugang **am nicht gelähmten Arm** – dort auch NIBP.',
       '**RRsys < 120 mmHg → 500 ml VEL** (Cave Herzinsuffizienz).',
       'RR **≤ 220/120 tolerieren**; erst **> 220 systolisch und / oder > 120 diastolisch**: **Urapidil 5 mg** langsam i.v., Repetition möglich, max. 25 mg → **Ziel 180–200 mmHg, nicht < 180**.',
-      '**BZ < 60 mg/dl → 8–12 g Glukose i.v.** (BPR Schlaganfall; SAA Glucose allgemein 8–10 g; max. 20 %, über laufende VEL).',
+      '**BZ < 60 mg/dl → 8–10 g Glukose i.v. = 80–100 ml Glucose 10 %** über laufende VEL (BPR Schlaganfall nennt 8–12 g; 8–10 g erfüllt SAA und BPR); nicht oral vor Schluckprüfung; danach BZ und Neurologie neu beurteilen.',
       'Temperatur **> 38 °C**: physikalisch senken.',
       'Re-Evaluation alle 5 min: BE-FAST, GCS, Pupillen, NIBP; neue Verschlechterung unter Urapidil → **Senkung sofort stoppen**.'
     ],
@@ -179,7 +179,7 @@ window.ET_KB.push({
         '**(c) Kinder & Säuglinge:** Auch Kinder können Schlaganfälle erleiden. Bei Kindern < 36 Monaten ist die modifizierte Kinder-GCS (PGCS) anzuwenden; bei Kindern < 12 Jahren ist Urapidil durch den NotSan absolut kontraindiziert.'] },
     { n: 'b6', typ: 'Theorie', q: 'Nenne die sechs Instabilitätskriterien des BPR Schlaganfall (Notarzt), deine eigenverantwortlichen Maßnahmen nach § 2a NotSanG und die drei Verbote an der gelähmten Seite.',
       a: ['Instabil: **GCS < 11**, **starker Kopfschmerz**, **epileptischer Anfall**, **kardiorespiratorische Störung** (SpO₂, RRsys > 220 oder < 120, relevante Tachy- / Bradykardie), **Hypo- / kritische Hyperglykämie**, **relevante Verletzungen** – Transport nicht verzögern (Rendezvous).',
-        'Selbst: Basismaßnahmen, BE-FAST, BZ / Temperatur, 12-Kanal-EKG, O₂ (94–98 %), i.v.-Zugang, **500 ml VEL**, **8–12 g Glukose** (BPR; SAA allgemein 8–10 g), **Urapidil-Titration**.',
+        'Selbst: Basismaßnahmen, BE-FAST, BZ / Temperatur, 12-Kanal-EKG, O₂ (94–98 %), i.v.-Zugang, **500 ml VEL**, **8–10 g Glukose** (80–100 ml G10 %; BPR nennt 8–12 g), **Urapidil-Titration**.',
         'Gelähmte Seite: **kein i.v.-Zugang, keine RR-Messung, keine Lagerung** darauf – fehlende Muskelpumpe (verzögerte Wirkung, Thrombose, Druckschaden).'],
       lang: ['**Notarztindikation (6 Instabilitätskriterien BPR Schlaganfall 2025):** (1) Bewusstseinsstörung (GCS < 11), (2) starker Kopfschmerz (V. a. SAB / ICB), (3) epileptischer Anfall, (4) kardiorespiratorische Störung (SpO₂-Abfall, RRsyst > 220 oder < 120 mmHg, relevante Tachy- / Bradykardie), (5) Hypoglykämie oder kritische Hyperglykämie, (6) relevante äußere Verletzungen. Der Notarzt darf den Transport nicht verzögern (ggf. Rendezvous).',
         '**§ 2a NotSanG:** Eigenverantwortlich durchführbar sind Basismaßnahmen, BE-FAST, BZ / Temp, 12-Kanal-EKG, O₂-Titration (94–98 %), i.v.-Zugang, 500 ml VEL (< 120 mmHg), 8–10 g Glukose (< 60 mg/dl; BPR Schlaganfall: 8–12 g) und Urapidil-Titration (ab > 220/120 mmHg).',
@@ -258,7 +258,7 @@ window.ET_KB.push({
     { n: 'k3', typ: 'Kurzabfrage', q: 'Schlaganfall: Therapie nach BPR mit Grenzwerten?',
       a: ['30° Oberkörper, Zugang am **nicht gelähmten** Arm, O₂ Ziel **94–98 %**.',
         '**RRsys < 120 → 500 ml VEL**; **> 220 / > 120 → Urapidil**, Ziel **180–200**.',
-        '**BZ < 60 → 8–12 g Glukose** (BPR; SAA allgemein 8–10 g); Temperatur **> 38 °C** physikalisch senken; Stroke Unit.'] },
+        '**BZ < 60 → 8–10 g Glukose** (80–100 ml G10 %; BPR nennt 8–12 g); Temperatur **> 38 °C** physikalisch senken; Stroke Unit.'] },
     { n: 'k4', typ: 'Kurzabfrage', q: 'Schlaganfall: Welche Fallen und Verbote musst du kennen?',
       a: ['RR **≤ 220/120 senken** oder unter **180** drücken.',
         '**ASS / Heparin** präklinisch; **TIA verharmlosen**.',

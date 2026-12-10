@@ -54,7 +54,7 @@ window.ET = window.ET || {};
     { id: 'hits', ph: 'cpr', l: '4 Hs & HITS prüfen (Anamnese, Untersuchung)', s: 20 },
     { id: 'entlastung', ph: 'cpr', l: 'Thoraxentlastungspunktion', s: 30 },
     { id: 'bz', ph: 'cpr', l: 'Blutzucker messen', s: 10 },
-    { id: 'glu', ph: 'cpr', l: 'Glukose 0,2 g/kg i.v./i.o. (max. 20 %)', s: 10, acc: true },
+    { id: 'glu', ph: 'cpr', l: 'Glukose 0,2 g/kg i.v./i.o. (Glucose 10 % = 2 ml/kg)', s: 10, acc: true },
     // Post-ROSC
     { id: 'p_atemweg', ph: 'rosc', l: 'A: Atemweg / Lage EGA kontrollieren', s: 15 },
     { id: 'p_beatm', ph: 'rosc', l: 'B: Normoventilation, etCO₂ 35–45 mmHg', s: 15 },
@@ -119,7 +119,7 @@ window.ET = window.ET || {};
         break;
       }
       case 'vel': txt = s.mode === 'pls' ? `VEL ${20 * s.kg} ml (20 ml/kg) als Bolus, Wiederholung bis 2× möglich.` : 'VEL läuft.'; break;
-      case 'glu': txt = `Glukose ${fmt((0.2 * s.kg).toFixed(1))} g (0,2 g/kg) als 20 %ige Lösung gegeben.`; if (r.done.bz == null) cErr('Vor der Glukosegabe den Blutzucker messen.', 'warn'); else if (s.cause !== 'hypovol') cErr('Glukose ohne nachgewiesene Hypoglykämie.'); break;
+      case 'glu': txt = `Glukose ${fmt((0.2 * s.kg).toFixed(1))} g (0,2 g/kg) = ${fmt((2 * s.kg).toFixed(0))} ml Glucose 10 % gegeben.`; if (r.done.bz == null) cErr('Vor der Glukosegabe den Blutzucker messen.', 'warn'); else if (s.cause !== 'hypovol') cErr('Glukose ohne nachgewiesene Hypoglykämie.'); break;
       case 'hits': txt = s.hits; break;
       case 'entlastung':
         if (s.cause === 'spannung') { txt = r.done.entlastung === r.t && first ? 'Punktion 2. ICR medioklavikulär rechts: Luft entweicht zischend.' : 'Bereits entlastet.'; }

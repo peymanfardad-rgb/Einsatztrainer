@@ -103,7 +103,7 @@
     ],
     glukose: [
       { id: 'iv', l: 'Hypoglykämie – i.v.', calc: (p) => { const d = p.kg > 30 ? [8, 10] : 0.2 * p.kg, t = p.kg > 30 ? 'Erwachsene und Kinder > 30 kgKG: 8–10 g' : kgTxt(0.2, p.kg, 'g');
-        return { unit: 'g', first: d, firstTxt: t, rep: { dose: d, every: 'nach BZ-Kontrolle', txt: t }, maxTot: null, maxTxt: 'keine Höchstdosis – nach BZ-Kontrolle wiederholen', how: 'max. 20 %ig, in laufende VEL, sichere intravasale Lage prüfen (wache Pat. mit Schluckreflex: oral)', conc: [['Glucose 20 % (0,2 g/ml)', 0.2], ['Glucose 10 % (0,1 g/ml)', 0.1]] }; } }
+        return { unit: 'g', first: d, firstTxt: t, rep: { dose: d, every: 'nach BZ-Kontrolle', txt: t }, maxTot: null, maxTxt: 'keine Höchstdosis – nach BZ-Kontrolle wiederholen', how: 'in laufende VEL, sichere intravasale Lage prüfen, max. 20 %ig. RTW: 1. Wahl Glucose 10 % (8–10 g = 80–100 ml – aus der 250- / 500-ml-Flasche Volumen aktiv begrenzen); Glucose 5 % ist Trägerlösung (doppeltes Volumen, freies Wasser). Wache Pat. mit Schluckreflex: oral – beim Schlaganfall erst nach Schluckprüfung', conc: [['Glucose 10 % (0,1 g/ml)', 0.1], ['Glucose 5 % (0,05 g/ml) – nur ausnahmsweise', 0.05]] }; } }
     ],
     nitro: [
       { id: 'sl', l: 'Lungenödem / hypertensiver Notfall – sublingual', calc: (p) => ({ stop: under(p, 12), unit: 'mg', first: 0.4, rep: { dose: 0.4, n: 1, gap: 5, every: 'einmalig nach 5 min' }, maxTot: 0.8, how: '1 Hub sublingual, vorher sicheren i.v.-Zugang legen; nicht bei RRsys < 100 mmHg', conc: [['0,4 mg / Hub', 0.4]], per: 'Hub' }) }

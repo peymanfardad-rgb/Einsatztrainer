@@ -8,7 +8,7 @@
  * Krampfanfall S. 145/147, Schlaganfall S. 155–156). Abweichungen des Kompendiums (als Prüfungsfalle gelehrt, SAA-Wert gilt):
  * – Ziel-SpO₂ 94–98 % auch beim Krampfanfall (SAA Sauerstoff 92–96 %; 94–98 % nur beim Schlaganfall / neurologischen Defizit)
  * – Urapidil-KI „Kinder < 6 J.“ (SAA: keine Anwendung < 12 Jahren)
- * – Glucose 8–12 g pauschal (SAA Glucose allgemein 8–10 g; 8–12 g gilt nur beim Schlaganfall – BPR vor SAA für das Krankheitsbild)
+ * – Glucose 8–12 g pauschal (SAA Glucose 8–10 g; nur der BPR Schlaganfall nennt 8–12 g – die App lehrt auch dort 8–10 g, Schnittmenge)
  * – Prednisolon bei Anaphylaxie Kind „2 mg/kg i.v., max. 80 mg“ (das ist die Dosis der Bronchialobstruktion; SAA Anaphylaxie:
  *   15–30 kgKG 50 mg i.v., 30–60 kgKG 100 mg i.v., alternativ 100 mg rektal; > 12 J. 250 mg)
  * – VEL Kind 20 ml/kgKG bzw. „10 ml/kgKG/h“ (SAA VEL: Pat. ≤ 12 J. 10 ml/kgKG, Repetition möglich)
@@ -46,7 +46,7 @@ window.ET_LERN.themen.push(
       { t: 'Versorgung nach BPR Schlaganfall', tab: [['Situation', 'Maßnahme (SAA/BPR 2025)'],
         ['Sauerstoff', 'titrierend, **Ziel-SpO₂ 94–98 %** (Sonderfall Schlaganfall / neurologisches Defizit)'],
         ['Lagerung / Zugang', 'Oberkörper 30°, Kopf mittig; Zugang und RR-Manschette am **nicht gelähmten Arm**, **keine i.m.-Injektion**'],
-        ['BZ < 60 mg/dl', 'Glucose i.v. **8–12 g** (BPR Schlaganfall; allgemein SAA Glucose 8–10 g)'],
+        ['BZ < 60 mg/dl', 'Glucose i.v. **8–10 g** = 80–100 ml Glucose 10 % (BPR Schlaganfall nennt 8–12 g; 8–10 g erfüllt SAA und BPR); nicht oral vor Schluckprüfung'],
         ['RRsys < 120 mmHg', '**500 ml VEL** i.v. (Cave Herzinsuffizienz)'],
         ['RR ≤ 220/120 mmHg', '**tolerieren** – nicht senken'],
         ['RRsys > 220 und / oder RRdia > 120', '**Urapidil 5 mg** langsam i.v., Repetition möglich, max. 25 mg – Ziel 180–200 mmHg, **nicht < 180**'],
@@ -117,7 +117,7 @@ window.ET_LERN.themen.push(
       ], q: 'Themenfeld-6-Kompendium, PDF-S. 10' },
       { t: 'BPR Hypoglykämie (BZ < 60 mg/dl)', p: [
         '**Wach und schluckfähig** → Glucose **oral** (Traubenzucker, Saft), BZ-Kontrolle nach ca. **10 min**.',
-        '**Nicht wach / nicht schluckfähig** → i.v.-Zugang, **Glucose i.v.**: Erwachsene und Kinder > 30 kgKG **8–10 g**, Kinder 0,2 g/kgKG; **max. 20 %ig**, in eine **laufende VEL**, sichere intravasale Lage; BZ-Kontrolle nach ca. **5 min**.',
+        '**Nicht wach / nicht schluckfähig** → i.v.-Zugang, **Glucose i.v.**: Erwachsene und Kinder > 30 kgKG **8–10 g**, Kinder 0,2 g/kgKG; **max. 20 %ig** (auf dem RTW **Glucose 10 % = 80–100 ml**, Kinder 2 ml/kgKG; Glucose 5 % nur Trägerlösung), in eine **laufende VEL**, sichere intravasale Lage; BZ-Kontrolle nach ca. **5 min**.',
         'Kein Zugang → **Glucagon**: > 25 kgKG 1 mg i.m., < 25 kgKG 0,5 mg i.m., ab 4 Jahren 3 mg nasal.',
         'Ziel: **BZ > 90 mg/dl** (> 5 mmol/l), danach regelmäßig nachmessen; wird der Patient nicht wach → weitere (notärztliche) Versorgung.'
       ], q: 'SAA/BPR 2025, PDF-S. 133, 53 (Glucagon), 54 (Glucose)' },

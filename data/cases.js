@@ -124,7 +124,7 @@ window.ET_CASES = [
       sampler: 'Fremdanamnese durch die Pflegekraft. S: seit dem Vormittag verwirrt. A: Penicillin. M: Glibenclamid, Metformin, Bisoprolol. P: Diabetes Typ 2, Bluthochdruck. L: gestern Abend, heute nichts gegessen. E: heute Morgen trotzdem Tabletten genommen. R: lebt allein.',
       opqrst: 'Frau H. kann keine Schmerzen angeben.',
       glukose_oral: { t: 'Du versuchst, Frau H. Glukosegel zu geben. Sie verschluckt sich und hustet heftig.', fx: { spo2: -3 }, err: 'Frau H. ist verlangsamt, verwirrt und spricht verwaschen – nicht sicher wach und schluckfähig: keine orale Gabe (Aspirationsgefahr), Glukose i.v.' },
-      glukose: { t: 'Glukose 8 g i.v. (verdünnt, max. 20 %) in die laufende VEL gegeben. Nach etwa einer Minute wird Frau H. deutlich wacher.', fx: { bz: 95, gcs: 4, hf: -14 }, now: { bz: 1, gcs: 0.5 } },
+      glukose: { t: 'Glukose 8 g i.v. (80 ml Glucose 10 %) über die laufende VEL gegeben. Nach etwa einer Minute wird Frau H. deutlich wacher.', fx: { bz: 95, gcs: 4, hf: -14 }, now: { bz: 1, gcs: 0.5 } },
       glucagon: { t: 'Glucagon 1 mg i.m. gegeben. Frau H. wird nach etwa 10 Minuten langsam wacher.', fx: { bz: 50, gcs: 2 }, warn: 'BPR Hypoglykämie: Glucagon ist die Alternative, wenn kein i.v.-Zugang möglich ist. Hier gelingt der Zugang problemlos: Glucose i.v. wirkt schneller.' },
       vel: 'Trägerlösung läuft.',
       bodycheck: 'Keine Verletzungen, kein Hinweis auf einen Sturz. Beine ohne Ödeme.',
@@ -341,7 +341,7 @@ window.ET_CASES = [
       'Rechtsseitige Lähmung + Sprachstörung (Aphasie) + Blick nach links = linke Hirnhälfte betroffen.',
       'Der Zeitpunkt „zuletzt gesund gesehen“ ist entscheidend für die Therapie in der Klinik.',
       'Kein ASS, kein Heparin. Blutdruck erst ab RRsys > 220 / RRdia > 120 mmHg mit Urapidil auf 180–200 mmHg senken; RRsys < 120 mmHg → 500 ml VEL (Cave Herzinsuffizienz).',
-      'Basis: Ziel-SpO₂ 94–98 %, 30°-Oberkörperhochlagerung, Zugang am nicht gelähmten Arm, BZ < 60 mg/dl → 8–12 g Glukose (BPR Schlaganfall; SAA Glucose allgemein 8–10 g), Temperatur > 38 °C → physikalisch senken.',
+      'Basis: Ziel-SpO₂ 94–98 %, 30°-Oberkörperhochlagerung, Zugang am nicht gelähmten Arm, BZ < 60 mg/dl → 8–10 g Glukose i.v. (80–100 ml Glucose 10 %; BPR Schlaganfall nennt 8–12 g; nicht oral vor Schluckprüfung), Temperatur > 38 °C → physikalisch senken.',
       'NA-Indikation (instabil): GCS < 11, starker Kopfschmerz, Krampfanfall, RRsys > 220 oder < 120 mmHg, relevante Tachy-/Bradykardie, SpO₂-Störung, Hypo-/kritische Hyperglykämie, relevante Verletzungen. Herr M. ist stabil.',
       'Antikoagulanzien (Apixaban, Rivaroxaban, Marcumar) immer mit Uhrzeit der letzten Einnahme übergeben.',
       'Voranmeldung in der Stroke Unit spart wertvolle Minuten.'

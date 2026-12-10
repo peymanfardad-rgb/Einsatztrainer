@@ -89,7 +89,7 @@ window.ET_SCORES = [
       'BPR Basismaßnahmen, Atemwege sichern / ggf. beatmen, 30°-Oberkörperhochlagerung, i.v.-Zugang am nicht gelähmten Arm',
       'titrierende O₂-Gabe, Ziel-SpO₂ 94–98 %',
       'erst ab RRsys > 220 und / oder RRdia > 120 mmHg vorsichtig mit Urapidil auf 180–200 mmHg systolisch senken',
-      'RRsys < 120 mmHg: 500 ml VEL (Cave Herzinsuffizienz); BZ < 60 mg/dl: 8–12 g Glukose i.v.; Temperatur > 38 °C: physikalisch senken',
+      'RRsys < 120 mmHg: 500 ml VEL (Cave Herzinsuffizienz); BZ < 60 mg/dl: 8–10 g Glukose i.v. (80–100 ml Glucose 10 %; BPR nennt 8–12 g); Temperatur > 38 °C: physikalisch senken',
       'Load-and-Go in eine Stroke Unit, frühzeitig RTH erwägen, Voranmeldung: Symptome, Beginn, Antikoagulation, Vorerkrankungen, Alter, Angehörigen-Telefonnummer'
     ],
     merke: [
@@ -109,7 +109,7 @@ window.ET_SCORES = [
       { q: 'Pflicht-Differenzialdiagnosen im BPR Schlaganfall?', a: ['Hypoglykämie', 'Hypovolämie', 'Epilepsie', 'Intoxikationen', 'Sepsis'] },
       { q: 'Schlaganfall: Ab welchem Blutdruck wird gesenkt, womit und auf welchen Zielwert?', a: ['erst ab RRsys > 220 und / oder RRdia > 120 mmHg', 'Urapidil i.v.', 'Ziel 180–200 mmHg systolisch', 'Werte ≤ 220/120 nicht senken (Penumbra)'] },
       { q: 'Schlaganfall: Ziel-SpO₂, Lagerung, Zugang?', a: ['Ziel-SpO₂ 94–98 %, titrierend', '30°-Oberkörperhochlagerung', 'i.v.-Zugang am nicht gelähmten Arm'] },
-      { q: 'Schlaganfall: Maßnahmen bei RRsys < 120 mmHg, BZ < 60 mg/dl, Temperatur > 38 °C?', a: ['RRsys < 120: 500 ml VEL (Cave Herzinsuffizienz)', 'BZ < 60: 8–12 g Glukose i.v.', '> 38 °C: physikalische Temperatursenkung'] },
+      { q: 'Schlaganfall: Maßnahmen bei RRsys < 120 mmHg, BZ < 60 mg/dl, Temperatur > 38 °C?', a: ['RRsys < 120: 500 ml VEL (Cave Herzinsuffizienz)', 'BZ < 60: 8–10 g Glukose i.v. (80–100 ml G10 %; BPR nennt 8–12 g)', '> 38 °C: physikalische Temperatursenkung'] },
       { q: 'Was gehört in die Voranmeldung an die Stroke Unit?', a: ['Symptome', 'Symptombeginn / „last seen normal“', 'Vormedikation, v.a. Antikoagulation', 'Vorerkrankungen, Alter', 'Kontakt / Telefonnummer der Angehörigen'] },
       { q: 'Zeitfenster i.v.-Thrombolyse?', a: ['regulär bis 4,5 h nach Symptombeginn', 'erweitert 4,5–9 h bei Infarktkern-Penumbra-Mismatch', 'Wake-up-Stroke: bis 4,5 h nach Bemerken bei DWI-FLAIR-Mismatch'] },
       { q: 'Zeitfenster mechanische Thrombektomie?', a: ['regulär bis 6 h (bis Leistenpunktion)', '6–24 h nach „last seen normal“ bei Großgefäßverschluss und rettbarem Gewebe'] }
@@ -408,7 +408,7 @@ window.ET_SCORES = [
       'Zusammenfassung der Abweichungen zwischen Lehrbüchern / Nachschlagewerken und der SAA/BPR 2025. Im Staatsexamen gilt die SAA/BPR 2025.',
       'Warum weichen SAA/BPR ab? Im Pyramidenprozess hat die 6-Länder-AG der ÄLRD die Leitlinien der Fachgesellschaften für nichtärztliches Personal unter präklinischen Bedingungen angepasst. Indikationen, Kontraindikationen, Altersgrenzen und Dosierungen können deshalb bewusst von Fachinformation und Lehrbuch abweichen.',
       'Die Kontraindikationen der SAA gelten für NotSan als absolut, solange kein NA / TNA eingebunden ist.',
-      'Kollisionsregel SAA ↔ BPR: Die SAA (z.B. SAA Sauerstoff, SAA Glucose) beschreibt den allgemeinen Fall, der BPR das Krankheitsbild. Weichen beide ab, gilt für dieses Krankheitsbild der BPR – die SAA bleibt die allgemeine Regel. Beispiele: Ziel-SpO₂ allgemein 92–96 %, BPR ACS 94–96 %, BPR Schlaganfall / Post-ROSC 94–98 %; Glucose allgemein 8–10 g, BPR Schlaganfall 8–12 g. Die Grenzen der Medikamenten-SAA je Weg, Alter und Gewicht gelten im BPR-Rahmen weiter: BPR Krampfanfall Kind > 10 kgKG max. 1 Repetition – SAA Midazolam buccal 1–4 J. keine Repetition, nasal (MAD) erst > 10 kgKG.',
+      'Kollisionsregel SAA ↔ BPR: Die SAA (z.B. SAA Sauerstoff, SAA Glucose) beschreibt den allgemeinen Fall, der BPR das Krankheitsbild. Weichen beide ab, gilt für dieses Krankheitsbild der BPR – die SAA bleibt die allgemeine Regel. Beispiele: Ziel-SpO₂ allgemein 92–96 %, BPR ACS 94–96 %, BPR Schlaganfall / Post-ROSC 94–98 %. Ausnahme Glucose beim Schlaganfall: BPR 8–12 g, SAA Glucose 8–10 g → gegeben werden 8–10 g (Schnittmenge, mit beiden konform). Die Grenzen der Medikamenten-SAA je Weg, Alter und Gewicht gelten im BPR-Rahmen weiter: BPR Krampfanfall Kind > 10 kgKG max. 1 Repetition – SAA Midazolam buccal 1–4 J. keine Repetition, nasal (MAD) erst > 10 kgKG.',
       'Vorab-Delegation (§ 4 Abs. 2 Nr. 2c NotSanG, Handeln nach SAA/BPR): Die Anordnungsverantwortung liegt beim ÄLRD, der NotSan trägt die Durchführungsverantwortung.',
       '§ 2a NotSanG (eigenverantwortliche Heilkunde ohne Delegation): Indikations- und Durchführungsverantwortung liegen beim NotSan. Es gelten 4 Bedingungen, die alle erfüllt sein müssen: in der Ausbildung erlernt, sicher beherrscht, nötig gegen Lebensgefahr oder wesentliche Folgeschäden, kein NA rechtzeitig verfügbar.'
     ],
@@ -451,7 +451,7 @@ window.ET_SCORES = [
         ['Tranexamsäure', '15 mg/kgKG (max. 1 g) als Kurzinfusion über 15 min, nur innerhalb von 3 h nach Trauma', 'i.v.-Bolus; Kompendium: „10–15 min“', 'KI: Schwangerschaft; nicht < 6 J.; bei isoliertem SHT nicht empfohlen'],
         ['Epinephrin (Anaphylaxie ab Stadium II)', '0,5 mg i.m. (> 12 J.), 0,3 mg (6–12 J.), 0,15 mg (< 6 J.)', 'i.v.-Gabe', 'Sofort i.m., kein Zeitverlust durch Venenzugang; keine unverdünnten i.v.-Boli'],
         ['Naloxon', 'erst Kommandoatmung, O₂, Beutel-Maske; dann 0,1 mg langsam i.v. alle 2 min (Kinder 0,01 mg/kgKG) bis Spontanatmung und Schutzreflexe', 'voller Bolus 0,4 mg', 'Nicht wach spritzen (Entzug); Opioid wirkt länger → weiter überwachen'],
-        ['Glucose', 'BZ < 60 mg/dl; 8–10 g i.v. (SAA Glucose; Kinder 0,2 g/kgKG); beim Schlaganfall 8–12 g (BPR Schlaganfall); wach und schluckfähig → p.o.', 'Kompendium: 8–12 g für alle', 'Bei jeder Bewusstseinsstörung BZ messen'],
+        ['Glucose', 'BZ < 60 mg/dl; 8–10 g i.v. (SAA Glucose; Kinder 0,2 g/kgKG); auch beim Schlaganfall 8–10 g (BPR nennt 8–12 g; Schnittmenge); RTW: Glucose 10 % = 80–100 ml, Glucose 5 % nur Trägerlösung; wach und schluckfähig → p.o. (Schlaganfall: erst nach Schluckprüfung)', 'Kompendium: 8–12 g für alle', 'Bei jeder Bewusstseinsstörung BZ messen'],
         ['Esketamin', 'ab NRS ≥ 6', '–', 'KI u. a.: RR > 180/100, ACS, gesteigerter Hirndruck, Schwangerschaft, Sopor / Koma'],
         ['Butylscopolamin', '0,3 mg/kgKG langsam i.v., max. 20 mg', 'bei Nierenkolik', 'Bei Nierenkolik laut Leitlinie nicht mehr angezeigt; KI: Ileus, Engwinkelglaukom, Tachyarrhythmie; nicht < 12 J.']
       ] },
@@ -468,7 +468,7 @@ window.ET_SCORES = [
       { titel: 'Abweichende Angaben in den Kompendien A1 / A7 (SAA gilt)', kopf: ['Kompendium', 'SAA/BPR 2025'], zeilen: [
         ['Morphin: „absolute KI bei GCS < 14“', 'KI nur Sopor / Koma und Atemdepression; Somnolenz = Vorsicht'],
         ['Midazolam Status: „5 mg i.v. (> 60 J. / < 50 kg: 1 mg), Repetition nach 5 min“', '0,1 mg/kgKG i.v. oder 10 mg i.m. / nasal / buccal; 1× Repetition ohne festes Intervall, max. 20 mg (1 mg / 2 mg gilt für die Analgosedierung)'],
-        ['Glucose: „8–12 g“, KI Hyperglykämie', '8–10 g allgemein (SAA Glucose); 8–12 g nur im BPR Schlaganfall; KI: entfällt'],
+        ['Glucose: „8–12 g“, KI Hyperglykämie', '8–10 g (SAA Glucose), auch beim Schlaganfall (BPR nennt 8–12 g, 8–10 g erfüllt beide); KI: entfällt'],
         ['Tranexamsäure: „KI isoliertes SHT, vor der Geburt“; Kurzinfusion „10–15 min“', 'KI Schwangerschaft (gesamte), < 6 J.; isoliertes SHT „nicht empfohlen“; Kurzinfusion über 15 min'],
         ['O₂ „Stroke / ROSC 94–98 %“ als Regel für alle', 'allgemein 92–96 %; 94–98 % nur in den BPR Schlaganfall / Post-ROSC'],
         ['„NA bei GCS ≤ 8“, „Intubation ab GCS ≤ 8“', 'GCS ≤ 8 steht in der Scores-Übersicht / S3-Leitlinie; der BPR beschreibt Schutzreflexe, keine GCS-Zahl'],
@@ -540,7 +540,7 @@ window.ET_SCORES = [
       { q: 'Fall Einkaufsmarkt, Verlauf: GCS 7, Schnarchen, SpO₂ 86 %, RR 82/50. Was jetzt?', a: ['Urapidil sofort stoppen', 'Atemweg: Esmarch, Absaugen, Beutel-Maske FiO₂ 1,0, EGA / Intubation durch NA vorbereiten', 'V. a. Ruptur / Tamponade: zurückhaltend Volumen, RRsyst 80–90 mmHg (Leitlinie)', 'flach bzw. stabile Seitenlage; Load-go-and-treat, NA sofort'] },
       { q: 'Fall Einkaufsmarkt: Zielklinik und SINNHAFT-Übergabe?', a: ['Maximalversorger mit Herz- / Gefäßchirurgie, Schockraum, 24/7-CT-Angiographie', 'direkte Schockraum-Voranmeldung', 'Übergabe: Aortensyndrom Typ A, RR-Differenz 40 mmHg, Verschlechterung auf GCS 7 / RR 82/50', 'kein ASS / Heparin (Dissektion, Knie-TEP), Oxycodon-Dauertherapie'] },
       { q: 'Patient GCS 14 lehnt den Transport ab („Ich nehme zu Hause meine Tablette“). Darf er das?', a: ['nein, die Verweigerung ist unwirksam', 'BPR: GCS < 15 / Desorientierung → nicht einwilligungsfähig', 'nach mutmaßlichem Willen versorgen', 'NA / TNA, ggf. Polizei; dokumentieren'] },
-      { q: 'SAA und BPR nennen unterschiedliche Werte – was gilt?', a: ['für das Krankheitsbild gilt der BPR', 'die SAA bleibt die allgemeine Regel', 'O₂: allgemein 92–96 %, ACS 94–96 %, Schlaganfall / Post-ROSC 94–98 %', 'Glucose: allgemein 8–10 g, Schlaganfall 8–12 g', 'Grenzen der Medikamenten-SAA je Weg / Alter / Gewicht gelten im BPR-Rahmen weiter (Midazolam Kind: buccal 1–4 J. keine Repetition, nasal erst > 10 kg)'] }
+      { q: 'SAA und BPR nennen unterschiedliche Werte – was gilt?', a: ['für das Krankheitsbild gilt der BPR', 'die SAA bleibt die allgemeine Regel', 'O₂: allgemein 92–96 %, ACS 94–96 %, Schlaganfall / Post-ROSC 94–98 %', 'Ausnahme Glucose: auch beim Schlaganfall 8–10 g (BPR 8–12 g, Schnittmenge)', 'Grenzen der Medikamenten-SAA je Weg / Alter / Gewicht gelten im BPR-Rahmen weiter (Midazolam Kind: buccal 1–4 J. keine Repetition, nasal erst > 10 kg)'] }
     ]
   }
 ];

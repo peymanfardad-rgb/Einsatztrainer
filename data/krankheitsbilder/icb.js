@@ -8,7 +8,7 @@ window.ET_KB.push({
   pdf: ['A2_Neuro_ICB_Hirndruckmanagement.pdf'],
   faelle: ['icb'],
   zahlen: [['Anteil an Insulten', '10–15 % (~30.000 / Jahr in DE)'], ['30-Tage-Letalität', 'fast 50 %'], ['RR-Schwelle', '> 220/120 mmHg → Urapidil, Ziel 180–200'], ['Ziel-etCO₂', '35–40 mmHg (strikte Normokapnie)'], ['Ziel-SpO₂', '94–98 % (titrierend)']],
-  saa: ['Glucose: Kompendium und SAA Glucose nennen 8–10 g. Das **BPR Schlaganfall** nennt **8–12 g** – für das Krankheitsbild gilt der BPR (die SAA Glucose beschreibt den allgemeinen Fall, z.B. BPR Hypoglykämie).',
+  saa: ['Glucose: Kompendium und SAA Glucose nennen **8–10 g**, das **BPR Schlaganfall** nennt **8–12 g**. In der App gilt auch hier **8–10 g i.v.** – die Schnittmenge (mit SAA und BPR konform) und weniger Risiko einer überschießenden Hyperglykämie. 1. Wahl auf dem RTW: **Glucose 10 % = 80–100 ml** mit laufender VEL (aus der 250- / 500-ml-Flasche Volumen aktiv begrenzen); Glucose 5 % möglichst nicht (160–200 ml = doppelt so viel freies Wasser). Keine orale Glucose vor Ausschluss einer Schluckstörung; danach BZ und Neurologie neu beurteilen.',
     'Urapidil: Das Kompendium nennt „Rep. nach 5 min“ und „max. −15–20 %“. SAA Urapidil: 5 mg langsam i.v., **Repetition möglich**, max. 25 mg; beim Schlaganfall moderate Senkung, **nicht unter RRsys 180 mmHg** (BPR Schlaganfall: Ziel 180–200 mmHg). Das 5-min-Intervall und die %-Grenze sind Lehrbuchwerte (sinnvoll: Wirkeintritt 2–5 min abwarten).'],
   info: {
     def: [
@@ -45,7 +45,7 @@ window.ET_KB.push({
       'O₂ titrierend **SpO₂ 94–98 %** (COPD 88–92 %); > 38 °C physikalisch kühlen; Zugang + RR am **nicht gelähmten Arm**.',
       'GCS ≤ 8: Atemweg sichern (NA), **Normokapnie etCO₂ 35–40**; < 30 = Ischämie, > 45 = ICP ↑; **milde Hyperventilation 30–35 nur kurz bei Einklemmung**.',
       'RR **≤ 220/120 nicht senken**; **> 220 und / oder > 120**: **Urapidil 5 mg** langsam i.v. (Rep. möglich, max. 25 mg) auf **180–200 systolisch**.',
-      '**RRsys < 120**: **500 ml VEL** (Cave Herzinsuffizienz); **BZ < 60**: Glukose 8–12 g i.v. (BPR Schlaganfall; SAA allgemein 8–10 g), max. 20 %ig mit laufender VEL, wach: p.o.',
+      '**RRsys < 120**: **500 ml VEL** (Cave Herzinsuffizienz); **BZ < 60**: Glukose **8–10 g** i.v. = 80–100 ml G10 % mit laufender VEL (BPR Schlaganfall nennt 8–12 g); oral erst nach Ausschluss einer Schluckstörung',
       'Bedarf: **Dimenhydrinat 62 mg** bei Erbrechen (KI Krampfanfall); Morphin 2 mg nur bei starkem Schmerz und **GCS ≥ 14**; Krampfanfall → BPR Krampfanfall (Midazolam).',
       '**Verboten**: **ASS, Heparin** (Blutung ↑), **Glyceroltrinitrat** (ICP ↑); kein Esketamin bei Hirndruck (SAA-KI).'
     ],
@@ -281,7 +281,7 @@ window.ET_KB.push({
         '**Postiktal / Todd-Parese**, hypertensive Enzephalopathie, Sepsis, Intoxikation, Hypovolämie.'] },
     { n: 'k3', typ: 'Kurzabfrage', q: 'ICB: Therapie nach BPR Schlaganfall / SAA mit Dosen?',
       a: ['**30° OK hoch**, Kopf neutral, kein Stiffneck; SpO₂ **94–98 %**; beatmet etCO₂ **35–40**.',
-        '**> 220 / > 120 → Urapidil 5 mg** (max. 25 mg), Ziel **180–200**; **< 120 → 500 ml VEL**; BZ < 60 → **8–12 g Glukose** (BPR; SAA allgemein 8–10 g).',
+        '**> 220 / > 120 → Urapidil 5 mg** (max. 25 mg), Ziel **180–200**; **< 120 → 500 ml VEL**; BZ < 60 → **8–10 g Glukose** (80–100 ml G10 %; BPR nennt 8–12 g).',
         'Dimenhydrinat **62 mg** bei Erbrechen; **kein ASS / Heparin / Nitro**.'] },
     { n: 'k4', typ: 'Kurzabfrage', q: 'ICB: Red Flags und Prüfungsfallen?',
       a: ['**Cushing-Trias** → kein Atropin, keine aggressive Senkung; ipsilaterale Mydriasis = N.-III-Kompression.',

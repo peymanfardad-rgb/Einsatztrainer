@@ -1387,7 +1387,7 @@
       t: 'Hypoglykämie', s: '133–134',
       def: 'Blutzucker unter 60 mg/dl bzw. 3,3 mmol/l. Bei klinischen Symptomen kann auch bei höheren Werten eine Therapie nötig sein.',
       vorgehen: ['Basismaßnahmen', 'wach und Schluckfähigkeit erhalten → orale Glucose', 'sonst i.v.-Zugang und Glucose i.v. (ggf. Glucagon, wenn kein Zugang)', 'BZ-Kontrolle nach ca. 5 bzw. 10 min, Ziel > 90 mg/dl (5 mmol/l)', 'nicht erreicht → weitere (ggf. notärztliche) Versorgung; regelmäßige Re-Evaluation, Transport'],
-      merke: ['Glucose: Erwachsene und Kinder > 30 kg 8–10 g i.v., Kinder 0,2 g/kg; max. 20 %ige Lösung, mit laufender VEL.', 'Glucagon: 1 mg i.m. (Kinder < 25 kg 0,5 mg) oder 3 mg nasal.', 'Klart der Pat. nicht auf, unbedingt andere Ursachen der Bewusstseinsstörung erwägen.']
+      merke: ['Glucose: Erwachsene und Kinder > 30 kg 8–10 g i.v., Kinder 0,2 g/kg; max. 20 %ige Lösung, mit laufender VEL – auf dem RTW Glucose 10 %: 80–100 ml (Kinder 2 ml/kg).', 'Glucagon: 1 mg i.m. (Kinder < 25 kg 0,5 mg) oder 3 mg nasal.', 'Klart der Pat. nicht auf, unbedingt andere Ursachen der Bewusstseinsstörung erwägen.']
     },
     asthma: {
       t: 'Bronchialobstruktion', s: '123–124',
@@ -1405,7 +1405,7 @@
       t: 'Schlaganfall', s: '155–156',
       def: 'Präklinisch ist eine sichere Unterscheidung zwischen Ischämie und Blutung nicht möglich.',
       zeichen: ['Bewusstseinsstörung, Vernichtungskopfschmerz, Halbseitensymptomatik', 'Sprach- und Sprechstörungen, Persönlichkeitsveränderung, Sehstörungen', 'neuer Schwindel, Gleichgewichts- / Koordinationsstörung, Übelkeit', 'BE-FAST pathologisch'],
-      vorgehen: ['Atemwege sichern, Ziel-SpO₂ 94–98 %, 30°-Oberkörperhochlagerung', 'i.v.-Zugang am nicht gelähmten Arm', 'BZ < 60 mg/dl → 8–12 g Glucose i.v. (BPR Schlaganfall; SAA Glucose allgemein 8–10 g)', 'RRsys > 220 / RRdia > 120 → Urapidil (Ziel 180–200 mmHg); RRsys < 120 → 500 ml VEL', 'Temperatur > 38 °C → physikalische Temperatursenkung', 'Voranmeldung Stroke Unit, früh RTH erwägen'],
+      vorgehen: ['Atemwege sichern, Ziel-SpO₂ 94–98 %, 30°-Oberkörperhochlagerung', 'i.v.-Zugang am nicht gelähmten Arm', 'BZ < 60 mg/dl → 8–10 g Glucose i.v. (Glucose 10 %: 80–100 ml; der BPR nennt 8–12 g)', 'RRsys > 220 / RRdia > 120 → Urapidil (Ziel 180–200 mmHg); RRsys < 120 → 500 ml VEL', 'Temperatur > 38 °C → physikalische Temperatursenkung', 'Voranmeldung Stroke Unit, früh RTH erwägen'],
       merke: ['NA-Indikation (instabil): GCS < 11, starker Kopfschmerz, Krampfanfall, RRsys > 220 oder < 120, relevante Tachy- / Bradykardie, SpO₂-Störung, Hypo- / kritische Hyperglykämie, relevante Verletzungen.', 'Differenzialdiagnosen: Hypoglykämie, Hypovolämie, Epilepsie, Intoxikation, Sepsis.']
     },
     trauma: {
