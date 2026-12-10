@@ -7,7 +7,7 @@ window.ET_KB.push({
   id: 'abdomen', gebiet: 'trauma', name: 'Abdominal- & Beckentrauma', kurz: 'Blood on the floor and four more, KISS → Beckenschlinge über Trochanteren (nie Beckenkamm, nicht öffnen), kein Becken-Wippen, zweizeitige Milzruptur, Kehr-Zeichen, Fremdkörper belassen, permissive Hypotonie, TXA',
   src: ['Kompendium Themenbloecke: A2_Trauma_Abdominal_Beckentrauma (Hauptteil + Fragen & Antworten)', 'SAA/BPR 2025: SAA Beckenschlinge S. 30, BPR Polytrauma S. 153–154, BPR <c>ABCDE S. 75–76, BPR Kritische Blutung S. 98–99, BPR Schmerzen S. 104–105, SAA Esketamin S. 50, Midazolam S. 61, Morphin S. 62, Sauerstoff S. 68, Tranexamsäure S. 69, VEL S. 71', 'S3-Leitlinie Polytrauma (Zielblutdruck)'],
   pdf: ['A2_Trauma_Abdominal_Beckentrauma.pdf'],
-  faelle: ['becken'],
+  faelle: ['becken', 'lenker'],
   zahlen: [['Blutungsräume', 'Abdomen > 5.000 ml · Becken bis 5.000 ml · Femur bis 2.000 ml / Seite'], ['Permissive Hypotonie (S3-LL)', '80–90 mmHg · mit SHT ≥ 90–100'], ['TXA (SAA)', '15 mg/kg, max. 1.000 mg, über 15 min, ≤ 3 h'], ['Beckenschlinge (SAA)', 'Trochanter major beidseits · KISS · nicht öffnen'], ['Beckenblutung', '~80 % venös (präsakraler / paravesikaler Plexus)']],
   saa: ['Esketamin im Schock: Das Kompendium wählt bei RR 85/55 Esketamin ohne Einschränkung. SAA Esketamin: **RRsyst < 100 mmHg bei Volumenmangelschock** = **Nutzen-Risiko-Abwägung** (UAW weitere Blutdrucksenkung); KI zusätzlich **Intoxikation** (psychoaktive Substanzen, Alkohol, Opioide).',
     'Morphin: Das Kompendium nennt Morphin im Schock „ungeeignet bzw. kontraindiziert“. SAA Morphin: KI nur **Sopor / Koma, Atemdepression** (und < 21 kg); Ileus = Nutzen-Risiko, **Blutdruckabfall = UAW** – im Schock ungeeignet, aber keine formale KI.',

@@ -67,6 +67,8 @@ window.ET_CASE_EXTRA = {
   krupp: { krit: 'kritisch', lag: { ok: ['ohl'], bad: { schocklage: 'Pseudokrupp: aufrecht (auf dem Schoß der Eltern), nicht hinlegen.', flach: 'Pseudokrupp: aufrecht, nicht hinlegen.' } }, meds: [] },
   epiglottitis: { krit: 'kritisch', agb: true, lag: { ok: ['ohl'], bad: { seitenlage: 'Epiglottitis: sitzend lassen – Hinlegen kann die Atemwege komplett verlegen.', schocklage: 'Epiglottitis: sitzend lassen.', flach: 'Epiglottitis: sitzend lassen.' } }, meds: [] },
   verbrennung_kind: { krit: 'kritisch', agb: true, lag: { ok: ['ohl_leicht', 'ohl', 'flach'], bad: {} }, meds: [] },
+  lenker: { krit: 'kritisch', lag: { ok: ['flach', 'vakuum'], bad: { ohl: 'Schockzeichen nach Bauchtrauma: nicht aufsetzen, flach in der Vakuummatratze.' } }, meds: [] },
+  kindopioid: { krit: 'kritisch', agb: true, reflex: 'abgeschwächt', lag: { ok: ['flach'], bad: { ohl: 'Bradypnoe und Bewusstseinsstörung: flach lagern und beatmen.' } }, meds: [] },
   // ---------------- Trauma
   trauma: { krit: 'kritisch', lag: { ok: ['flach', 'vakuum'], bad: { schocklage: 'Oberschenkelfraktur: Beine nicht anheben, achsengerecht lagern.' } }, meds: [] },
   sht: { krit: 'kritisch', sb: true, lag: { ok: ['ohl_leicht', 'ohl', 'vakuum'], bad: { schocklage: 'SHT: keine Kopftieflage – der Hirndruck steigt.' } }, meds: [] },

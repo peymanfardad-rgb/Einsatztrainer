@@ -6,7 +6,7 @@ window.ET_KB.push({
   id: 'intox', gebiet: 'tox', name: 'Intoxikationen & Toxidrome (Rauchgas / CO, Opioide, Alkylphosphate)', kurz: 'Eigenschutz zuerst, CO-Pulsoxymetrie-Täuschung, Naloxon 0,1 mg alle 2 min, cholinerg vs. anticholinerg, 4-DMAP-Verbot bei Rauchgas',
   src: ['Kompendium Themenbloecke: A2_Tox_Intoxikationen_Toxidrome (Hauptteil + Fragen & Antworten)', 'SAA/BPR 2025: Notfallkarte Opioid-Überdosierung S. 42, BPR Intoxikation S. 141–142, SAA Naloxon S. 64, Atropin S. 45, Sauerstoff S. 68, Epinephrin S. 49, Midazolam S. 61, Salbutamol S. 67'],
   pdf: ['A2_Tox_Intoxikationen_Toxidrome.pdf'],
-  faelle: ['opioid', 'co', 'alkylphosphat'],
+  faelle: ['opioid', 'co', 'alkylphosphat', 'kindopioid'],
   zahlen: [['Einsatzrelevanz', '5–10 % aller Einsätze'], ['CO / Rauchgas', '15 l/min O₂ Reservoir (FiO₂ 1,0) – unabhängig von SpO₂'], ['SAA Naloxon', '0,1 mg i.v. alle 2 min (0,4 mg + 3 ml NaCl = 0,1 mg/ml)'], ['Rebound-Überwachung', '≥ 6 h (Naloxon-HWZ 30–60 min)'], ['CO-Warner', 'Rückzug ab 200 ppm']],
   saa: ['Midazolam bei Status epilepticus (Zyanid-Twist): Das Kompendium nennt „**5 mg langsam i.v.**“ und „Repetition nach 5 min“. SAA Midazolam: Erwachsene **0,1 mg/kgKG i.v.** (80 kg = 8 mg) oder **10 mg** i.m. / nasal / buccal, **einmalige Repetition**, max. **20 mg**, ohne festes Intervall. KI: **primär hypoxisch bedingter Krampfanfall** → zuerst oxygenieren / beatmen.',
     'Atropin: Die SAA kennt nur die **instabile Bradykardie** (0,5 mg i.v., Repetition nach 3–5 min, max. 3 mg; **keine Anwendung < 18 J.**). Hochdosiertes Atropin bei Alkylphosphaten (2–5 mg alle 5–15 min) ist **Notarzt / Lehrbuch**.',

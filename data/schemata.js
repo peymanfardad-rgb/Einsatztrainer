@@ -120,6 +120,7 @@
     spannungspneu: { nexus: ['ablenk'] },
     sht: { nexus: ['intox'] },
     becken: { nexus: ['ablenk'] },
+    lenker: { nexus: ['ablenk'] },
     wirbelsaeule: { nexus: ['druck', 'neuro', 'intox'] },
     geburt: { apgar: [2, 2, 1, 1, 2] },
     geburt2: { apgar: [1, 2, 1, 1, 1] },
