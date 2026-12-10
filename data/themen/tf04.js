@@ -1,10 +1,27 @@
 /* Themenfeld 4: EKG-Diagnostik & kardiozirkulatorische Notfälle – ausgearbeitet am 21.11.2026
  * (Lernseiten, Quizfragen, Karteikarten). Aufbau siehe .claude/skills/themenfeld/SKILL.md.
- * Seitenangaben = PDF-Seiten. Bei Abweichungen gilt die SAA/BPR 2025. */
+ * Seitenangaben = PDF-Seiten. Bei Abweichungen gilt die SAA/BPR 2025.
+ * Lückenprüfung 10.12.2026 gegen Sources/Themenfelder/Themenfeld_4_ EKG-Diagnostik & Kardiozirkulatorische Notfälle.pdf
+ * (29 PDF-S.: Block 1 EKG I S. 3–6, Block 2 EKG II S. 7–10, Block 3 Brady S. 11–14, Block 4 Tachy S. 15–18,
+ * Block 5 Hyperkaliämie S. 19–22, Block 6 ACS/kardiogener Schock S. 23–26, Block 7 Gefäß/Hochdruck S. 27–29).
+ * Ergänzt: STEMI-mV-Kriterien, Lagetypen/Schenkelblöcke/Sgarbossa, Schrittmacher-Fehlfunktionen, Bradykardie- und
+ * Tachykardie-Tabellen, Hyperkaliämie, Killip/Rechtsherzinfarkt/Stanford, kardiogener Schock (S3) – je Lernseite
+ * ein neuer Abschnitt, +30 Quizfragen, +22 Karten. Geprüft gegen SAA/BPR 2025 (S. 33–35, 43, 45, 49, 55–56, 62, 67, 70,
+ * 114–117, 120, 131–132, 137–140). Abweichungen im Kompendium (App lehrt SAA/BPR): O₂-Ziel 94–98 % (BPR ACS 94–96 %,
+ * sonst SAA 92–96 %); ASS oral 150–300 mg (SAA 200 mg); Morphin-KI „GCS < 14, RR < 90“ und „alle 3–5 min“ (SAA: Sopor/
+ * Koma, Atemdepression; alle 3–4 min); Epinephrin Bradykardie „2–10 µg/min, Perfusor 12–60 ml/h, bis HF > 50“ (SAA 5 µg
+ * jede Minute, Perfusor 30 ml/h, bis adäquater Anstieg); Schrittmacher „25–30 mA, 5–10-mA-Schritte, +10–15 mA, 60–80/min“
+ * (SAA 70/min, 25 mA, +10 mA, dann +15 mA); Kardioversion „70–120 J / 120–150 J, eskalierend“ (SAA Erwachsene 150 J,
+ * ggf. 2× wiederholen); „SAA Kalziumglukonat“, „BPR Hyperkaliämie“, Salbutamol 10–20 mg (gibt es in der SAA/BPR 2025
+ * nicht – Notarzt/Klinik); hypertensiver Notfall „max. 20–25 %“ (BPR 20 %); Nitro „ab RRsys > 120“ (SAA-KI < 100);
+ * Heparin beim arteriellen Verschluss „nach Notarzt-Konsultation“ (BPR: NotSan-Maßnahme); Sgarbossa mit Punktwert ≥ 3
+ * (Punkte = Original-Score; modifizierte Zeichen: eines reicht). Fehler im eigenen Bestand korrigiert: „kein Nitro bei
+ * RRsys < 90“ → < 100 (SAA Glyceroltrinitrat). */
+window.ET_LERN.quellen.TF4 = 'Themenfeld-4-Kompendium (Sources/Themenfelder)';
 window.ET_LERN.themen.push(
   // ======================= 4.1 Systematische EKG-Befundung =======================
   {
-    sub: 'tf4-ekg', stand: '21.11.2026',
+    sub: 'tf4-ekg', stand: '10.12.2026',
     kurz: 'Ein EKG wird **immer in derselben Reihenfolge** befundet, damit nichts übersehen wird. Im Einsatz zählt vor allem: Rhythmus und Frequenz sicher erkennen, **Ischämie- und Infarktzeichen** finden und das 12-Kanal-EKG beim Brustschmerz **innerhalb von 10 Minuten** schreiben und an die PCI-Klinik übertragen.',
     abschnitte: [
       { t: 'Checkliste: in dieser Reihenfolge befunden', p: [
@@ -38,27 +55,53 @@ window.ET_LERN.themen.push(
         'Bei **allen Rhythmusstörungen** 12-Kanal-EKG vor, ggf. während und nach einer Intervention; mindestens den Monitorstreifen ausdrucken.',
         'Zusätzlich **Puls tasten** (A. radialis oder A. carotis), um ein **peripheres Pulsdefizit** zu erkennen.',
         'ACS-Verdacht: 12-Kanal-EKG **innerhalb von 10 Minuten** nach Erstkontakt, **telemetrisch an die PCI-Klinik** übertragen.'
-      ], q: 'SAA/BPR 2025, PDF-S. 116–117, 138' }
+      ], q: 'SAA/BPR 2025, PDF-S. 116–117, 138' },
+      { t: 'STEMI-Grenzwerte (ESC) und Lagetypen', tab: [
+        ['Ableitung', 'ST-Hebung am J-Punkt in ≥ 2 benachbarten Ableitungen'],
+        ['alle außer V2–V3', '**≥ 1 mm** (0,1 mV)'],
+        ['V2–V3, Männer ≥ 40 J.', '**≥ 2 mm** (0,2 mV)'],
+        ['V2–V3, Männer < 40 J.', '**≥ 2,5 mm** (0,25 mV)'],
+        ['V2–V3, Frauen', '**≥ 1,5 mm** (0,15 mV)'],
+        ['V7–V9 und V3R/V4R', '**≥ 0,5 mm** (0,05 mV)'],
+        ['Überdrehter Linkstyp (I pos, II/III neg)', 'immer pathologisch: linksanteriorer Hemiblock, Z.n. Vorderwandinfarkt'],
+        ['Überdrehter Rechtstyp / neuer Rechtstyp', 'linksposteriorer Hemiblock, **akute Rechtsherzbelastung (LAE)** – oder Elektroden vertauscht']
+      ], q: 'Themenfeld-4-Kompendium, PDF-S. 4, 7, 24 (ESC-Kriterien; die BPR ACS nennt keine mV-Werte)' },
+      { t: 'Schenkelblöcke, Sgarbossa, Fehlerquellen', p: [
+        '**Rechtsschenkelblock:** QRS ≥ 120 ms, **rSR’ (M-Form) in V1/V2**, breites S in I und V6. **Linksschenkelblock:** QRS ≥ 120 ms, breites, gekerbtes R in I, aVL, V5/V6, tiefes QS/rS in V1–V3 – die ST-Strecke ist sekundär verändert.',
+        '**Modifizierte Sgarbossa-Zeichen** (LSB oder Schrittmacher): konkordante ST-Hebung ≥ 1 mm bei positivem QRS · konkordante ST-Senkung ≥ 1 mm in V1–V3 · diskordante ST-Hebung **≥ 25 % der vorangehenden S-Zacke**. **Ein** Zeichen reicht → OMI, behandeln wie STEMI (BPR ACS).',
+        '**Rot und Gelb vertauscht:** Ableitung I wird negativ, aVR und aVL tauschen → falscher Rechtstyp. **V1/V2 zu hoch** (2./3. ICR) → falscher Schenkelblock/Brugada-Bild. **Kältezittern** → Pseudo-Vorhofflimmern; Heizdecke → 50-Hz-Artefakte.',
+        '**Papiervorschub:** 50 mm/s → 1 mm = 0,02 s; 25 mm/s → 1 mm = 0,04 s. Wer ihn verwechselt, halbiert oder verdoppelt alle Zeiten.'
+      ], q: 'Themenfeld-4-Kompendium, PDF-S. 5, 8; BPR ACS, PDF-S. 117; Sgarbossa-Einzelheiten: Grundlagenwissen (nicht in deinen Quellen)' },
+      { t: 'Schrittmacher-Fehlfunktionen und STEMI-Imitatoren', p: [
+        '**Exit-Block (Capture-Verlust):** Spike ohne folgende Herzaktion – durch Ischämie, **Hyperkaliämie**, Sondendislokation, Batterieerschöpfung → BPR Instabile Bradykardie, ggf. externer Schrittmacher.',
+        '**Undersensing:** Spikes fallen in Eigenaktionen, **Spike auf T** kann Kammerflimmern auslösen → Defibrillator bereit. **Oversensing:** Fremdsignale (Muskelzittern) hemmen den Schrittmacher → Pausen bis Asystolie.',
+        'Defi-/Pacing-Elektroden mit **Abstand zum Aggregat** (SAA: „Abstand wahren“; Lehrbuch ca. 8 cm), bevorzugt anterior-posterior.',
+        '**Perikarditis:** diffuse, muldenförmige ST-Hebungen, PQ-Senkungen, keine Spiegelbilder (außer aVR). **Aortendissektion Typ A** kann über den verlegten RCA-Abgang einen inferioren STEMI vortäuschen. **LAE:** S_I-Q_III, neuer RSB, negative T in V1–V3.'
+      ], q: 'Themenfeld-4-Kompendium, PDF-S. 5, 9–10; SAA Externe Schrittmacheranlage, PDF-S. 35; BPR Akutes Aortensyndrom, PDF-S. 114' }
     ],
     merke: [
       'Immer dieselbe Reihenfolge: Rhythmus → Lagetyp → Frequenz → Zeiten → ST/T → Q-Zacken und R-Progression.',
       'ST-Senkung in V2–V4 → V7–V9 ableiten. ST-Hebung inferior → V2R–V4R ableiten.',
       'OMI-Bilder (De-Winter, Wellens, Sgarbossa) werden wie ein STEMI behandelt.',
       'Breiter QRS mit Spike davor = Schrittmacher-Stimulation, kein Infarktbeweis.',
-      'Monitorbild ≠ Kreislauf: Puls immer tasten.'
+      'Monitorbild ≠ Kreislauf: Puls immer tasten.',
+      'STEMI-Grenzen (ESC): 1 mm; V2–V3 je nach Alter/Geschlecht 1,5–2,5 mm; V7–V9 und rechts 0,5 mm.',
+      'LSB oder Schrittmacher: modifizierte Sgarbossa-Zeichen – ein positives Zeichen reicht.'
     ],
     fallen: [
       'Den Computerbefund ungeprüft übernehmen – Frequenz und Zeiten immer selbst nachmessen.',
       '„Keine ST-Hebung, also kein Infarkt“ – auch OMI-Bilder, neue Schenkelblöcke und ST-Senkungen in V2–V4 (posteriorer Infarkt) zählen.',
       'Hohe, spitze T-Wellen übersehen: Sie sind das früheste Infarktzeichen, aber auch typisch für Hyperkaliämie.',
-      'Ein normales EKG schließt ein ACS nicht aus – Verlaufs-EKG alle ca. 15 min bei weiterem Verdacht.'
+      'Ein normales EKG schließt ein ACS nicht aus – Verlaufs-EKG alle ca. 15 min bei weiterem Verdacht.',
+      'Kompendium: Sgarbossa „ab 3 Punkten“ – die Punkte gehören zum Original-Score. Bei den modifizierten Zeichen (BPR ACS) reicht ein positives Zeichen.',
+      'Neuer überdrehter Rechtstyp beim Erwachsenen als Normvariante abtun – an Lungenembolie und vertauschte Elektroden denken.'
     ],
     links: [['fall', 'stemi'], ['fall', 'rechtsherz'], ['fall', 'brady'], ['algo', 'brustschmerz'], ['ekg', 'rhythm']],
     quellen: ['Die 50 wichtigsten Fälle EKG, PDF-S. 9, 46, 66, 198', 'SAA/BPR 2025, PDF-S. 35, 116–117, 138']
   },
   // ======================= 4.2 Rhythmusstörungen & Elektrotherapie =======================
   {
-    sub: 'tf4-rhythm', stand: '21.11.2026',
+    sub: 'tf4-rhythm', stand: '10.12.2026',
     kurz: 'Entscheidend ist nicht die Frequenz allein, sondern ob der Patient **instabil** ist. Instabile Bradykardie: **Atropin → Epinephrin → Schrittmacher**. Instabile Tachykardie mit Bewusstlosigkeit: **synchronisierte Kardioversion**. Medikamente gegen Tachykardien gibt nur der Notarzt.',
     abschnitte: [
       { t: 'Instabilitätszeichen (BPR Brady- und Tachykardie)', p: [
@@ -93,27 +136,58 @@ window.ET_LERN.themen.push(
         'Folgen: **Sinusarrest, höhergradige AV-Blockierungen, ventrikuläre Ersatzrhythmen, Asystolie**.',
         'Verdacht nach **„EVA“**: passendes **E**KG (hohe spitze T-Wellen, später breiter QRS), **V**ormedikation, **A**namnese (z.B. Dialyse).',
         'Bei Hinweis auf Hyperkaliämie **kein Metoprolol**: Gefahr des **BRASH-Syndroms** (Bradykardie, Nierenversagen, AV-Block, Schock, Hyperkaliämie verstärken sich gegenseitig).'
-      ], q: 'SAA/BPR 2025, PDF-S. 60, 138' }
+      ], q: 'SAA/BPR 2025, PDF-S. 60, 138' },
+      { t: 'Bradykarde Rhythmen im Vergleich', tab: [
+        ['Rhythmus', 'EKG', 'Bedeutung'],
+        ['Sinusbradykardie', 'P vor jedem QRS, PQ normal', 'oft vagal / Sportler, selten instabil'],
+        ['AV-Block I°', 'PQ > 200 ms, jede P-Welle übergeleitet', 'meist harmlos'],
+        ['AV-Block II° Wenckebach', 'PQ wird länger, bis ein QRS ausfällt', 'im AV-Knoten, meist gutartig'],
+        ['AV-Block II° Mobitz', 'PQ konstant, plötzlich fällt ein QRS aus', 'unterhalb des AV-Knotens – **Asystoliegefahr (BPR)**'],
+        ['AV-Block III°, schmaler Ersatz', 'P und QRS unabhängig, HF ca. 40–50/min', 'Ersatz im AV-Knoten/His, Atropin kann wirken'],
+        ['AV-Block III°, breiter Ersatz', 'P und QRS unabhängig, QRS breit, HF < 40/min', 'unterhalb His: **Atropin oft wirkungslos**, Asystoliegefahr → Epinephrin, Schrittmacher']
+      ], q: 'Themenfeld-4-Kompendium, PDF-S. 12, 14; BPR Instabile Bradykardie, PDF-S. 137–138' },
+      { t: 'Tachykarde Rhythmen, Sync und Notarzt-Medikamente', p: [
+        '**Schmal und regelmäßig:** Sinustachykardie (**Bedarfstachykardie** bei Fieber, Volumenmangel, Sepsis – nie kardiovertieren, SAA-KI), AVNRT (150–220/min, plötzlicher Beginn), Vorhofflattern (Sägezahn, oft 150/min bei 2:1). **Schmal und unregelmäßig:** Vorhofflimmern.',
+        '**Breit und regelmäßig:** VT bis zum Beweis des Gegenteils (BPR). **Breit und unregelmäßig:** polymorphe VT / **Torsade de pointes**, **FBI** (fast, broad, irregular = Vorhofflimmern bei WPW).',
+        '**Sync** legt den Schock in die R-Zacke. Ein unsynchronisierter Schock bei VT mit Puls kann in die T-Welle fallen → Kammerflimmern. Viele Geräte schalten nach dem Schock auf asynchron zurück: **vor jedem weiteren Schock Sync prüfen** (SAA: gerätespezifische Besonderheiten beachten).',
+        'Wechselnde QRS-Form (polymorphe VT): Sync findet keine R-Zacke → SAA: ggf. **manuelle Schockauslösung**; pulslos = Defibrillation nach BPR Reanimation.',
+        '**Nur Notarzt** (BPR: medikamentöse Tachykardie-Therapie): Adenosin (AVNRT), Amiodaron (VT), Magnesium (Torsade), Ajmalin (FBI). Bei FBI **keine AV-Knoten-Blocker** (Adenosin, Betablocker, Verapamil) – Gefahr Kammerflimmern.'
+      ], q: 'Themenfeld-4-Kompendium, PDF-S. 15–18; SAA Kardioversion, PDF-S. 34; BPR Instabile Tachykardie, PDF-S. 139–140' },
+      { t: 'Hyperkaliämie: EKG-Verlauf und Therapie (Notarzt/Klinik)', p: [
+        'Mit steigendem Kalium: **spitze, schmalbasige T-Wellen** → PQ-Verlängerung, P-Abflachung, AV-Blöcke → P-Verlust, **breiter QRS** → **Sinuswelle**, Kammerflimmern, Asystolie. (Kompendium: Stadien ab ca. 5,5 / 6,5 / 7,5 / > 8,5 mmol/l – nur grobe Orientierung.)',
+        'Hyperkaliämie-T: schmalbasig, symmetrisch, in vielen Ableitungen. Infarkt-T („Erstickungs-T“): breitbasig, regional.',
+        'Ursachen: **ausgefallene Dialyse**, Niereninsuffizienz, ACE-Hemmer/Sartane/Spironolacton, Rhabdomyolyse/Crush, Azidose (Ketoazidose), Reperfusion nach Gefäßverschluss.',
+        '**Die SAA/BPR 2025 enthalten kein Hyperkaliämie-Medikament für den NotSan.** Calciumglukonat (Membranschutz), Insulin-Glukose, Natriumbicarbonat und hoch dosiertes Salbutamol (10–20 mg vernebelt) sind Notarzt-/Kliniktherapie; definitiv hilft die **Dialyse**.',
+        '**Calcium senkt das Kalium nicht** – es schützt die Membran nur ca. 30–60 min. Nicht bei Digitalis-Intoxikation, nicht mit Bicarbonat im selben Zugang (Ausfällung).',
+        'Die Reizschwelle steigt: Der **externe Schrittmacher greift evtl. nicht** (Exit-Block). NotSan: erkennen (EVA), **kein Metoprolol**, Pacing bereit, früh Notarzt, Klinik mit Dialyse.'
+      ], q: 'Themenfeld-4-Kompendium, PDF-S. 19–22 (das Kompendium nennt eine „SAA Kalziumglukonat“ und einen „BPR Hyperkaliämie“ – beides gibt es in der SAA/BPR 2025 nicht); BPR Instabile Bradykardie, PDF-S. 138; SAA Metoprolol, PDF-S. 60' }
     ],
     merke: [
       'Erst die Frage „instabil?“, dann die Therapie.',
       'Bradykardie: Atropin 0,5 mg (max. 3 mg) → Epinephrin 5 µg/min-weise → Schrittmacher.',
       'Schrittmacher: 70/min, 25 mA Start, +10 mA bis Capture, dann +15 mA. Puls kontrollieren!',
       'Kardioversion nur beim bewusstlosen, instabilen Patienten: synchronisiert, 150 J.',
-      'Breitkomplextachykardie = VT, bis das Gegenteil bewiesen ist.'
+      'Breitkomplextachykardie = VT, bis das Gegenteil bewiesen ist.',
+      'AV-Block III° mit breitem Ersatz: Atropin wirkt oft nicht → zügig Epinephrin und Schrittmacher.',
+      'FBI (Vorhofflimmern bei WPW): keine AV-Knoten-Blocker.',
+      'Calcium schützt das Herz, senkt aber kein Kalium – Hyperkaliämie-Medikamente gibt nur der Notarzt.'
     ],
     fallen: [
       'Atropin weiter geben, obwohl es nicht wirkt – nach Wirkungslosigkeit direkt auf Epinephrin wechseln.',
       'Kardioversion im unsynchronisierten Modus oder beim wachen Patienten – KI laut SAA.',
       'Sinustachykardie kardiovertieren – sie ist Folge (Fieber, Volumenmangel, Schmerz), nicht Ursache.',
-      'Captures am Monitor sehen, aber keinen Puls tasten – nur die tastbare Pulswelle beweist Auswurf.'
+      'Captures am Monitor sehen, aber keinen Puls tasten – nur die tastbare Pulswelle beweist Auswurf.',
+      'Kompendium „Kardioversion 70–120 J (schmal) bzw. 120–150 J (breit), eskalierend“: Die SAA Kardioversion nennt für Erwachsene 150 J, ggf. 2× wiederholen; die BPR sagt nur, dass Breitkomplex eher mehr Energie braucht.',
+      'Kompendium Epinephrin „2–10 µg/min, Perfusor 12–60 ml/h, bis HF > 50/min“: SAA = 0,5 ml (5 µg) jede Minute bis adäquater HF-Anstieg, Perfusor 30 ml/h.',
+      'Kompendium Schrittmacher „Start 25–30 mA, 5–10-mA-Schritte, +10–15 mA, 60–80/min“: SAA = 70/min, 25 mA, +10 mA bis Capture, dann +15 mA.',
+      'Kompendium „SAA Kalziumglukonat 10 %“ und Salbutamol 10–20 mg: gibt es in der SAA/BPR 2025 nicht. SAA Salbutamol hat nur die Indikation Bronchialobstruktion (> 12 J. 2,5 mg).'
     ],
-    links: [['med', 'atropin'], ['med', 'adre'], ['med', 'amiodaron'], ['med', 'metoprolol'], ['algo', 'tloc'], ['algo', 'als'], ['mega', 'vf'], ['ekg', 'lex']],
+    links: [['med', 'atropin'], ['med', 'adre'], ['med', 'amiodaron'], ['med', 'metoprolol'], ['algo', 'tloc'], ['algo', 'als'], ['mega', 'vf'], ['ekg', 'lex'], ['fall', 'brady'], ['fall', 'tachy'], ['inv', 'pacer'], ['inv', 'kardioversion']],
     quellen: ['SAA/BPR 2025, PDF-S. 34–35, 44–45, 49, 60, 137–140']
   },
   // ======================= 4.3 Koronar-, Gefäß- & Hochdrucknotfälle =======================
   {
-    sub: 'tf4-acs', stand: '21.11.2026',
+    sub: 'tf4-acs', stand: '10.12.2026',
     kurz: 'Hinter Brustschmerz, kaltem Bein oder sehr hohem Blutdruck stecken zeitkritische Gefäßnotfälle. Die SAA/BPR 2025 geben klare Medikamente und **Blutdruck-Zielwerte** vor – und klare **Verbote**: kein ASS und kein Heparin beim Aortensyndrom.',
     abschnitte: [
       { t: 'Akutes Koronarsyndrom (BPR ACS)', p: [
@@ -149,28 +223,42 @@ window.ET_LERN.themen.push(
         ['mit Schlaganfall-Hinweis', 'moderat, **nicht unter 180 mmHg**'],
         ['mit akutem Aortensyndrom', 'deutlich tiefer: Ziel laut BPR Aortensyndrom **100–120 mmHg**'],
         ['symptomfrei', '**keine** RR-Senkung']
-      ], q: 'SAA/BPR 2025, PDF-S. 70, 114–115, 131–132' }
+      ], q: 'SAA/BPR 2025, PDF-S. 70, 114–115, 131–132' },
+      { t: 'Ergänzungen: Killip, Rechtsherzinfarkt, Stanford, Hypertonie ohne Symptome', p: [
+        '**Killip** (Schweregrad der Linksherzinsuffizienz beim Infarkt): I kein Rasseln · II Rasseln < 50 % der Lunge / 3. Herzton · III Lungenödem · IV kardiogener Schock.',
+        '**Rechtsherzinfarkt** (proximale RCA): **Hypotonie + gestaute Halsvenen + freie Lunge**. V2R–V4R: ST-Hebung ≥ 0,5 mm. Der rechte Ventrikel ist vorlastabhängig → **kein Glyceroltrinitrat** (SAA-KI), flach lagern, VEL vorsichtig nach Wirkung (Lehrbuch).',
+        '**Stanford A** (Aorta ascendens, ca. 2/3): Notfall-OP; Tamponade, Koronarverlegung (inferiorer STEMI möglich). **Stanford B** (nur distal der linken A. subclavia): meist konservativ. Für beide: **kein ASS, kein Heparin**.',
+        '**Arterieller Verschluss:** Ischämietoleranz Nerven ca. 2–4 h, Muskel ca. 6 h. An der betroffenen Extremität **keine RR-Messung, Punktion oder i.m.-Injektion**, keine Wärme/Kälte – Watte polstert und hält warm. Bei Wiedereröffnung nach langer Ischämie: Hyperkaliämie, Azidose, Myoglobin (Reperfusionssyndrom).',
+        '**Hypertonie ohne Symptome** (> 220 mmHg, aber keine Organzeichen): BPR → **keine RR-Senkung**; bei verordneter Dauertherapie ggf. Vorziehen der Medikation.'
+      ], q: 'Themenfeld-4-Kompendium, PDF-S. 24, 27–29; SAA/BPR 2025, PDF-S. 55, 114–117, 120, 131–132' }
     ],
     merke: [
       'ACS-Basis: ASS 250 mg i.v. + Heparin 5.000 I.E. i.v. + Morphin bei NRS ≥ 6, PCI-Klinik.',
       'O₂ beim ACS nur bei SpO₂ ≤ 90 % bzw. Hypoxie/Dyspnoe/Herzinsuffizienz – Ziel 94–96 %.',
       'Aortensyndrom: kein ASS, kein Heparin; Urapidil ab 140 mmHg, Ziel 100–120 mmHg.',
       'Hypertensiver Notfall: max. 20 % senken; RR an beiden Armen messen, der höhere Wert zählt.',
-      'Kaltes, blasses, pulsloses Bein: Heparin, Tieflagerung, Gefäßchirurgie.'
+      'Kaltes, blasses, pulsloses Bein: Heparin, Tieflagerung, Gefäßchirurgie.',
+      'Inferiorer STEMI + Hypotonie + Halsvenenstauung + freie Lunge = Rechtsherzinfarkt → kein Nitro.',
+      'Hoher Blutdruck ohne Symptome ist kein Notfall: keine RR-Senkung (BPR).'
     ],
     fallen: [
       'Beim „Infarkt mit Rückenschmerz“ ASS geben – erst an das Aortensyndrom denken.',
       'Heparin bei Patienten mit DOAK oder Marcumar weglassen – laut BPR ACS gibt es keinen Unterschied.',
       'Lehrbuch statt SAA: Ältere Bücher nennen 25 % RR-Senkung oder 150–500 mg ASS. Prüfungsverbindlich sind 20 % und 250 mg i.v.',
       'Nitro beim inferioren Infarkt ohne V2R–V4R – bei RV-Beteiligung droht der Blutdruckabsturz.',
-      'Hochlagern der Extremität beim arteriellen Verschluss – richtig ist Tieflagerung.'
+      'Hochlagern der Extremität beim arteriellen Verschluss – richtig ist Tieflagerung.',
+      'Kompendium: O₂-Ziel 94–98 % beim ACS und Aortensyndrom – BPR ACS 94–96 % (nur bei SpO₂ ≤ 90 %, Dyspnoe, Herzinsuffizienz), sonst SAA Sauerstoff 92–96 %.',
+      'Kompendium: ASS oral 150–300 mg – die SAA ASS nennt oral 200 mg (i.v. 250 mg).',
+      'Kompendium Morphin-KI „GCS < 14, RR < 90 mmHg, kardiogener Schock“, „alle 3–5 min“ – SAA Morphin: KI Sopor/Koma und Atemdepression (Somnolenz = Vorsicht), alle 3–4 min.',
+      'Kompendium „max. 20–25 % RR-Senkung“ und „Nitro ab RRsys > 120“: BPR max. 20 %; SAA Glyceroltrinitrat ist erst unter RRsys 100 mmHg kontraindiziert (≤ 120 = Vorsicht).',
+      'Kompendium „Heparin beim arteriellen Verschluss nach Notarzt-Konsultation“: Im BPR Arterieller Verschluss ist Heparin 5.000 I.E. i.v. ein NotSan-Schritt (SAA Heparin) – regionale Vorgaben beachten.'
     ],
-    links: [['med', 'ass'], ['med', 'heparin'], ['med', 'morphin'], ['med', 'nitro'], ['med', 'metoprolol'], ['med', 'urapidil'], ['algo', 'brustschmerz'], ['ekg', 'stemi'], ['score', 'wells'], ['score', 'spesi']],
+    links: [['med', 'ass'], ['med', 'heparin'], ['med', 'morphin'], ['med', 'nitro'], ['med', 'metoprolol'], ['med', 'urapidil'], ['algo', 'brustschmerz'], ['ekg', 'stemi'], ['score', 'wells'], ['score', 'spesi'], ['fall', 'aorta'], ['fall', 'arterie'], ['fall', 'hypertensiv']],
     quellen: ['SAA/BPR 2025, PDF-S. 43, 55–56, 60, 70, 114–117, 120, 131–132', 'Prüfungswissen Kap. 3, PDF-S. 79–80', 'Krankheitsbilder, PDF-S. 3']
   },
   // ======================= 4.4 Schock, Sepsis & Dehydratation =======================
   {
-    sub: 'tf4-schock', stand: '21.11.2026',
+    sub: 'tf4-schock', stand: '10.12.2026',
     kurz: 'Schock heißt: **Die Organe werden zu wenig durchblutet** – der Sauerstoff reicht nicht mehr, die Zellen arbeiten anaerob, Laktat steigt. Der BPR Schock führt über die Ursache zum passenden Pfad: Trauma, kardiogen, Anaphylaxie, **Sepsis**, **Dehydratation**.',
     abschnitte: [
       { t: 'Erkennen und einteilen', p: [
@@ -204,22 +292,30 @@ window.ET_LERN.themen.push(
         'Indikationen u.a. Blutung (möglichst nach Blutstillung), schwere Dehydratation, Anaphylaxie, Sepsis, Verbrennung, kritische Hyperglykämie.',
         'KI: **Hypervolämie** (kardiale Dekompensation, Lungenödem, Anurie). Vorsicht bei Herzinsuffizienz.',
         'Nur **20–30 Minuten** intravasaler Volumeneffekt; Risiko Verdünnung und Blutungsverstärkung.'
-      ], q: 'SAA/BPR 2025, PDF-S. 71' }
+      ], q: 'SAA/BPR 2025, PDF-S. 71' },
+      { t: 'Infarktbedingter kardiogener Schock (S3-Leitlinie)', p: [
+        'Entsteht meist beim Ausfall von **≥ 40 %** des linken Ventrikels: Schlagvolumen ↓ → RR ↓ → Koronarperfusion ↓ → mehr Ischämie (**Abwärtsspirale**); Rückstau → Lungenödem.',
+        'Kausal: **sofortige PCI** des Infarktgefäßes. Lyse durch den Notarzt nur, wenn die PCI nicht innerhalb von 120 min möglich ist (BPR ACS).',
+        'Notarzt/Klinik: Vasopressor 1. Wahl **Noradrenalin** (Ziel MAD ≥ 65 mmHg), Inotropikum **Dobutamin**; **Dopamin soll nicht verwendet werden**; IABP nicht routinemäßig.',
+        'NotSan: Oberkörper leicht erhöht bzw. flach bei Hypotonie, **keine Beine-hoch-Lagerung**, O₂ nach Bedarf, Volumen nur in kleinen Boli ohne Lungenstauung, kein Nitro (RRsys < 100), ASS/Heparin nach BPR ACS, **Voranmeldung im PCI-Zentrum mit Schockraum**.'
+      ], q: 'Themenfeld-4-Kompendium, PDF-S. 23, 25–26 (S3-Leitlinie AWMF 019-013); SAA/BPR 2025, PDF-S. 55, 117' }
     ],
     merke: [
       'Schock = Perfusionsstörung → anaerober Stoffwechsel → Laktat.',
       'Tachykardie kommt vor der Hypotonie – ein normaler Blutdruck schließt Schock nicht aus.',
       'Sepsis: qSOFA ≥ 2 oder NEWS2 ≥ 5 → VEL, MAD ≥ 65 mmHg, Voranmeldung.',
-      'Kardiogener Schock: Oberkörper 15–30°, nur kleine Volumenboli, kein Nitro bei RRsys < 90.',
-      'VEL: > 12 J 500–1.000 ml, ≤ 12 J 10 ml/kgKG – Wirkung nur 20–30 min.'
+      'Kardiogener Schock: Oberkörper 15–30°, nur kleine Volumenboli, kein Nitro bei RRsys < 100 mmHg (SAA).',
+      'VEL: > 12 J 500–1.000 ml, ≤ 12 J 10 ml/kgKG – Wirkung nur 20–30 min.',
+      'Kardiogener Schock: Noradrenalin 1. Wahl (Notarzt), kein Dopamin, keine Beine-hoch-Lagerung.'
     ],
     fallen: [
       'Jeden Schock mit Schocklage und viel Volumen behandeln – beim kardiogenen und obstruktiven Schock schadet das.',
       'Schocklage beim Traumapatienten: verstärkt innere Blutungen und bringt kaum Autotransfusion.',
       'qSOFA-Grenzen verwechseln: ≥ 22/min und ≤ 100 mmHg (Erläuterung), nicht > 25 und < 90.',
-      'Bei Senioren mit Fieber und Exsikkose nur an Dehydratation denken – Sepsis immer mitprüfen.'
+      'Bei Senioren mit Fieber und Exsikkose nur an Dehydratation denken – Sepsis immer mitprüfen.',
+      'Dopamin im kardiogenen Schock: laut S3-Leitlinie nicht mehr verwenden – Noradrenalin ist 1. Wahl.'
     ],
-    links: [['algo', 'schock'], ['med', 'vel'], ['med', 'adre'], ['med', 'txa'], ['score', 'qsofa'], ['score', 'news2'], ['fall', 'anaphylaxie'], ['fall', 'spannungspneu'], ['fall', 'trauma'], ['fall', 'becken']],
+    links: [['algo', 'schock'], ['med', 'vel'], ['med', 'adre'], ['med', 'txa'], ['score', 'qsofa'], ['score', 'news2'], ['fall', 'anaphylaxie'], ['fall', 'spannungspneu'], ['fall', 'trauma'], ['fall', 'becken'], ['fall', 'stemi'], ['fall', 'lungenoedem']],
     quellen: ['SAA/BPR 2025, PDF-S. 71, 106–107, 125–126, 157–158', 'Prüfungswissen Kap. 3, PDF-S. 116–118, 123–124']
   }
 );
@@ -346,4 +442,68 @@ window.ET_LERN.karten.push(
   ['tf4-schock', 'Dehydratation: Zeichen und Vorgehen?', ['Trockene Axilla, borkige Zunge, Rekap > 2 s, Tachykardie, Hypotonie', 'Erst Sepsis ausschließen', 'Wach und schluckfähig: trinken lassen', 'Sonst i.v.-Zugang + VEL'], 'SAA/BPR 2025, PDF-S. 125'],
   ['tf4-schock', 'SAA VEL: Dosierung, Kontraindikationen, Wirkdauer?', ['> 12 J: 500–1.000 ml, ≤ 12 J: 10 ml/kgKG', 'KI: Hypervolämie (Dekompensation, Lungenödem, Anurie)', 'Intravasaler Effekt nur 20–30 min'], 'SAA/BPR 2025, PDF-S. 71'],
   ['tf4-schock', 'Kardiogener Schock: Was tust du, was lässt du?', ['Oberkörper 15–30°', 'O₂ bedarfsgerecht, 12-Kanal-EKG, ACS-Therapie', 'Nur kleine Volumenboli (125–250 ml)', 'NA für Katecholamine, PCI-Klinik', 'Kein Nitro (KI ab RRsys < 100), Furosemid praktisch nie (SAA: Hypotonie = Nutzen-Risiko-Abwägung)'], 'App-Fall „Kardiogener Schock“; Prüfungswissen Kap. 3, PDF-S. 72']
+);
+
+// ======================= Ergänzung 10.12.2026: Lückenprüfung Themenfeld-4-Kompendium =======================
+window.ET_LERN.fragen.push(
+  ['tf4-ekg', 'Ab welcher ST-Hebung in V2–V3 erfüllt eine 55-jährige Frau das STEMI-Kriterium (ESC)?', ['≥ 1,5 mm (0,15 mV)', '≥ 2,5 mm (0,25 mV)', '≥ 0,5 mm (0,05 mV)', '≥ 3 mm (0,3 mV)'], [0], 'ESC: V2–V3 Frauen ≥ 1,5 mm, Männer ≥ 40 J. ≥ 2 mm, Männer < 40 J. ≥ 2,5 mm; übrige Ableitungen ≥ 1 mm; V7–V9 und V3R/V4R ≥ 0,5 mm – jeweils in ≥ 2 benachbarten Ableitungen.', 'TF4'],
+  ['tf4-ekg', 'Ableitung I positiv, II und III überwiegend negativ. Was trifft zu?', ['Überdrehter Linkstyp, z.B. bei linksanteriorem Hemiblock', 'Der Befund ist immer pathologisch', 'Steiltyp – Normalbefund bei Jugendlichen', 'Typisches Zeichen der akuten Lungenembolie'], [0, 1], 'Die LAE führt eher zum (neuen) Rechts- oder überdrehten Rechtstyp. Steiltyp: II und III positiv.', 'TF4'],
+  ['tf4-ekg', 'Bei einem Herzgesunden ist Ableitung I plötzlich komplett negativ, aVR und aVL wirken vertauscht. Was ist am wahrscheinlichsten?', ['Rote und gelbe Extremitätenelektrode vertauscht', 'Akuter Seitenwandinfarkt', 'Linksanteriorer Hemiblock', 'Hyperkaliämie'], [0], 'Vertauschte Armelektroden invertieren Ableitung I und täuschen einen (überdrehten) Rechtstyp vor. Erst Elektroden prüfen, dann deuten.', 'TF4'],
+  ['tf4-ekg', 'Dein EKG läuft mit 50 mm/s. Wie viel Zeit entspricht 1 mm?', ['0,02 s', '0,04 s', '0,2 s', '0,1 s'], [0], '50 mm/s: 1 mm = 0,02 s; 25 mm/s: 1 mm = 0,04 s. Wer den Vorschub verwechselt, halbiert oder verdoppelt alle Zeiten.', 'TF4'],
+  ['tf4-ekg', 'Welche Befunde passen zum kompletten Linksschenkelblock?', ['QRS ≥ 120 ms', 'Breites, gekerbtes R in I, aVL, V5/V6', 'Tiefes QS bzw. rS in V1–V3', 'rSR’ (M-Form) in V1 mit breitem S in V6'], [0, 1, 2], 'rSR’ in V1 mit breitem S in I/V6 ist der Rechtsschenkelblock. Beim LSB ist die ST-Strecke sekundär verändert – Infarktdiagnostik mit den modifizierten Sgarbossa-Zeichen.', 'TF4'],
+  ['tf4-ekg', 'Brustschmerz bei bekanntem LSB. Welche Befunde sind modifizierte Sgarbossa-Zeichen (Behandlung wie STEMI laut BPR ACS)?', ['Konkordante ST-Hebung ≥ 1 mm in einer Ableitung mit positivem QRS', 'Konkordante ST-Senkung ≥ 1 mm in V1–V3', 'Diskordante ST-Hebung ≥ 25 % der vorangehenden S-Zacke', 'Diskordante ST-Senkung von 1 mm in V5/V6'], [0, 1, 2], 'Bei den modifizierten Zeichen reicht ein positives Zeichen. Eine kleine diskordante ST-Verschiebung ist beim LSB normal. Die Punktwertung (≥ 3 Punkte) stammt aus dem Original-Sgarbossa-Score.', 'SAA/BPR 2025, PDF-S. 117; TF4'],
+  ['tf4-ekg', 'Schrittmacher-Spikes fallen mitten in Eigenaktionen und auf die T-Welle. Was liegt vor und was droht?', ['Undersensing (Wahrnehmungsausfall)', 'Kammerflimmern durch Spike auf T – Defibrillator bereithalten', 'Exit-Block (Capture-Verlust)', 'Oversensing durch Muskelpotenziale'], [0, 1], 'Exit-Block = Spike ohne folgende Herzaktion. Oversensing = Schrittmacher wird durch Fremdsignale gehemmt → Pausen.', 'TF4'],
+  ['tf4-ekg', 'Den Schrittmacher-Spikes folgen keine QRS-Komplexe, der Patient ist bradykard und hypoton. Welche Ursachen kommen in Betracht?', ['Hyperkaliämie (Reizschwelle steigt)', 'Myokardischämie', 'Sondendislokation oder Batterieerschöpfung', 'Zu hohe Empfindlichkeit für Muskelpotenziale'], [0, 1, 2], 'Capture-Verlust (Exit-Block): Vorgehen nach BPR Instabile Bradykardie, ggf. externer Schrittmacher. Die letzte Antwort beschreibt Oversensing.', 'TF4'],
+  ['tf4-ekg', 'Welche EKG-Befunde sprechen eher für eine Perikarditis als für einen STEMI?', ['Diffuse, muldenförmige ST-Hebungen in fast allen Ableitungen', 'PQ-Senkungen', 'Keine Spiegelbilder außer in aVR', 'Hebung in II, III, aVF mit Senkung in I und aVL'], [0, 1, 2], 'Die regional begrenzte Hebung mit spiegelbildlicher Senkung ist typisch für den inferioren STEMI.', 'TF4'],
+
+  ['tf4-rhythm', 'AV-Block III° mit breiten Ersatzkomplexen, HF 30/min, RR 70/40 mmHg. Was trifft zu?', ['Der Ersatzrhythmus entsteht unterhalb des His-Bündels', 'Atropin wirkt oft nicht – bei fehlendem Anstieg zügig auf Epinephrin wechseln', 'Asystoliegefahr: Schrittmacherelektroden sofort aufkleben', 'Atropin wirkt hier besonders gut, weil der Vagus die Kammer bremst'], [0, 1, 2], 'Die Kammer ist kaum vagal innerviert. BPR: AV-Block III° mit breitem QRS = Asystoliegefahr → Pacing-Bereitschaft, Epinephrin, bei anhaltender Bewusstseinsstörung Schrittmacher.', 'SAA/BPR 2025, PDF-S. 137–138; TF4'],
+  ['tf4-rhythm', 'Wie unterscheidest du den AV-Block II° Typ Wenckebach vom Typ Mobitz?', ['Wenckebach: PQ wird von Schlag zu Schlag länger, bis ein QRS ausfällt', 'Mobitz: PQ konstant, plötzlich fällt ein QRS aus', 'Mobitz gilt laut BPR als Asystoliegefahr', 'Wenckebach gilt laut BPR als Asystoliegefahr'], [0, 1, 2], 'Wenckebach liegt meist im AV-Knoten und ist eher gutartig; Mobitz liegt tiefer und kann plötzlich in eine Asystolie übergehen.', 'SAA/BPR 2025, PDF-S. 137; TF4'],
+  ['tf4-rhythm', 'Sinustachykardie 140/min bei septischem Schock. Warum kardiovertierst du nicht?', ['Sie ist eine Bedarfstachykardie zur Kompensation', 'Die SAA Kardioversion nennt die Sinustachykardie als Kontraindikation', 'Behandelt wird die Ursache (z.B. Volumen, Sepsis-Pfad)', 'Kardioversion ist erst über 200/min erlaubt'], [0, 1, 2], 'Eine Frequenzgrenze für die Kardioversion gibt es nicht; entscheidend sind kardiale Ursache, Instabilität und Bewusstlosigkeit.', 'SAA/BPR 2025, PDF-S. 34; TF4'],
+  ['tf4-rhythm', 'Was droht, wenn du eine VT mit Puls versehentlich unsynchronisiert schockst?', ['Der Schock kann in die T-Welle fallen und Kammerflimmern auslösen', 'Nichts – synchron und asynchron sind gleichwertig', 'Nur eine kurze Asystolie, die sich immer selbst beendet', 'Der Defibrillator verweigert dann jede weitere Schockabgabe'], [0], 'Sync legt den Schock in die R-Zacke. Viele Geräte schalten nach dem Schock auf asynchron zurück – vor jedem weiteren Schock Sync prüfen.', 'SAA/BPR 2025, PDF-S. 34; TF4'],
+  ['tf4-rhythm', 'Schnelle, breite, völlig unregelmäßige Tachykardie (> 200/min) bei bekanntem WPW-Syndrom. Was trifft zu?', ['Verdacht auf Vorhofflimmern mit Leitung über die Zusatzbahn (FBI)', 'AV-Knoten-Blocker wie Adenosin, Betablocker oder Verapamil sind gefährlich', 'Instabil und bewusstlos: synchronisierte Kardioversion nach SAA', 'Mittel der Wahl ist Adenosin 6 mg durch den NotSan'], [0, 1, 2], 'Wird der AV-Knoten blockiert, läuft jede Vorhoferregung über die Zusatzbahn auf die Kammer → Kammerflimmern. Medikamente bei Tachykardie gibt ohnehin nur der Notarzt.', 'SAA/BPR 2025, PDF-S. 139–140; TF4'],
+  ['tf4-rhythm', 'Welche Aussagen zur Torsade de pointes stimmen?', ['Polymorphe VT mit spindelförmig wechselnder QRS-Achse', 'Begünstigt durch lange QT-Zeit, Hypokaliämie, Hypomagnesiämie', 'Notarzt-Therapie: Magnesium i.v.', 'Der Sync-Modus erkennt diese QRS-Komplexe besonders zuverlässig'], [0, 1, 2], 'Wechselnde QRS-Form: Der Sync-Modus findet oft keine R-Zacke → SAA: ggf. manuelle Schockauslösung; pulslos = Defibrillation nach BPR Reanimation.', 'SAA/BPR 2025, PDF-S. 34; TF4'],
+  ['tf4-rhythm', 'Welche Aussagen zur Hyperkaliämie-Therapie stimmen?', ['Calciumglukonat stabilisiert die Herzmuskelmembran, senkt aber das Kalium nicht', 'Die SAA/BPR 2025 enthalten kein Hyperkaliämie-Medikament für den NotSan', 'Calcium wirkt nur ca. 30–60 min – Shift-Therapie und Dialyse müssen folgen', 'Salbutamol 2,5 mg nach SAA Salbutamol ist die Standardtherapie'], [0, 1, 2], 'Calcium, Insulin-Glukose, Bicarbonat und hoch dosiertes Salbutamol (10–20 mg) sind Notarzt-/Kliniktherapie. SAA Salbutamol hat nur die Indikation Bronchialobstruktion.', 'TF4; SAA/BPR 2025, PDF-S. 67'],
+  ['tf4-rhythm', 'In welcher Reihenfolge verändert sich das EKG typischerweise mit steigendem Kalium?', ['Spitze T-Wellen → PQ-Verlängerung/P-Abflachung → P-Verlust und breiter QRS → Sinuswelle', 'Breiter QRS → spitze T-Wellen → U-Wellen → Sinuswelle', 'U-Wellen → ST-Senkung → flache T-Wellen → Asystolie', 'P-Verlust → spitze T-Wellen → QT-Verlängerung → Torsade'], [0], 'U-Wellen, ST-Senkung und flache T sind Zeichen der Hypokaliämie. Die Kalium-Grenzwerte der Stadien sind nur grobe Orientierung.', 'TF4'],
+  ['tf4-rhythm', 'Warum kann der externe Schrittmacher bei schwerer Hyperkaliämie versagen?', ['Die Reizschwelle des Myokards steigt – Capture-Verlust', 'Kalium isoliert die Klebeelektroden', 'Der Demand-Modus ist bei Hyperkaliämie verboten', 'Die Frequenz muss dann über 120/min liegen'], [0], 'Darum bei Verdacht (EVA) früh Notarzt: Membranstabilisierung mit Calcium vor bzw. neben dem Pacing.', 'TF4; SAA/BPR 2025, PDF-S. 138'],
+
+  ['tf4-acs', 'Inferiorer STEMI, RR 85/50 mmHg, gestaute Halsvenen, Lunge frei. Was trifft zu?', ['Verdacht auf rechtsventrikuläre Beteiligung – V2R–V4R ableiten', 'Kein Glyceroltrinitrat', 'Flach lagern, VEL vorsichtig nach Wirkung', 'Oberkörper hoch und Nitro zur Vorlastsenkung'], [0, 1, 2], 'Der rechte Ventrikel ist vorlastabhängig; Nitro ist bei RV-Beteiligung und RRsys < 100 mmHg kontraindiziert (SAA).', 'SAA/BPR 2025, PDF-S. 55, 117; TF4'],
+  ['tf4-acs', 'Was beschreibt die Killip-Klassifikation?', ['Den Schweregrad der Linksherzinsuffizienz beim Infarkt – von „kein Rasseln“ (I) bis kardiogener Schock (IV)', 'Die Infarktlokalisation nach Ableitungen', 'Die Blutungsgefahr unter Heparin', 'Den richtigen Zeitpunkt für die Lyse'], [0], 'I kein Rasseln · II Rasseln < 50 % der Lunge / 3. Herzton · III Lungenödem · IV kardiogener Schock. Mit der Klasse steigt die Sterblichkeit.', 'TF4'],
+  ['tf4-acs', 'Welche Aussagen zur Aortendissektion Stanford Typ A stimmen?', ['Die Aorta ascendens ist beteiligt', 'Es droht eine Perikardtamponade', 'Eine Verlegung des Koronarabgangs kann einen inferioren STEMI vortäuschen', 'Sie wird in der Regel konservativ ohne OP behandelt'], [0, 1, 2], 'Typ A = Notfall-OP. Typ B (nur distal der linken A. subclavia) meist konservativ. BPR: „auch ST-Hebungen möglich“ – kein ASS, kein Heparin.', 'SAA/BPR 2025, PDF-S. 114; TF4'],
+  ['tf4-acs', 'Was unterlässt du an der Extremität mit akutem arteriellem Verschluss?', ['Blutdruckmessung und venöse Punktion', 'i.m.-Injektionen', 'Wärmflasche oder Kühlpack', 'Weiche Polsterung mit Watte'], [0, 1, 2], 'Watte polstert und hält warm – richtig. Dazu nach BPR: Tieflagerung, Immobilisation, Heparin 5.000 I.E. i.v.', 'SAA/BPR 2025, PDF-S. 120; TF4'],
+  ['tf4-acs', 'Wie lange tolerieren Nerven und Skelettmuskel eine komplette Ischämie ungefähr?', ['Nerven ca. 2–4 h, Muskel ca. 6 h', 'Nerven ca. 12 h, Muskel ca. 24 h', 'Nerven ca. 10 min, Muskel ca. 30 min', 'Beide unbegrenzt, wenn die Extremität gekühlt wird'], [0], 'Danach drohen bleibende Schäden. Nach langer Ischämie droht bei Wiedereröffnung ein Reperfusionssyndrom (Hyperkaliämie, Azidose, Myoglobin).', 'TF4'],
+  ['tf4-acs', 'RR 230/120 mmHg, die Patientin ist beschwerdefrei und neurologisch unauffällig. Was gilt laut BPR?', ['Keine RR-Senkung, solange sie symptomfrei ist', 'Bei verordneter Dauertherapie ggf. Vorziehen der Medikation', 'Urapidil 5 mg i.v. bis RRsys < 140 mmHg', 'Glyceroltrinitrat 2 Hübe zur Senkung'], [0, 1], 'Hypertensiver Notfall = RRsys > 220 mmHg plus Organsymptome. Ohne Symptome keine RR-Senkung.', 'SAA/BPR 2025, PDF-S. 131–132'],
+  ['tf4-acs', 'Ein ACS-Patient bekommt ASS oral, weil kein Zugang gelingt. Welche Dosis nennt die SAA?', ['200 mg', '150–300 mg nach Wahl', '500 mg', '100 mg'], [0], 'SAA ASS: oral 200 mg, i.v. 250 mg, keine Repetition. Das Kompendium nennt 150–300 mg p.o. – prüfungsverbindlich ist die SAA.', 'SAA/BPR 2025, PDF-S. 43'],
+  ['tf4-acs', 'Welche sind laut SAA Kontraindikationen für Morphin?', ['Atemdepression', 'Schwere Bewusstseinsstörung (Sopor, Koma)', 'Überempfindlichkeit gegen den Wirkstoff', 'Somnolenz'], [0, 1, 2], 'Somnolenz ist nur „Vorsicht“; keine Anwendung bei Kindern < 21 kgKG. Das Kompendium nennt zusätzlich „GCS < 14“ und „RR < 90 mmHg“ – das steht so nicht in der SAA Morphin.', 'SAA/BPR 2025, PDF-S. 62'],
+
+  ['tf4-schock', 'Welcher Vasopressor ist laut S3-Leitlinie beim infarktbedingten kardiogenen Schock 1. Wahl?', ['Noradrenalin', 'Dopamin', 'Adrenalin als Dauerinfusion', 'Urapidil'], [0], 'Noradrenalin (Ziel MAD ≥ 65 mmHg), als Inotropikum Dobutamin; Dopamin soll nicht verwendet werden. Katecholamin-Perfusoren sind Notarzt-Maßnahme.', 'TF4'],
+  ['tf4-schock', 'Welche Aussagen zum infarktbedingten kardiogenen Schock stimmen?', ['Er entsteht meist beim Ausfall von ≥ 40 % des linken Ventrikels', 'Kausal hilft nur die rasche Revaskularisation (PCI)', 'Sinkender Blutdruck verschlechtert die Koronarperfusion – Abwärtsspirale', 'Beine hochlagern verbessert zuverlässig den Kreislauf'], [0, 1, 2], 'Beine hoch überflutet den insuffizienten linken Ventrikel → Lungenödem.', 'TF4'],
+  ['tf4-schock', 'Unter welchem systolischen Blutdruck ist Glyceroltrinitrat laut SAA kontraindiziert?', ['RRsys < 100 mmHg', 'RRsys < 90 mmHg', 'RRsys < 80 mmHg', 'RRsys < 120 mmHg'], [0], 'SAA Glyceroltrinitrat: KI Schock und RRsys < 100 mmHg; RRsys ≤ 120 mmHg = Vorsicht.', 'SAA/BPR 2025, PDF-S. 55'],
+  ['tf4-schock', 'Was gehört zur NotSan-Versorgung beim kardiogenen Schock durch STEMI?', ['ASS und Heparin nach BPR ACS, wenn keine KI besteht', 'Voranmeldung im PCI-Zentrum mit Schockraum', '12-Kanal-EKG telemetrisch übertragen', 'Dopamin-Perfusor durch den NotSan'], [0, 1, 2], 'Katecholamine gibt der Notarzt – und dann Noradrenalin statt Dopamin.', 'SAA/BPR 2025, PDF-S. 116–117; TF4']
+);
+window.ET_LERN.karten.push(
+  ['tf4-ekg', 'STEMI-Kriterien nach ESC (ST-Hebung am J-Punkt)?', ['In ≥ 2 benachbarten Ableitungen', 'Alle außer V2–V3: ≥ 1 mm', 'V2–V3: Männer ≥ 40 J. ≥ 2 mm, Männer < 40 J. ≥ 2,5 mm, Frauen ≥ 1,5 mm', 'V7–V9 und V3R/V4R: ≥ 0,5 mm', 'Spiegelbildliche Senkungen stützen die Diagnose'], 'TF4'],
+  ['tf4-ekg', 'Überdrehter Links- und Rechtstyp – woran denkst du?', ['Überdrehter Linkstyp (I pos, II/III neg): linksanteriorer Hemiblock, Z.n. Vorderwandinfarkt – immer pathologisch', 'Überdrehter Rechtstyp: linksposteriorer Hemiblock, akute Rechtsherzbelastung (LAE)', 'Neuer Rechtstyp beim Erwachsenen: an LAE denken', 'Immer auch: Elektroden vertauscht?'], 'TF4'],
+  ['tf4-ekg', 'Rechts- vs. Linksschenkelblock im EKG?', ['Beide: QRS ≥ 120 ms', 'RSB: rSR’ (M-Form) in V1/V2, breites S in I und V6', 'LSB: breites, gekerbtes R in I, aVL, V5/V6; tiefes QS/rS in V1–V3', 'LSB: ST-Strecke sekundär verändert → modifizierte Sgarbossa-Zeichen'], 'TF4'],
+  ['tf4-ekg', 'Modifizierte Sgarbossa-Zeichen (LSB oder Schrittmacher)?', ['Konkordante ST-Hebung ≥ 1 mm bei positivem QRS', 'Konkordante ST-Senkung ≥ 1 mm in V1–V3', 'Diskordante ST-Hebung ≥ 25 % der S-Zacke', 'Ein Zeichen reicht → OMI, behandeln wie STEMI (BPR ACS)'], 'SAA/BPR 2025, PDF-S. 117; TF4'],
+  ['tf4-ekg', 'Schrittmacher-Fehlfunktionen: Exit-Block, Undersensing, Oversensing?', ['Exit-Block: Spike ohne Herzaktion (Hyperkaliämie, Ischämie, Dislokation, Batterie)', 'Undersensing: Spikes in Eigenaktionen, Spike auf T → Kammerflimmern möglich', 'Oversensing: Fremdsignale hemmen den Schrittmacher → Pausen, Asystolie', 'Immer Puls und Klinik prüfen'], 'TF4'],
+  ['tf4-ekg', 'Typische Fehlerquellen beim EKG-Schreiben?', ['Rot/Gelb vertauscht: Ableitung I negativ, falscher Rechtstyp', 'V1/V2 zu hoch geklebt: falsches Schenkelblock-/Brugada-Bild', 'Kältezittern: Pseudo-Vorhofflimmern; Heizdecke: 50-Hz-Artefakt', 'Vorschub: 50 mm/s → 1 mm = 0,02 s; 25 mm/s → 1 mm = 0,04 s'], 'TF4'],
+  ['tf4-ekg', 'ST-Hebung, aber kein STEMI – welche Imitatoren kennst du?', ['Perikarditis: diffus, muldenförmig, PQ-Senkung, keine Spiegelbilder (außer aVR)', 'Aortendissektion Typ A: verlegter RCA-Abgang → inferiore Hebung – kein ASS/Heparin', 'Schrittmacher-Stimulation und LSB: sekundäre ST-Veränderungen'], 'TF4; SAA/BPR 2025, PDF-S. 114'],
+
+  ['tf4-rhythm', 'AV-Blöcke: Merkmale und Gefahr?', ['I°: PQ > 200 ms, alle P übergeleitet', 'II° Wenckebach: PQ wird länger bis zum QRS-Ausfall – meist gutartig', 'II° Mobitz: PQ konstant, plötzlicher Ausfall – Asystoliegefahr (BPR)', 'III°: P und QRS unabhängig; breiter Ersatz < 40/min = Asystoliegefahr, Atropin oft wirkungslos'], 'SAA/BPR 2025, PDF-S. 137–138; TF4'],
+  ['tf4-rhythm', 'Tachykardien nach QRS-Breite und Regelmäßigkeit?', ['Schmal-regelmäßig: Sinustachykardie, AVNRT, Vorhofflattern (oft 150/min)', 'Schmal-unregelmäßig: Vorhofflimmern', 'Breit-regelmäßig: VT bis zum Beweis des Gegenteils', 'Breit-unregelmäßig: polymorphe VT/Torsade, FBI (Vorhofflimmern bei WPW)'], 'TF4; SAA/BPR 2025, PDF-S. 140'],
+  ['tf4-rhythm', 'Synchronisierte Kardioversion vs. Defibrillation?', ['Kardioversion: Tachykardie mit Puls, Schock in die R-Zacke (Sync), Erwachsene 150 J (SAA)', 'Defibrillation: VF/pulslose VT, sofort, unsynchronisiert', 'Unsynchronisierter Schock bei VT mit Puls → Kammerflimmern möglich', 'Sync vor jedem weiteren Schock prüfen (geräteabhängig)'], 'SAA/BPR 2025, PDF-S. 33–34; TF4'],
+  ['tf4-rhythm', 'Tachykardie-Medikamente des Notarztes (nicht NotSan)?', ['Adenosin: AVNRT (stabil, schmal, regelmäßig)', 'Amiodaron: VT, nach erfolgloser Kardioversion', 'Magnesium: Torsade de pointes', 'Ajmalin: FBI – dort keine AV-Knoten-Blocker'], 'TF4; SAA/BPR 2025, PDF-S. 140'],
+  ['tf4-rhythm', 'Hyperkaliämie: Was kann der NotSan tun, was ist Notarzt/Klinik?', ['NotSan: erkennen (EVA, 12-Kanal-EKG), kein Metoprolol, Schrittmacher bereit, früh Notarzt, Klinik mit Dialyse', 'Notarzt/Klinik: Calciumglukonat (Membranschutz), Insulin-Glukose, ggf. Bicarbonat, Salbutamol hoch dosiert', 'Definitiv: Dialyse', 'Calcium nicht bei Digitalis-Intoxikation, nicht mit Bicarbonat im selben Zugang'], 'TF4; SAA/BPR 2025, PDF-S. 138'],
+  ['tf4-rhythm', 'Hyperkaliämie-T vs. Erstickungs-T beim Infarkt?', ['Hyperkaliämie: schmalbasig, symmetrisch, spitz, in vielen Ableitungen', 'Infarkt: breitbasig, regional im Infarktgebiet', 'Bei Hyperkaliämie folgen PQ-Verlängerung, P-Verlust, breiter QRS, Sinuswelle'], 'TF4'],
+
+  ['tf4-acs', 'Rechtsherzinfarkt: Zeichen und Konsequenz?', ['Inferiorer STEMI (proximale RCA) + Hypotonie + gestaute Halsvenen + freie Lunge', 'V2R–V4R: ST-Hebung ≥ 0,5 mm', 'Kein Glyceroltrinitrat (SAA-KI)', 'Flach lagern, VEL vorsichtig nach Wirkung (Lehrbuch)'], 'SAA/BPR 2025, PDF-S. 55, 117; TF4'],
+  ['tf4-acs', 'Killip-Klassifikation?', ['I: kein Rasseln', 'II: Rasseln < 50 % der Lunge, 3. Herzton', 'III: Lungenödem', 'IV: kardiogener Schock'], 'TF4'],
+  ['tf4-acs', 'Aortendissektion: Stanford A und B?', ['A: Aorta ascendens beteiligt (ca. 2/3) – Notfall-OP; Tamponade, Koronarverlegung (inferiorer STEMI möglich)', 'B: nur distal der linken A. subclavia – meist konservativ', 'Beide: kein ASS, kein Heparin; Ziel RRsys 100–120 mmHg (BPR AAS)'], 'SAA/BPR 2025, PDF-S. 114–115; TF4'],
+  ['tf4-acs', 'Arterieller Verschluss: Was tust du nicht?', ['Nicht hochlagern', 'Keine RR-Messung, Punktion oder i.m.-Injektion an der betroffenen Extremität', 'Keine Wärme- oder Kälteanwendung (Watte ist richtig)', 'Zeit drängt: Nerven ca. 2–4 h, Muskel ca. 6 h Ischämietoleranz'], 'SAA/BPR 2025, PDF-S. 120; TF4'],
+  ['tf4-acs', 'Hoher Blutdruck ohne Symptome – was sagt der BPR?', ['Kein hypertensiver Notfall', 'Keine RR-Senkung, wenn der Patient symptomfrei ist', 'Bei verordneter Dauertherapie ggf. Vorziehen der Medikation', 'Hypertensiver Notfall erst bei RRsys > 220 mmHg plus Organsymptomen'], 'SAA/BPR 2025, PDF-S. 131–132'],
+  ['tf4-acs', 'Kompendium vs. SAA beim ACS – welche Werte gelten?', ['O₂: nur bei SpO₂ ≤ 90 %/Dyspnoe/Herzinsuffizienz, Ziel 94–96 % (nicht 94–98 %)', 'ASS: i.v. 250 mg, oral 200 mg (nicht 150–300 mg)', 'Morphin: 2 mg alle 3–4 min, max. 10 mg; KI Sopor/Koma, Atemdepression', 'Nitro: KI erst bei RRsys < 100 mmHg'], 'SAA/BPR 2025, PDF-S. 43, 55, 62, 117'],
+
+  ['tf4-schock', 'Kardiogener Schock nach S3-Leitlinie (Notarzt/Klinik)?', ['Kausal: sofortige PCI', 'Vasopressor 1. Wahl: Noradrenalin, Ziel MAD ≥ 65 mmHg', 'Inotropikum: Dobutamin', 'Dopamin nicht verwenden, IABP nicht routinemäßig'], 'TF4'],
+  ['tf4-schock', 'Abwärtsspirale im kardiogenen Schock?', ['Ausfall ≥ 40 % des linken Ventrikels → Schlagvolumen ↓', 'RR ↓ → Koronarperfusion ↓ → mehr Ischämie', 'Rückstau → Lungenödem', 'Sympathikus erhöht Nachlast und O₂-Verbrauch'], 'TF4'],
+  ['tf4-schock', 'Kardiogener Schock: Was macht der NotSan?', ['Oberkörper leicht erhöht bzw. flach bei Hypotonie – keine Beine-hoch-Lagerung', 'O₂ nach Bedarf, kleine Volumenboli nur ohne Lungenstauung', 'Kein Nitro (RRsys < 100 mmHg)', 'ASS/Heparin nach BPR ACS, Voranmeldung PCI-Zentrum mit Schockraum'], 'SAA/BPR 2025, PDF-S. 55, 117; TF4']
 );

@@ -7,7 +7,17 @@
  * Weitere Abweichungen: VEL Kind „20 ml/kg bei Schock/CPR“ (SAA 10 ml/kg), Blähbeatmung 20–30 mbar (BPR ca. 30 cmH₂O).
  * Abweichungen im Kompendium (App lehrt SAA): VEL Kind 20 bzw. 10–20 ml/kg (SAA ≤ 12 J. 10 ml/kg); Hypothermie 30–35 °C
  * „Epinephrin alle 6–10 statt 3–5 min“ (BPR: doppeltes Intervall, SAA alle 4 min → ca. 8 min); „mind. 20 ml nachspülen“
- * (SAA: mit VEL nachspülen, ohne Menge); MAP ≥ 65–70 mmHg nach ROSC (BPR nur RRsys > 100); CPR 60–90 min nach Lyse (Lehrbuch/ERC). */
+ * (SAA: mit VEL nachspülen, ohne Menge); MAP ≥ 65–70 mmHg nach ROSC (BPR nur RRsys > 100); CPR 60–90 min nach Lyse (Lehrbuch/ERC).
+ * Lückenprüfung 10.12.2026 gegen Sources/Themenfelder/Themenfeld_5_Reanimation & Postreanimationsbehandlung (ERC & SAABPR).pdf
+ * (20 PDF-S.: Block 1 ALS S. 4–5, Block 2 4 Hs/HITS + Medikamente S. 6–7, Block 3 PLS S. 8–9, Block 4 NLS S. 10–12,
+ * Block 5 Post-ROSC S. 13–14, Antworten S. 15–20). Fast alles war schon über A3 enthalten; ergänzt: Rhythmus-Fallen unter CPR
+ * (tf5-als), PAT/Gewichtsformel/Apnoe-Formen/Transition (tf5-pls), PCAS-Säulen (tf5-rosc); +13 Quizfragen, +7 Karten.
+ * Weitere Kompendium-Abweichungen (App lehrt SAA/BPR): Defibrillation „150–200 J, bis 360 J“ (SAA: Herstellerangabe);
+ * „Calcium + Bicarbonat 8,4 % bereithalten“ (keine SAA); i.o. Kind „nach 60 s“ (BPR PLS: 2 Versuche in ≤ 5 min);
+ * NLS „bevorzugt Nabelvenenkatheter“ (BPR: i.o. primär, NVK nur Ausgebildete); „Frühgeborene < 32 SSW nicht abtrocknen“
+ * (BPR: jedes Frühgeborene < 37 + 0); Abnabeln „ca. 4–5 cm“ (BPR 15–20 cm, 2 Klemmen 5 cm Abstand); Post-ROSC-Sedierung
+ * „Midazolam 0,1 mg/kgKG bis 10 mg“ (BPR: Notarzt; SAA Midazolam nur Krampfanfall / Analgosedierung mit Esketamin). */
+window.ET_LERN.quellen.TF5 = 'Themenfeld-5-Kompendium (Sources/Themenfelder)';
 window.ET_LERN.quellen.A3 = 'Kompendium Themenbloecke A3 Reanimation (Sources/Themenbloecke)';
 window.ET_LERN.themen.push(
   {
@@ -98,7 +108,14 @@ window.ET_LERN.themen.push(
         ['Hypothermie 30–35 °C', 'doppeltes Intervall (ca. alle 8 min)', 'alle 6–10 min statt 3–5 min'],
         ['etCO₂ unter CPR', '> 15 mmHg', 'Lehrbuch: > 10 mmHg'],
         ['Nachspülen', 'mit VEL nachspülen (keine Mengenangabe)', 'mind. 20 ml VEL'],
-        ['CPR nach Lyse', 'keine SAA-Vorgabe (Lyse durch NA)', '60–90 min weiter reanimieren (ERC)']], q: 'SAA/BPR 2025, PDF-S. 44, 49, 71, 86, 136; Kompendium A3 Reanimation 01–02' }
+        ['CPR nach Lyse', 'keine SAA-Vorgabe (Lyse durch NA)', '60–90 min weiter reanimieren (ERC)']], q: 'SAA/BPR 2025, PDF-S. 44, 49, 71, 86, 136; Kompendium A3 Reanimation 01–02' },
+      { t: 'Rhythmus-Fallen unter CPR (Kompendium Themenfeld 5)', p: [
+        '**Feines Kammerflimmern oder Asystolie?** Feinflimmern kann wie eine Nulllinie aussehen. Kein Schock „auf Verdacht“: Verstärkung (Gain) erhöhen, Elektroden/Kabel prüfen, zweite Ableitung – im Zweifel ohne Schock weiter drücken.',
+        '**CPR-Artefakte** täuschen Kammerflimmern vor – den Rhythmus nur in der kurzen Analysepause beurteilen.',
+        '**pVT oder VT mit Puls?** Ist ein Puls tastbar, gilt nicht der BPR ALS, sondern die SAA Kardioversion (nur bewusstlos und instabil, **synchronisiert**). Ein unsynchronisierter Schock in eine VT mit Puls kann Kammerflimmern auslösen.',
+        '**PEA:** geordneter Rhythmus ohne Puls – das EKG beweist keinen Kreislauf. Ursache meist extrakardial (Hypovolämie, Spannungspneu, LAE, Tamponade) → 4 Hs und HITS aktiv abarbeiten.',
+        '**Choreographie:** ca. 1:30 Medikament vorbereiten, 1:45 Defi unter laufender CPR vorladen, 2:00 kurze Analyse und ggf. Schock, sofort weiterdrücken und Helfer am Thorax wechseln; Medikament direkt nach Wiederbeginn der Kompression, mit VEL nachspülen.'
+      ], q: 'Themenfeld-5-Kompendium, PDF-S. 4–5, 7; SAA/BPR 2025, PDF-S. 33–34, 85–86' }
     ],
     merke: [
       'Allein die **zentrale Pulslosigkeit** (bzw. keine normale Atmung) entscheidet über den Beginn – das EKG zeigt nur die Elektrik, nicht den Auswurf.',
@@ -118,7 +135,10 @@ window.ET_LERN.themen.push(
       'Beim etCO₂-Sprung sofort aufhören zu drücken – falsch: Zyklus beenden, dann reguläre Rhythmus- und Pulskontrolle.',
       'VT mit Puls asynchron defibrillieren – falsch: R-auf-T-Gefahr, synchronisierte Kardioversion nach BPR instabile Tachykardie.',
       'Amiodaron trotz Jod-Allergie – falsch: SAA-Kontraindikation, stattdessen Lidocain 100 mg.',
-      'Unter CPR schnell beatmen – falsch: Hyperventilation senkt Rückstrom und CPP; mit EGA genau 10/min.'
+      'Unter CPR schnell beatmen – falsch: Hyperventilation senkt Rückstrom und CPP; mit EGA genau 10/min.',
+      'Kompendium Themenfeld 5: Defibrillation „150–200 J, Steigerung bis 360 J“ – die SAA Manuelle Defibrillation verlangt die gerätespezifische Energie laut Herstellerangabe.',
+      'Kompendium: bei Hyperkaliämie unter CPR „Calcium und Natriumbicarbonat 8,4 % bereithalten“ – dafür gibt es keine SAA; das ist Notarzt-Therapie.',
+      'Eine Nulllinie „sicherheitshalber“ defibrillieren – erst Gain, Elektroden und zweite Ableitung prüfen; Asystolie wird nicht geschockt.'
     ],
     links: [['algo', 'als'], ['mega', 'vf'], ['mega', 'asys'], ['mega', 'pea'], ['med', 'adre'], ['med', 'amiodaron'], ['med', 'lidocain'], ['ekg', 'shock'], ['fall', 'hypothermie'], ['fall', 'spannungspneu'], ['fall', 'lae']],
     quellen: ['SAA/BPR 2025, PDF-S. 33, 44, 49, 59, 85–86', 'Prüfungswissen Kap. 9, PDF-S. 272–279', 'Kompendium Themenbloecke A3 Reanimation 01 + 02']
@@ -183,7 +203,14 @@ window.ET_LERN.themen.push(
         ['1. Schock beim Kind', '4 J/kgKG', 'AHA / ältere Lehrbücher: 2 J/kg'],
         ['Beginn PLS', '5 Initialbeatmungen', 'AHA: C-A-B (erst Kompressionen)'],
         ['Epinephrin-Intervall', 'alle 4 min', 'ältere Lehrbücher: 3–5 min'],
-        ['Hypoglykämie Neugeborenes', 'keine BPR-Grenze', 'Kompendium: therapiepflichtig < 40 mg/dl']], q: 'SAA/BPR 2025, PDF-S. 49, 71, 87–92; Kompendium A3 Reanimation Pädiatrie' }
+        ['Hypoglykämie Neugeborenes', 'keine BPR-Grenze', 'Kompendium: therapiepflichtig < 40 mg/dl']], q: 'SAA/BPR 2025, PDF-S. 49, 71, 87–92; Kompendium A3 Reanimation Pädiatrie' },
+      { t: 'Kind und Neugeborenes: Einschätzung und Physiologie (Kompendium Themenfeld 5)', p: [
+        '**Pädiatrisches Beurteilungsdreieck (PAT)** – in Sekunden, ohne das Kind anzufassen: **Aussehen** (TICLS: Tonus, Interaktion, Tröstbarkeit, Blick, Sprechen/Schreien), **Atemarbeit** (Einziehungen, Stridor, Stöhnen, Nasenflügeln), **Hautdurchblutung** (Blässe, Marmorierung, Zyanose).',
+        '**Gewicht schätzen:** Notfalllineal/-band oder Faustformel (ca. 1–10 J.) **(Alter + 4) × 2 kg**. Dosis laut vorlesen und gegenprüfen (Closed Loop).',
+        'Das Schlagvolumen des Kindes ist fast fix: **das Herzzeitvolumen hängt an der Frequenz**. Darum ist eine Bradykardie < 60/min mit schlechter Perfusion schon eine CPR-Indikation (BPR PLS).',
+        '**Primäre vs. sekundäre Apnoe** (Neugeborenes): In der primären Apnoe helfen Stimulation und freie Atemwege oft. Nach Schnappatmung folgt die sekundäre Apnoe mit Bradykardie und RR-Abfall – dann hilft **nur Beatmung**.',
+        '**Transition:** Mit den ersten Atemzügen sinkt der Lungengefäßwiderstand, Foramen ovale und Ductus arteriosus schließen funktionell. Fast jede Bradykardie des Neugeborenen ist hypoxisch → **erst die Lunge belüften**.'
+      ], q: 'Themenfeld-5-Kompendium, PDF-S. 8–10; SAA/BPR 2025, PDF-S. 87–92; Gewichtsformel: Grundlagenwissen (nicht in deinen Quellen)' }
     ],
     merke: [
       'Kind: **5 Beatmungen zuerst**, dann 15 : 2 – Neugeborenes: 5 Blähbeatmungen, dann 3 : 1.',
@@ -202,7 +229,11 @@ window.ET_LERN.themen.push(
       'Kleinkind mit VF: Amiodaron 5 mg/kg – falsch unter 3 Jahren: Lidocain 1 mg/kg.',
       'Frühgeborenes erst gründlich abtrocknen – falsch: nass in Wärmefolie, Kopf bedecken.',
       'Nach 2 Fehlpunktionen weiter i.v. versuchen – falsch: i.o.-Zugang (proximale Tibia).',
-      'AHA-Werte (2 J/kg, erst Kompressionen) – falsch: SAA 4 J/kg und 5 Initialbeatmungen.'
+      'AHA-Werte (2 J/kg, erst Kompressionen) – falsch: SAA 4 J/kg und 5 Initialbeatmungen.',
+      'Kompendium Themenfeld 5 „i.o., wenn i.v. nicht binnen 60 s“ – BPR PLS: i.o., wenn i.v. nach zwei Versuchen in höchstens 5 min nicht möglich oder ohne Erfolgsaussicht.',
+      'Kompendium NLS „bevorzugt Nabelvenenkatheter“ – BPR NLS: i.o. ist der primäre rettungsdienstliche Zugang, Nabelvenenkatheter nur durch ausgebildetes Personal.',
+      'Kompendium „Frühgeborene < 32 SSW nicht abtrocknen“ – BPR Erstversorgung: jedes Frühgeborene (< 37 + 0) ohne Abtrocknen in Wärmefolie, Kopf bedecken, Raum > 25 °C.',
+      'Kompendium Abnabeln „ca. 4–5 cm“ – BPR: 2 sterile Klemmen mit 5 cm Abstand, 15–20 cm vom Nabel.'
     ],
     links: [['algo', 'pls'], ['algo', 'neugeborene'], ['algo', 'nls'], ['mega', 'kind'], ['mega', 'saeugling'], ['med', 'adre'], ['med', 'amiodaron'], ['score', 'apgar'], ['fall', 'geburt'], ['fall', 'geburt2'], ['fall', 'fieberkrampf'], ['med', 'lidocain']],
     quellen: ['SAA/BPR 2025, PDF-S. 87–92', 'Prüfungswissen Kap. 9, PDF-S. 275–277', 'Kompendium Themenbloecke A3 Reanimation Pädiatrie (NLS / PLS)']
@@ -270,7 +301,8 @@ window.ET_LERN.themen.push(
       'Den nächstgelegenen Grundversorger anfahren, weil er näher ist – oft falsch: geeignete Klinik / Cardiac Arrest Center nach Zuweisungskonzept.',
       'RR nur einmal messen – falsch: alle 1–3 Minuten, Ziel RRsys > 100 mmHg.',
       'Eisgekühlte Infusionen zur präklinischen Kühlung – falsch: Lungenödem, Re-Arrest, kein neurologischer Nutzen.',
-      'Mit pressendem, hypotonem Patienten sofort losfahren – falsch: erst Sedierung / Intubation durch NA und Kreislauf stabilisieren.'
+      'Mit pressendem, hypotonem Patienten sofort losfahren – falsch: erst Sedierung / Intubation durch NA und Kreislauf stabilisieren.',
+      'Kompendium Themenfeld 5: nach ROSC „Midazolam 0,1 mg/kgKG bis max. 10 mg“ – laut BPR optimiert der Notarzt (Analgo-)Sedierung und Relaxierung; die SAA Midazolam sieht Midazolam für den NotSan nur beim Krampfanfall und zur Analgosedierung mit Esketamin vor.'
     ],
     links: [['algo', 'postrosc'], ['algo', 'als'], ['mega', 'vf'], ['med', 'sauerstoff'], ['med', 'vel'], ['med', 'glukose'], ['score', 'gcs'], ['fall', 'stemi'], ['ekg', 'stemi']],
     quellen: ['SAA/BPR 2025, PDF-S. 93–94', 'Prüfungswissen Kap. 9, PDF-S. 273–274', 'Kompendium Themenbloecke A3 Reanimation 02']
@@ -520,4 +552,32 @@ window.ET_LERN.karten.push(
   ['tf5-pls', 'Fall Kleinkind: 2 i.v.-Versuche in 4 min erfolglos, Asystolie – Zugang und Medikamente?', ['i.o. proximale Tibia', 'Epinephrin 0,11 mg (1,1 ml der 0,1-mg/ml-Lösung), alle 4 min', 'VEL 110 ml (10 ml/kg), Wdh. möglich', 'nachspülen, BZ messen'], 'SAA/BPR 2025, PDF-S. 22, 49, 71'],
   ['tf5-pls', 'Fall Kleinkind: Umschlag in Kammerflimmern – Energie, Pads, Medikamente?', ['4 J/kg = 44 J (nächste Gerätestufe)', 'Kinder-Pads anterior-posterior', 'nach dem 3. Schock Lidocain 11 mg (kein Amiodaron < 3 J.)', 'nach dem 5. Schock Lidocain 5,5 mg'], 'SAA/BPR 2025, PDF-S. 33, 59, 88'],
   ['tf5-pls', 'Fall Kleinkind nach ROSC (etCO₂ 38, RRsys 85, SpO₂ 97 %) – was jetzt?', ['FiO₂ senken → SpO₂ 94–98 %, etCO₂ 35–45', 'RR alle 1–3 min, bei Abfall VEL-Bolus', 'BZ, Temperatur, 12-Kanal-EKG', 'Kinderklinik mit PICU, Gewicht zuerst übergeben'], 'SAA/BPR 2025, PDF-S. 93–94']
+);
+
+// ======================= Ergänzung 10.12.2026: Lückenprüfung Themenfeld-5-Kompendium =======================
+window.ET_LERN.fragen.push(
+  ['tf5-als', 'Unter Reanimation zeigt der Monitor eine fast flache Linie. Was tust du, bevor du „Asystolie“ festlegst?', ['Verstärkung (Gain) erhöhen', 'Elektroden und Kabel prüfen, zweite Ableitung wählen', 'Im Zweifel ohne Schock weiter drücken', 'Sicherheitshalber einmal defibrillieren'], [0, 1, 2], 'Feines Kammerflimmern kann wie eine Nulllinie aussehen. Ein Schock „auf Verdacht“ in eine Asystolie ist falsch.', 'TF5'],
+  ['tf5-als', 'Breitkomplextachykardie 210/min, der Patient ist bewusstlos, ein Karotispuls ist tastbar. Was ist richtig?', ['Kein Defibrillationsschock, sondern synchronisierte Kardioversion nach SAA', 'Ein unsynchronisierter Schock könnte Kammerflimmern auslösen', 'Sofort Epinephrin 1 mg i.v. wie bei pVT', 'Reanimation 30:2 ohne Elektrotherapie'], [0, 1], 'Puls tastbar = keine pVT. Bewusstlos und instabil: SAA Kardioversion (synchronisiert, Erwachsene 150 J). Geht der Puls verloren: BPR ALS.', 'SAA/BPR 2025, PDF-S. 34, 139–140; TF5'],
+  ['tf5-als', 'Warum beurteilst du den Rhythmus nur in der kurzen Analysepause?', ['Thoraxkompressionen erzeugen Artefakte, die Kammerflimmern vortäuschen können', 'Weil das EKG während der CPR abgeschaltet ist', 'Weil die Analysepause möglichst lang sein soll', 'Weil der Puls nur während der Kompression tastbar ist'], [0], 'Die Pause bleibt kurz: Hands-off vor und während der Defibrillation < 10 s.', 'TF5; SAA/BPR 2025, PDF-S. 85–86'],
+  ['tf5-als', 'Was gehört zu einem sauberen Ende des 2-Minuten-Zyklus?', ['Bei ca. 1:45 unter laufender CPR vorladen', 'Bei 2:00 kurze Rhythmusanalyse, ggf. Schock', 'Sofort weiterdrücken und Helfer am Thorax wechseln', 'Nach dem Schock zuerst 10 s den Puls tasten'], [0, 1, 2], 'Nach dem Schock sofort weiter komprimieren – Pulskontrolle nur bei auswurffähigem Rhythmus in der nächsten Analyse.', 'TF5; SAA/BPR 2025, PDF-S. 85–86'],
+  ['tf5-als', 'PEA unter Reanimation. Was trifft zu?', ['Das EKG zeigt geordnete Aktionen, aber es gibt keinen Puls', 'Die Ursache ist oft extrakardial (Hypovolämie, Spannungspneu, LAE, Tamponade)', 'Epinephrin so früh wie möglich nach Zugang', 'Sofort defibrillieren, weil QRS-Komplexe sichtbar sind'], [0, 1, 2], 'PEA ist nicht schockbar. Ohne Behandlung der Ursache (4 Hs und HITS) bleibt die CPR meist erfolglos.', 'SAA/BPR 2025, PDF-S. 49, 85–86; TF5'],
+
+  ['tf5-pls', 'Aus welchen drei Seiten besteht das pädiatrische Beurteilungsdreieck (PAT)?', ['Aussehen (Tonus, Interaktion, Tröstbarkeit, Blick, Schreien)', 'Atemarbeit (Einziehungen, Stridor, Stöhnen, Nasenflügeln)', 'Hautdurchblutung (Blässe, Marmorierung, Zyanose)', 'Blutzucker'], [0, 1, 2], 'Der PAT ist der Blick von der Tür, ohne das Kind anzufassen; den Blutzucker misst du später unter D.', 'TF5'],
+  ['tf5-pls', 'Wie schwer ist ein 4-jähriges Kind nach der Faustformel (Alter + 4) × 2 ungefähr?', ['16 kg', '12 kg', '20 kg', '24 kg'], [0], '(4 + 4) × 2 = 16 kg. Genauer ist ein Notfalllineal/-band; die Formel gilt für ca. 1–10 Jahre.', 'TF5'],
+  ['tf5-pls', 'Warum ist beim Säugling eine Herzfrequenz < 60/min mit schlechter Perfusion schon eine Reanimationsindikation?', ['Das Herzzeitvolumen hängt beim Kind vor allem von der Frequenz ab', 'Die Bradykardie ist meist hypoxisch und geht dem Stillstand voraus', 'Der BPR PLS fordert dann CPR, auch wenn noch ein Puls tastbar ist', 'Weil Atropin beim Säugling verboten ist'], [0, 1, 2], 'Erst 5 Beatmungen mit FiO₂ 1,0; ohne Lebenszeichen → 15:2.', 'SAA/BPR 2025, PDF-S. 87–88; TF5'],
+  ['tf5-pls', 'Ein Neugeborenes hatte Schnappatmung und ist jetzt apnoisch und bradykard. Was hilft jetzt?', ['Beatmung: 5 Blähhübe, dann AF 30/min', 'Weitere taktile Stimulation reicht aus', 'Kräftiges Absaugen von Mund und Nase', 'Abwarten bis 10 min nach der Geburt'], [0], 'Nach der Schnappatmung liegt die sekundäre Apnoe vor – Stimulation hilft nicht mehr, nur Beatmung. Absaugen nur bei Verlegung.', 'SAA/BPR 2025, PDF-S. 91–92; TF5'],
+  ['tf5-pls', 'Welchen Gefäßzugang nennt der BPR NLS als primären rettungsdienstlichen Zugang beim Neugeborenen?', ['i.o.-Zugang', 'Nabelvenenkatheter durch den NotSan', 'Periphervenöser Zugang am Handrücken', 'Endotracheale Medikamentengabe'], [0], 'Nabelvenenkatheter nur durch ausgebildetes Personal. Das Kompendium nennt den Nabelvenenkatheter als bevorzugten Zugang – im Rettungsdienst gilt der BPR.', 'SAA/BPR 2025, PDF-S. 92'],
+  ['tf5-pls', 'Frühgeborenes der 34. SSW. Was gilt für den Wärmeerhalt laut BPR?', ['Ohne Abtrocknen in Wärmefolie einwickeln', 'Kopf bedecken, Wärmedecke nutzen', 'Raum auf über 25 °C heizen', 'Erst kräftig abtrocknen, dann einwickeln'], [0, 1, 2], 'BPR: Frühgeborenes (< 37 + 0) ohne Abtrocknen einwickeln. Das Kompendium nennt das nur für < 32 SSW. Ziel 36,5–37,5 °C.', 'SAA/BPR 2025, PDF-S. 90'],
+
+  ['tf5-rosc', 'Welche Aussagen zum Postreanimationssyndrom stimmen?', ['Hirnschädigung durch Ischämie und Reperfusion', 'Myokarddysfunktion („Stunning“), oft innerhalb von 24–72 h rückläufig', 'Systemische Ischämie-/Reperfusionsreaktion (SIRS-ähnlich)', 'Es tritt nur nach Reanimationen über 60 min auf'], [0, 1, 2], 'Vierte Säule ist die fortbestehende Ursache (z.B. STEMI, LAE). Hypoxie, Hyperoxie, Hypokapnie, Hypotonie, Fieber und Hypoglykämie verschlimmern es.', 'TF5'],
+  ['tf5-rosc', 'Warum vermeidest du nach ROSC eine Hyperventilation (etCO₂ < 35 mmHg)?', ['Hypokapnie verengt die Hirngefäße – das Gehirn bekommt weniger Blut', 'Der intrathorakale Druck steigt und der venöse Rückstrom sinkt', 'Weil der BPR Normoventilation mit etCO₂ 35–45 mmHg fordert', 'Weil Hyperventilation das Kalium erhöht'], [0, 1, 2], 'Hyperventilation senkt eher das Kalium. Ziel: etCO₂ 35–45 mmHg, SpO₂ 94–98 %.', 'SAA/BPR 2025, PDF-S. 93–94; TF5']
+);
+window.ET_LERN.karten.push(
+  ['tf5-als', 'Feines Kammerflimmern oder Asystolie?', ['Feinflimmern kann wie eine Nulllinie aussehen', 'Gain erhöhen, Elektroden/Kabel prüfen, 2. Ableitung', 'Kein Schock auf Verdacht', 'Im Zweifel ohne Schock weiter drücken'], 'TF5'],
+  ['tf5-als', 'Ende eines CPR-Zyklus im Team (High-Performance-CPR)?', ['~1:30 Medikament vorbereiten', '~1:45 Defi unter laufender CPR vorladen', '2:00 kurze Analyse, ggf. Schock', 'Sofort weiterdrücken, Helferwechsel, Medikament + VEL'], 'TF5; SAA/BPR 2025, PDF-S. 85–86'],
+  ['tf5-als', 'Kompendium Themenfeld 5 vs. SAA bei Erwachsenen?', ['Defi-Energie: laut Herstellerangabe (nicht pauschal 150–200 J bis 360 J)', 'Calcium/Bicarbonat bei Hyperkaliämie: keine SAA – Notarzt', 'Nachspülen mit VEL (SAA ohne Mengenangabe)'], 'SAA/BPR 2025, PDF-S. 33, 49'],
+  ['tf5-pls', 'Pädiatrisches Beurteilungsdreieck (PAT)?', ['Aussehen – TICLS: Tonus, Interaktion, Tröstbarkeit, Blick, Sprechen/Schreien', 'Atemarbeit: Einziehungen, Stridor, Stöhnen, Nasenflügeln', 'Hautdurchblutung: Blässe, Marmorierung, Zyanose', 'Gewicht: Notfallband oder (Alter + 4) × 2 kg'], 'TF5'],
+  ['tf5-pls', 'Primäre vs. sekundäre Apnoe beim Neugeborenen?', ['Primär: HF fällt, Stimulation und freie Atemwege reichen oft', 'Nach Schnappatmung: sekundäre Apnoe mit Bradykardie und RR-Abfall', 'Dann hilft nur Beatmung (5 Blähhübe, dann AF 30/min)'], 'TF5; SAA/BPR 2025, PDF-S. 92'],
+  ['tf5-pls', 'Kompendium Themenfeld 5 vs. BPR bei Kindern und Neugeborenen?', ['i.o.: nach 2 Versuchen in ≤ 5 min (nicht „nach 60 s“)', 'NLS: i.o. primär, Nabelvenenkatheter nur durch Ausgebildete', 'Jedes Frühgeborene (< 37 + 0) ohne Abtrocknen in Folie (nicht nur < 32 SSW)', 'Abnabeln: Klemmen 15–20 cm vom Nabel'], 'SAA/BPR 2025, PDF-S. 88, 90, 92'],
+  ['tf5-rosc', 'Die 4 Säulen des Postreanimationssyndroms?', ['Hirnschädigung', 'Myokarddysfunktion (Stunning)', 'Systemische Ischämie-/Reperfusionsreaktion', 'Fortbestehende Ursache (STEMI, LAE, Sepsis …)'], 'TF5']
 );
