@@ -8,7 +8,7 @@ window.ET_KB.push({
   pdf: ['A2_Kardio_Instabile_Bradykardie.pdf'],
   faelle: ['brady'],
   zahlen: [['Bradykardie', '< 60/min – instabil meist < 40/min'], ['Atropin (SAA)', '0,5 mg i.v., Rep. 3–5 min, max. 3 mg'], ['Epinephrin (SAA)', '1 mg / 100 ml: 0,5 ml (5 µg) je min'], ['Pacing (SAA)', 'Demand, 70/min, Start 25 mA, +10 mA, +15 mA'], ['Kinder', 'HF < 60 + Hypoxie → CPR trotz Puls']],
-  saa: ['Sauerstoff: Das Kompendium nennt „bei begleitendem ACS Ziel-SpO₂ 94–96 %, keine Routine-O₂ ab SpO₂ ≥ 90 %“ und hält 92–96 % für eine Lehrbuchangabe. SAA Sauerstoff: bedarfsgerecht bei Hypoxämie, **Ziel-SpO₂ 92–96 %** (mit Hyperkapnierisiko 88–92 %).',
+  saa: ['Sauerstoff: Das Kompendium nennt „bei begleitendem ACS Ziel-SpO₂ 94–96 %, keine Routine-O₂ ab SpO₂ ≥ 90 %“ – das stimmt: für das Krankheitsbild ACS gilt der BPR ACS vor der allgemeinen SAA. Falsch ist nur, 92–96 % eine Lehrbuchangabe zu nennen: die **SAA Sauerstoff** nennt allgemein **Ziel-SpO₂ 92–96 %** (mit Hyperkapnierisiko 88–92 %) – das gilt bei der Bradykardie ohne ACS.',
     'Alkylphosphate: Das Kompendium nennt „Atropin Testdosis 1 mg, dann 2–5 mg i.v. bis die Lunge trocken ist“. Die SAA Atropin gilt nur für die **instabile Bradykardie** (0,5 mg, max. 3 mg, < 18 J. KI) – die Hochdosis-Atropintherapie bei Alkylphosphat-Vergiftung ist **notärztlich**.'],
   info: {
     def: [
@@ -41,7 +41,7 @@ window.ET_KB.push({
       '**Epileptischer Anfall vs. MAS**: MAS 20–40 s ohne Postiktalphase, EKG zeigt AV-Block / Asystolie.'
     ],
     therapie: [
-      'Basis: bei Schock **flach** lagern (Platz für CPR), bei Lungenödem Oberkörper hoch; O₂ bedarfsgerecht (**Ziel 92–96 %**); Monitoring, Defi- / CPR-Bereitschaft; reversible Ursachen (Hypoxie, Hypothermie, **Hyperkaliämie**).',
+      'Basis: bei Schock **flach** lagern (Platz für CPR), bei Lungenödem Oberkörper hoch; O₂ bedarfsgerecht (**Ziel 92–96 %**, bei begleitendem ACS **94–96 %** nach BPR ACS); Monitoring, Defi- / CPR-Bereitschaft; reversible Ursachen (Hypoxie, Hypothermie, **Hyperkaliämie**).',
       '**Atropin 0,5 mg i.v.**; nur bei **Teilwirkung** Repetition nach 3–5 min bis max. **3 mg**; **wirkungslos → keine weitere Gabe, Wechsel auf Epinephrin**. KI: Überempfindlichkeit, Engwinkelglaukom, **< 18 J.**',
       '**Epinephrin**: **1 mg in 100 ml NaCl 0,9 %** (10 µg/ml) → **0,5 ml (5 µg) jede Minute** i.v. bis HF-Anstieg, bei Abfall erneut; alternativ Perfusor **30 ml/h**.',
       '**Externes Pacing** bei Instabilität + **anhaltender Bewusstseinsstörung**: Elektroden anterior-posterior (oder rechts-pektoral-apikal), **Demand**, **70/min**, Start **25 mA**, **+10 mA** bis Capture + tastbarer Puls, dann **+15 mA**.',
@@ -95,7 +95,7 @@ window.ET_KB.push({
       '• **Epileptischer Anfall vs. MAS:** Konvulsionen, Bewusstlosigkeit · Abgrenzung: MAS dauert 20–40 s ohne Postiktalphase; EKG zeigt AV-Block / Asystolie.'
     ] },
     { h: '5. Therapie, Medikamente & Re-Evaluation (Vorrang SAA/BPR 2025)', t: [
-      '• **Basismaßnahmen:** Flachlagerung bei Schock / Instabilität (Platz für CPR); bei Lungenödem Oberkörperhochlagerung unter Kreislaufkontrolle. Bedarfsgerechte O₂-Gabe (SAA Sauerstoff; bei begleitendem ACS Ziel-SpO₂ 94–96 %, keine Routine-O₂-Gabe ab SpO₂ ≥ 90 %; nachrangige Lehrbücher nennen 92–96 % bzw. 94–98 %) [SAA Sauerstoff: Ziel-SpO₂ 92–96 %, mit Hyperkapnierisiko 88–92 %]. Kontinuierliches Monitoring, Defi- / CPR-Bereitschaft; bei Asystoliegefahr Pads prophylaktisch kleben. Reversible Ursachen beheben (Hypoxie, Hypothermie, Hyperkaliämie).',
+      '• **Basismaßnahmen:** Flachlagerung bei Schock / Instabilität (Platz für CPR); bei Lungenödem Oberkörperhochlagerung unter Kreislaufkontrolle. Bedarfsgerechte O₂-Gabe (SAA Sauerstoff; bei begleitendem ACS Ziel-SpO₂ 94–96 %, keine Routine-O₂-Gabe ab SpO₂ ≥ 90 %; nachrangige Lehrbücher nennen 92–96 % bzw. 94–98 %) [SAA Sauerstoff allgemein: Ziel-SpO₂ 92–96 %, mit Hyperkapnierisiko 88–92 %; bei begleitendem ACS gilt BPR ACS 94–96 %]. Kontinuierliches Monitoring, Defi- / CPR-Bereitschaft; bei Asystoliegefahr Pads prophylaktisch kleben. Reversible Ursachen beheben (Hypoxie, Hypothermie, Hyperkaliämie).',
       '• **Invasive Maßnahmen (SAA i.v.-Zugang & SAA Externe Schrittmacheranlage 2025, S. 35):** Peripherer i.v.-Zugang. Externes Pacing: Indiziert bei Bradykardie mit Instabilität und Bewusstlosigkeit (KI: technische Unmöglichkeit, absolute Intoleranz, stabiler wacher Patient). Brustkorb trocken / haarfrei, Abstand zu implantiertem SM / ICD wahren. Elektroden bevorzugt anterior-posterior (oder rechts-pektoral-apikal). Demand-Modus, Frequenz 70/min, Start 25 mA, Steigerung um je 10 mA bis elektrisches Capture + tastbare Pulswelle, dann +15 mA Sicherheitsüberschuss. Bei wachem / aufklarendem Patient Analgesie nach BPR Schmerzen. (Nachrangiger Lehrbuchhinweis: teils Start bei 40 mA / 5-mA-Schritte genannt; verbindlich gilt SAA 2025.)',
       '**Medikamente (Indikation · absolute KI NotSan · Dosierung & Applikation · wichtigste UAW):**',
       '• **Atropin:** instabile Bradykardie · Überempfindlichkeit; Engwinkelglaukom; < 18 J. · 0,5 mg i.v.; Repetition alle 3–5 min bis max. 3 mg bei Teilwirkung; bei Wirkungslosigkeit sofort Epinephrin · Tachykardie, Arrhythmie, Mydriasis, Glaukomanfall, Unruhe.',

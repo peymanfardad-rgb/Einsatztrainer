@@ -4,7 +4,7 @@
  * Grenzwerte und Dosierungen NICHT blind aus dem Kompendium: abgeglichen mit den SAA-geprüften App-Daten (data/drugs.js,
  * data/scores.js, data/herangehensweise.js). Abweichungen des Kompendiums: Sauerstoff-Ziel 94–98 % für alle Standardpatienten (SAA Sauerstoff: 92–96 %;
  * 94–98 % nur in BPR-Sonderfällen: Schlaganfall/neurologisches Defizit, Post-ROSC/Beatmung),
- * Urapidil „10–25 mg, max. 50 mg“ (SAA: 5 mg, max. 25 mg), Glucose (SAA Glucose 8–10 g Einzeldosis; BPR Schlaganfall nennt selbst 8–12 g – SAA-intern uneinheitlich), SINNHAFT-Buchstaben (SAA S. 83). */
+ * Urapidil „10–25 mg, max. 50 mg“ (SAA: 5 mg, max. 25 mg), Glucose (SAA Glucose allgemein 8–10 g; beim Schlaganfall gilt BPR Schlaganfall 8–12 g – BPR vor SAA für das Krankheitsbild), SINNHAFT-Buchstaben (SAA S. 83). */
 window.ET_LERN.quellen.TF2 = 'Themenfeld-2-Kompendium (Sources/Themenfelder)';
 window.ET_LERN.themen.push(
   {

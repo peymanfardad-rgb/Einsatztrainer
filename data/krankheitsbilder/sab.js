@@ -8,7 +8,8 @@ window.ET_KB.push({
   pdf: ['A2_Neuro_SAB_Extrazerebrale_Blutungen.pdf'],
   faelle: ['sab'],
   zahlen: [['30-Tage-Letalität', '~45 % (15 % versterben präklinisch)'], ['Aneurysmaruptur', '80–85 % (Circulus Willisi, ~50 J.)'], ['RR-Schwelle', '> 220/120 mmHg → Ziel RRsys 180–200'], ['Lagerung', '30° Oberkörper hoch, Kopf neutral'], ['Ziele', 'SpO₂ 94–98 % · etCO₂ 35–40 mmHg (beatmet)']],
-  saa: ['Midazolam beim Krampfanfall: Das Kompendium nennt für Erwachsene „10 mg i.n. / buccal / i.m. oder **5 mg** langsam i.v. (> 60 J. / < 50 kg: **1 mg**); max. 1× Rep. nach 5 min“. SAA Midazolam: Erwachsene **0,1 mg/kgKG i.v.** oder **10 mg** i.m. / nasal / buccal, **adäquat hoch dosieren, nicht titrieren**, einmalige Repetition, **Maximaldosis 20 mg**. Die 1-mg-Dosis (> 60 J. / < 50 kg) gilt nur für die Analgosedierung.',
+  saa: ['Glucose: Kompendium und SAA Glucose nennen 8–10 g. Das **BPR Schlaganfall** nennt **8–12 g** – für das Krankheitsbild gilt der BPR (die SAA Glucose beschreibt den allgemeinen Fall, z.B. BPR Hypoglykämie).',
+    'Midazolam beim Krampfanfall: Das Kompendium nennt für Erwachsene „10 mg i.n. / buccal / i.m. oder **5 mg** langsam i.v. (> 60 J. / < 50 kg: **1 mg**); max. 1× Rep. nach 5 min“. SAA Midazolam: Erwachsene **0,1 mg/kgKG i.v.** oder **10 mg** i.m. / nasal / buccal, **adäquat hoch dosieren, nicht titrieren**, einmalige Repetition, **Maximaldosis 20 mg**. Die 1-mg-Dosis (> 60 J. / < 50 kg) gilt nur für die Analgosedierung.',
     'Urapidil: Das Kompendium nennt „Repetition nach 5 min“ und „max. 15–20 % Senkung“. SAA Urapidil: 5 mg langsam i.v., **Repetition möglich**, max. 25 mg; beim Schlaganfall moderate Senkung, **nicht unter RRsys 180 mmHg** (BPR Schlaganfall: Zielwert 180–200 mmHg). Das 5-min-Intervall und die %-Grenze sind Lehrbuchwerte.'],
   info: {
     def: [
@@ -46,7 +47,7 @@ window.ET_KB.push({
       '**Kein starrer Stiffneck** bei ICP-Verdacht (Halsvenenkompression) – bei Trauma manuelle In-Line-Stabilisierung / Vakuummatratze.',
       'O₂ titrieren auf **SpO₂ 94–98 %**; beatmet (GCS ≤ 8): **Normokapnie etCO₂ 35–40**, milde Hyperventilation (30–35) nur kurz bei Einklemmung.',
       'Zugang am **nicht gelähmten Arm**. RR senken erst bei **> 220 und / oder > 120 diastolisch**: **Urapidil 5 mg** langsam i.v. (Rep. möglich, max. 25 mg) auf **180–200 systolisch**; **≤ 220/120 nicht senken**.',
-      '**RRsys < 120**: **500 ml VEL** (Cave Herzinsuffizienz); **BZ < 60**: 8–10 g Glukose i.v. (SAA; BPR 8–12 g); **> 38 °C**: physikalisch kühlen.',
+      '**RRsys < 120**: **500 ml VEL** (Cave Herzinsuffizienz); **BZ < 60**: 8–12 g Glukose i.v. (BPR Schlaganfall; SAA allgemein 8–10 g); **> 38 °C**: physikalisch kühlen.',
       'Schmerz NRS ≥ 6 bei erhaltenem Bewusstsein: **Morphin 2 mg** fraktioniert alle 3–4 min (max. 10 mg); Übelkeit: **Dimenhydrinat 62 mg** langsam i.v. (**KI Krampfanfall**).',
       'Krampfanfall > 5 min: **Midazolam** 0,1 mg/kg i.v. oder **10 mg** i.n. / buccal / i.m., einmal wiederholen (max. 20 mg).',
       '**Verboten**: ASS, Heparin (tödliche Nachblutung), Nitrate (ICP ↑).'
@@ -263,7 +264,7 @@ window.ET_KB.push({
         '**Meningitis** (Fieber, langsamer Beginn), **STEMI** (EKG-Falle), Hypoglykämie, hypertensive Enzephalopathie, Migräne, Präeklampsie.'] },
     { n: 'k3', typ: 'Kurzabfrage', q: 'SAB: Therapie nach BPR Schlaganfall / SAA mit Dosen?',
       a: ['**30° OK hoch**, Kopf neutral, kein Stiffneck; SpO₂ **94–98 %**; beatmet etCO₂ **35–40**.',
-        'Urapidil **5 mg** (max. 25 mg) erst ab **> 220 / > 120**, Ziel **180–200**; **< 120 → 500 ml VEL**; BZ < 60 → 8–10 g Glukose (BPR 8–12 g).',
+        'Urapidil **5 mg** (max. 25 mg) erst ab **> 220 / > 120**, Ziel **180–200**; **< 120 → 500 ml VEL**; BZ < 60 → 8–12 g Glukose (BPR; SAA allgemein 8–10 g).',
         '**Morphin 2 mg** (max. 10 mg), Dimenhydrinat **62 mg** (nicht nach Krampf), Midazolam **0,1 mg/kg i.v. / 10 mg i.n.**; **kein ASS / Heparin / Nitro**.'] },
     { n: 'k4', typ: 'Kurzabfrage', q: 'SAB: Red Flags und Prüfungsfallen?',
       a: ['ST-Hebungen → **kein ACS-Schema**; **Cushing-Trias** = Einklemmung (kein Atropin).',
