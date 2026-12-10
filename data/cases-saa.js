@@ -1036,7 +1036,7 @@
         { after: 'midazolam_kind', d: 3, text: 'Ben schläft tief, atmet ruhig und regelmäßig.' }
       ],
       score: [
-        { l: 'Midazolam altersgerecht', any: ['midazolam_kind'], pts: 4, by: 5, why: 'Kinder: nasal, buccal, i.m. oder rektal. > 10 kg max. eine Repetition, < 10 kg keine.' },
+        { l: 'Midazolam altersgerecht', any: ['midazolam_kind'], pts: 4, by: 5, why: 'Kinder: nasal, buccal, i.m. oder rektal. BPR: > 10 kg max. eine Repetition, < 10 kg keine; SAA Midazolam je Weg: buccal 1–4 J. keine Repetition, nasal erst > 10 kg.' },
         { l: 'Temperatur gemessen', any: ['temp'], pts: 2, why: 'Fieberkrampf bei Temperatur > 38,5 °C (rektal).' },
         { l: 'Antipyretikum rektal', any: ['fieber_rek'], pts: 2, why: 'Paracetamol oder Ibuprofen gewichtsadaptiert, falls nicht schon von den Eltern gegeben.' },
         { l: 'Blutzucker gemessen', any: ['bz'], pts: 2, why: '' },
@@ -1048,7 +1048,7 @@
       target: 'kinder', targetPts: 2,
       teach: [
         'Midazolam Kinder: buccal 3–11 Monate 2,5 mg, 1–4 Jahre 5 mg, 5–9 Jahre 7,5 mg, ab 10 Jahre 10 mg. Nasal: bis 10 kg 2,5 mg, 10–20 kg 5 mg, > 20 kg 10 mg.',
-        'Repetition erst bei Kindern > 10 kg, maximal einmal.',
+        'Repetition: BPR > 10 kg max. einmal, < 10 kg keine – dazu SAA Midazolam je Weg: buccal 3 Monate–4 Jahre keine Repetition (ab 5 J. einmal), nasal (MAD) erst > 10 kg. Ben (2 J., 12 kg): nach buccal keine, nach nasal eine Repetition möglich.',
         'Fiebersenkung ab 38,5 °C rektal: Paracetamol oder Ibuprofen gewichtsadaptiert rektal.',
         'Kinder unter 3 Monaten: Dosierungen besonders sorgfältig (Dosiertabellen).',
         'Bei Fieber + Krampf auch an Meningitis denken (Petechien? Nackensteife?).'

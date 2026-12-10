@@ -16,8 +16,9 @@
  *   Epinephrin-Repetition „0,01–0,03 mg/kg“ (SAA/BPR: 0,01 mg/kgKG); bei Thoraxkompressionen FiO₂ 1,0 (BPR NLS) – Kompendium erwähnt das nicht
  * – Midazolam Krampf Erwachsene „5 mg i.v., 1 x Rep. nach 5 min“ (SAA: 0,1 mg/kgKG i.v., einmalige Repetition möglich)
  * – Morphin-KI „RRsys < 90 mmHg“ (nicht in der SAA-KI-Liste)
- * Offen (Nutzerfrage 10.12.2026): Midazolam-Repetition beim Kind – BPR Krampfanfall Kind „> 10 kgKG max. 1 Repetition“ vs.
- *   SAA Midazolam buccal „3–11 Monate und 1–4 Jahre: keine Repetition“; hier werden beide Angaben genannt.
+ * Midazolam-Repetition beim Kind (geklärt mit dem Nutzer 10.12.2026): BPR Krampfanfall Kind gibt den Rahmen (> 10 kgKG max. 1 Repetition,
+ *   < 10 kgKG keine), die SAA Midazolam begrenzt je Applikationsweg weiter: buccal 3 Mon.–4 J. keine Repetition (ab 5 J. einmalig),
+ *   nasal (MAD) Repetition erst > 10 kgKG. Beides gilt zusammen – kein Widerspruch.
  * Lehrbuch / Leitlinie ohne SAA-Regel (so gekennzeichnet): Normwerttabelle Kind, Tubusformeln, S2k-LL 001/033 Medikamentensicherheit,
  * Magnesiumsulfat / Oxytocin / Tokolyse (Notarzt), PsychKG-Fristen (Landesrecht), S3-DAS (RASS, CAM-ICU). */
 window.ET_LERN.quellen.TF8 = 'Themenfeld-8-Kompendium (Sources/Themenfelder)';
@@ -72,7 +73,7 @@ window.ET_LERN.themen.push(
         ['Ibuprofen', 'nicht < 6 Monate / 7 kgKG; Paracetamol rektal nach Gewicht'],
         ['Glucose / VEL', '0,2 g/kgKG / 10 ml/kgKG (≤ 12 J.)'],
         ['Epinephrin Reanimation / Naloxon', '0,01 mg/kgKG / 0,01 mg/kgKG alle 2 min'],
-        ['Krampfanfall Kind', 'BPR: Benzodiazepin nasal, buccal, i.m. oder rektal; > 10 kgKG max. 1 Repetition, < 10 kgKG keine. SAA-Midazolam-Tabelle buccal: 3–11 Mon. und 1–4 J. ohne Repetition']
+        ['Krampfanfall Kind', 'BPR-Rahmen: Benzodiazepin nasal, buccal, i.m. oder rektal; > 10 kgKG max. 1 Repetition, < 10 kgKG keine. Dazu SAA Midazolam je Weg: buccal 3 Mon.–4 J. keine Repetition (ab 5 J. einmalig), nasal (MAD) Repetition erst > 10 kgKG']
       ], q: 'SAA/BPR 2025, PDF-S. 43–71, 147' }
     ],
     merke: [
@@ -87,7 +88,8 @@ window.ET_LERN.themen.push(
       'Kompendium: Glucose beim Kind „0,5–1,0 g/kgKG“ – SAA Glucose 0,2 g/kgKG.',
       'Kompendium: O₂-Ziel „≥ 95 %“ beim Pseudokrupp – der BPR nennt nur „Sauerstoff bei Zyanose“, damit gilt die SAA Sauerstoff (92–96 %).',
       'Beim stabilen Pseudokrupp einen Zugang erzwingen – Weinen verstärkt die Obstruktion.',
-      'Herzfrequenz 75/min beim Säugling für „normal“ halten – das ist bereits eine Hypoxie-Bradykardie.'
+      'Herzfrequenz 75/min beim Säugling für „normal“ halten – das ist bereits eine Hypoxie-Bradykardie.',
+      'Beim 2-jährigen Kind mit 12 kg nach buccalem Midazolam wiederholen, „weil > 10 kg“ – SAA buccal 1–4 J.: keine Repetition; nasal (MAD) wäre sie möglich.'
     ],
     links: [['algo', 'pls'], ['mega', 'kind'], ['mega', 'saeugling'], ['fall', 'krupp'], ['fall', 'epiglottitis'], ['fall', 'fieberkrampf'], ['fall', 'fremdkoerper'], ['fall', 'verbrennung_kind'], ['med', 'adre'], ['med', 'predni'], ['med', 'midazolam'], ['med', 'paracetamol'], ['med', 'ibuprofen'], ['med', 'glukose'], ['inv', 'nasal'], ['inv', 'io']],
     quellen: ['Themenfeld-8-Kompendium, PDF-S. 4–9', 'SAA/BPR 2025, PDF-S. 43–71, 147–148, 151–152']
@@ -234,7 +236,8 @@ window.ET_LERN.fragen.push(
   ['tf8-kind', 'Welche Fehler verursachen nach Leitlinie die schwersten Medikamentenfehler beim Kind?', ['Zehnerpotenz-Rechenfehler', 'Fehler beim Aufziehen und Verdünnen', 'Verwechslung ähnlich aussehender Ampullen', 'zu langsames Spritzen'], [0, 1, 2], 'Gegenmittel: Gewicht festlegen, Hilfsmittel, Beschriftung, Closed-Loop-Kommunikation.', 'TF8'],
   ['tf8-kind', 'Ein stark übergewichtiges 10-jähriges Kind braucht ein Opioid. Nach welchem Gewicht wird dosiert?', ['nach dem Normalgewicht (Idealgewicht) und titriert', 'nach dem tatsächlichen Gewicht', 'immer nach Erwachsenendosis', 'nach dem Gewicht der Eltern'], [0], 'Sedativa und Opioide verteilen sich kaum ins Fett (S2k-LL 001/033).', 'TF8'],
   ['tf8-kind', 'Ein 4-jähriges Kind (16 kgKG) hat eine Unterarmfraktur mit NRS 8. Was darf der NotSan nach SAA geben?', ['Esketamin nasal 1 mg/kgKG = 16 mg', 'Ibuprofen 150 mg p.o. bzw. Paracetamol nach Gewicht', 'Morphin 0,05 mg/kgKG i.v.', 'Fentanyl 2 µg/kgKG nasal'], [0, 1], 'Opioide: keine Anwendung < 21 kgKG. Esketamin ab 10 kgKG möglich.', 'SAA/BPR 2025, PDF-S. 50, 57, 62'],
-  ['tf8-kind', 'Welche Repetitionsregel nennt der BPR Krampfanfall Kind für das Benzodiazepin?', ['> 10 kgKG maximal 1 Repetition', '< 10 kgKG keine Repetition', 'beliebig wiederholen bis der Anfall endet', 'erst nach 20 min wiederholen'], [0, 1], 'Die SAA-Midazolam-Tabelle (buccal) nennt zusätzlich für 3–11 Monate und 1–4 Jahre keine Repetition.', 'SAA/BPR 2025, PDF-S. 147'],
+  ['tf8-kind', 'Welche Repetitionsregel nennt der BPR Krampfanfall Kind für das Benzodiazepin?', ['> 10 kgKG maximal 1 Repetition', '< 10 kgKG keine Repetition', 'beliebig wiederholen bis der Anfall endet', 'erst nach 20 min wiederholen'], [0, 1], 'Innerhalb dieses Rahmens gilt die SAA Midazolam je Weg: buccal erst ab 5 Jahren eine Repetition, nasal (MAD) erst > 10 kgKG.', 'SAA/BPR 2025, PDF-S. 147'],
+  ['tf8-kind', 'Ben (2 Jahre, 12 kgKG) krampft seit 6 Minuten. Welche Aussagen zur Midazolam-Repetition stimmen?', ['nach 5 mg buccal ist keine Repetition erlaubt (SAA: 1–4 Jahre)', 'nach 5 mg nasal (MAD) ist eine Repetition möglich (> 10 kgKG)', 'der Applikationsweg entscheidet über die Repetition mit', 'buccal ist ab 10 kgKG immer eine Repetition erlaubt'], [0, 1, 2], 'BPR Krampfanfall Kind: > 10 kgKG max. 1 Repetition – die SAA Midazolam begrenzt je Weg weiter. Soll die Repetition offen bleiben, nasal geben.', 'SAA/BPR 2025, PDF-S. 61, 147'],
 
   // ---------- tf8-gyn ----------
   ['tf8-gyn', 'Welche SAA-Medikamente sind in der Schwangerschaft kontraindiziert?', ['Urapidil', 'Tranexamsäure', 'Esketamin', 'Paracetamol'], [0, 1, 2], 'Paracetamol steht bei Schwangerschaft nur unter „Vorsicht“. Ebenfalls KI: Fentanyl, Nalbuphin, Ibuprofen, Butylscopolamin, Dimetinden.', 'SAA/BPR 2025, PDF-S. 43–71'],
@@ -274,7 +277,7 @@ window.ET_LERN.karten.push(
   ['tf8-kind', 'Medikamentensicherheit Kind – Barrieren?', ['Gewicht festlegen und notieren', 'Hilfsmittel (Tabelle, Lineal, Rechner)', 'Closed-Loop: Wirkstoff, Konzentration, Dosis laut wiederholen', 'erst Trägerlösung, dann Wirkstoff; Spritzen beschriften'], 'TF8'],
   ['tf8-kind', 'SAA-Grenzen beim Kind – die wichtigsten?', ['< 21 kgKG: kein Morphin, Fentanyl, Nalbuphin', '< 10 kgKG: kein Esketamin, keine Midazolam-Analgosedierung', '< 3 J.: kein Amiodaron', '< 4 J.: kein Salbutamol; < 6 J.: kein Ipratropium'], 'SAA/BPR 2025, PDF-S. 43–71'],
   ['tf8-kind', 'Kinderdosen ohne Rechenfehler?', ['Glucose 0,2 g/kgKG', 'VEL 10 ml/kgKG', 'Epinephrin CPR 0,01 mg/kgKG', 'Naloxon 0,01 mg/kgKG alle 2 min'], 'SAA/BPR 2025, PDF-S. 49, 54, 64, 71'],
-  ['tf8-kind', 'Krampfanfall Kind – Repetition?', ['BPR: > 10 kgKG max. 1 Repetition, < 10 kgKG keine', 'SAA Midazolam buccal: 3–11 Mon. und 1–4 J. ohne Repetition', 'Fieber > 38,5 °C rektal: Paracetamol / Ibuprofen'], 'SAA/BPR 2025, PDF-S. 61, 147'],
+  ['tf8-kind', 'Krampfanfall Kind – Repetition?', ['BPR-Rahmen: > 10 kgKG max. 1 Repetition, < 10 kgKG keine', 'SAA Midazolam buccal: 3 Mon.–4 J. keine Repetition, ab 5 J. einmal', 'SAA Midazolam nasal (MAD): Repetition erst > 10 kgKG', 'der Weg entscheidet mit – beides prüfen'], 'SAA/BPR 2025, PDF-S. 61, 147'],
 
   // ---------- tf8-gyn ----------
   ['tf8-gyn', 'SAA-KI Schwangerschaft – welche Medikamente?', ['Urapidil, Tranexamsäure', 'Esketamin, Fentanyl, Nalbuphin', 'Ibuprofen, Butylscopolamin, Dimetinden', 'Midazolam zur Analgosedierung; ASS im letzten Trimenon'], 'SAA/BPR 2025, PDF-S. 43–71'],

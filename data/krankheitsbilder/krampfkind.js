@@ -7,7 +7,7 @@ window.ET_KB.push({
   src: ['Kompendium Themenbloecke: A2_Neuro_Krampfanfall_Kind_Eklampsie (Hauptteil + Fragen & Antworten)', 'SAA/BPR 2025: BPR Krampfanfall Kind S. 147–148, SAA Midazolam S. 61, Paracetamol S. 65, Ibuprofen S. 57, Glucose S. 54, Sauerstoff S. 68, Urapidil S. 70, ASS S. 43'],
   pdf: ['A2_Neuro_Krampfanfall_Kind_Eklampsie.pdf'],
   faelle: ['fieberkrampf'],
-  zahlen: [['Status epilepticus', '> 5 min oder Serie ohne Erwachen'], ['Fieberkrampf-Alter', '6 Mon. – 5 J. (Trigger: rascher Anstieg)'], ['Midazolam-Repetition', 'erst > 10 kgKG – darunter keine'], ['Antipyrese', 'ab > 38,5 °C rektal'], ['Eklampsie-Lagerung', 'links 15–30° (Vena-cava-Entlastung)']],
+  zahlen: [['Status epilepticus', '> 5 min oder Serie ohne Erwachen'], ['Fieberkrampf-Alter', '6 Mon. – 5 J. (Trigger: rascher Anstieg)'], ['Midazolam-Repetition', 'nasal erst > 10 kgKG, buccal erst ab 5 J.'], ['Antipyrese', 'ab > 38,5 °C rektal'], ['Eklampsie-Lagerung', 'links 15–30° (Vena-cava-Entlastung)']],
   saa: ['Midazolam-Repetition: Das Kompendium nennt für **10–20 kg** pauschal „einmalige Repetition“. SAA Midazolam unterscheidet nach Weg: **nasal** (MAD) Repetition **erst > 10 kgKG**; **buccal 3–11 Monate und 1–4 Jahre: keine Repetition**, erst ab 5 Jahren einmalig. In der App: Repetition nur nasal > 10 kg bzw. buccal ab 5 J.',
     'Repetitionsintervall: Das Kompendium nennt „Repetition nach 5 min“. BPR Krampfanfall Kind kennt nur einen **2. Durchgang** (max. 1 Repetition, unabhängig von Laienmedikation) – ein festes Intervall nennt die SAA nicht.',
     'Midazolam i.m. beim Kind: Die Dosis **0,2 mg/kgKG i.m.** nennt nur das Kompendium (Lehrbuch). SAA Midazolam gibt für Kinder nasal / buccal und **0,1 mg/kgKG i.v.** an; i.m. nur für Erwachsene (10 mg).',
