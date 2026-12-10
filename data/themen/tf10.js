@@ -1,0 +1,319 @@
+/* Themenfeld 10: Einsatztaktik, Organisation, Kommunikation, Hygiene & Recht – ausgearbeitet am 10.12.2026 (Lernseiten, Quizfragen, Karteikarten)
+ * Aufbau siehe .claude/skills/themenfeld/SKILL.md. Bei Abweichungen gilt die SAA/BPR 2025 (für ein Krankheitsbild der BPR vor der allgemeinen SAA).
+ * Hauptquelle: Sources/Themenfelder/Themenfeld_10_….pdf (Kompendium, 29 PDF-Seiten; Text in Sources/_Text/Themenfeld_10.txt):
+ * Übersicht S. 1–2, Block 1 Kommunikation / CRM S. 3–5, Block 2 Recht I (Patientenrechte, BPR) S. 6–9,
+ * Block 3 Recht II (StVO, Arbeitsschutz, Medizinprodukte, KLR) S. 10–12, Block 4 Hygiene / Immunsystem / Infektionsschutz S. 13–15,
+ * Block 5 Einsatzorganisation / Rettungstechnik / Transport S. 16–18, Block 6 MANV / Gefahrgut / Katastrophenmedizin S. 19–21,
+ * Antwort-Block S. 22–29.
+ * Abgeglichen mit dem SAA/BPR-Text: BPR Aufklärung S. 14–15, Einwilligungsfähigkeit S. 16, Behandlungs- / Transportverweigerung S. 17–18,
+ * SAA Tourniquet S. 29, Beckenschlinge S. 30, Achsengerechte Immobilisation S. 31, Allgemeine Erläuterungen / Standardvorgehen
+ * Medikamentengabe S. 40–41, BPR Basismaßnahmen S. 73–74, BPR Polytrauma (Schockraumkriterien) S. 154, BPR Sepsis S. 157–158.
+ * Abweichungen des Kompendiums (als Prüfungsfalle gelehrt):
+ * – qSOFA „AF ≥ 22, RRsys ≤ 100“ (BPR Sepsis: AF > 22/min, RRsys < 100 mmHg, akute Vigilanzminderung GCS < 15)
+ * – Tourniquet „5–7 cm proximal“ (SAA Tourniquet: ca. 5–10 cm proximal, gelenkfern, nicht am Fibulaköpfchen, nicht über Kleidung)
+ * – „SAA Achsengerechte Immobilisation (Cave schweres SHT)“: diese SAA regelt die Reposition dislozierter Frakturen; die Regel
+ *   „keine starre HWS-Orthese bei schwerem SHT“ ist S3-Leitlinie Polytrauma / Lehrbuch (so auch in den App-Fällen)
+ * – Schockraum-Kriterium „Tod eines Insassen“ (BPR Polytrauma: Sturz > 3 m, Ejektion, Fraktur langer Röhrenknochen – „Tod eines
+ *   Insassen“ steht nicht darin)
+ * – Verweigerungsformular „vom Patienten unterschreiben lassen“ (BPR: Pat.-Unterschrift empfehlenswert, aber nicht zwingend;
+ *   Zeugenunterschrift der Besatzung ausnahmslos)
+ * – „Ehegatten haben keine automatische Vertretungsbefugnis“: seit 01.01.2023 Ehegatten-Notvertretungsrecht § 1358 BGB
+ *   (Gesundheitssorge, max. 6 Monate). Neue Zählung: Betreuung § 1814 ff., Vorsorgevollmacht § 1820, Patientenverfügung § 1827 BGB –
+ *   SAA und Kompendium nennen noch §§ 1896 ff., 1901a, 1901c (Grundlagenwissen, nicht in deinen Quellen)
+ * Lehrbuch ohne SAA-Regel (so gekennzeichnet): Kommunikationsmodelle, CRM-Leitsätze, StVO, SGB VII / NSV-Stufenplan, MPBetreibV,
+ * KLR, Immunologie, IfSG, Hygiene (TRBA 250), Rettungsmittel-Normen, Luftrettung, Arbeitstechniken, MANV / PRIOR, ADR / FwDV 500. */
+window.ET_LERN.quellen.TF10 = 'Themenfeld-10-Kompendium (Sources/Themenfelder)';
+
+window.ET_LERN.themen.push(
+  {
+    sub: 'tf10-recht', stand: '10.12.2026',
+    kurz: 'Rund **70 % der Zwischenfälle** gehen auf menschliche Faktoren zurück – deshalb **CRM**: Closed Loop, 10-for-10, strukturierte Übergabe. Dazu das Recht im Einsatz: jede Maßnahme braucht **Indikation + Einwilligung** (BPR Aufklärung), die **Verweigerung** läuft nach BPR, die **Schweigepflicht** gilt auch gegenüber der Polizei, und Sonderrechte sind keine Vorfahrt.',
+    abschnitte: [
+      { t: 'Fehler entstehen im System', p: [
+        '**Human Factors**: ca. 70 % aller Zwischenfälle; unter Zeitdruck werden Signale übersehen',
+        '**Schweizer-Käse-Modell (Reason)**: Schaden entsteht, wenn latente Systemfehler, Umgebung und aktive Fehler wie Löcher hintereinander liegen',
+        '**Shannon & Weaver**: Sender → Kanal (Störquellen: Lärm, Funk, Stress) → Empfänger; **Schulz von Thun**: jede Nachricht hat Sachinhalt, Selbstoffenbarung, Beziehung, Appell',
+        '**Carl Rogers** (Patientengespräch, Debriefing): Empathie, Echtheit (Kongruenz), Akzeptanz, aktives Zuhören'
+      ], q: 'Themenfeld-10-Kompendium, PDF-S. 3' },
+      { t: 'CRM-Werkzeuge im Einsatz', tab: [
+        ['Werkzeug', 'Ablauf', 'Typischer Fehler'],
+        ['Closed Loop', '1. Person mit Namen ansprechen + klarer Auftrag (Wirkstoff, Konzentration, Dosis) – 2. Empfänger wiederholt wörtlich (Read-Back) – 3. Sender bestätigt', 'Anweisung „in den Raum“ → niemand fühlt sich zuständig oder Doppelgabe'],
+        ['10-for-10', '„Stopp! 10-for-10!“ – 10 s innehalten: Fakten, Optionen / Risiken (Plan A / B), Aufgaben für die nächsten 10 min, Re-Evaluation', 'dabei Thoraxkompressionen unterbrechen (lebenserhaltende Maßnahmen laufen weiter)'],
+        ['FORDEC', 'Facts – Options – Risks – Decision – Execution – Check', 'Risiko-Check überspringen'],
+        ['Übergabe ISBAR / ATMIST', 'Identität, Situation, Background, Assessment, Recommendation; Trauma: Age, Time, Mechanism, Injuries, Symptoms, Treatment', 'Übergabe nebenbei beim Umlagern'],
+        ['Debriefing / CIRS', 'nach dem Einsatz: vertraulich, gleiches Rederecht, Ich-Botschaften auf der Sachebene; Beinahe-Fehler anonym ins CIRS', 'Schuldzuweisungen']
+      ], q: 'Themenfeld-10-Kompendium, PDF-S. 3–5' },
+      { t: 'Medikationssicherheit nach SAA', p: [
+        'Bei **jeder** Medikamentengabe: **6-R-Regel**, Spritzen mit **DIVI-ISO-Aufkleber** kennzeichnen, **4-Augen-Prinzip** (Doppelkontrolle bei Vorbereitung und Gabe)',
+        '**Gesicherte Kommunikation**: die ausführende Person wiederholt die Anordnung mündlich – besonders Präparatename und Dosis',
+        'Jedes Teammitglied darf Zweifel äußern (Speaking up) und ein 10-for-10 einfordern – auch Auszubildende'
+      ], q: 'SAA/BPR 2025, PDF-S. 40–41' },
+      { t: 'BPR Aufklärung', p: [
+        'Jede invasive Maßnahme ist eine **Körperverletzung** – gerechtfertigt nur durch **Indikation + Einwilligung nach Aufklärung** („informed consent“)',
+        'Aufklären soll der **höchstqualifizierte Anwesende**, der die Maßnahme beherrscht; er nennt seine **Qualifikation**',
+        'Inhalt verständlich (ohne Fachbegriffe): Grund, Nutzen, Risiken, Alternativen, Nachteile einer Ablehnung; im Notfall auch mündlich direkt vor der Maßnahme',
+        'Bewusstlos / nicht einwilligungsfähig → **mutmaßlicher Wille**; Ablehnung indizierter Maßnahmen oder nicht entscheidungsfähig → **NA / TNA** hinzuziehen',
+        'Ablehnung von Maßnahmen durch nichtärztliches Personal ist zu **akzeptieren**; fehlende Befund- / Dokumentationspflicht kann zur **Beweislastumkehr** führen'
+      ], q: 'SAA/BPR 2025, PDF-S. 14–15' },
+      { t: 'BPR Behandlungs- und Transportverweigerung', tab: [
+        ['Lage', 'Vorgehen'],
+        ['Hohe Behandlungspflichtigkeit (manifeste ABCDE-Problematik oder nicht sicher auszuschließen) + einwilligungsfähig', 'NA hinzuziehen, verschärfte Aufklärung („in sehr klaren Worten“); bleibt die Ablehnung: Formblatt, Zeugen, Kopie beim Pat., angemessene Hilfe sichern (112, 116 117, Hausarzt)'],
+        ['Niedrige Behandlungspflichtigkeit + einwilligungsfähig', 'Aufklärung; bleibt die Ablehnung: Formblatt, Kopie, 112 / 116 117 / Hausarzt'],
+        ['Nicht einwilligungsfähig / unklar', 'NA / TNA, gesetzlichen Vertreter (Eltern, Betreuer, Bevollmächtigter) einbeziehen, sonst Angehörige; ggf. Behandlung / Transport nach gesetzlicher Grundlage (§ 34 StGB, PsychKG), unmittelbarer Zwang durch die Polizei'],
+        ['Pat. will transportiert werden, RD sieht keine Notwendigkeit', 'BPR rät nichtärztlichem Personal ab, den Pat. gegen seinen Willen vor Ort zu lassen'],
+        ['Unterschriften', 'Pat.-Unterschrift empfehlenswert, nicht zwingend; gesetzlicher Vertreter möglichst; Zeugenunterschrift der Besatzung ausnahmslos']
+      ], q: 'SAA/BPR 2025, PDF-S. 16–18' },
+      { t: 'Strafrecht, Zivilrecht, NotSanG', p: [
+        'Gegen den erklärten Willen festhalten, fixieren, sedieren oder transportieren = **Freiheitsberaubung (§ 239)** / **Nötigung (§ 240 StGB)**; Ausnahmen: Notwehr (§ 32), Notstand (§ 34), PsychKG',
+        '**Garantenstellung (§ 13 StGB)**: Unterlassen indizierter Maßnahmen ist wie aktives Tun strafbar; **§ 323c** gilt für jeden',
+        '**§ 2a NotSanG** (eigenverantwortlich, 4 Voraussetzungen, NotSan trägt Anordnungs- und Durchführungsverantwortung) vs. **§ 4 Abs. 2 Nr. 2c** (SAA, ÄLRD trägt Anordnungs-, NotSan Durchführungsverantwortung)',
+        '**Patientenrechtegesetz** §§ 630c–h BGB: Aufklärung (630e), Einwilligung (630d), Dokumentation (630f, mind. 10 Jahre), Einsicht (630g), Beweislast (630h)',
+        '**§ 203 StGB** gilt gegenüber **jedem** (auch Polizei, Angehörige) und über den Tod hinaus; Bruch nur bei Einwilligung, gesetzlicher Meldepflicht oder § 34 StGB',
+        'Gesetzliche Vertreter: Eltern (§ 1626), Betreuer, Vorsorgebevollmächtigte; seit 2023 zusätzlich **Ehegatten-Notvertretungsrecht § 1358 BGB** (Gesundheitssorge, max. 6 Monate)'
+      ], q: 'Themenfeld-10-Kompendium, PDF-S. 6–8; SAA/BPR 2025, PDF-S. 17–18; § 1358 BGB: Grundlagenwissen (nicht in deinen Quellen)' },
+      { t: 'Straßenverkehr, Arbeitsschutz, Medizinprodukte', p: [
+        '**§ 35 Abs. 5a StVO Sonderrechte** (fahrzeugbezogen, bei höchster Eile) nur unter **gebührender Berücksichtigung der öffentlichen Sicherheit (Abs. 8)**; **§ 38 Wegerecht** nur mit **Blaulicht UND Horn** – nie Vorfahrt; polizeiliche Weisungen gehen vor (§ 36)',
+        'Eigenunfall: anhalten, sichern, Verletzte versorgen, Polizei über die Leitstelle (§ 34 StVO)',
+        '**Arbeitsunfall (SGB VII)**: äußeres, unfreiwilliges Ereignis im Dienst (auch Wegeunfall); Kostenträger BG / Unfallkasse, **D-Arzt**; Nadelstich = Arbeitsunfall',
+        'NSV: Blutung anregen, desinfizieren, sofort D-Arzt / Betriebsarzt (**PEP möglichst < 2 h**, nach 72 h nicht mehr), Indexpatient, Unfallanzeige, Kontrollen',
+        '**MPBetreibV**: Anwendung nur nach dokumentierter **Einweisung** (§ 10, auch neue Software); Funktionsprüfung vor Gebrauch; **STK** (§ 11, aktive Geräte) / **MTK** (§ 14, Messgeräte); **MP-Buch** (§ 12); defekt → sperren, schwerwiegende Vorkommnisse an das **BfArM**',
+        'Kosten: 75–80 % Vorhaltekosten (v. a. Personal); Wirtschaftlichkeitsgebot § 12 SGB V; Transportscheine nicht selbst ändern (§ 267 StGB)'
+      ], q: 'Themenfeld-10-Kompendium, PDF-S. 10–12 (Lehrbuch)' }
+    ],
+    merke: [
+      'Jede Anordnung im Closed Loop – Name, Auftrag, Read-Back, Bestätigung.',
+      '10-for-10 darf jeder fordern – die Herzdruckmassage läuft weiter.',
+      'Einwilligungsfähig + Ablehnung = akzeptieren, aber NA / TNA, verschärfte Aufklärung, dokumentieren.',
+      'Schweigepflicht auch gegenüber der Polizei.',
+      'Wegerecht nur mit Blaulicht UND Horn – und nie Vorfahrt.'
+    ],
+    fallen: [
+      'Kompendium: Pat. „muss“ das Verweigerungsformular unterschreiben – BPR: empfehlenswert, nicht zwingend; die Besatzung unterschreibt als Zeuge immer.',
+      'Kompendium: „Ehegatten haben keine Vertretungsbefugnis“ – seit 2023 gibt § 1358 BGB ein befristetes Notvertretungsrecht in Gesundheitsfragen (SAA nennt noch die alten §§ 1896 / 1901c).',
+      'Dem Polizisten ungefragt oder auf Nachfrage den Alkoholgeruch des Patienten mitteilen – § 203 StGB (Ausnahme nur bei gegenwärtiger Gefahr, z. B. Weiterfahrt → § 34).',
+      'Mit Blaulicht ohne Horn über Rot fahren und auf das Wegerecht vertrauen.',
+      '„Über Risiken aufgeklärt“ als Floskel dokumentieren – konkrete Risiken und Ablehnungsgründe gehören ins Protokoll.'
+    ],
+    links: [['score', 'fallen'], ['inv', 'standard'], ['mega', 'vf'], ['fall', 'hypervent'], ['fall', 'hypo']],
+    quellen: ['Themenfeld-10-Kompendium, PDF-S. 3–12', 'SAA/BPR 2025, PDF-S. 14–18, 40–41']
+  },
+  {
+    sub: 'tf10-hyg', stand: '10.12.2026',
+    kurz: 'Hygiene schützt Patient und Team: **Händedesinfektion** nach den 5 WHO-Momenten, **PSA nach BPR Basismaßnahmen** (bei biologischen Gefahren FFP2 / FFP3, doppelte Handschuhe), richtige Desinfektion je Erreger. Dazu die Grundlagen des **Immunsystems**, das **IfSG** und die **BPR Sepsis**.',
+    abschnitte: [
+      { t: 'Immunsystem', tab: [
+        ['', 'Angeborene (unspezifische) Abwehr', 'Erworbene (spezifische) Abwehr'],
+        ['Wirkt', 'sofort, von Geburt an', 'nach Antigenkontakt (Erstantwort bis ca. 1 Woche), mit Gedächtnis'],
+        ['Zellulär', 'Granulozyten, Monozyten / Makrophagen, NK-Zellen, Mastzellen', 'T-Lymphozyten (Thymus): Helfer-, Killer-, regulatorische Zellen'],
+        ['Humoral', 'Komplementsystem C1–C9 (Opsonierung, Membranangriffskomplex), Lysozym', 'B-Lymphozyten (Knochenmark) → Plasmazellen → Antikörper'],
+        ['Barrieren', 'intakte Haut, Säureschutzmantel, Magensäure, Schleimhäute', '–']
+      ], q: 'Themenfeld-10-Kompendium, PDF-S. 13 (Lehrbuch)' },
+      { t: 'Antikörper und Impfung', p: [
+        '**IgG** (ca. 80 %): spät / Zweitinfektion, als einzige Klasse **plazentagängig** (Nestschutz)',
+        '**IgM**: großes Pentamer, **erster Antikörper** bei akuter Erstinfektion; **IgA**: Schleimhäute, Muttermilch; **IgE**: Parasiten, Typ-I-Allergie (Mastzellen); **IgD**: Rezeptor auf B-Zellen',
+        '**Aktive Impfung**: Antigen → eigene Antikörper + Gedächtniszellen, Schutz verzögert, hält lange; **passive**: fertige Immunglobuline, Schutz sofort, nur Wochen bis wenige Monate',
+        '**Kontamination** = Verunreinigung ohne Vermehrung; **Infektion** = Erreger dringt ein und vermehrt sich'
+      ], q: 'Themenfeld-10-Kompendium, PDF-S. 13' },
+      { t: 'Händehygiene und PSA', p: [
+        '**5 Momente (WHO)**: vor Patientenkontakt, vor aseptischen Tätigkeiten, nach Kontakt mit infektiösem Material, nach Patientenkontakt, nach Kontakt mit der Patientenumgebung',
+        '3–5 ml auf **trockene** Hände, **30 s** einreiben (viruzid oft 60 s); keine Ringe, Uhren, Nagellack (TRBA 250); **Handschuhe ersetzen keine Händedesinfektion**',
+        '**BPR Basismaßnahmen**: RD-Schutzkleidung + Einmalhandschuhe; bei biologischen Gefahren gemäß Hygienekonzept Infektionsschutzanzug / Schutzkittel, **FFP2- bzw. FFP3-Maske**, Schutzbrille, **doppelte Handschuhe**',
+        'Symptome möglichst mit **Sicherheitsabstand** abfragen, Kontakt auf das Nötige beschränken, Klinik unter Angabe der Gefahr **voranmelden**',
+        'Ausziehen der PSA ist der gefährlichste Moment → **Buddy-Check**'
+      ], q: 'SAA/BPR 2025, PDF-S. 73–74; Themenfeld-10-Kompendium, PDF-S. 14' },
+      { t: 'Erreger und Schutzmaßnahmen', tab: [
+        ['Erreger', 'Übertragung', 'Maßnahmen'],
+        ['Offene Lungen-Tbc, Masern, Varizellen', 'aerogen', 'Personal FFP2, Patient MNS **ohne Ausatemventil**'],
+        ['Meningokokken, Influenza, COVID-19', 'Tröpfchen', 'MNS / FFP2, Patient MNS; Meningokokken: Umgebungsprophylaxe klären'],
+        ['MRSA, 3MRGN / 4MRGN', 'Kontakt (Haut, Wunden)', 'Basishygiene + Schutzkittel, Handschuhe, Wischdesinfektion; kein Vollschutzanzug bei abgedeckter Wunde'],
+        ['Noroviren', 'fäkal-oral, Aerosol beim Erbrechen', 'Kittel, Handschuhe, MNS / FFP2, Brille; **viruzides** Mittel'],
+        ['Clostridioides difficile', 'fäkal-oral, **Sporen**', 'nach der Desinfektion Hände **zusätzlich waschen** – Sporen sind alkoholresistent'],
+        ['Ebola / Marburg (VHF)', 'Blut, Körperflüssigkeiten', 'Rückzug auf Abstand, FFP3-Vollschutz, Leitstelle / Gesundheitsamt']
+      ], q: 'Themenfeld-10-Kompendium, PDF-S. 13–15 (Lehrbuch)' },
+      { t: 'Desinfektion und IfSG', p: [
+        '**Reinigung vor Desinfektion vor Sterilisation**; Sinner-Kreis: Chemie, Temperatur, Mechanik, Zeit',
+        'Patientennahe Flächen nach **jedem** Einsatz wischdesinfizieren; bei Problemkeimen die volle Einwirkzeit abwarten',
+        '**IfSG**: § 6 / § 7 Meldepflicht; **§ 8**: der RD ist befreit, wenn der Patient unverzüglich in eine ärztlich geleitete Einrichtung kommt – **bei Transportverweigerung greift die Meldepflicht**',
+        '§§ 23, 36 IfSG: Hygienepläne, Überwachung durch das Gesundheitsamt'
+      ], q: 'Themenfeld-10-Kompendium, PDF-S. 14 (Lehrbuch)' },
+      { t: 'BPR Sepsis', p: [
+        'Verdacht auf Infektion + **qSOFA ≥ 2** (AF **> 22/min**, RRsys **< 100 mmHg**, akute Vigilanzminderung GCS < 15) **und / oder NEWS2 ≥ 5**',
+        'Vorher prüfen: Sepsis wahrscheinlichste Ursache? **Dehydratation** unwahrscheinlich? (sonst BPR Dehydratation)',
+        'Bedarfsgerecht O₂ (**Ziel-SpO₂ 92–96 %**), venöser Zugang, angepasste VEL (**Ziel-MAP ≥ 65 mmHg**), Voranmeldung',
+        'Pathophysiologie: fehlregulierte Wirtsantwort → NO-Vasodilatation (distributiver Schock), Kapillarleck, Mikrothromben, Laktat > 2 mmol/l; **qSOFA < 2 schließt Sepsis nicht aus**'
+      ], q: 'SAA/BPR 2025, PDF-S. 157–158' }
+    ],
+    merke: [
+      'Handschuhe ersetzen nie die Händedesinfektion.',
+      'C. difficile: desinfizieren UND waschen.',
+      'Tbc: du FFP2, der Patient MNS ohne Ventil.',
+      'MRSA mit abgedeckter Wunde: Basishygiene + Kittel – kein Vollschutz.',
+      'Sepsis: qSOFA ≥ 2 und / oder NEWS2 ≥ 5 → O₂ 92–96 %, VEL bis MAP ≥ 65.'
+    ],
+    fallen: [
+      'Kompendium: qSOFA „AF ≥ 22, RRsys ≤ 100“ – BPR Sepsis: AF > 22/min, RRsys < 100 mmHg.',
+      'Bei offener Tbc dem Patienten eine FFP-Maske mit Ausatemventil aufsetzen – die Ausatemluft geht ungefiltert in den RTW.',
+      'Patient mit V. a. Meningokokken verweigert den Transport – Meldung ans Gesundheitsamt vergessen (§ 8 IfSG befreit nur bei Transport).',
+      'Bei C. difficile nur alkoholisch desinfizieren – Sporen überleben.'
+    ],
+    links: [['fall', 'sepsis'], ['fall', 'sepsis2'], ['fall', 'pflegeheim'], ['score', 'qsofa'], ['score', 'news2'], ['algo', 'schock'], ['med', 'vel'], ['inv', 'iv']],
+    quellen: ['Themenfeld-10-Kompendium, PDF-S. 13–15', 'SAA/BPR 2025, PDF-S. 73–74, 157–158']
+  },
+  {
+    sub: 'tf10-org', stand: '10.12.2026',
+    kurz: 'Einsatztaktik beginnt **vor** dem Patienten: Gefahren nach **AAAA-C-EEEE**, Fahrzeugaufstellung, PSA (BPR Basismaßnahmen). Dann Lagerung, Rettungsmittel, Luftrettung und Rettungstechnik – und beim **MANV** der Wechsel von der Individual- zur Katastrophenmedizin mit Vorsichtung, Raumordnung und Gefahrgut-Kennzeichnung.',
+    abschnitte: [
+      { t: 'BPR Basismaßnahmen: Sicherheit zuerst', p: [
+        'Gefahrenbeurteilung **dynamisch** (Anfahrt, 50 m auf Sicht, nach Aufstellung, im Einsatz); Wirkkette „Ursache – Wirkung – bedrohtes Objekt“',
+        '**AAAA-C-EEEE**: Atemgifte, Ausbreitung, Atomare Gefahren, Angstreaktion – Chemische / biologische Stoffe – Explosion & Brand, Erkrankung / Verletzung, Elektrizität, Einsturz & Absturz',
+        'Priorität: zuerst Gefahren, die die Gefahrenabwehr zunichtemachen (Verkehr, Maschinen, Brand, Explosion), dann die am meisten bedrohten Menschen; bei unkalkulierbarem Risiko **Rückzug** („kein Heldentod“)',
+        'Aufstellung: außerhalb von Gefahrenbereich und Aufstellflächen (Drehleiter, RTH); bei nötiger Verkehrsabsicherung **erster RTW in Fahrtrichtung vor** der Einsatzstelle, sonst **dahinter** (sichere Abfahrt)',
+        'PSA in „rauer“ Umgebung: Helm mit Visier und Nackenschutz, Schnittschutzhandschuhe'
+      ], q: 'SAA/BPR 2025, PDF-S. 73–74' },
+      { t: 'Lagerung', tab: [
+        ['Lagerung', 'Wann', 'Achtung'],
+        ['Oberkörper hoch 30–45° / Herzbett', 'Dyspnoe, Lungenödem, ACS; SHT 30° (wenn RR ausreichend)', 'nicht im Schock'],
+        ['Beine hoch (Schocklage)', 'Volumenmangel', 'nicht bei den **5 B**: Birne (SHT), Brust, Bauch, Becken, Beine'],
+        ['Linksseitenlage 15–30°', 'Schwangere ab ca. 20. SSW', 'bei CPR Uterus manuell nach links'],
+        ['Extremität tief', 'akuter arterieller Verschluss', '–'],
+        ['Extremität hoch', 'tiefe Venenthrombose', '–'],
+        ['Stabile Seitenlage', 'bewusstlos mit Spontanatmung', 'Atemkontrolle']
+      ], q: 'Themenfeld-10-Kompendium, PDF-S. 16–18 (Lehrbuch)' },
+      { t: 'Rettungsmittel und Luftrettung', p: [
+        '**DIN EN 1789**: Typ A KTW, Typ B Notfall-KTW, **Typ C RTW**; **NEF nach DIN 75079** (Rendezvous, kein Transport)',
+        'RTH für Primärrettung (Radius ca. 50–70 km), ITH für Verlegungen; Besatzung Pilot, NotSan (HEMS-TC), Notarzt',
+        'Landeplatz: hindernisfreie Fläche ca. **25 × 25 m**, feste Aufsetzfläche; lose Teile sichern, Türen zu, Patient vor dem Rotorabwind schützen',
+        'Annäherung **nur von vorn** im Blickfeld des Piloten nach Handzeichen, **nie von hinten** (Heckrotor), am Hang **von der Talseite**',
+        'Flugphysiologie: mit der Höhe dehnen sich eingeschlossene Gase aus (**Boyle-Mariotte**: Pneumothorax, Ileus, Tubus-Cuff), der pO₂ sinkt (**Dalton**)'
+      ], q: 'Themenfeld-10-Kompendium, PDF-S. 16–17 (Lehrbuch)' },
+      { t: 'Rettungstechnik und SAA-Maßnahmen', p: [
+        '**SAA Tourniquet**: lebensgefährliche Extremitätenblutung; **ca. 5–10 cm proximal**, gelenkfern, nicht am Fibulaköpfchen, **nicht über Kleidung**; zuziehen bis die Blutung steht, **Uhrzeit** notieren, im RD in der Regel nicht öffnen',
+        '**SAA Beckenschlinge**: Kompression in Höhe der **Trochanter major** beidseits, Knie fixieren, Beine möglichst etwas innenrotiert; kein „Federungstest“',
+        '**SAA Achsengerechte Immobilisation**: Reposition dislozierter Frakturen durch Zug am distalen Anteil, DMS vor und nach',
+        'Schwerem SHT: keine starre HWS-Orthese (Halsvenen → ICP), stattdessen MILS, Headblocks, Vakuummatratze (S3 / Lehrbuch)',
+        'Helmabnahme zu zweit (einer stabilisiert, einer zieht kippend ab, dann MILS); **Rautek** nur bei akuter Lebensgefahr; KED nur beim stabilen Patienten; Schaufeltrage: Kopfteil zuerst zu, zuletzt auf; Spineboard nicht für lange Transporte'
+      ], q: 'SAA/BPR 2025, PDF-S. 29–31; Themenfeld-10-Kompendium, PDF-S. 17' },
+      { t: 'MANV: Organisation', p: [
+        '**MANV**: die Regelvorhaltung reicht nicht mehr (DIN 13050); Ziel ist, vermeidbare Todesfälle zu verhindern; Katastrophe = Infrastruktur zerstört, behördlich festgestellt',
+        '**Erstes Rettungsmittel**: keine Einzelversorgung – Eigenschutz / Lage erkunden, **Lagemeldung** (Anzahl, Gefahren, Kräfte, LNA / OrgL), Gehfähige sammeln, **Vorsichtung** mit nur lebensrettenden Sofortmaßnahmen, Raum ordnen, Kräfte einweisen',
+        '**LNA**: medizinische Leitung (weisungsbefugt, Transportprioritäten); **OrgL**: Organisation und Taktik; kein Patient fährt ohne Freigabe ab',
+        'Raumordnung: Gefahrenbereich (nur Feuerwehr) → Patientenablage → **Behandlungsplatz** → Bereitstellungsraum / Rettungsmittelhalteplatz'
+      ], q: 'Themenfeld-10-Kompendium, PDF-S. 19–20 (Lehrbuch)' },
+      { t: 'Sichtungskategorien', tab: [
+        ['SK', 'Farbe', 'Bedeutung'],
+        ['I', 'rot', 'akute vitale Bedrohung – Sofortbehandlung'],
+        ['II', 'gelb', 'schwer verletzt – dringliche Behandlung (z. B. nicht gehfähig)'],
+        ['III', 'grün', 'leicht verletzt – spätere Behandlung (gehfähig)'],
+        ['IV', 'blau', 'ohne Überlebenschance – nur ärztlich, nur bei Ressourcenmangel'],
+        ['V / ex', 'schwarz', 'tot – Feststellung nur durch den Arzt']
+      ], q: 'Themenfeld-10-Kompendium, PDF-S. 19–20 (Lehrbuch)' },
+      { t: 'Gefahrgut und CBRN', p: [
+        'Orange Warntafel: **oben Gefahrnummer (Kemler)**, unten **UN-Nummer**; verdoppelte Ziffer = erhöhte Gefahr (33 Benzin, 30 Diesel); **X = gefährliche Reaktion mit Wasser** (z. B. X423 / 1428 Natrium)',
+        'Keine Tafel heißt nicht „kein Gefahrgut“ (Freigrenzen); leere Tafel = mehrere Stoffe',
+        'ADR-Klassen 1–9 (1 Explosivstoffe, 2 Gase, 3 entzündbare Flüssigkeiten … 6.2 ansteckungsgefährlich, 7 radioaktiv, 8 ätzend)',
+        '**GAMS** (FwDV 500): Gefahr erkennen – Absperren (Gefahrenbereich ≥ 50 m, Absperrbereich ≥ 100 m, gegen den Wind) – Menschenrettung (nur mit PSA) – Spezialkräfte',
+        'Mehrere Personen mit gleichen Vergiftungszeichen = **CBRN-Lage** annehmen: Abstand, nachalarmieren; Spot-Dekon: Augen → Nasen-Rachen-Raum → Wunden → Haut; nie kontaminiert in den RTW'
+      ], q: 'Themenfeld-10-Kompendium, PDF-S. 20–21 (Lehrbuch); SAA/BPR 2025, PDF-S. 73' }
+    ],
+    merke: [
+      'Eigenschutz vor Patientenkontakt – AAAA-C-EEEE.',
+      'Keine Schocklage bei Birne, Brust, Bauch, Becken, Beinen.',
+      'RTH: nur von vorn, nie von hinten, am Hang von unten.',
+      'MANV: erster RTW führt und sichtet – er behandelt nicht einzeln.',
+      'X auf der Warntafel = kein Wasser.'
+    ],
+    fallen: [
+      'Kompendium: Tourniquet „5–7 cm proximal“ – SAA Tourniquet: ca. 5–10 cm proximal, gelenkfern, nicht über Kleidung.',
+      'Kompendium: HWS-Regel beim SHT als „SAA Achsengerechte Immobilisation“ – diese SAA regelt die Reposition von Frakturen; die HWS-Regel ist S3 / Lehrbuch.',
+      'Kompendium: Schockraum bei „Tod eines Insassen“ – BPR Polytrauma nennt Sturz > 3 m, Ejektion, Fraktur langer Röhrenknochen.',
+      'In der Vorsichtung SK IV vergeben oder den Tod feststellen – beides ist ärztlich.',
+      'Beckenschlinge über die Beckenkämme legen – richtig: Höhe Trochanter major.'
+    ],
+    links: [['inv', 'tourniquet'], ['inv', 'becken'], ['inv', 'achse'], ['score', 'nexus'], ['algo', 'blutung'], ['algo', 'schock'], ['fall', 'trauma'], ['fall', 'spannungspneu'], ['fall', 'becken'], ['fall', 'wirbelsaeule'], ['fall', 'co'], ['fall', 'strom'], ['fall', 'venacava'], ['fall', 'hypothermie'], ['fall', 'alkylphosphat']],
+    quellen: ['Themenfeld-10-Kompendium, PDF-S. 16–21', 'SAA/BPR 2025, PDF-S. 29–31, 73–74, 154']
+  }
+);
+
+window.ET_LERN.fragen.push(
+  // ---------- tf10-recht ----------
+  ['tf10-recht', 'Wie läuft eine Closed-Loop-Anweisung richtig ab?', ['Empfänger mit Namen ansprechen und klaren Auftrag geben', 'Empfänger wiederholt Wirkstoff, Konzentration und Dosis (Read-Back)', 'Sender bestätigt oder korrigiert', 'Anweisung laut in den Raum rufen, damit alle sie hören'], [0, 1, 2], 'Rufen in den Raum führt zu Verantwortungsdiffusion.', 'TF10'],
+  ['tf10-recht', 'Welche Aussagen zum 10-for-10 stimmen?', ['jedes Teammitglied darf es einfordern', 'ca. 10 s innehalten, um die nächsten 10 min zu planen', 'Thoraxkompressionen laufen dabei weiter', 'nur der Notarzt darf es ausrufen'], [0, 1, 2], 'Fakten abgleichen, Plan A / B, Aufgaben verteilen, re-evaluieren.', 'TF10'],
+  ['tf10-recht', 'Wofür steht FORDEC?', ['Facts, Options, Risks', 'Decision, Execution', 'Check', 'Feedback'], [0, 1, 2], 'Strukturierte Entscheidungsfindung bei komplexen Lagen.', 'TF10'],
+  ['tf10-recht', 'Was beschreibt das Schweizer-Käse-Modell nach Reason?', ['ein Schaden entsteht, wenn mehrere Sicherheitslücken übereinanderliegen', 'latente Systemfehler spielen mit aktiven Fehlern zusammen', 'Fehler haben fast immer eine einzige Ursache', 'nur Technik verursacht Fehler'], [0, 1], 'Daraus folgt: Fehler im System suchen, nicht nur bei Einzelnen.', 'TF10'],
+  ['tf10-recht', 'Welche Elemente der Medikationssicherheit nennt die SAA für jede Medikamentengabe?', ['6-R-Regel', 'Spritzen mit DIVI-ISO-Aufkleber kennzeichnen', '4-Augen-Prinzip und gesicherte Kommunikation', 'Gabe nur nach schriftlicher Anordnung'], [0, 1, 2], 'Gesicherte Kommunikation: die ausführende Person wiederholt die Anordnung mündlich.', 'SAA/BPR 2025, PDF-S. 40–41'],
+  ['tf10-recht', 'Wer soll nach BPR Aufklärung den Patienten aufklären?', ['der höchstqualifizierte Anwesende, der die Maßnahme beherrscht', 'immer der Fahrer', 'der jüngste Kollege zur Übung', 'nur ein Arzt'], [0], 'Er nennt auch seine Qualifikation und erklärt Nutzen, Risiken, Alternativen und Nachteile einer Ablehnung.', 'SAA/BPR 2025, PDF-S. 15'],
+  ['tf10-recht', 'Ein wacher, orientierter Patient mit STEMI lehnt den Transport ab. Was verlangt der BPR?', ['Notarzt hinzuziehen', 'verschärfte Aufklärung in klaren Worten', 'Formblatt, Zeugen, Kopie und angemessene Hilfe sicherstellen', 'Transport gegen seinen Willen'], [0, 1, 2], 'Hohe Behandlungspflichtigkeit + einwilligungsfähig. Zwang wäre Freiheitsberaubung (§ 239 StGB).', 'SAA/BPR 2025, PDF-S. 17–18'],
+  ['tf10-recht', 'Wann liegt nach BPR eine „hohe“ Behandlungspflichtigkeit vor?', ['bei manifester ABCDE-Problematik', 'wenn sie sich nach fachlicher Beurteilung nicht sicher ausschließen lässt', 'immer, wenn der Patient über 65 ist', 'nur bei Bewusstlosigkeit'], [0, 1], 'In allen anderen Fällen ist sie eher niedrig.', 'SAA/BPR 2025, PDF-S. 18'],
+  ['tf10-recht', 'Welche Aussagen zu Unterschriften bei der Transportverweigerung stimmen (BPR)?', ['Pat.-Unterschrift ist empfehlenswert, aber nicht zwingend', 'die Besatzung unterschreibt als Zeuge ausnahmslos', 'Unterschrift des gesetzlichen Vertreters möglichst einholen', 'ohne Pat.-Unterschrift darf der RD nicht gehen'], [0, 1, 2], 'Die Unterschrift darf nie erzwungen werden.', 'SAA/BPR 2025, PDF-S. 18'],
+  ['tf10-recht', 'Ein Patient will ins Krankenhaus, ihr seht keine Notwendigkeit. Was rät der BPR?', ['den Patienten nicht gegen seinen Willen vor Ort lassen', 'Transport verweigern und Taxi rufen', 'Formblatt „Transportverzicht“ unterschreiben lassen', 'Hausbesuch durch den RD am nächsten Tag'], [0], 'Aus Gründen der Patientensicherheit und zum Schutz der Einsatzkräfte.', 'SAA/BPR 2025, PDF-S. 18'],
+  ['tf10-recht', 'Die Polizei fragt am RTW, ob der Fahrer nach Alkohol riecht. Was gilt?', ['Schweigepflicht nach § 203 StGB – keine Auskunft', 'Ausnahme nur bei Einwilligung des Patienten', 'Ausnahme bei gegenwärtiger Gefahr (z. B. er will weiterfahren) nach § 34 StGB', 'Polizisten gegenüber gilt keine Schweigepflicht'], [0, 1, 2], 'Die Schweigepflicht gilt gegenüber jedem und über den Tod hinaus.', 'TF10'],
+  ['tf10-recht', 'Wer ist gesetzlicher Vertreter eines nicht einwilligungsfähigen Erwachsenen?', ['ein gerichtlich bestellter Betreuer mit passendem Aufgabenkreis', 'ein Vorsorgebevollmächtigter für Gesundheitsfragen', 'der Ehegatte im Rahmen des Notvertretungsrechts (seit 2023, befristet)', 'jeder erwachsene Nachbar'], [0, 1, 2], 'Der BPR nennt Eltern, Betreuer und Vorsorgebevollmächtigte; § 1358 BGB (Ehegatten) gilt seit 01.01.2023 – Grundlagenwissen.', 'SAA/BPR 2025, PDF-S. 18'],
+  ['tf10-recht', 'Wie lange ist die Einsatzdokumentation mindestens aufzubewahren?', ['10 Jahre', '1 Jahr', '3 Jahre', '30 Tage'], [0], '§ 630f BGB; nachträgliche Änderungen müssen als solche erkennbar bleiben.', 'TF10'],
+  ['tf10-recht', 'Ein RTW fährt mit Blaulicht, aber ohne Horn über Rot und kollidiert. Was gilt?', ['Sonderrechte (§ 35) können bestehen, aber nur bei gebührender Sorgfalt', 'ohne Horn bestand kein Wegerecht nach § 38', 'auch mit Horn gibt es kein Vorfahrtsrecht', 'Blaulicht allein verpflichtet alle, sofort Platz zu machen'], [0, 1, 2], 'Nach dem Unfall: anhalten, sichern, Verletzte versorgen, Polizei über die Leitstelle.', 'TF10'],
+  ['tf10-recht', 'Was gilt nach MPBetreibV für einen neuen Monitor-Defibrillator?', ['Anwendung erst nach dokumentierter Einweisung in genau diesen Gerätetyp', 'neue Softwareversion = erneute Einweisung', 'aktive Geräte unterliegen der STK', 'Einweisung gilt nur für Auszubildende'], [0, 1, 2], 'Messgeräte (NIBP, Thermometer) unterliegen der MTK; Vorkommnisse an das BfArM.', 'TF10'],
+
+  // ---------- tf10-hyg ----------
+  ['tf10-hyg', 'Welche Aussagen zur angeborenen Abwehr stimmen?', ['wirkt sofort, ohne vorherigen Kontakt', 'dazu gehören Makrophagen, Granulozyten und NK-Zellen', 'das Komplementsystem gehört dazu', 'sie bildet Gedächtniszellen'], [0, 1, 2], 'Gedächtniszellen bildet die erworbene Abwehr (T- und B-Lymphozyten).', 'TF10'],
+  ['tf10-hyg', 'Welcher Antikörper ist als einziger plazentagängig?', ['IgG', 'IgM', 'IgA', 'IgE'], [0], 'IgM = erster Antikörper der Erstinfektion, IgA = Schleimhäute, IgE = Allergie / Parasiten.', 'TF10'],
+  ['tf10-hyg', 'Was unterscheidet die passive von der aktiven Immunisierung?', ['passiv: fertige Antikörper, Schutz sofort', 'passiv: Schutz hält nur Wochen bis wenige Monate', 'aktiv: eigene Antikörper und Gedächtniszellen', 'aktiv: Schutz ist sofort da'], [0, 1, 2], 'Aktive Impfung schützt verzögert, aber lange.', 'TF10'],
+  ['tf10-hyg', 'Wie führst du die hygienische Händedesinfektion richtig durch?', ['3–5 ml auf trockene Hände', 'mindestens 30 s einreiben, alle Flächen benetzen', 'ohne Ringe, Uhr und Nagellack', 'auf feuchte Hände, dann abtrocknen'], [0, 1, 2], 'Feuchte Hände verdünnen das Mittel.', 'TF10'],
+  ['tf10-hyg', 'Welche PSA nennt der BPR Basismaßnahmen bei biologischen Gefahren zusätzlich?', ['Infektionsschutzanzug oder Schutzkittel nach Hygienekonzept', 'Atemschutz FFP2 bzw. FFP3', 'Schutzbrille und doppelte Einmalhandschuhe', 'Helm mit Nackenschutz'], [0, 1, 2], 'Helm und Schnittschutz gehören zur „rauen“ Umgebung (Unfall, Brand).', 'SAA/BPR 2025, PDF-S. 73–74'],
+  ['tf10-hyg', 'Welche Maske bekommt ein Patient mit offener Lungentuberkulose?', ['MNS ohne Ausatemventil', 'FFP3 mit Ausatemventil', 'keine Maske', 'Sauerstoffmaske ohne Filter, damit er besser atmet'], [0], 'Das Personal trägt FFP2. Ein Ventil lässt die Ausatemluft ungefiltert heraus.', 'TF10'],
+  ['tf10-hyg', 'Was ist bei Clostridioides difficile besonders?', ['Sporen sind alkoholresistent', 'nach der Desinfektion Hände zusätzlich mit Wasser und Seife waschen', 'Übertragung fäkal-oral', 'Übertragung vor allem aerogen'], [0, 1, 2], 'Waschen entfernt die Sporen mechanisch.', 'TF10'],
+  ['tf10-hyg', 'Ein Patient mit V. a. Meningokokken-Meningitis lehnt den Transport ab. Was gilt nach IfSG?', ['Meldepflicht nach § 6 IfSG', '§ 8 IfSG befreit den RD nur, wenn der Patient unverzüglich in eine Klinik kommt', 'hier muss die Meldung ans Gesundheitsamt sichergestellt werden', 'keine Meldung, weil kein Arzt vor Ort war'], [0, 1, 2], 'Zusätzlich NA / TNA nach BPR Verweigerung, Kontaktpersonen klären.', 'TF10'],
+  ['tf10-hyg', 'Was bedeutet 4MRGN?', ['multiresistente gramnegative Erreger', 'resistent gegen alle 4 Antibiotikagruppen der Einteilung', 'Kontaktübertragung', 'Erreger mit 4 Sporen'], [0, 1, 2], '3MRGN = resistent gegen 3 der 4 Gruppen.', 'TF10'],
+  ['tf10-hyg', 'Welche Kriterien hat der qSOFA im BPR Sepsis?', ['AF > 22/min', 'RRsys < 100 mmHg', 'akute Vigilanzminderung (GCS < 15)', 'Temperatur > 38,5 °C'], [0, 1, 2], 'Je 1 Punkt; ab 2 Punkten (und / oder NEWS2 ≥ 5) Sepsis-Pfad. Fieber ist nicht zwingend.', 'SAA/BPR 2025, PDF-S. 157'],
+  ['tf10-hyg', 'Welche Zielwerte nennt der BPR Sepsis?', ['Ziel-SpO₂ 92–96 %', 'Ziel-MAP ≥ 65 mmHg', 'angepasste Volumengabe mit VEL', 'RRsys ≥ 160 mmHg'], [0, 1, 2], 'Vorher prüfen: Dehydratation unwahrscheinlich, Sepsis wahrscheinlichste Ursache.', 'SAA/BPR 2025, PDF-S. 157'],
+  ['tf10-hyg', 'Welche Aussage zur Kontamination stimmt?', ['Verunreinigung mit Erregern ohne deren Vermehrung', 'Erreger dringt ein und vermehrt sich', 'immer meldepflichtig', 'nur bei Viren möglich'], [0], 'Die zweite Aussage beschreibt eine Infektion.', 'TF10'],
+
+  // ---------- tf10-org ----------
+  ['tf10-org', 'Wofür steht AAAA-C-EEEE im BPR Basismaßnahmen?', ['Atemgifte, Ausbreitung, Atomare Gefahren, Angstreaktion', 'Chemische / biologische Gefahrstoffe', 'Explosion, Erkrankung / Verletzung, Elektrizität, Einsturz', 'Alarmierung, Anfahrt, Ankunft, Abfahrt'], [0, 1, 2], 'Dazu allgemeine Gefahren: Wasser, Wetter, Verkehr, Dunkelheit.', 'SAA/BPR 2025, PDF-S. 73'],
+  ['tf10-org', 'Wo stellst du den ersten RTW an einer Unfallstelle auf (BPR Basismaßnahmen)?', ['bei nötiger Verkehrsabsicherung in Fahrtrichtung vor die Einsatzstelle', 'sonst hinter die Einsatzstelle (sichere Abfahrt)', 'außerhalb von Aufstellflächen für Drehleiter oder RTH', 'möglichst mitten in die Gefahrenzone'], [0, 1, 2], 'Gleiche Rettungsmittel gesammelt aufstellen, nicht verteilt.', 'SAA/BPR 2025, PDF-S. 74'],
+  ['tf10-org', 'Bei welchen Verletzungen ist die Schocklage (Beine hoch) verboten?', ['SHT („Birne“)', 'Brust (Dyspnoe, kardiogener Schock) und Bauch', 'Becken und Beine', 'isolierter Volumenmangel ohne diese Verletzungen'], [0, 1, 2], '5-B-Regel: Birne, Brust, Bauch, Becken, Beine.', 'TF10'],
+  ['tf10-org', 'Wie näherst du dich einem landenden bzw. gelandeten RTH?', ['nur von vorn im Blickfeld des Piloten', 'erst nach Handzeichen des Piloten', 'am Hang von der Talseite', 'von hinten, weil der Pilot dort nicht stört'], [0, 1, 2], 'Hinten dreht der Heckrotor; am Hang schlägt der Hauptrotor hangseitig tief.', 'TF10'],
+  ['tf10-org', 'Warum ist eine Höhe im Flug für einen Patienten mit Pneumothorax gefährlich?', ['eingeschlossene Gase dehnen sich bei sinkendem Druck aus (Boyle-Mariotte)', 'der Sauerstoffpartialdruck sinkt (Dalton)', 'auch ein Tubus-Cuff dehnt sich aus', 'die Schwerkraft nimmt ab'], [0, 1, 2], 'Deshalb vor dem Flug stabilisieren und den Cuffdruck kontrollieren.', 'TF10'],
+  ['tf10-org', 'Wie legst du ein Tourniquet nach SAA an?', ['ca. 5–10 cm proximal der Blutung, möglichst gelenkfern', 'nicht über Kleidung und nicht am Fibulaköpfchen', 'zuziehen bis die Blutung steht, Uhrzeit notieren', 'nur so fest, dass noch ein Puls tastbar bleibt'], [0, 1, 2], 'Teilweise Stauung verstärkt die Blutung. Bei Ineffektivität 2. Tourniquet oberhalb.', 'SAA/BPR 2025, PDF-S. 29'],
+  ['tf10-org', 'Wo wird die Beckenschlinge nach SAA angelegt?', ['in Höhe der Trochanter major beidseits', 'über den Beckenkämmen', 'in Höhe des Bauchnabels', 'am Oberschenkel 10 cm unterhalb der Leiste'], [0], 'Knie fixieren, Beine möglichst etwas innenrotiert; Herstellerangaben beachten.', 'SAA/BPR 2025, PDF-S. 30'],
+  ['tf10-org', 'Welche Kriterien nennt der BPR Polytrauma zur Schockraumalarmierung?', ['RRsys < 90 mmHg, HF > 120/min oder Schockindex > 0,9', 'GCS ≤ 12, SpO₂ < 90 %, AF < 10 oder > 29/min', 'Anlage eines Tourniquet, instabiles Becken, instabiler Thorax', 'Tod eines Mitinsassen als Pflichtkriterium'], [0, 1, 2], 'Sollte-Kriterien: Sturz > 3 m, Ejektion, Fraktur langer Röhrenknochen.', 'SAA/BPR 2025, PDF-S. 154'],
+  ['tf10-org', 'Ein bewusstloser Motorradfahrer trägt einen Integralhelm. Wie nimmst du ihn ab?', ['zu zweit', 'Helfer 1 stabilisiert Kopf und Unterkiefer von vorn bzw. unten', 'Helfer 2 weitet den Helm und zieht ihn kippend nach hinten ab, dann MILS', 'allein durch kräftigen Zug nach oben'], [0, 1, 2], 'Indikation: Bewusstseinsstörung, Atemprobleme, Erbrechen.', 'TF10'],
+  ['tf10-org', 'Welche Aufgaben hat das ersteintreffende Rettungsmittel beim MANV?', ['Eigenschutz und Lageerkundung', 'Lagemeldung mit Patientenzahl, LNA / OrgL nachfordern', 'Vorsichtung mit nur lebensrettenden Sofortmaßnahmen', 'den schwersten Patienten sofort selbst in die Klinik fahren'], [0, 1, 2], 'Ohne Freigabe verlässt kein Patient die Einsatzstelle.', 'TF10'],
+  ['tf10-org', 'Was darf in der nichtärztlichen Vorsichtung nicht vergeben werden?', ['SK IV (blau, ohne Überlebenschance)', 'die Todesfeststellung', 'SK I (rot)', 'SK III (grün)'], [0, 1], 'Beides bleibt dem Arzt / LNA vorbehalten.', 'TF10'],
+  ['tf10-org', 'Ein LKW trägt die Tafel „X423 / 1428“. Was bedeutet das?', ['X = gefährliche Reaktion mit Wasser', '1428 ist die UN-Nummer (Natrium)', 'oben steht die Gefahrnummer (Kemler-Zahl)', 'mit viel Wasser löschen und spülen'], [0, 1, 2], 'Absperren (≥ 50 m / ≥ 100 m, gegen den Wind), Feuerwehr / Spezialkräfte.', 'TF10'],
+  ['tf10-org', 'In welcher Reihenfolge dekontaminierst du bei der Spot-Dekontamination?', ['Augen, dann Nasen-Rachen-Raum', 'dann nicht versorgte Wunden', 'zuletzt kontaminierte Haut', 'zuerst die Haut, Augen zuletzt'], [0, 1, 2], 'Kleidung vom sauberen zum kontaminierten Bereich hin aufschneiden; Wärmeerhalt.', 'TF10']
+);
+
+window.ET_LERN.karten.push(
+  // ---------- tf10-recht ----------
+  ['tf10-recht', 'Closed Loop – die 3 Schritte?', ['1. Name + klarer Auftrag (Wirkstoff, Konzentration, Dosis)', '2. Read-Back durch den Empfänger', '3. Sender bestätigt / korrigiert', 'Fehler: Anweisung in den Raum'], 'TF10'],
+  ['tf10-recht', '10-for-10 – Ablauf?', ['„Stopp! 10-for-10!“', 'Fakten → Optionen / Risiken (Plan A / B) → Aufgaben → Re-Evaluation', 'jeder darf es fordern', 'Thoraxkompressionen laufen weiter'], 'TF10'],
+  ['tf10-recht', 'Übergabe ISBAR und ATMIST?', ['ISBAR: Identität, Situation, Background, Assessment, Recommendation', 'ATMIST: Age, Time, Mechanism, Injuries, Symptoms, Treatment', 'nicht beim Umlagern, Blickkontakt, Read-Back'], 'TF10'],
+  ['tf10-recht', 'Medikationssicherheit nach SAA?', ['6-R-Regel', 'DIVI-ISO-Aufkleber', '4-Augen-Prinzip / Doppelkontrolle', 'gesicherte Kommunikation (Anordnung wiederholen)'], 'SAA/BPR 2025, PDF-S. 40–41'],
+  ['tf10-recht', 'BPR Aufklärung – Kernpunkte?', ['Indikation + Einwilligung rechtfertigen den Eingriff', 'höchstqualifizierter Anwesender, nennt Qualifikation', 'Grund, Nutzen, Risiken, Alternativen, Nachteile der Ablehnung', 'Ablehnung akzeptieren, NA / TNA, dokumentieren'], 'SAA/BPR 2025, PDF-S. 14–15'],
+  ['tf10-recht', 'BPR Verweigerung – hohe Behandlungspflichtigkeit?', ['manifeste ABCDE-Problematik oder nicht auszuschließen', 'einwilligungsfähig: NA + verschärfte Aufklärung', 'nicht einwilligungsfähig: NA / TNA, Vertreter, ggf. § 34 / PsychKG', 'Formblatt, Zeugen, Kopie, 112 / 116 117 / HA'], 'SAA/BPR 2025, PDF-S. 17–18'],
+  ['tf10-recht', 'Schweigepflicht – Grenzen?', ['§ 203 StGB: gegenüber jedem, auch Polizei; über den Tod hinaus', 'Bruch: Einwilligung', 'gesetzliche Meldepflicht (IfSG, § 138 StGB)', '§ 34 StGB bei gegenwärtiger Gefahr; Kinderschutz § 4 KKG'], 'TF10'],
+  ['tf10-recht', 'Sonderrecht vs. Wegerecht?', ['§ 35 Abs. 5a: Befreiung bei höchster Eile, fahrzeugbezogen', '§ 35 Abs. 8: nur mit gebührender Sorgfalt', '§ 38: Wegerecht nur Blaulicht UND Horn', 'nie Vorfahrt; Polizei-Weisung geht vor'], 'TF10'],
+  ['tf10-recht', 'Nadelstichverletzung – Stufenplan?', ['Blutung anregen, desinfizieren', 'sofort D-Arzt / Betriebsarzt – PEP möglichst < 2 h (max. 72 h)', 'Indexpatient klären (Einwilligung)', 'Unfallanzeige BG, Kontrollserologien'], 'TF10'],
+  ['tf10-recht', 'Medizinprodukte – Pflichten?', ['Einweisung vor Anwendung (§ 10), auch bei neuer Software', 'Funktionsprüfung vor Gebrauch', 'STK aktive Geräte / MTK Messgeräte, MP-Buch', 'defekt: sperren; Vorkommnis an BfArM'], 'TF10'],
+
+  // ---------- tf10-hyg ----------
+  ['tf10-hyg', 'Angeborene vs. erworbene Abwehr?', ['angeboren: sofort, unspezifisch – Barrieren, Fresszellen, NK-Zellen, Komplement', 'erworben: nach Antigenkontakt, spezifisch, mit Gedächtnis', 'T-Zellen (zellulär) / B-Zellen → Plasmazellen → Antikörper'], 'TF10'],
+  ['tf10-hyg', 'Immunglobuline – Aufgaben?', ['IgG: Hauptanteil, plazentagängig', 'IgM: erster Antikörper der Erstinfektion', 'IgA: Schleimhaut, Muttermilch', 'IgE: Allergie Typ I, Parasiten'], 'TF10'],
+  ['tf10-hyg', '5 Momente der Händedesinfektion?', ['vor Patientenkontakt', 'vor aseptischen Tätigkeiten', 'nach Kontakt mit infektiösem Material', 'nach Patientenkontakt', 'nach Kontakt mit der Patientenumgebung'], 'TF10'],
+  ['tf10-hyg', 'PSA bei biologischen Gefahren (BPR)?', ['Infektionsschutzanzug / Schutzkittel nach Hygienekonzept', 'FFP2 / FFP3, Schutzbrille, doppelte Handschuhe', 'Symptome mit Abstand abfragen, Kontakt minimieren', 'Klinik mit Angabe der Gefahr voranmelden'], 'SAA/BPR 2025, PDF-S. 73–74'],
+  ['tf10-hyg', 'Erreger und Schutz – die Klassiker?', ['Tbc: FFP2, Patient MNS ohne Ventil', 'MRSA: Basishygiene + Kittel', 'Noro: viruzid, Kittel, Brille, Maske', 'C. difficile: desinfizieren + waschen'], 'TF10'],
+  ['tf10-hyg', 'IfSG für den Rettungsdienst?', ['§ 6 / 7: Meldepflicht', '§ 8: RD befreit bei unverzüglichem Kliniktransport', 'Verweigerung → Meldung sicherstellen', '§§ 23, 36: Hygieneplan, Gesundheitsamt'], 'TF10'],
+  ['tf10-hyg', 'BPR Sepsis – Screening und Ziele?', ['qSOFA: AF > 22, RRsys < 100, GCS < 15 – ab 2 Punkten', 'und / oder NEWS2 ≥ 5', 'Dehydratation abgrenzen', 'O₂ 92–96 %, Zugang, VEL bis MAP ≥ 65, Voranmeldung'], 'SAA/BPR 2025, PDF-S. 157'],
+  ['tf10-hyg', 'Sepsis – Pathophysiologie?', ['fehlregulierte Wirtsantwort auf Infektion', 'NO → Vasodilatation (distributiver Schock)', 'Kapillarleck, Mikrothromben', 'Laktat > 2 mmol/l; qSOFA < 2 schließt nichts aus'], 'TF10'],
+
+  // ---------- tf10-org ----------
+  ['tf10-org', 'BPR Basismaßnahmen – Gefahren?', ['dynamisch beurteilen: Anfahrt, 50 m, Aufstellung, Einsatz', 'AAAA-C-EEEE + Wasser, Wetter, Verkehr, Dunkelheit', 'Ursache bekämpfen / Wirkung unterbrechen / Objekt entfernen', 'unkalkulierbar → Rückzug'], 'SAA/BPR 2025, PDF-S. 73–74'],
+  ['tf10-org', 'Lagerung – wer wie?', ['Dyspnoe / Lungenödem: OK hoch', 'Volumenmangel: Beine hoch – außer 5 B', 'Schwangere: Linksseitenlage 15–30°', 'arterieller Verschluss tief, Thrombose hoch'], 'TF10'],
+  ['tf10-org', 'Rettungsmittel – Normen?', ['DIN EN 1789: A KTW, B Notfall-KTW, C RTW', 'NEF: DIN 75079, kein Transport', 'RTH Primär, ITH Verlegung'], 'TF10'],
+  ['tf10-org', 'RTH – Sicherheitsregeln?', ['Landefläche ca. 25 × 25 m, lose Teile sichern', 'nur von vorn nach Handzeichen', 'nie von hinten (Heckrotor)', 'am Hang von der Talseite'], 'TF10'],
+  ['tf10-org', 'Tourniquet und Beckenschlinge nach SAA?', ['Tourniquet: 5–10 cm proximal, gelenkfern, nicht über Kleidung, Uhrzeit', 'zuziehen bis Blutung steht – sonst venöse Stauung', 'Beckenschlinge: Höhe Trochanter major, Knie fixiert, leicht innenrotiert'], 'SAA/BPR 2025, PDF-S. 29–30'],
+  ['tf10-org', 'Rettungstechnik – Grenzen?', ['Rautek nur bei akuter Lebensgefahr', 'KED nur beim stabilen Patienten', 'Schaufeltrage: Kopfteil zuerst zu, zuletzt auf', 'schweres SHT: keine starre HWS-Orthese (S3)'], 'TF10'],
+  ['tf10-org', 'MANV – erstes Rettungsmittel?', ['Eigenschutz, Lage erkunden', 'Lagemeldung: Anzahl, Gefahren, Kräfte, LNA / OrgL', 'Gehfähige sammeln, Vorsichtung, nur Sofortmaßnahmen', 'Raum ordnen, Kräfte einweisen'], 'TF10'],
+  ['tf10-org', 'MANV – Raumordnung und Führung?', ['Gefahrenbereich → Patientenablage → Behandlungsplatz → Bereitstellungsraum', 'LNA: medizinisch, Transportprioritäten', 'OrgL: Organisation, Taktik', 'Abfahrt nur mit Freigabe'], 'TF10'],
+  ['tf10-org', 'Warntafel und GAMS?', ['oben Kemler-Zahl, unten UN-Nummer; X = kein Wasser', 'keine Tafel ≠ kein Gefahrgut; leere Tafel = mehrere Stoffe', 'GAMS: Gefahr erkennen, Absperren (50 / 100 m), Menschenrettung, Spezialkräfte'], 'TF10'],
+  ['tf10-org', 'CBRN-Verdacht – was tun?', ['mehrere Personen mit gleichen Symptomen = CBRN annehmen', 'Abstand 50–100 m, gegen den Wind, nachalarmieren', 'Spot-Dekon: Augen → Nase / Rachen → Wunden → Haut', 'nie kontaminiert in den RTW'], 'TF10']
+);
