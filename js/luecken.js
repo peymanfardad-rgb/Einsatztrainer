@@ -40,10 +40,10 @@ window.ET = window.ET || {};
   // Quiz-Modus: Karten aus Quiz/Prüfungssimulation und EKG-Trainer werden wieder als Frage mit Antworten gestellt
   // (Quiz: eine oder mehrere richtig, EKG: eine richtig). Die App bewertet selbst: falsch = „Nochmal“, richtig = Schwer/Gut/Einfach.
   const gapQuizOn = () => SET.gapQuiz !== false;
-  const isQuizGap = (key) => /^(q|fq|sk|ekg:[rks]):/.test(key);
+  const isQuizGap = (key) => /^(q|fq|sk|sz|ekg:[rks]):/.test(key);
   function gapQuestion(key) {
-    // Fachwissen-Quiz (js/fallquiz.js) und Skill-Trainer (js/skills.js): die Frage steht in der Karte selbst
-    const fq = /^(fq|sk):/.test(key) && (P.gaps[key] || {}).mc;
+    // Fachwissen-Quiz (js/fallquiz.js), Skill-Trainer (js/skills.js) und Szenarien (js/szenarien.js): die Frage steht in der Karte selbst
+    const fq = /^(fq|sk|sz):/.test(key) && (P.gaps[key] || {}).mc;
     if (fq) { const ord = shuffle([0, 1, 2, 3]); return { multi: true, q: fq.q, o: ord.map(i => fq.o[i]), k: ord.map((i, j) => fq.k.includes(i) ? j : -1).filter(j => j >= 0), e: fq.e ? `<p>${esc(fq.e)}</p>` : '' }; }
     let m = /^q:(.+)$/.exec(key);
     if (m) {

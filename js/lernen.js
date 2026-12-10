@@ -168,7 +168,7 @@ window.ET = window.ET || {};
   const rt = ET.rt;   // **fett** im Lerntext
   const algoHref = (a) => '#/' + (a.gruppe === 'Reanimation' ? 'reanimation' : 'leitsymptome') + '/zeige/' + a.id;
   const EKG_LINKS = { lex: ['📈 EKG-Lexikon', '#/ekg/lex'], rhythm: ['📈 EKG-Trainer: Rhythmus erkennen', '#/ekg/rhythm'], shock: ['📈 EKG-Trainer: Schockbar oder nicht?', '#/ekg/shock'], stemi: ['📈 EKG-Trainer: STEMI lokalisieren', '#/ekg/stemi'] };
-  // Link-Arten in data/themen: ['med', id] ['score', id] ['algo', id] ['fall', id] ['mega', id] ['ekg', lex|rhythm|shock|stemi]
+  // Link-Arten in data/themen: ['med', id] ['score', id] ['algo', id] ['fall', id] ['mega', id] ['ekg', lex|rhythm|shock|stemi] ['sz', Szenario-id]
   const LINK = {
     med: (id) => { const d = DRUGS.find(x => x.id === id); return d && ['💊 ' + d.name, '#/einsatz/' + id]; },
     score: (id) => { const s = SCORES.find(x => x.id === id); return s && ['Σ ' + s.name, ET.scoreHref(id)]; },
@@ -176,7 +176,8 @@ window.ET = window.ET || {};
     fall: (id) => { const c = CASES.find(x => x.id === id); return c && ['🚑 Fall: ' + c.title, '#/fall/' + id]; },
     mega: (id) => { const s = (ET.CPR_SCEN || []).find(x => x.id === id); return s && ['❤️ Megacode: ' + s.title, '#/reanimation/megacode/' + id]; },
     ekg: (id) => EKG_LINKS[id],
-    inv: (id) => { const v = (window.ET_INVASIV || []).find(x => x.id === id); return v && ['💉 ' + v.name, '#/invasiv/' + id]; }
+    inv: (id) => { const v = (window.ET_INVASIV || []).find(x => x.id === id); return v && ['💉 ' + v.name, '#/invasiv/' + id]; },
+    sz: (id) => { const s = (window.ET_SZENARIEN || []).find(x => x.id === id); return s && ['⚖️ Szenario: ' + s.title, '#/szenario/' + id]; }
   };
   const resolveLink = ([kind, id]) => (LINK[kind] && LINK[kind](id)) || null;
   function autoLinks(sub) {

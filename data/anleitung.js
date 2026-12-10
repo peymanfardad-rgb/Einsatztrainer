@@ -23,7 +23,7 @@ window.ET_ANLEITUNG = {
       tabs: [
         { name: 'Heute', href: '#/', icon: '☀️', text: 'Dein Startpunkt: Fall fortsetzen, 🎲 Zufallsfall (ohne Titel – wie eine echte Alarmierung), Empfehlungen für heute und „Wiederholen“ mit Wissenslücke und fälligen Karten.' },
         { name: 'Training', href: '#/training', icon: '🚑', text: 'Selbst handeln und üben.', items: [
-          ['Fälle', 'Einsätze mit Live-Monitor – von der Alarmierung bis zur Übergabe, mit Auswertung'],
+          ['Fälle', 'Einsätze mit Live-Monitor – von der Alarmierung bis zur Übergabe, mit Auswertung; dazu der Ordner ⚖️ Recht, Organisation & Kommunikation mit Entscheidungs-Szenarien (Geschichte in Abschnitten, nach jedem eine Frage)'],
           ['Prüfungssimulation', 'Fall, 30 Fragen und Megacode – wie im Examen'],
           ['Megacode', 'Reanimation nach ALS und PLS'],
           ['EKG-Trainer', 'Rhythmus erkennen, schockbar oder nicht, STEMI lokalisieren'],

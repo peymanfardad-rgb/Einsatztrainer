@@ -94,7 +94,7 @@ window.ET_LERN.themen.push(
       'Mit Blaulicht ohne Horn über Rot fahren und auf das Wegerecht vertrauen.',
       '„Über Risiken aufgeklärt“ als Floskel dokumentieren – konkrete Risiken und Ablehnungsgründe gehören ins Protokoll.'
     ],
-    links: [['score', 'fallen'], ['inv', 'standard'], ['mega', 'vf'], ['fall', 'hypervent'], ['fall', 'hypo']],
+    links: [['score', 'fallen'], ['inv', 'standard'], ['mega', 'vf'], ['fall', 'hypervent'], ['fall', 'hypo'], ['sz', 'verweigerung'], ['sz', 'psych'], ['sz', 'beschwerde'], ['sz', 'doku'], ['sz', 'sonderrechte'], ['sz', 'medizinprodukte'], ['sz', 'englisch']],
     quellen: ['Themenfeld-10-Kompendium, PDF-S. 3–12', 'SAA/BPR 2025, PDF-S. 14–18, 40–41']
   },
   {
@@ -156,7 +156,7 @@ window.ET_LERN.themen.push(
       'Patient mit V. a. Meningokokken verweigert den Transport – Meldung ans Gesundheitsamt vergessen (§ 8 IfSG befreit nur bei Transport).',
       'Bei C. difficile nur alkoholisch desinfizieren – Sporen überleben.'
     ],
-    links: [['fall', 'sepsis'], ['fall', 'sepsis2'], ['fall', 'pflegeheim'], ['score', 'qsofa'], ['score', 'news2'], ['algo', 'schock'], ['med', 'vel'], ['inv', 'iv']],
+    links: [['sz', 'arbeitsunfall'], ['fall', 'sepsis'], ['fall', 'sepsis2'], ['fall', 'pflegeheim'], ['score', 'qsofa'], ['score', 'news2'], ['algo', 'schock'], ['med', 'vel'], ['inv', 'iv']],
     quellen: ['Themenfeld-10-Kompendium, PDF-S. 13–15', 'SAA/BPR 2025, PDF-S. 73–74, 157–158']
   },
   {

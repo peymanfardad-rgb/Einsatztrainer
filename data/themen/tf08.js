@@ -217,7 +217,7 @@ window.ET_LERN.themen.push(
       'Midazolam zur Beruhigung eines erregten Patienten durch den NotSan – keine SAA-Indikation.',
       'Kompendium: Morphin-KI „RRsys < 90 mmHg“ – steht nicht in der SAA-KI-Liste (Blutdruckabfall ist UAW, Vorsicht im Schock).'
     ],
-    links: [['fall', 'hypo'], ['fall', 'hypervent'], ['fall', 'opioid'], ['fall', 'sepsis'], ['fall', 'co'], ['score', 'gcs'], ['score', 'qsofa'], ['med', 'midazolam'], ['med', 'glukose'], ['med', 'naloxon']],
+    links: [['sz', 'psych'], ['fall', 'hypo'], ['fall', 'hypervent'], ['fall', 'opioid'], ['fall', 'sepsis'], ['fall', 'co'], ['score', 'gcs'], ['score', 'qsofa'], ['med', 'midazolam'], ['med', 'glukose'], ['med', 'naloxon']],
     quellen: ['Themenfeld-8-Kompendium, PDF-S. 15–20', 'SAA/BPR 2025, PDF-S. 16–17, 61']
   }
 );

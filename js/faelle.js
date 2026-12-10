@@ -47,16 +47,18 @@ window.ET = window.ET || {};
     <div class="folders" id="folders">${groups.map(f => {
       const done = f.list.filter(c => P.best[c.id] != null), avg = done.length ? Math.round(done.reduce((s, c) => s + P.best[c.id], 0) / done.length) : null;
       return `<details class="panel folder" data-f="${f.id}" ${open.has(f.id) ? 'open' : ''}><summary><span class="fic" aria-hidden="true">${f.icon}</span><b>${esc(f.name)}</b><span class="note">${f.list.length} ${f.list.length === 1 ? 'Fall' : 'Fälle'} · ${done.length} gespielt${avg != null ? ` · Ø ${avg} %` : ''}</span></summary>
-        <div class="cards">${f.list.map(caseCard).join('')}</div></details>`; }).join('')}</div>`;
-    $$('#folders details').forEach(d => d.addEventListener('toggle', () => { const s = openSet(); d.open ? s.add(d.dataset.f) : s.delete(d.dataset.f); saveOpen(s); }));
-    const setAll = (on) => { $$('#folders details').forEach(d => { d.open = on; }); saveOpen(new Set(on ? groups.map(f => f.id) : [])); };
+        <div class="cards">${f.list.map(caseCard).join('')}</div></details>`; }).join('')}</div>
+    <div class="folders" id="szfolders">${ET.szFolderHTML ? ET.szFolderHTML(open.has('sz')) : ''}</div>`;
+    $$('#folders details, #szfolders details').forEach(d => d.addEventListener('toggle', () => { const s = openSet(); d.open ? s.add(d.dataset.f) : s.delete(d.dataset.f); saveOpen(s); }));
+    const setAll = (on) => { $$('#folders details, #szfolders details').forEach(d => { d.open = on; }); saveOpen(new Set(on ? groups.map(f => f.id).concat('sz') : [])); };
     $('#dice').onclick = () => { NEW_BLIND = true; };
     $('#fopen').onclick = () => setAll(true); $('#fclose').onclick = () => setAll(false);
     $('#fq').oninput = () => {
       const q = $('#fq').value.trim().toLowerCase();
-      $('#folders').hidden = !!q;
+      $('#folders').hidden = !!q; $('#szfolders').hidden = !!q;
       const hits = q ? CASES.filter(c => [c.title, c.alarm, c.scene, c.cat, (c.dx && c.dx.opts[c.dx.ok]) || ''].join(' ').toLowerCase().includes(q)) : [];
-      $('#fsearch').innerHTML = q ? (hits.length ? `<div class="cards">${hits.map(caseCard).join('')}</div>` : '<p class="empty">Kein Fall gefunden.</p>') : '';
+      const szHits = q && ET.szSearch ? ET.szSearch(q) : [];
+      $('#fsearch').innerHTML = q ? (hits.length + szHits.length ? `<div class="cards">${hits.map(caseCard).join('')}${szHits.map(ET.szCard).join('')}</div>` : '<p class="empty">Kein Fall gefunden.</p>') : '';
     };
   });
   const lvlDots = (n) => `<span class="lvl" title="Schwierigkeit: ${LVL[n]}"><span class="dots">${[1, 2, 3].map(i => `<i class="${i <= n ? 'on' : ''}"></i>`).join('')}</span>${LVL[n]}</span>`;
