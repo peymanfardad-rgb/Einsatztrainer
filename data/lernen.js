@@ -35,7 +35,7 @@ window.ET_LERN = {
     { id: 'tf4', n: 4, name: 'EKG-Diagnostik & kardiozirkulatorische Notfälle', subs: [
       ['tf4-ekg', 'Systematische EKG-Befundung'], ['tf4-rhythm', 'Rhythmusstörungen & Elektrotherapie'], ['tf4-acs', 'Koronar-, Gefäß- & Hochdrucknotfälle'], ['tf4-schock', 'Schock, Sepsis & Dehydratation']] },
     { id: 'tf5', n: 5, name: 'Reanimation & Postreanimationsbehandlung', subs: [
-      ['tf5-als', 'Reanimation Erwachsene (ALS)'], ['tf5-pls', 'Kinder & Neugeborene (PLS, NLS)'], ['tf5-rosc', 'Postreanimationsphase']] },
+      ['tf5-als', 'Reanimation Erwachsene (ALS)'], ['tf5-pls', 'Kinder & Neugeborene (PLS, NLS)'], ['tf5-rosc', 'Postreanimationsphase'], ['tf5-bes', 'Besondere Situationen & Ethik']] },
     { id: 'tf6', n: 6, name: 'Neurologische, metabolische, abdominelle & toxikologische Notfälle', subs: [
       ['tf6-neuro', 'Neurologische Notfälle'], ['tf6-endo', 'Endokrinologische Notfälle'], ['tf6-abd', 'Abdominelle & urologische Notfälle'], ['tf6-tox', 'Intoxikationen & Anaphylaxie']] },
     { id: 'tf7', n: 7, name: 'Traumatologie, Wundversorgung, thermische & Umwelteinflüsse', subs: [

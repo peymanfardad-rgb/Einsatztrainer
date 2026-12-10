@@ -3,6 +3,8 @@
  * Hauptquellen: SAA/BPR 2025 PDF-S. 33, 85–94; Prüfungswissen Kap. 9, PDF-S. 272–279.
  * Ergänzt am 10.12.2026 (Fahrplan 35.5 Teil 1) aus Sources/Themenbloecke A3_Reanimation_01_CPR_Grundlagen_4H_HITS_etCO2 und
  * A3_Reanimation_02_ALS_Medikamente_Post-ROSC (Hauptteil + Fragen & Antworten), geprüft gegen SAA/BPR 2025.
+ * Teil 2 (10.12.2026): A3_Reanimation_03_Besondere_Situationen_Ethik → neues Unterthema tf5-bes; A3_Reanimation_Paediatrisch_NLS_PLS → tf5-pls.
+ * Weitere Abweichungen: VEL Kind „20 ml/kg bei Schock/CPR“ (SAA 10 ml/kg), Blähbeatmung 20–30 mbar (BPR ca. 30 cmH₂O).
  * Abweichungen im Kompendium (App lehrt SAA): VEL Kind 20 bzw. 10–20 ml/kg (SAA ≤ 12 J. 10 ml/kg); Hypothermie 30–35 °C
  * „Epinephrin alle 6–10 statt 3–5 min“ (BPR: doppeltes Intervall, SAA alle 4 min → ca. 8 min); „mind. 20 ml nachspülen“
  * (SAA: mit VEL nachspülen, ohne Menge); MAP ≥ 65–70 mmHg nach ROSC (BPR nur RRsys > 100); CPR 60–90 min nach Lyse (Lehrbuch/ERC). */
@@ -151,23 +153,59 @@ window.ET_LERN.themen.push(
         ['Beurteilung', 'Tonus, Atmung, Herzfrequenz alle 30 s; SpO₂ an der **rechten Hand** (präduktal)'],
         ['Thoraxkompression', 'bei HF < 60/min oder keine Lebenszeichen: **3 : 1**, 120/min, 1/3 Thorax, 2-Daumen-Technik, dann FiO₂ 1,0'],
         ['Zugang / Medikament', '**i.o. als primärer Zugang**; Epinephrin 0,01 mg/kgKG, Wdh. 0,01–0,03 mg/kgKG alle 4 min'],
-        ['präduktale SpO₂', '2 min 60 % · 3 min 70 % · 4 min 80 % · 5 min 85 % · 10 min 90 %']], q: 'SAA/BPR 2025, PDF-S. 89, 91–92' }
+        ['präduktale SpO₂', '2 min 60 % · 3 min 70 % · 4 min 80 % · 5 min 85 % · 10 min 90 %']], q: 'SAA/BPR 2025, PDF-S. 89, 91–92' },
+      { t: 'Warum Kinder anders sind', p: [
+        'Kreislaufstillstand beim Kind zu **> 80–90 % respiratorisch / asphyktisch**, VF nur < 10–15 %',
+        'geringe funktionelle Residualkapazität bei **doppeltem O₂-Bedarf** (6–8 ml/kg/min); HZV hängt stark von der **Herzfrequenz** ab → Hypoxie → Bradykardie → PEA / Asystolie',
+        'Neugeborenes: Lunge mit Fruchtwasser gefüllt – erst die **Belüftung** senkt den Lungengefäßwiderstand und schließt die fetalen Shunts → Beatmung ist die Kausaltherapie',
+        'nur 5–10 % der Neugeborenen brauchen Hilfe, 0,03–0,12 % Thoraxkompressionen',
+        'reife Neugeborene mit **Raumluft**: 100 % O₂ fördert Radikale, verzögert die Spontanatmung und erhöht die Mortalität'], q: 'Kompendium A3 Reanimation Pädiatrie, PDF-S. 1, 7' },
+      { t: 'PLS im Detail: Beatmung, Zugang, Medikamente', p: [
+        '5 Initialbeatmungen mit **ca. 1 s** Inspirationszeit und **FiO₂ 1,0**, AZV **6–8 ml/kg ideales KG**; Beutel-Maske primär (ggf. 2-Helfer-Technik), i-gel erwägen',
+        'Kopf: Säugling Neutralposition, Kleinkind leichte Reklination; Pulskontrolle (A. brachialis) max. 10 s – im Zweifel starten',
+        'i.o. (proximale Tibia), wenn i.v. nach **2 Versuchen in höchstens 5 min** nicht gelingt; nach jeder Gabe nachspülen',
+        'Defibrillation **4 J/kgKG ab dem 1. Schock** (z. B. 11 kg → 44 J, nächste Gerätestufe), Kinder-Pads beim Kleinkind anterior-posterior',
+        '**Amiodaron nicht unter 3 Jahren** (Benzylalkohol) → **Lidocain 1 mg/kgKG** nach dem 3., **0,5 mg/kgKG** nach dem 5. Schock (keine Altersgrenze)',
+        'Epinephrin 1 mg auf 10 ml (0,1 mg/ml) → **0,1 ml/kg** = 0,01 mg/kg; VEL **10 ml/kgKG** (Wdh. möglich)',
+        '4 Hs inkl. **Hypoglykämie**: BZ messen, besonders nach Brechdurchfall'], q: 'SAA/BPR 2025, PDF-S. 22, 44, 49, 59, 71, 87–88; Kompendium A3 Reanimation Pädiatrie, PDF-S. 2, 8–9' },
+      { t: 'Frühgeborene, Mimics, Abbruch, SIDS', p: [
+        '**Frühgeborene (< 37+0 SSW): nicht abtrocknen**, direkt in Wärmefolie (silberne Seite zum Kind), Kopf bedecken, RTW **> 25 °C**',
+        'APGAR bei Frühgeborenen nicht anwenden (Kompendium); APGAR 7–10 normal, 4–6 mäßige, 0–3 schwere Depression',
+        'Mimics beim Säugling: BRUE, Hypoglykämie, Hypothermie (Puls bis 60 s), postiktaler Zustand',
+        'Hämatome bei unklarem Stillstand → an **Misshandlung** denken, genau dokumentieren, vertraulich an den Klinikarzt',
+        'Neugeborenes einer opioidabhängigen Mutter: beatmen, kein Naloxon (Entzug, Krampfanfall – Lehrbuch)',
+        'Abbruch / Unterlassen entscheidet **ausschließlich der Arzt** (Zeitangaben im Kompendium: 10 min ohne HF beim Neugeborenen, > 30 min normotherme Asystolie beim Kind – Lehrbuch)',
+        'V. a. **SIDS**: ohne sichere Todeszeichen sofort reanimieren; mit sicheren Zeichen nichts verändern, NA, Polizei, PSNV für die Eltern',
+        'bei jeder Kinderreanimation NA (Baby-NA); nach ROSC Kinderklinik mit PICU / Perinatalzentrum, in der Übergabe zuerst das Gewicht nennen'], q: 'SAA/BPR 2025, PDF-S. 89–90; Kompendium A3 Reanimation Pädiatrie, PDF-S. 1–3, 7–10' },
+      { t: 'Abweichende Angaben im Kompendium A3 (Kinder)', tab: [['Punkt', 'SAA/BPR 2025 (gilt)', 'Kompendium / Lehrbuch'],
+        ['VEL bei Schock / CPR', '≤ 12 J. 10 ml/kgKG, Wdh. möglich', '20 ml/kgKG als Bolus'],
+        ['Blähbeatmung Neugeborenes', 'ca. 30 cmH₂O', '20–30 mbar'],
+        ['1. Schock beim Kind', '4 J/kgKG', 'AHA / ältere Lehrbücher: 2 J/kg'],
+        ['Beginn PLS', '5 Initialbeatmungen', 'AHA: C-A-B (erst Kompressionen)'],
+        ['Epinephrin-Intervall', 'alle 4 min', 'ältere Lehrbücher: 3–5 min'],
+        ['Hypoglykämie Neugeborenes', 'keine BPR-Grenze', 'Kompendium: therapiepflichtig < 40 mg/dl']], q: 'SAA/BPR 2025, PDF-S. 49, 71, 87–92; Kompendium A3 Reanimation Pädiatrie' }
     ],
     merke: [
       'Kind: **5 Beatmungen zuerst**, dann 15 : 2 – Neugeborenes: 5 Blähbeatmungen, dann 3 : 1.',
       'Defibrillation beim Kind **4 J/kgKG**, Epinephrin **0,01 mg/kgKG**, Amiodaron **5 mg/kgKG**.',
       'Neugeborene zuerst mit **Raumluft** beatmen; FiO₂ erst bei Kompressionen bzw. schlechter SpO₂ steigern.',
       'Wärmeerhalt ist beim Neugeborenen Therapie: Ziel 36,5–37,5 °C.',
-      'Eltern betreuen, frühzeitig Kriseninterventionsteam nachfordern.'
+      'Eltern betreuen, frühzeitig Kriseninterventionsteam nachfordern.',
+      'Unter 3 Jahren kein Amiodaron (Benzylalkohol) – Lidocain 1 mg/kg nach dem 3., 0,5 mg/kg nach dem 5. Schock.',
+      'PLS: Initialbeatmung ca. 1 s mit FiO₂ 1,0 – NLS: 2–3 s mit Raumluft.'
     ],
     fallen: [
       'Kind sofort 30 : 2 ohne Initialbeatmung – falsch: Ursache meist hypoxisch, 5 Beatmungen und 15 : 2.',
       'Bradykardie < 60/min beim Säugling „hat ja noch Puls“ – falsch: mit Hypoxiezeichen Thoraxkompressionen beginnen.',
       'Neugeborenes routinemäßig absaugen oder sofort 100 % O₂ – falsch: verzögert Spontanatmung bzw. Hyperoxie schadet.',
-      'SpO₂ am Fuß messen – falsch: präduktal an der rechten Hand.'
+      'SpO₂ am Fuß messen – falsch: präduktal an der rechten Hand.',
+      'Kleinkind mit VF: Amiodaron 5 mg/kg – falsch unter 3 Jahren: Lidocain 1 mg/kg.',
+      'Frühgeborenes erst gründlich abtrocknen – falsch: nass in Wärmefolie, Kopf bedecken.',
+      'Nach 2 Fehlpunktionen weiter i.v. versuchen – falsch: i.o.-Zugang (proximale Tibia).',
+      'AHA-Werte (2 J/kg, erst Kompressionen) – falsch: SAA 4 J/kg und 5 Initialbeatmungen.'
     ],
-    links: [['algo', 'pls'], ['algo', 'neugeborene'], ['algo', 'nls'], ['mega', 'kind'], ['mega', 'saeugling'], ['med', 'adre'], ['med', 'amiodaron'], ['score', 'apgar'], ['fall', 'geburt'], ['fall', 'geburt2'], ['fall', 'fieberkrampf']],
-    quellen: ['SAA/BPR 2025, PDF-S. 87–92', 'Prüfungswissen Kap. 9, PDF-S. 275–277']
+    links: [['algo', 'pls'], ['algo', 'neugeborene'], ['algo', 'nls'], ['mega', 'kind'], ['mega', 'saeugling'], ['med', 'adre'], ['med', 'amiodaron'], ['score', 'apgar'], ['fall', 'geburt'], ['fall', 'geburt2'], ['fall', 'fieberkrampf'], ['med', 'lidocain']],
+    quellen: ['SAA/BPR 2025, PDF-S. 87–92', 'Prüfungswissen Kap. 9, PDF-S. 275–277', 'Kompendium Themenbloecke A3 Reanimation Pädiatrie (NLS / PLS)']
   },
   {
     sub: 'tf5-rosc', stand: '21.11.2026',
@@ -236,6 +274,72 @@ window.ET_LERN.themen.push(
     ],
     links: [['algo', 'postrosc'], ['algo', 'als'], ['mega', 'vf'], ['med', 'sauerstoff'], ['med', 'vel'], ['med', 'glukose'], ['score', 'gcs'], ['fall', 'stemi'], ['ekg', 'stemi']],
     quellen: ['SAA/BPR 2025, PDF-S. 93–94', 'Prüfungswissen Kap. 9, PDF-S. 273–274', 'Kompendium Themenbloecke A3 Reanimation 02']
+  },
+  {
+    sub: 'tf5-bes', stand: '10.12.2026',
+    kurz: 'In besonderen Situationen reicht der Standard-ALS nicht: Beim **traumatischen Stillstand** zuerst die Ursache beheben, bei **Schwangeren** den Uterus nach links verlagern, bei **Hypothermie** Medikamente und Schocks anpassen. Ethik und Recht regeln, wann du reanimierst, wer abbricht und wann der Tod festgestellt wird.',
+    abschnitte: [
+      { t: 'Traumatischer Kreislaufstillstand (TCA)', p: [
+        'Ursachen: **Hypovolämie** (häufigste), Hypoxie, Spannungspneumothorax, Herzbeuteltamponade → leeres oder blockiertes Herz: HDM allein erzeugt keinen Auswurf („No-Flow“)',
+        'Vorrang, parallel zur HDM sobald möglich: (1) **kritische Blutung stillen** (Tourniquet, Packing, Beckenschlinge), (2) Atemweg + FiO₂ 1,0, (3) **beidseitige Thoraxentlastung**, (4) Tamponade / Thorakotomie durch NA, (5) VEL',
+        'Abgrenzung: Kollaps am Steuer mit sekundärem Unfall (ca. 2,5 % der OHCA) – oft VF / pVT, Kinematik passt nicht → **Standard-ALS**',
+        '**4-E-Regel** (ERC) für die Notfallthorakotomie: Expertise, Equipment, Environment, Elapsed time < 10 min seit TCA',
+        'Zielklinik: überregionales Traumazentrum'], q: 'Kompendium A3 Reanimation 03, PDF-S. 1–3, 8; SAA/BPR 2025, PDF-S. 32' },
+      { t: 'Schwangere ab der 20. SSW', p: [
+        'in Rückenlage drückt der Uterus die **V. cava inferior** zu → venöser Rückstrom bricht zusammen, HDM bleibt wirkungslos',
+        '**kontinuierliche manuelle Linksverlagerung des Uterus** während der gesamten CPR – die feste Unterlage für die HDM bleibt erhalten',
+        'frühe Atemwegssicherung (Aspirationsgefahr); Tubus ca. 1 mm kleiner wegen Schleimhautschwellung (NA)',
+        'Defibrillation und Medikamente wie beim Erwachsenen; keine mechanische Reanimationshilfe (Lehrbuch)',
+        'kein ROSC nach 4 min → **Notsectio** bis zur 5. Minute anstreben (Lehrbuch / ERC) → früh NA, Klinik mit Geburtshilfe und Neonatologie',
+        'bei V. a. LAE: Lyse gegen das Blutungsrisiko einer Notsectio abwägen (NA) – das Leben der Mutter hat Vorrang'], q: 'Kompendium A3 Reanimation 03, PDF-S. 1–3, 8' },
+      { t: 'Hypothermie, Ertrinken, Lawine', tab: [['Situation', 'Vorgehen'],
+        ['Lebenszeichen', 'Atmung und Puls **bis zu 60 s** prüfen (Vita minima), EKG (Osborn-Wellen); SpO₂ oft nicht messbar; KKT messen'],
+        ['Rettung', 'horizontal, Kleidung aufschneiden, Extremitäten nicht bewegen – sonst **Bergungstod** (Afterdrop: kaltes, saures Blut strömt zum Herzen, KKT −1–3 °C, VF)'],
+        ['KKT < 30 °C', '**keine Medikamente**, **max. 3 Defibrillationen**, danach Schocks pausieren bis KKT ≥ 30 °C'],
+        ['KKT 30–35 °C', 'Defibrillation regulär, Medikamente im **doppelten Intervall** (Epinephrin ca. alle 8 min)'],
+        ['KKT < 28 °C, schwierige Bergung', 'intermittierende CPR erlaubt: 5 min CPR im Wechsel mit ≤ 5 min ohne CPR'],
+        ['Transport', 'unter mechanischer CPR in ein ECLS- / ECMO-Zentrum – „niemand ist tot, bevor er nicht warm und tot ist“'],
+        ['Ertrinken', '**5 initiale Beatmungen** mit FiO₂ 1,0, dann CPR (Ursache Hypoxie)'],
+        ['Lawine (ERC)', '≤ 60 min verschüttet: rasch bergen, ALS mit 5 Beatmungen · > 60 min mit freier Atemhöhle: Hypothermie-CPR + ECLS · > 60 min, Atemwege verlegt, Asystolie: Abbruch durch NA möglich']], q: 'SAA/BPR 2025, PDF-S. 135–136; Kompendium A3 Reanimation 03, PDF-S. 3, 9' },
+      { t: 'LAE, Anaphylaxie, Asthma, Dialyse', p: [
+        '**LAE:** Lyse durch NA unter CPR → CPR danach **60–90 min** fortführen (Lehrbuch / ERC)',
+        '**Anaphylaxie:** Epinephrin 1 mg i.v. / i.o. früh (meist nicht schockbar) und VEL rasch (SAA > 12 J. 500–1.000 ml)',
+        '**Asthma unter Beatmung:** Überblähung (Auto-PEEP) blockiert den Rückstrom → PEA → Beatmungsschlauch **20–30 s diskonnektieren**, Thorax sanft ausdrücken',
+        '**Dialyse:** **kein Zugang am Shunt-Arm**; an Hyperkaliämie denken → Calcium und Natriumbicarbonat durch NA, ggf. Transport unter CPR zur Dialyse'], q: 'Kompendium A3 Reanimation 03, PDF-S. 3, 9; SAA/BPR 2025, PDF-S. 49, 71' },
+      { t: 'Verzicht, Abbruch, Todesfeststellung', p: [
+        '**Verzicht ohne Notarzt** nur bei sicheren Todeszeichen (Totenflecke, Totenstarre, Fäulnis) oder mit dem Leben unvereinbaren Verletzungen (Dekapitation, Rumpfdurchtrennung, Verkohlung, offenes SHT mit Hirnaustritt)',
+        'unsichere Zeichen (Blässe, Kälte, weite Pupillen, fehlender Puls) erlauben **nie** einen Verzicht',
+        '**Abbruch** einer begonnenen CPR entscheidet der Arzt, getragen vom Team (z. B. Asystolie > 20 min trotz ALS ohne reversible Ursache, unbeobachtet ohne Laien-CPR)',
+        'nach Abbruch **mind. 5 min beobachten** (Lazarus-Phänomen = Auto-ROSC): Asystolie im EKG, kein Puls, Apnoe, keine Herztöne, Areflexie → dann ärztliche Todesfeststellung',
+        '**keine Scheinreanimation** („Show Code“) bei sicheren Todeszeichen – Wahrhaftigkeit gegenüber Angehörigen'], q: 'Kompendium A3 Reanimation 03, PDF-S. 2–4, 10' },
+      { t: 'Ethik und Recht', p: [
+        '4 Prinzipien (Beauchamp & Childress): **Autonomie, Fürsorge, Nicht-Schaden, Gerechtigkeit**',
+        '**ETHIK-Schema** (Salomon): **E**rster Eindruck – **T**eam – **H**altung – **I**ndividualität & Wille – **K**ommunikation',
+        'Patientenverfügung ist bindend, wenn eindeutig, aktuell und auf die Situation zutreffend – im Einsatz meist nicht sofort prüfbar → **im Zweifel reanimieren**',
+        '„Wer A sagt, muss nicht B sagen“: bestätigt sich ein klarer Verzichtswille, darf die begonnene CPR beendet werden',
+        'nach Suizidversuch gleicher Anspruch auf Reanimation; Lebensrettung geht vor Spurensicherung, Auffindeort nur so weit nötig verändern',
+        'Angehörige einfühlsam begleiten, PSNV / Kriseninterventionsteam nachfordern'], q: 'Kompendium A3 Reanimation 03, PDF-S. 1–2, 4, 10' },
+      { t: 'Abweichende Angaben im Kompendium A3', tab: [['Punkt', 'SAA/BPR 2025 (gilt)', 'Kompendium / Lehrbuch'],
+        ['Epinephrin bei 30–35 °C', 'doppeltes Intervall (SAA alle 4 min → ca. 8 min)', 'alle 6–10 min'],
+        ['CPR nach Lyse', 'keine SAA-Vorgabe (Lyse durch NA)', '60–90 min (ERC)'],
+        ['Schwangere: 4-min-Regel, Tubus kleiner, keine mechanische CPR', 'keine SAA-Vorgabe', 'Lehrbuch / ERC'],
+        ['Abbruchkriterien (Asystolie > 20 min)', 'keine SAA-Vorgabe, Entscheidung des Arztes', 'Lehrbuch']], q: 'SAA/BPR 2025, PDF-S. 49, 85–86, 135–136; Kompendium A3 Reanimation 03' }
+    ],
+    merke: [
+      'TCA: „Treat first what kills first“ – Blutung, Atemweg, Thoraxentlastung vor reiner HDM.',
+      'Schwangere ab der 20. SSW: Uterus während der gesamten CPR manuell nach links verlagern.',
+      'KKT < 30 °C: keine Medikamente, max. 3 Schocks; 30–35 °C doppeltes Intervall.',
+      'Im Zweifel reanimieren – den Abbruch entscheidet der Arzt, danach 5 min beobachten.',
+      'Bei sicheren Todeszeichen keine Scheinreanimation.'
+    ],
+    fallen: [
+      'Beim TCA nur drücken – falsch: leeres oder blockiertes Herz, zuerst die Ursachen beheben.',
+      'Hypothermen Patienten aufrichten oder ausziehen – falsch: Bergungstod; horizontal retten, Kleidung aufschneiden.',
+      'Erst die Patientenverfügung in Ruhe lesen – falsch: im Zweifel sofort reanimieren, später klären.',
+      'EKG-Elektroden direkt nach dem Abbruch entfernen – falsch: 5 min Nachbeobachtung (Lazarus-Phänomen).'
+    ],
+    links: [['algo', 'als'], ['mega', 'vf'], ['med', 'adre'], ['med', 'vel'], ['fall', 'hypothermie'], ['fall', 'trauma'], ['fall', 'spannungspneu'], ['fall', 'lae'], ['fall', 'anaphylaxie']],
+    quellen: ['SAA/BPR 2025, PDF-S. 32, 49, 71, 85–86, 135–136', 'Kompendium Themenbloecke A3 Reanimation 03']
   }
 );
 
@@ -303,7 +407,35 @@ window.ET_LERN.fragen.push(
   ['tf5-rosc', 'Wie grenzt du nach ROSC eine kardiogene Hypotonie von einer Vasoplegie ab?', ['kardiogen: gestaute Halsvenen, feuchte Rasselgeräusche', 'Vasoplegie: flache Halsvenen, sepsisähnliches Bild', 'kardiogen: großzügig Volumen geben', 'Vasoplegie: Furosemid geben'], [0, 1], 'Kardiogen vorsichtig mit Volumen; Vasoplegie VEL + Noradrenalin durch NA.', 'A3'],
   ['tf5-rosc', 'Warum keine eisgekühlten Infusionen zur präklinischen Kühlung nach ROSC?', ['Risiko Volumenüberladung / Lungenödem', 'Risiko eines erneuten Kreislaufstillstands', 'kein besseres neurologisches Ergebnis', 'Kälte senkt den Blutzucker gefährlich'], [0, 1, 2], 'BPR: Temperatur messen, Fieber > 38 °C behandeln.', 'A3'],
   ['tf5-rosc', 'Welche Maßnahmen nach ROSC bleiben dem Notarzt vorbehalten?', ['endotracheale (Um-)Intubation', 'tiefe Analgosedierung / Relaxierung', 'Noradrenalin-Perfusor', '12-Kanal-EKG ableiten'], [0, 1, 2], 'Checkliste, 12-Kanal-EKG, Monitoring und VEL macht der NotSan.', 'A3'],
-  ['tf5-rosc', 'Um wie viel steigt der zerebrale O₂-Verbrauch etwa pro °C Fieber (Lehrbuch)?', ['ca. 6–8 % pro °C', 'ca. 1 % pro °C', 'ca. 25 % pro °C', 'gar nicht'], [0], 'Deshalb Fieber > 38 °C nach ROSC behandeln.', 'A3']
+  ['tf5-rosc', 'Um wie viel steigt der zerebrale O₂-Verbrauch etwa pro °C Fieber (Lehrbuch)?', ['ca. 6–8 % pro °C', 'ca. 1 % pro °C', 'ca. 25 % pro °C', 'gar nicht'], [0], 'Deshalb Fieber > 38 °C nach ROSC behandeln.', 'A3'],
+  // ---------- Ergänzung 10.12.2026 aus Kompendium A3 (Reanimation 03 + Pädiatrie) ----------
+  ['tf5-bes', 'Warum wirkt die Herzdruckmassage beim traumatischen Kreislaufstillstand oft nicht?', ['leeres Gefäßbett bei Hypovolämie', 'Spannungspneumothorax oder Tamponade blockieren den Rückstrom', 'HDM kann eine Tamponade noch verschlimmern', 'Traumapatienten haben immer Kammerflimmern'], [0, 1, 2], '„You can’t pump an empty heart“ – zuerst Ursachen behandeln.', 'A3'],
+  ['tf5-bes', 'Welche Maßnahmen haben beim traumatischen Kreislaufstillstand Vorrang vor reiner HDM?', ['kritische Blutung stillen', 'Atemweg sichern, FiO₂ 1,0', 'beidseitige Thoraxentlastung', 'Amiodaron 300 mg'], [0, 1, 2], 'Danach Tamponade / Thorakotomie durch NA und VEL; HDM parallel, sobald möglich.', 'A3'],
+  ['tf5-bes', 'Welche Kriterien nennt die 4-E-Regel für eine Notfallthorakotomie?', ['Expertise', 'Equipment', 'Environment und Elapsed time < 10 min', 'Einwilligung der Angehörigen'], [0, 1, 2], 'Nur wenn alle vier Kriterien erfüllt sind (ERC).', 'A3'],
+  ['tf5-bes', 'Warum ist die Standard-CPR bei Schwangeren ab der 20. SSW in flacher Rückenlage wirkungslos?', ['der Uterus drückt die V. cava inferior zu', 'der venöse Rückstrom bricht zusammen', 'Thoraxkompressionen sind in der Schwangerschaft verboten', 'das Herz liegt in der Schwangerschaft rechts'], [0, 1], 'Deshalb Uterus während der gesamten CPR manuell nach links verlagern.', 'A3'],
+  ['tf5-bes', 'Was beschreibt der Bergungstod (Afterdrop)?', ['kaltes, saures Blut aus der Peripherie strömt zum Herzen', 'die KKT fällt um 1–3 °C weiter', 'Kammerflimmern kann ausgelöst werden', 'er tritt nur bei Wiedererwärmung über 37 °C auf'], [0, 1, 2], 'Prävention: horizontal retten, Kleidung aufschneiden, Extremitäten nicht bewegen.', 'A3'],
+  ['tf5-bes', 'Wie lange prüfst du bei tiefer Hypothermie Atmung und Puls?', ['bis zu 60 Sekunden', 'höchstens 10 Sekunden', '5 Minuten', 'gar nicht, sofort CPR'], [0], 'Vita minima nicht übersehen – EKG und ggf. Ultraschall nutzen.', 'SAA/BPR 2025, PDF-S. 135–136'],
+  ['tf5-bes', 'KKT 27,6 °C, Kammerflimmern nach 3 erfolglosen Schocks. Was gilt?', ['weitere Schocks pausieren bis KKT ≥ 30 °C', 'kein Epinephrin und kein Amiodaron', 'CPR fortführen, Transport in ein ECLS-Zentrum', 'weiter alle 2 min schocken'], [0, 1, 2], 'Unter 30 °C kumulieren Medikamente und wirken kaum.', 'SAA/BPR 2025, PDF-S. 136'],
+  ['tf5-bes', 'Wann erlaubt der BPR Hypothermie eine intermittierende CPR?', ['KKT < 28 °C bei schwieriger Bergung', '5 min CPR im Wechsel mit höchstens 5 min ohne CPR', 'bei jeder KKT unter 35 °C', 'nur bei Kindern'], [0, 1], 'Sonst durchgehende CPR.', 'SAA/BPR 2025, PDF-S. 136'],
+  ['tf5-bes', 'Beatmeter Asthmatiker wird pulslos (PEA), der Thorax ist stark überbläht. Was tust du?', ['Beatmungsschlauch 20–30 s diskonnektieren', 'Thorax sanft manuell ausdrücken', 'Atemfrequenz auf 30/min erhöhen', 'PEEP auf 15 mbar erhöhen'], [0, 1], 'Auto-PEEP blockiert den venösen Rückstrom.', 'A3'],
+  ['tf5-bes', 'Dialysepatient im Kreislaufstillstand. Was ist richtig?', ['kein Zugang am Shunt-Arm', 'an Hyperkaliämie denken', 'Calcium und Natriumbicarbonat durch den NA', 'Zugang bevorzugt am Shunt, weil gut gefüllt'], [0, 1, 2], 'Ggf. Transport unter CPR zur Akutdialyse.', 'A3'],
+  ['tf5-bes', 'Welche Zeichen erlauben keinen Reanimationsverzicht?', ['Blässe und Kälte', 'weite, lichtstarre Pupillen', 'fehlender Puls', 'Totenstarre'], [0, 1, 2], 'Nur sichere Todeszeichen oder mit dem Leben unvereinbare Verletzungen.', 'A3'],
+  ['tf5-bes', 'Was gilt nach dem ärztlichen Abbruch einer Reanimation?', ['mind. 5 min weiter beobachten (Lazarus-Phänomen)', 'EKG-Nulllinie dokumentieren', 'erst danach Todesfeststellung durch den Arzt', 'Elektroden sofort entfernen'], [0, 1, 2], 'Lazarus-Phänomen = spontane Rückkehr des Kreislaufs nach Abbruch.', 'A3'],
+  ['tf5-bes', 'Angehöriger zeigt ein unscharfes Handyfoto einer alten Patientenverfügung und fordert den Abbruch. Was ist richtig?', ['weiter reanimieren – die Verfügung ist nicht sicher prüfbar', 'den Angehörigen empathisch betreuen', 'Klärung im Team und mit dem Notarzt', 'sofort abbrechen, weil eine Verfügung existiert'], [0, 1, 2], 'Im Zweifel für das Leben; bestätigt sich der Wille, darf später beendet werden.', 'A3'],
+  ['tf5-bes', 'Welche vier medizinethischen Prinzipien nennen Beauchamp & Childress?', ['Autonomie und Fürsorge', 'Nicht-Schaden', 'Gerechtigkeit', 'Wirtschaftlichkeit'], [0, 1, 2], 'Dazu kommt im Rettungsdienst die Wahrhaftigkeit (kein „Show Code“).', 'A3'],
+  ['tf5-bes', 'Was bedeutet „Wer A sagt, muss nicht B sagen“ bei der Reanimation?', ['eine begonnene CPR darf beendet werden, wenn sich ein klarer Verzichtswille bestätigt', 'im Zweifel wird trotzdem erst reanimiert', 'eine begonnene CPR muss bis zur Klinik laufen', 'Patientenverfügungen gelten im Rettungsdienst nie'], [0, 1], 'Erst handeln, dann den Willen in Ruhe klären.', 'A3'],
+  ['tf5-bes', 'Was gilt für die Reanimation nach einem Suizidversuch?', ['gleicher Anspruch auf Reanimation wie nach einem Unfall', 'Lebensrettung geht vor Spurensicherung', 'Auffindeort nur so weit wie nötig verändern', 'keine Reanimation, weil der Wille klar ist'], [0, 1, 2], 'Ein Suizidversuch ist keine Patientenverfügung.', 'A3'],
+  ['tf5-pls', 'Warum ist der Kreislaufstillstand beim Kind meist hypoxisch bedingt?', ['geringe funktionelle Residualkapazität', 'doppelt so hoher O₂-Bedarf wie beim Erwachsenen', 'das HZV hängt stark von der Herzfrequenz ab', 'Kinder haben häufig eine KHK'], [0, 1, 2], 'Hypoxie → Bradykardie → PEA / Asystolie; VF nur < 10–15 %.', 'A3'],
+  ['tf5-pls', 'Warum beatmest du reife Neugeborene zuerst mit Raumluft?', ['100 % O₂ fördert Sauerstoffradikale', 'Hyperoxie verzögert die Spontanatmung', 'Hyperoxie erhöht die Mortalität', 'Raumluft hält den Ductus arteriosus offen'], [0, 1, 2], 'FiO₂ erst nach der präduktalen SpO₂-Kurve oder bei Thoraxkompressionen steigern.', 'SAA/BPR 2025, PDF-S. 92'],
+  ['tf5-pls', '2-jähriges Kind (12 kg), Kammerflimmern nach dem 3. Schock. Welches Antiarrhythmikum gibst du nach SAA?', ['Lidocain 12 mg', 'Amiodaron 60 mg', 'Amiodaron 300 mg', 'keines, nur Epinephrin'], [0], 'Amiodaron hat die Altersgrenze < 3 Jahre (Benzylalkohol). Nach dem 5. Schock Lidocain 0,5 mg/kg = 6 mg.', 'SAA/BPR 2025, PDF-S. 44, 59'],
+  ['tf5-pls', 'Epinephrin 1 mg auf 10 ml verdünnt: Wie viel ml bekommt ein 12-kg-Kind in der Reanimation?', ['1,2 ml (0,12 mg)', '0,12 ml', '12 ml', '0,6 ml'], [0], '0,01 mg/kg = 0,1 ml/kg der 0,1-mg/ml-Lösung.', 'SAA/BPR 2025, PDF-S. 49'],
+  ['tf5-pls', 'Wie unterscheidet sich die Initialbeatmung im PLS von der im NLS?', ['PLS: Inspirationszeit ca. 1 s', 'PLS: FiO₂ 1,0', 'NLS: 2–3 s mit Raumluft', 'PLS: 2–3 s mit Raumluft'], [0, 1, 2], 'Beide Algorithmen starten mit 5 Beatmungen.', 'SAA/BPR 2025, PDF-S. 87–88, 92'],
+  ['tf5-pls', 'Welches Atemzugvolumen nennt der BPR PLS für die Beutel-Masken-Beatmung?', ['6–8 ml/kg ideales KG', '10–15 ml/kg', '3–4 ml/kg', '20 ml/kg'], [0], 'Zu hohe Volumina und Hyperventilation vermeiden.', 'SAA/BPR 2025, PDF-S. 88'],
+  ['tf5-pls', 'Frühgeborenes (34. SSW) nach Geburt im RTW. Was ist richtig?', ['nicht abtrocknen, direkt in Wärmefolie', 'Kopf bedecken', 'RTW über 25 °C heizen', 'zuerst gründlich abtrocknen'], [0, 1, 2], 'Ziel-KKT 36,5–37,5 °C rektal.', 'SAA/BPR 2025, PDF-S. 89–90'],
+  ['tf5-pls', 'Säugling mit unklarem Kreislaufstillstand und Hämatomen an beiden Oberarmen. Was ist richtig?', ['an Kindesmisshandlung denken', 'Befunde dokumentieren und vertraulich an den Klinikarzt geben', 'die Reanimation trotzdem voll durchführen', 'die Eltern sofort mit dem Verdacht konfrontieren'], [0, 1, 2], 'Lebensrettung zuerst, Verdacht sachlich weitergeben.', 'A3'],
+  ['tf5-pls', 'V. a. plötzlichen Kindstod mit Totenstarre und Totenflecken. Was tust du?', ['keine Reanimation beginnen', 'Auffindesituation unverändert lassen und dokumentieren', 'Notarzt, Polizei und PSNV / KIT', 'zum Schein reanimieren, um die Eltern zu schonen'], [0, 1, 2], 'Ohne sichere Todeszeichen dagegen sofort reanimieren.', 'A3'],
+  ['tf5-pls', 'Wer entscheidet über den Abbruch einer Kinderreanimation?', ['ausschließlich der Arzt', 'der Notfallsanitäter nach 20 min', 'die Eltern', 'die Leitstelle'], [0], 'NotSan brechen eine begonnene Kinderreanimation nie eigenmächtig ab.', 'A3'],
+  ['tf5-pls', 'Kleinkind, 11 kg, Asystolie nach 3 Tagen Brechdurchfall. Was ist richtig nach SAA?', ['Epinephrin 0,11 mg so früh wie möglich nach Zugang', 'VEL 110 ml (10 ml/kg), Wiederholung möglich', 'Blutzucker messen', 'Amiodaron 55 mg'], [0, 1, 2], 'Amiodaron nur bei refraktärem VF / pVT und erst ab 3 Jahren.', 'SAA/BPR 2025, PDF-S. 49, 71, 88']
 );
 
 window.ET_LERN.karten.push(
@@ -360,5 +492,32 @@ window.ET_LERN.karten.push(
   ['tf5-rosc', 'Warum präklinisch keine eisgekühlten Infusionen nach ROSC?', ['Volumenüberladung / Lungenödem', 'Re-Arrest, Gerinnungsstörung', 'kein besseres neurologisches Ergebnis', 'stattdessen: Temperatur messen, Fieber > 38 °C behandeln'], 'A3'],
   ['tf5-rosc', 'Fall Fitnessstudio nach ROSC (80 kg): SpO₂ 99 % unter FiO₂ 1,0 – Beatmung?', ['FiO₂ senken → SpO₂ 94–98 %', 'AZV 480 ml (6 ml/kg), PEEP 5, AF 12', 'nach etCO₂ 35–45 mmHg titrieren'], 'SAA/BPR 2025, PDF-S. 94'],
   ['tf5-rosc', 'Fall Fitnessstudio nach ROSC: RR 88/52, BZ 148, KKT 36,1 °C, ST-Hebung V2–V5 – was tust du?', ['RRsys unter 100 → flach lassen', 'VEL 250–500 ml vorsichtig, Noradrenalin durch NA', 'BZ und Temperatur im Zielbereich', 'Vorderwand-STEMI → CAC mit 24/7-HKL, EKG übertragen'], 'SAA/BPR 2025, PDF-S. 93–94'],
-  ['tf5-rosc', 'Fall Fitnessstudio nach ROSC: Patient presst gegen den Larynxtubus – Taktik?', ['Stay and Stabilize statt sofort losfahren', 'NA: Analgosedierung, ggf. Relaxierung, Umintubation', 'Noradrenalin bis RRsys > 100, dann 30° Oberkörper hoch', 'erst dann Transport'], 'A3']
+  ['tf5-rosc', 'Fall Fitnessstudio nach ROSC: Patient presst gegen den Larynxtubus – Taktik?', ['Stay and Stabilize statt sofort losfahren', 'NA: Analgosedierung, ggf. Relaxierung, Umintubation', 'Noradrenalin bis RRsys > 100, dann 30° Oberkörper hoch', 'erst dann Transport'], 'A3'],
+  // ---------- Ergänzung 10.12.2026 aus Kompendium A3 (Reanimation 03 + Pädiatrie) ----------
+  ['tf5-bes', 'TCA: Warum wirkt HDM allein nicht, was hat Vorrang?', ['leeres oder blockiertes Herz (Hypovolämie, Spannungspneu, Tamponade)', '1. Blutung stillen, 2. Atemweg + O₂, 3. beidseits entlasten', '4. Tamponade / Thorakotomie (NA), 5. VEL', 'HDM parallel, sobald möglich'], 'A3'],
+  ['tf5-bes', '4-E-Regel für die Notfallthorakotomie?', ['Expertise', 'Equipment', 'Environment', 'Elapsed time < 10 min seit TCA'], 'A3'],
+  ['tf5-bes', 'Schwangere ab 20. SSW im Stillstand: Mechanismus und Modifikationen?', ['V. cava wird komprimiert → kein Rückstrom', 'Uterus dauerhaft manuell nach links', 'früh Atemweg, Tubus ca. 1 mm kleiner (NA)', 'kein ROSC nach 4 min → Notsectio bis 5. min (Lehrbuch)'], 'A3'],
+  ['tf5-bes', 'Bergungstod (Afterdrop): Mechanismus und Prävention?', ['kaltes, saures Blut aus den Extremitäten strömt zum Herzen', 'KKT −1–3 °C, VF / Asystolie', 'horizontal retten, nicht aufrichten', 'Kleidung aufschneiden, Extremitäten nicht bewegen'], 'A3'],
+  ['tf5-bes', 'Hypothermie-Grenzen für die CPR nach BPR?', ['Lebenszeichen bis 60 s prüfen', '< 30 °C: keine Medikamente, max. 3 Schocks', '30–35 °C: doppeltes Intervall (ca. 8 min)', '< 28 °C: 5 min CPR / ≤ 5 min Pause erlaubt'], 'SAA/BPR 2025, PDF-S. 135–136'],
+  ['tf5-bes', 'Ertrinken und Lawine – Besonderheiten der Reanimation?', ['Ertrinken: 5 Initialbeatmungen, FiO₂ 1,0', 'Lawine ≤ 60 min: rasch bergen, ALS', '> 60 min + Atemhöhle: Hypothermie-CPR, ECLS', '> 60 min, Atemweg verlegt, Asystolie: Abbruch durch NA möglich'], 'A3'],
+  ['tf5-bes', 'Dialyse, Asthma, Anaphylaxie unter CPR – Besonderheiten?', ['Dialyse: kein Shunt-Arm, Calcium + Bicarbonat (NA)', 'Asthma: Schlauch 20–30 s diskonnektieren, Thorax ausdrücken', 'Anaphylaxie: früh Epinephrin 1 mg, rasch VEL', 'LAE-Lyse: CPR 60–90 min weiter'], 'A3'],
+  ['tf5-bes', 'Patientenverfügung im Einsatz – wie handelst du?', ['bindend, wenn eindeutig, aktuell und zutreffend', 'meist nicht sofort prüfbar → im Zweifel reanimieren', '„Wer A sagt, muss nicht B sagen“', 'Suizid: gleicher Anspruch auf Reanimation'], 'A3'],
+  ['tf5-bes', 'Reanimationsverzicht vs. Reanimationsabbruch?', ['Verzicht (NotSan): nur sichere Todeszeichen / unvereinbare Verletzungen', 'unsichere Zeichen reichen nie', 'Abbruch: Arzt im Team (z. B. Asystolie > 20 min ohne Ursache)', 'keine Scheinreanimation'], 'A3'],
+  ['tf5-bes', 'Todesfeststellung nach Reanimationsabbruch?', ['mind. 5 min beobachten (Lazarus-Phänomen)', 'Asystolie, kein Puls, Apnoe, keine Herztöne, Areflexie', 'dann ärztliche Todesfeststellung', 'Angehörige begleiten, PSNV / KIT'], 'A3'],
+  ['tf5-bes', 'Ethik: 4 Prinzipien und ETHIK-Schema?', ['Autonomie, Fürsorge, Nicht-Schaden, Gerechtigkeit', 'E Erster Eindruck, T Team, H Haltung', 'I Individualität & Wille, K Kommunikation'], 'A3'],
+  ['tf5-bes', 'Fall Bach: 54 J. nach Sturz in eiskaltes Wasser leblos am vereisten Ufer – erste Schritte?', ['Eigenschutz (Rutschgefahr), isolierte Unterlage', 'Atmung + Puls bis 60 s prüfen, EKG', 'horizontal lagern, Kleidung aufschneiden', 'untergetaucht → 5 Initialbeatmungen, dann CPR'], 'A3'],
+  ['tf5-bes', 'Fall Bach: VF mit Osborn-Wellen, KKT 27,6 °C, 3 Schocks erfolglos – wie weiter?', ['Hypothermie Stadium IV + Ertrinkungskomponente', 'keine Medikamente unter 30 °C', 'Schocks pausieren bis ≥ 30 °C', 'SpO₂ unbrauchbar, etCO₂ > 15 mmHg anstreben'], 'SAA/BPR 2025, PDF-S. 136'],
+  ['tf5-bes', 'Fall Bach: Angehöriger zeigt ein Handyfoto einer Verfügung von 2014 und fordert den Abbruch – Entscheidung?', ['weiter reanimieren: nicht sicher prüfbar, im Zweifel für das Leben', 'ETHIK-Schema: im Team / mit NA klären, Angehörigen betreuen', '„niemand ist tot, bevor er warm und tot ist“'], 'A3'],
+  ['tf5-bes', 'Fall Bach: KKT steigt auf 30,5 °C, VF persistiert – was ändert sich, wohin?', ['Defibrillation wieder alle 2 min', 'Epinephrin im doppelten Intervall (ca. 8 min), Amiodaron bei refraktärem VF', 'Transport unter mechanischer CPR', 'ECLS- / ECMO-Zentrum, voranmelden'], 'SAA/BPR 2025, PDF-S. 136'],
+  ['tf5-pls', 'Pathophysiologie des Kreislaufstillstands bei Kind und Neugeborenem?', ['> 80–90 % respiratorisch / asphyktisch, VF < 10–15 %', 'geringe FRC, doppelter O₂-Bedarf, HZV frequenzabhängig', 'Hypoxie → Bradykardie → PEA / Asystolie', 'Neugeborenes: Belüftung senkt den Lungengefäßwiderstand, schließt Shunts'], 'A3'],
+  ['tf5-pls', 'APGAR: Zeitpunkte, Kriterien, Wertung?', ['nach 1, 5 und 10 min', 'Atmung, Puls, Grundtonus, Aussehen, Reflexe (je 0–2)', '7–10 normal, 4–6 mäßige, 0–3 schwere Depression', 'nicht bei Frühgeborenen (Kompendium)'], 'SAA/BPR 2025, PDF-S. 89'],
+  ['tf5-pls', 'NLS vs. PLS: Initialbeatmung, Verhältnis, Defibrillation?', ['NLS: 5 × 2–3 s, ca. 30 cmH₂O, Raumluft; 3 : 1, 120 Aktionen/min', 'PLS: 5 × ca. 1 s, FiO₂ 1,0; 15 : 2, 100–120/min', 'PLS: 4 J/kg ab dem 1. Schock, > 6 Schocks bis 8 J/kg', 'Epinephrin alle 4 min'], 'SAA/BPR 2025, PDF-S. 87–88, 92'],
+  ['tf5-pls', 'SAA vs. AHA / ältere Lehrbücher bei der Kinderreanimation?', ['5 Initialbeatmungen statt C-A-B', '4 J/kg statt 2 J/kg beim 1. Schock', 'Epinephrin alle 4 statt 3–5 min'], 'A3'],
+  ['tf5-pls', 'Kind unter 3 Jahren mit refraktärem VF – welches Antiarrhythmikum?', ['kein Amiodaron (Benzylalkohol)', 'Lidocain 1 mg/kg nach dem 3. Schock', 'Lidocain 0,5 mg/kg nach dem 5. Schock', 'Lidocain hat keine Altersgrenze'], 'SAA/BPR 2025, PDF-S. 44, 59'],
+  ['tf5-pls', 'Frühgeborenes vs. reifes Neugeborenes – Erstversorgung?', ['reif: abtrocknen (Käseschmiere belassen)', 'früh: nicht abtrocknen, Wärmefolie, Kopf bedecken', 'RTW 25 °C (Frühgeborenes > 25 °C), Ziel 36,5–37,5 °C', 'stabile Kinder: bis 60 s warten, dann abnabeln'], 'SAA/BPR 2025, PDF-S. 89–90'],
+  ['tf5-pls', 'Abbruch, SIDS, Misshandlungsverdacht – was gilt?', ['Abbruch / Unterlassen nur durch den Arzt', 'SIDS ohne sichere Todeszeichen → reanimieren', 'mit sicheren Zeichen: nichts verändern, NA, Polizei, PSNV', 'Hämatome: dokumentieren, an Klinikarzt'], 'A3'],
+  ['tf5-pls', 'Fall Kleinkind (18 Mon., 11 kg) leblos nach 3 Tagen Brechdurchfall – Ursache und Start?', ['PBD: alle drei Seiten abnorm → Stillstand', 'Hypovolämie durch Exsikkose (Hypoglykämie bedenken)', 'leichte Reklination, 5 Beatmungen à 1 s, FiO₂ 1,0, AZV 6–8 ml/kg', '15 : 2, 1 Handballen, 1/3 Thoraxtiefe'], 'A3'],
+  ['tf5-pls', 'Fall Kleinkind: 2 i.v.-Versuche in 4 min erfolglos, Asystolie – Zugang und Medikamente?', ['i.o. proximale Tibia', 'Epinephrin 0,11 mg (1,1 ml der 0,1-mg/ml-Lösung), alle 4 min', 'VEL 110 ml (10 ml/kg), Wdh. möglich', 'nachspülen, BZ messen'], 'SAA/BPR 2025, PDF-S. 22, 49, 71'],
+  ['tf5-pls', 'Fall Kleinkind: Umschlag in Kammerflimmern – Energie, Pads, Medikamente?', ['4 J/kg = 44 J (nächste Gerätestufe)', 'Kinder-Pads anterior-posterior', 'nach dem 3. Schock Lidocain 11 mg (kein Amiodaron < 3 J.)', 'nach dem 5. Schock Lidocain 5,5 mg'], 'SAA/BPR 2025, PDF-S. 33, 59, 88'],
+  ['tf5-pls', 'Fall Kleinkind nach ROSC (etCO₂ 38, RRsys 85, SpO₂ 97 %) – was jetzt?', ['FiO₂ senken → SpO₂ 94–98 %, etCO₂ 35–45', 'RR alle 1–3 min, bei Abfall VEL-Bolus', 'BZ, Temperatur, 12-Kanal-EKG', 'Kinderklinik mit PICU, Gewicht zuerst übergeben'], 'SAA/BPR 2025, PDF-S. 93–94']
 );
