@@ -472,7 +472,7 @@ window.ET_SCORES = [
         ['O₂ „Stroke / ROSC 94–98 %“ als Regel für alle', 'allgemein 92–96 %; 94–98 % nur in den BPR Schlaganfall / Post-ROSC'],
         ['„NA bei GCS ≤ 8“, „Intubation ab GCS ≤ 8“', 'GCS ≤ 8 steht in der Scores-Übersicht / S3-Leitlinie; der BPR beschreibt Schutzreflexe, keine GCS-Zahl'],
         ['SHT: RRsyst ≥ 90–100 / MAP ≥ 80–90, kurze Hyperventilation etCO₂ 30–35 mmHg', 'S3-Leitlinie / Lehrbuch; der BPR fordert Normoventilation und nennt keine Zahl'],
-        ['Naloxon: 0,4 mg auf 4 ml verdünnen, „mindestens 6 h Klinik“', 'SAA: 0,1 mg fraktioniert alle 2 min, fortgesetzte Überwachung; Verdünnung / 6 h = Lehrbuch'],
+        ['Naloxon: 0,4 mg auf 4 ml verdünnen, „mindestens 6 h Klinik“', 'SAA-Notfallkarte: 0,4 mg + 3 ml NaCl = 0,1 mg/ml, 0,1 mg alle 2 min, fortgesetzte Überwachung zwingend; nur „mind. 6 h“ = Lehrbuch'],
         ['CPAP / NIV: Abbruch bei „RR < 90 mmHg“', 'Abbruch bei zunehmender Kreislaufdepression / Bewusstseinstrübung (keine Zahl)']
       ] }
     ],
