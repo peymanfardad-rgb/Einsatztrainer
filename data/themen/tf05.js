@@ -1,6 +1,12 @@
 /* Themenfeld 5: Reanimation & Postreanimationsbehandlung – ausgearbeitet am 21.11.2026 (Lernseiten, Quizfragen, Karteikarten)
  * Aufbau siehe .claude/skills/themenfeld/SKILL.md. Bei Abweichungen gilt die SAA/BPR 2025.
- * Hauptquellen: SAA/BPR 2025 PDF-S. 33, 85–94; Prüfungswissen Kap. 9, PDF-S. 272–279. */
+ * Hauptquellen: SAA/BPR 2025 PDF-S. 33, 85–94; Prüfungswissen Kap. 9, PDF-S. 272–279.
+ * Ergänzt am 10.12.2026 (Fahrplan 35.5 Teil 1) aus Sources/Themenbloecke A3_Reanimation_01_CPR_Grundlagen_4H_HITS_etCO2 und
+ * A3_Reanimation_02_ALS_Medikamente_Post-ROSC (Hauptteil + Fragen & Antworten), geprüft gegen SAA/BPR 2025.
+ * Abweichungen im Kompendium (App lehrt SAA): VEL Kind 20 bzw. 10–20 ml/kg (SAA ≤ 12 J. 10 ml/kg); Hypothermie 30–35 °C
+ * „Epinephrin alle 6–10 statt 3–5 min“ (BPR: doppeltes Intervall, SAA alle 4 min → ca. 8 min); „mind. 20 ml nachspülen“
+ * (SAA: mit VEL nachspülen, ohne Menge); MAP ≥ 65–70 mmHg nach ROSC (BPR nur RRsys > 100); CPR 60–90 min nach Lyse (Lehrbuch/ERC). */
+window.ET_LERN.quellen.A3 = 'Kompendium Themenbloecke A3 Reanimation (Sources/Themenbloecke)';
 window.ET_LERN.themen.push(
   {
     sub: 'tf5-als', stand: '21.11.2026',
@@ -47,23 +53,73 @@ window.ET_LERN.themen.push(
         '**Trauma:** Ursachen sofort behandeln – Blutung stoppen, Volumen, Atemweg, bilaterale Entlastungspunktion bei Spannungspneu',
         '**Schwangere:** Uterus nach links verlagern / Linksseitenlage, frühe Intubation, frühzeitige Notsectio in geeigneter Klinik',
         '**Ertrinken:** 5 initiale Beatmungen, frühe Intubation, an HWS denken',
-        '**Abbruch / Unterlassen:** Entscheidung des Arztes; Aspekte z.B. > 20 min Asystolie trotz suffizienter Maßnahmen, keine reversible Ursache, Patientenverfügung, sichere Todeszeichen'], q: 'SAA/BPR 2025, PDF-S. 86; Prüfungswissen Kap. 9, PDF-S. 274–278' }
+        '**Abbruch / Unterlassen:** Entscheidung des Arztes; Aspekte z.B. > 20 min Asystolie trotz suffizienter Maßnahmen, keine reversible Ursache, Patientenverfügung, sichere Todeszeichen'], q: 'SAA/BPR 2025, PDF-S. 86; Prüfungswissen Kap. 9, PDF-S. 274–278' },
+      { t: 'Pathophysiologie: Ischämie, 3-Phasen-Modell, Perfusionsdruck', p: [
+        'Hirndurchblutung stoppt nach **4–10 s**; irreversible ZNS-Schäden ab **3–5 min**; ohne CPR sinkt die Überlebenschance um **ca. 10 % pro Minute**',
+        'Ischämie: anaerobe Glykolyse (**2 statt 36 ATP**) → ATP nach 2–4 min erschöpft → Na⁺/K⁺-ATPase fällt aus (Zellödem), **Calcium Overload** → Zelltod; nach ROSC Reperfusionsschaden (Sauerstoffradikale, No-Reflow)',
+        '**3-Phasen-Modell:** elektrisch (0–4 min, Defibrillation am erfolgreichsten) · zirkulatorisch (4–10 min, HDM baut zuerst Perfusion auf) · metabolisch (> 10 min, Übergang in PEA / Asystolie)',
+        '**Koronarer Perfusionsdruck (CPP)** = diastolischer Aortendruck − diastolischer Druck im rechten Vorhof; das Myokard wird nur in der **Entlastungsphase** durchblutet; für ROSC nötig: **≥ 15–20 mmHg**',
+        'jede Pause lässt den CPP in **1–2 s** auf null fallen, der Wiederaufbau braucht **10–15 Kompressionen** → Hands-off < 10 s, Defi unter laufender HDM vorladen',
+        '**Hyperventilation** erhöht den intrathorakalen Druck → venöser Rückstrom und CPP sinken; mit EGA deshalb genau 10 Beatmungen/min'], q: 'Kompendium A3 Reanimation 01, PDF-S. 1–2, 9' },
+      { t: '4 Hs und HITS: Hinweise und Kausaltherapie', tab: [['Ursache', 'typische Hinweise', 'präklinische Therapie'],
+        ['Hypoxie', 'Atemwegsverlegung, Aspiration, Ertrinken, schweres Asthma', 'Atemweg (Absaugen, EGA), FiO₂ 1,0, suffiziente Beatmung'],
+        ['Hypovolämie', 'Trauma, GI-Blutung, BAA-Ruptur, Anaphylaxie', 'Blutstillung, VEL-Bolus i.v. / i.o. (SAA: > 12 J. 500–1.000 ml, ≤ 12 J. 10 ml/kgKG)'],
+        ['Hypo-/Hyperkaliämie, metabolisch', 'Dialyse / Shunt, Nierenversagen, spitze T-Wellen, breiter QRS; Hypoglykämie', 'BZ messen und korrigieren; Calcium und Natriumbicarbonat durch den NA'],
+        ['Hypothermie', 'KKT < 35 °C, Lawine, Ertrinken, Osborn-Wellen', 'KKT messen, Puls bis 60 s tasten; < 30 °C keine Medikamente, max. 3 Schocks; 30–35 °C doppeltes Intervall (BPR Hypothermie)'],
+        ['Herzbeuteltamponade', 'Thoraxtrauma, Aortendissektion Typ A, Halsvenenstau', 'Perikardpunktion durch NA, Zentrum'],
+        ['Intoxikation', 'Opioide, Betablocker, Trizyklika, Lokalanästhetika, CO', 'Antidote (z. B. Naloxon), FiO₂ 1,0'],
+        ['Thromboembolie', 'LAE: Dyspnoe, OP / Immobilisation, PEA, niedriges etCO₂ · STEMI', 'LAE: Lyse durch NA, danach CPR 60–90 min fortführen (Lehrbuch / ERC) · ACS: PCI'],
+        ['Spannungspneumothorax', 'Trauma, Beatmung; einseitig kein Atemgeräusch, hypersonor, hoher Beatmungsdruck', 'Entlastungspunktion 2. ICR Medioclavicularlinie oder 4. ICR vordere Axillarlinie, Kanüle > 8 cm']], q: 'Kompendium A3 Reanimation 01, PDF-S. 2; SAA/BPR 2025, PDF-S. 32, 71, 136' },
+      { t: 'Stillstandsrhythmen und Fallstricke', p: [
+        '**schockbar:** Kammerflimmern (chaotisch, keine P / QRS / T) und pulslose VT (regelmäßig breit) → Defibrillation, sofort 2 min CPR ohne Pulskontrolle',
+        '**nicht schockbar:** Asystolie (Nulllinie) und PEA (geordnete Komplexe ohne Puls) → Defi entladen, CPR, Epinephrin so früh wie möglich, 4 Hs / HITS',
+        '**unklare Nulllinie:** Elektroden / Kabel prüfen, Ableitung wechseln, Amplitude erhöhen – **nie blind schocken**; bleibt es unklar → wie **Asystolie** behandeln',
+        '**VT mit Puls:** keine asynchrone Defibrillation (R-auf-T → VF), sondern BPR instabile Tachykardie (synchronisierte Kardioversion)',
+        '**Pseudo-PEA:** im Ultraschall (NA) noch Restkontraktion, z. B. bei Hypovolämie oder Tamponade → Ursachen konsequent behandeln',
+        '**konvulsive Synkope:** kurzes Zucken zu Beginn eines Stillstands ist möglich → danach sofort Atmung prüfen, ggf. CPR'], q: 'Kompendium A3 Reanimation 01, PDF-S. 2–3' },
+      { t: 'Kapnographie unter CPR: 4 Funktionen', p: [
+        '1. **Atemwegslage:** rechteckiges Signal bestätigt EGA / Tubus und überwacht ihn dauerhaft',
+        '2. **HDM-Qualität:** etCO₂ folgt dem Herzzeitvolumen; Ziel **> 15 mmHg** (Lehrbuch teils > 10 mmHg) – bei Abfall Kompression verbessern, Helfer wechseln',
+        '3. **ROSC-Hinweis:** plötzlicher Sprung (z. B. auf 30–40 mmHg) → Zyklus zu Ende drücken, dann Rhythmus- und Pulskontrolle (< 10 s)',
+        '4. **Prognose:** < 10 mmHg nach 20 min hochwertiger CPR spricht für ein schlechtes Outcome – allein aber kein Abbruchkriterium (ERC 2025)',
+        'abrupter Abfall auf **0–4 mmHg** → Atemweg prüfen nach **DOPES** (Dislokation, Obstruktion, Pneumothorax, Equipment, Stomach) – Lehrbuch'], q: 'Kompendium A3 Reanimation 01, PDF-S. 3, 10; SAA/BPR 2025, PDF-S. 86' },
+      { t: 'Taktik und Recht beim Kreislaufstillstand', p: [
+        'jeder Kreislaufstillstand ist eine **Notarztindikation**; bis zum Eintreffen führt der NotSan den BPR ALS und die freigegebenen SAA durch (Defibrillation, EGA, i.v. / i.o., Epinephrin, Amiodaron / Lidocain, VEL, Thoraxentlastung)',
+        'Grundlage: SAA des ÄLRD (**§ 4 Abs. 2 Nr. 2c NotSanG**); fehlt eine Freigabe, greift **§ 2a NotSanG** (erlernt und sicher beherrscht, Lebensgefahr / wesentliche Folgeschäden, kein Arzt rechtzeitig verfügbar)',
+        'Fremdanamnese parallel zur CPR: Thoraxschmerz → ACS, Dyspnoe nach OP / Immobilisation → LAE, Dialyse → Hyperkaliämie, leere Blister → Intoxikation, Patientenverfügung?',
+        '**Stay and Play** bis zum stabilen ROSC – manuelle CPR im fahrenden RTW ist schlecht',
+        'Transport unter CPR (möglichst mit mechanischer Reanimationshilfe) nur in Sonderfällen: therapierefraktäres VF zur PCI, schwere Hypothermie zur ECLS, laufende CPR nach Lyse',
+        'Medikamente als Bolus unter laufender Infusion geben und **mit VEL nachspülen** (SAA Amiodaron; Kompendium: mind. 20 ml)'], q: 'Kompendium A3 Reanimation 01, PDF-S. 2, 5, 10, 13; SAA/BPR 2025, PDF-S. 44, 85' },
+      { t: 'Abweichende Angaben im Kompendium A3', tab: [['Punkt', 'SAA/BPR 2025 (gilt)', 'Kompendium / Lehrbuch'],
+        ['VEL beim Kind', '≤ 12 J. 10 ml/kgKG (Wdh. möglich)', '20 ml/kgKG bzw. 10–20 ml/kgKG'],
+        ['Epinephrin-Intervall', 'alle 4 min (jeder 2. Zyklus)', 'Lehrbuch: alle 3–5 min'],
+        ['Hypothermie 30–35 °C', 'doppeltes Intervall (ca. alle 8 min)', 'alle 6–10 min statt 3–5 min'],
+        ['etCO₂ unter CPR', '> 15 mmHg', 'Lehrbuch: > 10 mmHg'],
+        ['Nachspülen', 'mit VEL nachspülen (keine Mengenangabe)', 'mind. 20 ml VEL'],
+        ['CPR nach Lyse', 'keine SAA-Vorgabe (Lyse durch NA)', '60–90 min weiter reanimieren (ERC)']], q: 'SAA/BPR 2025, PDF-S. 44, 49, 71, 86, 136; Kompendium A3 Reanimation 01–02' }
     ],
     merke: [
       'Allein die **zentrale Pulslosigkeit** (bzw. keine normale Atmung) entscheidet über den Beginn – das EKG zeigt nur die Elektrik, nicht den Auswurf.',
       'Bei VF Epinephrin **nach dem 3. Schock**, bei Asystolie / PEA **so früh wie möglich** – danach jeweils alle 4 min.',
       'Amiodaron **oder** Lidocain – nie beides.',
       'Hands-off rund um die Defibrillation **unter 10 Sekunden**, nach dem Schock sofort weiterdrücken.',
-      'Teamleiter achtet auf Zeit, 2-Minuten-Zyklen und Aufgabenverteilung (CRM).'
+      'Teamleiter achtet auf Zeit, 2-Minuten-Zyklen und Aufgabenverteilung (CRM).',
+      'Der koronare Perfusionsdruck entsteht nur durch ununterbrochene HDM – jede Pause kostet 10–15 Kompressionen Wiederaufbau.',
+      'Unklare Nulllinie wie **Asystolie** behandeln – nie blind schocken.',
+      'etCO₂-Sprung: Zyklus zu Ende drücken, dann Rhythmus und Puls (< 10 s) prüfen.'
     ],
     fallen: [
       'Adrenalin schon vor dem 1. Schock bei VF – falsch: erst nach dem 3. Schock.',
       'Nach dem Schock erst Puls tasten – falsch: sofort 2 Minuten weiterdrücken, Puls nur bei auswurffähigem Rhythmus.',
       'Asystolie defibrillieren – falsch: nur VF und pulslose VT sind schockbar.',
-      '„Das Alter allein“ als Abbruchgrund – falsch: es zählen Aussichtslosigkeit, Patientenwille, Todeszeichen.'
+      '„Das Alter allein“ als Abbruchgrund – falsch: es zählen Aussichtslosigkeit, Patientenwille, Todeszeichen.',
+      'Beim etCO₂-Sprung sofort aufhören zu drücken – falsch: Zyklus beenden, dann reguläre Rhythmus- und Pulskontrolle.',
+      'VT mit Puls asynchron defibrillieren – falsch: R-auf-T-Gefahr, synchronisierte Kardioversion nach BPR instabile Tachykardie.',
+      'Amiodaron trotz Jod-Allergie – falsch: SAA-Kontraindikation, stattdessen Lidocain 100 mg.',
+      'Unter CPR schnell beatmen – falsch: Hyperventilation senkt Rückstrom und CPP; mit EGA genau 10/min.'
     ],
     links: [['algo', 'als'], ['mega', 'vf'], ['mega', 'asys'], ['mega', 'pea'], ['med', 'adre'], ['med', 'amiodaron'], ['med', 'lidocain'], ['ekg', 'shock'], ['fall', 'hypothermie'], ['fall', 'spannungspneu'], ['fall', 'lae']],
-    quellen: ['SAA/BPR 2025, PDF-S. 33, 44, 49, 59, 85–86', 'Prüfungswissen Kap. 9, PDF-S. 272–279']
+    quellen: ['SAA/BPR 2025, PDF-S. 33, 44, 49, 59, 85–86', 'Prüfungswissen Kap. 9, PDF-S. 272–279', 'Kompendium Themenbloecke A3 Reanimation 01 + 02']
   },
   {
     sub: 'tf5-pls', stand: '21.11.2026',
@@ -139,25 +195,47 @@ window.ET_LERN.themen.push(
         'reversible Ursachen weiter abklären (4 Hs / HITS)',
         'Transport in eine **geeignete Klinik nach regionalem Zuweisungskonzept** – möglichst Cardiac Arrest Center, längere Fahrt wird dafür in Kauf genommen',
         'eine **neurologische Prognose** ist im Rettungsdienst in der Regel **nicht** möglich'], q: 'SAA/BPR 2025, PDF-S. 93–94; Prüfungswissen Kap. 9, PDF-S. 273–274' },
+      { t: 'Postreanimationssyndrom (PCAS)', p: [
+        'ROSC ist erst der Beginn: globale Ischämie + Reperfusion mit sauerstoffreichem Blut → **4 Kernkomponenten**',
+        '1. **Hirnschädigung:** Ödem, gestörte Autoregulation, No-Reflow, Krampfanfälle, Myoklonien, Koma',
+        '2. **myokardiale Dysfunktion:** vorübergehende Pumpschwäche, bessert sich meist in 2–3 Tagen',
+        '3. **systemische Ischämie-/Reperfusionsreaktion:** sepsisähnlich mit Vasoplegie, Kapillarleck, Gerinnungs- und Entzündungsaktivierung bis Multiorganversagen',
+        '4. **fortbestehende Ursache:** z. B. Koronarverschluss (STEMI / OMI) oder LAE → kausal behandeln',
+        '**Verstärker des Sekundärschadens:** Hyperoxie, Hypokapnie (Hyperventilation), Hyperkapnie, Hypotonie, Hyperglykämie, Krampfanfälle, Fieber (zerebraler O₂-Verbrauch **+6–8 % pro °C**, Lehrbuch)'], q: 'Kompendium A3 Reanimation 02, PDF-S. 1, 9' },
+      { t: 'Hypotonie nach ROSC und Aufgaben im Team', p: [
+        '**kardiogen:** gestaute Halsvenen, feuchte RG → vorsichtig mit Volumen, früh Katecholamine',
+        '**Vasoplegie / Volumenmangel:** flache Halsvenen → VEL zur Normovolämie, Noradrenalin durch den NA',
+        'RRsys < 100 mmHg: **flach lassen** – 30°-Oberkörperhochlage erst bei RRsys > 100 mmHg',
+        'Beatmung nach **normalem** KG berechnen: 80 kg → AZV **480 ml**, PEEP 5, AF 12; FiO₂ zügig auf SpO₂ 94–98 % senken',
+        '**NotSan:** Post-ROSC-Checkliste, 12-Kanal-EKG, Monitoring, VEL · **Notarzt:** endotracheale (Um-)Intubation, tiefe Analgosedierung / Relaxierung, Noradrenalin-Perfusor',
+        'presst der Patient gegen den Atemweg: **Stay and Stabilize** – erst Sedierung / Intubation durch NA und Kreislauf stabilisieren, dann Transport',
+        '**keine eisgekühlten Infusionen** präklinisch: Lungenödem, Re-Arrest, Gerinnungsstörung – ohne neurologischen Nutzen',
+        'Voranmeldung (SINNHAFT / ISBAR) mit EKG-Telemetrie bei STEMI / OMI, Ziel Cardiac Arrest Center mit 24/7-Herzkatheter'], q: 'Kompendium A3 Reanimation 02, PDF-S. 2, 4–5, 10–13; SAA/BPR 2025, PDF-S. 93–94' },
       { t: 'Abweichende Angaben in den Quellen', tab: [['Punkt', 'SAA/BPR 2025 (gilt)', 'Lehrbuch (nachrangig)'],
         ['etCO₂ nach ROSC', '35–45 mmHg', 'Prüfungswissen: 35–40 mmHg'],
-        ['Temperatur', 'messen, Fieber > 38 °C behandeln; Ziel 32–36 °C', 'Prüfungswissen: KKT 32–36 °C halten, > 37,6 °C vermeiden']], q: 'SAA/BPR 2025, PDF-S. 93–94; Prüfungswissen Kap. 9, PDF-S. 273' }
+        ['Temperatur', 'messen, Fieber > 38 °C behandeln; Ziel 32–36 °C', 'Prüfungswissen: KKT 32–36 °C halten, > 37,6 °C vermeiden'],
+        ['Beatmung nach ROSC', 'AZV 6 ml/kg normales KG, PEEP 5 cmH₂O, AF 12/min', 'ältere Lehrbücher: AZV 6–8 ml/kg, PEEP 4–8 cmH₂O'],
+        ['Blutdruck nach ROSC', 'RRsys > 100 mmHg', 'Kompendium A3 zusätzlich: MAP ≥ 65–70 mmHg (Lehrbuch)']], q: 'SAA/BPR 2025, PDF-S. 93–94; Prüfungswissen Kap. 9, PDF-S. 273' }
     ],
     merke: [
       'Post-ROSC = **ABCDE** mit Zielwerten: etCO₂ 35–45, SpO₂ 94–98, RRsys > 100, BZ 70–180.',
       'Nach ROSC **nicht hyperventilieren** und **nicht 100 % SpO₂** anstreben.',
       'BZ wird **bei jeder Reanimation** gemessen.',
       '12-Kanal-EKG nach ROSC: STEMI / OMI? → PCI-Klinik voranmelden.',
-      'Keine neurologische Prognose an der Einsatzstelle.'
+      'Keine neurologische Prognose an der Einsatzstelle.',
+      'AZV nach **normalem** Körpergewicht: 6 ml/kg × 80 kg = 480 ml.',
+      '30°-Oberkörperhochlage erst bei RRsys > 100 mmHg.'
     ],
     fallen: [
       'Nach ROSC FiO₂ 1,0 und SpO₂ 100 % lassen – falsch: Normoxämie 94–98 %.',
       'Nach ROSC mit hoher Frequenz beatmen – falsch: Normokapnie 35–45 mmHg, AF ca. 12/min.',
       'Den nächstgelegenen Grundversorger anfahren, weil er näher ist – oft falsch: geeignete Klinik / Cardiac Arrest Center nach Zuweisungskonzept.',
-      'RR nur einmal messen – falsch: alle 1–3 Minuten, Ziel RRsys > 100 mmHg.'
+      'RR nur einmal messen – falsch: alle 1–3 Minuten, Ziel RRsys > 100 mmHg.',
+      'Eisgekühlte Infusionen zur präklinischen Kühlung – falsch: Lungenödem, Re-Arrest, kein neurologischer Nutzen.',
+      'Mit pressendem, hypotonem Patienten sofort losfahren – falsch: erst Sedierung / Intubation durch NA und Kreislauf stabilisieren.'
     ],
     links: [['algo', 'postrosc'], ['algo', 'als'], ['mega', 'vf'], ['med', 'sauerstoff'], ['med', 'vel'], ['med', 'glukose'], ['score', 'gcs'], ['fall', 'stemi'], ['ekg', 'stemi']],
-    quellen: ['SAA/BPR 2025, PDF-S. 93–94', 'Prüfungswissen Kap. 9, PDF-S. 273–274']
+    quellen: ['SAA/BPR 2025, PDF-S. 93–94', 'Prüfungswissen Kap. 9, PDF-S. 273–274', 'Kompendium Themenbloecke A3 Reanimation 02']
   }
 );
 
@@ -203,7 +281,29 @@ window.ET_LERN.fragen.push(
   ['tf5-rosc', 'Was prüfst du direkt nach ROSC an der Ausrüstung?', ['Atemweg noch sicher und richtig platziert?', 'reicht der Sauerstoff in der Flasche?', 'Zugang intakt, Infusion korrekt?', 'Batterie des Blutzuckermessgeräts zuerst'], [0, 1, 2], 'Danach strukturiert nach ABCDE.', 'Prüfungswissen Kap. 9, PDF-S. 273'],
   ['tf5-rosc', 'Patient presst nach ROSC gegen die Beatmung. Was ist sinnvoll?', ['Sedierung / Analgosedierung durch den Notarzt optimieren', 'Lage des Atemwegs kontrollieren', 'ggf. endotracheale (Um-)Intubation durch NA', 'Beatmung beenden'], [0, 1, 2], 'Die endgültige Atemwegssicherung erfolgt meist durch Intubation.', 'SAA/BPR 2025, PDF-S. 93–94'],
   ['tf5-rosc', 'Darf der Rettungsdienst nach ROSC eine neurologische Prognose stellen?', ['nein, in der Regel nicht möglich', 'ja, bei weiten Pupillen sicher schlecht', 'ja, nach GCS 3 sicher infaust', 'ja, nach 10 Minuten Bewusstlosigkeit'], [0], 'Prognose erst in der Klinik nach Tagen.', 'SAA/BPR 2025, PDF-S. 94'],
-  ['tf5-rosc', 'Welche Angabe gilt für etCO₂ nach ROSC, wenn Lehrbuch und BPR abweichen?', ['35–45 mmHg (BPR)', '35–40 mmHg ist die verbindliche Vorgabe', 'unter 30 mmHg', 'über 50 mmHg'], [0], 'SAA/BPR 2025 geht vor; Prüfungswissen nennt 35–40 mmHg.', 'SAA/BPR 2025, PDF-S. 93–94']
+  ['tf5-rosc', 'Welche Angabe gilt für etCO₂ nach ROSC, wenn Lehrbuch und BPR abweichen?', ['35–45 mmHg (BPR)', '35–40 mmHg ist die verbindliche Vorgabe', 'unter 30 mmHg', 'über 50 mmHg'], [0], 'SAA/BPR 2025 geht vor; Prüfungswissen nennt 35–40 mmHg.', 'SAA/BPR 2025, PDF-S. 93–94'],
+  // ---------- Ergänzung 10.12.2026 aus Kompendium A3 (Reanimation 01 + 02) ----------
+  ['tf5-als', 'Wie berechnet sich der koronare Perfusionsdruck (CPP) unter CPR?', ['diastolischer Aortendruck minus diastolischer Druck im rechten Vorhof', 'systolischer minus diastolischer Aortendruck', 'mittlerer arterieller Druck minus Hirndruck', 'Herzfrequenz mal Schlagvolumen'], [0], 'Das Myokard wird nur in der Entlastungsphase durchblutet; für ROSC sind ≥ 15–20 mmHg nötig.', 'A3'],
+  ['tf5-als', 'Was passiert mit dem koronaren Perfusionsdruck bei einer Kompressionspause?', ['er fällt binnen 1–2 s auf nahezu null', 'danach braucht es 10–15 Kompressionen zum Wiederaufbau', 'er bleibt etwa 30 s stabil', 'er steigt in der Pause an'], [0, 1], 'Deshalb Hands-off < 10 s und Defi unter laufender HDM vorladen.', 'A3'],
+  ['tf5-als', 'Welche Phasen hat das 3-Phasen-Modell des Kreislaufstillstands?', ['elektrische Phase (0–4 min)', 'zirkulatorische Phase (4–10 min)', 'metabolische Phase (> 10 min)', 'respiratorische Phase (> 30 min)'], [0, 1, 2], 'In der elektrischen Phase ist die Defibrillation am erfolgreichsten.', 'A3'],
+  ['tf5-als', 'Welche Folgen hat der ATP-Mangel in der Ischämie?', ['Ausfall der Na⁺/K⁺-ATPase → Zellödem', 'Calcium Overload aktiviert zellzerstörende Enzyme', 'anaerobe Glykolyse liefert nur 2 statt 36 ATP', 'Zellen stellen auf Fettverbrennung um und bleiben stabil'], [0, 1, 2], 'Die ATP-Speicher sind nach 2–4 min erschöpft.', 'A3'],
+  ['tf5-als', 'Im Monitor erscheint unter CPR eine unklare, fast flache Linie. Was tust du?', ['Elektroden, Kabel und Ableitung prüfen, Amplitude erhöhen', 'bleibt es unklar: wie Asystolie behandeln', 'vorsorglich defibrillieren', 'CPR pausieren, bis der Rhythmus sicher ist'], [0, 1], 'Nie blind schocken – das verlängert die Hands-off-Zeit ohne Nutzen.', 'A3'],
+  ['tf5-als', 'Bewusstloser Patient, Breitkomplextachykardie 180/min, Karotispuls tastbar. Was ist richtig?', ['keine asynchrone Defibrillation (R-auf-T-Gefahr)', 'BPR instabile Tachykardie: synchronisierte Kardioversion', 'CPR 30 : 2 und asynchroner Schock', 'Epinephrin 1 mg i.v.'], [0, 1], 'Pulslose VT ist schockbar, VT mit Puls nicht im ALS-Pfad.', 'A3'],
+  ['tf5-als', 'Unter CPR fällt das etCO₂ plötzlich von 20 auf 2 mmHg. Woran denkst du zuerst?', ['Dislokation des Atemwegs', 'Obstruktion oder Diskonnektion', 'ROSC', 'besonders gute Thoraxkompressionen'], [0, 1], 'Sofort Atemweg prüfen (DOPES: Dislokation, Obstruktion, Pneumothorax, Equipment, Stomach).', 'A3'],
+  ['tf5-als', 'Was gilt für ein etCO₂ < 10 mmHg nach 20 min hochwertiger CPR?', ['spricht für ein schlechtes Outcome', 'ist allein kein Abbruchkriterium', 'beweist eine Fehllage des Atemwegs', 'zwingt zum sofortigen Abbruch'], [0, 1], 'ERC 2025: Entscheidung immer im Gesamtbild.', 'A3'],
+  ['tf5-als', 'Welche Hinweise sprechen für eine Lungenembolie als Ursache des Kreislaufstillstands?', ['akute Dyspnoe und stechender Thoraxschmerz vor dem Kollaps', 'Operation oder Immobilisation in den letzten Wochen', 'initial PEA mit niedrigem etCO₂', 'Kammerflimmern nach drückendem Brustschmerz beim Sport'], [0, 1, 2], 'Kammerflimmern nach Belastungs-Brustschmerz spricht eher für ein ACS.', 'A3'],
+  ['tf5-als', 'Wie lange wird nach präklinischer Lyse unter Reanimation mindestens weiter reanimiert (Lehrbuch / ERC)?', ['60–90 min', '10 min', '20 min', 'nur bis zum nächsten Rhythmuscheck'], [0], 'Das Lysemittel muss zirkulieren, um zu wirken. Die Lyse entscheidet der Notarzt.', 'A3'],
+  ['tf5-als', 'Wann ist ein Transport unter laufender CPR sinnvoll?', ['therapierefraktäres VF zur Akut-PCI', 'schwere Hypothermie zur ECLS / ECMO', 'laufende CPR nach Lyse', 'jede Asystolie, um Zeit zu sparen'], [0, 1, 2], 'Möglichst mit mechanischer Reanimationshilfe – sonst Stay and Play bis zum ROSC.', 'A3'],
+  ['tf5-als', 'Bekannte Jod-Allergie, VF persistiert nach dem 3. Schock. Was gibst du nach SAA?', ['Lidocain 100 mg i.v. / i.o.', 'Epinephrin 1 mg i.v. / i.o.', 'Amiodaron 300 mg i.v.', 'Amiodaron 150 mg und Lidocain 50 mg'], [0, 1], 'Jod-Allergie ist SAA-KI für Amiodaron; nie beide Antiarrhythmika kombinieren.', 'SAA/BPR 2025, PDF-S. 44, 49, 59'],
+  ['tf5-als', 'Welche Voraussetzungen nennt § 2a NotSanG für eigenständige heilkundliche Maßnahmen?', ['in der Ausbildung erlernt und sicher beherrscht', 'Lebensgefahr oder wesentliche Folgeschäden drohen', 'kein Arzt rechtzeitig verfügbar', 'schriftliche Einwilligung des Patienten'], [0, 1, 2], 'Mit SAA des ÄLRD handelst du über die Vorab-Delegation (§ 4 Abs. 2 Nr. 2c NotSanG).', 'A3'],
+  ['tf5-als', 'Warum ist Hyperventilation unter CPR schädlich?', ['der intrathorakale Druck steigt', 'der venöse Rückstrom sinkt', 'der koronare Perfusionsdruck sinkt', 'das etCO₂ steigt dadurch stark an'], [0, 1, 2], 'Mit EGA genau 10 Beatmungen/min, AZV 6–8 ml/kgKG.', 'A3'],
+  ['tf5-rosc', 'Welche Komponenten gehören zum Postreanimationssyndrom?', ['Post-ROSC-Hirnschädigung', 'myokardiale Dysfunktion', 'fortbestehende auslösende Ursache', 'akute Pankreatitis'], [0, 1, 2], 'Vierte Komponente: systemische Ischämie-/Reperfusionsreaktion (sepsisähnlich).', 'A3'],
+  ['tf5-rosc', '80 kg, nach ROSC SpO₂ 99 % unter FiO₂ 1,0. Was ist richtig?', ['FiO₂ schrittweise senken auf SpO₂ 94–98 %', 'AZV 480 ml, PEEP 5 cmH₂O, AF 12/min', 'FiO₂ 1,0 sicherheitshalber belassen', 'AF 20/min gegen Hyperkapnie'], [0, 1], 'AZV 6 ml/kg normales KG; danach nach etCO₂ 35–45 mmHg titrieren.', 'SAA/BPR 2025, PDF-S. 93–94'],
+  ['tf5-rosc', 'Nach ROSC RR 88/52 mmHg. Was ist richtig?', ['flach lagern, keine 30°-Oberkörperhochlage', 'RR alle 1–3 min, vorsichtig VEL nach Auskultation', 'Noradrenalin-Perfusor für den NA vorbereiten', 'sofort 30° Oberkörper hoch gegen das Hirnödem'], [0, 1, 2], 'Oberkörperhochlage erst bei RRsys > 100 mmHg.', 'SAA/BPR 2025, PDF-S. 93'],
+  ['tf5-rosc', 'Wie grenzt du nach ROSC eine kardiogene Hypotonie von einer Vasoplegie ab?', ['kardiogen: gestaute Halsvenen, feuchte Rasselgeräusche', 'Vasoplegie: flache Halsvenen, sepsisähnliches Bild', 'kardiogen: großzügig Volumen geben', 'Vasoplegie: Furosemid geben'], [0, 1], 'Kardiogen vorsichtig mit Volumen; Vasoplegie VEL + Noradrenalin durch NA.', 'A3'],
+  ['tf5-rosc', 'Warum keine eisgekühlten Infusionen zur präklinischen Kühlung nach ROSC?', ['Risiko Volumenüberladung / Lungenödem', 'Risiko eines erneuten Kreislaufstillstands', 'kein besseres neurologisches Ergebnis', 'Kälte senkt den Blutzucker gefährlich'], [0, 1, 2], 'BPR: Temperatur messen, Fieber > 38 °C behandeln.', 'A3'],
+  ['tf5-rosc', 'Welche Maßnahmen nach ROSC bleiben dem Notarzt vorbehalten?', ['endotracheale (Um-)Intubation', 'tiefe Analgosedierung / Relaxierung', 'Noradrenalin-Perfusor', '12-Kanal-EKG ableiten'], [0, 1, 2], 'Checkliste, 12-Kanal-EKG, Monitoring und VEL macht der NotSan.', 'A3'],
+  ['tf5-rosc', 'Um wie viel steigt der zerebrale O₂-Verbrauch etwa pro °C Fieber (Lehrbuch)?', ['ca. 6–8 % pro °C', 'ca. 1 % pro °C', 'ca. 25 % pro °C', 'gar nicht'], [0], 'Deshalb Fieber > 38 °C nach ROSC behandeln.', 'A3']
 );
 
 window.ET_LERN.karten.push(
@@ -236,5 +336,29 @@ window.ET_LERN.karten.push(
   ['tf5-rosc', 'Lagerung nach ROSC?', ['Oberkörper 30° hoch, wenn RRsys > 100 mmHg'], 'SAA/BPR 2025, PDF-S. 93'],
   ['tf5-rosc', 'Transportziel nach ROSC?', ['geeignete Klinik nach regionalem Zuweisungskonzept', 'möglichst Cardiac Arrest Center', 'STEMI / OMI: PCI-Klinik, voranmelden + EKG übertragen'], 'SAA/BPR 2025, PDF-S. 93–94; Prüfungswissen Kap. 9, PDF-S. 273–274'],
   ['tf5-rosc', 'Blutzucker bei Reanimation?', ['bei jeder Reanimation messen', 'Normoglykämie 70–180 mg/dl (4–8 mmol/l)'], 'SAA/BPR 2025, PDF-S. 94'],
-  ['tf5-rosc', 'Neurologische Prognose nach ROSC?', ['im Rettungsdienst in der Regel nicht möglich', 'keine Therapieentscheidung nach Pupillen / GCS an der Einsatzstelle'], 'SAA/BPR 2025, PDF-S. 94']
+  ['tf5-rosc', 'Neurologische Prognose nach ROSC?', ['im Rettungsdienst in der Regel nicht möglich', 'keine Therapieentscheidung nach Pupillen / GCS an der Einsatzstelle'], 'SAA/BPR 2025, PDF-S. 94'],
+  // ---------- Ergänzung 10.12.2026 aus Kompendium A3 (Reanimation 01 + 02) ----------
+  ['tf5-als', 'Zelluläre Folgen der Ischämie im Kreislaufstillstand?', ['Hirnperfusion weg nach 4–10 s, Schäden ab 3–5 min', 'anaerob 2 statt 36 ATP, ATP nach 2–4 min leer', 'Na⁺/K⁺-ATPase fällt aus → Zellödem; Calcium Overload → Zelltod', 'nach ROSC Reperfusionsschaden (Radikale, No-Reflow)'], 'A3'],
+  ['tf5-als', '3-Phasen-Modell des Kreislaufstillstands?', ['elektrisch 0–4 min: Defi am erfolgreichsten', 'zirkulatorisch 4–10 min: HDM baut Perfusion auf', 'metabolisch > 10 min: Übergang in PEA / Asystolie', 'ohne CPR −10 % Überleben pro Minute'], 'A3'],
+  ['tf5-als', 'Koronarer Perfusionsdruck: Formel, Schwelle, Konsequenz?', ['CPP = Aorta diastolisch − rechter Vorhof diastolisch', 'Perfusion nur in der Entlastungsphase', 'ROSC braucht ≥ 15–20 mmHg', 'Pause → CPP in 1–2 s null → Hands-off < 10 s, vorladen'], 'A3'],
+  ['tf5-als', '4 Hs / HITS: Hinweise und Therapie bei Hyperkaliämie, Spannungspneu, Hypothermie?', ['Hyperkaliämie: Dialyse / Shunt, spitze T, breiter QRS → Calcium + Bicarbonat durch NA', 'Spannungspneu: einseitig kein AG, hypersonor → Entlastung 2. ICR MCL / 4. ICR vordere AL', 'Hypothermie < 30 °C: keine Medikamente, max. 3 Schocks', 'Hypothermie 30–35 °C: doppeltes Intervall (ca. 8 min)'], 'SAA/BPR 2025, PDF-S. 32, 136'],
+  ['tf5-als', 'Unklare Nulllinie, VT mit Puls, Pseudo-PEA – wie gehst du vor?', ['Nulllinie: Kabel, Ableitung, Amplitude prüfen – sonst wie Asystolie', 'nie blind schocken', 'VT mit Puls: synchronisierte Kardioversion (BPR instabile Tachykardie)', 'Pseudo-PEA: 4 Hs / HITS konsequent behandeln'], 'A3'],
+  ['tf5-als', 'etCO₂ unter CPR: plötzlicher Sprung, Abfall auf 0–4, < 10 nach 20 min?', ['Ziel > 15 mmHg', 'Sprung: ROSC-Hinweis → Zyklus beenden, dann Rhythmus + Puls', '0–4 mmHg: Dislokation / Obstruktion → DOPES', '< 10 nach 20 min: schlechte Prognose, allein kein Abbruchgrund'], 'A3'],
+  ['tf5-als', 'Amiodaron vs. Lidocain: KI, Gabe, Kombination?', ['Amiodaron-KI: Überempfindlichkeit, Jod-Allergie, < 3 Jahre', 'Lidocain = gleichwertige Alternative, 100 / 50 mg', 'nie beide kombinieren', 'Bolus unter laufender Infusion, mit VEL nachspülen'], 'SAA/BPR 2025, PDF-S. 44, 59'],
+  ['tf5-als', 'Rechtsgrundlage für ALS-Maßnahmen vor Eintreffen des Notarztes?', ['SAA des ÄLRD: Vorab-Delegation (§ 4 Abs. 2 Nr. 2c NotSanG)', 'ohne Freigabe § 2a NotSanG', '§ 2a: erlernt + beherrscht, Lebensgefahr, kein Arzt verfügbar', 'jeder Kreislaufstillstand = Notarztindikation'], 'A3'],
+  ['tf5-als', 'Wann Transport unter laufender CPR statt Stay and Play?', ['therapierefraktäres VF → Akut-PCI', 'schwere Hypothermie → ECLS / ECMO', 'laufende CPR nach Lyse', 'möglichst mit mechanischer Reanimationshilfe'], 'A3'],
+  ['tf5-als', 'Fall: 58 J. kollabiert in der Praxis, keine Reaktion, vereinzelte Schnappatmung – Bewertung und erste Schritte?', ['Schnappatmung = keine normale Atmung → Kreislaufstillstand', 'keine zeitraubende Pulssuche', 'sofort HDM 30 : 2, Defi-Pads, Notarzt / RTH sicherstellen'], 'A3'],
+  ['tf5-als', 'Fall Praxis-Kollaps: Luftnot und stechender Thoraxschmerz, Knie-OP vor 10 Tagen, Bisoprolol – welche Ursache?', ['OP + Immobilisation → Thromboserisiko', 'Dyspnoe + Thoraxschmerz = LAE-Leitsymptome', 'Betablocker verschleiert Tachykardie', '→ Thromboembolie (T aus HITS)'], 'A3'],
+  ['tf5-als', 'Fall Praxis-Kollaps: schmale QRS 95/min, kein Karotispuls – Rhythmus und Therapie?', ['PEA – kein Schock, kein Amiodaron', 'Epinephrin 1 mg so früh wie möglich, dann alle 4 min', 'V. a. fulminante LAE: Lyse durch NA erwägen', 'nach Lyse CPR 60–90 min fortführen'], 'A3'],
+  ['tf5-als', 'Fall Praxis-Kollaps: etCO₂ 12, nach Helferwechsel 18, später Sprung auf 36 mmHg – Bewertung?', ['12 mmHg unter Ziel > 15 (bei LAE Totraum groß)', '18 mmHg: HDM jetzt suffizient', '36 mmHg: ROSC-Hinweis → Zyklus beenden, Rhythmus + Puls < 10 s', 'Puls tastbar → BPR Post-ROSC'], 'A3'],
+  ['tf5-als', 'Fall Praxis-Kollaps nach ROSC: Zielklinik und Übergabe?', ['Maximalversorger / Cardiac Arrest Center mit CT, Lyse / Thrombektomie, ggf. ECMO', 'ISBAR mit Kollapszeit und OP-Anamnese', 'Epinephrin-Gesamtdosis nennen', 'Ziel RRsys > 100 mmHg, Narkose durch NA'], 'A3'],
+  ['tf5-als', 'Fall Fitnessstudio: 56 J., Ersthelfer drückt seit 4 min – erste drei Schritte bei der Übernahme?', ['HDM nahtlos übernehmen', 'Defi an, Pads unter laufender HDM kleben', 'Beutel-Maske 30 : 2 mit FiO₂ 1,0'], 'A3'],
+  ['tf5-als', 'Fall Fitnessstudio: VF persistiert nach dem 3. Schock – Medikamente? Und bei Jod-Allergie?', ['Epinephrin 1 mg + Amiodaron 300 mg i.v., mit VEL nachspülen', 'nach dem 5. Schock Amiodaron 150 mg', 'Jod-Allergie: Lidocain 100 mg, nach dem 5. Schock 50 mg'], 'SAA/BPR 2025, PDF-S. 44, 49, 59'],
+  ['tf5-rosc', 'Postreanimationssyndrom: 4 Komponenten und Verstärker?', ['Hirnschädigung, myokardiale Dysfunktion', 'Ischämie-/Reperfusionsreaktion (sepsisähnlich), fortbestehende Ursache', 'Verstärker: Hyperoxie, Hypo-/Hyperkapnie, Hypotonie', 'Hyperglykämie, Krampfanfälle, Fieber'], 'A3'],
+  ['tf5-rosc', 'Hypotonie nach ROSC: kardiogen vs. Vasoplegie?', ['kardiogen: Halsvenen gestaut, RG → wenig Volumen, früh Katecholamine', 'Vasoplegie: flache Venen → VEL + Noradrenalin durch NA', 'flach lagern bis RRsys > 100'], 'A3'],
+  ['tf5-rosc', 'Nach ROSC: Was macht der NotSan, was der Notarzt?', ['NotSan: Checkliste ABCDE, 12-Kanal-EKG, Monitoring, VEL', 'NA: (Um-)Intubation, Analgosedierung / Relaxierung', 'NA: Noradrenalin-Perfusor', 'Post-ROSC = absolute NA-Indikation'], 'A3'],
+  ['tf5-rosc', 'Warum präklinisch keine eisgekühlten Infusionen nach ROSC?', ['Volumenüberladung / Lungenödem', 'Re-Arrest, Gerinnungsstörung', 'kein besseres neurologisches Ergebnis', 'stattdessen: Temperatur messen, Fieber > 38 °C behandeln'], 'A3'],
+  ['tf5-rosc', 'Fall Fitnessstudio nach ROSC (80 kg): SpO₂ 99 % unter FiO₂ 1,0 – Beatmung?', ['FiO₂ senken → SpO₂ 94–98 %', 'AZV 480 ml (6 ml/kg), PEEP 5, AF 12', 'nach etCO₂ 35–45 mmHg titrieren'], 'SAA/BPR 2025, PDF-S. 94'],
+  ['tf5-rosc', 'Fall Fitnessstudio nach ROSC: RR 88/52, BZ 148, KKT 36,1 °C, ST-Hebung V2–V5 – was tust du?', ['RRsys unter 100 → flach lassen', 'VEL 250–500 ml vorsichtig, Noradrenalin durch NA', 'BZ und Temperatur im Zielbereich', 'Vorderwand-STEMI → CAC mit 24/7-HKL, EKG übertragen'], 'SAA/BPR 2025, PDF-S. 93–94'],
+  ['tf5-rosc', 'Fall Fitnessstudio nach ROSC: Patient presst gegen den Larynxtubus – Taktik?', ['Stay and Stabilize statt sofort losfahren', 'NA: Analgosedierung, ggf. Relaxierung, Umintubation', 'Noradrenalin bis RRsys > 100, dann 30° Oberkörper hoch', 'erst dann Transport'], 'A3']
 );
