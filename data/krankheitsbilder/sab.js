@@ -6,7 +6,7 @@ window.ET_KB.push({
   id: 'sab', gebiet: 'neuro', name: 'Subarachnoidalblutung (SAB) & extrazerebrale Blutungen', kurz: 'Aneurysmaruptur, Hunt & Hess / WFNS, EKG-Falle – Abgrenzung Epidural- und Subduralhämatom',
   src: ['Kompendium Themenbloecke: A2_Neuro_SAB_Extrazerebrale_Blutungen (Hauptteil + Fragen & Antworten)', 'SAA/BPR 2025: BPR Schlaganfall S. 155–156, BPR Krampfanfall Erwachsene S. 145, SAA Dimenhydrinat S. 47, Midazolam S. 61, Morphin S. 62, Urapidil S. 70, Sauerstoff S. 68, VEL S. 71'],
   pdf: ['A2_Neuro_SAB_Extrazerebrale_Blutungen.pdf'],
-  faelle: ['sab', 'sht'],
+  faelle: ['sab'],
   zahlen: [['30-Tage-Letalität', '~45 % (15 % versterben präklinisch)'], ['Aneurysmaruptur', '80–85 % (Circulus Willisi, ~50 J.)'], ['RR-Schwelle', '> 220/120 mmHg → Ziel RRsys 180–200'], ['Lagerung', '30° Oberkörper hoch, Kopf neutral'], ['Ziele', 'SpO₂ 94–98 % · etCO₂ 35–40 mmHg (beatmet)']],
   saa: ['Midazolam beim Krampfanfall: Das Kompendium nennt für Erwachsene „10 mg i.n. / buccal / i.m. oder **5 mg** langsam i.v. (> 60 J. / < 50 kg: **1 mg**); max. 1× Rep. nach 5 min“. SAA Midazolam: Erwachsene **0,1 mg/kgKG i.v.** oder **10 mg** i.m. / nasal / buccal, **adäquat hoch dosieren, nicht titrieren**, einmalige Repetition, **Maximaldosis 20 mg**. Die 1-mg-Dosis (> 60 J. / < 50 kg) gilt nur für die Analgosedierung.',
     'Urapidil: Das Kompendium nennt „Repetition nach 5 min“ und „max. 15–20 % Senkung“. SAA Urapidil: 5 mg langsam i.v., **Repetition möglich**, max. 25 mg; beim Schlaganfall moderate Senkung, **nicht unter RRsys 180 mmHg** (BPR Schlaganfall: Zielwert 180–200 mmHg). Das 5-min-Intervall und die %-Grenze sind Lehrbuchwerte.'],
