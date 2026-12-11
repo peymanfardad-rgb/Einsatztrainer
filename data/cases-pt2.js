@@ -283,8 +283,8 @@
         o2: { t: 'Sauerstoff 15 l/min über Maske mit Reservoir.', fx: { spo2: 6 } },
         iv: 'Venöser Zugang.',
         iv2: 'Zweiter großlumiger Zugang.',
-        vel: { t: 'Balancierte VEL zügig.', fx: { rrs: 6, hf: -4 } },
-        druckinf: { t: 'VEL als Druckinfusion (Ziel 30 ml/kg, MAP ≥ 65 mmHg).', fx: { rrs: 7, hf: -5 } },
+        vel: { t: 'Balancierte VEL zügig: 500–1.000 ml i.v. (SAA VEL), Repetition nach Kreislauf.', fx: { rrs: 6, hf: -4 } },
+        druckinf: { t: 'VEL als Druckinfusion (500–1.000 ml, Ziel MAP ≥ 65 mmHg).', fx: { rrs: 7, hf: -5 } },
         kapno: 'etCO₂ {etco2} mmHg (nasal) – erniedrigt durch schlechte Perfusion.',
         blutentnahme: 'Blut abgenommen; Blutkulturen (aerob vor anaerob, steril) auf Anweisung des Notarztes.',
         katecho_vorb: 'Noradrenalin-Perfusor vorbereitet (Narkose senkt den Blutdruck weiter).',
@@ -297,7 +297,7 @@
         { l: 'Sepsis-Screening (qSOFA / NEWS2)', any: ['qsofa', 'news2'], pts: 2, why: 'qSOFA 3 (AF ≥ 22, RRsys ≤ 100, GCS < 15), NEWS2 weit über 7.' },
         { l: 'Infektfokus gesucht', any: ['asservieren', 'sampler', 'auskult'], pts: 1, why: 'Pneumonie ist eine häufige Sepsisursache.' },
         { l: 'Sauerstoff', any: ['o2'], pts: 2, by: 3, why: '' },
-        { l: 'Zugang + Volumen', all: ['iv', 'vel'], alt: [['iv', 'druckinf']], pts: 2, why: '30 ml/kg balancierte Kristalloide, Ziel MAP ≥ 65 mmHg.' },
+        { l: 'Zugang + Volumen', all: ['iv', 'vel'], alt: [['iv', 'druckinf']], pts: 2, why: 'BPR Sepsis: angepasste Volumengabe VEL, Ziel-MAP ≥ 65 mmHg; SAA VEL > 12 J.: 500–1.000 ml i.v., Repetition möglich. (S3-Leitlinie Sepsis: Richtwert 30 ml/kg in 3 h – nachrangig.)' },
         { l: 'Drehleiter nachgefordert', any: ['nachalarm'], pts: 2, by: 5, why: 'Schmale Wendeltreppe: Menschenrettung über die Drehleiter.' },
         { l: 'Notarzt nachgefordert', any: ['na'], pts: 2, by: 3, why: '' },
         { l: 'Temperatur gemessen', any: ['temp'], pts: 1, why: '' },
@@ -309,14 +309,14 @@
         'Sepsis: lebensbedrohliche Organdysfunktion durch eine fehlregulierte Wirtsantwort auf eine Infektion.',
         'Septischer Schock: Vasopressoren nötig für MAP ≥ 65 mmHg und Laktat > 2 mmol/l trotz Volumen (Sterblichkeit > 40 %).',
         'Pathophysiologie: Kapillarleck, Vasodilatation, septische Kardiomyopathie, Gerinnungsstörung, endokrine Dysfunktion.',
-        'Volumen: 30 ml/kg balancierte Kristalloide. Narkose kreislaufschonend, Vasopressor bereit.',
+        'Volumen nach BPR Sepsis: angepasste VEL-Gabe (SAA VEL: 500–1.000 ml, Repetition), Ziel MAP ≥ 65 mmHg; die S3-Leitlinie nennt 30 ml/kg in 3 h (nachrangig). Narkose kreislaufschonend, Vasopressor durch den Notarzt.',
         'Soziale Not (Armut, Vereinsamung, Verwahrlosung) erkennen und respektvoll bleiben.',
         'Drehleiter: Aufstellfläche, Erreichbarkeit des Fensters, Gewichtsgrenze beachten.'
       ],
       bpr: {
         t: 'Septischer Schock bei Pneumonie', src: PT('5.8'), s: '',
         zeichen: ['Fieber, Tachypnoe, Tachykardie, Hypotonie', 'Vigilanzminderung (septische Enzephalopathie)', 'Infektfokus: Husten, eitriges Sputum, Antibiotikum-Rezept'],
-        vorgehen: ['O₂ hochdosiert, Atemweg sichern', 'qSOFA / NEWS2, Temperatur, BZ', '2 Zugänge, balancierte VEL (30 ml/kg)', 'Notarzt (Vasopressoren, Narkose), Drehleiter zur Rettung', 'Voranmeldung „Sepsis“'],
+        vorgehen: ['O₂ hochdosiert, Atemweg sichern', 'qSOFA / NEWS2, Temperatur, BZ', '2 Zugänge, VEL 500–1.000 ml, Repetition nach Kreislauf (Ziel MAP ≥ 65 mmHg)', 'Notarzt (Vasopressoren, Narkose), Drehleiter zur Rettung', 'Voranmeldung „Sepsis“'],
         cave: ['Fehlendes Fieber schließt Sepsis nicht aus.', 'Narkoseeinleitung senkt den Blutdruck.']
       }
     },

@@ -412,7 +412,7 @@
       start: { etco2: 38, hf: 62, rrs: 226, rrd: 118, spo2: 96, af: 18, bz: 124, temp: 37.0, gcs: 14, nrs: 10 },
       evm: [4, 4, 6],   // GCS 14 = E4 V4 M6 (Fahrplan 28)
       rhythm: 'sinus', ekg12: 'normal',
-      ziel: { rrs: [140, 220] },
+      ziel: { rrs: [180, 220] },
       res: {
         voranmeldung: 'Neurochirurgische Klinik voranmeldet: V.a. SAB.',
         rsi_vorb: 'Narkose und Intubation vorbereitet, falls Frau S. eintrübt.',
@@ -442,8 +442,8 @@
         { l: 'Pupillen, GCS', all: ['pupillen', 'gcs'], pts: 1, why: '' },
         { l: 'Blutzucker', any: ['bz'], pts: 1, why: '' },
         { l: 'Oberkörper 30°', any: ['ohl'], pts: 2, why: 'Kopf neutral, venösen Abfluss nicht behindern.' },
-        { l: 'Urapidil bei RRsys > 220', any: ['urapidil'], pts: 2, why: 'Ziel RRsys 160–180 mmHg.' },
-        { l: 'Nicht unter 140 mmHg gesenkt', keep: { k: 'rrs', min: 140 }, pts: 2, why: 'Nie unter 140–160 mmHg senken (Perfusionsdruck).' },
+        { l: 'Urapidil bei RRsys > 220', any: ['urapidil'], pts: 2, why: 'BPR Schlaganfall: ab RRsys > 220 und / oder RRdia > 120 mmHg, Ziel 180–200 mmHg systolisch.' },
+        { l: 'Nicht unter 180 mmHg gesenkt', keep: { k: 'rrs', min: 180 }, pts: 2, why: 'SAA Urapidil / BPR Schlaganfall: moderate Senkung, nicht unter RRsys 180 mmHg (Perfusionsdruck).' },
         { l: 'Antiemetikum', any: ['dimenhydrinat'], pts: 1, why: 'Erbrechen steigert den Hirndruck.' },
         { l: 'Notarzt nachgefordert', any: ['na'], pts: 2, by: 6, why: '' }
       ],
@@ -452,7 +452,7 @@
       teach: [
         'SAB: perakute Blutung in den Subarachnoidalraum, meist durch ein rupturiertes Aneurysma (Circulus Willisi). 30-Tage-Sterblichkeit ca. 45 %.',
         'Leitsymptom: schlagartiger Vernichtungskopfschmerz, oft mit Meningismus, Übelkeit, Bewusstseinsstörung.',
-        'RRsys > 220 mmHg: Urapidil 5 mg titriert, Ziel 160–180 mmHg, nie unter 140–160 mmHg.',
+        'RRsys > 220 / RRdia > 120 mmHg: Urapidil 5 mg titriert, Ziel 180–200 mmHg, nicht unter 180 mmHg (BPR Schlaganfall). Lehrbücher nennen teils 140–160 bzw. 160–180 mmHg – präklinisch gilt der BPR.',
         'Normokapnie (etCO₂ 35–40), 30° Oberkörper, Kopf neutral, Antiemetikum.',
         'Hunt & Hess I–V: von leichtem Kopfschmerz bis Koma mit Einklemmungszeichen.'
       ],
@@ -461,9 +461,9 @@
         def: 'ICB: Blutung ins Hirngewebe (ca. 15 % aller Schlaganfälle). SAB: arterielle Blutung in den liquorgefüllten Subarachnoidalraum (80–85 % rupturiertes Aneurysma).',
         patho: 'Das Hämatom erhöht den Hirndruck (Monro-Kellie), der Perfusionsdruck (CPP = MAP − ICP) fällt. Bei drohender Einklemmung: Cushing-Trias und ipsilaterale Mydriasis.',
         zeichen: ['Vernichtungskopfschmerz, Meningismus, Übelkeit / Erbrechen', 'Bewusstseinsstörung, Hirnnervenausfälle (z.B. N. III)', 'evtl. Hemiparese, Krampfanfall'],
-        vorgehen: ['30° Oberkörper, Kopf neutral, keine starre HWS-Orthese', 'Normokapnie (etCO₂ 35–40 mmHg)', 'RRsys > 220: Urapidil 5 mg langsam i.v., Ziel 160–180, nie unter 140–160', 'Morphin 2 mg titriert (bei GCS ≥ 14), Dimenhydrinat 62 mg', 'Notarzt, Klinik mit Neurochirurgie / 24/7-CT'],
+        vorgehen: ['30° Oberkörper, Kopf neutral, keine starre HWS-Orthese', 'Normokapnie (etCO₂ 35–40 mmHg)', 'RRsys > 220 / RRdia > 120: Urapidil 5 mg langsam i.v., Ziel 180–200, nicht unter 180 (BPR Schlaganfall)', 'Morphin 2 mg titriert (bei GCS ≥ 14), Dimenhydrinat 62 mg', 'Notarzt, Klinik mit Neurochirurgie / 24/7-CT'],
         tabellen: [{ titel: 'Hunt & Hess', kopf: ['Grad', 'Klinik', 'GCS'], zeilen: [['I', 'leichter Kopfschmerz, minimaler Meningismus', '15'], ['II', 'starker Kopfschmerz, Nackensteife, Hirnnervenausfall', '13–14'], ['III', 'Somnolenz, Verwirrtheit, leichte Defizite', '13–14'], ['IV', 'Sopor, Hemiparese, vegetative Störungen', '7–12'], ['V', 'Koma, Streckkrämpfe, Einklemmung', '3–6']] }],
-        cave: ['Blutdruck nicht unter 140–160 mmHg senken.', 'Keine Hypo- oder Hyperventilation.']
+        cave: ['Blutdruck nicht unter RRsys 180 mmHg senken (BPR Schlaganfall, SAA Urapidil).', 'Keine Hypo- oder Hyperventilation.']
       }
     },
     // =====================================================================

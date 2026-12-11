@@ -9,7 +9,7 @@
  * SAA Tourniquet S. 29, Beckenschlinge S. 30, Achsengerechte Immobilisation S. 31, Allgemeine Erläuterungen / Standardvorgehen
  * Medikamentengabe S. 40–41, BPR Basismaßnahmen S. 73–74, BPR Polytrauma (Schockraumkriterien) S. 154, BPR Sepsis S. 157–158.
  * Abweichungen des Kompendiums (als Prüfungsfalle gelehrt):
- * – qSOFA „AF ≥ 22, RRsys ≤ 100“ (BPR Sepsis: AF > 22/min, RRsys < 100 mmHg, akute Vigilanzminderung GCS < 15)
+ * – qSOFA: Kompendium und BPR-Erläuterung S. 158 „AF ≥ 22, RRsys ≤ 100“; BPR-Flowchart S. 157: AF > 22/min, RRsys < 100 mmHg (App lehrt ≥ / ≤ und nennt den Unterschied)
  * – Tourniquet „5–7 cm proximal“ (SAA Tourniquet: ca. 5–10 cm proximal, gelenkfern, nicht am Fibulaköpfchen, nicht über Kleidung)
  * – „SAA Achsengerechte Immobilisation (Cave schweres SHT)“: diese SAA regelt die Reposition dislozierter Frakturen; die Regel
  *   „keine starre HWS-Orthese bei schwerem SHT“ ist S3-Leitlinie Polytrauma / Lehrbuch (so auch in den App-Fällen)
@@ -137,7 +137,7 @@ window.ET_LERN.themen.push(
         '§§ 23, 36 IfSG: Hygienepläne, Überwachung durch das Gesundheitsamt'
       ], q: 'Themenfeld-10-Kompendium, PDF-S. 14 (Lehrbuch)' },
       { t: 'BPR Sepsis', p: [
-        'Verdacht auf Infektion + **qSOFA ≥ 2** (AF **> 22/min**, RRsys **< 100 mmHg**, akute Vigilanzminderung GCS < 15) **und / oder NEWS2 ≥ 5**',
+        'Verdacht auf Infektion + **qSOFA ≥ 2** (AF **≥ 22/min**, RRsys **≤ 100 mmHg**, akute Vigilanzminderung GCS < 15; Flowchart S. 157: „> 22“ / „< 100“) **und / oder NEWS2 ≥ 5**',
         'Vorher prüfen: Sepsis wahrscheinlichste Ursache? **Dehydratation** unwahrscheinlich? (sonst BPR Dehydratation)',
         'Bedarfsgerecht O₂ (**Ziel-SpO₂ 92–96 %**), venöser Zugang, angepasste VEL (**Ziel-MAP ≥ 65 mmHg**), Voranmeldung',
         'Pathophysiologie: fehlregulierte Wirtsantwort → NO-Vasodilatation (distributiver Schock), Kapillarleck, Mikrothromben, Laktat > 2 mmol/l; **qSOFA < 2 schließt Sepsis nicht aus**'
@@ -151,7 +151,7 @@ window.ET_LERN.themen.push(
       'Sepsis: qSOFA ≥ 2 und / oder NEWS2 ≥ 5 → O₂ 92–96 %, VEL bis MAP ≥ 65.'
     ],
     fallen: [
-      'Kompendium: qSOFA „AF ≥ 22, RRsys ≤ 100“ – BPR Sepsis: AF > 22/min, RRsys < 100 mmHg.',
+      'qSOFA: Die BPR-Erläuterung (S. 158) und das Kompendium nennen **AF ≥ 22/min, RRsys ≤ 100 mmHg**; das Flowchart (S. 157) schreibt „> 22“ und „< 100“. Im Examen ≥ 22 / ≤ 100 nennen und den Unterschied kennen.',
       'Bei offener Tbc dem Patienten eine FFP-Maske mit Ausatemventil aufsetzen – die Ausatemluft geht ungefiltert in den RTW.',
       'Patient mit V. a. Meningokokken verweigert den Transport – Meldung ans Gesundheitsamt vergessen (§ 8 IfSG befreit nur bei Transport).',
       'Bei C. difficile nur alkoholisch desinfizieren – Sporen überleben.'
@@ -262,7 +262,7 @@ window.ET_LERN.fragen.push(
   ['tf10-hyg', 'Was ist bei Clostridioides difficile besonders?', ['Sporen sind alkoholresistent', 'nach der Desinfektion Hände zusätzlich mit Wasser und Seife waschen', 'Übertragung fäkal-oral', 'Übertragung vor allem aerogen'], [0, 1, 2], 'Waschen entfernt die Sporen mechanisch.', 'TF10'],
   ['tf10-hyg', 'Ein Patient mit V. a. Meningokokken-Meningitis lehnt den Transport ab. Was gilt nach IfSG?', ['Meldepflicht nach § 6 IfSG', '§ 8 IfSG befreit den RD nur, wenn der Patient unverzüglich in eine Klinik kommt', 'hier muss die Meldung ans Gesundheitsamt sichergestellt werden', 'keine Meldung, weil kein Arzt vor Ort war'], [0, 1, 2], 'Zusätzlich NA / TNA nach BPR Verweigerung, Kontaktpersonen klären.', 'TF10'],
   ['tf10-hyg', 'Was bedeutet 4MRGN?', ['multiresistente gramnegative Erreger', 'resistent gegen alle 4 Antibiotikagruppen der Einteilung', 'Kontaktübertragung', 'Erreger mit 4 Sporen'], [0, 1, 2], '3MRGN = resistent gegen 3 der 4 Gruppen.', 'TF10'],
-  ['tf10-hyg', 'Welche Kriterien hat der qSOFA im BPR Sepsis?', ['AF > 22/min', 'RRsys < 100 mmHg', 'akute Vigilanzminderung (GCS < 15)', 'Temperatur > 38,5 °C'], [0, 1, 2], 'Je 1 Punkt; ab 2 Punkten (und / oder NEWS2 ≥ 5) Sepsis-Pfad. Fieber ist nicht zwingend.', 'SAA/BPR 2025, PDF-S. 157'],
+  ['tf10-hyg', 'Welche Kriterien hat der qSOFA im BPR Sepsis?', ['AF ≥ 22/min', 'RRsys ≤ 100 mmHg', 'akute Vigilanzminderung (GCS < 15)', 'Temperatur > 38,5 °C'], [0, 1, 2], 'Je 1 Punkt; ab 2 Punkten (und / oder NEWS2 ≥ 5) Sepsis-Pfad. Fieber ist nicht zwingend. Das Flowchart (S. 157) schreibt „> 22“ / „< 100“, die Erläuterung (S. 158) „≥ 22“ / „≤ 100“.', 'SAA/BPR 2025, PDF-S. 157–158'],
   ['tf10-hyg', 'Welche Zielwerte nennt der BPR Sepsis?', ['Ziel-SpO₂ 92–96 %', 'Ziel-MAP ≥ 65 mmHg', 'angepasste Volumengabe mit VEL', 'RRsys ≥ 160 mmHg'], [0, 1, 2], 'Vorher prüfen: Dehydratation unwahrscheinlich, Sepsis wahrscheinlichste Ursache.', 'SAA/BPR 2025, PDF-S. 157'],
   ['tf10-hyg', 'Welche Aussage zur Kontamination stimmt?', ['Verunreinigung mit Erregern ohne deren Vermehrung', 'Erreger dringt ein und vermehrt sich', 'immer meldepflichtig', 'nur bei Viren möglich'], [0], 'Die zweite Aussage beschreibt eine Infektion.', 'TF10'],
 
@@ -302,7 +302,7 @@ window.ET_LERN.karten.push(
   ['tf10-hyg', 'PSA bei biologischen Gefahren (BPR)?', ['Infektionsschutzanzug / Schutzkittel nach Hygienekonzept', 'FFP2 / FFP3, Schutzbrille, doppelte Handschuhe', 'Symptome mit Abstand abfragen, Kontakt minimieren', 'Klinik mit Angabe der Gefahr voranmelden'], 'SAA/BPR 2025, PDF-S. 73–74'],
   ['tf10-hyg', 'Erreger und Schutz – die Klassiker?', ['Tbc: FFP2, Patient MNS ohne Ventil', 'MRSA: Basishygiene + Kittel', 'Noro: viruzid, Kittel, Brille, Maske', 'C. difficile: desinfizieren + waschen'], 'TF10'],
   ['tf10-hyg', 'IfSG für den Rettungsdienst?', ['§ 6 / 7: Meldepflicht', '§ 8: RD befreit bei unverzüglichem Kliniktransport', 'Verweigerung → Meldung sicherstellen', '§§ 23, 36: Hygieneplan, Gesundheitsamt'], 'TF10'],
-  ['tf10-hyg', 'BPR Sepsis – Screening und Ziele?', ['qSOFA: AF > 22, RRsys < 100, GCS < 15 – ab 2 Punkten', 'und / oder NEWS2 ≥ 5', 'Dehydratation abgrenzen', 'O₂ 92–96 %, Zugang, VEL bis MAP ≥ 65, Voranmeldung'], 'SAA/BPR 2025, PDF-S. 157'],
+  ['tf10-hyg', 'BPR Sepsis – Screening und Ziele?', ['qSOFA: AF ≥ 22, RRsys ≤ 100, GCS < 15 – ab 2 Punkten', 'und / oder NEWS2 ≥ 5', 'Dehydratation abgrenzen', 'O₂ 92–96 %, Zugang, VEL bis MAP ≥ 65, Voranmeldung'], 'SAA/BPR 2025, PDF-S. 157'],
   ['tf10-hyg', 'Sepsis – Pathophysiologie?', ['fehlregulierte Wirtsantwort auf Infektion', 'NO → Vasodilatation (distributiver Schock)', 'Kapillarleck, Mikrothromben', 'Laktat > 2 mmol/l; qSOFA < 2 schließt nichts aus'], 'TF10'],
 
   // ---------- tf10-org ----------

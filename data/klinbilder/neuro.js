@@ -1,6 +1,6 @@
 /* Klinische Bilder – Paket 3: Neurologie, Stoffwechsel, Infektion & Toxikologie (Fahrplan 28 Teil 5). Format: js/klinbilder.js.
  * Grundlage: Krankheitsbilder (data/krankheitsbilder: schlaganfall, icb, sab, krampfanfall, anaphylaxie, intox, abdomen – gegen SAA/BPR 2025 geprüft),
- * Themenfeld 6, BPR 2025 (Hypoglykämie, Schlaganfall, Krampfanfall, Sepsis: qSOFA AF > 22/min, RRsys < 100 mmHg, GCS < 15; Anaphylaxie, Intoxikation)
+ * Themenfeld 6, BPR 2025 (Hypoglykämie, Schlaganfall, Krampfanfall, Sepsis: qSOFA AF ≥ 22/min, RRsys ≤ 100 mmHg, GCS < 15 [BPR-Erläuterung S. 158; Flowchart S. 157: > 22 / < 100]; Anaphylaxie, Intoxikation)
  * und die Fälle der App. Gallenkolik (Abdomen) liegt hier mit, weil kein anderes Paket passt. Karten-id kv-<id>-<n>: n nie ändern. */
 window.ET_KV = window.ET_KV || [];
 window.ET_KV.push(
@@ -55,7 +55,7 @@ window.ET_KV.push(
     v: [
       { n: 'v1', typ: 'typisch',
         txt: '88 J., weiblich, Pflegeheim, seit vier Tagen 34 °C draußen. Nimmt Furosemid. Sie ist schläfrig und fragt mehrmals, wo sie ist. Zunge trocken und borkig, Hautfalten am Handrücken bleiben stehen. Das Trinkglas auf dem Nachttisch ist voll. AF 20/min, HF 108/min, RR 98/58 mmHg, SpO₂ 95 %, Temp. 37,5 °C, BZ 138 mg/dl. Keine Lähmung, Lunge frei, Urin dunkel und wenig.',
-        falsch: [['Sepsis', 'RRsys < 100 + Vigilanz wären qSOFA 2 – qSOFA gilt aber nur bei Infektverdacht, und hier gibt es keinen Fokus (Lunge frei, Urin ohne Infektzeichen, Temp. 37,5 °C). Trotzdem im Verlauf neu bewerten – Sepsis ist die wichtigste DD.'], ['Schlaganfall', 'Keine fokalen Ausfälle; die Verwirrtheit ist global und passt zur Austrocknung.'], ['Hitzschlag', 'Dafür wären eine Kerntemperatur > 40 °C und schwere ZNS-Störungen typisch.']],
+        falsch: [['Sepsis', 'RRsys ≤ 100 + Vigilanz wären qSOFA 2 – qSOFA gilt aber nur bei Infektverdacht, und hier gibt es keinen Fokus (Lunge frei, Urin ohne Infektzeichen, Temp. 37,5 °C). Trotzdem im Verlauf neu bewerten – Sepsis ist die wichtigste DD.'], ['Schlaganfall', 'Keine fokalen Ausfälle; die Verwirrtheit ist global und passt zur Austrocknung.'], ['Hitzschlag', 'Dafür wären eine Kerntemperatur > 40 °C und schwere ZNS-Störungen typisch.']],
         warum: ['Hitze + Diuretikum + kaum getrunken', 'Trockene Zunge, stehende Hautfalten, wenig dunkler Urin', 'Tachykardie, niedriger Blutdruck, Verwirrtheit'] },
       { n: 'v2', typ: 'atypisch', richtig: 'Exsikkose mit orthostatischer Synkope',
         txt: '81 J., männlich, ist beim Aufstehen aus dem Bett kurz „weggesackt“, war sofort wieder wach, keine Zuckungen, kein Zungenbiss. Seit drei Tagen Durchfall, isst und trinkt wenig. Im Liegen HF 96/min, RR 118/70 mmHg; nach dem Aufsetzen HF 124/min, RR 86/52 mmHg und Schwindel. Trockene Schleimhäute. EKG: Sinustachykardie, sonst unauffällig. BZ 112 mg/dl.',
@@ -153,7 +153,7 @@ window.ET_KV.push(
   },
   {
     id: 'sepsis', name: 'Sepsis', bereich: 3, kurz: 'Lebensbedrohliche Organdysfunktion durch eine Infektion',
-    leit: ['Infektverdacht (Fokus: Lunge, Harnwege, Haut, Bauch, Katheter)', 'qSOFA (BPR): AF > 22/min, RRsys < 100 mmHg, akute Vigilanzminderung – ≥ 2 = Verdacht; NEWS2 ≥ 5', 'Fieber oder Hypothermie, Schüttelfrost, Tachykardie', 'Verwirrtheit, marmorierte Haut, Rekap. > 2 s, wenig Urin', 'Septischer Schock: Hypotonie trotz Volumen (MAP < 65)'],
+    leit: ['Infektverdacht (Fokus: Lunge, Harnwege, Haut, Bauch, Katheter)', 'qSOFA (BPR Sepsis, Erläuterung): AF ≥ 22/min, RRsys ≤ 100 mmHg, akute Vigilanzminderung (GCS < 15) – ≥ 2 + Infektverdacht = hohes Risiko; das Flowchart nennt > 22 / < 100; NEWS2 ≥ 5', 'Fieber oder Hypothermie, Schüttelfrost, Tachykardie', 'Verwirrtheit, marmorierte Haut, Rekap. > 2 s, wenig Urin', 'Septischer Schock: Hypotonie trotz Volumen (MAP < 65)'],
     dd: ['Exsikkose', 'Pneumonie / Harnwegsinfekt ohne Organdysfunktion', 'Lungenarterienembolie', 'Anaphylaxie', 'Hitzschlag, Intoxikation'],
     red: ['qSOFA < 2 schließt Sepsis nicht aus', 'Alte, Immunsupprimierte, Chemotherapie: oft ohne Fieber, rasch kritisch', 'Nicht wegdrückbare Petechien + Fieber = Meningokokken – Eigenschutz', 'Volumen nach BPR, Ziel MAP ≥ 65, Voranmeldung'],
     faelle: ['sepsis', 'sepsis2'], src: 'BPR 2025 Sepsis · Themenfeld 6 · Fälle „Fieber, Schüttelfrost, verwirrt“, „Das Zimmer unterm Dach“',
@@ -161,7 +161,7 @@ window.ET_KV.push(
       { n: 'v1', typ: 'typisch',
         txt: '81 J., männlich, Dauerkatheter, im Beutel trüber Urin. Seit gestern Schüttelfrost, heute erkennt er seine Frau nicht richtig. Stirn heiß, Haut an den Knien marmoriert. AF 26/min, HF 118/min, RR 88/50 mmHg, SpO₂ 91 %, Temp. 39,3 °C, Rekap. 3 s, BZ 164 mg/dl.',
         falsch: [['Harnwegsinfekt ohne Organdysfunktion', 'Verwirrtheit, AF 26 und RRsys 88 = qSOFA 3: Organe sind bereits betroffen.'], ['Exsikkose (Dehydratation)', 'Fieber 39,3 °C, Schüttelfrost und klarer Fokus sprechen für eine Infektion als Ursache.'], ['Schlaganfall', 'Keine fokalen Ausfälle; die Verwirrtheit ist septisch-enzephalopathisch.']],
-        warum: ['Fokus: Dauerkatheter mit trübem Urin', 'qSOFA 3: AF > 22, RRsys < 100, Vigilanzminderung', 'Fieber, Schüttelfrost, marmorierte Haut'] },
+        warum: ['Fokus: Dauerkatheter mit trübem Urin', 'qSOFA 3: AF ≥ 22, RRsys ≤ 100, Vigilanzminderung', 'Fieber, Schüttelfrost, marmorierte Haut'] },
       { n: 'v2', typ: 'atypisch', richtig: 'Sepsis ohne Fieber (Pneumonie)',
         txt: '89 J., weiblich, Pflegeheim, seit zwei Tagen „nicht wie sonst“, isst nicht, heute nicht mehr richtig ansprechbar. Kein Fieber gemessen. Leichter Husten, rechts basal feinblasige Rasselgeräusche. Temp. 35,8 °C, AF 28/min, HF 112/min, RR 92/54 mmHg, SpO₂ 89 %, BZ 148 mg/dl. Keine Lähmung.',
         falsch: [['Exsikkose (Dehydratation)', 'Rasselgeräusche, SpO₂ 89 % und AF 28 zeigen einen Fokus in der Lunge; Hypothermie ist bei Alten ein Warnzeichen.'], ['Schlaganfall', 'Keine fokalen Zeichen.'], ['Pneumonie ohne Organdysfunktion', 'qSOFA 3 (AF, RR, Vigilanz): Die Lungenentzündung hat bereits zur Sepsis geführt.']],

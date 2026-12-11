@@ -106,7 +106,7 @@ window.ET_KB.push({
       '• **NEIN (Status wahrscheinlich) → primär hypoxischer Anfall oder Kind < 3 Monate?** JA → ABSOLUTE KONTRAINDIKATION! Kein Midazolam durch NotSan; Atemweg / O₂ / ggf. PLS + NA sofort.',
       '• **NEIN → 1. Durchgang: SAA Midazolam (2025)** nasal (MAD) / buccal / i.m. (0,1 mg/kg i.v.): < 10 kg: 2,5 mg | 10–20 kg: 5 mg | > 20 kg: 10 mg. Keine ängstliche Unterdosierung!',
       '• **Krampfanfall nach 1. Durchgang beendet? NEIN → Patientengewicht > 10 kgKG?** NEIN → < 10 kgKG: KEINE Repetition! Atemweg / O₂ / i.v.- bzw. i.o.-Vorbereitung, weitere Versorgung mit Notarzt. JA → 2. Durchgang: einmalige Repetition Midazolam nach 5 min [SAA: kein festes Intervall] (unabhängig von Laienmedikation) + Notarzt nachfordern.',
-      '• **Ursachencheck & Anschluss-BPR:** BZ < 60 mg/dl → 0,2 g/kgKG Glucose 20 % i.v.; Meningitis-Check (Fontanelle, Petechien); Kinderklinik unter Monitoring (Rückhaltesystem).',
+      '• **Ursachencheck & Anschluss-BPR:** BZ < 60 mg/dl → 0,2 g/kgKG Glucose i.v. (RTW: Glucose 10 % = 2 ml/kgKG, max. 20 %ig); Meningitis-Check (Fontanelle, Petechien); Kinderklinik unter Monitoring (Rückhaltesystem).',
       '• **Nach Repetition beendet?** JA → postiktale Versorgung & Kinderklinik; NEIN → refraktärer Status: Versorgung mit NA.'
     ] },
     { h: '7. Besondere Patientengruppen, NA-Nachforderung & Red Flags', t: [
@@ -236,7 +236,7 @@ window.ET_KB.push({
         'Fieber > 38,5 °C: **Paracetamol 125 mg Supp.** (7–12 kg) ODER **Ibuprofen 100 mg** (10–15 kg, keine Dehydratation).',
         '**Kein ASS**; leicht abdecken, nicht auskühlen.'],
       lang: ['**Hypoglykämie (BZ 44 mg/dl < 60 mg/dl):** Kind ≤ 30 kgKG erhält gemäß SAA Glucose 2025 0,2 g/kgKG Glukose i.v. als maximal 20 %ige Lösung über laufende VEL (> 20 % obsolet!).',
-        '• **Berechnung für 11 kgKG:** 0,2 g × 11 kg = 2,2 g Glukose = 11 ml Glukose 20 % langsam i.v. (BZ-Kontrolle nach ca. 5 min, Ziel > 90 mg/dl).',
+        '• **Berechnung für 11 kgKG:** 0,2 g × 11 kg = 2,2 g Glukose = 22 ml Glucose 10 % langsam i.v. (RTW-Ausstattung; SAA: max. 20 %ig) (BZ-Kontrolle nach ca. 5 min, Ziel > 90 mg/dl).',
         '**Fieber (39,4 °C > 38,5 °C rektal):** Rektale Antipyrese nach SAA 2025: Paracetamol 125 mg Supp. (7–12 kgKG) ODER Ibuprofen 100 mg (10–15 kgKG, sofern keine Dehydratation). Niemals ASS! Zusätzlich leichtes Abdecken ohne Auskühlung.'] },
     { n: 'c9', typ: 'Fallfrage', fall: 'c6', q: 'Warum gibst du nach Krampfende kein weiteres Antikonvulsivum, und was überwachst du bis zur Übergabe?',
       a: ['Postiktal ist jede weitere Benzodiazepin-Gabe **kontraindiziert** → schwere **Atemdepression / Apnoe**.',
@@ -249,7 +249,7 @@ window.ET_KB.push({
         '**Kinderrückhaltesystem**, Bezugsperson mit.',
         'ISBAR: Mia, 18 Mon., 11 kg; **Status bei hochfieberhaftem Infekt + Hypoglykämie**; **2 × 5 mg Midazolam nasal**, Atemdepression mit Beutel-Maske überbrückt, **2,2 g Glukose (22 ml G10 %)**, **125 mg Paracetamol Supp.**; SpO₂ 97 %, HF 130, keine Petechien.'],
       lang: ['**Zielklinik & Sicherung:** Zwingender Transport in eine Kinderklinik / pädiatrische Notaufnahme (Meningitis-Ausschluss!) unter Voranmeldung, gesichert in einem altersgerechten Kinderrückhaltesystem (mit anwesender Bezugsperson zur Beruhigung).',
-        '**ISBAR-Übergabe:** I: NotSan [Name], Übergabe Mia, 18 Monate, 11 kgKG. | S: Status epilepticus bei hochfieberhaftem Infekt und begleitender Hypoglykämie, aktuell stabilisiert. | B: Seit Mittag Fieber, 7 min generalisierter Krampf, keine Vorerkrankungen / Elternmedikation. | A: Nach 2× 5 mg Midazolam nasal Anfall sistiert; vorübergehende Atemdepression durch kurzzeitige Beutel-Masken-Beatmung behoben. BZ 44 mg/dl mit 2,2 g Glukose 20 % [RTW: 22 ml Glucose 10 %] i.v. ausgeglichen, bei 39,4 °C rektal 125 mg Paracetamol Supp. verabreicht; aktuell SpO₂ 97 %, HF 130/min, stabile Seitenlage, keine Petechien. | R: Übernahme in den pädiatrischen Überwachungsbereich zum Meningitis-Ausschluss.'] },
+        '**ISBAR-Übergabe:** I: NotSan [Name], Übergabe Mia, 18 Monate, 11 kgKG. | S: Status epilepticus bei hochfieberhaftem Infekt und begleitender Hypoglykämie, aktuell stabilisiert. | B: Seit Mittag Fieber, 7 min generalisierter Krampf, keine Vorerkrankungen / Elternmedikation. | A: Nach 2× 5 mg Midazolam nasal Anfall sistiert; vorübergehende Atemdepression durch kurzzeitige Beutel-Masken-Beatmung behoben. BZ 44 mg/dl mit 2,2 g Glukose (22 ml Glucose 10 %) i.v. ausgeglichen, bei 39,4 °C rektal 125 mg Paracetamol Supp. verabreicht; aktuell SpO₂ 97 %, HF 130/min, stabile Seitenlage, keine Petechien. | R: Übernahme in den pädiatrischen Überwachungsbereich zum Meningitis-Ausschluss.'] },
     { n: 'k1', typ: 'Kurzabfrage', q: 'Krampfanfall Kind: Fieberkrampf-Definition (einfach / kompliziert) und Status?',
       a: ['6 Mon.–5 J., **rascher Fieberanstieg**; einfach **< 15 min, 1× / 24 h**, generalisiert; kompliziert fokal / > 15 min / Rezidiv.',
         '**Status**: > 5 min ODER Serie **ohne Aufwachen**.'] },
