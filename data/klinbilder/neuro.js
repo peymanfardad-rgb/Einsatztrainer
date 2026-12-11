@@ -54,8 +54,8 @@ window.ET_KV.push(
     faelle: ['dehydratation'], src: 'Themenfeld 6 · Fall „Hitzewelle im Seniorenheim“',
     v: [
       { n: 'v1', typ: 'typisch',
-        txt: '88 J., weiblich, Pflegeheim, seit vier Tagen 34 °C draußen. Nimmt Furosemid. Sie ist schläfrig und fragt mehrmals, wo sie ist. Zunge trocken und borkig, Hautfalten am Handrücken bleiben stehen. Das Trinkglas auf dem Nachttisch ist voll. HF 108/min, RR 98/58 mmHg, SpO₂ 95 %, Temp. 37,5 °C, BZ 138 mg/dl. Keine Lähmung, Lunge frei, Urin dunkel und wenig.',
-        falsch: [['Sepsis', 'Kein Fokus (Lunge frei, Urin ohne Infektzeichen), Temp. 37,5 °C. Trotzdem im Verlauf neu bewerten – Sepsis ist die wichtigste DD.'], ['Schlaganfall', 'Keine fokalen Ausfälle; die Verwirrtheit ist global und passt zur Austrocknung.'], ['Hitzschlag', 'Dafür wären eine Kerntemperatur > 40 °C und schwere ZNS-Störungen typisch.']],
+        txt: '88 J., weiblich, Pflegeheim, seit vier Tagen 34 °C draußen. Nimmt Furosemid. Sie ist schläfrig und fragt mehrmals, wo sie ist. Zunge trocken und borkig, Hautfalten am Handrücken bleiben stehen. Das Trinkglas auf dem Nachttisch ist voll. AF 20/min, HF 108/min, RR 98/58 mmHg, SpO₂ 95 %, Temp. 37,5 °C, BZ 138 mg/dl. Keine Lähmung, Lunge frei, Urin dunkel und wenig.',
+        falsch: [['Sepsis', 'RRsys < 100 + Vigilanz wären qSOFA 2 – qSOFA gilt aber nur bei Infektverdacht, und hier gibt es keinen Fokus (Lunge frei, Urin ohne Infektzeichen, Temp. 37,5 °C). Trotzdem im Verlauf neu bewerten – Sepsis ist die wichtigste DD.'], ['Schlaganfall', 'Keine fokalen Ausfälle; die Verwirrtheit ist global und passt zur Austrocknung.'], ['Hitzschlag', 'Dafür wären eine Kerntemperatur > 40 °C und schwere ZNS-Störungen typisch.']],
         warum: ['Hitze + Diuretikum + kaum getrunken', 'Trockene Zunge, stehende Hautfalten, wenig dunkler Urin', 'Tachykardie, niedriger Blutdruck, Verwirrtheit'] },
       { n: 'v2', typ: 'atypisch', richtig: 'Exsikkose mit orthostatischer Synkope',
         txt: '81 J., männlich, ist beim Aufstehen aus dem Bett kurz „weggesackt“, war sofort wieder wach, keine Zuckungen, kein Zungenbiss. Seit drei Tagen Durchfall, isst und trinkt wenig. Im Liegen HF 96/min, RR 118/70 mmHg; nach dem Aufsetzen HF 124/min, RR 86/52 mmHg und Schwindel. Trockene Schleimhäute. EKG: Sinustachykardie, sonst unauffällig. BZ 112 mg/dl.',
@@ -71,7 +71,7 @@ window.ET_KV.push(
     id: 'schlaganfall', name: 'Schlaganfall', bereich: 3, kurz: 'Akutes fokal-neurologisches Defizit (Ischämie oder Blutung) – Zeit ist Hirn',
     leit: ['Plötzlicher Beginn: Hemiparese, Fazialisparese, Sprach- / Sprechstörung, Sehstörung', 'BE-FAST: Balance, Eyes, Face, Arms, Speech, Time', 'Zentrale Fazialisparese: Stirnrunzeln bleibt möglich', 'Hintere Strombahn: Drehschwindel, Doppelbilder, Ataxie, Dysarthrie, Übelkeit', 'Ischämie und Blutung präklinisch nicht sicher zu unterscheiden – nur CT'],
     dd: ['Hypoglykämie (immer BZ!)', 'Postiktale Todd-Parese', 'Migräne mit Aura', 'Periphere Fazialisparese', 'Intoxikation, Hirntumor, hypertensive Enzephalopathie'],
-    red: ['Bewusstseinsminderung, Erbrechen, starker Kopfschmerz → V.a. Blutung / Hirndruck', 'Zeitfenster: letzter sicher gesunder Zeitpunkt („last seen well“) dokumentieren', 'RR bis 220/120 mmHg tolerieren (BPR Schlaganfall)', 'Schluckstörung: nichts oral'],
+    red: ['Bewusstseinsminderung, Erbrechen, starker Kopfschmerz → V.a. Blutung / Hirndruck', 'Zeitfenster: letzter sicher gesunder Zeitpunkt („last seen well“) dokumentieren', 'RR bis 220/120 mmHg tolerieren; erst > 220 systolisch und / oder > 120 diastolisch Urapidil nach BPR Schlaganfall', 'Schluckstörung: nichts oral'],
     faelle: ['stroke', 'stroke2'], src: 'Krankheitsbild „Schlaganfall“ (Kompendium) · BPR 2025 Schlaganfall · Fälle „Plötzlich keine Worte mehr“, „Die Kaffeetasse fällt aus der Hand“',
     v: [
       { n: 'v1', typ: 'typisch',
@@ -79,11 +79,11 @@ window.ET_KV.push(
         falsch: [['Hypoglykämie', 'BZ 128 mg/dl schließt sie aus.'], ['Migräne mit Aura', 'Keine Kopfschmerzen, kein langsames „Wandern“ der Symptome, plötzlicher Beginn mit Ausfällen (Negativsymptomen).'], ['Krampfanfall mit Todd-Parese', 'Kein Anfall beobachtet, keine Epilepsie, kein Zungenbiss.']],
         warum: ['Plötzlicher Beginn, klares Zeitfenster', 'BE-FAST positiv: Face, Arm, Speech (motorische Aphasie)', 'Vorhofflimmern ohne Antikoagulation = Emboliequelle'] },
       { n: 'v2', typ: 'atypisch', richtig: 'Schlaganfall (hintere Strombahn / Kleinhirn)',
-        txt: '61 J., männlich, Hypertoniker, Raucher. Seit einer Stunde heftiger Drehschwindel, Erbrechen und Doppelbilder. Er kann nicht allein sitzen, fällt nach links. Sprache verwaschen. Arme und Beine kräftig, Gesicht symmetrisch. Finger-Nase-Versuch links ausfahrend. HF 78/min, RR 178/96 mmHg, BZ 104 mg/dl.',
+        txt: '61 J., männlich, Hypertoniker, Raucher, trinkt keinen Alkohol. Seit einer Stunde heftiger Drehschwindel, Erbrechen und Doppelbilder. Er kann nicht allein sitzen, fällt nach links. Sprache verwaschen. Arme und Beine kräftig, Gesicht symmetrisch. Finger-Nase-Versuch links ausfahrend. HF 78/min, RR 178/96 mmHg, BZ 104 mg/dl.',
         falsch: [['Neuritis vestibularis (Gleichgewichtsnerv)', 'Doppelbilder, verwaschene Sprache und Ataxie sind zentrale Zeichen – beim peripheren Schwindel fehlen sie.'], ['Alkoholintoxikation', 'Kein Alkohol, plötzlicher Beginn, einseitige Ataxie.'], ['Hypoglykämie', 'BZ 104 mg/dl schließt sie aus.']],
         warum: ['Drehschwindel + Doppelbilder + Dysarthrie + Ataxie = hintere Strombahn', 'FAST kann hier negativ sein – deshalb BE-FAST (Balance, Eyes)', 'Gefäßrisikofaktoren, plötzlicher Beginn'] },
       { n: 'v3', typ: 'DD',
-        txt: '55 J., weiblich, beim Mittagessen plötzlich ist ihr das Wasser aus dem linken Mundwinkel gelaufen. Der linke Mundwinkel hängt, sie kann die Stirn aber auf beiden Seiten gleich runzeln. Der linke Arm sinkt leicht ab, die Sprache ist verwaschen. Kein Kopfschmerz, kein Anfall. HF 88/min, RR 168/94 mmHg, BZ 116 mg/dl.',
+        txt: '55 J., weiblich, beim Mittagessen ist ihr plötzlich Wasser aus dem linken Mundwinkel gelaufen. Der linke Mundwinkel hängt, sie kann die Stirn aber auf beiden Seiten gleich runzeln. Der linke Arm sinkt leicht ab, die Sprache ist verwaschen. Kein Kopfschmerz, kein Anfall. HF 88/min, RR 168/94 mmHg, BZ 116 mg/dl.',
         falsch: [['Periphere Fazialisparese', 'Peripher wäre auch die Stirn gelähmt – und der absinkende Arm passt gar nicht dazu.'], ['Migräne mit Aura', 'Kein Kopfschmerz, plötzlicher Ausfall statt langsam wandernder Reizsymptome.'], ['Hypoglykämie', 'BZ 116 mg/dl schließt sie aus.']],
         warum: ['Zentrale Fazialisparese: Stirnrunzeln erhalten', 'Plus Armschwäche und Dysarthrie auf derselben Seite', 'Plötzlicher Beginn, BZ normal'] }
     ]
@@ -92,7 +92,7 @@ window.ET_KV.push(
     id: 'icb', name: 'Intrazerebrale Blutung', bereich: 3, kurz: 'Hämorrhagischer Schlaganfall, oft unter Antikoagulation oder bei hohem Blutdruck',
     leit: ['Fokale Ausfälle wie beim Schlaganfall, dazu oft Kopfschmerz und Erbrechen', 'Rasche Bewusstseinsverschlechterung', 'Sehr hoher Blutdruck, Antikoagulation, Kokain / Amphetamin', 'Hirndruckzeichen: Cushing (RR ↑, HF ↓, unregelmäßige Atmung), Anisokorie', 'Sicher nur im CT von der Ischämie zu unterscheiden'],
     dd: ['Ischämischer Schlaganfall', 'Subarachnoidalblutung', 'Hypertensive Enzephalopathie', 'Postiktaler Zustand', 'Hypoglykämie'],
-    red: ['Abfallende GCS, Anisokorie, Cushing-Reflex = Einklemmung droht', 'Antikoagulation (Name, letzte Einnahme) an die Klinik übergeben', 'RR > 220/120 mmHg vorsichtig senken (BPR), Zielklinik mit Neurochirurgie / Stroke Unit'],
+    red: ['Abfallende GCS, Anisokorie, Cushing-Reflex = Einklemmung droht', 'Antikoagulation (Name, letzte Einnahme) an die Klinik übergeben', 'RR > 220 systolisch und / oder > 120 diastolisch → Urapidil nach BPR, Ziel 180–200 mmHg systolisch (nicht tiefer); Zielklinik mit Stroke Unit / Neurochirurgie'],
     faelle: ['icb'], src: 'Krankheitsbild „Intrazerebrale Blutung“ (Kompendium) · BPR 2025 Schlaganfall · Fall „Kopfschmerz auf der Toilette“',
     v: [
       { n: 'v1', typ: 'typisch',
@@ -104,7 +104,7 @@ window.ET_KV.push(
         falsch: [['Kokainintoxikation ohne Hirnbeteiligung', 'Weite Pupillen, Tachykardie, Schwitzen passen – aber eine Halbseitenlähmung ist eine Hirnkomplikation.'], ['Postiktaler Zustand', 'Kein Anfall beobachtet, die Ausfälle kamen nach dem Kopfschmerz.'], ['Migräne mit Aura', 'Lähmung + extrem hoher Blutdruck + Kokain: Hier ist es eine Blutung, bis das CT etwas anderes zeigt.']],
         warum: ['Sympathomimetikum (Kokain) → Blutdruckspitzen → Hirnblutung auch bei Jungen', 'Kopfschmerz, dann fokale Ausfälle', 'Sehr hoher Blutdruck'] },
       { n: 'v3', typ: 'DD',
-        txt: '68 J., weiblich, lange schlecht eingestellter Bluthochdruck, Tabletten „seit Wochen weggelassen“. Seit einer Stunde Kopfschmerz und Übelkeit, jetzt zunehmend schläfrig. Die rechte Hand ist kraftlos, die rechte Pupille ist weiter als die linke. HF 62/min, RR 242/132 mmHg, BZ 128 mg/dl.',
+        txt: '68 J., weiblich, lange schlecht eingestellter Bluthochdruck, Tabletten „seit Wochen weggelassen“. Seit einer Stunde Kopfschmerz und Übelkeit, jetzt zunehmend schläfrig. Die rechte Hand ist kraftlos, die linke Pupille ist weiter als die rechte. HF 62/min, RR 242/132 mmHg, BZ 128 mg/dl.',
         falsch: [['Hypertensive Enzephalopathie', 'Kopfschmerz, Übelkeit und RR 242/132 passen – aber Halbseitenschwäche und Anisokorie sind fokale Zeichen einer Blutung.'], ['Hypertensiver Notfall ohne Organschaden', 'Schläfrigkeit, Parese und Anisokorie sind schwere Organschäden.'], ['Hypoglykämie', 'BZ 128 mg/dl schließt sie aus.']],
         warum: ['Unbehandelte Hypertonie, sehr hoher RR', 'Fokales Defizit + Bewusstseinsminderung + Anisokorie', 'Relative Bradykardie bei hohem RR = Hirndruck'] }
     ]
@@ -125,9 +125,9 @@ window.ET_KV.push(
         falsch: [['Zervikalsyndrom (verspannter Nacken)', 'Plötzliches Maximum, Bewusstlosigkeit und Pupillenstörung sind nie eine Verspannung.'], ['Synkope (vasovagal)', 'Die kurze Bewusstlosigkeit folgt dem Kopfschmerz, danach bleibt er verwirrt – das ist keine harmlose Synkope.'], ['Migräne', 'Keine bekannte Migräne, Bewusstlosigkeit und Okulomotoriusparese passen nicht.']],
         warum: ['Erster Donnerschlag vor Tagen = Warnblutung', 'Jetzt erneut mit Bewusstlosigkeit und Erbrechen', 'Ptosis + weite Pupille: Okulomotorius durch Aneurysma'] },
       { n: 'v3', typ: 'DD',
-        txt: '38 J., weiblich, kennt ihre Migräne seit Jahren. Heute aber „ganz anders“: Beim Joggen von einer Sekunde auf die andere stärkster Kopfschmerz im ganzen Kopf, keine Flimmersehen vorher. Erbrechen, Nacken steif. Temp. 36,9 °C, HF 66/min, RR 172/96 mmHg, GCS 15, keine Lähmung.',
-        falsch: [['Migräneattacke', 'Die Patientin kennt ihre Migräne – und sagt, dieser Kopfschmerz ist anders und schlagartig. Das ist ein Red Flag.'], ['Meningitis', 'Kein Fieber, schlagartiger Beginn.'], ['Spannungskopfschmerz', 'Drückend und mäßig, nie schlagartig mit Erbrechen und Meningismus.']],
-        warum: ['„Anders als sonst“ + Maximum in Sekunden', 'Auslöser Anstrengung', 'Meningismus + Erbrechen ohne Fieber'] }
+        txt: '38 J., weiblich, kennt ihre Migräne seit Jahren. Heute aber „ganz anders“: Beim Joggen von einer Sekunde auf die andere stärkster Kopfschmerz im ganzen Kopf, kein Flimmersehen vorher. Erbrechen, Nackenschmerzen. Temp. 36,9 °C, HF 66/min, RR 172/96 mmHg, GCS 15, keine Lähmung.',
+        falsch: [['Migräneattacke', 'Die Patientin kennt ihre Migräne – und sagt, dieser Kopfschmerz ist anders und schlagartig. Das ist ein Red Flag.'], ['Meningitis', 'Kein Fieber, schlagartiger Beginn.'], ['Spannungskopfschmerz', 'Drückend und mäßig, nie schlagartig mit Erbrechen.']],
+        warum: ['„Anders als sonst“ + Maximum in Sekunden', 'Auslöser Anstrengung', 'Erbrechen + Nackenschmerz ohne Fieber (Meningismus kommt oft erst nach Stunden)'] }
     ]
   },
   {
@@ -146,8 +146,8 @@ window.ET_KV.push(
         falsch: [['Psychogener (dissoziativer) Anfall', 'Zyanose, SpO₂ 85 %, blutiger Speichel und fehlendes Erwachen zwischen den Phasen: Das ist ein echter, gefährlicher Anfall.'], ['Konvulsive Synkope', 'Dauert Sekunden, nicht Minuten.'], ['Hypoglykämie', 'BZ 118 mg/dl schließt sie aus.']],
         warum: ['Anfall > 5 min bzw. Serie ohne Wiedererlangen des Bewusstseins', 'Hypoxie (SpO₂ 85 %), Hyperkapnie (etCO₂ 50 mmHg)', 'Sofort Midazolam nach SAA – nicht weiter abwarten'] },
       { n: 'v3', typ: 'DD', richtig: 'Generalisierter Krampfanfall bei Alkoholentzug',
-        txt: '52 J., männlich, trinkt täglich eine Flasche Schnaps, seit zwei Tagen wegen Magenschmerzen nichts mehr. Seine Frau: Er sei plötzlich umgefallen, steif geworden und habe gut eine Minute an Armen und Beinen gezuckt, der Kopf nach rechts gedreht. Jetzt nach 15 Minuten noch verwirrt, zittrig, schwitzt. Blut am Zungenrand. HF 112/min, RR 162/94 mmHg, Temp. 37,6 °C, BZ 92 mg/dl, keine Lähmung, keine Kopfverletzung.',
-        falsch: [['Konvulsive Synkope', 'Dabei zuckt es nur Sekunden, und der Patient ist sofort wieder orientiert – hier eine Minute Zuckungen, Zungenbiss und lange Verwirrtheit.'], ['Psychogener (dissoziativer) Anfall', 'Seitlicher Zungenbiss, Kopfwendung und postiktale Verwirrtheit sprechen für einen epileptischen Anfall; der Entzug ist ein klarer Auslöser.'], ['Hypoglykämie', 'BZ 92 mg/dl schließt sie als Auslöser aus – bei Alkoholikern trotzdem immer messen.']],
+        txt: '52 J., männlich, trinkt täglich eine Flasche Schnaps, seit zwei Tagen wegen Magenschmerzen nichts mehr. Seine Frau: Er sei plötzlich umgefallen, steif geworden und habe gut eine Minute an Armen und Beinen gezuckt. Jetzt nach 15 Minuten noch verwirrt, zittrig, schwitzt. Blut am seitlichen Zungenrand. HF 112/min, RR 162/94 mmHg, Temp. 37,6 °C, BZ 92 mg/dl, keine Lähmung, keine Kopfverletzung.',
+        falsch: [['Konvulsive Synkope', 'Dabei zuckt es nur Sekunden, und der Patient ist sofort wieder orientiert – hier eine Minute Zuckungen, Zungenbiss und lange Verwirrtheit.'], ['Psychogener (dissoziativer) Anfall', 'Seitlicher Zungenbiss und postiktale Verwirrtheit sprechen für einen epileptischen Anfall; der Entzug ist ein klarer Auslöser.'], ['Hypoglykämie', 'BZ 92 mg/dl schließt sie als Auslöser aus – bei Alkoholikern trotzdem immer messen.']],
         warum: ['Täglicher Alkohol, seit 2 Tagen Abstinenz = Entzug (Zittern, Schwitzen, Tachykardie)', 'Tonisch, dann klonisch ca. 1 min, Zungenbiss, Nachphase mit Verwirrtheit', 'Konvulsive Synkope: < 30 s, sofort orientiert'] }
     ]
   },
@@ -167,8 +167,8 @@ window.ET_KV.push(
         falsch: [['Exsikkose (Dehydratation)', 'Rasselgeräusche, SpO₂ 89 % und AF 28 zeigen einen Fokus in der Lunge; Hypothermie ist bei Alten ein Warnzeichen.'], ['Schlaganfall', 'Keine fokalen Zeichen.'], ['Pneumonie ohne Organdysfunktion', 'qSOFA 3 (AF, RR, Vigilanz): Die Lungenentzündung hat bereits zur Sepsis geführt.']],
         warum: ['Alte Menschen: oft Hypothermie statt Fieber, „nicht wie sonst“', 'qSOFA 3', 'Pulmonaler Fokus: Husten, Rasselgeräusche, SpO₂ 89 %'] },
       { n: 'v3', typ: 'DD', richtig: 'Septischer Schock',
-        txt: '54 J., weiblich, vor acht Tagen Chemotherapie bei Brustkrebs. Seit dem Morgen Schüttelfrost, „wie eine Grippe“, jetzt schwach und verlangsamt. Haut kalt und marmoriert an den Beinen. AF 28/min, HF 132/min, RR 78/45 mmHg, SpO₂ 94 %, Temp. 38,9 °C. Nach 1.000 ml VEL RR 84/48 mmHg. Keine Hautausschläge, keine Atemnot in Ruhe.',
-        falsch: [['Influenza', 'Eine Grippe macht keinen anhaltenden Schock trotz Volumen – nach Chemotherapie ist jedes Fieber eine Sepsis, bis das Gegenteil bewiesen ist.'], ['Lungenarterienembolie', 'Tumor erhöht das Risiko, aber Fieber 38,9 °C, Schüttelfrost und marmorierte Haut sprechen für eine Infektion; keine Atemnot, SpO₂ 94 %.'], ['Exsikkose (Dehydratation)', 'Volumen bessert kaum, dazu hohes Fieber nach Chemotherapie (Neutropenie).']],
+        txt: '54 J., weiblich, vor acht Tagen Chemotherapie bei Brustkrebs. Seit dem Morgen Schüttelfrost, „wie eine Grippe“, jetzt schwach und verlangsamt. Haut kalt und marmoriert an den Beinen. AF 28/min, HF 132/min, RR 78/45 mmHg, SpO₂ 94 %, Temp. 38,9 °C. Nach 1.000 ml VEL RR 84/48 mmHg. Keine Hautausschläge, kein Thoraxschmerz, keine Beinschwellung.',
+        falsch: [['Influenza', 'Eine Grippe macht keinen anhaltenden Schock trotz Volumen – nach Chemotherapie ist jedes Fieber eine Sepsis, bis das Gegenteil bewiesen ist.'], ['Lungenarterienembolie', 'Tumor und Chemotherapie erhöhen das Risiko – aber Fieber mit Schüttelfrost, kein Thoraxschmerz, keine Beinschwellung und SpO₂ 94 % sprechen für eine Infektion. Präklinisch nie sicher auszuschließen.'], ['Exsikkose (Dehydratation)', 'Volumen bessert kaum, dazu hohes Fieber nach Chemotherapie (Neutropenie).']],
         warum: ['Chemotherapie vor 8 Tagen = Neutropenie-Risiko', 'Fieber + qSOFA 3', 'Hypotonie trotz Volumen = Schock'] }
     ]
   },
@@ -188,9 +188,9 @@ window.ET_KV.push(
         falsch: [['Sepsis', 'Fieber und Infekt sind da, aber Miosis und AF 6/min passen nicht – eine Sepsis macht Tachypnoe.'], ['Schlaganfall', 'Keine fokalen Ausfälle; enge Pupillen und Bradypnoe sprechen für eine Vergiftung.'], ['Hypoglykämie', 'BZ 132 mg/dl schließt sie aus.']],
         warum: ['Fentanylpflaster + Fieber + Wärmflasche = deutlich höhere Aufnahme', 'Miosis, AF 6/min, Somnolenz', 'Pflaster entfernen, beatmen, Naloxon nach SAA titrieren'] },
       { n: 'v3', typ: 'DD',
-        txt: '22 J., männlich, nach einer Party von Freunden im Hauseingang gefunden, riecht nach Alkohol. Keine Verletzungszeichen am Kopf. Reagiert nicht auf Ansprache, nur Abwehr auf Schmerz. Pupillen eng, schnarchende Atmung, AF 6/min, etCO₂ 58 mmHg, SpO₂ 82 %, HF 60/min, BZ 98 mg/dl. In der Jacke ein Blister „Tilidin“.',
-        falsch: [['Alkoholintoxikation', 'Alkohol kann dabei sein, erklärt aber nicht die engen Pupillen mit AF 6/min – und der Tilidin-Blister ist ein Opioid.'], ['Schädel-Hirn-Trauma', 'Keine Verletzungszeichen; trotzdem nach Besserung erneut untersuchen.'], ['Hypoglykämie', 'BZ 98 mg/dl schließt sie aus.']],
-        warum: ['Miosis + Bradypnoe + Koma = opioides Toxidrom', 'Hyperkapnie (etCO₂ 58 mmHg)', 'Tilidin ist ein Opioid; Mischintoxikation mit Alkohol häufig'] }
+        txt: '22 J., männlich, nach einer Party von Freunden im Hauseingang gefunden, riecht nach Alkohol. Keine Verletzungszeichen am Kopf. Reagiert nicht auf Ansprache, nur Abwehr auf Schmerz. Pupillen eng, schnarchende Atmung, AF 6/min, etCO₂ 58 mmHg, SpO₂ 82 %, HF 60/min, BZ 98 mg/dl. In der Jacke ein fast leerer Blister Oxycodon.',
+        falsch: [['Alkoholintoxikation', 'Alkohol kann dabei sein, erklärt aber nicht die engen Pupillen mit AF 6/min – und Oxycodon ist ein Opioid.'], ['Schädel-Hirn-Trauma', 'Keine Verletzungszeichen; trotzdem nach Besserung erneut untersuchen.'], ['Hypoglykämie', 'BZ 98 mg/dl schließt sie aus.']],
+        warum: ['Miosis + Bradypnoe + Koma = opioides Toxidrom', 'Hyperkapnie (etCO₂ 58 mmHg)', 'Oxycodon-Blister; Mischintoxikation mit Alkohol häufig – Alkohol verstärkt die Atemdepression'] }
     ]
   },
   {
@@ -218,32 +218,32 @@ window.ET_KV.push(
     id: 'alkylphosphat', name: 'Alkylphosphatvergiftung (cholinerge Krise)', bereich: 3, kurz: 'Organophosphate (Pflanzenschutz, E 605) hemmen die Cholinesterase',
     leit: ['„Feucht und langsam“: Miosis, Bradykardie, Schwitzen, Speichelfluss, Tränen', 'SLUDGE: Speichel, Tränen, Urin, Stuhl, Magen-Darm, Erbrechen', 'Bronchorrhö und Bronchospasmus („brodelnde Atmung“)', 'Nikotinerg: Muskelfaszikulationen, später Muskelschwäche, Atemlähmung', 'Knoblauch- oder Chemikaliengeruch, Pflanzenschutzmittel'],
     dd: ['Kardiales Lungenödem', 'Opioidintoxikation (Miosis, aber trocken)', 'Gastroenteritis', 'Anaphylaxie', 'Hitzschlag'],
-    red: ['Eigenschutz: Handschuhe, Kleidung entfernen, Kontamination (Erbrochenes, Haut)', 'Atemlähmung, massive Bronchorrhö → Atropin nach Ärztin / Arzt bzw. SOP, hohe Dosen', 'Kein Mund-zu-Mund'],
+    red: ['Eigenschutz: Handschuhe, Kleidung entfernen, Kontamination (Erbrochenes, Haut)', 'Atemlähmung, massive Bronchorrhö → Absaugen, O₂, Beatmung, Notarzt: hochdosiert Atropin 2–5 mg i.v. (nicht SAA) + ggf. Obidoxim', 'Kein Mund-zu-Mund'],
     faelle: ['alkylphosphat'], src: 'Krankheitsbild „Intoxikationen“ (Kompendium) · Themenfeld 6 · Fall „Der Landwirt schwitzt und sabbert“',
     v: [
       { n: 'v1', typ: 'typisch',
         txt: '58 J., männlich, Landwirt, hat ohne Schutz Pflanzenschutzmittel gemischt. Er liegt schweißnass vor dem Schuppen, Speichel läuft aus dem Mund, die Atmung brodelt, die Hose ist nass. Stecknadelkopfpupillen, Zucken der Muskeln an den Oberarmen, Geruch nach Knoblauch. HF 42/min, RR 92/54 mmHg, AF 28/min, SpO₂ 86 %.',
-        falsch: [['Opioidintoxikation', 'Miosis passt, aber Opioide machen keine nasse Haut, keinen Speichelfluss und keine Bronchorrhö – und AF 28 statt Bradypnoe.'], ['Kardiales Lungenödem', 'Brodelnde Atmung passt, aber nicht Miosis, Speichelfluss, Einnässen und Muskelzucken.'], ['Hitzschlag', 'Hitzschlag macht weite Pupillen und Tachykardie, nicht Miosis und HF 42/min.']],
+        falsch: [['Opioidintoxikation', 'Miosis passt, aber Opioide machen keine nasse Haut, keinen Speichelfluss und keine Bronchorrhö – und AF 28 statt Bradypnoe.'], ['Kardiales Lungenödem', 'Brodelnde Atmung passt, aber nicht Miosis, Speichelfluss, Einnässen und Muskelzucken.'], ['Hitzschlag', 'Hitzschlag macht Kerntemperatur > 40 °C und Tachykardie – nicht Miosis, Speichelfluss und HF 42/min.']],
         warum: ['Pflanzenschutzmittel ohne Schutz', '„Feucht und langsam“: Schwitzen, Speichel, Bronchorrhö, Einnässen, Bradykardie, Miosis', 'Faszikulationen (nikotinerg), Knoblauchgeruch'] },
       { n: 'v2', typ: 'atypisch', richtig: 'Leichte Alkylphosphatvergiftung',
         txt: '41 J., weiblich, hat am Vormittag im Schrebergarten ein Insektenmittel aus einer unbeschrifteten Flasche gespritzt. Seit dem Mittag Übelkeit, Erbrechen, Durchfall, Bauchkrämpfe, sie schwitzt stark und sieht „verschwommen“. Pupillen eng. Augenlider zucken. HF 56/min, RR 108/66 mmHg, AF 20/min, SpO₂ 95 %, Temp. 36,8 °C.',
-        falsch: [['Gastroenteritis', 'Erbrechen und Durchfall passen, aber nicht enge Pupillen, langsamer Puls, starkes Schwitzen und Lidzucken nach Insektenmittel.'], ['Hitzeerschöpfung', 'Dabei wären die Pupillen normal oder weit und der Puls schnell.'], ['Hypoglykämie', 'Bradykardie, Miosis und Durchfall passen nicht – trotzdem BZ messen.']],
+        falsch: [['Gastroenteritis', 'Erbrechen und Durchfall passen, aber nicht enge Pupillen, langsamer Puls, starkes Schwitzen und Lidzucken nach Insektenmittel.'], ['Hitzeerschöpfung', 'Dabei wäre der Puls schnell, die Pupillen nicht eng – und Lidzucken passt nicht.'], ['Hypoglykämie', 'Bradykardie, Miosis und Durchfall passen nicht – trotzdem BZ messen.']],
         warum: ['Exposition gegenüber Insektenmittel', 'Muskarinerg: Miosis, Bradykardie, Schwitzen, Erbrechen, Durchfall', 'Nikotinerg: Faszikulationen (Lidzucken)'] },
       { n: 'v3', typ: 'DD',
-        txt: '72 J., männlich, seine Frau findet ihn in der Garage, wo er „Ungeziefermittel“ umgefüllt hat. Massive brodelnde Atemgeräusche über beiden Lungen, schaumiger Speichel, Atemnot. Er ist nass geschwitzt, die Augen tränen, enge Pupillen. HF 44/min, RR 96/58 mmHg, SpO₂ 84 %. Keine Herzerkrankung bekannt, keine Ödeme.',
+        txt: '72 J., männlich, seine Frau findet ihn in der Garage, wo er „Ungeziefermittel“ umgefüllt hat. Massive brodelnde Atemgeräusche über beiden Lungen, schaumiger Speichel, Atemnot. Er ist nass geschwitzt, die Augen tränen, enge Pupillen. AF 30/min, HF 44/min, RR 96/58 mmHg, SpO₂ 84 %. Keine Herzerkrankung bekannt, keine Ödeme.',
         falsch: [['Kardiales Lungenödem', 'Rasselgeräusche passen, aber nicht Tränenfluss, Speichelfluss, Miosis und Bradykardie – und keine Herzvorgeschichte.'], ['Opioidintoxikation', 'Enge Pupillen passen, aber Opioide machen trockene Atemwege und Bradypnoe, nicht Bronchorrhö.'], ['Anaphylaxie', 'Keine Urtikaria, keine Schwellung; Anaphylaxie macht Tachykardie, nicht HF 44/min.']],
         warum: ['Exposition (Ungeziefermittel)', 'Bronchorrhö + Speichel + Tränen + Schwitzen + Miosis + Bradykardie', 'Lungenödem-Mimic: an die cholinerge Krise denken'] }
     ]
   },
   {
     id: 'anaphylaxie', name: 'Anaphylaxie', bereich: 3, kurz: 'Akute systemische allergische Reaktion',
-    leit: ['Minuten nach Auslöser (Insektenstich, Nahrungsmittel, Medikament)', 'Haut: Urtikaria, Flush, Juckreiz, Angioödem (bei ca. 10–20 % fehlt die Haut!)', 'Atmung: Heiserkeit, Stridor, Giemen', 'Kreislauf: Tachykardie, Hypotonie, Schock', 'Magen-Darm: Krämpfe, Erbrechen, Durchfall'],
+    leit: ['Minuten nach Auslöser (Insektenstich, Nahrungsmittel, Medikament)', 'Haut: Urtikaria, Flush, Juckreiz, Angioödem – Schock auch ohne Hautzeichen möglich!', 'Atmung: Heiserkeit, Stridor, Giemen', 'Kreislauf: Tachykardie, Hypotonie, Schock', 'Magen-Darm: Krämpfe, Erbrechen, Durchfall'],
     dd: ['Vasovagale Synkope', 'Asthmaanfall', 'Angioödem (Bradykinin, ACE-Hemmer) – ohne Urtikaria', 'Panikattacke / Hyperventilation', 'Lokalreaktion'],
     red: ['Stridor, Heiserkeit, Kreislaufbeteiligung → Adrenalin i.m. nach SAA, nicht zögern', 'Biphasischer Verlauf: Überwachung in der Klinik', 'Betablocker können die Adrenalinwirkung abschwächen'],
     faelle: ['anaphylaxie'], src: 'Krankheitsbild „Anaphylaxie“ (Kompendium) · BPR 2025 Anaphylaxie · SAA Adrenalin · Fall „Wespenstich im Biergarten“',
     v: [
       { n: 'v1', typ: 'typisch',
-        txt: '42 J., männlich, vor zehn Minuten im Biergarten in den Unterarm gestochen worden. Jetzt Gesicht gerötet und geschwollen, Quaddeln an Armen und Bauch, starker Juckreiz. Die Stimme klingt heiser. HF 128/min, RR 86/48 mmHg, AF 26/min, SpO₂ 91 %, leises Giemen.',
+        txt: '42 J., männlich, wurde vor zehn Minuten im Biergarten von einer Wespe in den Unterarm gestochen. Jetzt Gesicht gerötet und geschwollen, Quaddeln an Armen und Bauch, starker Juckreiz. Die Stimme klingt heiser. HF 128/min, RR 86/48 mmHg, AF 26/min, SpO₂ 91 %, leises Giemen.',
         falsch: [['Lokale Reaktion auf Insektenstich', 'Die Reaktion ist am ganzen Körper, mit Atemweg und Kreislauf – das ist systemisch.'], ['Asthmaanfall', 'Giemen passt, aber Quaddeln, Schwellung, Heiserkeit und Hypotonie zeigen die allergische Systemreaktion.'], ['Vasovagale Synkope', 'Dabei gäbe es Bradykardie und blasse Haut, keine Quaddeln und keine Heiserkeit.']],
         warum: ['Minuten nach dem Stich', 'Haut (Urtikaria, Schwellung) + Atemweg (Heiserkeit, Giemen) + Kreislauf (RR 86/48 mmHg)', 'Adrenalin i.m. nach SAA'] },
       { n: 'v2', typ: 'atypisch', richtig: 'Anaphylaxie ohne Hautbeteiligung',
@@ -267,10 +267,10 @@ window.ET_KV.push(
         txt: '46 J., weiblich, übergewichtig, zwei Stunden nach einem Schweinebraten wellenartige, heftige Schmerzen im rechten Oberbauch mit Ausstrahlung in die rechte Schulter, NRS 8. Sie läuft unruhig umher, hat erbrochen. Beim Tasten unter dem rechten Rippenbogen stoppt sie die Einatmung. HF 98/min, RR 148/88 mmHg, Temp. 37,6 °C, 12-Kanal-EKG ohne Auffälligkeiten.',
         falsch: [['Akute Pankreatitis', 'Eher gürtelförmiger Dauerschmerz, oft nach Alkohol; hier wellenförmig, rechts, Murphy positiv.'], ['Inferiorer Hinterwandinfarkt', 'Immer mitdenken – aber das 12-Kanal-EKG ist unauffällig und der Schmerz ist kolikartig und druckabhängig.'], ['Appendizitis', 'Beginnt eher periumbilikal und wandert in den rechten Unterbauch.']],
         warum: ['Nach fettreicher Mahlzeit', 'Kolikartig im rechten Oberbauch, Ausstrahlung rechte Schulter, Unruhe', 'Murphy-Zeichen positiv'] },
-      { n: 'v2', typ: 'atypisch', richtig: 'Gallenkolik mit V.a. Cholangitis',
-        txt: '74 J., männlich, seit dem Vorabend Schmerzen im rechten Oberbauch, heute Schüttelfrost. Die Augen sind gelblich, der Urin dunkel wie Cola. Er ist leicht verwirrt. Temp. 39,2 °C, HF 116/min, RR 102/62 mmHg, AF 24/min.',
+      { n: 'v2', typ: 'atypisch', richtig: 'Gallensteinleiden mit V.a. Cholangitis',
+        txt: '74 J., männlich, bekannte Gallensteine. Seit dem Vorabend krampfartige Schmerzen im rechten Oberbauch, heute Schüttelfrost. Die Augen sind gelblich, der Urin dunkel wie Cola. Er ist leicht verwirrt. Temp. 39,2 °C, HF 116/min, RR 102/62 mmHg, AF 24/min.',
         falsch: [['Hepatitis', 'Ikterus passt, aber Schüttelfrost, hohes Fieber und kolikartiger Beginn sprechen für einen Steinverschluss mit Infektion.'], ['Akute Pankreatitis', 'Ikterus und hohes Fieber mit Schüttelfrost passen besser zur Gallengangsinfektion.'], ['Urosepsis', 'Kein Harnwegsfokus; Ikterus + rechter Oberbauch zeigen die Gallenwege.']],
-        warum: ['Charcot-Trias: Schmerz rechter Oberbauch + Fieber + Ikterus', 'Schüttelfrost, Verwirrtheit, AF 24 = beginnende Sepsis', 'Steinleiden als Ursache'] },
+        warum: ['Charcot-Trias: Schmerz rechter Oberbauch + Fieber + Ikterus', 'Schüttelfrost, Verwirrtheit, AF 24 = beginnende Sepsis', 'Bekannte Gallensteine: Stein verschließt den Gallengang → Infektion (Sepsisgefahr)'] },
       { n: 'v3', typ: 'DD',
         txt: '39 J., weiblich, nachts heftige, an- und abschwellende Schmerzen rechts oben im Bauch, Ausstrahlung zum rechten Schulterblatt. Druckschmerz unter dem rechten Rippenbogen. Kein Flankenschmerz, kein Brennen beim Wasserlassen, Urin klar. Kein Alkohol. Temp. 37,4 °C, HF 92/min, RR 138/84 mmHg, 12-Kanal-EKG unauffällig.',
         falsch: [['Nierenkolik', 'Typisch wären Flankenschmerz mit Ausstrahlung in die Leiste und Blut im Urin – hier rechter Oberbauch zum Schulterblatt.'], ['Akute Pankreatitis', 'Kein Alkohol, kein gürtelförmiger Dauerschmerz.'], ['Inferiorer Hinterwandinfarkt', 'EKG unauffällig, Schmerz druckabhängig und kolikartig – ein normales EKG schließt das ACS aber nicht sicher aus.']],
