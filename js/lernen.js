@@ -80,7 +80,7 @@ window.ET = window.ET || {};
       ${ET.hubGroup('Simulation & Prüfung', [
         ['#/faelle', '🚑', 'Fälle', `${done}/${CASES.length} gespielt · Einsätze mit Live-Monitor`, '', 'hl'],
         ['#/pruefung', '📝', 'Prüfungssimulation', 'Fall, 30 Fragen und Megacode – wie im Examen'],
-        ['#/reanimation/megacode', '❤️', 'Megacode', `${cprDone}/${cpr.length} Szenarien gespielt · ALS und PLS`]
+        ['#/reanimation/megacode', '⚡', 'Megacode', `${cprDone}/${cpr.length} Szenarien gespielt · ALS und PLS`]
       ])}
       ${ET.hubGroup('Gezielte Drills', [
         ['#/ekg', '📈', 'EKG-Trainer', 'Rhythmus erkennen, schockbar oder nicht, STEMI lokalisieren'],

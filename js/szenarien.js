@@ -51,7 +51,7 @@ window.ET = window.ET || {};
   function folderHTML(open) {
     if (!SZ.length) return '';
     const done = SZ.filter(s => best(s.id) != null), avg = done.length ? Math.round(done.reduce((x, s) => x + best(s.id), 0) / done.length) : null;
-    return `<details class="panel folder" data-f="sz" ${open ? 'open' : ''}><summary><span class="fic" aria-hidden="true">⚖️</span><b>Recht, Organisation &amp; Kommunikation</b><span class="note">${SZ.length} Szenarien · ${done.length} bearbeitet${avg != null ? ' · Ø ' + avg + ' %' : ''}</span></summary>
+    return `<details class="panel folder" data-f="sz" ${open ? 'open' : ''}><summary><span class="fic" aria-hidden="true">${ET.ico('⚖️')}</span><b>Recht, Organisation &amp; Kommunikation</b><span class="note">${SZ.length} Szenarien · ${done.length} bearbeitet${avg != null ? ' · Ø ' + avg + ' %' : ''}</span></summary>
       <p class="note">Entscheidungs-Szenarien: Die Geschichte geht Schritt für Schritt weiter, nach jedem Abschnitt entscheidest du oder begründest wie in der mündlichen Prüfung.</p>
       <div class="cards">${SZ.map(card).join('')}</div></details>`;
   }
@@ -108,7 +108,7 @@ window.ET = window.ET || {};
       app().innerHTML = `<div class="pagehead"><a class="btn ghost sm" href="#/faelle">← Fälle</a><h1>Szenario: Auswertung</h1><p>${esc(s.title)}</p></div>
         <section class="panel center"><div class="score">${pct}<small> %</small></div>
           <div class="meter"><i class="${pct >= 85 ? 'good' : pct >= 60 ? 'warn' : 'bad'}" style="width:${pct}%"></i></div>
-          <p>${newBest ? '<span class="tag good">Neuer Bestwert</span> ' : `Bestwert ${prev} %. `}Falsches und unsichere Warum-Fragen liegen jetzt in der Wissenslücke (Heute → Wiederholen).</p>
+          <p>${prev == null ? '<span class="tag">Erster Versuch</span> ' : newBest ? '<span class="tag good">Neuer Bestwert</span> ' : `Bestwert ${prev} %. `}Falsches und unsichere Warum-Fragen liegen jetzt in der Wissenslücke (Heute → Wiederholen).</p>
           <div class="row center"><a class="btn primary" href="#/szenario/${s.id}" id="again">Nochmal</a><a class="btn ghost" href="#/faelle">Fälle</a></div></section>
         ${s.merke && s.merke.length ? `<section class="panel"><h3>Merke</h3><ul>${s.merke.map(m => `<li>${esc(m)}</li>`).join('')}</ul></section>` : ''}
         <section class="panel"><h3>Deine Antworten</h3><ul class="checks">${qs.map((q, i) => { const r = res[i] || 0, cl = r >= 1 ? 'ok' : r >= 0.6 ? 'part' : 'no';

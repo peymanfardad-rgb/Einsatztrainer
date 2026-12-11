@@ -29,7 +29,7 @@ window.ET = window.ET || {};
       ${ET.gamePanel ? ET.gamePanel() : ''}
       ${needsBackup() ? `<section class="panel backupbar" id="bkWarn"><span>💾 <b>${days == null ? 'Dein Lernstand wurde noch nie gesichert.' : `Letzte Sicherung vor ${days} Tagen.`}</b> Er liegt nur in diesem Browser – sichere ihn regelmäßig.</span>
         <span class="row"><button class="btn primary sm" id="bkNow">Jetzt sichern</button><a class="btn sm" href="#/profil/sicherung">Teilen / Übertragen</a></span></section>` : ''}
-      <details class="panel folder" data-o="fortschritt" ${op('fortschritt')}><summary><span class="fic" aria-hidden="true">📊</span><b>Lernfortschritt</b><span class="note">7 Bereiche</span></summary>
+      <details class="panel folder" data-o="fortschritt" ${op('fortschritt')}><summary><span class="fic" aria-hidden="true">${ET.ico('📊')}</span><b>Lernfortschritt</b><span class="note">7 Bereiche</span></summary>
         <div class="lsecs">
         ${oldBest ? '<p class="note lsold">Bewertung der Fälle erweitert (Version 1.77): Ersteindruck, Lagerung, SAMPLER und Absaugbereitschaft sind jetzt Pflichtpunkte. Ältere Bestwerte stammen aus dem alten Schema und bleiben erhalten.</p>' : ''}
         ${sec('faelle', '🚑', 'Fälle', `${played.length}/${CASES.length} gespielt${played.length ? ` · Ø ${avg} %` : ''}`, played.length / CASES.length * 100,
@@ -49,13 +49,13 @@ window.ET = window.ET || {};
         </div>
       </details>
       <div class="folders lsfold">
-        <details class="panel folder" data-o="erfolge" ${op('erfolge')}><summary><span class="fic" aria-hidden="true">🏅</span><b>Erfolge</b><span class="note">${got}/${(ET.BADGES || []).length} Abzeichen · 🔥 ${st.n} ${st.n === 1 ? 'Tag' : 'Tage'}</span></summary><div class="lsb">${ET.erfolgeHTML ? ET.erfolgeHTML() : ''}</div></details>
-        <details class="panel folder" data-o="sicherung" ${op('sicherung')}><summary><span class="fic" aria-hidden="true">💾</span><b>Sicherung & Übertragen</b><span class="note${needsBackup() ? ' bkdue' : ''}">${bkTxt}</span></summary><div class="lsb">
+        <details class="panel folder" data-o="erfolge" ${op('erfolge')}><summary><span class="fic" aria-hidden="true">${ET.ico('🏅')}</span><b>Erfolge</b><span class="note">${got}/${(ET.BADGES || []).length} Abzeichen · 🔥 ${st.n} ${st.n === 1 ? 'Tag' : 'Tage'}</span></summary><div class="lsb">${ET.erfolgeHTML ? ET.erfolgeHTML() : ''}</div></details>
+        <details class="panel folder" data-o="sicherung" ${op('sicherung')}><summary><span class="fic" aria-hidden="true">${ET.ico('💾')}</span><b>Sicherung & Übertragen</b><span class="note${needsBackup() ? ' bkdue' : ''}">${bkTxt}</span></summary><div class="lsb">
           <div class="row"><button class="btn primary" id="exp">Lernstand sichern (Datei)</button>${canShareFile() ? '<button class="btn" id="share">Teilen / auf anderes Gerät</button>' : ''}<label class="btn">Sicherung laden<input type="file" id="imp" accept="application/json" hidden></label></div>
           <p class="note">Letzte Sicherung: ${days == null ? 'noch nie' : days === 0 ? 'heute' : `vor ${days} Tagen`}. Übertragen auf ein anderes Gerät: Datei sichern oder teilen (z.B. per Messenger, E-Mail, Cloud), dort „Sicherung laden“. Die Datei enthält auch den Karteikarten-Plan und das Review-Log.</p>
           <p class="note" id="msg"></p>
         </div></details>
-        <details class="panel folder" data-o="einstellungen" ${op('einstellungen')}><summary><span class="fic" aria-hidden="true">⚙️</span><b>Einstellungen</b><span class="note">Darstellung, Ton, Karteikarten</span></summary><div class="lsb">
+        <details class="panel folder" data-o="einstellungen" ${op('einstellungen')}><summary><span class="fic" aria-hidden="true">${ET.ico('⚙️')}</span><b>Einstellungen</b><span class="note">Darstellung, Ton, Karteikarten</span></summary><div class="lsb">
           <h3 class="sr-only">Einstellungen</h3>${ET.updateRowHTML ? ET.updateRowHTML() : ''}
           <label class="field">Darstellung <select id="theme"><option value="auto">Wie das Gerät</option><option value="light">Hell</option><option value="dark">Dunkel</option></select></label>
           <label class="field"><input type="checkbox" id="beepSet" ${SET.beep ? 'checked' : ''}> Monitor-Ton standardmäßig an</label>
@@ -68,7 +68,7 @@ window.ET = window.ET || {};
           <h4>Zurücksetzen</h4>
           <div class="row"><button class="btn bad" id="reset">Alles zurücksetzen</button><span class="note">Löscht den gesamten Lernstand auf diesem Gerät – vorher sichern.</span></div>
         </div></details>
-        <details class="panel folder" data-o="install" ${op('install')}><summary><span class="fic" aria-hidden="true">📲</span><b>App installieren</b><span class="note">${isInstalled() ? 'installiert' : 'für den Startbildschirm'}</span></summary><div class="lsb"><p>Als installierte App startet der EinsatzTrainer vom Startbildschirm wie eine normale App und funktioniert ohne Internet.</p>${isInstalled() ? '<p class="note"><b>✓ Die App läuft bereits als installierte App.</b></p>' : '<button class="btn primary" id="inst">Jetzt installieren</button><div id="instmsg"></div>'}<p class="note">Inhalte: ${CASES.length} Fälle · ${DRUGS.length} Medikamente · ${Object.keys(EKG.INFO).length - 1} Rhythmen · Version ${window.ET_VERSION}</p>${window.ET_SAA ? `<p class="note" id="saaprof">📚 ${esc(window.ET_SAA.text())}</p>` : ''}</div></details>
+        <details class="panel folder" data-o="install" ${op('install')}><summary><span class="fic" aria-hidden="true">${ET.ico('📲')}</span><b>App installieren</b><span class="note">${isInstalled() ? 'installiert' : 'für den Startbildschirm'}</span></summary><div class="lsb"><p>Als installierte App startet der EinsatzTrainer vom Startbildschirm wie eine normale App und funktioniert ohne Internet.</p>${isInstalled() ? '<p class="note"><b>✓ Die App läuft bereits als installierte App.</b></p>' : '<button class="btn primary" id="inst">Jetzt installieren</button><div id="instmsg"></div>'}<p class="note">Inhalte: ${CASES.length} Fälle · ${DRUGS.length} Medikamente · ${Object.keys(EKG.INFO).length - 1} Rhythmen · Version ${window.ET_VERSION}</p>${window.ET_SAA ? `<p class="note" id="saaprof">📚 ${esc(window.ET_SAA.text())}</p>` : ''}</div></details>
       </div>`;
     // geöffnete Bereiche merken
     app().querySelectorAll('details[data-o]').forEach(el => el.addEventListener('toggle', () => {

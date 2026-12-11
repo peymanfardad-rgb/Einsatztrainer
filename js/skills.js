@@ -41,7 +41,7 @@ window.ET = window.ET || {};
     const ok = SK.filter(s => (rec(s.id) || {}).ok).length;
     app().innerHTML = `<div class="pagehead"><a class="btn ghost sm" href="#/training">← Training</a><h1>Skill-Trainer</h1>
       <p>Maßnahmen für die praktische Prüfung: Schritte in der richtigen Reihenfolge antippen – mit SAA-Rahmen, ⚠ kritischen Schritten und Fallen. ${ok}/${SK.length} bestanden.</p></div>
-      <div class="sklist">${SK.map(s => { const r = rec(s.id); return `<a class="panel skcard" href="#/skills/${s.id}"><span class="ti" aria-hidden="true">${s.icon || '🖐️'}</span><span><b>${esc(s.name)}</b><span class="note">${s.steps.length} Schritte · ${recTxt(s)}</span></span>${r && r.ok ? '<span class="tag good">✓</span>' : ''}</a>`; }).join('')}</div>
+      <div class="sklist">${SK.map(s => { const r = rec(s.id); return `<a class="panel skcard" href="#/skills/${s.id}"><span class="ti" aria-hidden="true">${ET.ico(s.icon || '🖐️')}</span><span><b>${esc(s.name)}</b><span class="note">${s.steps.length} Schritte · ${recTxt(s)}</span></span>${r && r.ok ? '<span class="tag good">✓</span>' : ''}</a>`; }).join('')}</div>
       <p class="note">Lernmodus: Ablauf mit Begründungen, Fehler werden nur erklärt. Prüfungsmodus: Abbruch bei Fallen und übersprungenen ⚠-Schritten, Fehler landen in der <a href="#/luecken">Wissenslücke</a>. Nur zu Ausbildungszwecken – maßgeblich sind die SAA/BPR 2025 und dein ÄLRD.</p>`;
   });
 

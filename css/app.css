@@ -146,11 +146,11 @@ details.panel[open]>summary::after{transform:rotate(180deg)}
 .num.rr .nv{font-size:1.45rem}
 .num.alarm{animation:alarm 1s steps(2) infinite}
 @keyframes alarm{50%{background:#5a1010;border-color:#FF4D4D}}
-.num.flash{animation:flash .9s ease-out}
+.num.num-flash{animation:flash .9s ease-out}
 @keyframes flash{0%{box-shadow:0 0 0 3px #ffffffaa}100%{box-shadow:0 0 0 0 transparent}}
-.mon-tools{position:absolute;top:12px;right:12px}
+.mon-tools{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px}
 .mt{background:#0b1214cc;color:#C9D3D4;border:1px solid #2a3a3e;border-radius:8px;padding:4px 10px;font:600 .8rem var(--f);cursor:pointer;min-height:32px}
-@media (prefers-reduced-motion: reduce){.num.alarm{animation:none;background:#5a1010}.num.flash{animation:none}}
+@media (prefers-reduced-motion: reduce){.num.alarm{animation:none;background:#5a1010}.num.num-flash{animation:none}}
 
 .groups{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
 .grp{display:flex;flex-direction:column;align-items:center;gap:2px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:10px;padding:8px 4px;cursor:pointer;font:inherit;min-height:56px}
@@ -972,7 +972,7 @@ mark.ub:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
 /* Überschriften-Ebenen 1.99.1 (Impeccable F20): Abschnitte als h2, gleiche Optik wie h3 */
 h2.sh{font-size:1.1rem;font-weight:600}
 /* Sprungziel unter der festen Kopfzeile (Impeccable F3) */
-.panel.drug{scroll-margin-top:76px}
+.panel.drug{scroll-margin-top:calc(140px + env(safe-area-inset-top))}
 
 /* Medikamente nachschlagen 1.99.2 (Impeccable F4, F6): Suche zuerst, Patient als eine Zeile */
 .msearch{margin-bottom:10px}
@@ -996,7 +996,6 @@ h1,h2,h3,h4,.pagehead h1,.tileh,.flh{text-wrap:balance}
 p,li,.note,.hint,summary span{text-wrap:pretty}
 
 /* Entschlacken 1.99.5 (Impeccable F11, F12, F22) */
-body.lookup .gchip{display:none}
 .lgrp+.lgrp{margin-top:10px}
 .lgh{font-size:.78rem;font-weight:700;color:var(--muted);margin:0 0 4px;text-transform:none}
 /* Medikamenten-Ordner flacher: Indikation als Abschnitt mit Trennlinie statt Karte in der Karte */
@@ -1088,9 +1087,6 @@ details.lsec>summary{padding:10px 2px}
 /* Feinschliff Runde 2 1.99.16 (Impeccable Kritik 2, F10/F11 + Pfeil) */
 /* F10: Einsatz-Tab nur als aktiv gefüllt; sonst neutraler Ring wie die anderen Tabs (Form bleibt, kein Springen) */
 .tabbar a.hl:not(.on) .ring{border-color:var(--line);background:transparent}
-/* F11: im Einsatz ist der Profil-Chip ausgeblendet – ruhiger Hinweis, warum */
-body.lookup .top .wrap::after{content:"Nachschlagen";margin-left:auto;color:var(--muted);font-size:.78rem;font-weight:700;white-space:nowrap}
-body.lookup .top .wrap:has(.offline:not([hidden]))::after{margin-left:0}
 /* Pfeil ▾ bleibt rechts mittig, auch wenn die Beschreibung zweizeilig umbricht */
 .drug>summary{position:relative;padding-right:24px}
 .drug>summary::after{position:absolute;right:2px;top:0;bottom:0;display:flex;align-items:center}
@@ -1134,3 +1130,25 @@ body.lookup .top .wrap:has(.offline:not([hidden]))::after{margin-left:0}
 @media (min-width:760px){.updbar{bottom:16px}}
 .updrow .note{flex-basis:100%;margin:0}
 .field input[type=number]{min-height:44px;width:6em;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;padding:0 8px}
+/* ===== Feinschliff 1.124.0 (Impeccable Kritik 3) ===== */
+/* F7: Linien-Icons statt Emoji – gleicher Strich wie die Tableiste */
+.ico{width:22px;height:22px;display:block;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.fic{color:var(--accent)}
+.hrow .ti{display:grid;place-items:center;width:36px;height:36px;border-radius:9px;background:var(--accent-soft);color:var(--accent)}
+.hrow.hl .ti{background:var(--surface)}
+.skcard .ti{display:grid;place-items:center;width:40px;height:40px;border-radius:10px;background:var(--accent-soft);color:var(--accent);flex:none}
+/* F8: Profil von Heute aus erreichbar */
+.homeprof{margin:16px 0 0}
+/* F11: Auswertung – das Wichtigste zuerst, alle Punkte aufklappbar */
+.dfirst .checks li{background:var(--bad-soft)}
+.dfirst .checks li .why{color:var(--ink)}
+details.panel.dall>summary h3{margin:0}
+/* F10 (teilweise): viele Hervorhebungen in Lernseiten – halbfett statt fett, damit sie den Text nicht zerhacken */
+.panel.lab .teach b{font-weight:600}
+/* F21: Profil-Chip auf dem Handy rechts (die Navigation ist dort ausgeblendet) */
+@media (max-width:759px){.nav ~ .gchip{margin-left:auto}}
+.nw{white-space:nowrap}
+/* F12: Abzeichen-Hinweis unten über der Tableiste statt über der Überschrift */
+.gtoast{top:auto;bottom:calc(80px + env(safe-area-inset-bottom))}
+@media (min-width:760px){.gtoast{bottom:24px}}
+.rec .ri{display:grid;place-items:center;width:36px;height:36px;border-radius:9px;background:var(--accent-soft);color:var(--accent);flex:none}

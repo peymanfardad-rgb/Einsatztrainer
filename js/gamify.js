@@ -57,7 +57,7 @@ window.ET = window.ET || {};
     P.gaps = {}; P.srs = {}; P.srsRev = {}; P.srsClear = {};
     if (ET.SRS) { [...ET.SRS.REG.keys()].filter(id => /^gap:/.test(id)).forEach(ET.SRS.unregister); ET.SRS.logClear(); }
     P.fsrsStart = Date.now();
-    save();
+    save(false);   // Umstellung beim Start ist kein Lerntag
     return had;
   }
   fsrsMigrate();
@@ -111,11 +111,11 @@ window.ET = window.ET || {};
     let changed = false;
     if (fresh.length) { fresh.forEach(b => { P.badges[b[0]] = Date.now(); }); changed = true; if (!first) toast(`<b>🏅 Abzeichen freigeschaltet</b><span>${fresh.map(b => `${b[1]} ${esc(b[2])}`).join(' · ')}</span>`); }
     if (P.lvlSeen !== lv.n) { if (!first && lv.n > P.lvlSeen) toast(`<b>⭐ Level ${lv.n} erreicht</b><span>${esc(lv.name)} – ${xp} XP</span>`); P.lvlSeen = lv.n; changed = true; }
-    if (changed) save();
+    if (changed) save(false);   // Abzeichen/Level merken ist kein Lernen – zählt nicht für die Serie (Impeccable Kritik 3, F20)
     const chip = document.getElementById('gchip');
     if (chip) {
       const s = streak(), bk = ET.needsBackup && ET.needsBackup();
-      chip.innerHTML = `<span class="gpro">Profil</span><span class="gl">Lv ${lv.n}</span><span class="gx">${xp} XP</span>${s.n ? `<span class="gs" title="Tage in Folge">🔥 ${s.n}</span>` : ''}${bk ? '<span class="gdot" aria-hidden="true"></span>' : ''}`;
+      chip.innerHTML = `<span class="gpro">Profil</span><span class="gl">Lv ${lv.n}</span>${s.n ? `<span class="gs" title="Tage in Folge gelernt">🔥 ${s.n}</span>` : ''}${bk ? '<span class="gdot" aria-hidden="true"></span>' : ''}`;
       chip.title = `${lv.name} – ${xp} XP${bk ? ' · Sicherung fehlt oder ist älter als 7 Tage' : ''}`;
       chip.setAttribute('aria-label', `Profil: Level ${lv.n}, ${xp} XP${bk ? ' – Lernstand sichern!' : ''}`);
     }

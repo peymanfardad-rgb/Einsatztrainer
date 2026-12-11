@@ -38,9 +38,9 @@ window.ET = window.ET || {};
     const gd = gapDue().length;
     const recs = [...(gd ? [{ i: '🧩', t: `${gd} Fehler aus der Wissenslücke`, d: 'Wiederholen, solange sie frisch sind.', h: '#/luecken/lernen' }] : []),
       ...recommendations().filter(r => r.h !== '#/karten/lernen')].slice(0, first ? 1 : 3);
-    return `<section class="panel today"><h2>${first ? 'Danach' : 'Heute empfohlen'}</h2>
+    return `<section class="panel today"><h2>${first ? 'Als Nächstes' : 'Heute empfohlen'}</h2>
       ${runs + cpr + ans ? `<p class="note">Heute erledigt: ${runs} ${runs === 1 ? 'Einsatz' : 'Einsätze'} · ${cpr} Megacode · ${ans} Fragen / Karten</p>` : ''}
-      ${recs.length ? `<div class="recs">${recs.map(r => `<a class="rec" href="${r.h}"><span class="ri">${r.i}</span><span><b>${esc(r.t)}</b><span class="why">${esc(r.d)}</span></span></a>`).join('')}</div>` : '<p class="note">Für heute ist alles erledigt.</p>'}</section>`;
+      ${recs.length ? `<div class="recs">${recs.map(r => `<a class="rec" href="${r.h}"><span class="ri" aria-hidden="true">${ET.ico(r.i)}</span><span><b>${esc(r.t)}</b><span class="why">${esc(r.d)}</span></span></a>`).join('')}</div>` : '<p class="note">Für heute ist alles erledigt.</p>'}</section>`;
   }
   // „Wiederholen“: Wissenslücke zuerst, dann fällige Karten, dann alle Decks als kompakte Liste
   function reviewHTML() {
@@ -77,10 +77,11 @@ window.ET = window.ET || {};
       <span class="row"><a class="btn primary sm" href="#/karten">Karten ansehen</a><button class="btn ghost sm" id="fsrsOk">OK</button></span></section>` : ''}
     ${welcome ? todayHTML(true) : `<div class="homegrid">${todayHTML()}
     ${reviewHTML()}</div>`}
+    <p class="homeprof"><a class="btn" href="#/profil">Profil: Lernstand, Sicherung, Einstellungen</a></p>
 `;
     if ($('#heroDice')) $('#heroDice').onclick = () => { if (ET.fcNewBlind) ET.fcNewBlind(); };   // immer ein neuer Zufallsfall
-    if ($('#welcomeOk')) $('#welcomeOk').onclick = () => { P.welcomeDone = 1; ET.save(); render(); };
-    if ($('#fsrsOk')) $('#fsrsOk').onclick = () => { delete P.fsrsNotice; ET.save(); render(); };
+    if ($('#welcomeOk')) $('#welcomeOk').onclick = () => { P.welcomeDone = 1; ET.save(false); render(); };
+    if ($('#fsrsOk')) $('#fsrsOk').onclick = () => { delete P.fsrsNotice; ET.save(false); render(); };
   });
 
   Object.assign(ET, { recommendations });

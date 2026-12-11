@@ -24,10 +24,11 @@ window.ET = window.ET || {};
   const P = store.get('et-progress', null) || { best: {}, runs: [], ekg: {} };
   P.best = P.best || {}; P.runs = P.runs || []; P.ekg = P.ekg || {}; P.cpr = P.cpr || {}; P.cprRuns = P.cprRuns || []; P.exams = P.exams || [];
   // jedes Speichern = Aktivität an diesem Tag (für die Lernserie in js/gamify.js)
-  const save = () => {
-    const d = new Date(), k = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-    P.days = P.days || {}; P.days[k] = (P.days[k] || 0) + 1;
-    const ks = Object.keys(P.days); if (ks.length > 400) ks.sort().slice(0, ks.length - 400).forEach(x => delete P.days[x]);
+  // save(false): nur speichern, ohne den Tag als Lerntag zu zählen (Einstellungen, Abzeichen, Hinweise schließen)
+  const save = (learn = true) => {
+    if (learn) { const d = new Date(), k = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+      P.days = P.days || {}; P.days[k] = (P.days[k] || 0) + 1;
+      const ks = Object.keys(P.days); if (ks.length > 400) ks.sort().slice(0, ks.length - 400).forEach(x => delete P.days[x]); }
     store.set('et-progress', P);
   };
   const SET = store.get('et-settings', { theme: 'auto', beep: false });
@@ -90,7 +91,7 @@ window.ET = window.ET || {};
     if (!key || key === 'medikamente' || key === 'megacode') return null;
     return kind === 'reanimation' || kind === 'leitsymptome' ? `#/${kind}/zeige/${key}` : `#/${kind}/${key}`;
   }
-  function noteRecent(h) { P.recent = [h, ...(P.recent || []).filter(x => x !== h)].slice(0, 8); save(); }
+  function noteRecent(h) { P.recent = [h, ...(P.recent || []).filter(x => x !== h)].slice(0, 8); save(false); }   // Nachschlage-Verlauf zählt nicht als Lerntag
   // Eintrag in einer Nachschlage-Liste aufgeklappt – nur nach echter Eingabe (beim Neuzeichnen geöffnete Einträge zählen nicht)
   let lastInput = 0;
   ['pointerdown', 'keydown'].forEach(ev => document.addEventListener(ev, () => { lastInput = Date.now(); }, true));
@@ -101,7 +102,66 @@ window.ET = window.ET || {};
   }, true);
   // Hub-Seiten (Training, Wissen, Einsatz): Gruppen mit kompakten Listenzeilen statt Kachelraster
   // row: [href, icon, Titel, Untertitel, badge ('srs' | 'gap' | ''), extra Klasse ('hl' = hervorgehoben)]
-  const hubRows = (rows) => `<div class="hubl">${rows.map(([h, ic, t, s, badge, cls]) => `<a class="hrow${cls ? ' ' + cls : ''}" href="${h}"><span class="ti" aria-hidden="true">${ic}</span><span class="ht"><b>${esc(t)}${badge ? `<span class="badge" data-${badge}badge hidden></span>` : ''}</b>${s ? `<span class="why">${esc(s)}</span>` : ''}</span><span class="go" aria-hidden="true">›</span></a>`).join('')}</div>`;
+  // Linien-Icons statt Emoji (Impeccable Kritik 3, F7): ein Stil wie die Tableiste, auf jedem Gerät gleich.
+  // Die Daten behalten ihr Emoji als Schlüssel; ico() zeichnet daraus das SVG. Teile: Pfad | c:cx,cy,r | r:x,y,w,h,rx
+  const ICO = {
+    '❤': 'M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z',
+    '💓': 'M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z|M3.2 12h6.3l.5-1 2 4.5 2-7 1.5 3.5h5.3',
+    '🌬': 'M17.7 7.7a2.5 2.5 0 1 1 1.8 4.3H2|M9.6 4.6A2 2 0 1 1 11 8H2|M12.6 19.4A2 2 0 1 0 14 16H2',
+    '💨': 'M17.7 7.7a2.5 2.5 0 1 1 1.8 4.3H2|M9.6 4.6A2 2 0 1 1 11 8H2|M12.6 19.4A2 2 0 1 0 14 16H2',
+    '🫁': 'M12 3v8|M12 9c-1-1.2-2.6-2-4-2-2.2 0-3.5 2.4-3.5 6v4c0 1.6 1 2.5 2.3 2.5C9 19.5 12 18 12 14|M12 9c1-1.2 2.6-2 4-2 2.2 0 3.5 2.4 3.5 6v4c0 1.6-1 2.5-2.3 2.5C15 19.5 12 18 12 14',
+    '🧠': 'M12 5a3 3 0 0 0-5.8-1A3 3 0 0 0 4 9a3 3 0 0 0 0 6 3 3 0 0 0 3 4 3 3 0 0 0 5 1Z|M12 5a3 3 0 0 1 5.8-1A3 3 0 0 1 20 9a3 3 0 0 1 0 6 3 3 0 0 1-3 4 3 3 0 0 1-5 1Z|M12 5v15',
+    '🩸': 'M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5S12.5 5.5 12 3c-.5 2.5-2 4.9-4 6.5S5 13 5 15a7 7 0 0 0 7 7Z',
+    '🦠': 'c:12,12,5|M12 2v3|M12 19v3|M2 12h3|M19 12h3|M4.9 4.9 7 7|M17 17l2.1 2.1|M4.9 19.1 7 17|M17 7l2.1-2.1',
+    '☠': 'M12 3a8 8 0 0 0-5 14.2V20a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1v-2.8A8 8 0 0 0 12 3Z|c:9,12,1.5|c:15,12,1.5|M12 17v4',
+    '🩺': 'M5 2H4a2 2 0 0 0-2 2v5a6 6 0 0 0 12 0V4a2 2 0 0 0-2-2h-1|M8 15v1a6 6 0 0 0 12 0v-4|c:20,10,2',
+    '🤰': 'c:11,4.5,2.5|M9 9h3a5 5 0 0 1 5 5 3 3 0 0 1-3 3h-2v4|M9 9v12',
+    '🧸': 'c:12,13,7|c:6.5,6,2|c:17.5,6,2|M9.5 12h.01|M14.5 12h.01|M10 16c1.2.8 2.8.8 4 0',
+    '🎈': 'M12 16c-3 0-6-3.6-6-7.5a6 6 0 0 1 12 0C18 12.4 15 16 12 16Z|M12 16l-1 2h2l-1-2|M12 18c0 2 1.5 2.5 1 4',
+    '🚑': 'M10 10H6|M8 8v4|M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2|M19 18h2a1 1 0 0 0 1-1v-3.3a1 1 0 0 0-.7-.9l-1.9-.7a1 1 0 0 1-.6-.5l-1.5-3a1 1 0 0 0-.9-.6H14|M9 18h6|c:7,18,2|c:17,18,2',
+    '🔥': 'M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.4-.5-2-1-3-1.1-2.1-.2-4 2-6 .5 2.5 2 4.9 4 6.5s3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.2.4-2.3 1-3 0 1.4 1.1 2.5 2.5 2.5Z',
+    '☀': 'c:12,12,4|M12 2v2|M12 20v2|M4.9 4.9l1.4 1.4|M17.7 17.7l1.4 1.4|M2 12h2|M20 12h2|M6.3 17.7l-1.4 1.4|M19.1 4.9l-1.4 1.4',
+    '💊': 'M10.5 20.5l10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z|M8.5 8.5l7 7',
+    '💉': 'M18 2l4 4|M17 7l3-3|M19 9L8.7 19.3a2.4 2.4 0 0 1-3.4 0l-.6-.6a2.4 2.4 0 0 1 0-3.4L15 5|M9 11l4 4|M5 19l-3 3|M14 4l6 6',
+    '⚡': 'M13 2 4 14h7l-1 8 9-12h-7l1-8Z',
+    '📋': 'r:8,2,8,4,1|M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2|M9 12h6|M9 16h4',
+    '📝': 'r:8,2,8,4,1|M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2|M9 14l2 2 4-4',
+    '🗣': 'M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z|M8 9h8|M8 13h5',
+    '🧭': 'c:12,12,10|M16.2 7.8l-1.8 5.4-5.4 1.8 1.8-5.4Z',
+    '🦺': 'M20 13c0 5-3.5 7.5-7.7 9a1 1 0 0 1-.6 0C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.2-2.7a1.2 1.2 0 0 1 1.6 0C14.5 3.8 17 5 19 5a1 1 0 0 1 1 1Z',
+    '🦴': 'M17 10c.7-.7 1.7 0 2.5 0a2.5 2.5 0 1 0 0-5 .5.5 0 0 1-.5-.5 2.5 2.5 0 1 0-5 0c0 .8.7 1.8 0 2.5l-7 7c-.7.7-1.7 0-2.5 0a2.5 2.5 0 0 0 0 5c.3 0 .5.2.5.5a2.5 2.5 0 1 0 5 0c0-.8-.7-1.8 0-2.5Z',
+    '🦵': 'M10 2v8l-2 6v6|M14 2v8l1 6-1 6|M8 22h7',
+    '🔤': 'M4 7V4h16v3|M9 20h6|M12 4v16',
+    '🔁': 'M17 2l4 4-4 4|M3 11v-1a4 4 0 0 1 4-4h14|M7 22l-4-4 4-4|M21 13v1a4 4 0 0 1-4 4H3',
+    '📲': 'r:5,2,14,20,2|M12 18h.01',
+    '📞': 'M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z',
+    '📖': 'M12 7v14|M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3Z',
+    '💾': 'M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z|M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7|M7 3v4a1 1 0 0 0 1 1h7',
+    '🎯': 'c:12,12,10|c:12,12,6|c:12,12,2',
+    '⚠': 'M21.7 18l-8-14a2 2 0 0 0-3.5 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.7-3Z|M12 9v4|M12 17h.01',
+    '🧮': 'r:4,2,16,20,2|M8 6h8|M8 10h.01|M12 10h.01|M16 10h.01|M8 14h.01|M12 14h.01|M16 14h.01|M8 18h.01|M12 18h4',
+    '📈': 'M22 12h-4l-3 9L9 3l-3 9H2',
+    '🃏': 'r:3,7,13,14,2|M8 3h11a2 2 0 0 1 2 2v12',
+    '🔎': 'c:11,11,8|M21 21l-4.3-4.3',
+    '📚': 'M16 6l4 14|M12 6v14|M8 8v12|M4 4v16',
+    '🎓': 'M21.4 10.9a1 1 0 0 0 0-1.8l-8.6-3.9a2 2 0 0 0-1.6 0L2.6 9.1a1 1 0 0 0 0 1.8l8.6 3.9a2 2 0 0 0 1.6 0Z|M22 10v6|M6 12.5V16a6 3 0 0 0 12 0v-3.5',
+    '🧩': 'M15.4 4.4a1 1 0 0 0 1.7-.5 2.5 2.5 0 1 1 3 3 1 1 0 0 0-.5 1.7l1.7 1.7a2.4 2.4 0 0 1 0 3.4l-1.6 1.6a1 1 0 0 1-1.7-.5 2.5 2.5 0 1 0-3.2 3.2 1 1 0 0 1 .5 1.7l-1.6 1.6a2.4 2.4 0 0 1-3.4 0l-1.7-1.7a1 1 0 0 0-1.7.5 2.5 2.5 0 1 1-3-3 1 1 0 0 0 .5-1.7l-1.7-1.7a2.4 2.4 0 0 1 0-3.4l1.6-1.6a1 1 0 0 1 1.7.5 2.5 2.5 0 1 0 3.2-3.2 1 1 0 0 1-.5-1.7l1.6-1.6a2.4 2.4 0 0 1 3.4 0Z',
+    '🖐': 'M18 11V6a2 2 0 0 0-4 0v5|M14 10V4a2 2 0 0 0-4 0v6|M10 10.5V6a2 2 0 0 0-4 0v8|M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.9-6-2.3l-3.6-3.6a2 2 0 0 1 2.8-2.8L7 15',
+    '🔖': 'M19 21l-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2Z',
+    '📊': 'M3 3v16a2 2 0 0 0 2 2h16|M18 17V9|M13 17V5|M8 17v-3',
+    '🏅': 'c:12,8,6|M15.5 12.9 17 22l-5-3-5 3 1.5-9.1',
+    '⚙': 'M21 4h-7|M10 4H3|M21 12h-9|M8 12H3|M21 20h-5|M12 20H3|M14 2v4|M8 10v4|M16 18v4',
+    '⚖': 'M12 3v18|M7 21h10|M3 7h18|M6 7l-3 7a3 3 0 0 0 6 0Z|M18 7l-3 7a3 3 0 0 0 6 0Z',
+    '📁': 'M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.7-.9l-.8-1.2A2 2 0 0 0 7.9 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z'
+  };
+  const ico = (e) => {
+    const k = String(e || '').replace(/️/g, ''), d = ICO[k] || ICO['📁'];
+    return `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false">${d.split('|').map(p => {
+      if (p.startsWith('c:')) { const [cx, cy, r] = p.slice(2).split(','); return `<circle cx="${cx}" cy="${cy}" r="${r}"/>`; }
+      if (p.startsWith('r:')) { const [x, y, w, h, rx] = p.slice(2).split(','); return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}"/>`; }
+      return `<path d="${p}"/>`; }).join('')}</svg>`;
+  };
+  const hubRows = (rows) => `<div class="hubl">${rows.map(([h, ic, t, s, badge, cls]) => `<a class="hrow${cls ? ' ' + cls : ''}" href="${h}"><span class="ti" aria-hidden="true">${ico(ic)}</span><span class="ht"><b>${esc(t)}${badge ? `<span class="badge" data-${badge}badge hidden></span>` : ''}</b>${s ? `<span class="why">${esc(s)}</span>` : ''}</span><span class="go" aria-hidden="true">›</span></a>`).join('')}</div>`;
   const hubGroup = (title, rows) => `<section class="hubg"><h2 class="tileh">${esc(title)}</h2>${hubRows(rows)}</section>`;
   window.addEventListener('hashchange', () => { render(); window.scrollTo(0, 0); });
 
@@ -157,5 +217,5 @@ window.ET = window.ET || {};
   const needsBackup = () => !!(P.runs.length || Object.keys(P.lern || {}).length > 10 || Object.keys(P.gaps || {}).length || Object.keys(P.notizen || {}).length || Object.keys(P.drugNotes || {}).length) && (daysSinceBackup() == null || daysSinceBackup() >= 7);
   const setCleanup = (fn) => { cleanup = fn; };
   const runCleanup = () => { if (cleanup) { try { cleanup(); } catch (e) { } cleanup = null; } };
-  Object.assign(ET, { $, $$, esc, rt, pad2, rnd, pick, shuffle, app, EKG, CASES, ACTIONS, GROUPS, TARGETS, DRUGS, ACT, LVL, store, P, save, SET, applyTheme, route, render, navState, TABS, tabOf, hubRows, hubGroup, listHTML, tableHTML, hashId, bindZoom, setCleanup, runCleanup, META, backupData, exportProgress, shareProgress, canShareFile, daysSinceBackup, needsBackup });
+  Object.assign(ET, { $, $$, esc, rt, pad2, rnd, pick, shuffle, app, EKG, CASES, ACTIONS, GROUPS, TARGETS, DRUGS, ACT, LVL, store, P, save, SET, applyTheme, route, render, navState, TABS, tabOf, hubRows, hubGroup, ico, listHTML, tableHTML, hashId, bindZoom, setCleanup, runCleanup, META, backupData, exportProgress, shareProgress, canShareFile, daysSinceBackup, needsBackup });
 })(window.ET);

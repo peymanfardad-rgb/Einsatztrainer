@@ -76,7 +76,7 @@ window.ET = window.ET || {};
           ${can && !cfg.noSingle ? `<div class="row"><a class="btn primary sm" href="#${cfg.base}/karten/${it.id}">🃏 ${esc(cfg.learnLabel)}</a><span class="note">${ln} Karten · freies Üben</span></div>` : ''}${cfg.details(it)}${cfg.more ? cfg.more(it) : ''}</details>`; };
         // cfg.groups(list) → [{ name, items }]: Ordner (z.B. Krankheitsbilder nach Block); bei Suche flache Liste
         const groups = cfg.groups && !q ? cfg.groups(list) : null;
-        $('#items').innerHTML = (groups ? groups.map(g => `<details class="panel folder dfold" ${g.open ? 'open' : ''}><summary><span class="fic" aria-hidden="true">${g.icon || '📁'}</span><b>${esc(g.name)}</b><span class="note">${g.items.length}</span></summary><div class="drugs">${g.items.map(itemHTML).join('')}</div></details>`).join('')
+        $('#items').innerHTML = (groups ? groups.map(g => `<details class="panel folder dfold" ${g.open ? 'open' : ''}><summary><span class="fic" aria-hidden="true">${ET.ico(g.icon)}</span><b>${esc(g.name)}</b><span class="note">${g.items.length}</span></summary><div class="drugs">${g.items.map(itemHTML).join('')}</div></details>`).join('')
           : list.map(itemHTML).join('')) || '<p class="empty">Nichts gefunden.</p>';
       };
       $('#q').oninput = draw;

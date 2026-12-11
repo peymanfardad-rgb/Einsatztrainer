@@ -20,7 +20,7 @@ window.ET_ANLEITUNG = {
     },
     {
       id: 'tabs', icon: '🧭', t: 'Die vier Tabs',
-      p: ['Unten (am PC oben) wechselst du zwischen vier Bereichen. Oben rechts ist dein **Profil**.'],
+      p: ['Unten (am PC oben) wechselst du zwischen vier Bereichen. Oben rechts ist dein **Profil** (auch ganz unten auf „Heute“).'],
       tabs: [
         { name: 'Heute', href: '#/', icon: '☀️', text: 'Dein Startpunkt: Fall fortsetzen, 🎲 Zufallsfall (ohne Titel – wie eine echte Alarmierung), Empfehlungen für heute und „Wiederholen“ mit Wissenslücke und fälligen Karten.' },
         { name: 'Training', href: '#/training', icon: '🚑', text: 'Selbst handeln und üben.', items: [
@@ -54,10 +54,10 @@ window.ET_ANLEITUNG = {
       id: 'lernen', icon: '🔁', t: 'So lernst du mit der App',
       schritte: [
         '**Fall spielen:** Alarmierung lesen, Patient untersuchen (xABCDE), Maßnahmen und Medikamente wählen, übergeben nach SINNHAFT.',
-        '**Auswertung lesen:** was gut war, was gefehlt hat, die Musterübergabe – und danach das Fachwissen-Quiz zum Fall.',
+        '**Auswertung lesen:** oben „Beim nächsten Mal zuerst“ – die bis zu drei Punkte, die am meisten gekostet haben; alle Bewertungspunkte darunter zum Aufklappen. Dazu die Musterübergabe – und danach das Fachwissen-Quiz zum Fall.',
         '**Wissenslücke:** Jeder Fehler aus Fällen, Quiz und Prüfung landet automatisch dort und kommt wieder, bis er sitzt.',
         '**Karteikarten:** Planung wie bei Anki (FSRS). Nach „Antwort zeigen“ bewertest du mit Nochmal / Schwer / Gut / Einfach – die App plant die nächste Wiederholung. Fällige Karten findest du unter Heute → „Wiederholen“.',
-        '**XP und Level:** Für Fälle, Quiz und Karten gibt es XP. Level, Abzeichen und deine Lernserie (🔥 Tage in Folge) siehst du im Profil.'
+        '**XP und Level:** Für Fälle, Quiz und Karten gibt es XP. Level, Abzeichen und deine Lernserie (🔥 Tage in Folge – nur Tage, an denen du wirklich gelernt hast) siehst du im Profil.'
       ],
       p: [
         '**Meine Begriffe:** Auf einer Wissen-Seite ein Wort markieren → „📝 Notiz“ → eigene Erklärung schreiben. Das Wort ist danach überall markiert; antippen zeigt deine Notiz.',

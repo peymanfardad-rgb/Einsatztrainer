@@ -122,7 +122,7 @@ window.ET = window.ET || {};
       app().innerHTML = `<div class="pagehead"><a class="btn ghost sm" href="#/faelle">← Fälle</a><h1>Fachwissen-Quiz: Auswertung</h1><p>${esc(c.title)}</p></div>
         <section class="panel center"><div class="score">${pct}<small> %</small></div>
           <div class="meter"><i class="${pct >= 85 ? 'good' : pct >= 60 ? 'warn' : 'bad'}" style="width:${pct}%"></i></div>
-          <p>${newBest ? '<span class="tag good">Neuer Bestwert</span> ' : `Bestwert ${prev} %. `}Falsches und unsichere Warum-Fragen liegen jetzt in der Wissenslücke (Heute → Wiederholen).</p>
+          <p>${prev == null ? '<span class="tag">Erster Versuch</span> ' : newBest ? '<span class="tag good">Neuer Bestwert</span> ' : `Bestwert ${prev} %. `}Falsches und unsichere Warum-Fragen liegen jetzt in der Wissenslücke (Heute → Wiederholen).</p>
           <div class="row center"><a class="btn primary" href="#/fallquiz/${c.id}" id="again">Quiz nochmal</a>${deb ? `<a class="btn" href="#/fall/${c.id}/auswertung">Zur Fall-Auswertung</a>` : ''}<a class="btn" href="#/fall/${c.id}">Fall nochmal spielen</a><a class="btn ghost" href="#/faelle">Fälle</a></div></section>
         <section class="panel"><h3>Deine Antworten</h3><ul class="checks">${qs.map((q, i) => { const r = res[i] || 0, cl = r >= 1 ? 'ok' : r >= 0.6 ? 'part' : 'no';
           return `<li class="${cl}"><span class="ic">${cl === 'ok' ? '✓' : cl === 'part' ? '◐' : '✗'}</span><span>${esc(q.q)}<span class="why">${q.t === 'mc' ? 'Multiple Choice' : `${q.kb ? 'Krankheitsbild' : 'Warum'} · ${Math.round(r * q.punkte.length)}/${q.punkte.length} Kernpunkte`}</span></span><span class="pts">${Math.round(r * 100)} %</span></li>`; }).join('')}</ul>

@@ -46,7 +46,7 @@ window.ET = window.ET || {};
     <div id="fsearch"></div>
     <div class="folders" id="folders">${groups.map(f => {
       const done = f.list.filter(c => P.best[c.id] != null), avg = done.length ? Math.round(done.reduce((s, c) => s + P.best[c.id], 0) / done.length) : null;
-      return `<details class="panel folder" data-f="${f.id}" ${open.has(f.id) ? 'open' : ''}><summary><span class="fic" aria-hidden="true">${f.icon}</span><b>${esc(f.name)}</b><span class="note">${f.list.length} ${f.list.length === 1 ? 'Fall' : 'Fälle'} · ${done.length} gespielt${avg != null ? ` · Ø ${avg} %` : ''}</span></summary>
+      return `<details class="panel folder" data-f="${f.id}" ${open.has(f.id) ? 'open' : ''}><summary><span class="fic" aria-hidden="true">${ET.ico(f.icon)}</span><b>${esc(f.name)}</b><span class="note">${f.list.length} ${f.list.length === 1 ? 'Fall' : 'Fälle'} · ${done.length} gespielt${avg != null ? ` · Ø ${avg} %` : ''}</span></summary>
         <div class="cards">${f.list.map(caseCard).join('')}</div></details>`; }).join('')}</div>
     <div class="folders" id="szfolders">${ET.szFolderHTML ? ET.szFolderHTML(open.has('sz')) : ''}</div>`;
     $$('#folders details, #szfolders details').forEach(d => d.addEventListener('toggle', () => { const s = openSet(); d.open ? s.add(d.dataset.f) : s.delete(d.dataset.f); saveOpen(s); }));
@@ -919,7 +919,7 @@ window.ET = window.ET || {};
         : tile('af', 'AF', m.af ? Math.round(m.af.v) : '--', '/min', m.af && out('af', m.af.v))) +
       `<div class="num misc"><span class="nl">BZ</span><span class="nv s">${m.bz ? Math.round(m.bz.v) : '--'}</span><span class="nl">GCS</span><span class="nv s">${m.gcsN ? Math.round(m.gcsN.v) : '--'}</span><span class="nl">Temp</span><span class="nv s">${m.temp ? m.temp.v.toFixed(1).replace('.', ',') : '--'}</span></div>`;
     const map = { ekg: '.hf', hf: '.hf', spo2: '.sp', rr: '.rr', af: '.af', etco2: '.af', bz: '.misc', gcs: '.misc', temp: '.misc' };
-    flash.forEach(k => { const el = map[k] && $('#nums ' + map[k]); if (el) el.classList.add('flash'); });
+    flash.forEach(k => { const el = map[k] && $('#nums ' + map[k]); if (el) { el.classList.add('num-flash'); el.addEventListener('animationend', () => el.classList.remove('num-flash'), { once: true }); } });   // eigene Klasse: .flash ist das Auswertungs-Panel (Impeccable Kritik 3, F1)
     // Protokoll: chronologisch, neueste Einträge unten (automatisch nach unten gescrollt)
     const fresh = r.shown || 0;
     $('#log').innerHTML = r.log.length ? r.log.map((l, i) => `<li class="${l.kind}${i >= fresh ? ' new' : ''}"><span class="m">${pad2(l.m)}′</span><span>${l.b ? `<b>${esc(l.b)}.</b> ` : ''}${esc(l.x)}${l.ekg ? ' <button class="linkbtn" data-ekg="1">EKG ansehen</button>' : ''}</span></li>`).join('') : '<li class="empty">Noch keine Maßnahmen. Beginne mit der Lage.</li>';
@@ -1024,13 +1024,13 @@ window.ET = window.ET || {};
     const errN = r.errs.filter(e => e.sev === 'err').length;
     const pts = Math.max(0, items.reduce((s, i) => s + i.pts, 0) - 2 * errN);
     const pct = Math.round(pts / max * 100);
-    const newBest = P.best[c.id] == null || pct > P.best[c.id];
-    if (newBest) P.best[c.id] = pct;
+    const prevBest = P.best[c.id], firstTry = prevBest == null, newBest = !firstTry && pct > prevBest;   // erster Versuch ist kein „Bestwert“ (Impeccable Kritik 3, F5)
+    if (firstTry || newBest) P.best[c.id] = pct;
     P.runs.push({ id: c.id, pct, t: r.t, err: errN, at: Date.now(), v: 2 });   // v 2 = Bewertung mit Pflichtpunkten (1.77) if (P.runs.length > 300) P.runs.shift();
     save();
     ET.runCleanup();
     // Auswertung merken: eigene Adresse #/fall/<id>/auswertung, damit „Zurück“ (z.B. aus dem Fachwissen-Quiz) wieder hierher führt
-    LASTD = { c, r, items, max, errN, pts, pct, newBest };
+    LASTD = { c, r, items, max, errN, pts, pct, newBest, firstTry };
     history.replaceState(null, '', '#/fall/' + c.id + '/auswertung');
     renderDebrief(true);
   }
@@ -1038,20 +1038,26 @@ window.ET = window.ET || {};
   const hasDebrief = (id) => !!(LASTD && LASTD.c.id === id && RUN === LASTD.r && RUN.finished);
   route(/^\/fall\/([\w-]+)\/auswertung$/, (id) => { if (hasDebrief(id)) renderDebrief(false); else location.replace('#/fall/' + id); });
   function renderDebrief(first) {
-    const { c, r, items, max, errN, pts, pct, newBest } = LASTD;
+    const { c, r, items, max, errN, pts, pct, newBest, firstTry } = LASTD;
     const verdict = pct >= 85 ? 'Sehr gut versorgt.' : pct >= 65 ? 'Solide, mit Lücken.' : 'Diesen Fall nochmal üben.';
     const idx = CASES.indexOf(c), next = CASES[(idx + 1) % CASES.length];
     const meds = ACTIONS.filter(a => a.drug && (r.own || {})[a.id]).map(a => a.l);
+    // ein Hauptknopf (Impeccable Kritik 3, F4): ab 65 % weiter zum Fachwissen-Quiz, darunter erst nochmal spielen
+    const quizFirst = pct >= 65 && !!(ET.fqHas && ET.fqHas(c.id));
+    // das Wichtigste zuerst (F11): bis zu 3 verpasste Punkte mit dem größten Punktverlust; alle Punkte darunter aufklappbar
+    const miss = items.filter(i => i.pts < i.max).sort((a, b) => (b.max - b.pts) - (a.max - a.pts)).slice(0, 3);
+    const checkLi = (i) => { const cl = i.pts === i.max ? 'ok' : i.pts > 0 ? 'part' : 'no'; return `<li class="${cl}"><span class="ic">${cl === 'ok' ? '✓' : cl === 'part' ? '◐' : '✗'}</span><span>${esc(i.label)}${i.why ? `<span class="why">${esc(i.why)}</span>` : ''}</span><span class="pts">${i.pts}/${i.max}</span></li>`; };
     app().innerHTML = `<div class="pagehead"><a class="btn ghost sm" href="#/faelle">← Übersicht</a><h1>Auswertung: ${esc(c.title)}</h1>${r.blind ? `<p><span class="tag">🎲 Blindeinsatz</span> Aufgelöst: ${esc(c.cat)} · ${LVL[c.level]}</p>` : ''}</div>
     <div class="result">
       <div class="stack">
         <section class="panel"><h3>Ergebnis</h3><div class="score">${pts}<small> / ${max} Punkte</small></div>
           <div class="meter"><i class="${pct >= 85 ? 'good' : pct >= 65 ? 'warn' : 'bad'}" style="width:${pct}%"></i></div>
-          <div class="verdict">${pct} % · ${verdict}${newBest ? ' <span class="tag good">Neuer Bestwert</span>' : ''}</div>
-          <p class="note">Einsatzdauer ${r.t} min · ${Object.keys(r.done).length} Maßnahmen${errN ? ` · ${errN} Fehler (je −2 Punkte)` : ''}${meds.length ? ` · Medikamente: ${esc(meds.join(', '))}` : ''}</p>
-          <div class="row"><button class="btn primary" id="again">Nochmal spielen</button><a class="btn" href="#/fall/${next.id}">Nächster Fall</a><a class="btn" href="#/fall/zufall" id="dice2">🎲 Zufälliger Einsatz</a></div>
-          ${ET.fqHas && ET.fqHas(c.id) ? `<div class="row"><a class="btn primary" href="#/fallquiz/${c.id}" id="fqgo">🧠 Fachwissen-Quiz zu diesem Fall</a>${ET.fqBest(c.id) != null ? `<span class="note">Bestwert ${ET.fqBest(c.id)} %</span>` : ''}</div>` : ''}
+          <div class="verdict">${pct} % · ${verdict}${newBest ? ' <span class="tag good">Neuer Bestwert</span>' : firstTry ? ' <span class="tag">Erster Versuch</span>' : ''}</div>
+          <p class="note">Einsatzdauer ${r.t} min · ${Object.keys(r.done).length} ${Object.keys(r.done).length === 1 ? 'Maßnahme' : 'Maßnahmen'}${errN ? ` · ${errN} Fehler (je −2 Punkte)` : ''}${meds.length ? ` · Medikamente: ${esc(meds.join(', '))}` : ''}</p>
+          <div class="row"><button class="btn${quizFirst ? '' : ' primary'}" id="again">Nochmal spielen</button><a class="btn" href="#/fall/${next.id}">Nächster Fall</a><a class="btn" href="#/fall/zufall" id="dice2">🎲 Zufälliger Einsatz</a></div>
+          ${ET.fqHas && ET.fqHas(c.id) ? `<div class="row"><a class="btn${quizFirst ? ' primary' : ''}" href="#/fallquiz/${c.id}" id="fqgo">🧠 Fachwissen-Quiz zu diesem Fall</a>${ET.fqBest(c.id) != null ? `<span class="note">Bestwert ${ET.fqBest(c.id)} %</span>` : ''}</div>` : ''}
           ${ET.skillsUsed ? ET.skillsUsed(r.own).map(s => `<div class="row"><a class="btn sm" href="#/skills/${s.id}">🖐️ Skill üben: ${esc(s.name)}</a><span class="note">${ET.skRecTxt(s)}</span></div>`).join('') : ''}</section>
+        ${miss.length ? `<section class="panel dfirst"><h3>Beim nächsten Mal zuerst</h3><ul class="checks">${miss.map(checkLi).join('')}</ul></section>` : ''}
         ${ET.ueHTML ? ET.ueHTML(c, r) : ''}
         <section class="panel"><h3>Verlauf der Vitalwerte</h3><p class="note">Tatsächliche Werte, auch wenn du sie nicht gemessen hast. Grün = Zielbereich.</p>
           <div class="lbl">Herzfrequenz /min</div>${trendSVG('hf', ...((c.ziel && c.ziel.hf) || [60, 100]))}
@@ -1062,7 +1068,7 @@ window.ET = window.ET || {};
         ${bprPanel(c)}
       </div>
       <div class="stack">
-        <section class="panel"><h3>Bewertung</h3><ul class="checks">${items.map(i => { const cl = i.pts === i.max ? 'ok' : i.pts > 0 ? 'part' : 'no'; return `<li class="${cl}"><span class="ic">${cl === 'ok' ? '✓' : cl === 'part' ? '◐' : '✗'}</span><span>${esc(i.label)}${i.why ? `<span class="why">${esc(i.why)}</span>` : ''}</span><span class="pts">${i.pts}/${i.max}</span></li>`; }).join('')}</ul></section>
+        <details class="panel dall"${miss.length ? '' : ' open'}><summary><h3>Alle Bewertungspunkte <small>${items.filter(i => i.pts === i.max).length} von ${items.length} voll erfüllt</small></h3></summary><ul class="checks">${items.map(checkLi).join('')}</ul></details>
         ${r.errs.length ? `<section class="panel"><h3>Fehler & Hinweise</h3><ul class="checks">${r.errs.map(e => `<li class="${e.sev === 'err' ? 'no' : 'part'}"><span class="ic">${e.sev === 'err' ? '✗' : '!'}</span><span>${esc(e.t)}<span class="why">${esc(e.w)}</span></span><span class="pts">${e.sev === 'err' ? '−2' : ''}</span></li>`).join('')}</ul></section>` : ''}
         ${c.ekg12 && c.ekg12 !== 'normal' && EKG.INFARCT[c.ekg12] ? `<section class="panel"><h3>12-Kanal-EKG dieses Falls</h3><div class="strip zoomable" tabindex="0">${EKG.twelveSVG(c.ekg12)}</div><p class="note">${esc(EKG.INFARCT[c.ekg12].name)}</p></section>` : ''}
         ${r.doses.length ? `<section class="panel"><h3>Medikamente & Dosen</h3><ul class="checks">${r.doses.map(x => { const cl = x.j === 'ok' ? 'ok' : x.j === 'low' ? 'part' : 'no'; return `<li class="${cl}"><span class="ic">${cl === 'ok' ? '✓' : cl === 'part' ? '◐' : '✗'}</span><span>${esc(x.name)}: ${esc(x.given)}<span class="why">${esc(x.how)} · Minute ${x.m} · ${x.stop ? 'keine Anwendung: ' + esc(x.stop) : 'SAA: ' + esc(x.should)}</span></span><span class="pts">${x.j === 'ok' ? 'richtig' : x.j === 'low' ? 'zu wenig' : x.j === 'high' ? 'zu viel' : 'KI'}</span></li>`; }).join('')}</ul></section>` : ''}

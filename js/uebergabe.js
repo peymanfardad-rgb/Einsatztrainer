@@ -164,7 +164,7 @@ window.ET = window.ET || {};
     <p class="note">Übergib den Patienten in der Klinik – schreib die Übergabe auf oder sprich sie laut. Danach vergleichst du mit der Musterübergabe und hakst ab.${ET.ueBest(c.id) != null ? ` Bestwert ${ET.ueBest(c.id)} %.` : ''}</p>
     ${protokollHTML(c, r)}
     <label class="field">Deine Übergabe (optional, nur für dich)<textarea id="uetxt" rows="6" placeholder="S – Ruhe bitte … I – … N – … N – … H – … A – … F – … T – …"></textarea></label>
-    <div class="row"><button type="button" class="btn primary" id="uerev">Musterübergabe zeigen</button></div>
+    <div class="row"><button type="button" class="btn" id="uerev">Musterübergabe zeigen</button></div>
     ${helpHTML()}
     <div id="ueans" hidden></div></section>`;
   // SINNHAFT direkt in der Auswertung nachlesen (aufklappbar) – kein Seitenwechsel, die Auswertung und der Entwurf bleiben erhalten
