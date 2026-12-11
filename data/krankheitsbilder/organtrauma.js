@@ -7,7 +7,7 @@ window.ET_KB.push({
   id: 'organtrauma', gebiet: 'trauma', name: 'Spezielle Organverletzungen im Polytrauma', kurz: 'SHT (Monro-Kellie, CPP, Einklemmung), NEXUS, neurogener vs. spinaler Schock, Lethal Six / Deadly Dozen, Spannungspneu vs. Hämatothorax vs. Tamponade, KISS, Amputation & Replantatbeutel, Kollisionsregel Zielblutdruck',
   src: ['Kompendium Themenbloecke: A2_Trauma_Spezielle_Organverletzungen (Hauptteil + Fragen & Antworten)', 'SAA/BPR 2025: SAA Tourniquet S. 29, Beckenschlinge S. 30, Immobilisation S. 31, Thoraxentlastungspunktion S. 32, Esketamin S. 50, Midazolam S. 61, Morphin S. 62, Nalbuphin S. 63, Sauerstoff S. 68, Tranexamsäure S. 69, VEL S. 71, BPR <c>ABCDE S. 73–76, BPR Polytrauma S. 153–154', 'S3-Leitlinie Polytrauma (Zielblutdruck, NEXUS)'],
   pdf: ['A2_Trauma_Spezielle_Organverletzungen.pdf'],
-  faelle: [],
+  faelle: ['leiter'],
   zahlen: [['SHT nach GCS (SAA)', '15–13 leicht · 12–9 mittel · 8–3 schwer'], ['CPP', 'MAP − ICP, Ziel ≥ 60–70 mmHg'], ['Blutungsräume', 'Becken 2,5–5 l · Thorax 2–3 l / Seite · Abdomen > 5 l · Femur 1–2 l'], ['Zielblutdruck (S3-LL)', '80–90 ohne SHT · ≥ 90–100 mit SHT / Spinaltrauma'], ['On-Scene', '≤ 10–15 min (5 Säulen in 20 min)']],
   saa: ['Sauerstoff: Das Kompendium nennt beim SHT „Ziel-SpO₂ > 90 % (94–98 %)“ und pauschal 10–15 l/min. SAA Sauerstoff: Ziel **SpO₂ 92–96 %**; 15 l/min ohne Zielwert nur ohne Messsignal bei kritischem Zustand.',
     'Tourniquet: Das Kompendium nennt **5–7 cm** proximal der Wunde. SAA Tourniquet: **5–10 cm** proximal, nicht über Gelenken.',

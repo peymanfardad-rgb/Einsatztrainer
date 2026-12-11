@@ -7,7 +7,7 @@ window.ET_KB.push({
   id: 'sht', gebiet: 'trauma', name: 'Schädel-Hirn-Trauma & Wirbelsäulentrauma', kurz: 'CPP = MAP − ICP, GCS 15–13 / 12–9 / 8–3, keine permissive Hypotonie (RRsyst ≥ 90–100), Normoventilation etCO₂ 35–40, NEXUS, kein starrer Kragen bei schwerem SHT, neurogener vs. spinaler Schock',
   src: ['Kompendium Themenbloecke: A2_Trauma_SHT_Wirbelsaeulentrauma (Hauptteil + Fragen & Antworten)', 'SAA/BPR 2025: BPR Polytrauma S. 153–154, BPR <c>ABCDE S. 75–76, BPR GCS S. 77, BPR Kritische Blutung S. 98–99, BPR Schmerzen S. 104–105, SAA Dimenhydrinat S. 47, Esketamin S. 50, Midazolam S. 61, Morphin S. 62, Sauerstoff S. 68, Tranexamsäure S. 69, VEL S. 71', 'S3-Leitlinie Polytrauma (Zielblutdruck, NEXUS 1.7)'],
   pdf: ['A2_Trauma_SHT_Wirbelsaeulentrauma.pdf'],
-  faelle: ['sht', 'wirbelsaeule'],
+  faelle: ['sht', 'wirbelsaeule', 'reiter'],
   zahlen: [['CPP', '≥ 60–70 mmHg · CPP = MAP − ICP'], ['Schweres SHT (BPR)', 'GCS 8–3 · ≤ 8 = Schutzreflexverlust → ITN (NA)'], ['Ziel-RRsyst bei SHT (S3-LL)', '≥ 90–100 · keine permissive Hypotonie'], ['NEXUS', '5× JA = keine WS-Immobilisation (Sens. 95 %)'], ['etCO₂ (beatmet)', '35–40 mmHg Normoventilation']],
   saa: ['Morphin: Das Kompendium nennt als KI „**GCS < 14, RRsyst < 90**“ und als Indikation „bei GCS ≥ 14“. SAA Morphin: KI nur **Sopor / Koma, Atemdepression** (und < 21 kg); **Somnolenz** = Nutzen-Risiko-Abwägung, **Blutdruckabfall** = UAW (Vorsicht bei Hypotonie).',
     'Sauerstoff: Das Kompendium nennt Ziel-**SpO₂ 94–98 %**. SAA Sauerstoff: Ziel **SpO₂ 92–96 %** (Hypoxie < 90 % vermeiden); 15 l/min ohne Zielwert nur ohne Messsignal bei kritischem Zustand oder schwerer Atemnot.',

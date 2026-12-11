@@ -149,6 +149,8 @@ window.ET_ACTIONS = [
   { id: 'immobil', g: 'E', l: 'Nicht mobilisieren, liegend / sitzend tragen', min: 0, once: true, def: 'Der Patient wird nicht mobilisiert und getragen.' },
   { id: 'beruhigen', g: 'E', l: 'Patient beruhigen & aufklären', min: 0, def: 'Du erklärst ruhig, was du tust. Der Patient wirkt etwas entspannter.' },
   { id: 'vakuum', g: 'E', l: 'Schaufeltrage & Vakuummatratze (achsengerecht)', min: 2, once: true, def: 'Patient liegt achsengerecht in der Vakuummatratze.' },
+  { id: 'reposition', g: 'E', l: 'Fraktur reponieren (Zug in Achse, nach Analgesie)', min: 1, once: true, def: { t: 'Du ziehst die Extremität in die Achse.', warn: 'SAA Achsengerechte Immobilisation: nur bei dislozierter Fraktur mit Durchblutungsstörung / Gewebespannung – und nur nach Analgesie.' } },
+  { id: 'schiene', g: 'E', l: 'Extremität schienen (Vakuumschiene über 2 Gelenke)', min: 1, once: true, def: 'Keine Extremitätenfraktur zu schienen.' },
   { id: 'dekon', g: 'E', l: 'Kontaminierte Kleidung entfernen, Haut spülen (Schutzausrüstung)', min: 2, once: true, def: 'Keine Kontamination erkennbar.' },
   { id: 'knierolle', g: 'lag', l: 'Knierolle / Entlastungslagerung (Bauch)', min: 0, once: true, def: 'Knierolle untergelegt.' },
   { id: 'trinken', g: 'E', l: 'Zum Trinken animieren', min: 1, def: 'Ein Glas Wasser wird getrunken.' },

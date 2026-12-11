@@ -69,6 +69,11 @@ window.ET_CASE_EXTRA = {
   verbrennung_kind: { krit: 'kritisch', agb: true, lag: { ok: ['ohl_leicht', 'ohl', 'flach'], bad: {} }, meds: [] },
   lenker: { krit: 'kritisch', lag: { ok: ['flach', 'vakuum'], bad: { ohl: 'Schockzeichen nach Bauchtrauma: nicht aufsetzen, flach in der Vakuummatratze.' } }, meds: [] },
   kindopioid: { krit: 'kritisch', agb: true, reflex: 'abgeschwächt', lag: { ok: ['flach'], bad: { ohl: 'Bradypnoe und Bewusstseinsstörung: flach lagern und beatmen.' } }, meds: [] },
+  // ---------------- Trauma (Prüfungstrainer 2.2, 2.9, 2.10, 3.7)
+  beifahrerin: { krit: 'kritisch', lag: { ok: ['flach', 'vakuum'], bad: { ohl: 'Hämorrhagischer Schock: nicht aufsetzen, flach und achsengerecht.' } }, meds: ['Orale Kontrazeptiva (Pille)'] },
+  reiter: { krit: 'nicht', lag: { ok: ['vakuum', 'flach'], bad: { ohl: 'V.a. Wirbelsäulenverletzung: achsengerecht flach in der Vakuummatratze, nicht aufsetzen.', schocklage: 'Kein Schock: Beine hoch bewegt die Wirbelsäule unnötig.' } }, meds: [] },
+  leiter: { krit: 'kritisch', agb: true, sb: true, lag: { ok: ['vakuum', 'flach'], bad: { ohl: 'Schock nach Sturz aus Höhe: flach und achsengerecht.', schocklage: 'Beckentrauma und SHT: keine Beine-hoch-Lage.' } }, meds: [] },
+  unterschenkel: { krit: 'nicht', lag: { ok: ['flach', 'vakuum'], bad: {} }, meds: [] },
   // ---------------- Trauma
   trauma: { krit: 'kritisch', lag: { ok: ['flach', 'vakuum'], bad: { schocklage: 'Oberschenkelfraktur: Beine nicht anheben, achsengerecht lagern.' } }, meds: [] },
   sht: { krit: 'kritisch', sb: true, lag: { ok: ['ohl_leicht', 'ohl', 'vakuum'], bad: { schocklage: 'SHT: keine Kopftieflage – der Hirndruck steigt.' } }, meds: [] },
