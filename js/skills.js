@@ -14,6 +14,8 @@ window.ET = window.ET || {};
   const SK = window.ET_SKILLS || [];
   P.skills = P.skills || {};
   const rec = (id) => P.skills[id] || null;
+  P.skillsL = P.skillsL || {};                       // Lernmodus einmal durchgespielt (Kritik 9, F4)
+  const learned = (id) => !!(rec(id) || P.skillsL[id]);
 
   // Datenprüfung (Selbsttest)
   function validate(s) {
@@ -37,22 +39,36 @@ window.ET = window.ET || {};
   const recTxt = (s) => { const r = rec(s.id); return r ? `Bestwert ${r.best} %${r.ok ? ' · ✓ bestanden' : ''}` : 'noch nicht geübt'; };
 
   // ---------- Übersicht ----------
+  // Kritik 9, F10: Gruppen statt flacher Liste; Modus-Erklärung oben in einer Zeile
+  const SK_GROUPS = [['Zugänge', ['iv', 'io']], ['Blutung & Trauma', ['tourniquet', 'becken', 'entlastung']],
+    ['Elektrotherapie', ['kardioversion', 'pacer']], ['Atemweg & Beatmung', ['cpap', 'ltsd', 'lmad', 'igel', 'bmv']]];
+  const skRow = (s) => ['#/skills/' + s.id, s.icon || '🖐️', s.name, `${s.steps.length} Schritte · ${recTxt(s)}`];
   route(/^\/skills$/, () => {
     const ok = SK.filter(s => (rec(s.id) || {}).ok).length;
+    const inG = new Set(SK_GROUPS.flatMap(g => g[1])), rest = SK.filter(s => !inG.has(s.id));
+    const groups = SK_GROUPS.map(([t, ids]) => [t, ids.map(id => SK.find(s => s.id === id)).filter(Boolean)])
+      .concat(rest.length ? [['Weitere', rest]] : []).filter(g => g[1].length);
     app().innerHTML = `<div class="pagehead"><a class="btn ghost sm" href="#/training">← Training</a><h1>Skill-Trainer</h1>
-      <p>Maßnahmen für die praktische Prüfung: Schritte in der richtigen Reihenfolge antippen – mit SAA-Rahmen, ⚠ kritischen Schritten und Fallen. ${ok}/${SK.length} bestanden.</p></div>
-      <div class="sklist">${SK.map(s => { const r = rec(s.id); return `<a class="panel skcard" href="#/skills/${s.id}"><span class="ti" aria-hidden="true">${ET.ico(s.icon || '🖐️')}</span><span><b>${esc(s.name)}</b><span class="note">${s.steps.length} Schritte · ${recTxt(s)}</span></span>${r && r.ok ? '<span class="tag good">✓</span>' : ''}</a>`; }).join('')}</div>
-      <p class="note">Lernmodus: Ablauf mit Begründungen, Fehler werden nur erklärt. Prüfungsmodus: Abbruch bei Fallen und übersprungenen ⚠-Schritten, Fehler landen in der <a href="#/luecken">Wissenslücke</a>. Nur zu Ausbildungszwecken – maßgeblich sind die SAA/BPR 2025 und dein ÄLRD.</p>`;
+      <p>Schritte in der richtigen Reihenfolge antippen. Lernmodus erklärt jeden Fehler; der Prüfungsmodus bricht bei Fallen und übersprungenen ⚠-Schritten ab und legt Fehler in deine <a href="#/luecken">Wissenslücke</a>. ${ok}/${SK.length} bestanden.</p></div>
+      <div class="sklist">${groups.map(([t, list]) => ET.hubGroup(t, list.map(skRow))).join('')}</div>`;
   });
 
   // ---------- Ablauf lernen ----------
   route(/^\/skills\/([\w-]+)$/, (id) => {
     const s = SK.find(x => x.id === id); if (!s) { location.hash = '#/skills'; return; }
-    let lastB = null;
-    const li = s.steps.map((x, i) => { const first = x.b != null && x.b !== lastB, inB = x.b != null; lastB = x.b;
-      return `${first ? '<li class="skbh">Reihenfolge frei:</li>' : ''}<li class="${inB ? 'skb' : ''}"><b>${i + 1}.</b> ${x.crit ? '<span class="skcrit" title="kritischer Schritt">⚠</span> ' : ''}${esc(x.t)}<span class="why">${esc(x.why)}</span></li>`; }).join('');
+    const one = (x, i) => `<li><b>${i + 1}.</b> ${x.crit ? '<span class="skcrit" title="kritischer Schritt">⚠</span> ' : ''}${esc(x.t)}<span class="why">${esc(x.why)}</span></li>`;
+    let li = '';
+    for (let i = 0; i < s.steps.length; ) {
+      const b = s.steps[i].b;
+      if (b == null) { li += one(s.steps[i], i); i++; continue; }
+      let k = i; while (k < s.steps.length && s.steps[k].b === b) k++;
+      li += `<li class="skgrp"><span class="skbh">Schritte ${i + 1}–${k} in beliebiger Reihenfolge</span><ol>${s.steps.slice(i, k).map((x, n) => one(x, i + n)).join('')}</ol></li>`;
+      i = k;
+    }
     app().innerHTML = head(s, esc(s.kurz) + ' · ' + recTxt(s)) + `
-      <div class="row"><a class="btn primary" href="#/skills/${s.id}/pruefung">Prüfungsmodus starten</a><a class="btn" href="#/skills/${s.id}/ueben">Üben im Lernmodus</a>${s.inv ? `<a class="btn ghost sm" href="#/invasiv/${s.inv}">SAA-Seite</a>` : ''}</div>
+      <div class="row">${learned(s.id)
+        ? `<a class="btn primary" href="#/skills/${s.id}/pruefung">Prüfungsmodus starten</a><a class="btn" href="#/skills/${s.id}/ueben">Üben im Lernmodus</a>`
+        : `<a class="btn primary" href="#/skills/${s.id}/ueben">Üben im Lernmodus</a><a class="btn" href="#/skills/${s.id}/pruefung">Prüfungsmodus starten</a>`}${s.inv ? `<a class="btn ghost sm" href="#/invasiv/${s.inv}">SAA-Seite</a>` : ''}</div>
       <section class="panel"><h3>Ablauf</h3><ol class="skflow">${li}</ol><p class="note">⚠ = kritischer Schritt: übersprungen oder zu spät → Abbruch im Prüfungsmodus.</p></section>
       <section class="panel"><h3>Fallen (führen zum Abbruch)</h3><ul class="checks">${s.traps.map(x => `<li class="no"><span class="ic">✗</span><span>${esc(x.t)}<span class="why">${esc(x.why)}</span></span><span class="pts"></span></li>`).join('')}</ul></section>
       ${s.kids ? `<section class="panel"><h3>Beim Kind</h3><p>${esc(s.kids)}</p></section>` : ''}
@@ -75,16 +91,37 @@ window.ET = window.ET || {};
       const b = s.steps[i0].b; if (b == null) return [i0];
       const out = []; for (let i = i0; i < N && s.steps[i].b === b; i++) if (!st.done.has(i)) out.push(i); return out;
     };
-    const fb = (cls, h, p) => `<div class="fb ${cls}"><h3>${esc(h)}</h3>${p ? `<p>${esc(p)}</p>` : ''}</div>`;
+    // Kritik 9, F1: Rückmeldung als Leiste unten (wie im Fall), Liste springt nicht, Fokus bleibt in den Optionen
+    const fb = (cls, h, p) => `<p class="${cls === 'no' ? 'err' : 'warn'}"><b>${esc(h)}.</b> ${p ? esc(p) : ''}</p>`;
+    const stepLi = (i) => `<li class="${st.done.get(i)}"><span class="ic" aria-hidden="true">${st.done.get(i) === 'ok' ? '✓' : '✗'}</span>${esc(s.steps[i].t)}</li>`;
+    const sub = () => `${exam ? 'Prüfungsmodus' : 'Lernmodus'} · Schritt ${Math.min(st.done.size + 1, N)} von ${N}`;
+    let lastI = 0;
     const draw = () => {
-      const order = [...st.done.keys()];
-      app().innerHTML = head(s, `${exam ? 'Prüfungsmodus' : 'Lernmodus'} · Schritt ${Math.min(st.done.size + 1, N)} von ${N}`) + `<div class="qprog"><i style="width:${st.done.size / N * 100}%"></i></div>
-        <section class="panel"><ol class="skdone">${order.map(i => `<li class="${st.done.get(i)}"><span class="ic">${st.done.get(i) === 'ok' ? '✓' : '✗'}</span>${esc(s.steps[i].t)}</li>`).join('') || '<li class="empty">Noch kein Schritt.</li>'}</ol></section>
-        <div id="skfb">${st.msg}</div>
-        <p class="eyebrow">Nächster Schritt?</p>
-        <div class="skopts">${pool.filter(k => !st.used.has(k)).map(k => { const x = k[0] === 's' ? s.steps[+k.slice(1)] : s.traps[+k.slice(1)]; return `<button type="button" class="skopt" data-k="${k}">${esc(x.t)}</button>`; }).join('')}</div>
-        <div class="row"><a class="btn ghost sm" href="#/skills/${s.id}">Abbrechen</a></div>`;
+      app().innerHTML = `<div class="skrun">${head(s, sub())}<div class="qprog"><i style="width:${st.done.size / N * 100}%"></i></div>
+        <section class="panel"><h2 class="tileh">Bisher</h2><ol class="skdone"><li class="empty">Noch kein Schritt.</li></ol></section>
+        <h2 class="eyebrow" id="skq">Nächster Schritt?</h2>
+        <div class="skopts" role="group" aria-labelledby="skq">${pool.map(k => { const x = k[0] === 's' ? s.steps[+k.slice(1)] : s.traps[+k.slice(1)]; return `<button type="button" class="skopt" data-k="${k}">${esc(x.t)}</button>`; }).join('')}</div>
+        <div class="row"><a class="btn ghost sm" href="#/skills/${s.id}">Abbrechen</a></div></div>
+        <div class="fbtoast sktoast" id="skfb" role="status" aria-live="polite" hidden></div><div class="sr-only" id="sklive" role="status" aria-live="polite"></div>`;
       $$('.skopt').forEach(b => { b.onclick = () => tap(b.dataset.k); });
+      $('#skfb').onclick = () => { $('#skfb').hidden = true; };
+    };
+    // nach jedem Tipp: nur Fortschritt, Liste, Optionen und Rückmeldung ändern – Optionen bleiben an ihrer Stelle
+    const update = (k, newly) => {
+      const opts = $('.skopts'), y0 = opts.getBoundingClientRect().top;
+      const btns = $$('.skopt'), at = btns.findIndex(b => b.dataset.k === k);
+      lastI = Math.max(0, at);
+      $$('.skopt').filter(b => st.used.has(b.dataset.k)).forEach(b => b.remove());
+      const ol = $('.skdone'), em = ol.querySelector('.empty'); if (em) em.remove();
+      newly.forEach(i => ol.insertAdjacentHTML('beforeend', stepLi(i)));
+      $('.skrun .pagehead p').textContent = sub();
+      $('.skrun .qprog i').style.width = (st.done.size / N * 100) + '%';
+      const t = $('#skfb');
+      if (st.msg) { t.innerHTML = st.msg + '<button type="button" class="fbx" aria-label="Schließen">×</button>'; t.hidden = false; t.classList.remove('show'); void t.offsetWidth; t.classList.add('show'); }
+      else t.hidden = true;
+      const live = $('#sklive'); if (live && !st.msg && newly.length) live.textContent = 'Richtig: ' + s.steps[newly[0]].t;
+      const dy = opts.getBoundingClientRect().top - y0; if (dy) window.scrollBy(0, dy);
+      const left = $$('.skopt'); if (left.length) left[Math.min(lastI, left.length - 1)].focus({ preventScroll: true });
     };
     const place = (i, how) => { st.done.set(i, how); st.used.add('s' + i); };
     function tap(k) {
@@ -92,18 +129,18 @@ window.ET = window.ET || {};
       if (k[0] === 't') {                                     // Falle
         const x = s.traps[+k.slice(1)]; st.used.add(k);
         if (exam) { st.abort = { t: x.t, why: x.why, front: `${s.name}: Warum ist „${x.t}“ falsch?` }; return finish(); }
-        st.msg = fb('no', 'Falle – das wäre ein Abbruch', x.why); return draw();
+        st.msg = fb('no', 'Falle – das wäre ein Abbruch', x.why); return update(k, []);
       }
-      const j = +k.slice(1), ok = allowed();
+      const j = +k.slice(1), ok = allowed(); let newly = [j];
       if (ok.includes(j)) { place(j, 'ok'); }
       else {
         const crit = ok.find(i => s.steps[i].crit), e = crit != null ? crit : ok[0], x = s.steps[e];
         if (exam && crit != null) { st.abort = { t: x.t, why: x.why, skipped: true, front: `${s.name}: Was muss vor „${s.steps[j].t}“ passieren?` }; return finish(); }
-        place(e, 'miss'); st.miss.push(e);
+        place(e, 'miss'); st.miss.push(e); newly = [e];
         st.msg = fb(crit != null ? 'no' : 'part', crit != null ? `⚠ Kritischer Schritt übersprungen: ${x.t}` : `Zuerst: ${x.t}`, x.why);
       }
       if (st.done.size === N) return finish();
-      draw();
+      update(k, newly);
     }
     function finish() {
       const pct = st.abort ? 0 : Math.round((N - st.miss.length) / N * 100), passed = !st.abort && st.miss.length <= 1;
@@ -121,7 +158,7 @@ window.ET = window.ET || {};
         if (st.abort) gapAdd(`sk:${s.id}:a:${hashId(st.abort.front)}`, { src, top, front: st.abort.front, back: `<p><b>${esc(st.abort.skipped ? st.abort.t : 'Falsch – Abbruch')}</b></p><p>${esc(st.abort.why)}</p>` });
         save();
         saved = nb ? ' <span class="tag good">Neuer Bestwert</span>' : '';
-      }
+      } else if (!st.abort) { P.skillsL[s.id] = 1; save(); }
       const verdict = st.abort ? 'Abbruch – nicht bestanden' : passed ? 'Bestanden' : 'Nicht bestanden (mehr als 1 Fehler)';
       app().innerHTML = head(s, exam ? 'Prüfungsmodus – Auswertung' : 'Lernmodus – zählt nicht für den Bestwert') + `
         <section class="panel"><h3>Ergebnis</h3><div class="score">${pct}<small> %</small></div>
