@@ -1280,3 +1280,14 @@ details.kbinfo[open]>summary::after{transform:rotate(180deg)}
 .sumt .note{font-weight:400}
 /* F33: ein Hauptknopf über die ganze Breite */
 .tffold .tfall .btn.primary{grid-column:1/-1}
+
+/* 1.127.6 Tippflächen auf dem Dosis-Weg (Impeccable Kritik 6, F1–F4): alles, was die Dosis oder den Patienten ändert, mind. 44 px.
+   Spezifischere Regeln (.dsch .chip, .erecent .chip) hatten die 44-px-Regel für Touch überschrieben. */
+@media (pointer: coarse){
+  .dsch .chip,.erecent .chip{min-height:44px}
+  .dsch{gap:8px}
+  .dcalcbtn{min-height:44px;padding:2px 14px}
+  .gchip{min-height:44px}
+  .patfoot .btn,.patbar .patfoot .btn{min-height:44px}
+  .ubfab{min-height:44px}
+}
