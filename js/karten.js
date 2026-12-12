@@ -53,7 +53,7 @@ window.ET = window.ET || {};
     const f = typeof key === 'function' ? key : deckFilter(key), s = S.summary(f), q = S.queue(f), n = q.all.length;
     return `<section class="panel srsum"><div class="srstats">
         <div><b>${s.due}</b><span>fällig heute</span></div><div><b>${s.fresh}</b><span>neu heute</span></div><div><b>${s.learned}</b><span>gelernt von ${s.total}</span></div></div>
-      <div class="row"><a class="btn primary" href="${href}">${n ? `Karteikarten lernen (${n})` : 'Karteikarten lernen'}</a>${!n ? '<span class="note">Gerade ist nichts fällig.</span>' : ''}</div></section>`;
+      ${n ? `<div class="row"><a class="btn primary" href="${href}">Karteikarten lernen (${n})</a></div>` : `<p class="note">Gerade ist nichts fällig${s.total ? ' – die nächsten Karten kommen, sobald sie dran sind' : ''}.</p>`}</section>`;   // Kritik 9, F2: kein Hauptknopf ins Leere
   }
 
   // ---------- Lernansicht ----------

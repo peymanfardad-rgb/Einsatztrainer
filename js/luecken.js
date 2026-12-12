@@ -109,16 +109,28 @@ window.ET = window.ET || {};
     const hard = Object.keys(P.srs).filter(id => (P.srs[id].c.lapses || 0) >= 2 && S.info(id)).sort((a, b) => P.srs[b].c.lapses - P.srs[a].c.lapses);
     const label = (id) => ET.cardLabel ? ET.cardLabel(id) : id;
     const deckName = (id) => { const x = S.info(id), d = (ET.DECK_NAMES || []).find(n => n[0] === x.deck); return d ? d[2] : x.deck; };
-    app().innerHTML = `<div class="pagehead"><h1>Wissenslücke</h1><p>Hier sammelt die App automatisch alles, was du falsch gemacht hast: Fehler und verpasste Punkte in Fällen und im Megacode, falsche Antworten im EKG-Trainer, im Quiz und in der Prüfungssimulation. Jeder Fehler startet als „Nochmal“ und kommt nach dem FSRS-Plan wieder – zusammen mit allen anderen Karten unter <a href="#/karten">Karten wiederholen</a>.</p></div>
-      ${ET.srsPanel ? ET.srsPanel(isGap, '#/luecken/lernen') : ''}
-      <section class="panel"><label class="field"><input type="checkbox" id="gapquiz" ${gapQuizOn() ? 'checked' : ''}> Fehler aus Quiz und EKG-Trainer als Quiz abfragen (Antworten auswählen, die App bewertet). Aus: alles als Karteikarte.</label></section>
-      <details class="panel" id="hardp"><summary><b>Schwierige Karten (${hard.length})</b><span class="note"> · alle Karten, die du mindestens 2× vergessen hast</span></summary>
-        ${hard.length ? `<ul class="gapl">${hard.map(id => `<li><span>${esc(label(id))}<span class="why">${esc(deckName(id))} · ${P.srs[id].c.lapses}× vergessen · ${relDue(P.srs[id].c.due)}</span></span></li>`).join('')}</ul>` : '<p class="empty">Noch keine – hier landen Karten, die du mindestens zweimal mit „Nochmal“ bewertet hast.</p>'}</details>
-      <div id="gaplist">${Object.keys(bySrc).length ? Object.entries(bySrc).map(([s, list]) => `<section class="panel"><h3>${esc(s)} <small>${list.length}</small></h3><ul class="gapl">${list.map(g => `<li><span>${esc(g.front)}<span class="why">${isQuizGap(g.key) ? 'Quiz · ' : ''}${esc(g.src || '')} · ${statusOf(g)}${g.n > 1 ? ` · ${g.n}× falsch` : ''}</span></span><button class="linkbtn" data-del="${esc(g.key)}" aria-label="Karte löschen">löschen</button></li>`).join('')}</ul></section>`).join('')
-        : '<p class="empty">Noch keine Wissenslücken. Spiele Fälle oder mache ein Quiz im Tab „Lernen“ – Fehler landen automatisch hier.</p>'}</div>
-      ${all.length ? '<div class="row"><button class="btn ghost sm" id="gapclear">Alle Lückenkarten löschen</button></div>' : ''}`;
-    $('#gapquiz').onchange = (e) => { SET.gapQuiz = e.target.checked; store.set('et-settings', SET); };
-    $$('[data-del]').forEach(b => b.onclick = () => { gapRemove(b.dataset.del); save(); updateGapBadge(); render(); });
+    // Kritik 9, F2: Intro in einem Satz ohne Fachjargon; Lernen, Einstellung und „Schwierige Karten“ erst, wenn es Inhalt gibt
+    const empty = !all.length;
+    app().innerHTML = `<div class="pagehead"><h1>Wissenslücke</h1><p>Hier landen automatisch deine Fehler aus Fällen, Megacode, EKG-Trainer, Quiz und Prüfungssimulation – sie kommen als Karteikarten wieder, bis sie sitzen.</p></div>
+      ${empty ? `<section class="panel empty-state"><p>Noch keine Wissenslücken.</p><p>Spiele einen Fall (<a href="#/faelle">Training → Fälle</a>) oder mache ein Quiz (<a href="#/themenfelder">Wissen → Themenfelder</a>) – Fehler landen automatisch hier.</p></section>`
+        : (ET.srsPanel ? ET.srsPanel(isGap, '#/luecken/lernen') : '')}
+      ${empty ? '' : `<section class="panel"><label class="field"><input type="checkbox" id="gapquiz" ${gapQuizOn() ? 'checked' : ''}> Fehler aus Quiz und EKG-Trainer als Quiz abfragen (Antworten auswählen, die App bewertet). Aus: alles als Karteikarte.</label></section>`}
+      ${hard.length ? `<details class="panel" id="hardp"><summary><b>Schwierige Karten (${hard.length})</b><span class="note"> · alle Karten, die du mindestens 2× vergessen hast</span></summary>
+        <ul class="gapl">${hard.map(id => `<li><span>${esc(label(id))}<span class="why">${esc(deckName(id))} · ${P.srs[id].c.lapses}× vergessen · ${relDue(P.srs[id].c.due)}</span></span></li>`).join('')}</ul></details>` : ''}
+      <div id="gaplist">${Object.entries(bySrc).map(([s, list]) => `<section class="panel"><h2 class="sh">${esc(s)} <small>${list.length}</small></h2><ul class="gapl">${list.map(g => `<li><span>${esc(g.front)}<span class="why">${isQuizGap(g.key) ? 'Quiz · ' : ''}${esc(g.src || '')} · ${statusOf(g)}${g.n > 1 ? ` · ${g.n}× falsch` : ''}</span></span><button type="button" class="btn ghost sm gapdel" data-del="${esc(g.key)}" aria-label="Karte löschen: ${esc(g.front)}">Löschen</button></li>`).join('')}</ul></section>`).join('')}</div>
+      ${all.length ? '<div class="row"><button class="btn ghost sm" id="gapclear">Alle Lückenkarten löschen</button></div>' : ''}
+      <div class="gtoast undo" id="gapundo" role="status" aria-live="polite" hidden></div>`;
+    if ($('#gapquiz')) $('#gapquiz').onchange = (e) => { SET.gapQuiz = e.target.checked; store.set('et-settings', SET); };
+    // Kritik 9, F12: Einzel-Löschen mit „Rückgängig“ (6 s) statt endgültig
+    $$('[data-del]').forEach(b => b.onclick = () => {
+      const key = b.dataset.del, id = gid(key), g = P.gaps[key], st = P.srs[id];
+      const keep = { g: g && JSON.parse(JSON.stringify(g)), st: st && JSON.parse(JSON.stringify(st)) };
+      gapRemove(key); save(); updateGapBadge(); render();
+      const t = $('#gapundo'); if (!t) return;
+      t.innerHTML = `<b>Karte gelöscht.</b><button type="button" class="btn ghost sm" id="gapundob">Rückgängig</button>`; t.hidden = false;
+      const timer = setTimeout(() => { if (t.isConnected) t.hidden = true; }, 6000);
+      $('#gapundob').onclick = () => { clearTimeout(timer); if (keep.g) P.gaps[key] = keep.g; if (keep.st) P.srs[id] = keep.st; gapSync(); save(); updateGapBadge(); render(); };
+    });
     if ($('#gapclear')) $('#gapclear').onclick = () => { if (confirm('Wirklich alle Lückenkarten löschen?')) { Object.keys(P.gaps).forEach(gapRemove); save(); updateGapBadge(); render(); } };
   });
   // Lernen: fällige Wissenslücke-Karten (gemeinsame Lernansicht aus js/karten.js)

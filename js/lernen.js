@@ -241,7 +241,7 @@ window.ET = window.ET || {};
     const pool = prio(QUIZ.filter(inScope(scope))).slice(0, n).map(x => { const g = x.gen ? x.gen() : { o: x.o, k: x.k }; const order = shuffle(g.o.map((_, i) => i)); return { ...x, o: order.map(i => g.o[i]), k: order.map((i, j) => g.k.includes(i) ? j : -1).filter(j => j >= 0) }; });
     if (!pool.length) { location.hash = '#/themenfelder'; return; }
     let i = 0, right = 0; const wrongs = [];
-    const back = '<a class="btn ghost sm" href="#/themenfelder">← Themenfelder</a>';
+    const back = ET.navTab && ET.navTab() === 'training' ? '<a class="btn ghost sm" href="#/training">← Training</a>' : '<a class="btn ghost sm" href="#/themenfelder">← Themenfelder</a>';   // Kritik 9, F3
     const show = () => {
       if (i >= pool.length) return end();
       const x = pool[i], sel = new Set();

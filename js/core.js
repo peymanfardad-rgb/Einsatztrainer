@@ -44,7 +44,7 @@ window.ET = window.ET || {};
     const path = (location.hash || '#/').slice(1) || '/';
     // Abzeichen / Level zuerst prüfen, damit die Seite schon den neuen Stand zeigt
     if (ET.gameCheck) ET.gameCheck();
-    for (const [re, fn] of routes) { const m = path.match(re); if (m) { fn(...m.slice(1).map(decodeURIComponent)); crumb(path); if (!PROFIL.some(p => path.startsWith(p))) lastMain = path; navState(path); requestAnimationFrame(() => setTitle()); if (ET.updateGapBadge) ET.updateGapBadge(); if (ET.updateSrsBadge) ET.updateSrsBadge(); return; } }
+    for (const [re, fn] of routes) { const m = path.match(re); if (m) { const tb = tabFor(path); if (tb) curTab = tb; fn(...m.slice(1).map(decodeURIComponent)); crumb(path); if (!PROFIL.some(p => path.startsWith(p))) lastMain = path; navState(path); requestAnimationFrame(() => setTitle()); if (ET.updateGapBadge) ET.updateGapBadge(); if (ET.updateSrsBadge) ET.updateSrsBadge(); return; } }
     location.hash = '#/';
   }
   // 4 Tabs (Schritt 29): „tun“ = Training, „lesen“ = Wissen, „im Einsatz nachschlagen“ = Einsatz, „wiederholen“ = Heute.
@@ -64,10 +64,17 @@ window.ET = window.ET || {};
     }
     return best;
   }
+  // Kritik 9, F3: Seiten, die aus zwei Tabs erreichbar sind, behalten den Tab, aus dem man kam (sonst Standard nach tabOf)
+  const SHARED = [['/lernen/quiz', ['training', 'wissen']], ['/karten', ['heute', 'wissen']], ['/luecken', ['heute', 'wissen']]];
+  let curTab = null;
+  function tabFor(path) {
+    const sh = SHARED.find(([p]) => path === p || path.startsWith(p + '/'));
+    return sh && curTab && sh[1].includes(curTab.id) ? curTab : tabOf(path);
+  }
   // kleiner Rücksprung „← Tab“ oben – nicht auf Hubs, nicht im laufenden Fall und nicht, wenn die Seite schon einen Zurück-Knopf hat
   let lastMain = null;   // Kritik 8, F15: letzte Seite außerhalb von Profil / Anleitung
   function crumb(path) {
-    const t = tabOf(path), profil = PROFIL.some(p => path.startsWith(p));
+    const t = tabFor(path), profil = PROFIL.some(p => path.startsWith(p));
     const parent = /^\/herangehensweise\/./.test(path) ? ['#/herangehensweise', 'Herangehensweise']
       : profil ? (lastMain ? ['#' + lastMain, 'Zurück'] : ['#/', 'Heute']) : t && path !== t.hub && !/^\/fall\//.test(path) ? [t.href, t.name] : null;
     if (!parent) return;
@@ -75,7 +82,7 @@ window.ET = window.ET || {};
     el.insertAdjacentHTML('afterbegin', `<a class="crumb" href="${parent[0]}">← ${parent[1]}</a>`);
   }
   function navState(path) {
-    const t = tabOf(path);
+    const t = tabFor(path);
     $$('[data-tab]').forEach(a => a.classList.toggle('on', !!t && a.dataset.tab === t.id));
     document.body.classList.toggle('playing', /^\/fall\//.test(path));
     document.body.classList.toggle('footfull', /^\/(profil|anleitung|einsatz)/.test(path));   // ausführliche Fußzeile nur hier (Impeccable Kritik 6, F24)
@@ -246,5 +253,6 @@ window.ET = window.ET || {};
   const needsBackup = () => !!(P.runs.length || Object.keys(P.lern || {}).length > 10 || Object.keys(P.gaps || {}).length || Object.keys(P.notizen || {}).length || Object.keys(P.drugNotes || {}).length) && (daysSinceBackup() == null || daysSinceBackup() >= 7);
   const setCleanup = (fn) => { cleanup = fn; };
   const runCleanup = () => { if (cleanup) { try { cleanup(); } catch (e) { } cleanup = null; } };
+  ET.navTab = () => (curTab ? curTab.id : null);
   Object.assign(ET, { $, $$, esc, rt, pad2, rnd, pick, shuffle, app, EKG, CASES, ACTIONS, GROUPS, TARGETS, DRUGS, ACT, LVL, store, P, save, SET, applyTheme, route, render, navState, TABS, tabOf, hubRows, hubGroup, ico, listHTML, tableHTML, hashId, bindZoom, setCleanup, runCleanup, META, backupData, exportProgress, shareProgress, canShareFile, daysSinceBackup, needsBackup });
 })(window.ET);
