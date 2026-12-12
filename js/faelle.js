@@ -367,8 +367,8 @@ window.ET = window.ET || {};
       ${alts ? `<fieldset class="dpick"><legend>Anwendung</legend>${seg('alt', alts.map((x, i) => [i, x.use]))}</fieldset>`
         : list.length > 1 && !chosen ? `<fieldset class="dpick"><legend>Applikationsweg</legend>${seg('sch', list.map(s => [s.id, s.l]))}</fieldset>` : ''}
       ${greyAsk ? `<fieldset id="kidq" class="dpick"><legend>${DOSIS.ageTxt(p.age)}: Kinder- oder Erwachsenendosis?</legend>${seg('kidq', [[1, 'Kinderdosis'], [0, 'Erwachsenendosis']])}<p class="note">Die SAA nennt hierfür keine Altersgrenze.</p></fieldset>` : ''}
-      <label class="dinp"><span>Deine Dosis</span><span class="pin"><input id="dval" inputmode="decimal" autocomplete="off" placeholder="0" aria-label="Dosis"><b id="dunit">${esc(unitOf(sid))}</b></span><span class="dvol" id="dvol" aria-live="polite"></span></label>
-      <div id="dstat"></div>
+      <label class="dinp"><span>Deine Dosis</span><span class="pin"><input id="dval" inputmode="decimal" autocomplete="off" placeholder="0" aria-label="Dosis"><b id="dunit">${esc(unitOf(sid))}</b></span><span class="dvol" id="dvol"></span></label><p class="derr" id="derr" role="alert"></p>
+      <div id="dstat" aria-live="polite"></div>
       ${given.length ? `<p class="dgiven">Bisher: ${given.map(g => esc(g)).join(' · ')}</p>` : ''}
       <div class="dmore">
         <details class="dinstr"><summary>Anweisung laut SAA <span>S. ${drug.s}</span></summary><div class="dfacts">
@@ -408,7 +408,8 @@ window.ET = window.ET || {};
     $$('input[name=sch]', d).forEach(x => x.onchange = () => { sid = x.value; $('#dunit').textContent = unitOf(sid); volHint(); status(); });
     // gleicher Weg, andere Anwendung (z.B. Midazolam i.v. Krampfanfall / Analgosedierung)
     $$('input[name=alt]', d).forEach(x => x.onchange = () => { const al = alts[+x.value]; id = al.id; sid = al.s; $('#dunit').textContent = unitOf(sid); volHint(); status(); });
-    $('#dval').oninput = volHint;
+    const derr = (t) => { $('#derr').textContent = t || ''; if (t) $('#dval').setAttribute('aria-invalid', 'true'); else $('#dval').removeAttribute('aria-invalid'); };   // Kritik 6, F25
+    $('#dval').oninput = () => { volHint(); derr(''); };
     // Enter im Dosisfeld = „Geben“ (sonst würde das Formular den ersten Knopf „Abbrechen“ auslösen)
     $('#dval').onkeydown = (e) => { if (e.key === 'Enter') { e.preventDefault(); $('#dok').click(); } };
     const never = () => { if ($('#dnever').checked) { SET.doseAsk = false; store.set('et-settings', SET); } };
@@ -424,9 +425,9 @@ window.ET = window.ET || {};
     $('#dok').onclick = (e) => {
       e.preventDefault();
       const v = parseFloat(($('#dval').value || '').replace(',', '.'));
-      if (isNaN(v) || v <= 0) { $('#dval').focus(); $('#dvol').textContent = 'Bitte eine Dosis eingeben – oder „Ohne Dosis geben“.'; return; }
+      if (isNaN(v) || v <= 0) { $('#dval').focus(); derr('Bitte eine Dosis eingeben – oder „Ohne Dosis geben“.'); return; }
       let kid = null;
-      if (greyAsk) { const k = d.querySelector('input[name=kidq]:checked'); if (!k) { $('#dvol').textContent = 'Bitte zuerst festlegen: Kinder- oder Erwachsenendosis.'; return; } kid = k.value === '1'; }
+      if (greyAsk) { const k = d.querySelector('input[name=kidq]:checked'); if (!k) { derr('Bitte zuerst festlegen: Kinder- oder Erwachsenendosis.'); return; } kid = k.value === '1'; }
       never(); d.close(); doAction(id, { d: m.d, s: sid, val: v, kid });
     };
     d.showModal();
@@ -750,7 +751,7 @@ window.ET = window.ET || {};
       </div>
       <nav class="casebar" aria-label="Fall-Steuerung"><button type="button" class="btn" id="undo2" disabled>Rückgängig</button><button type="button" class="btn" id="jump">Maßnahmen</button><button type="button" class="btn" id="finish2">Übergabe</button></nav>
     </div>
-    <div class="fbtoast" id="fbt" aria-live="polite" hidden></div>
+    <div class="fbtoast" id="fbt" aria-live="polite" hidden></div><div class="sr-only" id="mlive" role="status" aria-live="polite"></div><div class="sr-only" id="malarm" role="alert"></div>
     <dialog id="handover" class="dlg"></dialog>
     <dialog id="dosedlg" class="dlg"></dialog>
     <dialog id="scoredlg" class="dlg"></dialog>
@@ -936,6 +937,9 @@ window.ET = window.ET || {};
       (r.seen.etco2 ? tile('af', 'etCO₂', Math.round(r.v.etco2), 'mmHg', out('etco2', r.v.etco2) || out('af', r.v.af), 'AF ' + Math.round(r.v.af) + '/min')
         : tile('af', 'AF', m.af ? Math.round(m.af.v) : '--', '/min', m.af && out('af', m.af.v))) +
       `<div class="num misc"><span class="nl">BZ</span><span class="nv s">${m.bz ? Math.round(m.bz.v) : '--'}</span><span class="nl">GCS</span><span class="nv s">${m.gcsN ? Math.round(m.gcsN.v) : '--'}</span><span class="nl">Temp</span><span class="nv s">${m.temp ? m.temp.v.toFixed(1).replace('.', ',') : '--'}</span></div>`;
+    const al = $$('#nums .num.alarm').map(x => `${x.querySelector('.nl').textContent} ${x.querySelector('.nv').textContent}`), alNew = al.filter(x => !(r.alSaid || []).some(y => y.split(' ')[0] === x.split(' ')[0]));   // Kritik 6, F27
+    if (alNew.length && $('#malarm')) $('#malarm').textContent = 'Monitor-Alarm: ' + alNew.join(', ');
+    r.alSaid = al;
     const mv = $('#minivit');
     if (mv) mv.innerHTML = `<span class="hf">HF <b>${hfVis ? Math.round(r.v.hf) : '--'}</b></span><span class="sp">SpO₂ <b>${sp ? Math.round(r.v.spo2) : '--'}</b></span><span class="rr">NIBP <b>${m.rr ? `${m.rr.s}/${m.rr.d}` : '--/--'}</b></span>`
       + (r.seen.etco2 ? `<span class="af">etCO₂ <b>${Math.round(r.v.etco2)}</b></span>` : `<span class="af">AF <b>${m.af ? Math.round(m.af.v) : '--'}</b></span>`);
@@ -958,7 +962,7 @@ window.ET = window.ET || {};
     const neu = r.log.slice(fresh); r.shown = r.log.length;
     const fb = $('#fbt');
     const quiet = neu.length === 1 && neu[0].kind === 'info' && matchMedia('(max-width:899px)').matches && lb;   // Handy: ein Kanal statt zwei (Impeccable Kritik 6, F10)
-    if (quiet) { lb.classList.remove('lgnew'); void lb.offsetWidth; lb.classList.add('lgnew'); }
+    if (quiet) { lb.classList.remove('lgnew'); void lb.offsetWidth; lb.classList.add('lgnew'); const ml = $('#mlive'); if (ml) ml.textContent = `${neu[0].b ? neu[0].b + '. ' : ''}${neu[0].x}`; }
     if (fb && neu.length && !quiet) {
       fb.innerHTML = neu.map(l => `<p class="${l.kind}">${l.b ? `<b>${esc(l.b)}.</b> ` : ''}${esc(l.x)}</p>`).join('') + '<button type="button" class="fbx" aria-label="Schließen">×</button>';
       fb.hidden = false; fb.classList.remove('show'); void fb.offsetWidth; fb.classList.add('show');
