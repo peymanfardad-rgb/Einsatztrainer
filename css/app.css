@@ -258,7 +258,7 @@ legend{font-weight:800;padding:0 4px}
 /* Medikamenten-Steckbrief (SAA) */
 .dfacts{display:grid;gap:10px;margin-top:10px;font-size:.93rem}
 .dmeta{display:grid;gap:2px;background:var(--surface-2);border-radius:8px;padding:8px 10px}
-.df{border-left:4px solid var(--line);padding:2px 0 2px 10px}
+.df{padding:0}
 .df h4{margin:0 0 2px;font-size:.78rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
 .df ul{margin:0;padding-left:18px}
 .df p{margin:0}
@@ -370,7 +370,7 @@ body.playing .exambar{bottom:calc(16px + env(safe-area-inset-bottom))}
 .folder>summary b{flex:1 1 180px;font-size:1.05rem}
 .fic{display:grid;place-items:center;width:34px;height:34px;border-radius:9px;background:var(--accent-soft);font-size:1.1rem;flex:none}
 .folder .cards{margin:12px 0 2px}
-.instbox{margin-top:10px;padding:10px 12px;border-left:4px solid var(--accent);background:var(--accent-soft);border-radius:8px}
+.instbox{margin-top:10px;padding:10px 12px;background:var(--accent-soft);border-radius:8px}
 .instbox p{margin:6px 0}
 /* Einsatz-Tab: Dosisrechner */
 .pat{margin-bottom:12px}
@@ -541,7 +541,7 @@ details.ind .drug{background:var(--surface)}
 .dcalcbtn:hover{background:var(--accent-soft)}
 /* Invasive Maßnahmen: Ablauf Standardvorgehen */
 .flow{list-style:none;margin:0;padding:0;display:grid;gap:6px;counter-reset:fl}
-.flow li{counter-increment:fl;display:grid;grid-template-columns:28px 1fr;gap:2px 8px;padding:8px 10px;border-radius:8px;background:var(--surface-2);border-left:4px solid var(--accent)}
+.flow li{counter-increment:fl;display:grid;grid-template-columns:28px 1fr;gap:2px 8px;padding:8px 10px;border-radius:8px;background:var(--surface-2)}
 .flow li::before{content:counter(fl);grid-row:span 2;font-weight:800;color:var(--accent)}
 .flow li span{color:var(--muted);font-size:.88rem}
 .cchip small{color:var(--muted);font-weight:500;margin-left:4px}
@@ -815,7 +815,7 @@ details.tffold[open]>summary::after{transform:rotate(180deg)}
 .skcard > span:nth-child(2){display:flex;flex-direction:column;gap:2px;flex:1;min-width:0}
 .skflow{margin:0;padding-left:0;list-style:none;display:flex;flex-direction:column;gap:6px}
 .skflow li{padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
-.skflow li.skb{border-left:4px solid var(--accent)}
+.skflow li.skb{border-color:var(--accent);background:var(--accent-soft)}
 .skflow li.skbh{border:none;background:none;padding:4px 0 0;font-size:.8rem;font-weight:650;color:var(--accent)}
 .skflow li.skmiss{border-color:var(--bad);background:var(--bad-soft)}
 .skflow .why{display:block;font-size:.85rem;color:var(--muted);margin-top:2px}
@@ -855,7 +855,7 @@ details.ekgp[open]>summary{margin-bottom:8px}
 .kbz{border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--surface-2)}
 .kbz span{display:block;font-size:.75rem;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
 .kbz b{display:block;font-size:.95rem;margin-top:2px}
-.kbfall{text-align:left;font-size:.9rem;background:var(--surface-2);border-left:3px solid var(--accent);border-radius:8px;padding:8px 10px;margin:6px 0 10px}
+.kbfall{text-align:left;font-size:.9rem;background:var(--surface-2);border-radius:8px;padding:8px 10px;margin:6px 0 10px}
 details.kbvoll{margin-top:12px;border:1px solid var(--line);border-radius:10px;padding:8px 10px}
 details.kbvoll>summary{cursor:pointer;font-weight:700}
 details.kbsec{margin:8px 0 0;padding-left:4px}
@@ -872,7 +872,7 @@ details.kbinfo>summary{cursor:pointer;font-weight:700}
 .kbdeb details.kbinfo{margin-top:0}
 .kbfaelle ul{margin:4px 0 0;padding-left:18px}
 /* Klinische Bilder (Fahrplan 28): MC-Vignetten */
-.kvtxt{text-align:left;font-size:1rem;line-height:1.5;background:var(--surface-2);border-left:3px solid var(--accent);border-radius:8px;padding:10px 12px;margin:6px 0 10px}
+.kvtxt{text-align:left;font-size:1rem;line-height:1.5;background:var(--surface-2);border-radius:8px;padding:10px 12px;margin:6px 0 10px}
 .kvopts{display:grid;gap:8px;margin:10px 0;text-align:left}
 .kvopt{display:flex;gap:10px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);cursor:pointer;min-height:44px}
 .kvopt input{width:18px;height:18px;flex:none;margin:0}
@@ -1194,3 +1194,9 @@ table.stbl.stack{display:table}
 /* F2: Schaden zuerst */
 .dharm{margin:4px 0 6px;font-weight:700;font-size:.9rem;color:var(--muted)}
 .dfirst .checks+.dharm{margin-top:12px}
+
+/* 1.125.1 Seitenstreifen ersetzt (Impeccable Kritik 4, F13): Bedeutung über Überschriftfarbe, Tönung oder Etikett */
+.df-ki,.df-vorsicht,.df-ueber{border-radius:10px;padding:8px 12px}
+.df-ki{background:var(--bad-soft);border:1px solid var(--bad)}
+.df-vorsicht,.df-ueber{background:var(--warn-soft)}
+.df-vorsicht h4,.df-ueber h4{color:var(--warn)}
