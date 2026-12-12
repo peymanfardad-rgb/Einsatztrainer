@@ -44,7 +44,7 @@ window.ET = window.ET || {};
     const path = (location.hash || '#/').slice(1) || '/';
     // Abzeichen / Level zuerst prüfen, damit die Seite schon den neuen Stand zeigt
     if (ET.gameCheck) ET.gameCheck();
-    for (const [re, fn] of routes) { const m = path.match(re); if (m) { fn(...m.slice(1).map(decodeURIComponent)); crumb(path); navState(path); requestAnimationFrame(() => setTitle()); if (ET.updateGapBadge) ET.updateGapBadge(); if (ET.updateSrsBadge) ET.updateSrsBadge(); return; } }
+    for (const [re, fn] of routes) { const m = path.match(re); if (m) { fn(...m.slice(1).map(decodeURIComponent)); crumb(path); if (!PROFIL.some(p => path.startsWith(p))) lastMain = path; navState(path); requestAnimationFrame(() => setTitle()); if (ET.updateGapBadge) ET.updateGapBadge(); if (ET.updateSrsBadge) ET.updateSrsBadge(); return; } }
     location.hash = '#/';
   }
   // 4 Tabs (Schritt 29): „tun“ = Training, „lesen“ = Wissen, „im Einsatz nachschlagen“ = Einsatz, „wiederholen“ = Heute.
@@ -65,10 +65,11 @@ window.ET = window.ET || {};
     return best;
   }
   // kleiner Rücksprung „← Tab“ oben – nicht auf Hubs, nicht im laufenden Fall und nicht, wenn die Seite schon einen Zurück-Knopf hat
+  let lastMain = null;   // Kritik 8, F15: letzte Seite außerhalb von Profil / Anleitung
   function crumb(path) {
     const t = tabOf(path), profil = PROFIL.some(p => path.startsWith(p));
     const parent = /^\/herangehensweise\/./.test(path) ? ['#/herangehensweise', 'Herangehensweise']
-      : profil ? ['#/', 'Heute'] : t && path !== t.hub && !/^\/fall\//.test(path) ? [t.href, t.name] : null;
+      : profil ? (lastMain ? ['#' + lastMain, 'Zurück'] : ['#/', 'Heute']) : t && path !== t.hub && !/^\/fall\//.test(path) ? [t.href, t.name] : null;
     if (!parent) return;
     const el = app(); if (!el || el.querySelector('.crumb, .pagehead > a.btn.ghost:first-child')) return;
     el.insertAdjacentHTML('afterbegin', `<a class="crumb" href="${parent[0]}">← ${parent[1]}</a>`);

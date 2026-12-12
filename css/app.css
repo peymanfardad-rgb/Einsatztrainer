@@ -409,7 +409,7 @@ body.playing .exambar{bottom:calc(16px + env(safe-area-inset-bottom))}
 .combos{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .combos li{display:grid;grid-template-columns:auto 1fr;gap:8px;align-items:start;font-size:.9rem}
 .ck{justify-self:start;font-size:.7rem;font-weight:800;text-transform:uppercase;letter-spacing:.04em;padding:2px 8px;border-radius:99px;white-space:nowrap;margin-top:2px}
-.ck-kombi{background:var(--good-soft);color:var(--good)} .ck-alt{background:var(--accent-soft);color:var(--accent)} .ck-cave{background:var(--bad-soft);color:var(--bad)} .ck-antidot{background:var(--warn-soft);color:var(--warn)}
+.ck-kombi,.ck-alt{background:var(--surface-2);color:var(--muted)}   /* Kritik 8, F7: Kategorie, kein Status – Grün heißt richtig, Blau heißt antippbar */ .ck-cave{background:var(--bad-soft);color:var(--bad)} .ck-antidot{background:var(--warn-soft);color:var(--warn)}
 .cgo{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
 .cchip{text-decoration:none;min-height:36px;padding:6px 12px;font-size:.85rem;display:inline-flex;align-items:center}
 @media (max-width:420px){.combos li{grid-template-columns:1fr}}
@@ -1381,3 +1381,18 @@ body>header.top,body>footer.site{flex:0 0 auto}
 .pct.tfnew{font-size:.78rem;font-weight:600;color:var(--muted);padding:1px 8px;border:1px solid var(--line);border-radius:99px}
 @media (min-width:760px){.tffold .tfall{grid-template-columns:repeat(3,max-content)}.tffold .tfall .btn.primary{grid-column:auto}.tffold .tfall .btn{padding:0 16px}}   /* F10: keine 1000-px-Knöpfe */
 details.tf>summary:has(.tfnew){flex-wrap:nowrap}details.tf>summary:has(.tfnew)>b{flex:1 1 auto;min-width:0}details.tf>summary .tfnew{flex:none}   /* „neu“ bleibt in der Titelzeile */
+
+/* 1.127.22 P3 aus Kritik 8 */
+.cdose{margin-left:.3em}   /* F6: „oral · 200 mg“ statt „oral· 200 mg“ */
+.result h2{font-size:1.1rem;font-weight:600}   /* F20: Abschnitte als h2, Optik wie bisher h3 */
+.result .panel h2 small{color:var(--muted);font-weight:500;font-size:.8rem}
+.result details>summary h2{margin:0}
+details.panel.dmore>summary h2 small{font-weight:600;color:var(--muted)}
+.result h3{font-size:.95rem;font-weight:700}
+.bprcase h3{margin:12px 0 6px;font-size:.9rem;font-weight:700}
+.num.alarm .nl,.num.alarm .nu{color:#fff}   /* F21: kleine Beschriftung im roten Alarmfeld lesbar (Wert bleibt in Monitorfarbe) */
+/* F8: Scores & Medikamente als leichtere Werkzeugzeile unter den 8 Schritten */
+.groups .grp[data-g="sc"]{grid-column:1 / span 2}
+.groups .grp[data-g="med"]{grid-column:3 / span 2}
+.groups .grp[data-g="sc"],.groups .grp[data-g="med"]{flex-direction:row;justify-content:center;gap:8px;min-height:44px;margin-top:4px;background:var(--surface-2)}
+.groups .grp[data-g="sc"].on,.groups .grp[data-g="med"].on{background:var(--accent)}

@@ -1108,7 +1108,7 @@ window.ET = window.ET || {};
   route(/^\/fall\/([\w-]+)\/auswertung$/, (id) => { if (hasDebrief(id)) renderDebrief(false); else location.replace('#/fall/' + id); });
   function renderDebrief(first) {
     const { c, r, items, max, errN, pts, pct, newBest, firstTry, gm = [] } = LASTD;
-    const verdict = pct >= 85 ? 'Sehr gut versorgt.' : pct >= 65 ? 'Solide, mit Lücken.' : 'Diesen Fall nochmal üben.';
+    const verdict = pct >= 85 ? 'Sehr gut versorgt.' : pct >= 65 ? 'Solide, mit Lücken.' : 'Unter 65 % – die Punkte unten zeigen, woran es lag.';   // Kritik 8, F14: kein zweites „Nochmal“
     const idx = CASES.indexOf(c), next = CASES[(idx + 1) % CASES.length];
     const meds = ACTIONS.filter(a => a.drug && (r.own || {})[a.id]).map(a => a.l);
     // ein Hauptknopf (Impeccable Kritik 3, F4): ab 65 % weiter zum Fachwissen-Quiz, darunter erst nochmal spielen
@@ -1142,6 +1142,11 @@ window.ET = window.ET || {};
         ${r.doses.length ? `<section class="panel"><h3>Medikamente & Dosen</h3><ul class="checks">${r.doses.map(x => { const cl = x.j === 'ok' ? 'ok' : x.j === 'low' ? 'part' : 'no'; return `<li class="${cl}"><span class="ic">${cl === 'ok' ? '✓' : cl === 'part' ? '◐' : '✗'}</span><span>${esc(x.name)}: ${esc(x.given)}<span class="why">${esc(x.how)} · Minute ${x.m} · ${x.stop ? 'keine Anwendung: ' + esc(x.stop) : 'SAA: ' + esc(x.should)}</span></span><span class="pts">${x.j === 'ok' ? 'richtig' : x.j === 'low' ? 'zu wenig' : x.j === 'high' ? 'zu viel' : 'KI'}</span></li>`; }).join('')}</ul></section>` : ''}
         ${hints.length ? `<section class="panel"><h3>Hinweise</h3><ul class="checks">${hints.map(errLi).join('')}</ul></section>` : ''}
         ${ET.ueHTML ? ET.ueHTML(c, r) : ''}
+      </div>
+      <div class="stack">
+        <details class="panel dall"${miss.length ? '' : ' open'}><summary><h3>Alle Bewertungspunkte <small>${items.filter(i => i.pts === i.max).length} von ${items.length} Kriterien voll erfüllt</small></h3></summary><ul class="checks">${items.map(checkLi).join('')}</ul></details>
+        ${c.ekg12 && c.ekg12 !== 'normal' && EKG.INFARCT[c.ekg12] ? `<section class="panel"><h3>12-Kanal-EKG dieses Falls</h3><div class="strip zoomable" tabindex="0">${EKG.twelveSVG(c.ekg12)}</div><p class="note">${esc(EKG.INFARCT[c.ekg12].name)}</p></section>` : ''}
+        <details class="panel log dmore"><summary><h3>Dein Fallprotokoll <small>${r.log.length}</small></h3></summary><ol>${r.log.map(l => `<li class="${l.kind}"><span class="m">${pad2(l.m)}′</span><span>${l.b ? `<b>${esc(l.b)}.</b> ` : ''}${esc(l.x)}</span></li>`).join('') || '<li class="empty">Keine Maßnahmen.</li>'}</ol></details>
         <details class="panel dmore"><summary><h3>Lernpunkte <small>${c.teach.length}</small></h3></summary><ul class="teach">${c.teach.map(t => `<li>${esc(t)}</li>`).join('')}</ul></details>
         ${r.hist.length > 1 && r.t > 0 ? `<details class="panel dmore"><summary><h3>Verlauf der Vitalwerte</h3></summary><p class="note">Tatsächliche Werte, auch wenn du sie nicht gemessen hast. Grün = Zielbereich.</p>
           <div class="lbl">Herzfrequenz /min</div>${trendSVG('hf', ...((c.ziel && c.ziel.hf) || [60, 100]))}
@@ -1150,12 +1155,10 @@ window.ET = window.ET || {};
         ${ET.kbBox && ET.kbForCase && ET.kbForCase(c.id) ? `<section class="panel kbdeb">${ET.kbBox(ET.kbForCase(c.id), { label: 'Krankheitsbild nachlesen', link: true })}</section>` : ''}
         ${bprPanel(c)}
       </div>
-      <div class="stack">
-        <details class="panel dall"${miss.length ? '' : ' open'}><summary><h3>Alle Bewertungspunkte <small>${items.filter(i => i.pts === i.max).length} von ${items.length} Kriterien voll erfüllt</small></h3></summary><ul class="checks">${items.map(checkLi).join('')}</ul></details>
-        ${c.ekg12 && c.ekg12 !== 'normal' && EKG.INFARCT[c.ekg12] ? `<section class="panel"><h3>12-Kanal-EKG dieses Falls</h3><div class="strip zoomable" tabindex="0">${EKG.twelveSVG(c.ekg12)}</div><p class="note">${esc(EKG.INFARCT[c.ekg12].name)}</p></section>` : ''}
-        <details class="panel log dmore"><summary><h3>Dein Einsatzprotokoll <small>${r.log.length}</small></h3></summary><ol>${r.log.map(l => `<li class="${l.kind}"><span class="m">${pad2(l.m)}′</span><span>${l.b ? `<b>${esc(l.b)}.</b> ` : ''}${esc(l.x)}</span></li>`).join('') || '<li class="empty">Keine Maßnahmen.</li>'}</ol></details>
-      </div>
     </div>`;
+    // Kritik 8, F20: Abschnitte der Auswertung sind Ebene 2, ihre Unterpunkte Ebene 3 (vorher h1 → h3 / h4)
+    const swapTag = (h, t) => { const n = document.createElement(t); [...h.attributes].forEach(a => n.setAttribute(a.name, a.value)); while (h.firstChild) n.appendChild(h.firstChild); h.replaceWith(n); };
+    $$('#app .result h3').forEach(h => swapTag(h, 'h2')); $$('#app .result h4').forEach(h => swapTag(h, 'h3'));
     $('#dice2').onclick = () => { NEW_BLIND = true; };
     $('#again').onclick = () => { startCase(c); location.hash = '#/fall/' + c.id; render(); };
     if (ET.ueBind) ET.ueBind(c, r);
