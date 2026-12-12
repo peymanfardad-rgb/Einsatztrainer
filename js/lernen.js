@@ -125,7 +125,7 @@ window.ET = window.ET || {};
         ['#/herangehensweise', '🧭', 'Herangehensweise', `Sicherheit bis Übergabe · ${herSeen}/${her.length} gelesen`],
         ['#/ekg/lex', '📈', 'EKG: Rhythmus-Lexikon', 'Alle Rhythmen mit Kriterien und Beispiel-EKG'],
         ['#/wissen/pruefungsfallen', '📝', 'Prüfungsfallen & Kollisionsregeln', 'Die häufigsten Verwechslungen im Examen'],
-        ['#/wissen/begriffe', '🔖', `Meine Begriffe${ET.begriffe && ET.begriffe.count() ? ` (${ET.begriffe.count()})` : ''}`, 'Eigene Erklärungen: Wort markieren, dann „📝 Notiz“ tippen']
+        ['#/wissen/begriffe', '🔖', `Meine Begriffe${ET.begriffe && ET.begriffe.count() ? ` (${ET.begriffe.count()})` : ''}`, 'Eigene Erklärungen: Wort markieren, dann „Notiz“ tippen']
       ])}</div>`;
     const inp = $('#wq'), MAX = 12, srch = ET.einsatzSearch;
     let IDX = null, hits = [];
@@ -180,7 +180,7 @@ window.ET = window.ET || {};
     mega: (id) => { const s = (ET.CPR_SCEN || []).find(x => x.id === id); return s && ['❤️ Megacode: ' + s.title, '#/reanimation/megacode/' + id]; },
     ekg: (id) => EKG_LINKS[id],
     inv: (id) => { const v = (window.ET_INVASIV || []).find(x => x.id === id); return v && ['💉 ' + v.name, '#/invasiv/' + id]; },
-    sz: (id) => { const s = (window.ET_SZENARIEN || []).find(x => x.id === id); return s && ['⚖️ Szenario: ' + s.title, '#/szenario/' + id]; }
+    sz: (id) => { const s = (window.ET_SZENARIEN || []).find(x => x.id === id); return s && ['Szenario: ' + s.title, '#/szenario/' + id]; }
   };
   const resolveLink = ([kind, id]) => (LINK[kind] && LINK[kind](id)) || null;
   function autoLinks(sub) {

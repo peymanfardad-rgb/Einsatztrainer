@@ -43,7 +43,7 @@ window.ET = window.ET || {};
   // Karte + Ordner für den Fälle-Tab
   const card = (s) => { const b = best(s.id); return `
       <a class="case" href="#/szenario/${s.id}">
-        <div class="case-top"><span class="tag">${esc(s.thema)}</span><span class="fqtag sztag" title="Entscheidungs-Szenario mit Fragen">⚖️ Szenario</span></div>
+        <div class="case-top"><span class="tag">${esc(s.thema)}</span><span class="fqtag sztag" title="Entscheidungs-Szenario mit Fragen">Szenario</span></div>
         <h3>${esc(s.title)}</h3>
         <p>${esc(s.kurz)}</p>
         <div class="case-bot">${b != null ? `<span class="best ${b >= 85 ? 'good' : b >= 65 ? 'warn' : 'bad'}">Bestwert ${b} %</span>` : '<span class="best none">Noch nicht bearbeitet</span>'}<span class="go">Starten</span></div>
@@ -51,7 +51,7 @@ window.ET = window.ET || {};
   function folderHTML(open) {
     if (!SZ.length) return '';
     const done = SZ.filter(s => best(s.id) != null), avg = done.length ? Math.round(done.reduce((x, s) => x + best(s.id), 0) / done.length) : null;
-    return `<details class="panel folder" data-f="sz" ${open ? 'open' : ''}><summary><span class="fic" aria-hidden="true">${ET.ico('⚖️')}</span><b>Recht, Organisation &amp; Kommunikation</b><span class="note">${SZ.length} Szenarien${done.length ? ' · ' + done.length + ' bearbeitet' : ''}${avg != null ? ' · Ø ' + avg + ' %' : ''}</span></summary>
+    return `<details class="panel folder" data-f="sz" ${open ? 'open' : ''}><summary><span class="fic" aria-hidden="true">${ET.ico('⚖️')}</span><b role="heading" aria-level="2">Recht, Organisation &amp; Kommunikation</b><span class="note">${SZ.length} Szenarien${done.length ? ' · ' + done.length + ' bearbeitet' : ''}${avg != null ? ' · Ø ' + avg + ' %' : ''}</span></summary>
       <p class="note">Entscheidungs-Szenarien: Die Geschichte geht Schritt für Schritt weiter, nach jedem Abschnitt entscheidest du oder begründest wie in der mündlichen Prüfung.</p>
       <div class="cards">${SZ.map(card).join('')}</div></details>`;
   }
@@ -62,7 +62,7 @@ window.ET = window.ET || {};
     if (!s) { location.hash = '#/faelle'; return; }
     const qs = s.fragen, res = [];
     const src = 'Szenario: ' + s.title, top = 'Szenario „' + s.title + '“';
-    const head = (i) => `<div class="pagehead"><a class="btn ghost sm" href="#/faelle">← Fälle</a><h1>${esc(s.title)}</h1><p>⚖️ Entscheidungs-Szenario · ${i < 0 ? qs.length + ' Fragen' : `Frage ${i + 1} von ${qs.length}`}</p></div>
+    const head = (i) => `<div class="pagehead"><a class="btn ghost sm" href="#/faelle">← Fälle</a><h1>${esc(s.title)}</h1><p>Entscheidungs-Szenario · ${i < 0 ? qs.length + ' Fragen' : `Frage ${i + 1} von ${qs.length}`}</p></div>
       ${i < 0 ? '' : `<div class="qprog"><i style="width:${i / qs.length * 100}%"></i></div>`}`;
     const story = (t) => t ? `<section class="panel szstory"><p class="eyebrow">Wie es weitergeht</p>${para(t)}</section>` : '';
     const show = (i) => {

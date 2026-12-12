@@ -1359,3 +1359,8 @@ body:not(.footfull) footer.site{padding-top:10px;padding-bottom:10px}
 
 /* 1.127.16 Auswertung + Dosis im Chip (Impeccable Kritik 7, F6/F7) */
 .dmorepan .dmorebtn{margin-top:0;padding-top:0;border-top:0}
+
+/* 1.127.17 P3 aus Kritik 7: Fußzeile bleibt unten auch auf kurzen Seiten (F14) */
+body{display:flex;flex-direction:column;min-height:calc(100dvh - 72px - env(safe-area-inset-bottom))}
+main.wrap{flex:1 0 auto;width:100%;min-height:0}
+body>header.top,body>footer.site{flex:0 0 auto}

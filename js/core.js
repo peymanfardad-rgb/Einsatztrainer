@@ -166,6 +166,15 @@ window.ET = window.ET || {};
       return `<path d="${p}"/>`; }).join('')}</svg>`;
   };
   const hubRows = (rows) => `<div class="hubl">${rows.map(([h, ic, t, s, badge, cls]) => `<a class="hrow${cls ? ' ' + cls : ''}" href="${h}"><span class="ti" aria-hidden="true">${ico(ic)}</span><span class="ht"><b>${esc(t)}${badge ? `<span class="badge" data-${badge}badge hidden></span>` : ''}</b>${s ? `<span class="why">${esc(s)}</span>` : ''}</span><span class="go" aria-hidden="true">›</span></a>`).join('')}</div>`;
+  // Kritik 7, F16: jeder Dialog bekommt seinen Namen für Screenreader von der ersten Überschrift (sofern kein eigener Name)
+  if (window.HTMLDialogElement && !HTMLDialogElement.prototype.etNamed) {
+    const sm = HTMLDialogElement.prototype.showModal; let n = 0;
+    HTMLDialogElement.prototype.etNamed = true;
+    HTMLDialogElement.prototype.showModal = function () {
+      try { if (!this.hasAttribute('aria-label') && (!this.hasAttribute('aria-labelledby') || this.dataset.etl)) { const h = this.querySelector('h1,h2,h3,h4,[role=heading],legend');
+        if (h) { if (!h.id) h.id = 'dlgh' + (++n); this.setAttribute('aria-labelledby', h.id); this.dataset.etl = '1'; } } } catch (e) { /* nur Beschriftung */ }
+      return sm.apply(this, arguments); };
+  }
   const hubGroup = (title, rows) => `<section class="hubg"><h2 class="tileh">${esc(title)}</h2>${hubRows(rows)}</section>`;
   // Seitenwechsel für Screenreader (Impeccable Kritik 5, F22/F23): Titel je Seite, Fokus auf die Überschrift der neuen Seite
   const pageName = () => {

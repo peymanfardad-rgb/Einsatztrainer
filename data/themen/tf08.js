@@ -36,7 +36,7 @@ window.ET_LERN.themen.push(
         'Große relative Körperoberfläche → Säuglinge **kühlen schnell aus**'
       ], q: 'Themenfeld-8-Kompendium, PDF-S. 4' },
       { t: 'Ersteinschätzung und Notfallformeln', p: [
-        '**Pädiatrisches Beurteilungsdreieck** (15–30 s, ohne Berührung): Erscheinungsbild (TICLS: Tonus, Interaktion, Tröstbarkeit, Blick, Sprache / Schreien), Atemarbeit, Hautdurchblutung – danach cABCDE',
+        '**Pädiatrisches Beurteilungsdreieck** (15–30 s, ohne Berührung): Erscheinungsbild (TICLS: Tonus, Interaktion, Tröstbarkeit, Blick, Sprache / Schreien), Atemarbeit, Hautdurchblutung – danach <c>ABCDE',
         'Säuglingskopf in **Neutralposition**, Puls an A. brachialis, Rekapillarisierungszeit als Perfusionszeichen; SAMPLER inkl. Impfstatus (HiB)',
         'Gewicht ab 1 J.: **(Alter + 4) × 2 kg**; Fünf-Finger-Regel 1 J. 10 kg – 3 J. 15 kg – 5 J. 20 kg – 7 J. 25 kg – 9 J. 30 kg; besser: Eltern fragen oder Notfalllineal',
         'Minimaler systolischer RR (1–10 J.): **70 + 2 × Alter** mmHg',
@@ -171,7 +171,7 @@ window.ET_LERN.themen.push(
       { t: 'Eigenschutz und somatischer Ausschluss', p: [
         'Einsatzstelle: Abstand halten, nach Waffen / gefährlichen Gegenständen schauen, **Fluchtweg frei**, Raum nie mit dem Rücken zum Patienten verlassen; früh Polizei',
         'Fremdanamnese (Angehörige, Betreuer, Polizei) ist oft entscheidend',
-        'Immer **cABCDE + Basismonitoring**: AF, SpO₂, Puls, RR, **Blutzucker**, **Temperatur**, GCS, 12-Kanal-EKG',
+        'Immer **<c>ABCDE + Basismonitoring**: AF, SpO₂, Puls, RR, **Blutzucker**, **Temperatur**, GCS, 12-Kanal-EKG',
         'Gefährliche Mimics: Hypoglykämie, Hypoxie, Schlaganfall / Blutung, Sepsis, CO-Vergiftung, Intoxikation; Panikattacke erst nach Ausschluss von ACS / LAE'
       ], q: 'Themenfeld-8-Kompendium, PDF-S. 15 und 17' },
       { t: 'Krankheitsbilder im Überblick', tab: [
@@ -270,7 +270,7 @@ window.ET_LERN.fragen.push(
 window.ET_LERN.karten.push(
   // ---------- tf8-kind ----------
   ['tf8-kind', 'Kind: physiologische Besonderheiten?', ['kleine FRK, hoher O₂-Verbrauch → schnelle Hypoxie', 'engste Stelle subglottisch (Ringknorpel)', 'HZV frequenzabhängig: Hypoxie → Bradykardie', 'Blutvolumen 80–85 ml/kg, späte abrupte Dekompensation', 'schnelle Auskühlung'], 'TF8'],
-  ['tf8-kind', 'PBD – was beurteilst du ohne Berührung?', ['Erscheinungsbild (TICLS)', 'Atemarbeit', 'Hautdurchblutung', '15–30 s, danach cABCDE'], 'TF8'],
+  ['tf8-kind', 'PBD – was beurteilst du ohne Berührung?', ['Erscheinungsbild (TICLS)', 'Atemarbeit', 'Hautdurchblutung', '15–30 s, danach <c>ABCDE'], 'TF8'],
   ['tf8-kind', 'Pseudokrupp vs. Epiglottitis – die Unterschiede?', ['Krupp: viral, langsam, bellender Husten, Stridor, < 38,5 °C', 'Epiglottitis: bakteriell, perakut, > 38,5 °C, kein Husten, kloßig, Speichelfluss, Tripod', 'Epiglottitis: kein Spatel, Notarzt'], 'SAA/BPR 2025, PDF-S. 152'],
   ['tf8-kind', 'BPR Obstruktion obere Atemwege – Ablauf?', ['Basismaßnahmen, O₂ bei Zyanose', 'Fremdkörper? → BPR A-Problem', 'sonst Prednison supp. + Epinephrin 4 mg vernebelt', 'keine Besserung → erneut vernebeln, NA / Transport abwägen'], 'SAA/BPR 2025, PDF-S. 151'],
   ['tf8-kind', 'Gewicht beim Kind schätzen?', ['Eltern fragen oder Notfalllineal (längenbezogen)', '(Alter + 4) × 2 kg ab 1 J.', 'Fünf-Finger-Regel: 1 J. 10 kg, 3 J. 15, 5 J. 20, 7 J. 25, 9 J. 30', 'bei Adipositas: Normalgewicht für Opioide / Sedativa'], 'TF8'],
@@ -291,7 +291,7 @@ window.ET_LERN.karten.push(
   ['tf8-gyn', 'Nabelschnurvorfall und Schulterdystokie?', ['Vorfall: Becken hoch, vorangehenden Teil hochhalten, Schnur feucht-warm, Eiltransport', 'Dystokie: McRoberts + suprasymphysärer Druck', 'nie am Kopf ziehen, kein Fundusdruck'], 'TF8'],
 
   // ---------- tf8-psych ----------
-  ['tf8-psych', 'Psychiatrischer Notfall – erste Schritte?', ['Eigenschutz: Abstand, Fluchtweg, Waffen?, Polizei', 'cABCDE + BZ, SpO₂, Temperatur, EKG', 'Fremdanamnese', 'Talk down'], 'TF8'],
+  ['tf8-psych', 'Psychiatrischer Notfall – erste Schritte?', ['Eigenschutz: Abstand, Fluchtweg, Waffen?, Polizei', '<c>ABCDE + BZ, SpO₂, Temperatur, EKG', 'Fremdanamnese', 'Talk down'], 'TF8'],
   ['tf8-psych', 'Delir – Kennzeichen?', ['akut, fluktuierend, Aufmerksamkeitsstörung', 'immer organische Ursache', 'optische Halluzinationen, vegetative Zeichen', 'hypoaktive Form wird oft übersehen'], 'TF8'],
   ['tf8-psych', 'Was spricht gegen Einwilligungsfähigkeit (BPR)?', ['GCS < 15, Desorientierung', 'erhebliche Alkohol- / Drogenwirkung', 'direkt nach Krampfanfall / Hypoglykämie', 'Delir, Demenz, Wahn, Manie, Depression, Suizidalität'], 'SAA/BPR 2025, PDF-S. 16'],
   ['tf8-psych', 'Transportverweigerung – Vorgehen (BPR)?', ['Behandlungspflichtigkeit einschätzen', 'Einwilligungsfähigkeit prüfen', 'verschärfte Aufklärung, NA / TNA, Angehörige / Vertreter einbeziehen', 'dokumentieren'], 'SAA/BPR 2025, PDF-S. 17'],

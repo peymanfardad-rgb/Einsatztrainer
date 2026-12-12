@@ -28,7 +28,7 @@ window.ET = window.ET || {};
   const saveOpen = (s) => { try { localStorage.setItem(OPEN_KEY, JSON.stringify([...s])); } catch (e) { /* privater Modus */ } };
   const caseCard = (c) => { const b = P.best[c.id]; return `
       <a class="case" href="#/fall/${c.id}">
-        <div class="case-top"><span class="tag">${esc(c.cat)}</span>${ET.fqHas && ET.fqHas(c.id) ? `<span class="fqtag" title="Fachwissen-Quiz nach dem Fall">🧠 Quiz${ET.fqBest(c.id) != null ? ' ' + ET.fqBest(c.id) + ' %' : ''}</span>` : ''}${lvlDots(c.level)}</div>
+        <div class="case-top"><span class="tag">${esc(c.cat)}</span>${ET.fqHas && ET.fqHas(c.id) ? `<span class="fqtag" title="Fachwissen-Quiz nach dem Fall">Quiz${ET.fqBest(c.id) != null ? ' ' + ET.fqBest(c.id) + ' %' : ''}</span>` : ''}${lvlDots(c.level)}</div>
         <h3>${esc(c.title)}</h3>
         <p>${esc(c.alarm.replace(/^[^:]+:\s*/, ''))}</p>
         <div class="case-bot">${b != null ? `<span class="best ${b >= 85 ? 'good' : b >= 65 ? 'warn' : 'bad'}">Bestwert ${b} %</span>` : '<span class="best none">Noch nicht gespielt</span>'}<span class="go">Starten</span></div>
@@ -43,12 +43,12 @@ window.ET = window.ET || {};
     app().innerHTML = `<div class="pagehead"><h1>Fälle</h1><p>Mit Live-Monitor: Jede Maßnahme kostet Zeit, der Patient reagiert. Ordner nach Fachgebiet, leicht → schwer.</p></div>
     <div class="row"><a class="btn primary" href="#/fall/zufall" id="dice" title="Zufälliger Fall ohne Titel und Diagnose – wie eine echte Alarmierung">Zufallsfall</a></div>
     <div class="row"><input class="search" id="fq" type="search" placeholder="Fall suchen, z.B. Sepsis" aria-label="Fälle durchsuchen"></div>
-    <p class="note">${CASES.length} Fälle in ${groups.length} Ordnern · ${played} gespielt</p>
+    <p class="note">${CASES.length} Fälle${(window.ET_SZENARIEN || []).length ? ` und ${window.ET_SZENARIEN.length} Szenarien` : ''} in ${groups.length + ((window.ET_SZENARIEN || []).length ? 1 : 0)} Ordnern · ${played} gespielt</p>
     <div class="row frow"><button type="button" class="btn sm" id="fopen">Alle Ordner öffnen</button></div>
     <div id="fsearch"></div>
     <div class="folders" id="folders">${groups.map(f => {
       const done = f.list.filter(c => P.best[c.id] != null), avg = done.length ? Math.round(done.reduce((s, c) => s + P.best[c.id], 0) / done.length) : null;
-      return `<details class="panel folder" data-f="${f.id}" ${open.has(f.id) ? 'open' : ''}><summary><span class="fic" aria-hidden="true">${ET.ico(f.icon)}</span><b>${esc(f.name)}</b><span class="note">${f.list.length} ${f.list.length === 1 ? 'Fall' : 'Fälle'}${done.length ? ` · ${done.length} gespielt` : ''}${avg != null ? ` · Ø ${avg} %` : ''}</span></summary>
+      return `<details class="panel folder" data-f="${f.id}" ${open.has(f.id) ? 'open' : ''}><summary><span class="fic" aria-hidden="true">${ET.ico(f.icon)}</span><b role="heading" aria-level="2">${esc(f.name)}</b><span class="note">${f.list.length} ${f.list.length === 1 ? 'Fall' : 'Fälle'}${done.length ? ` · ${done.length} gespielt` : ''}${avg != null ? ` · Ø ${avg} %` : ''}</span></summary>
         <div class="cards">${f.list.map(caseCard).join('')}</div></details>`; }).join('')}</div>
     <div class="folders" id="szfolders">${ET.szFolderHTML ? ET.szFolderHTML(open.has('sz')) : ''}</div>`;
     const fLbl = () => { const b = $('#fopen'); if (b) b.textContent = $$('#folders details, #szfolders details').some(d => !d.open) ? 'Alle Ordner öffnen' : 'Alle schließen'; };   // ein Umschalter (Impeccable Kritik 5, F41)
@@ -679,7 +679,7 @@ window.ET = window.ET || {};
       curGroup = 'org'; renderPlay(); return;
     }
     const c = CASES.find(x => x.id === id);
-    if (!c) { app().innerHTML = `<div class="pagehead"><h1>Fall nicht gefunden</h1></div><a class="btn" href="#/faelle">Zur Übersicht</a>`; return; }
+    if (!c) { app().innerHTML = `<div class="pagehead"><h1>Fall nicht gefunden</h1></div><a class="btn" href="#/faelle">Zu den Fällen</a>`; return; }
     // gespeicherter, nicht abgeschlossener Durchgang dieses Falls (z.B. nach Neuladen) wird fortgesetzt
     if (!RUN || CASE !== c || RUN.finished) { if (!restoreRun(sv => sv.c === c && !sv.run.blind)) startCase(c); }
     curGroup = 'org';
@@ -715,8 +715,8 @@ window.ET = window.ET || {};
     const c = CASE;
     app().innerHTML = `
     <div class="playbar">
-      <a class="btn ghost sm" href="#/faelle" aria-label="Zur Übersicht">←</a>
-      <div class="pt">${RUN.blind ? '<b>Zufallsfall</b><span>Titel und Diagnose verborgen</span>' : `<b>${esc(c.title)}</b><span>${esc(folderName(c))} · ${LVL[c.level]}</span>`}</div>
+      <a class="btn ghost sm" href="#/faelle" aria-label="Zurück zu den Fällen">←</a>
+      <div class="pt">${RUN.blind ? '<b>Zufallsfall</b><span>Titel und Diagnose verborgen</span>' : `<b role="heading" aria-level="1">${esc(c.title)}</b><span>${esc(folderName(c))} · ${LVL[c.level]}</span>`}</div>
       <div class="clock" id="clock" title="Einsatzzeit">00′</div>
       <button class="btn sm" id="finish">Übergabe</button>
       <div class="minivit" id="minivit" aria-hidden="true" hidden></div>
@@ -890,7 +890,8 @@ window.ET = window.ET || {};
     doAction('ersteindruck');                         // Auflösung: Ersteindruck-Text des Falls
     const sc = $('.scene'); if (sc) sc.open = false;   // Alarm zuklappen: Monitor und Maßnahmen rücken hoch (Impeccable Kritik 4, F3)
     const ok = k === CASE.krit;
-    logIt(ok ? 'info' : 'warn', 'Deine Einschätzung', ok ? `${FL_NAME[k]} – richtig.` : `${FL_NAME[k]}. Richtig wäre: ${FL_NAME[CASE.krit]}.`);
+    const cap = (x) => x.charAt(0).toUpperCase() + x.slice(1);   // Kritik 7, F8: Satzanfang groß, falsche Einschätzung rot
+    logIt(ok ? 'info' : 'err', 'Deine Einschätzung', ok ? `${cap(FL_NAME[k])} – richtig.` : `${cap(FL_NAME[k])} – falsch. Richtig wäre: ${FL_NAME[CASE.krit]}.`);
     updatePlay();
   }
   function drawActs() {
@@ -1102,7 +1103,7 @@ window.ET = window.ET || {};
       .concat(ET.skillsUsed ? ET.skillsUsed(r.own).map(sk => `<a class="btn sm" href="#/skills/${sk.id}" title="${esc(ET.skRecTxt(sk))}">Skill üben: ${esc(sk.name)}</a>`) : []).filter(Boolean);
     const errLi = (e) => `<li class="${e.sev === 'err' ? 'no' : 'part'}"><span class="ic">${e.sev === 'err' ? '✗' : '!'}</span><span>${esc(e.t)}<span class="why">${esc(e.w)}</span></span><span class="pts">${e.sev === 'err' ? '−2' : ''}</span></li>`;
     const checkLi = (i) => { const cl = i.pts === i.max ? 'ok' : i.pts > 0 ? 'part' : 'no'; return `<li class="${cl}"><span class="ic">${cl === 'ok' ? '✓' : cl === 'part' ? '◐' : '✗'}</span><span>${esc(i.label)}${i.why ? `<span class="why">${esc(i.why)}</span>` : ''}</span><span class="pts">${i.pts}/${i.max}</span></li>`; };
-    app().innerHTML = `<div class="pagehead"><a class="btn ghost sm" href="#/faelle">← Übersicht</a><h1>Auswertung: ${esc(c.title)}</h1>${r.blind ? `<p><span class="tag">Zufallsfall</span> Aufgelöst: ${esc(folderName(c))} · ${LVL[c.level]}</p>` : ''}</div>
+    app().innerHTML = `<div class="pagehead"><a class="btn ghost sm" href="#/faelle">← Fälle</a><h1>Auswertung: ${esc(c.title)}</h1>${r.blind ? `<p><span class="tag">Zufallsfall</span> Aufgelöst: ${esc(folderName(c))} · ${LVL[c.level]}</p>` : ''}</div>
     <div class="result">
       <div class="stack">
         <section class="panel"><h3>Ergebnis</h3><div class="score" data-pct="${pct}">${pts}<small> / ${max} Punkte · ${pct} %</small></div>
