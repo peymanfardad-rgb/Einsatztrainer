@@ -181,7 +181,7 @@ window.ET = window.ET || {};
     const ph = r.phase;
     let main = '';
     if (ph === 'analyse') main = `<section class="panel cprq"><h3>Rhythmusanalyse</h3><div class="strip">${EKG.stripSVG(RH_INFO[r.rh][0], { hf: RH_INFO[r.rh][1] || undefined, dur: 6 })}</div>
-      <p>Was tust du? (Hands-off < 10 s)</p><div class="row"><button class="btn bad" data-d="shock">⚡ Defibrillieren</button><button class="btn" data-d="noshock">Kein Schock: entladen, weiterdrücken</button><button class="btn ghost" data-d="pulse">Puls tasten</button><button class="btn ghost" data-d="wechsel">Positionswechsel</button></div></section>`;
+      <p>Was tust du? (Hands-off < 10 s)</p><div class="row"><button class="btn bad" data-d="shock">Defibrillieren</button><button class="btn" data-d="noshock">Kein Schock: entladen, weiterdrücken</button><button class="btn ghost" data-d="pulse">Puls tasten</button><button class="btn ghost" data-d="wechsel">Positionswechsel</button></div></section>`;
     else if (ph === 'cpr') main = `<div class="row"><button class="btn primary big" id="cycend">${r.firstAnalysis == null ? 'Rhythmusanalyse' : '2-min-Zyklus beenden → Rhythmusanalyse'}</button></div>`;
     else if (ph === 'rosc') main = `<p class="note">ROSC nach ${mmss(r.roscT)}. Postreanimationstherapie nach ABCDE, dann Transport.</p>`;
     $('#cmain').innerHTML = main;

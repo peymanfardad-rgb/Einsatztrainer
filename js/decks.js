@@ -223,7 +223,7 @@ window.ET = window.ET || {};
     intro: () => `${REA_ITEMS.length} Reanimations-Pfade (ALS, PLS, Neugeborene, Post-ROSC) nach ${esc(window.ET_ALGOS_SOURCE || '')}. Ganz unten jeweils passende Megacode-Szenarien und „Üben“.`,
     searchPh: 'Suchen (z.B. Adrenalin, Amiodaron, Neugeborene …)', pickLabel: 'Einen Pfad lernen', learnLabel: 'Nur diesen Pfad lernen',
     sub: (a) => a.kurz || '', details: algoFacts, questions: algoQ, lookup: true, links: reaLinks,
-    uebenExtra: () => '<a class="btn sm" href="#/reanimation/megacode" id="megaLink">❤️ Megacode (Training)</a>'
+    uebenExtra: () => '<a class="btn sm" href="#/reanimation/megacode" id="megaLink">Megacode (Training)</a>'
   });
   route(/^\/algorithmen(\/.*)?$/, () => { location.replace('#/leitsymptome'); });
 

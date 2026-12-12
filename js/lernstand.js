@@ -49,7 +49,7 @@ window.ET = window.ET || {};
         </div>
       </details>
       <div class="folders lsfold">
-        <details class="panel folder" data-o="erfolge" ${op('erfolge')}><summary><span class="fic" aria-hidden="true">${ET.ico('🏅')}</span><b>Erfolge</b><span class="note">${got}/${(ET.BADGES || []).length} Abzeichen · 🔥 ${st.n} ${st.n === 1 ? 'Tag' : 'Tage'}</span></summary><div class="lsb">${ET.erfolgeHTML ? ET.erfolgeHTML() : ''}</div></details>
+        <details class="panel folder" data-o="erfolge" ${op('erfolge')}><summary><span class="fic" aria-hidden="true">${ET.ico('🏅')}</span><b>Erfolge</b><span class="note">${got}/${(ET.BADGES || []).length} Abzeichen · <span class="ii">${ET.ico('🔥')}</span> ${st.n} ${st.n === 1 ? 'Tag' : 'Tage'}</span></summary><div class="lsb">${ET.erfolgeHTML ? ET.erfolgeHTML() : ''}</div></details>
         <details class="panel folder" data-o="sicherung" ${op('sicherung')}><summary><span class="fic" aria-hidden="true">${ET.ico('💾')}</span><b>Sicherung & Übertragen</b><span class="note${needsBackup() ? ' bkdue' : ''}">${bkTxt}</span></summary><div class="lsb">
           <div class="row"><button class="btn primary" id="exp">Lernstand sichern (Datei)</button>${canShareFile() ? '<button class="btn" id="share">Teilen / auf anderes Gerät</button>' : ''}<label class="btn">Sicherung laden<input type="file" id="imp" accept="application/json" hidden></label></div>
           <p class="note">Letzte Sicherung: ${days == null ? 'noch nie' : days === 0 ? 'heute' : `vor ${days} Tagen`}. Übertragen auf ein anderes Gerät: Datei sichern oder teilen (z.B. per Messenger, E-Mail, Cloud), dort „Sicherung laden“. Die Datei enthält auch den Karteikarten-Plan und das Review-Log.</p>

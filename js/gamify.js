@@ -118,7 +118,7 @@ window.ET = window.ET || {};
     const chip = document.getElementById('gchip');
     if (chip) {
       const s = streak(), bk = ET.needsBackup && ET.needsBackup();
-      chip.innerHTML = `<span class="gpro">Profil</span><span class="gl">Lv ${lv.n}</span>${s.n ? `<span class="gs" title="Tage in Folge gelernt">🔥 ${s.n}</span>` : ''}${bk ? '<span class="gdot">Sichern</span>' : ''}`;   // Text statt rotem Punkt (Impeccable Kritik 4, F17)
+      chip.innerHTML = `<span class="gpro">Profil</span><span class="gl">Lv ${lv.n}</span>${s.n ? `<span class="gs" title="Tage in Folge gelernt"><span class="ii">${ET.ico('🔥')}</span>${s.n}</span>` : ''}${bk ? '<span class="gdot">Sichern</span>' : ''}`;   // Text statt rotem Punkt (Impeccable Kritik 4, F17)
       chip.title = `${lv.name} – ${xp} XP${bk ? ' · Sicherung fehlt oder ist älter als 7 Tage' : ''}`;
       chip.setAttribute('aria-label', `Profil: Level ${lv.n}, ${xp} XP${bk ? ' – Lernstand sichern!' : ''}`);
     }
@@ -133,7 +133,7 @@ window.ET = window.ET || {};
       <div class="glv"><div class="gring" style="--p:${lv.pct}"><span>${lv.n}</span></div>
         <div class="gtxt"><span class="eyebrow">Level ${lv.n}</span><b>${esc(lv.name)}</b><div class="meter sm gbar"><i style="width:${lv.pct}%"></i></div>
         <span class="note">${xp} XP${lv.kept ? ' · Level gesichert (Umstellung der Karteikarten)' : ''}${lv.next ? ` · noch ${Math.max(0, lv.next - xp)} XP bis Level ${lv.n + 1}` : ' · höchstes Level'}</span></div></div>
-      <div class="gside"><div class="gstreak ${s.today ? 'on' : ''}"><b>🔥 ${s.n}</b><span>${s.n === 1 ? 'Tag' : 'Tage'} in Folge${s.today ? '' : s.n ? ' – heute noch lernen!' : ''}</span></div>
+      <div class="gside"><div class="gstreak ${s.today ? 'on' : ''}"><b><span class="ii">${ET.ico('🔥')}</span> ${s.n}</b><span>${s.n === 1 ? 'Tag' : 'Tage'} in Folge${s.today ? '' : s.n ? ' – heute noch lernen!' : ''}</span></div>
         <a class="gbadges" href="#/profil/erfolge">${last.length ? last.map(b => `<span title="${esc(b[2])}">${b[1]}</span>`).join('') : '<span class="note">noch keine Abzeichen</span>'}<span class="go">${got.length}/${BADGES.length} Abzeichen ansehen</span></a></div>
     </section>`;
   }

@@ -24,7 +24,7 @@ window.ET = window.ET || {};
   function kbFacts(it) {
     return `<div class="dfacts kbfacts">
       ${it.zahlen && it.zahlen.length ? `<div class="kbzahlen">${it.zahlen.map(([k, v]) => `<div class="kbz"><span>${esc(k)}</span><b>${esc(v)}</b></div>`).join('')}</div>` : ''}
-      ${it.saa && it.saa.length ? `<section class="df df-vorsicht kbsaa"><h4>⚠ Abweichung im Kompendium – es gilt SAA/BPR 2025</h4>${ul(it.saa)}</section>` : ''}
+      ${it.saa && it.saa.length ? `<section class="df df-vorsicht kbsaa"><h4><span class="ii">${ET.ico('⚠')}</span> Abweichung im Kompendium – es gilt SAA/BPR 2025</h4>${ul(it.saa)}</section>` : ''}
       ${SEC.filter(([k]) => it.info && it.info[k] && it.info[k].length).map(([k, h, cls]) => `<section class="df ${cls}"><h4>${h}</h4>${ul(it.info[k])}</section>`).join('')}
       ${srcNote(it)}</div>`;
   }
@@ -33,7 +33,7 @@ window.ET = window.ET || {};
     const fs = (it.faelle || []).map(id => (ET.CASES || []).find(c => c.id === id)).filter(Boolean);
     const cases = fs.length ? `<section class="df df-ind kbfaelle"><h4>Passende Fälle</h4><ul>${fs.map(c => `<li><a href="#/fall/${c.id}">🚑 ${esc(c.title)}</a>${ET.fqHas && ET.fqHas(c.id) ? ` · <a href="#/fallquiz/${c.id}">🧠 Fachwissen-Quiz</a>` : ''}</li>`).join('')}</ul></section>` : '';
     if (!(it.voll && it.voll.length)) return cases;
-    return cases + `<details class="kbvoll"><summary>📖 Vollständiger Text (Kompendium)</summary>
+    return cases + `<details class="kbvoll"><summary>Vollständiger Text (Kompendium)</summary>
       ${it.voll.map(s => `<details class="kbsec"><summary>${esc(s.h)}</summary>${paras(s.t)}</details>`).join('')}</details>`;
   }
   // Karten: Kernpunkte, darunter „Ausführliche Musterlösung“; Fallfragen mit Kurzfassung des Fallbeispiels vorne
@@ -75,7 +75,7 @@ window.ET = window.ET || {};
   }
   // Fall → Krankheitsbild (Feld faelle in data/krankheitsbilder/<id>.js); Kasten „Alle Infos“ für Fallkarten, Fachwissen-Quiz, Auswertung
   const kbForCase = (caseId) => KB.find(it => (it.faelle || []).includes(caseId)) || null;
-  const kbBox = (it, opts = {}) => it ? `<details class="kbinfo ${opts.cls || ''}"><summary>📚 ${opts.label || 'Alle Infos'}: ${esc(it.name)}</summary>${kbFacts(it)}${opts.link ? `<p><a class="btn ghost sm" href="#/krankheitsbilder/zeige/${it.id}">Ganzes Krankheitsbild öffnen (Volltext, Karten)</a></p>` : ''}</details>` : '';
+  const kbBox = (it, opts = {}) => it ? `<details class="kbinfo ${opts.cls || ''}"><summary>${opts.label || 'Alle Infos'}: ${esc(it.name)}</summary>${kbFacts(it)}${opts.link ? `<p><a class="btn ghost sm" href="#/krankheitsbilder/zeige/${it.id}">Ganzes Krankheitsbild öffnen (Volltext, Karten)</a></p>` : ''}</details>` : '';
   // Fragen für das Fachwissen-Quiz nach dem Fall (js/fallquiz.js): Theorie- und Kurzabfrage-Karten ohne eigenes Fallbeispiel, mind. 3 Kernpunkte
   const plain = (s) => String(s).replace(/\*\*/g, '');
   const kbQuiz = (it) => it ? (it.karten || []).filter(k => !k.fall && (k.a || []).length >= 3).map(k => ({

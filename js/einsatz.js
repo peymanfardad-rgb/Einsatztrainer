@@ -201,7 +201,7 @@ window.ET = window.ET || {};
   // Erst die Kontraindikationen (Impeccable Kritik 2, F2): rote Zeile über der Dosis, springt zu „Keine Anwendung, wenn …“ im selben Medikament
   // Kritik 4, F11: die Liste selbst steht offen über der Dosis (zuklappbar), unten im Medikament nicht noch einmal
   const kiTop = (d) => { const l = (d.ki || []).filter(x => !/^entfällt$/i.test(x)), n = l.filter(x => !x.startsWith('## ')).length;
-    return n ? `<details class="df df-ki kitop" open><summary><h4>⚠ Erst prüfen: keine Anwendung, wenn … <small>${n} ${n === 1 ? 'Kontraindikation' : 'Kontraindikationen'}</small></h4></summary>${ET.listHTML(l)}</details>` : ''; };
+    return n ? `<details class="df df-ki kitop" open><summary><h4><span class="ii">${ET.ico('⚠')}</span> Erst prüfen: keine Anwendung, wenn … <small>${n} ${n === 1 ? 'Kontraindikation' : 'Kontraindikationen'}</small></h4></summary>${ET.listHTML(l)}</details>` : ''; };
   function drugBody(d, p, fid, fs) {
     const sch = X.D[d.id] || [], sid = schemeOf(d, fid, fs);
     return `${sch.length > 1 ? `<div class="chips llinks dsch" role="group" aria-label="Anwendung">${sch.map(s => `<button type="button" class="chip ${s.id === sid ? 'on' : ''}" data-s="${s.id}">${esc(s.l)}</button>`).join('')}</div>` : sch.length ? `<p class="dsch1">${esc(sch[0].l)}</p>` : ''}

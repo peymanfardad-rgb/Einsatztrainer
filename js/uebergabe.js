@@ -145,7 +145,7 @@ window.ET = window.ET || {};
     const ev = (r.log || []).filter(l => l.kind === 'event').map(l => `Min ${l.m}: ${l.b ? l.b + '. ' : ''}${l.x || ''}`);
     const hand = acts.filter(x => !NO_H.has(x.id) && ACT[x.id] && ACT[x.id].g !== 'sc').map(x => `Min ${x.m}: ${x.lab}`);
     const list = (xs, none) => xs.length ? `<ul>${xs.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : `<p class="note">${none}</p>`;
-    return `<details class="panel uprot" id="ueprot"><summary><b>📋 Patientendaten & aktueller Zustand</b> <span class="note">(dein Protokoll, Minute ${end})</span></summary>
+    return `<details class="panel uprot" id="ueprot"><summary><b>Patientendaten & aktueller Zustand</b> <span class="note">(dein Protokoll, Minute ${end})</span></summary>
       <p class="ppat">${esc(pl)}</p>
       <h4>Vitalwerte</h4><div class="ptabw"><table class="ptab"><thead><tr><th></th><th>Beginn</th><th>Aktuell</th></tr></thead><tbody>${tr}</tbody></table></div>
       <h4>Befunde</h4>${bef.length ? modelHTML(bef) : '<p class="note">Keine Untersuchung durchgeführt.</p>'}
@@ -160,7 +160,7 @@ window.ET = window.ET || {};
   ET.ueBest = (id) => (P.uebergabe || {})[id];
   ET.ueModel = model;
   // Panel für die Fall-Auswertung
-  ET.ueHTML = (c, r) => `<section class="panel" id="ue"><h3>🗣️ Übergabe nach SINNHAFT</h3>
+  ET.ueHTML = (c, r) => `<section class="panel" id="ue"><h3>Übergabe nach SINNHAFT</h3>
     <p class="note">Übergib den Patienten in der Klinik – schreib die Übergabe auf oder sprich sie laut. Danach vergleichst du mit der Musterübergabe und hakst ab.${ET.ueBest(c.id) != null ? ` Bestwert ${ET.ueBest(c.id)} %.` : ''}</p>
     ${protokollHTML(c, r)}
     <label class="field">Deine Übergabe (optional, nur für dich)<textarea id="uetxt" rows="6" placeholder="S – Ruhe bitte … I – … N – … N – … H – … A – … F – … T – …"></textarea></label>

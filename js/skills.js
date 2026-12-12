@@ -33,7 +33,7 @@ window.ET = window.ET || {};
     return bad;
   }
 
-  const head = (s, sub) => `<div class="pagehead"><a class="btn ghost sm" href="#/skills">← Skill-Trainer</a><h1>${s.icon || '🖐️'} ${esc(s.name)}</h1>${sub ? `<p>${sub}</p>` : ''}</div>`;
+  const head = (s, sub) => `<div class="pagehead"><a class="btn ghost sm" href="#/skills">← Skill-Trainer</a><h1>${esc(s.name)}</h1>${sub ? `<p>${sub}</p>` : ''}</div>`;
   const recTxt = (s) => { const r = rec(s.id); return r ? `Bestwert ${r.best} %${r.ok ? ' · ✓ bestanden' : ''}` : 'noch nicht geübt'; };
 
   // ---------- Übersicht ----------

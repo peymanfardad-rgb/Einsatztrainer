@@ -405,7 +405,7 @@ body.playing .exambar{bottom:calc(16px + env(safe-area-inset-bottom))}
 .dres .dcalc{display:block}
 .dplan{font-size:.86rem}
 .dplan td:first-child{font-weight:650}
-.df-combo{border-color:var(--accent);margin-top:12px} .df-combo h4{color:var(--accent)}
+.df-combo{margin-top:12px}
 .combos{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .combos li{display:grid;grid-template-columns:auto 1fr;gap:8px;align-items:start;font-size:.9rem}
 .ck{justify-self:start;font-size:.7rem;font-weight:800;text-transform:uppercase;letter-spacing:.04em;padding:2px 8px;border-radius:99px;white-space:nowrap;margin-top:2px}
@@ -1018,7 +1018,7 @@ details.ind .drug{background:var(--surface-2);box-shadow:none}
 .panel.lfallen{border:1px solid var(--bad);background:var(--bad-soft)}
 .lmerke h2.sh{color:var(--good)} .lfallen h2.sh{color:var(--bad)}
 .lmerke h2.sh::before{content:"✓ "} .lfallen h2.sh::before{content:"⚠ "}
-.df.df-combo{border:1px solid var(--accent);border-radius:10px;background:var(--accent-soft);padding:8px 12px}
+.df.df-combo{border:1px solid var(--line);border-radius:10px;background:var(--surface-2);padding:8px 12px}
 .panel .tblwrap{border:0;border-radius:0}
 
 /* Handy 1.99.9 (Impeccable Kritik 2: F1 Tabellen, F8 Profil) */
@@ -1212,7 +1212,7 @@ table.stbl.stack{display:table}
 /* F8 / F9: Auswertung – Nebensachen zugeklappt, Abzeichen als Zeile */
 details.panel.dmore>summary h3{margin:0}
 details.panel.dmore>summary h3 small{font-weight:600;color:var(--muted)}
-.gline{margin:8px 0 0;font-weight:700;color:var(--accent)}
+.gline{margin:8px 0 0;font-weight:700;color:var(--ink)}
 /* F18: Linien-Icons im Profil */
 .lsec .lsi .ico{width:22px;height:22px}
 
@@ -1244,3 +1244,9 @@ details.panel.dmore>summary h3 small{font-weight:600;color:var(--muted)}
   /* Übergabe und Rückgängig stehen unten; oben bleibt Platz für den Falltitel (F15) */
   .playbar #finish,.casetools{display:none}
 }
+
+/* 1.127.2 Emoji raus (Impeccable Kritik 5, F1–F7): Linien-Icons im Text (Warnüberschriften, Serie) und im Monitor */
+.ii{display:inline-flex;vertical-align:-.14em;margin-right:2px}
+.ii .ico{width:1em;height:1em}
+.mt{display:inline-flex;align-items:center;gap:6px}
+.mt .ico{width:16px;height:16px}

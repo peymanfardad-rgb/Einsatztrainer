@@ -71,7 +71,7 @@ window.ET = window.ET || {};
 
   // ---------- Knopf „📝 Notiz“ an der Auswahl ----------
   const fab = document.createElement('button');
-  fab.type = 'button'; fab.className = 'ubfab'; fab.id = 'ubfab'; fab.textContent = '📝 Notiz'; fab.hidden = true;
+  fab.type = 'button'; fab.className = 'ubfab'; fab.id = 'ubfab'; fab.textContent = 'Notiz'; fab.hidden = true;
   let selTxt = '', selKey = '', selT = 0;
   const hideFab = () => { fab.hidden = true; };
   function checkSel() {
@@ -136,7 +136,7 @@ window.ET = window.ET || {};
   function showPop(mk) {
     const k = mk.dataset.k, it = NOTES()[k]; if (!it) return;
     pop.innerHTML = `<b>${esc(it.t)}</b><p>${nl2br(it.n)}</p>
-      <div class="row end"><button type="button" class="btn sm ghost" data-e>✏️ Bearbeiten</button><button type="button" class="btn sm ghost" data-d>🗑 Löschen</button></div>`;
+      <div class="row end"><button type="button" class="btn sm ghost" data-e>Bearbeiten</button><button type="button" class="btn sm ghost" data-d>Löschen</button></div>`;
     pop.querySelector('[data-e]').onclick = () => openSheet(it.t);
     pop.querySelector('[data-d]').onclick = () => del(k);
     pop.hidden = false;
@@ -160,19 +160,19 @@ window.ET = window.ET || {};
 
   // ---------- Übersicht ----------
   route(/^\/wissen\/begriffe$/, () => {
-    app().innerHTML = `<div class="pagehead"><h1>🔖 Meine Begriffe</h1><p>Deine eigenen Erklärungen. Auf den Wissen-Seiten (Lernseiten, Krankheitsbilder, Herangehensweise, Prüfungsfallen, EKG-Lexikon) ist jeder Begriff markiert – antippen zeigt die Notiz. Neuer Begriff: Wort markieren, dann „📝 Notiz“ tippen.</p></div>
+    app().innerHTML = `<div class="pagehead"><h1>Meine Begriffe</h1><p>Deine eigenen Erklärungen. Auf den Wissen-Seiten (Lernseiten, Krankheitsbilder, Herangehensweise, Prüfungsfallen, EKG-Lexikon) ist jeder Begriff markiert – antippen zeigt die Notiz. Neuer Begriff: Wort markieren, dann „Notiz“ tippen.</p></div>
       <div class="row"><input class="search" id="ubq" type="search" placeholder="Begriffe durchsuchen" aria-label="Begriffe durchsuchen"><button type="button" class="btn primary" id="ubAdd">+ Begriff hinzufügen</button></div>
       <div id="ubl"></div>`;
     const draw = () => {
       const q = fold($('#ubq').value.trim()), xs = all().filter(x => !q || fold(x.t + ' ' + x.n).includes(q));
       $('#ubl').innerHTML = xs.length ? `<ul class="ublist">${xs.map((x, i) => `<li class="panel"><b>${esc(x.t)}</b><p>${nl2br(x.n)}</p>
-          <div class="row"><button type="button" class="btn sm" data-e="${i}">✏️ Bearbeiten</button><button type="button" class="btn sm ghost" data-d="${i}">🗑 Löschen</button></div></li>`).join('')}</ul>`
+          <div class="row"><button type="button" class="btn sm" data-e="${i}">Bearbeiten</button><button type="button" class="btn sm ghost" data-d="${i}">Löschen</button></div></li>`).join('')}</ul>`
         : `<p class="empty">${all().length ? 'Nichts gefunden.' : 'Noch keine Begriffe. Wähle auf einer Wissen-Seite ein Wort aus und tippe auf „📝 Notiz“ – oder füge oben einen Begriff hinzu.'}</p>`;
       // Schritt 33: eigene Notizen zu Medikamenten (bearbeiten im Medikament, Tab Einsatz)
       const dn = Object.entries(P.drugNotes || {}).map(([id, x]) => ({ id, n: x.n || '', name: (ET.DRUGS.find(d => d.id === id) || {}).name }))
         .filter(x => x.name && x.n && (!q || fold(x.name + ' ' + x.n).includes(q))).sort((a, b) => a.name.localeCompare(b.name, 'de'));
-      if (dn.length) $('#ubl').insertAdjacentHTML('beforeend', `<h2 class="ubh">📝 Notizen zu Medikamenten</h2><ul class="ublist">${dn.map(x => `<li class="panel"><b>${esc(x.name)}</b><p>${nl2br(x.n)}</p>
-          <div class="row"><a class="btn sm" href="#/einsatz/${x.id}">💊 Im Medikament bearbeiten</a></div></li>`).join('')}</ul>`);
+      if (dn.length) $('#ubl').insertAdjacentHTML('beforeend', `<h2 class="ubh">Notizen zu Medikamenten</h2><ul class="ublist">${dn.map(x => `<li class="panel"><b>${esc(x.name)}</b><p>${nl2br(x.n)}</p>
+          <div class="row"><a class="btn sm" href="#/einsatz/${x.id}">Im Medikament bearbeiten</a></div></li>`).join('')}</ul>`);
       $('#ubl').querySelectorAll('[data-e]').forEach(b => { b.onclick = () => openSheet(xs[+b.dataset.e].t); });
       $('#ubl').querySelectorAll('[data-d]').forEach(b => { b.onclick = () => del(keyOf(xs[+b.dataset.d].t)); });
     };

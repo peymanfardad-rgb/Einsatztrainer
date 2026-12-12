@@ -41,7 +41,7 @@ window.ET = window.ET || {};
     const open = openSet();
     const played = CASES.filter(c => P.best[c.id] != null).length;
     app().innerHTML = `<div class="pagehead"><h1>Fälle</h1><p>Mit Live-Monitor: Jede Maßnahme kostet Zeit, der Patient reagiert. Ordner nach Fachgebiet, leicht → schwer.</p></div>
-    <div class="row"><a class="btn primary" href="#/fall/zufall" id="dice" title="Zufälliger Fall ohne Titel und Diagnose – wie eine echte Alarmierung">🎲 Zufallsfall</a></div>
+    <div class="row"><a class="btn primary" href="#/fall/zufall" id="dice" title="Zufälliger Fall ohne Titel und Diagnose – wie eine echte Alarmierung">Zufallsfall</a></div>
     <div class="row"><input class="search" id="fq" type="search" placeholder="Fall suchen, z.B. Sepsis" aria-label="Fälle durchsuchen"></div>
     <p class="note">${CASES.length} Fälle in ${groups.length} Ordnern · ${played} gespielt</p>
     <div class="row frow"><button type="button" class="btn ghost sm" id="fopen">Alle Ordner öffnen</button><button type="button" class="btn ghost sm" id="fclose">Alle schließen</button></div>
@@ -664,7 +664,7 @@ window.ET = window.ET || {};
   ET.fcNewBlind = () => { NEW_BLIND = true; };
   ET.fcDropMemory = () => { RUN = null; CASE = null; UNDO = []; };   // Selbsttest: Neuladen nachstellen (Lauf nur noch in localStorage)
   // für Heute → „Fall fortsetzen“: { href, title, t } oder null
-  ET.savedCase = () => { const sv = savedRun(); return sv && { href: sv.run.blind ? '#/fall/zufall' : '#/fall/' + sv.c.id, title: sv.run.blind ? '🎲 Zufallsfall' : sv.c.title, t: sv.run.t || 0, blind: !!sv.run.blind }; };   // Startseite „🎲 Zufälliger Einsatz“ (Fahrplan 28)
+  ET.savedCase = () => { const sv = savedRun(); return sv && { href: sv.run.blind ? '#/fall/zufall' : '#/fall/' + sv.c.id, title: sv.run.blind ? 'Zufallsfall' : sv.c.title, t: sv.run.t || 0, blind: !!sv.run.blind }; };   // Startseite „🎲 Zufälliger Einsatz“ (Fahrplan 28)
   function pickBlind() {
     const lastId = (P.runs[P.runs.length - 1] || {}).id, pool = CASES.filter(c => c.id !== lastId);
     const wt = (c) => P.best[c.id] == null || P.best[c.id] < 65 ? 3 : 1, sum = pool.reduce((a, c) => a + wt(c), 0);
@@ -714,7 +714,7 @@ window.ET = window.ET || {};
     app().innerHTML = `
     <div class="playbar">
       <a class="btn ghost sm" href="#/faelle" aria-label="Zur Übersicht">←</a>
-      <div class="pt">${RUN.blind ? '<b>🎲 Zufallsfall</b><span>Titel und Diagnose verborgen</span>' : `<b>${esc(c.title)}</b><span>${esc(folderName(c))} · ${LVL[c.level]}</span>`}</div>
+      <div class="pt">${RUN.blind ? '<b>Zufallsfall</b><span>Titel und Diagnose verborgen</span>' : `<b>${esc(c.title)}</b><span>${esc(folderName(c))} · ${LVL[c.level]}</span>`}</div>
       <div class="clock" id="clock" title="Einsatzzeit">00′</div>
       <button class="btn sm" id="finish">Übergabe</button>
       <div class="minivit" id="minivit" aria-hidden="true" hidden></div>
@@ -727,7 +727,7 @@ window.ET = window.ET || {};
         <section class="monitor" aria-label="Patientenmonitor">
           <canvas id="mon"></canvas>
           <div class="nums" id="nums"></div>
-          <div class="mon-tools"><button class="mt" id="beep" aria-pressed="${SET.beep}">${SET.beep ? '🔊' : '🔈'} Ton</button><button class="mt" id="strip" hidden title="Rhythmusstreifen ausdrucken – kostet keine Zeit">🖨 Streifen drucken</button><label class="mt nibpsel" id="nibpw" hidden title="Automatische Blutdruckmessung – kostet keine Zeit">NIBP auto <select id="nibp" aria-label="Intervall der automatischen Blutdruckmessung"><option value="0">aus</option><option value="3">3 min</option><option value="5">5 min</option><option value="10">10 min</option></select></label></div>
+          <div class="mon-tools"><button class="mt" id="beep" aria-pressed="${SET.beep}">${ET.ico(SET.beep ? '🔊' : '🔈')} Ton</button><button class="mt" id="strip" hidden title="Rhythmusstreifen ausdrucken – kostet keine Zeit">${ET.ico('🖨')} Streifen drucken</button><label class="mt nibpsel" id="nibpw" hidden title="Automatische Blutdruckmessung – kostet keine Zeit">NIBP auto <select id="nibp" aria-label="Intervall der automatischen Blutdruckmessung"><option value="0">aus</option><option value="3">3 min</option><option value="5">5 min</option><option value="10">10 min</option></select></label></div>
         </section>
         <p class="monoff">Monitor: noch nichts angeschlossen.</p>
         <details class="panel twelve-wrap" id="twelve" hidden></details>
@@ -776,7 +776,7 @@ window.ET = window.ET || {};
     $('#logbar').onclick = tglLog; $('#logbar').onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); tglLog(); } };
     $('#strip').onclick = printStrip;
     $('#nibp').onchange = () => { const v = +$('#nibp').value; RUN.nibp = v; logIt('info', 'NIBP', v ? `Automatische Messung alle ${v} Minuten.` : 'Automatische Messung aus.'); updatePlay(); };
-    $('#beep').onclick = () => { SET.beep = !SET.beep; store.set('et-settings', SET); MON.setBeep(SET.beep); $('#beep').textContent = (SET.beep ? '🔊' : '🔈') + ' Ton'; $('#beep').setAttribute('aria-pressed', SET.beep); };
+    $('#beep').onclick = () => { SET.beep = !SET.beep; store.set('et-settings', SET); MON.setBeep(SET.beep); $('#beep').innerHTML = ET.ico(SET.beep ? '🔊' : '🔈') + ' Ton'; $('#beep').setAttribute('aria-pressed', SET.beep); };
     MON = EKG.Monitor($('#mon'), () => ({ rhythm: monitorRhythm(), hf: RUN.v.hf, spo2: RUN.v.spo2, showEkg: !!RUN.seen.ekg, showPleth: !!RUN.seen.spo2,
       showCapno: !!RUN.seen.etco2, etco2: RUN.v.etco2, af: RUN.v.af, capForm: CASE.kapnoForm }));
     MON.setBeep(SET.beep);
@@ -1080,7 +1080,7 @@ window.ET = window.ET || {};
     const harm = r.errs.filter(e => e.sev === 'err'), hints = r.errs.filter(e => e.sev !== 'err');
     const errLi = (e) => `<li class="${e.sev === 'err' ? 'no' : 'part'}"><span class="ic">${e.sev === 'err' ? '✗' : '!'}</span><span>${esc(e.t)}<span class="why">${esc(e.w)}</span></span><span class="pts">${e.sev === 'err' ? '−2' : ''}</span></li>`;
     const checkLi = (i) => { const cl = i.pts === i.max ? 'ok' : i.pts > 0 ? 'part' : 'no'; return `<li class="${cl}"><span class="ic">${cl === 'ok' ? '✓' : cl === 'part' ? '◐' : '✗'}</span><span>${esc(i.label)}${i.why ? `<span class="why">${esc(i.why)}</span>` : ''}</span><span class="pts">${i.pts}/${i.max}</span></li>`; };
-    app().innerHTML = `<div class="pagehead"><a class="btn ghost sm" href="#/faelle">← Übersicht</a><h1>Auswertung: ${esc(c.title)}</h1>${r.blind ? `<p><span class="tag">🎲 Zufallsfall</span> Aufgelöst: ${esc(folderName(c))} · ${LVL[c.level]}</p>` : ''}</div>
+    app().innerHTML = `<div class="pagehead"><a class="btn ghost sm" href="#/faelle">← Übersicht</a><h1>Auswertung: ${esc(c.title)}</h1>${r.blind ? `<p><span class="tag">Zufallsfall</span> Aufgelöst: ${esc(folderName(c))} · ${LVL[c.level]}</p>` : ''}</div>
     <div class="result">
       <div class="stack">
         <section class="panel"><h3>Ergebnis</h3><div class="score">${pts}<small> / ${max} Punkte</small></div>
@@ -1088,7 +1088,7 @@ window.ET = window.ET || {};
           <div class="verdict">${pct} % · ${verdict}${newBest ? ' <span class="tag good">Neuer Bestwert</span>' : firstTry ? ' <span class="tag">Erster Versuch</span>' : ''}</div>
           ${gm.length ? `<p class="gline">${gm.map(esc).join(' · ')}</p>` : ''}
           <p class="note">Falldauer ${r.t} min · ${Object.keys(r.done).length} ${Object.keys(r.done).length === 1 ? 'Maßnahme' : 'Maßnahmen'}${errN ? ` · ${errN} Fehler (je −2 Punkte)` : ''}${meds.length ? ` · Medikamente: ${esc(meds.join(', '))}` : ''}</p>
-          <div class="row"><button class="btn${quizFirst ? '' : ' primary'}" id="again">Nochmal spielen</button><a class="btn" href="#/fall/${next.id}">Nächster Fall</a><a class="btn" href="#/fall/zufall" id="dice2">🎲 Zufallsfall</a></div>
+          <div class="row"><button class="btn${quizFirst ? '' : ' primary'}" id="again">Nochmal spielen</button><a class="btn" href="#/fall/${next.id}">Nächster Fall</a><a class="btn" href="#/fall/zufall" id="dice2">Zufallsfall</a></div>
           ${ET.fqHas && ET.fqHas(c.id) ? `<div class="row"><a class="btn${quizFirst ? ' primary' : ''}" href="#/fallquiz/${c.id}" id="fqgo">Fachwissen-Quiz zu diesem Fall</a>${ET.fqBest(c.id) != null ? `<span class="note">Bestwert ${ET.fqBest(c.id)} %</span>` : ''}</div>` : ''}
           ${ET.skillsUsed ? ET.skillsUsed(r.own).map(s => `<div class="row"><a class="btn sm" href="#/skills/${s.id}">Skill üben: ${esc(s.name)}</a><span class="note">${ET.skRecTxt(s)}</span></div>`).join('') : ''}</section>
         ${miss.length || harm.length ? `<section class="panel dfirst"><h3>Beim nächsten Mal zuerst</h3>${harm.length ? `<p class="dharm">Das hat dem Patienten geschadet:</p><ul class="checks">${harm.map(errLi).join('')}</ul>` : ''}${miss.length ? `${harm.length ? '<p class="dharm">Und diese Punkte fehlten:</p>' : ''}<ul class="checks">${miss.map(checkLi).join('')}</ul>` : ''}</section>` : ''}
