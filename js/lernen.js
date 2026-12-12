@@ -119,10 +119,11 @@ window.ET = window.ET || {};
     app().innerHTML = `<div class="pagehead"><h1>Wissen</h1><p>Nachlesen und verstehen.</p></div>
       <div class="esearch"><input class="search" id="wq" type="search" enterkeyhint="go" autocomplete="off" placeholder="Thema, Begriff, Krankheitsbild …" aria-label="Im Tab Wissen suchen: Lernseiten, Krankheitsbilder, Herangehensweise, Prüfungsfallen, eigene Begriffe" aria-controls="whits"></div>
       <div id="whits" aria-live="polite"></div>
-      <div id="whub">${ET.hubRows([
+      <div id="whub">${ET.hubGroup('Lernen & verstehen', [
         ['#/themenfelder', '🎓', 'Themenfelder', `${L.felder.length} Bereiche: Lernseiten, Quiz, Karten · ${g.n ? Math.round(g.k / g.n * 100) : 0} % sicher gelernt`, '', 'hl'],
         ['#/krankheitsbilder', '📚', 'Krankheitsbilder', ET.KB ? `${ET.KB.length} Krankheitsbilder mit Prüfungsfragen` : 'Kompendium mit Prüfungsfragen'],
-        ['#/herangehensweise', '🧭', 'Herangehensweise', `Sicherheit bis Übergabe · ${herSeen}/${her.length} gelesen`],
+        ['#/herangehensweise', '🧭', 'Herangehensweise', `Sicherheit bis Übergabe · ${herSeen}/${her.length} gelesen`]
+      ])}${ET.hubGroup('Nachschlagen', [
         ['#/ekg/lex', '📈', 'EKG: Rhythmus-Lexikon', 'Alle Rhythmen mit Kriterien und Beispiel-EKG'],
         ['#/wissen/pruefungsfallen', '📝', 'Prüfungsfallen & Kollisionsregeln', 'Die häufigsten Verwechslungen im Examen'],
         ['#/wissen/begriffe', '🔖', `Meine Begriffe${ET.begriffe && ET.begriffe.count() ? ` (${ET.begriffe.count()})` : ''}`, 'Eigene Erklärungen: Wort markieren, dann „Notiz“ tippen']

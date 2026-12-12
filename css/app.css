@@ -1364,3 +1364,11 @@ body:not(.footfull) footer.site{padding-top:10px;padding-bottom:10px}
 body{display:flex;flex-direction:column;min-height:calc(100dvh - 72px - env(safe-area-inset-bottom))}
 main.wrap{flex:1 0 auto;width:100%;min-height:0}
 body>header.top,body>footer.site{flex:0 0 auto}
+
+/* 1.127.18 P3 aus Kritik 7, Teil B */
+@media (min-width:760px){body{min-height:100dvh}}   /* F14: am Computer keine Tab-Leiste unten */
+.welcome p,.welcome .note{max-width:72ch}   /* F21: Lesezeile im Willkommen */
+.kbdh{display:none}   /* F22: Tastenkürzel nur am Computer zeigen */
+@media (min-width:900px) and (hover:hover){.kbdh{display:block;margin:0 0 8px}}
+.kbdh kbd{font:600 .78rem/1 var(--f);padding:2px 6px;border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;background:var(--card,#fff);color:var(--ink)}
+@media (min-width:900px){.playbar .pt b{font-size:1.3rem;line-height:1.2}.playbar .pt span{font-size:.85rem}}   /* F23: Falltitel als klare oberste Stufe */

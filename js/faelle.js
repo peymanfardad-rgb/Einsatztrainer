@@ -718,7 +718,7 @@ window.ET = window.ET || {};
       <a class="btn ghost sm" href="#/faelle" aria-label="Zurück zu den Fällen">←</a>
       <div class="pt">${RUN.blind ? '<b>Zufallsfall</b><span>Titel und Diagnose verborgen</span>' : `<b role="heading" aria-level="1">${esc(c.title)}</b><span>${esc(folderName(c))} · ${LVL[c.level]}</span>`}</div>
       <div class="clock" id="clock" title="Einsatzzeit">00′</div>
-      <button class="btn sm" id="finish">Übergabe</button>
+      <button class="btn sm" id="finish" aria-keyshortcuts="U">Übergabe</button>
       <div class="minivit" id="minivit" aria-hidden="true" hidden></div>
       <div class="logbar" id="logbar" role="button" tabindex="0" aria-expanded="false" aria-controls="logdrop"><span class="lgt">Protokoll ▾</span><span class="lastlog" id="lastlog">Noch keine Maßnahmen.</span></div>
       <ol class="logdrop" id="logdrop" hidden></ol>
@@ -736,9 +736,10 @@ window.ET = window.ET || {};
         <section class="panel log" id="logp"><h3>Einsatzprotokoll</h3><ol id="log"></ol></section>
       </div>
       <div class="col-r">
-        <div class="casetools"><button type="button" class="btn sm" id="undo" disabled>Rückgängig</button></div>
+        <div class="casetools"><button type="button" class="btn sm" id="undo" aria-keyshortcuts="Z" disabled>Rückgängig</button></div>
         <p class="hint" id="acthint">Jede Maßnahme kostet Zeit. Vitalwerte siehst du erst, wenn du sie misst oder das Gerät angeschlossen ist.</p>
-        <div class="actsearch"><input id="actq" type="search" autocomplete="off" placeholder="Maßnahme suchen" aria-label="Maßnahme in allen Gruppen suchen, z.B. Zugang, Puls, Adrenalin"></div>
+        <p class="hint kbdh">Tastatur: <kbd>/</kbd> Maßnahme suchen · <kbd>Z</kbd> Rückgängig · <kbd>P</kbd> Protokoll · <kbd>U</kbd> Übergabe</p>
+        <div class="actsearch"><input id="actq" type="search" autocomplete="off" aria-keyshortcuts="/" placeholder="Maßnahme suchen" aria-label="Maßnahme in allen Gruppen suchen, z.B. Zugang, Puls, Adrenalin"></div>
         <nav class="groups" id="groups" role="group" aria-label="Maßnahmen-Gruppen">${GROUPS.map(g => `<button type="button" class="grp ${g[0] === curGroup ? 'on' : ''}" aria-pressed="${g[0] === curGroup}" data-g="${g[0]}"><span class="gk">${({ sc: ET.ico('🧮'), med: ET.ico('💊') })[g[0]] || g[1]}</span><span class="gl">${g[2]}</span></button>`).join('')}</nav>
         <div class="acts" id="acts"></div>
         <details class="casesets"><summary>Fall-Einstellungen</summary>
@@ -774,6 +775,13 @@ window.ET = window.ET || {};
     const smooth = () => matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
     $('#jump').onclick = () => { if ($('#jump').dataset.to === 'mon') window.scrollTo({ top: 0, behavior: smooth() }); else { const pb = $('.playbar'), mv = $('#minivit'), y = $('.actsearch').getBoundingClientRect().top + scrollY - pb.offsetHeight - (mv && mv.hidden ? 44 : 0) - 8; window.scrollTo({ top: Math.max(0, y), behavior: smooth() }); } };   // Leiste wächst um die Vitalwerte, sobald der Monitor aus dem Bild ist
     $('#restart').onclick = restartCase;
+    // Kritik 7, F22: Tastenkürzel am Computer – nicht beim Tippen, nicht bei offenem Fenster, nur im laufenden Fall
+    if (!ET.caseKeys) { ET.caseKeys = true; document.addEventListener('keydown', (e) => {
+      if (!document.body.classList.contains('playing') || !document.getElementById('actq') || e.ctrlKey || e.metaKey || e.altKey || document.querySelector('dialog[open]')) return;
+      const t = e.target; if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
+      const k = e.key.toLowerCase(), clk = (id) => { const b = document.getElementById(id); if (b && !b.disabled && !b.hidden) { e.preventDefault(); b.click(); } };
+      if (k === '/' || k === 's') { e.preventDefault(); document.getElementById('actq').focus(); } else if (k === 'z') clk('undo'); else if (k === 'p') clk('logbar'); else if (k === 'u' || k === 'ü') clk('finish');
+    }); }
     // Einsatzprotokoll-Leiste: immer sichtbar, Antippen klappt das ganze Protokoll auf / zu
     const tglLog = () => { const dr = $('#logdrop'), open = dr.hidden; dr.hidden = !open; $('#logbar').setAttribute('aria-expanded', open); $('#logbar .lgt').textContent = open ? 'Protokoll ▴' : 'Protokoll ▾'; updatePlay(); };
     $('#logbar').onclick = tglLog; $('#logbar').onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); tglLog(); } };
