@@ -748,7 +748,7 @@ window.ET = window.ET || {};
         <div class="row"><button type="button" class="btn ghost sm" id="restart">Fall neu starten</button></div>
         </details>
       </div>
-      <nav class="casebar" aria-label="Fall-Steuerung"><button type="button" class="btn" id="undo2" disabled>Rückgängig</button><button type="button" class="btn" id="jump">Maßnahmen</button><button type="button" class="btn primary" id="finish2">Übergabe</button></nav>
+      <nav class="casebar" aria-label="Fall-Steuerung"><button type="button" class="btn" id="undo2" disabled>Rückgängig</button><button type="button" class="btn" id="jump">Maßnahmen</button><button type="button" class="btn" id="finish2">Übergabe</button></nav>
     </div>
     <div class="fbtoast" id="fbt" aria-live="polite" hidden></div>
     <dialog id="handover" class="dlg"></dialog>
@@ -927,7 +927,6 @@ window.ET = window.ET || {};
   function updatePlay(flash = []) {
     const r = RUN; if (!$('#nums')) return;
     $('#clock').textContent = pad2(r.t) + '′';
-    $('#finish').classList.toggle('primary', Object.keys(r.done).some(k => k !== 'ersteindruck'));   // Übergabe erst nach der ersten Maßnahme betont (Impeccable Kritik 2, F12)
     const hfVis = r.seen.ekg || r.seen.spo2, sp = r.seen.spo2;
     const m = r.meas;
     $('#nums').innerHTML =
@@ -958,7 +957,9 @@ window.ET = window.ET || {};
     // Rückmeldung auf dem Bildschirm: was die letzte Maßnahme ergeben hat
     const neu = r.log.slice(fresh); r.shown = r.log.length;
     const fb = $('#fbt');
-    if (fb && neu.length) {
+    const quiet = neu.length === 1 && neu[0].kind === 'info' && matchMedia('(max-width:899px)').matches && lb;   // Handy: ein Kanal statt zwei (Impeccable Kritik 6, F10)
+    if (quiet) { lb.classList.remove('lgnew'); void lb.offsetWidth; lb.classList.add('lgnew'); }
+    if (fb && neu.length && !quiet) {
       fb.innerHTML = neu.map(l => `<p class="${l.kind}">${l.b ? `<b>${esc(l.b)}.</b> ` : ''}${esc(l.x)}</p>`).join('') + '<button type="button" class="fbx" aria-label="Schließen">×</button>';
       fb.hidden = false; fb.classList.remove('show'); void fb.offsetWidth; fb.classList.add('show');
       fb.querySelector('.fbx').onclick = () => { fb.hidden = true; };
@@ -977,6 +978,7 @@ window.ET = window.ET || {};
     const sb = $('#strip'); if (sb) sb.hidden = !r.seen.ekg;
     const nw = $('#nibpw'); if (nw) { nw.hidden = !r.meas.rr; $('#nibp').value = String(r.nibp || 0); }
     drawActs();
+    const nDone = Object.keys(r.done).filter(k => k !== 'ersteindruck').length; ['#finish', '#finish2'].forEach(id => { const fbtn = $(id); if (fbtn) fbtn.classList.toggle('primary', nDone >= 3); });   // Übergabe wird nach 3 Maßnahmen zum Hauptknopf (Impeccable Kritik 6, F18)
     ['#undo', '#undo2'].forEach(id => { const ub = $(id); if (ub) { ub.disabled = !UNDO.length; ub.title = UNDO.length ? 'Rückgängig: ' + UNDO[UNDO.length - 1].label : 'Noch nichts rückgängig zu machen'; } });
     saveRun();
   }
