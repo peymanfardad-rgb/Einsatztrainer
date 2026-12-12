@@ -1093,9 +1093,9 @@ window.ET = window.ET || {};
     app().innerHTML = `<div class="pagehead"><a class="btn ghost sm" href="#/faelle">← Übersicht</a><h1>Auswertung: ${esc(c.title)}</h1>${r.blind ? `<p><span class="tag">Zufallsfall</span> Aufgelöst: ${esc(folderName(c))} · ${LVL[c.level]}</p>` : ''}</div>
     <div class="result">
       <div class="stack">
-        <section class="panel"><h3>Ergebnis</h3><div class="score">${pts}<small> / ${max} Punkte</small></div>
+        <section class="panel"><h3>Ergebnis</h3><div class="score" data-pct="${pct}">${pts}<small> / ${max} Punkte · ${pct} %</small></div>
           <div class="meter"><i class="${pct >= 85 ? 'good' : pct >= 65 ? 'warn' : 'bad'}" style="width:${pct}%"></i></div>
-          <div class="verdict">${pct} % · ${verdict}${newBest ? ' <span class="tag good">Neuer Bestwert</span>' : firstTry ? ' <span class="tag">Erster Versuch</span>' : ''}</div>
+          <div class="verdict">${verdict}${newBest ? ' <span class="tag good">Neuer Bestwert</span>' : firstTry ? ' <span class="tag">Erster Versuch</span>' : ''}</div>
           ${gm.length ? `<p class="gline">${gm.map(esc).join(' · ')}</p>` : ''}
           <p class="note">Falldauer ${r.t} min · ${Object.keys(r.done).length} ${Object.keys(r.done).length === 1 ? 'Maßnahme' : 'Maßnahmen'}${errN ? ` · ${errN} Fehler (je −2 Punkte)` : ''}${meds.length ? ` · Medikamente: ${esc(meds.join(', '))}` : ''}</p>
           <div class="row dnext">${quizFirst ? quizB(' primary') : againB(' primary')}<a class="btn" href="#/fall/${next.id}">Nächster Fall</a></div>
@@ -1114,7 +1114,7 @@ window.ET = window.ET || {};
         ${bprPanel(c)}
       </div>
       <div class="stack">
-        <details class="panel dall"${miss.length ? '' : ' open'}><summary><h3>Alle Bewertungspunkte <small>${items.filter(i => i.pts === i.max).length} von ${items.length} voll erfüllt</small></h3></summary><ul class="checks">${items.map(checkLi).join('')}</ul></details>
+        <details class="panel dall"${miss.length ? '' : ' open'}><summary><h3>Alle Bewertungspunkte <small>${items.filter(i => i.pts === i.max).length} von ${items.length} Kriterien voll erfüllt</small></h3></summary><ul class="checks">${items.map(checkLi).join('')}</ul></details>
         ${c.ekg12 && c.ekg12 !== 'normal' && EKG.INFARCT[c.ekg12] ? `<section class="panel"><h3>12-Kanal-EKG dieses Falls</h3><div class="strip zoomable" tabindex="0">${EKG.twelveSVG(c.ekg12)}</div><p class="note">${esc(EKG.INFARCT[c.ekg12].name)}</p></section>` : ''}
         <details class="panel log dmore"><summary><h3>Dein Einsatzprotokoll <small>${r.log.length}</small></h3></summary><ol>${r.log.map(l => `<li class="${l.kind}"><span class="m">${pad2(l.m)}′</span><span>${l.b ? `<b>${esc(l.b)}.</b> ` : ''}${esc(l.x)}</span></li>`).join('') || '<li class="empty">Keine Maßnahmen.</li>'}</ol></details>
       </div>

@@ -160,13 +160,13 @@ window.ET = window.ET || {};
   ET.ueBest = (id) => (P.uebergabe || {})[id];
   ET.ueModel = model;
   // Panel für die Fall-Auswertung
-  ET.ueHTML = (c, r) => `<section class="panel" id="ue"><h3>Übergabe nach SINNHAFT</h3>
+  ET.ueHTML = (c, r) => `<details class="panel dmore uepanel" id="ue"><summary><span class="sumt"><h3>Übergabe üben</h3><span class="note">nach SINNHAFT, mit Musterübergabe${ET.ueBest(c.id) != null ? ` · Bestwert ${ET.ueBest(c.id)} %` : ''}</span></span></summary>
     <p class="note">Übergib den Patienten in der Klinik – schreib die Übergabe auf oder sprich sie laut. Danach vergleichst du mit der Musterübergabe und hakst ab.${ET.ueBest(c.id) != null ? ` Bestwert ${ET.ueBest(c.id)} %.` : ''}</p>
     ${protokollHTML(c, r)}
     <label class="field">Deine Übergabe (optional, nur für dich)<textarea id="uetxt" rows="6" placeholder="S – Ruhe bitte … I – … N – … N – … H – … A – … F – … T – …"></textarea></label>
     <div class="row"><button type="button" class="btn" id="uerev">Musterübergabe zeigen</button></div>
     ${helpHTML()}
-    <div id="ueans" hidden></div></section>`;
+    <div id="ueans" hidden></div></details>`;
   // SINNHAFT direkt in der Auswertung nachlesen (aufklappbar) – kein Seitenwechsel, die Auswertung und der Entwurf bleiben erhalten
   function helpHTML() {
     const H = ET.HERAN || {}, rows = H.sinnhaft || [];

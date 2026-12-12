@@ -1314,3 +1314,7 @@ details.kbinfo[open]>summary::after{transform:rotate(180deg)}
 .dsch1,.dose .dsch1{color:var(--ink)}
 /* F13: Tags neutral; gut / schlecht behalten ihre Tönung */
 .tag{background:var(--surface-2);color:var(--muted)}
+
+/* 1.127.9 Auswertung (Impeccable Kritik 6, F11/F12) */
+.uepanel>summary h3{margin:0}
+.uepanel[open]>summary{margin-bottom:10px}
