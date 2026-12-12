@@ -9,12 +9,15 @@ window.ET = window.ET || {};
   const QUIZ = [], LCARDS = [];
   const srcName = (k) => (L.quellen && L.quellen[k]) || k || '';
   const okList = (o, k) => `<ul>${k.map(i => `<li>${esc(o[i])}</li>`).join('')}</ul>`;
+  // Karteikarte zu einer Quizfrage: Fragen, die nur mit Antwortauswahl Sinn ergeben („Welche Aussagen … stimmen?“), bekommen eine offene Vorderseite (data/kartenfragen.js)
+  const cardFront = (q) => (window.ET_KARTEN_FRONT || {})[q] || q;
+  ET.cardFront = cardFront;
   // 1) eigene Fragen aus data/lernen*.js
   (L.fragen || []).forEach(([sub, q, o, k, e, src]) => {
     if (!SUBS[sub]) return;
     const id = 'q' + hashId(sub + q);
     QUIZ.push({ id, sub, q, o, k, e, src: srcName(src) });
-    LCARDS.push({ id: 'k' + id, sub, top: SUBS[sub].name, front: q, back: okList(o, k) + (e ? `<p>${esc(e)}</p>` : ''), src: srcName(src) });
+    LCARDS.push({ id: 'k' + id, sub, top: SUBS[sub].name, front: cardFront(q), back: okList(o, k) + (e ? `<p>${esc(e)}</p>` : ''), src: srcName(src) });
   });
   // 1b) ausgearbeitete Themenfelder (data/themen/tfNN.js): eigene Karteikarten und Lernseiten
   (L.karten || []).forEach(([sub, front, back, src]) => {

@@ -36,7 +36,7 @@ window.ET = window.ET || {};
   function gapRemove(key) { delete P.gaps[key]; S.forget(gid(key)); S.unregister(gid(key)); }
 
   // Vorderseite einer Lückenkarte (EKG-Karten zeigen den Streifen)
-  const gapFront = (g) => (g.ekg ? `<div class="strip zoomable" tabindex="0">${EKG.stripSVG(g.ekg)}</div>` : g.twelve ? `<div class="strip zoomable tw" tabindex="0">${EKG.twelveSVG(g.twelve)}</div>` : '') + `<h2 class="${String(g.front).length > 40 ? 'long' : ''}">${esc(g.front)}</h2>`;
+  const gapFront = (g) => (g.ekg ? `<div class="strip zoomable" tabindex="0">${EKG.stripSVG(g.ekg)}</div>` : g.twelve ? `<div class="strip zoomable tw" tabindex="0">${EKG.twelveSVG(g.twelve)}</div>` : '') + ((f) => `<h2 class="${f.length > 40 ? 'long' : ''}">${esc(f)}</h2>`)(String(ET.cardFront ? ET.cardFront(g.front) : g.front));   // offene Vorderseite für Auswahl-Fragen (data/kartenfragen.js)
   // Quiz-Modus: Karten aus Quiz/Prüfungssimulation und EKG-Trainer werden wieder als Frage mit Antworten gestellt
   // (Quiz: eine oder mehrere richtig, EKG: eine richtig). Die App bewertet selbst: falsch = „Nochmal“, richtig = Schwer/Gut/Einfach.
   const gapQuizOn = () => SET.gapQuiz !== false;
