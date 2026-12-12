@@ -1257,3 +1257,6 @@ details.panel.dmore>summary h3 small{font-weight:600;color:var(--muted)}
 .dmorebtn .note{margin:0 6px 0 0}
 .dgood .checks li{background:var(--good-soft)}
 .dgood .checks li .why{display:none}
+
+/* 1.127.4 Fokus nach Seitenwechsel (Impeccable Kritik 5, F22): Überschrift bekommt den Fokus für Screenreader, ohne Rahmen */
+#app h1[tabindex="-1"]:focus,.playbar .pt b[tabindex="-1"]:focus,#app:focus{outline:none}

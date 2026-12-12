@@ -44,7 +44,7 @@ window.ET = window.ET || {};
     const path = (location.hash || '#/').slice(1) || '/';
     // Abzeichen / Level zuerst prüfen, damit die Seite schon den neuen Stand zeigt
     if (ET.gameCheck) ET.gameCheck();
-    for (const [re, fn] of routes) { const m = path.match(re); if (m) { fn(...m.slice(1).map(decodeURIComponent)); crumb(path); navState(path); if (ET.updateGapBadge) ET.updateGapBadge(); if (ET.updateSrsBadge) ET.updateSrsBadge(); return; } }
+    for (const [re, fn] of routes) { const m = path.match(re); if (m) { fn(...m.slice(1).map(decodeURIComponent)); crumb(path); navState(path); requestAnimationFrame(() => setTitle()); if (ET.updateGapBadge) ET.updateGapBadge(); if (ET.updateSrsBadge) ET.updateSrsBadge(); return; } }
     location.hash = '#/';
   }
   // 4 Tabs (Schritt 29): „tun“ = Training, „lesen“ = Wissen, „im Einsatz nachschlagen“ = Einsatz, „wiederholen“ = Heute.
@@ -166,7 +166,22 @@ window.ET = window.ET || {};
   };
   const hubRows = (rows) => `<div class="hubl">${rows.map(([h, ic, t, s, badge, cls]) => `<a class="hrow${cls ? ' ' + cls : ''}" href="${h}"><span class="ti" aria-hidden="true">${ico(ic)}</span><span class="ht"><b>${esc(t)}${badge ? `<span class="badge" data-${badge}badge hidden></span>` : ''}</b>${s ? `<span class="why">${esc(s)}</span>` : ''}</span><span class="go" aria-hidden="true">›</span></a>`).join('')}</div>`;
   const hubGroup = (title, rows) => `<section class="hubg"><h2 class="tileh">${esc(title)}</h2>${hubRows(rows)}</section>`;
-  window.addEventListener('hashchange', () => { render(); window.scrollTo(0, 0); });
+  // Seitenwechsel für Screenreader (Impeccable Kritik 5, F22/F23): Titel je Seite, Fokus auf die Überschrift der neuen Seite
+  const pageName = () => {
+    const drug = location.hash.startsWith('#/einsatz/') && $('#app details.panel.drug[open] > summary [role="heading"]');
+    const el = drug || $('.playbar .pt b') || $('#app h1');
+    return el ? el.textContent.replace(/\s+/g, ' ').trim() : '';
+  };
+  const setTitle = () => { const n = pageName(); document.title = n && n !== 'EinsatzTrainer' ? n + ' – EinsatzTrainer' : 'EinsatzTrainer'; };
+  const focusPage = () => {
+    const a = document.activeElement, app = $('#app');
+    if (!app || (a && a !== document.body && a !== app && (app.contains(a) || a.closest('dialog[open]')))) return;   // Seite hat selbst fokussiert (z. B. Suche)
+    const h = $('#app h1') || $('.playbar .pt b') || app;
+    if (h !== app && !h.hasAttribute('tabindex')) h.setAttribute('tabindex', '-1');
+    h.focus({ preventScroll: true });
+  };
+  window.addEventListener('hashchange', () => { render(); window.scrollTo(0, 0); requestAnimationFrame(() => { setTitle(); focusPage(); }); });
+  ET.pageChanged = () => requestAnimationFrame(() => { setTitle(); focusPage(); });   // für Seitenwechsel ohne hashchange (Fall → Auswertung)
 
 
   const listHTML = (v) => {

@@ -1062,7 +1062,7 @@ window.ET = window.ET || {};
     // Auswertung merken: eigene Adresse #/fall/<id>/auswertung, damit „Zurück“ (z.B. aus dem Fachwissen-Quiz) wieder hierher führt
     LASTD = { c, r, items, max, errN, pts, pct, newBest, firstTry, gm: ET.gameCheck ? ET.gameCheck({ quiet: true }) : [] };   // Abzeichen / Level als Zeile im Ergebnis, kein Einblenden über „Beim nächsten Mal zuerst“
     history.replaceState(null, '', '#/fall/' + c.id + '/auswertung');
-    renderDebrief(true);
+    renderDebrief(true); if (ET.pageChanged) ET.pageChanged();
   }
   let LASTD = null;   // nur im Speicher: nach Neuladen der Seite führt die Adresse zurück zum Fall
   const hasDebrief = (id) => !!(LASTD && LASTD.c.id === id && RUN === LASTD.r && RUN.finished);
