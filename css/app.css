@@ -1375,3 +1375,9 @@ body>header.top,body>footer.site{flex:0 0 auto}
 
 /* 1.127.19 Kritik 8, F1: Hinweis auf weitere Einträge im Protokoll */
 .fbtoast p.fbmore{background:none;padding:2px 8px;font-size:.8rem;color:var(--muted)}
+
+/* 1.127.21 Erstnutzung (Impeccable Kritik 8, F9/F10/F16/F19) */
+.tffold .tf{background:var(--surface)}   /* F19: Themenfeld-Karten weiß wie alle Listen-Karten */
+.pct.tfnew{font-size:.78rem;font-weight:600;color:var(--muted);padding:1px 8px;border:1px solid var(--line);border-radius:99px}
+@media (min-width:760px){.tffold .tfall{grid-template-columns:repeat(3,max-content)}.tffold .tfall .btn.primary{grid-column:auto}.tffold .tfall .btn{padding:0 16px}}   /* F10: keine 1000-px-Knöpfe */
+details.tf>summary:has(.tfnew){flex-wrap:nowrap}details.tf>summary:has(.tfnew)>b{flex:1 1 auto;min-width:0}details.tf>summary .tfnew{flex:none}   /* „neu“ bleibt in der Titelzeile */

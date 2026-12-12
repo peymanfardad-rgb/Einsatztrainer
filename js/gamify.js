@@ -134,7 +134,7 @@ window.ET = window.ET || {};
         <div class="gtxt"><span class="eyebrow">Level ${lv.n}</span><b>${esc(lv.name)}</b><div class="meter sm gbar"><i style="width:${lv.pct}%"></i></div>
         <span class="note">${xp} XP${lv.kept ? ' · Level gesichert (Umstellung der Karteikarten)' : ''}${lv.next ? ` · noch ${Math.max(0, lv.next - xp)} XP bis Level ${lv.n + 1}` : ' · höchstes Level'}</span></div></div>
       <div class="gside"><div class="gstreak ${s.today ? 'on' : ''}"><b><span class="ii">${ET.ico('🔥')}</span> ${s.n}</b><span>${s.n === 1 ? 'Tag' : 'Tage'} in Folge${s.today ? '' : s.n ? ' – heute noch lernen!' : ''}</span></div>
-        <a class="gbadges" href="#/profil/erfolge">${last.length ? last.map(b => `<span title="${esc(b[2])}">${b[1]}</span>`).join('') : '<span class="note">noch keine Abzeichen</span>'}<span class="go">${got.length}/${BADGES.length} Abzeichen ansehen</span></a></div>
+        ${last.length ? `<a class="gbadges" href="#/profil/erfolge">${last.map(b => `<span title="${esc(b[2])}">${b[1]}</span>`).join('')}<span class="go">${got.length}/${BADGES.length} Abzeichen ansehen</span></a>` : ''}</div>
     </section>`;
   }
 

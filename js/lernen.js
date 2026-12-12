@@ -71,8 +71,9 @@ window.ET = window.ET || {};
   const record = (id, ok) => { const s = P.lern[id] || { r: 0, w: 0 }; if (ok) s.r++; else s.w++; s.ok = ok; s.last = Date.now(); P.lern[id] = s; save(); };
   // Auswahl: Ungesehenes und zuletzt Falsches zuerst, dann der Rest gemischt
   const prio = (list) => shuffle(list).sort((a, b) => { const sa = stat(a.id), sb = stat(b.id); const pa = !sa ? 0 : sa.ok ? 2 : 1, pb = !sb ? 0 : sb.ok ? 2 : 1; return pa - pb; });
-  const mastery = (scope) => { const items = [...QUIZ, ...LCARDS].filter(inScope(scope)); return { n: items.length, k: items.filter(x => known(x.id)).length, q: QUIZ.filter(inScope(scope)).length, c: LCARDS.filter(inScope(scope)).length }; };
-  const meter = (m) => { const p = m.n ? Math.round(m.k / m.n * 100) : 0; return `<div class="meter sm" title="${p} % zuletzt richtig"><i class="${p >= 80 ? 'good' : p >= 50 ? 'warn' : 'bad'}" style="width:${p}%"></i></div><span class="pct">${p} %</span>`; };
+  const mastery = (scope) => { const items = [...QUIZ, ...LCARDS].filter(inScope(scope)); return { n: items.length, a: items.filter(x => stat(x.id)).length, k: items.filter(x => known(x.id)).length, q: QUIZ.filter(inScope(scope)).length, c: LCARDS.filter(inScope(scope)).length }; };
+  // Kritik 8, F9: ohne eine einzige Antwort kein leerer 0-%-Balken, sondern „neu“
+  const meter = (m) => { if (m.a === 0) return '<span class="pct tfnew">neu</span>'; const p = m.n ? Math.round(m.k / m.n * 100) : 0; return `<div class="meter sm" title="${p} % zuletzt richtig"><i class="${p >= 80 ? 'good' : p >= 50 ? 'warn' : 'bad'}" style="width:${p}%"></i></div><span class="pct">${p} %</span>`; };
 
   // ======================= Tabs „Training“ (tun) und „Wissen“ (lesen) – Schritt 29 =======================
   route(/^\/lernen$/, () => { location.replace('#/wissen'); });   // alter Sammel-Tab „Lernen“ (bis Version 1.85)
@@ -159,10 +160,10 @@ window.ET = window.ET || {};
     const g = mastery('alle');
     app().innerHTML = `<div class="pagehead"><h1>Themenfelder</h1><p>${L.felder.length} Bereiche der Prüfung · ${g.q} Fragen · Quiz, Lernseiten und Karteikarten.</p></div>
       <div class="tffold tfpage"><div class="tfin">
-        <div class="row tfall"><a class="btn primary" href="#/lernen/quiz/alle/10">Quiz: 10 gemischt</a><a class="btn" href="#/lernen/quiz/alle/30">Quiz: 30 gemischt</a><a class="btn" href="#/lernen/karten/alle">Karteikarten: alle Themenfelder</a></div>
+        <div class="row tfall"><a class="btn primary" href="#/lernen/quiz/alle/10">Quiz · 10 Fragen gemischt</a><a class="btn" href="#/lernen/quiz/alle/30">Quiz · 30 Fragen</a><a class="btn" href="#/lernen/karten/alle">Karteikarten: alle Themenfelder</a></div>
       <div class="tfl">${L.felder.map(f => { const m = mastery(f.id); return `<details class="panel tf"><summary><span class="tfn">${f.n}</span><b>${esc(f.name)}</b>${meter(m)}</summary>
-        <div class="row"><a class="btn sm" href="#/lernen/quiz/${f.id}/10">Quiz (10)</a><a class="btn sm" href="#/lernen/quiz/${f.id}/20">Quiz (20)</a><a class="btn sm" href="#/lernen/karten/${f.id}">Karteikarten</a><span class="note">${m.q} Fragen · ${m.c} Karten · ${f.subs.filter(([id]) => THEMEN[id]).length}/${f.subs.length} Lernseiten ausgearbeitet</span></div>
-        <ul class="subl">${f.subs.map(([id, name]) => { const s = mastery(id); return `<li><span class="sn">${esc(name)}<span class="why">${THEMEN[id] ? 'ausgearbeitet · ' : ''}${seen(id) ? 'gelesen ✓ · ' : ''}${s.q} Fragen · ${s.c} Karten</span></span>${meter(s)}<span class="sb"><a class="btn sm${THEMEN[id] ? '' : ' ghost'}" href="#/lernen/thema/${id}">Lernseite</a>${s.q ? `<a class="btn sm" href="#/lernen/quiz/${id}/10">Quiz</a>` : ''}${s.c ? `<a class="btn ghost sm" href="#/lernen/karten/${id}">Karten</a>` : ''}</span></li>`; }).join('')}</ul></details>`; }).join('')}</div>
+        <div class="row"><a class="btn sm" href="#/lernen/quiz/${f.id}/10">Quiz · 10 Fragen</a><a class="btn sm" href="#/lernen/quiz/${f.id}/20">Quiz · 20 Fragen</a><a class="btn sm" href="#/lernen/karten/${f.id}">Karteikarten</a><span class="note">${m.q} Fragen · ${m.c} Karten · ${f.subs.filter(([id]) => THEMEN[id]).length}/${f.subs.length} Lernseiten ausgearbeitet</span></div>
+        <ul class="subl">${f.subs.map(([id, name]) => { const s = mastery(id); return `<li><span class="sn">${esc(name)}<span class="why">${THEMEN[id] ? 'ausgearbeitet · ' : ''}${seen(id) ? 'gelesen ✓ · ' : ''}${s.q} Fragen · ${s.c} Karten</span></span>${meter(s)}<span class="sb"><a class="btn sm${THEMEN[id] ? '' : ' ghost'}" href="#/lernen/thema/${id}" aria-label="Lernseite: ${esc(name)}">Lernseite</a></span></li>`; }).join('')}</ul></details>`; }).join('')}</div>
       </div></div>`;
   });
 
@@ -224,7 +225,7 @@ window.ET = window.ET || {};
         ${t.fallen && t.fallen.length ? `<section class="panel lfallen" id="ls-fallen"><h2 class="sh">Prüfungsfallen</h2><ul class="teach">${t.fallen.map(x => `<li>${rt(x)}</li>`).join('')}</ul></section>` : ''}
         ${t.quellen && t.quellen.length ? `<p class="note">Quellen: ${t.quellen.map(esc).join(' · ')}. Bei Abweichungen gilt die SAA/BPR 2025.</p>` : ''}`
       : `<section class="panel"><p><b>Diese Lernseite ist noch nicht ausgearbeitet.</b> Sag Claude im App-Ordner: „Füge Themenfeld ${S.tf.n} zur App hinzu“. Bis dahin findest du unten alles, was die App zu diesem Thema schon hat.</p></section>`}
-      <section class="panel" id="ls-ueben"><h2 class="sh">Üben</h2><div class="row">${m.q ? `<a class="btn primary" href="#/lernen/quiz/${sub}/10">Quiz (${Math.min(10, m.q)} von ${m.q} Fragen)</a>` : ''}${m.c ? `<a class="btn" href="#/lernen/karten/${sub}">Karteikarten (${m.c})</a>` : ''}${!m.q && !m.c ? '<span class="note">Noch keine Fragen oder Karten.</span>' : ''}</div>${meter(m)}</section>
+      <section class="panel" id="ls-ueben"><h2 class="sh">Üben</h2><div class="row">${m.q ? `<a class="btn primary" href="#/lernen/quiz/${sub}/10">Quiz · ${Math.min(10, m.q)} von ${m.q} Fragen</a>` : ''}${m.c ? `<a class="btn" href="#/lernen/karten/${sub}">Karteikarten (${m.c})</a>` : ''}${!m.q && !m.c ? '<span class="note">Noch keine Fragen oder Karten.</span>' : ''}</div>${meter(m)}</section>
       ${links.length ? `<section class="panel"><h2 class="sh">Passt dazu in der App</h2>${linkGroups(links).map(([g, ls]) => `<div class="lgrp"><h3 class="lgh">${g}</h3><div class="chips llinks">${ls.map(([l, h]) => `<a class="chip" href="${h}">${esc(l)}</a>`).join('')}</div></div>`).join('')}</section>` : ''}
       <div class="row"><button class="btn ${seen(sub) ? 'good' : ''}" id="seen">${seen(sub) ? '✓ Als gelesen markiert' : 'Als gelesen markieren'}</button>
         ${prev ? `<a class="btn ghost" href="#/lernen/thema/${prev[0]}">← ${esc(prev[1])}</a>` : ''}${next ? `<a class="btn ghost" href="#/lernen/thema/${next[0]}">${esc(next[1])} →</a>` : ''}</div>`;
