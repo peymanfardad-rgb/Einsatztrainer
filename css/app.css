@@ -155,7 +155,7 @@ details.panel[open]>summary::after{transform:rotate(180deg)}
 .groups{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
 .grp{display:flex;flex-direction:column;align-items:center;gap:2px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:10px;padding:8px 4px;cursor:pointer;font:inherit;min-height:56px}
 .grp .gk{font-weight:900;font-size:1.1rem;line-height:1}
-.grp .gl{font-size:.7rem;color:var(--muted);text-align:center;line-height:1.15}
+.grp .gl{font-size:.78rem;color:var(--ink);text-align:center;line-height:1.15}
 .grp.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
 .grp.on .gl{color:var(--accent-ink);opacity:.9}
 .acts{display:grid;gap:8px;grid-template-columns:1fr}
@@ -1260,3 +1260,23 @@ details.panel.dmore>summary h3 small{font-weight:600;color:var(--muted)}
 
 /* 1.127.4 Fokus nach Seitenwechsel (Impeccable Kritik 5, F22): Überschrift bekommt den Fokus für Screenreader, ohne Rahmen */
 #app h1[tabindex="-1"]:focus,.playbar .pt b[tabindex="-1"]:focus,#app:focus{outline:none}
+
+/* 1.127.5 P3-Rest (Impeccable Kritik 5, Schritt 6) */
+/* F25: Fälle-Ordner am Desktop zweispaltig; ein offener Ordner nimmt die ganze Breite */
+@media (min-width:900px){#folders{grid-template-columns:repeat(2,minmax(0,1fr))}#folders>.folder[open]{grid-column:1/-1}}
+/* F28: Monitor behält im dunklen Design seine Kante */
+:root[data-theme="dark"] .monitor{border-color:#3a4b51}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .monitor{border-color:#3a4b51}}
+/* F36: erste Hub-Zeile = „hier anfangen“, nicht „ausgewählt“: neutrale Zeile, gefüllte blaue Icon-Kachel */
+.hrow.hl{border-color:var(--line);background:var(--surface)}
+.hrow.hl .ti{background:var(--accent);color:var(--accent-ink)}
+/* F20: Krankheitsbild-Kasten mit dem üblichen Pfeil rechts */
+details.kbinfo>summary{list-style:none;display:flex;align-items:center;gap:10px;min-height:44px}
+details.kbinfo>summary::-webkit-details-marker{display:none}
+details.kbinfo>summary::after{content:"▾";margin-left:auto;color:var(--muted);transition:transform .2s}
+details.kbinfo[open]>summary::after{transform:rotate(180deg)}
+/* F21: Zusatz steht unter dem Titel */
+.sumt{display:flex;flex-direction:column;gap:2px;min-width:0}
+.sumt .note{font-weight:400}
+/* F33: ein Hauptknopf über die ganze Breite */
+.tffold .tfall .btn.primary{grid-column:1/-1}

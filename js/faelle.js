@@ -44,17 +44,18 @@ window.ET = window.ET || {};
     <div class="row"><a class="btn primary" href="#/fall/zufall" id="dice" title="Zufälliger Fall ohne Titel und Diagnose – wie eine echte Alarmierung">Zufallsfall</a></div>
     <div class="row"><input class="search" id="fq" type="search" placeholder="Fall suchen, z.B. Sepsis" aria-label="Fälle durchsuchen"></div>
     <p class="note">${CASES.length} Fälle in ${groups.length} Ordnern · ${played} gespielt</p>
-    <div class="row frow"><button type="button" class="btn ghost sm" id="fopen">Alle Ordner öffnen</button><button type="button" class="btn ghost sm" id="fclose">Alle schließen</button></div>
+    <div class="row frow"><button type="button" class="btn ghost sm" id="fopen">Alle Ordner öffnen</button></div>
     <div id="fsearch"></div>
     <div class="folders" id="folders">${groups.map(f => {
       const done = f.list.filter(c => P.best[c.id] != null), avg = done.length ? Math.round(done.reduce((s, c) => s + P.best[c.id], 0) / done.length) : null;
-      return `<details class="panel folder" data-f="${f.id}" ${open.has(f.id) ? 'open' : ''}><summary><span class="fic" aria-hidden="true">${ET.ico(f.icon)}</span><b>${esc(f.name)}</b><span class="note">${f.list.length} ${f.list.length === 1 ? 'Fall' : 'Fälle'} · ${done.length} gespielt${avg != null ? ` · Ø ${avg} %` : ''}</span></summary>
+      return `<details class="panel folder" data-f="${f.id}" ${open.has(f.id) ? 'open' : ''}><summary><span class="fic" aria-hidden="true">${ET.ico(f.icon)}</span><b>${esc(f.name)}</b><span class="note">${f.list.length} ${f.list.length === 1 ? 'Fall' : 'Fälle'}${done.length ? ` · ${done.length} gespielt` : ''}${avg != null ? ` · Ø ${avg} %` : ''}</span></summary>
         <div class="cards">${f.list.map(caseCard).join('')}</div></details>`; }).join('')}</div>
     <div class="folders" id="szfolders">${ET.szFolderHTML ? ET.szFolderHTML(open.has('sz')) : ''}</div>`;
-    $$('#folders details, #szfolders details').forEach(d => d.addEventListener('toggle', () => { const s = openSet(); d.open ? s.add(d.dataset.f) : s.delete(d.dataset.f); saveOpen(s); }));
+    const fLbl = () => { const b = $('#fopen'); if (b) b.textContent = $$('#folders details, #szfolders details').some(d => !d.open) ? 'Alle Ordner öffnen' : 'Alle schließen'; };   // ein Umschalter (Impeccable Kritik 5, F41)
+    $$('#folders details, #szfolders details').forEach(d => d.addEventListener('toggle', () => { const s = openSet(); d.open ? s.add(d.dataset.f) : s.delete(d.dataset.f); saveOpen(s); fLbl(); }));
     const setAll = (on) => { $$('#folders details, #szfolders details').forEach(d => { d.open = on; }); saveOpen(new Set(on ? groups.map(f => f.id).concat('sz') : [])); };
     $('#dice').onclick = () => { NEW_BLIND = true; };
-    $('#fopen').onclick = () => setAll(true); $('#fclose').onclick = () => setAll(false);
+    $('#fopen').onclick = () => setAll($$('#folders details, #szfolders details').some(d => !d.open)); fLbl();
     $('#fq').oninput = () => {
       const q = $('#fq').value.trim().toLowerCase();
       $('#folders').hidden = !!q; $('#szfolders').hidden = !!q;

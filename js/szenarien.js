@@ -51,7 +51,7 @@ window.ET = window.ET || {};
   function folderHTML(open) {
     if (!SZ.length) return '';
     const done = SZ.filter(s => best(s.id) != null), avg = done.length ? Math.round(done.reduce((x, s) => x + best(s.id), 0) / done.length) : null;
-    return `<details class="panel folder" data-f="sz" ${open ? 'open' : ''}><summary><span class="fic" aria-hidden="true">${ET.ico('⚖️')}</span><b>Recht, Organisation &amp; Kommunikation</b><span class="note">${SZ.length} Szenarien · ${done.length} bearbeitet${avg != null ? ' · Ø ' + avg + ' %' : ''}</span></summary>
+    return `<details class="panel folder" data-f="sz" ${open ? 'open' : ''}><summary><span class="fic" aria-hidden="true">${ET.ico('⚖️')}</span><b>Recht, Organisation &amp; Kommunikation</b><span class="note">${SZ.length} Szenarien${done.length ? ' · ' + done.length + ' bearbeitet' : ''}${avg != null ? ' · Ø ' + avg + ' %' : ''}</span></summary>
       <p class="note">Entscheidungs-Szenarien: Die Geschichte geht Schritt für Schritt weiter, nach jedem Abschnitt entscheidest du oder begründest wie in der mündlichen Prüfung.</p>
       <div class="cards">${SZ.map(card).join('')}</div></details>`;
   }

@@ -145,7 +145,7 @@ window.ET = window.ET || {};
     const ev = (r.log || []).filter(l => l.kind === 'event').map(l => `Min ${l.m}: ${l.b ? l.b + '. ' : ''}${l.x || ''}`);
     const hand = acts.filter(x => !NO_H.has(x.id) && ACT[x.id] && ACT[x.id].g !== 'sc').map(x => `Min ${x.m}: ${x.lab}`);
     const list = (xs, none) => xs.length ? `<ul>${xs.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : `<p class="note">${none}</p>`;
-    return `<details class="panel uprot" id="ueprot"><summary><b>Patientendaten & aktueller Zustand</b> <span class="note">(dein Protokoll, Minute ${end})</span></summary>
+    return `<details class="panel uprot" id="ueprot"><summary><span class="sumt"><b>Patientendaten & aktueller Zustand</b><span class="note">dein Protokoll, Minute ${end}</span></span></summary>
       <p class="ppat">${esc(pl)}</p>
       <h4>Vitalwerte</h4><div class="ptabw"><table class="ptab"><thead><tr><th></th><th>Beginn</th><th>Aktuell</th></tr></thead><tbody>${tr}</tbody></table></div>
       <h4>Befunde</h4>${bef.length ? modelHTML(bef) : '<p class="note">Keine Untersuchung durchgeführt.</p>'}
@@ -172,7 +172,7 @@ window.ET = window.ET || {};
     const H = ET.HERAN || {}, rows = H.sinnhaft || [];
     if (!rows.length) return '';
     const topic = (H.topics || []).find(t => t.id === 'sinnhaft'), erl = topic && (topic.abschnitte || []).find(a => a.p);
-    return `<details class="panel uehelp"><summary><b>SINNHAFT nachlesen</b> <span class="note">(bleibt auf dieser Seite)</span></summary>
+    return `<details class="panel uehelp"><summary><span class="sumt"><b>SINNHAFT nachlesen</b><span class="note">bleibt auf dieser Seite</span></span></summary>
       ${modelHTML(rows.map(r => ({ L: r[0], n: r[1], lines: [r[2]] })))}
       ${erl ? `<h4>Erläuterungen</h4><ul>${erl.p.map(p => `<li>${ET.rt(p)}</li>`).join('')}</ul>` : ''}
       <p class="note">Quelle: SAA/BPR 2025, PDF-S. 83 · ausführlich unter Wissen → Herangehensweise</p></details>`;

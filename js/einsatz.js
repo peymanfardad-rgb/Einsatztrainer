@@ -253,7 +253,7 @@ window.ET = window.ET || {};
     <details class="panel pat patbar"><summary class="patsum" aria-label="Patient ändern"><span class="note" id="pTxt">Berechnet für: ${esc(patTxt(p))}</span><span class="psedit" aria-hidden="true"></span></summary>${patFields(true)}
       <div class="patfoot"><label class="pchk sm"><input type="checkbox" data-k="hyperkap" ${S.hyperkap ? 'checked' : ''}> Hyperkapnierisiko</label><button type="button" class="btn ghost sm" id="pReset">Zurücksetzen</button></div>
     </details>
-    <div class="row frow"><button type="button" class="btn ghost sm" id="fAll">Alle Ordner öffnen</button><button type="button" class="btn ghost sm" id="fNone">Alle schließen</button></div>
+    <div class="row frow"><button type="button" class="btn ghost sm" id="fAll">Alle Ordner öffnen</button></div>
     <div id="dsearch" class="drugs"></div>
     <div class="folders" id="dfold">${areaHTML()}</div>
     ${(() => { const n = ET.SRS ? ET.SRS.queue((x) => x.deck === 'med').all.length : 0; return `<section class="panel ueben"><h2>Üben</h2><div class="row"><a class="btn sm" href="#/medikamente/karten" id="medDeck">Karteikarten Medikamente${n ? ` (${n})` : ''}</a><span class="note">Fällige und neue Karten aller Medikamente inkl. Dosis-Fragen. Ein einzelnes Medikament: im Medikament ganz unten „üben“.</span></div></section>`; })()}
@@ -325,7 +325,9 @@ window.ET = window.ET || {};
     $('#pReset').onclick = () => { Object.assign(S, { age: '', unit: 'j', kg: '', preg: false, hyperkap: false, kid: {} }); saveS(); ET.render(); };
     // „Alle Ordner öffnen“ öffnet Bereiche und Indikationen
     const setAll = (on) => { $$('#dfold details.folder, #dfold details.ind').forEach(f => { f.open = on; }); S.fopen = on ? $$('#dfold [data-f]').filter(x => x.matches('.folder, .ind')).map(x => x.dataset.f) : []; saveS(); };
-    $('#fAll').onclick = () => setAll(true); $('#fNone').onclick = () => setAll(false);
+    const anyShut = () => $$('#dfold details.folder, #dfold details.ind').some(f => !f.open), fLbl = () => { $('#fAll').textContent = anyShut() ? 'Alle Ordner öffnen' : 'Alle schließen'; };   // ein Umschalter (Impeccable Kritik 5, F41)
+    $('#fAll').onclick = () => { setAll(anyShut()); fLbl(); }; fLbl();
+    $$('#dfold details.folder, #dfold details.ind').forEach(f => f.addEventListener('toggle', fLbl));
     // Suche: flache Trefferliste A–Z (jedes Medikament einmal), Ordner ausgeblendet
     $('#dq').oninput = () => {
       const q = $('#dq').value.trim().toLowerCase();
