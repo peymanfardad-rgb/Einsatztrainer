@@ -73,7 +73,7 @@ window.ET = window.ET || {};
     perikard: 'Konkave ST-Hebungen in fast allen Ableitungen, ohne spiegelbildliche Senkungen (nur aVR gesenkt), evtl. PQ-Senkung. Atem- und lageabhängiger Schmerz. Kein STEMI.'
   }[k] || '');
 
-  route(/^\/ekg\/(rhythm|shock|stemi)$/, (mode) => { Q = { mode, n: 0, ok: 0, cur: null, answered: false }; nextQ(); });
+  route(/^\/ekg\/(rhythm|shock|stemi)$/, (mode) => { Q = { mode, n: 0, ok: 0, cur: null, answered: false }; if (ET.drillKeys) ET.drillKeys('.ans', '#nq'); nextQ(); });
   function nextQ() {
     const m = Q.mode, R = EKG.RHYTHMS;
     if (Q.n >= ROUND) return roundEnd();
@@ -98,7 +98,7 @@ window.ET = window.ET || {};
     <div class="qprog"><i style="width:${(Q.n - 1) / ROUND * 100}%"></i></div>
     <section class="panel ekgq">${!c.twelve && narrow() ? `<div class="strip zoomable split" tabindex="0" aria-label="EKG-Streifen, antippen zum Vergrößern">${splitSVG(c.svg)}</div>` : `<div class="strip zoomable ${c.twelve ? 'tw' : ''}" tabindex="0">${c.svg}</div><p class="note">Antippen zum Vergrößern.</p>`}</section>
     <div class="answers">${c.opts.map(o => `<button class="ans" data-o="${o}">${esc(c.label(o))}</button>`).join('')}</div>
-    <div id="fb" role="status" aria-live="polite"></div>`;
+    <div id="fb" role="status" aria-live="polite"></div><p class="hint kbdh">Tastatur: <kbd>1</kbd>–<kbd>${c.opts.length}</kbd> Antwort · <kbd>Enter</kbd> nächste Frage</p>`;
     bindZoom(app());
     $$('.ans').forEach(b => b.onclick = () => answer(b.dataset.o));
   }

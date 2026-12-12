@@ -1132,9 +1132,8 @@ window.ET = window.ET || {};
         <section class="panel"><h3>Ergebnis</h3><div class="score" data-pct="${pct}">${pts}<small> / ${max} Punkte · ${pct} %</small></div>
           <div class="meter"><i class="${pct >= 85 ? 'good' : pct >= 65 ? 'warn' : 'bad'}" style="width:${pct}%"></i></div>
           <div class="verdict">${verdict}${newBest ? ' <span class="tag good">Neuer Bestwert</span>' : firstTry ? ' <span class="tag">Erster Versuch</span>' : ''}</div>
-          ${gm.length ? `<p class="gline">${gm.map(esc).join(' · ')}</p>` : ''}
           <p class="note">Falldauer ${r.t} min · ${Object.keys(r.done).length} ${Object.keys(r.done).length === 1 ? 'Maßnahme' : 'Maßnahmen'}${errN ? ` · ${errN} Fehler (je −2 Punkte)` : ''}${meds.length ? ` · Medikamente: ${esc(meds.join(', '))}` : ''}</p>
-          <div class="row dnext">${quizFirst ? quizB(' primary') : againB(' primary')}<a class="btn" href="#/fall/${next.id}">Nächster Fall</a></div>
+          <div class="row dnext">${quizFirst ? quizB(' primary') : againB(' primary')}<a class="btn" href="#/fall/${next.id}">Nächster Fall</a></div>${gm.length ? `<p class="gline">${gm.map(esc).join(' · ')}</p>` : ''}
           </section>
         ${good.length ? `<section class="panel dgood"><h3>Gut gemacht</h3><ul class="checks">${good.map(checkLi).join('')}</ul></section>` : ''}
         ${miss.length || harm.length ? `<section class="panel dfirst"><h3>Beim nächsten Mal zuerst</h3>${harm.length ? `<p class="dharm">Das hat dem Patienten geschadet:</p><ul class="checks">${harm.map(errLi).join('')}</ul>` : ''}${miss.length ? `${harm.length ? '<p class="dharm">Und diese Punkte fehlten:</p>' : ''}<ul class="checks">${miss.map(checkLi).join('')}</ul>` : ''}</section>` : ''}

@@ -117,8 +117,9 @@ window.ET = window.ET || {};
     if (changed) save(false);   // Abzeichen/Level merken ist kein Lernen – zählt nicht für die Serie (Impeccable Kritik 3, F20)
     const chip = document.getElementById('gchip');
     if (chip) {
-      const s = streak(), bk = ET.needsBackup && ET.needsBackup();
-      chip.innerHTML = `<span class="gpro">Profil</span><span class="gl">Level ${lv.n}</span>${bk ? '<span class="gdot">Sichern</span>' : ''}`;   // Text statt rotem Punkt (Impeccable Kritik 4, F17)
+      // Kritik 9, F17: erst ab 3 Fällen oder etwas Lernstand – nicht schon nach dem ersten Fall; als Zustand, nicht als Befehl
+      const s = streak(), bk = ET.needsBackup && ET.needsBackup() && (P.runs.length >= 3 || Object.keys(P.lern || {}).length >= 30 || Object.keys(P.gaps || {}).length >= 10);
+      chip.innerHTML = `<span class="gpro">Profil</span><span class="gl">Level ${lv.n}</span>${bk ? '<span class="gdot">ungesichert</span>' : ''}`;   // Text statt rotem Punkt (Impeccable Kritik 4, F17)
       chip.title = `${lv.name} – ${xp} XP${bk ? ' · Sicherung fehlt oder ist älter als 7 Tage' : ''}`;
       chip.setAttribute('aria-label', `Profil: Level ${lv.n}, ${xp} XP${bk ? ' – Lernstand sichern!' : ''}`);
     }

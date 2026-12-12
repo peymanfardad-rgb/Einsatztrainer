@@ -48,8 +48,8 @@ window.ET = window.ET || {};
     });
   }
   // Ordner nach Fachgebiet (Fahrplan Schritt 35, ENTSCHIEDEN 09.12.2026; wie die Dateinamen in Sources/Themenbloecke, Symbole wie im Tab Einsatz)
-  const GEBIETE = [['kardio', 'Kardio', '❤️'], ['gefaesse', 'Gefäße', '🩸'], ['neuro', 'Neuro', '🧠'], ['schock', 'Schock & Anaphylaxie', '⚡'], ['trauma', 'Trauma', '🚑'],
-    ['gyn', 'Gyn & Geburt', '🤰'], ['paed', 'Pädiatrie', '🧸'], ['tox', 'Toxikologie', '☠️'], ['umwelt', 'Umwelt', '🔥']];
+  const GEBIETE = [['kardio', 'Herz & Kreislauf', '❤️'], ['gefaesse', 'Gefäße', '🩸'], ['neuro', 'Neurologie', '🧠'], ['schock', 'Schock & Anaphylaxie', '⚡'], ['trauma', 'Trauma', '🚑'],
+    ['gyn', 'Gynäkologie & Geburtshilfe', '🤰'], ['paed', 'Pädiatrie', '🧸'], ['tox', 'Toxikologie', '☠️'], ['umwelt', 'Thermische & Umweltnotfälle', '🔥']];
   const groups = (list) => GEBIETE.map(([g, name, icon]) => { const items = list.filter(it => it.gebiet === g); return items.length ? { name, items, icon } : null; }).filter(Boolean);
 
   makeDeck({

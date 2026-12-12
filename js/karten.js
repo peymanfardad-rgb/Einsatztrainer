@@ -111,9 +111,10 @@ window.ET = window.ET || {};
       // Tastatur: Leertaste = Antwort zeigen, 1–4 = bewerten
       if (keyH) document.removeEventListener('keydown', keyH);
       keyH = (e) => {
+        if (!document.getElementById('card')) { document.removeEventListener('keydown', keyH); return; }   // Karte nicht mehr auf der Seite: Handler räumt sich selbst weg
         if (e.target && /INPUT|SELECT|TEXTAREA/.test(e.target.tagName)) return;
         if ((e.key === ' ' || e.key === 'Enter') && $('#rev') && !$('#rev').hidden) { e.preventDefault(); $('#rev').click(); return; }
-        if (/^[1-4]$/.test(e.key) && !$('#ansx').hidden) { const b = $(`#card [data-r="${e.key}"]`); if (b) { e.preventDefault(); b.click(); } }
+        if (/^[1-4]$/.test(e.key) && $('#ansx') && !$('#ansx').hidden) { const b = $(`#card [data-r="${e.key}"]`); if (b) { e.preventDefault(); b.click(); } }
       };
       document.addEventListener('keydown', keyH);
     };

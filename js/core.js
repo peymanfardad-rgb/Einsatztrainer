@@ -254,5 +254,14 @@ window.ET = window.ET || {};
   const setCleanup = (fn) => { cleanup = fn; };
   const runCleanup = () => { if (cleanup) { try { cleanup(); } catch (e) { } cleanup = null; } };
   ET.navTab = () => (curTab ? curTab.id : null);
+  // Kritik 9, F20: Übungen am Computer – Ziffer n wählt Antwort n, Enter = Prüfen / Weiter (nicht beim Tippen, nicht auf Knöpfen)
+  ET.drillKeys = (opt, next) => {
+    const h = (e) => {
+      if (e.ctrlKey || e.metaKey || e.altKey || document.querySelector('dialog[open]') || /^(INPUT|TEXTAREA|SELECT)$/.test((e.target || {}).tagName || '')) return;
+      if (/^[1-9]$/.test(e.key)) { const b = $$(opt)[+e.key - 1]; if (b && !b.disabled) { e.preventDefault(); b.click(); } }
+      else if (e.key === 'Enter' && !(e.target && e.target.closest && e.target.closest('button, a'))) { const b = $$(next).find(x => !x.disabled && !x.hidden); if (b) { e.preventDefault(); b.click(); } }
+    };
+    document.addEventListener('keydown', h); setCleanup(() => document.removeEventListener('keydown', h));
+  };
   Object.assign(ET, { $, $$, esc, rt, pad2, rnd, pick, shuffle, app, EKG, CASES, ACTIONS, GROUPS, TARGETS, DRUGS, ACT, LVL, store, P, save, SET, applyTheme, route, render, navState, TABS, tabOf, hubRows, hubGroup, ico, listHTML, tableHTML, hashId, bindZoom, setCleanup, runCleanup, META, backupData, exportProgress, shareProgress, canShareFile, daysSinceBackup, needsBackup });
 })(window.ET);
