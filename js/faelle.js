@@ -716,12 +716,13 @@ window.ET = window.ET || {};
       <div class="pt">${RUN.blind ? '<b>🎲 Einsatz</b><span>Titel und Diagnose verborgen</span>' : `<b>${esc(c.title)}</b><span>${esc(c.cat)} · ${LVL[c.level]}</span>`}</div>
       <div class="clock" id="clock" title="Einsatzzeit">00′</div>
       <button class="btn sm" id="finish">Übergabe</button>
+      <div class="minivit" id="minivit" aria-hidden="true" hidden></div>
       <div class="logbar" id="logbar" role="button" tabindex="0" aria-expanded="false" aria-controls="logdrop"><span class="lgt">Protokoll ▾</span><span class="lastlog" id="lastlog">Noch keine Maßnahmen.</span></div>
       <ol class="logdrop" id="logdrop" hidden></ol>
     </div>
     <div class="play">
       <div class="col-l">
-        <details class="panel scene" open><summary><b>Alarmierung</b></summary><p class="alarm">${esc(c.alarm)}</p><p>${esc(c.scene)}</p></details>
+        <details class="panel scene" ${Object.keys(RUN.done).length ? '' : 'open'}><summary><b>Alarmierung</b><span class="scsum">${esc(c.alarm)}</span></summary><p class="alarm">${esc(c.alarm)}</p><p>${esc(c.scene)}</p></details>
         <section class="monitor" aria-label="Patientenmonitor">
           <canvas id="mon"></canvas>
           <div class="nums" id="nums"></div>
@@ -773,7 +774,13 @@ window.ET = window.ET || {};
     MON = EKG.Monitor($('#mon'), () => ({ rhythm: monitorRhythm(), hf: RUN.v.hf, spo2: RUN.v.spo2, showEkg: !!RUN.seen.ekg, showPleth: !!RUN.seen.spo2,
       showCapno: !!RUN.seen.etco2, etco2: RUN.v.etco2, af: RUN.v.af, capForm: CASE.kapnoForm }));
     MON.setBeep(SET.beep);
-    ET.setCleanup(() => { MON && MON.stop(); MON = null; });
+    // Vitalwerte-Leiste in der Kopfleiste, sobald die Monitor-Kacheln aus dem Bild sind (Impeccable Kritik 4, F3)
+    let vitIO = null;
+    if ('IntersectionObserver' in window) {
+      vitIO = new IntersectionObserver(([e]) => { const mv = $('#minivit'); if (mv) mv.hidden = e.isIntersecting || needFL() || RUN.finished; }, { rootMargin: '-150px 0px 0px 0px' });
+      vitIO.observe($('#nums'));
+    }
+    ET.setCleanup(() => { MON && MON.stop(); MON = null; vitIO && vitIO.disconnect(); });
     drawActs(); updatePlay();
   }
   // ---------- Rx: ein Knopf je Medikament (nur der Name), Darreichungsform wird danach gewählt ----------
@@ -871,6 +878,7 @@ window.ET = window.ET || {};
     if (!needFL()) return;
     RUN.fl = k;
     doAction('ersteindruck');                         // Auflösung: Ersteindruck-Text des Falls
+    const sc = $('.scene'); if (sc) sc.open = false;   // Alarm zuklappen: Monitor und Maßnahmen rücken hoch (Impeccable Kritik 4, F3)
     const ok = k === CASE.krit;
     logIt(ok ? 'info' : 'warn', 'Deine Einschätzung', ok ? `${FL_NAME[k]} – richtig.` : `${FL_NAME[k]}. Richtig wäre: ${FL_NAME[CASE.krit]}.`);
     updatePlay();
@@ -921,6 +929,9 @@ window.ET = window.ET || {};
       (r.seen.etco2 ? tile('af', 'etCO₂', Math.round(r.v.etco2), 'mmHg', out('etco2', r.v.etco2) || out('af', r.v.af), 'AF ' + Math.round(r.v.af) + '/min')
         : tile('af', 'AF', m.af ? Math.round(m.af.v) : '--', '/min', m.af && out('af', m.af.v))) +
       `<div class="num misc"><span class="nl">BZ</span><span class="nv s">${m.bz ? Math.round(m.bz.v) : '--'}</span><span class="nl">GCS</span><span class="nv s">${m.gcsN ? Math.round(m.gcsN.v) : '--'}</span><span class="nl">Temp</span><span class="nv s">${m.temp ? m.temp.v.toFixed(1).replace('.', ',') : '--'}</span></div>`;
+    const mv = $('#minivit');
+    if (mv) mv.innerHTML = `<span class="hf">HF <b>${hfVis ? Math.round(r.v.hf) : '--'}</b></span><span class="sp">SpO₂ <b>${sp ? Math.round(r.v.spo2) : '--'}</b></span><span class="rr">NIBP <b>${m.rr ? `${m.rr.s}/${m.rr.d}` : '--/--'}</b></span>`
+      + (r.seen.etco2 ? `<span class="af">etCO₂ <b>${Math.round(r.v.etco2)}</b></span>` : `<span class="af">AF <b>${m.af ? Math.round(m.af.v) : '--'}</b></span>`);
     const map = { ekg: '.hf', hf: '.hf', spo2: '.sp', rr: '.rr', af: '.af', etco2: '.af', bz: '.misc', gcs: '.misc', temp: '.misc' };
     flash.forEach(k => { const el = map[k] && $('#nums ' + map[k]); if (el) { el.classList.add('num-flash'); el.addEventListener('animationend', () => el.classList.remove('num-flash'), { once: true }); } });   // eigene Klasse: .flash ist das Auswertungs-Panel (Impeccable Kritik 3, F1)
     // Protokoll: chronologisch, neueste Einträge unten (automatisch nach unten gescrollt)
@@ -941,9 +952,10 @@ window.ET = window.ET || {};
     const fb = $('#fbt');
     if (fb && neu.length) {
       fb.innerHTML = neu.map(l => `<p class="${l.kind}">${l.b ? `<b>${esc(l.b)}.</b> ` : ''}${esc(l.x)}</p>`).join('') + '<button type="button" class="fbx" aria-label="Schließen">×</button>';
+      const pb = $('.playbar'); fb.style.setProperty('--fbtop', Math.max(0, pb ? pb.getBoundingClientRect().bottom : 0) + 8 + 'px');   // Handy: oben unter der Kopfleiste, nicht über den Maßnahmen (Impeccable Kritik 4, F5)
       fb.hidden = false; fb.classList.remove('show'); void fb.offsetWidth; fb.classList.add('show');
       fb.querySelector('.fbx').onclick = () => { fb.hidden = true; };
-      clearTimeout(fb._t); fb._t = setTimeout(() => { fb.hidden = true; }, neu.some(l => l.kind === 'err' || l.kind === 'warn') ? 9000 : 5000);
+      clearTimeout(fb._t); fb._t = setTimeout(() => { fb.hidden = true; }, neu.some(l => l.kind === 'err' || l.kind === 'warn') ? 7000 : 4000);
     }
     // EKG-Ausdrucke: jeder Ausdruck einzeln, neuester oben offen, ältere zugeklappt (neu gezeichnet nur, wenn sich die Anzahl ändert)
     const tw = $('#twelve');
@@ -968,12 +980,18 @@ window.ET = window.ET || {};
       <h2>Übergabe & Transport</h2>
       <fieldset><legend>Verdachtsdiagnose</legend>${dxOrder().map(i => `<label class="opt"><input type="radio" name="dx" value="${i}" ${RUN.dx === i ? 'checked' : ''}><span>${esc(c.dx.opts[i])}</span></label>`).join('')}</fieldset>
       <fieldset><legend>Transportziel</legend>${Object.entries(TARGETS).map(([k, l]) => `<label class="opt"><input type="radio" name="tg" value="${k}" ${RUN.tg === k ? 'checked' : ''}><span>${esc(l)}</span></label>`).join('')}</fieldset>
-      <div class="row end"><button class="btn ghost" value="cancel">Weiter versorgen</button><button class="btn primary" value="ok" id="hoOk">Einsatz beenden & auswerten</button></div>
+      <div class="hofoot"><p class="hoerr" id="hoErr" role="alert" hidden></p><div class="row end"><button class="btn ghost" value="cancel">Weiter versorgen</button><button class="btn primary" value="ok" id="hoOk">Einsatz beenden & auswerten</button></div></div>
     </form>`;
     d.showModal();
+    // Verdachtsdiagnose / Transportziel fehlen: einmal nachfragen, dann „Trotzdem beenden“ (Impeccable Kritik 4, F6)
+    let force = false;
+    const fm = d.querySelector('form'), lack = () => [fm.dx.value === '' && 'Verdachtsdiagnose', !fm.tg.value && 'Transportziel'].filter(Boolean);
+    fm.onchange = () => { if (force && !lack().length) { force = false; $('#hoErr').hidden = true; $('#hoOk').textContent = 'Einsatz beenden & auswerten'; } };
     $('#hoOk').onclick = (e) => {
       e.preventDefault();
-      const f = d.querySelector('form'); const dx = f.dx.value, tg = f.tg.value;
+      const l = lack();
+      if (l.length && !force) { force = true; const er = $('#hoErr'); er.textContent = `${l.join(' und ')} ${l.length > 1 ? 'fehlen' : 'fehlt'} – das kostet Punkte. Auswählen oder trotzdem beenden.`; er.hidden = false; $('#hoOk').textContent = 'Trotzdem beenden'; return; }
+      const f = fm; const dx = f.dx.value, tg = f.tg.value;
       RUN.dx = dx === '' ? null : +dx; RUN.tg = tg || null;
       d.close(); finishCase();
     };
@@ -1049,6 +1067,9 @@ window.ET = window.ET || {};
     const quizFirst = pct >= 65 && !!(ET.fqHas && ET.fqHas(c.id));
     // das Wichtigste zuerst (F11): bis zu 3 verpasste Punkte mit dem größten Punktverlust; alle Punkte darunter aufklappbar
     const miss = items.filter(i => i.pts < i.max).sort((a, b) => (b.max - b.pts) - (a.max - a.pts)).slice(0, 3);
+    // Schaden zuerst (Impeccable Kritik 4, F2): Fehler (−2) stehen oben in „Beim nächsten Mal zuerst“, Hinweise und Dosen direkt darunter
+    const harm = r.errs.filter(e => e.sev === 'err'), hints = r.errs.filter(e => e.sev !== 'err');
+    const errLi = (e) => `<li class="${e.sev === 'err' ? 'no' : 'part'}"><span class="ic">${e.sev === 'err' ? '✗' : '!'}</span><span>${esc(e.t)}<span class="why">${esc(e.w)}</span></span><span class="pts">${e.sev === 'err' ? '−2' : ''}</span></li>`;
     const checkLi = (i) => { const cl = i.pts === i.max ? 'ok' : i.pts > 0 ? 'part' : 'no'; return `<li class="${cl}"><span class="ic">${cl === 'ok' ? '✓' : cl === 'part' ? '◐' : '✗'}</span><span>${esc(i.label)}${i.why ? `<span class="why">${esc(i.why)}</span>` : ''}</span><span class="pts">${i.pts}/${i.max}</span></li>`; };
     app().innerHTML = `<div class="pagehead"><a class="btn ghost sm" href="#/faelle">← Übersicht</a><h1>Auswertung: ${esc(c.title)}</h1>${r.blind ? `<p><span class="tag">🎲 Blindeinsatz</span> Aufgelöst: ${esc(c.cat)} · ${LVL[c.level]}</p>` : ''}</div>
     <div class="result">
@@ -1060,7 +1081,9 @@ window.ET = window.ET || {};
           <div class="row"><button class="btn${quizFirst ? '' : ' primary'}" id="again">Nochmal spielen</button><a class="btn" href="#/fall/${next.id}">Nächster Fall</a><a class="btn" href="#/fall/zufall" id="dice2">🎲 Zufälliger Einsatz</a></div>
           ${ET.fqHas && ET.fqHas(c.id) ? `<div class="row"><a class="btn${quizFirst ? ' primary' : ''}" href="#/fallquiz/${c.id}" id="fqgo">🧠 Fachwissen-Quiz zu diesem Fall</a>${ET.fqBest(c.id) != null ? `<span class="note">Bestwert ${ET.fqBest(c.id)} %</span>` : ''}</div>` : ''}
           ${ET.skillsUsed ? ET.skillsUsed(r.own).map(s => `<div class="row"><a class="btn sm" href="#/skills/${s.id}">🖐️ Skill üben: ${esc(s.name)}</a><span class="note">${ET.skRecTxt(s)}</span></div>`).join('') : ''}</section>
-        ${miss.length ? `<section class="panel dfirst"><h3>Beim nächsten Mal zuerst</h3><ul class="checks">${miss.map(checkLi).join('')}</ul></section>` : ''}
+        ${miss.length || harm.length ? `<section class="panel dfirst"><h3>Beim nächsten Mal zuerst</h3>${harm.length ? `<p class="dharm">Das hat dem Patienten geschadet:</p><ul class="checks">${harm.map(errLi).join('')}</ul>` : ''}${miss.length ? `${harm.length ? '<p class="dharm">Und diese Punkte fehlten:</p>' : ''}<ul class="checks">${miss.map(checkLi).join('')}</ul>` : ''}</section>` : ''}
+        ${r.doses.length ? `<section class="panel"><h3>Medikamente & Dosen</h3><ul class="checks">${r.doses.map(x => { const cl = x.j === 'ok' ? 'ok' : x.j === 'low' ? 'part' : 'no'; return `<li class="${cl}"><span class="ic">${cl === 'ok' ? '✓' : cl === 'part' ? '◐' : '✗'}</span><span>${esc(x.name)}: ${esc(x.given)}<span class="why">${esc(x.how)} · Minute ${x.m} · ${x.stop ? 'keine Anwendung: ' + esc(x.stop) : 'SAA: ' + esc(x.should)}</span></span><span class="pts">${x.j === 'ok' ? 'richtig' : x.j === 'low' ? 'zu wenig' : x.j === 'high' ? 'zu viel' : 'KI'}</span></li>`; }).join('')}</ul></section>` : ''}
+        ${hints.length ? `<section class="panel"><h3>Hinweise</h3><ul class="checks">${hints.map(errLi).join('')}</ul></section>` : ''}
         ${ET.ueHTML ? ET.ueHTML(c, r) : ''}
         <section class="panel"><h3>Verlauf der Vitalwerte</h3><p class="note">Tatsächliche Werte, auch wenn du sie nicht gemessen hast. Grün = Zielbereich.</p>
           <div class="lbl">Herzfrequenz /min</div>${trendSVG('hf', ...((c.ziel && c.ziel.hf) || [60, 100]))}
@@ -1072,9 +1095,7 @@ window.ET = window.ET || {};
       </div>
       <div class="stack">
         <details class="panel dall"${miss.length ? '' : ' open'}><summary><h3>Alle Bewertungspunkte <small>${items.filter(i => i.pts === i.max).length} von ${items.length} voll erfüllt</small></h3></summary><ul class="checks">${items.map(checkLi).join('')}</ul></details>
-        ${r.errs.length ? `<section class="panel"><h3>Fehler & Hinweise</h3><ul class="checks">${r.errs.map(e => `<li class="${e.sev === 'err' ? 'no' : 'part'}"><span class="ic">${e.sev === 'err' ? '✗' : '!'}</span><span>${esc(e.t)}<span class="why">${esc(e.w)}</span></span><span class="pts">${e.sev === 'err' ? '−2' : ''}</span></li>`).join('')}</ul></section>` : ''}
         ${c.ekg12 && c.ekg12 !== 'normal' && EKG.INFARCT[c.ekg12] ? `<section class="panel"><h3>12-Kanal-EKG dieses Falls</h3><div class="strip zoomable" tabindex="0">${EKG.twelveSVG(c.ekg12)}</div><p class="note">${esc(EKG.INFARCT[c.ekg12].name)}</p></section>` : ''}
-        ${r.doses.length ? `<section class="panel"><h3>Medikamente & Dosen</h3><ul class="checks">${r.doses.map(x => { const cl = x.j === 'ok' ? 'ok' : x.j === 'low' ? 'part' : 'no'; return `<li class="${cl}"><span class="ic">${cl === 'ok' ? '✓' : cl === 'part' ? '◐' : '✗'}</span><span>${esc(x.name)}: ${esc(x.given)}<span class="why">${esc(x.how)} · Minute ${x.m} · ${x.stop ? 'keine Anwendung: ' + esc(x.stop) : 'SAA: ' + esc(x.should)}</span></span><span class="pts">${x.j === 'ok' ? 'richtig' : x.j === 'low' ? 'zu wenig' : x.j === 'high' ? 'zu viel' : 'KI'}</span></li>`; }).join('')}</ul></section>` : ''}
         <section class="panel log"><h3>Dein Einsatzprotokoll</h3><ol>${r.log.map(l => `<li class="${l.kind}"><span class="m">${pad2(l.m)}′</span><span>${l.b ? `<b>${esc(l.b)}.</b> ` : ''}${esc(l.x)}</span></li>`).join('') || '<li class="empty">Keine Maßnahmen.</li>'}</ol></section>
       </div>
     </div>`;
