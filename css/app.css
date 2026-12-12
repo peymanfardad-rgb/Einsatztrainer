@@ -1326,9 +1326,10 @@ details.kbinfo[open]>summary::after{transform:rotate(180deg)}
 /* 1.127.11 P3-Rest (Impeccable Kritik 6, F15–F26) */
 .grp .gk .ico{width:20px;height:20px;display:block}
 /* F19: noch kein Alter angegeben – Erwachsenen-Standard sichtbar machen */
-.patbar.nopat{background:var(--warn-soft);border-color:var(--warn)}
+.patbar.patodd{background:var(--warn-soft);border-color:var(--warn)}   /* Kritik 7: nur bei unstimmigem Alter/Gewicht, Standard neutral */
 /* F21: Ordner-Zählung bricht nicht um */
-.folder>summary .note{white-space:nowrap}
+.folder>summary .note{white-space:normal;flex:0 0 auto;max-width:45%;text-align:right;text-wrap:balance}   /* Kritik 7, F2: kurze Zählungen bleiben einzeilig, lange Notizen brechen um statt unter den Pfeil zu laufen */
+.folder>summary::after{flex:0 0 auto}
 /* F24: kurze Fußzeile, ausführlich auf Profil / Anleitung / Einsatz */
 body:not(.footfull) footer.site .fmore,body:not(.footfull) footer.site .saastand,body:not(.footfull) footer.site .credit{display:none}
 body:not(.footfull) footer.site{padding-top:10px;padding-bottom:10px}

@@ -92,7 +92,9 @@ window.ET = window.ET || {};
     if (k) { const q = { ...p, kid: true }; if (!p.ageKnown && !p.ageEst) { q.age = 8; if (p.kgEst) q.kg = X.estKg(8); } return q; }
     return { ...p, kid: false, age: Math.max(p.age, 18) };
   }
-  const patTxt = (p) => `${p.ageKnown ? X.ageTxt(p.age) : p.ageEst ? `ca. ${X.ageTxt(p.age)} (aus dem Gewicht geschätzt)` : 'Erwachsener (Alter nicht angegeben)'} · ${X.n(p.kg)} kg${p.kgEst ? ' (geschätzt)' : ''}${p.preg ? ' · schwanger' : ''}${p.hyperkap ? ' · Hyperkapnierisiko' : ''}`;
+  // Alter und eingetragenes Gewicht passen nicht zusammen (Kind: < 60 % oder > 160 % des Schätzgewichts, Erwachsener: < 40 kg) → Leiste ocker (Impeccable Kritik 7)
+  const patOdd = (p) => p.ageKnown && !p.kgEst && (p.age < 18 ? (p.kg < 0.6 * X.estKg(p.age) || p.kg > 1.6 * X.estKg(p.age)) : p.kg < 40);
+  const patTxt = (p) => `${p.ageKnown ? X.ageTxt(p.age) : p.ageEst ? `ca. ${X.ageTxt(p.age)} (aus dem Gewicht geschätzt)` : 'Erwachsener (Alter nicht angegeben)'} · ${X.n(p.kg)} kg${p.kgEst ? ' (geschätzt)' : ''}${p.preg ? ' · schwanger' : ''}${p.hyperkap ? ' · Hyperkapnierisiko' : ''}${patOdd(p) ? ' – Alter und Gewicht prüfen' : ''}`;
 
   // Patientenfelder – oben und in jedem geöffneten Medikament, alle synchron (data-k)
   const patFields = (compact) => {
@@ -250,7 +252,7 @@ window.ET = window.ET || {};
     // Nachschlagen im Dienst (Impeccable F4, F6): Suche zuerst, Patient als eine Zeile (antippen zum Ändern), Erklärung unten
     app().innerHTML = `<div class="pagehead"><h1>Medikamente & Dosisrechner</h1><p>${DRUGS.length} Medikamente nach ${esc(window.ET_DRUGS_SOURCE || 'SAA und BPR 2025')} · nie über der Höchstdosis</p></div>
     <div class="row msearch"><input class="search" id="dq" type="search" placeholder="Medikament oder Indikation" aria-label="Medikamente oder Indikation suchen, z.B. Krampf, Schmerz, Kind"></div>
-    <details class="panel pat patbar ${p.ageKnown || p.ageEst ? '' : 'nopat'}"><summary class="patsum" aria-label="Patient ändern"><span class="note" id="pTxt">Berechnet für: ${esc(patTxt(p))}</span><span class="psedit" aria-hidden="true"></span></summary>${patFields(true)}
+    <details class="panel pat patbar ${patOdd(p) ? 'patodd' : ''}"><summary class="patsum" aria-label="Patient ändern"><span class="note" id="pTxt">Berechnet für: ${esc(patTxt(p))}</span><span class="psedit" aria-hidden="true"></span></summary>${patFields(true)}
       <div class="patfoot"><label class="pchk sm"><input type="checkbox" data-k="hyperkap" ${S.hyperkap ? 'checked' : ''}> Hyperkapnierisiko</label><button type="button" class="btn ghost sm" id="pReset">Zurücksetzen</button></div>
     </details>
     <div class="row frow"><button type="button" class="btn sm" id="fAll">Alle Ordner öffnen</button></div>
@@ -293,7 +295,7 @@ window.ET = window.ET || {};
     // Eingabe geändert: alle anderen Felder angleichen, Ergebnisse neu rechnen (Fokus bleibt im Feld)
     function refresh(src) {
       const p = patient();
-      $('#pTxt').textContent = `Berechnet für: ${patTxt(p)}`; const pb = $('#pTxt').closest('.patbar'); if (pb) pb.classList.toggle('nopat', !p.ageKnown && !p.ageEst);
+      $('#pTxt').textContent = `Berechnet für: ${patTxt(p)}`; const pb = $('#pTxt').closest('.patbar'); if (pb) pb.classList.toggle('patodd', patOdd(p));
       $$('[data-k]').forEach(el => {
         if (el === src) return; const v = S[el.dataset.k];
         if (el.type === 'checkbox') el.checked = !!v; else el.value = v == null ? '' : v;

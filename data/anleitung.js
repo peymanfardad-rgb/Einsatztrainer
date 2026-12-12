@@ -13,10 +13,10 @@ window.ET_ANLEITUNG = {
         'Installiere die App auf deinem Handy: Dann startet sie wie eine normale App vom Startbildschirm und funktioniert **ohne Internet**.',
         'Nach dem ersten Öffnen liegt alles auf deinem Gerät – Fälle, Lernseiten, Karten, Medikamente. Im Funkloch auf der Wache geht alles weiter.',
         'Neue Versionen lädt die App selbst. Ist eine bereit, erscheint unten **„Jetzt aktualisieren“** – antippen, fertig. Mitten im Fall oder in der Prüfung stört der Hinweis nicht, er kommt danach. Von Hand: Profil → Einstellungen → „Nach Update suchen“.',
-        'Auf welchem Stand die Inhalte sind (**SAA/BPR 2025, Stand 30.04.2025**, nächste geplante Überarbeitung Juli 2027), steht ganz unten auf jeder Seite und im Profil unter „App installieren“.'
+        'Auf welchem Stand die Inhalte sind (**SAA/BPR 2025, Stand 30.04.2025**, nächste geplante Überarbeitung Juli 2027), steht ganz unten auf dieser Seite, im Profil und im Tab Einsatz – im Profil zusätzlich unter „App installieren“.'
       ],
       install: true,
-      links: [['#/profil/install', '📲 App installieren']]
+      links: [['#/profil/install', 'App installieren']]
     },
     {
       id: 'tabs', icon: '🧭', t: 'Die vier Tabs',

@@ -6,10 +6,10 @@
   const A = window.ET_ANLEITUNG || { abschnitte: [] };
   const md = (s) => esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
   const links = (ls) => ls && ls.length ? `<div class="row alinks">${ls.map(([h, t]) => `<a class="btn sm" href="${h}">${esc(t)}</a>`).join('')}</div>` : '';
-  const tabHTML = (t) => `<section class="atab"><h3><span aria-hidden="true">${t.icon}</span> ${esc(t.name)}</h3><p>${md(t.text)}</p>
+  const tabHTML = (t) => `<section class="atab"><h3><span class="ii" aria-hidden="true">${ET.ico(t.icon)}</span> ${esc(t.name)}</h3><p>${md(t.text)}</p>
     ${t.items ? `<ul class="aitems">${t.items.map(([n, x]) => `<li><b>${esc(n)}</b> – ${md(x)}</li>`).join('')}</ul>` : ''}
     <a class="alink" href="${t.href}">Zu ${esc(t.name)} ›</a></section>`;
-  const secHTML = (s) => `<section class="panel asec" id="a-${s.id}"><h2><span aria-hidden="true">${s.icon}</span> ${esc(s.t)}</h2>
+  const secHTML = (s) => `<section class="panel asec" id="a-${s.id}"><h2><span class="ii" aria-hidden="true">${ET.ico(s.icon)}</span> ${esc(s.t)}</h2>
     ${s.schritte ? `<ol class="asteps">${s.schritte.map(x => `<li>${md(x)}</li>`).join('')}</ol>` : ''}
     ${(s.p || []).map(x => `<p>${md(x)}</p>`).join('')}
     ${s.install && ET.installHelp ? `<div class="instbox ainst">${ET.installHelp()}</div>` : ''}
@@ -21,7 +21,7 @@
 
   route(/^\/anleitung$/, () => {
     app().innerHTML = `<div class="pagehead"><h1>So funktioniert's</h1><p>${md(A.intro || '')}</p></div>
-      <nav class="chips llinks ajump" aria-label="Abschnitte">${A.abschnitte.map(s => `<a class="chip" href="#/anleitung" data-a="${s.id}"><span aria-hidden="true">${s.icon}</span> ${esc(s.t)}</a>`).join('')}</nav>
+      <nav class="chips llinks ajump" aria-label="Abschnitte">${A.abschnitte.map(s => `<a class="chip" href="#/anleitung" data-a="${s.id}"><span class="ii" aria-hidden="true">${ET.ico(s.icon)}</span> ${esc(s.t)}</a>`).join('')}</nav>
       ${A.abschnitte.map(secHTML).join('')}`;
     app().querySelectorAll('[data-a]').forEach(a => a.onclick = (e) => {
       e.preventDefault(); const el = $('#a-' + a.dataset.a);
