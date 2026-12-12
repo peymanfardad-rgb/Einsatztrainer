@@ -44,7 +44,7 @@ window.ET = window.ET || {};
     <div class="row"><a class="btn primary" href="#/fall/zufall" id="dice" title="Zufälliger Fall ohne Titel und Diagnose – wie eine echte Alarmierung">Zufallsfall</a></div>
     <div class="row"><input class="search" id="fq" type="search" placeholder="Fall suchen, z.B. Sepsis" aria-label="Fälle durchsuchen"></div>
     <p class="note">${CASES.length} Fälle in ${groups.length} Ordnern · ${played} gespielt</p>
-    <div class="row frow"><button type="button" class="btn ghost sm" id="fopen">Alle Ordner öffnen</button></div>
+    <div class="row frow"><button type="button" class="btn sm" id="fopen">Alle Ordner öffnen</button></div>
     <div id="fsearch"></div>
     <div class="folders" id="folders">${groups.map(f => {
       const done = f.list.filter(c => P.best[c.id] != null), avg = done.length ? Math.round(done.reduce((s, c) => s + P.best[c.id], 0) / done.length) : null;
@@ -737,10 +737,10 @@ window.ET = window.ET || {};
       </div>
       <div class="col-r">
         <div class="casetools"><button type="button" class="btn sm" id="undo" disabled>Rückgängig</button></div>
+        <p class="hint" id="acthint">Jede Maßnahme kostet Zeit. Vitalwerte siehst du erst, wenn du sie misst oder das Gerät angeschlossen ist.</p>
         <div class="actsearch"><input id="actq" type="search" autocomplete="off" placeholder="Maßnahme suchen" aria-label="Maßnahme in allen Gruppen suchen, z.B. Zugang, Puls, Adrenalin"></div>
-        <nav class="groups" id="groups" role="group" aria-label="Maßnahmen-Gruppen">${GROUPS.map(g => `<button type="button" class="grp ${g[0] === curGroup ? 'on' : ''}" aria-pressed="${g[0] === curGroup}" data-g="${g[0]}"><span class="gk">${g[1]}</span><span class="gl">${g[2]}</span></button>`).join('')}</nav>
+        <nav class="groups" id="groups" role="group" aria-label="Maßnahmen-Gruppen">${GROUPS.map(g => `<button type="button" class="grp ${g[0] === curGroup ? 'on' : ''}" aria-pressed="${g[0] === curGroup}" data-g="${g[0]}"><span class="gk">${({ sc: ET.ico('🧮'), med: ET.ico('💊') })[g[0]] || g[1]}</span><span class="gl">${g[2]}</span></button>`).join('')}</nav>
         <div class="acts" id="acts"></div>
-        <p class="hint">Jede Maßnahme kostet Zeit. Vitalwerte siehst du erst, wenn du sie misst oder das Gerät angeschlossen ist.</p>
         <details class="casesets"><summary>Fall-Einstellungen</summary>
         <label class="pchk hint"><input type="checkbox" id="doseAsk" ${doseAsk() ? 'checked' : ''}> Bei Medikamenten die Dosis abfragen (Anweisung lesen, Dosis eingeben – überspringbar)</label>
         <label class="pchk hint"><input type="checkbox" id="scoreAsk" ${scoreAsk() ? 'checked' : ''}> Scores & Schemata selbst ausfüllen (mit „Automatisch ausfüllen“, ★ = passt zum Fall)</label>
@@ -766,6 +766,7 @@ window.ET = window.ET || {};
     // Suche über alle Gruppen (Escape leert die Suche)
     actQ = '';
     $('#actq').oninput = () => { actQ = $('#actq').value.trim(); $$('#groups .grp').forEach(x => grpOn(x, !actQ && x.dataset.g === curGroup)); drawActs(); };
+    $('#actq').onfocus = (e) => { if (e.target.value) setTimeout(() => e.target.select(), 0); };
     $('#actq').onkeydown = (e) => { if (e.key === 'Escape') { $('#actq').value = ''; $('#actq').oninput(); } };
     $('#finish').onclick = $('#finish2').onclick = openHandover;
     $('#undo').onclick = $('#undo2').onclick = undoStep;
@@ -868,8 +869,8 @@ window.ET = window.ET || {};
       return `<button class="act ${d ? 'done' : ''} ${blocked ? 'blocked' : ''}" data-a="${a.id}"><span class="al">${esc(actLabel(a))}</span><span class="am">${esc(gName(a.g))} · ${a.min ? a.min + ' min' : 'sofort'}${d && RUN.cnt[a.id] ? ' · ✓' : ''}</span></button>`; })
       .concat(Object.entries(drugs).sort((x, y) => drugName(x[0]).localeCompare(drugName(y[0]), 'de')).map(([dr, acts]) => `<button class="act" data-drug="${dr}"><span class="al">${esc(drugName(dr))}</span><span class="am">Medikamente · ${acts.length} ${acts.length === 1 ? 'Form' : 'Formen'}</span></button>`)).join('');
     $('#acts').innerHTML = html || `<p class="empty">Keine Maßnahme zu „${esc(actQ)}“. Andere Schreibweise versuchen oder eine Gruppe wählen.</p>`;
-    // nach dem Antippen die Suche leeren, damit der nächste Schritt frisch gesucht werden kann
-    const done = () => { actQ = ''; const i = $('#actq'); if (i) i.value = ''; $$('#groups .grp').forEach(x => grpOn(x, x.dataset.g === curGroup)); };
+    // Suchbegriff bleibt nach dem Antippen stehen (Impeccable Kritik 6, F23); beim nächsten Antippen des Feldes ist er markiert und wird überschrieben
+    const done = () => { $$('#groups .grp').forEach(x => grpOn(x, !actQ && x.dataset.g === curGroup)); };
     $$('#acts [data-a]').forEach(b => b.onclick = () => { const id = b.dataset.a; done(); pressAct(id); });
     $$('#acts [data-drug]').forEach(b => b.onclick = () => { const dr = b.dataset.drug; done(); drawActs(); pickForm(dr); });
   }
@@ -982,7 +983,7 @@ window.ET = window.ET || {};
     const sb = $('#strip'); if (sb) sb.hidden = !r.seen.ekg;
     const nw = $('#nibpw'); if (nw) { nw.hidden = !r.meas.rr; $('#nibp').value = String(r.nibp || 0); }
     drawActs();
-    const nDone = Object.keys(r.done).filter(k => k !== 'ersteindruck').length; ['#finish', '#finish2'].forEach(id => { const fbtn = $(id); if (fbtn) fbtn.classList.toggle('primary', nDone >= 3); });   // Übergabe wird nach 3 Maßnahmen zum Hauptknopf (Impeccable Kritik 6, F18)
+    const nDone = Object.keys(r.done).filter(k => k !== 'ersteindruck').length; if ($('#acthint')) $('#acthint').hidden = nDone > 0; ['#finish', '#finish2'].forEach(id => { const fbtn = $(id); if (fbtn) fbtn.classList.toggle('primary', nDone >= 3); });   // Übergabe wird nach 3 Maßnahmen zum Hauptknopf (Impeccable Kritik 6, F18)
     ['#undo', '#undo2'].forEach(id => { const ub = $(id); if (ub) { ub.disabled = !UNDO.length; ub.title = UNDO.length ? 'Rückgängig: ' + UNDO[UNDO.length - 1].label : 'Noch nichts rückgängig zu machen'; } });
     saveRun();
   }

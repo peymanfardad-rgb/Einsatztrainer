@@ -250,10 +250,10 @@ window.ET = window.ET || {};
     // Nachschlagen im Dienst (Impeccable F4, F6): Suche zuerst, Patient als eine Zeile (antippen zum Ändern), Erklärung unten
     app().innerHTML = `<div class="pagehead"><h1>Medikamente & Dosisrechner</h1><p>${DRUGS.length} Medikamente nach ${esc(window.ET_DRUGS_SOURCE || 'SAA und BPR 2025')} · nie über der Höchstdosis</p></div>
     <div class="row msearch"><input class="search" id="dq" type="search" placeholder="Medikament oder Indikation" aria-label="Medikamente oder Indikation suchen, z.B. Krampf, Schmerz, Kind"></div>
-    <details class="panel pat patbar"><summary class="patsum" aria-label="Patient ändern"><span class="note" id="pTxt">Berechnet für: ${esc(patTxt(p))}</span><span class="psedit" aria-hidden="true"></span></summary>${patFields(true)}
+    <details class="panel pat patbar ${p.ageKnown || p.ageEst ? '' : 'nopat'}"><summary class="patsum" aria-label="Patient ändern"><span class="note" id="pTxt">Berechnet für: ${esc(patTxt(p))}</span><span class="psedit" aria-hidden="true"></span></summary>${patFields(true)}
       <div class="patfoot"><label class="pchk sm"><input type="checkbox" data-k="hyperkap" ${S.hyperkap ? 'checked' : ''}> Hyperkapnierisiko</label><button type="button" class="btn ghost sm" id="pReset">Zurücksetzen</button></div>
     </details>
-    <div class="row frow"><button type="button" class="btn ghost sm" id="fAll">Alle Ordner öffnen</button></div>
+    <div class="row frow"><button type="button" class="btn sm" id="fAll">Alle Ordner öffnen</button></div>
     <div id="dsearch" class="drugs"></div>
     <div class="folders" id="dfold">${areaHTML()}</div>
     ${(() => { const n = ET.SRS ? ET.SRS.queue((x) => x.deck === 'med').all.length : 0; return `<section class="panel ueben"><h2>Üben</h2><div class="row"><a class="btn sm" href="#/medikamente/karten" id="medDeck">Karteikarten Medikamente${n ? ` (${n})` : ''}</a><span class="note">Fällige und neue Karten aller Medikamente inkl. Dosis-Fragen. Ein einzelnes Medikament: im Medikament ganz unten „üben“.</span></div></section>`; })()}
@@ -293,7 +293,7 @@ window.ET = window.ET || {};
     // Eingabe geändert: alle anderen Felder angleichen, Ergebnisse neu rechnen (Fokus bleibt im Feld)
     function refresh(src) {
       const p = patient();
-      $('#pTxt').textContent = `Berechnet für: ${patTxt(p)}`;
+      $('#pTxt').textContent = `Berechnet für: ${patTxt(p)}`; const pb = $('#pTxt').closest('.patbar'); if (pb) pb.classList.toggle('nopat', !p.ageKnown && !p.ageEst);
       $$('[data-k]').forEach(el => {
         if (el === src) return; const v = S[el.dataset.k];
         if (el.type === 'checkbox') el.checked = !!v; else el.value = v == null ? '' : v;

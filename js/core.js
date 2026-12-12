@@ -77,6 +77,7 @@ window.ET = window.ET || {};
     const t = tabOf(path);
     $$('[data-tab]').forEach(a => a.classList.toggle('on', !!t && a.dataset.tab === t.id));
     document.body.classList.toggle('playing', /^\/fall\//.test(path));
+    document.body.classList.toggle('footfull', /^\/(profil|anleitung|einsatz)/.test(path));   // ausführliche Fußzeile nur hier (Impeccable Kritik 6, F24)
     document.body.classList.toggle('lookup', !!t && t.id === 'einsatz');
     document.body.classList.toggle('read', /^\/(lernen\/thema|herangehensweise|krankheitsbilder|wissen\/pruefungsfallen|anleitung)/.test(path));   // Lese-Seiten: Zeilenlänge ~75 Zeichen
     document.body.classList.toggle('wide', /^\/(fall\/|reanimation\/megacode\/|pruefung)/.test(path));   // Seiten mit Spalten-Layout behalten die volle Breite (Impeccable F16)

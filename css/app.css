@@ -1322,3 +1322,13 @@ details.kbinfo[open]>summary::after{transform:rotate(180deg)}
 /* 1.127.10 Ansagen (Impeccable Kritik 6, F25/F27): Fehlermeldung im Dosis-Dialog */
 .dose .derr{margin:0;color:var(--bad);font-weight:600;font-size:.9rem}
 .dose .derr:empty{display:none}
+
+/* 1.127.11 P3-Rest (Impeccable Kritik 6, F15–F26) */
+.grp .gk .ico{width:20px;height:20px;display:block}
+/* F19: noch kein Alter angegeben – Erwachsenen-Standard sichtbar machen */
+.patbar.nopat{background:var(--warn-soft);border-color:var(--warn)}
+/* F21: Ordner-Zählung bricht nicht um */
+.folder>summary .note{white-space:nowrap}
+/* F24: kurze Fußzeile, ausführlich auf Profil / Anleitung / Einsatz */
+body:not(.footfull) footer.site .fmore,body:not(.footfull) footer.site .saastand,body:not(.footfull) footer.site .credit{display:none}
+body:not(.footfull) footer.site{padding-top:10px;padding-bottom:10px}

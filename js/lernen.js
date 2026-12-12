@@ -117,7 +117,7 @@ window.ET = window.ET || {};
       <div class="esearch"><input class="search" id="wq" type="search" enterkeyhint="go" autocomplete="off" placeholder="Thema, Begriff, Krankheitsbild …" aria-label="Im Tab Wissen suchen: Lernseiten, Krankheitsbilder, Herangehensweise, Prüfungsfallen, eigene Begriffe" aria-controls="whits"></div>
       <div id="whits" aria-live="polite"></div>
       <div id="whub">${ET.hubRows([
-        ['#/themenfelder', '🎓', 'Themenfelder', `${L.felder.length} Bereiche: Lernseiten, Quiz, Karten · ${g.n ? Math.round(g.k / g.n * 100) : 0} % sicher`, '', 'hl'],
+        ['#/themenfelder', '🎓', 'Themenfelder', `${L.felder.length} Bereiche: Lernseiten, Quiz, Karten · ${g.n ? Math.round(g.k / g.n * 100) : 0} % sicher gelernt`, '', 'hl'],
         ['#/krankheitsbilder', '📚', 'Krankheitsbilder', ET.KB ? `${ET.KB.length} Krankheitsbilder mit Prüfungsfragen` : 'Kompendium mit Prüfungsfragen'],
         ['#/herangehensweise', '🧭', 'Herangehensweise', `Sicherheit bis Übergabe · ${herSeen}/${her.length} gelesen`],
         ['#/ekg/lex', '📈', 'EKG: Rhythmus-Lexikon', 'Alle Rhythmen mit Kriterien und Beispiel-EKG'],
@@ -171,7 +171,7 @@ window.ET = window.ET || {};
   // Link-Arten in data/themen: ['med', id] ['score', id] ['algo', id] ['fall', id] ['mega', id] ['ekg', lex|rhythm|shock|stemi] ['sz', Szenario-id]
   const LINK = {
     med: (id) => { const d = DRUGS.find(x => x.id === id); return d && ['💊 ' + d.name, '#/einsatz/' + id]; },
-    score: (id) => { const s = SCORES.find(x => x.id === id); return s && ['Σ ' + s.name, ET.scoreHref(id)]; },
+    score: (id) => { const s = SCORES.find(x => x.id === id); return s && ['Score: ' + s.name, ET.scoreHref(id)]; },
     algo: (id) => { const a = ALGOS.find(x => x.id === id); return a && ['🧭 ' + a.name, algoHref(a)]; },
     fall: (id) => { const c = CASES.find(x => x.id === id); return c && ['🚑 Fall: ' + c.title, '#/fall/' + id]; },
     mega: (id) => { const s = (ET.CPR_SCEN || []).find(x => x.id === id); return s && ['❤️ Megacode: ' + s.title, '#/reanimation/megacode/' + id]; },
