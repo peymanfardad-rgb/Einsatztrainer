@@ -1351,3 +1351,8 @@ body:not(.footfull) footer.site{padding-top:10px;padding-bottom:10px}
 .nibpw select.mt{appearance:auto;padding-right:6px}
 .nibpw select.mt option{color:#111;background:#fff}
 @keyframes fbup{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+/* 1.127.15 Transportziele gruppiert (Impeccable Kritik 7, F5) */
+.tgset .tggrp+.tggrp{margin-top:6px}
+.tgset .tgh{margin:6px 0 2px;font-size:.78rem;font-weight:700;color:var(--muted)}
+.tgset .tgv{margin-left:4px;font-size:.72rem;padding:1px 7px;white-space:nowrap}

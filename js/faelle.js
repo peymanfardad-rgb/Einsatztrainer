@@ -992,12 +992,18 @@ window.ET = window.ET || {};
   // ---------- Übergabe ----------
   // Verdachtsdiagnosen gemischt anzeigen (in den Daten steht die richtige immer an erster Stelle); Reihenfolge bleibt je Durchgang gleich
   const dxOrder = () => RUN.dxOrder || (RUN.dxOrder = ET.shuffle(CASE.dx.opts.map((_, i) => i)));
+  // Transportziele nach Fachgebiet gruppiert, „Voranmeldung“ als kleines Etikett statt am Ende jeder Zeile (Impeccable Kritik 7, F5); Werte und Bewertung unverändert
+  const TG_GROUPS = [['Herz & Gefäße', ['pci', 'aorta', 'gefaess', 'ecls']], ['Neurologie', ['stroke', 'neurochir']], ['Trauma & Verbrennung', ['trauma', 'verbrennung']], ['Frau & Kind', ['geburt', 'gyn', 'kinder']], ['Allgemein', ['na', 'hbo', 'none']]];
+  const tgGroups = () => { const seen = new Set(), grp = TG_GROUPS.map(([n, ks]) => [n, ks.filter(k => TARGETS[k])]); grp.forEach(([, ks]) => ks.forEach(k => seen.add(k)));
+    const rest = Object.keys(TARGETS).filter(k => !seen.has(k)); if (rest.length) grp[grp.length - 1][1].push(...rest);
+    return grp.filter(([, ks]) => ks.length).map(([n, ks]) => `<div class="tggrp"><p class="tgh">${esc(n)}</p>${ks.map(k => { const l = TARGETS[k], vor = /, Voranmeldung$/.test(l);
+      return `<label class="opt"><input type="radio" name="tg" value="${k}" ${RUN.tg === k ? 'checked' : ''}><span>${esc(l.replace(/, Voranmeldung$/, ''))}${vor ? ' <span class="tag tgv">Voranmeldung</span>' : ''}</span></label>`; }).join('')}</div>`).join(''); };
   function openHandover() {
     const c = CASE, d = $('#handover');
     d.innerHTML = `<form method="dialog" class="ho">
       <h2>Übergabe & Transport</h2>
       <fieldset><legend>Verdachtsdiagnose</legend>${dxOrder().map(i => `<label class="opt"><input type="radio" name="dx" value="${i}" ${RUN.dx === i ? 'checked' : ''}><span>${esc(c.dx.opts[i])}</span></label>`).join('')}</fieldset>
-      <fieldset><legend>Transportziel</legend>${Object.entries(TARGETS).map(([k, l]) => `<label class="opt"><input type="radio" name="tg" value="${k}" ${RUN.tg === k ? 'checked' : ''}><span>${esc(l)}</span></label>`).join('')}</fieldset>
+      <fieldset class="tgset"><legend>Transportziel</legend>${tgGroups()}</fieldset>
       <div class="hofoot"><p class="hoerr" id="hoErr" role="alert" hidden></p><div class="row end"><button class="btn ghost" value="cancel">Weiter versorgen</button><button class="btn primary" value="ok" id="hoOk">Fall beenden & auswerten</button></div></div>
     </form>`;
     d.showModal();
