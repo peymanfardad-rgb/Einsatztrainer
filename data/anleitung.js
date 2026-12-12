@@ -53,7 +53,7 @@ window.ET_ANLEITUNG = {
     {
       id: 'lernen', icon: '🔁', t: 'So lernst du mit der App',
       schritte: [
-        '**Fall spielen:** Alarmierung lesen, Patient untersuchen (xABCDE), Maßnahmen und Medikamente wählen, übergeben nach SINNHAFT. Auf dem Handy zeigt die Leiste oben die Vitalwerte, sobald der Monitor aus dem Bild scrollt; fehlen bei der Übergabe Verdachtsdiagnose oder Transportziel, fragt die App einmal nach.',
+        '**Fall spielen:** Alarmierung lesen, Patient untersuchen (xABCDE), Maßnahmen und Medikamente wählen, übergeben nach SINNHAFT. Auf dem Handy zeigt die Leiste oben die Vitalwerte, sobald der Monitor aus dem Bild scrollt, und die Leiste unten hat Rückgängig, den Sprung zwischen Monitor und Maßnahmen und die Übergabe („Fall neu starten“ steht unter Fall-Einstellungen); fehlen bei der Übergabe Verdachtsdiagnose oder Transportziel, fragt die App einmal nach.',
         '**Auswertung lesen:** oben „Beim nächsten Mal zuerst“ – zuerst, was dem Patienten geschadet hat, dann die bis zu drei Punkte, die am meisten gekostet haben; alle Bewertungspunkte darunter zum Aufklappen. Dazu die Musterübergabe – und danach das Fachwissen-Quiz zum Fall.',
         '**Wissenslücke:** Jeder Fehler aus Fällen, Quiz und Prüfung landet automatisch dort und kommt wieder, bis er sitzt.',
         '**Karteikarten:** Planung wie bei Anki (FSRS). Nach „Antwort zeigen“ bewertest du mit Nochmal / Schwer / Gut / Einfach – die App plant die nächste Wiederholung. Fällige Karten findest du unter Heute → „Wiederholen“.',

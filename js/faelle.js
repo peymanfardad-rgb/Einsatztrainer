@@ -730,11 +730,11 @@ window.ET = window.ET || {};
           <div class="mon-tools"><button class="mt" id="beep" aria-pressed="${SET.beep}">${SET.beep ? '🔊' : '🔈'} Ton</button><button class="mt" id="strip" hidden title="Rhythmusstreifen ausdrucken – kostet keine Zeit">🖨 Streifen drucken</button><label class="mt nibpsel" id="nibpw" hidden title="Automatische Blutdruckmessung – kostet keine Zeit">NIBP auto <select id="nibp" aria-label="Intervall der automatischen Blutdruckmessung"><option value="0">aus</option><option value="3">3 min</option><option value="5">5 min</option><option value="10">10 min</option></select></label></div>
         </section>
         <p class="monoff">Monitor: noch nichts angeschlossen.</p>
-        <section class="panel twelve-wrap" id="twelve" hidden></section>
+        <details class="panel twelve-wrap" id="twelve" hidden></details>
         <section class="panel log" id="logp"><h3>Einsatzprotokoll</h3><ol id="log"></ol></section>
       </div>
       <div class="col-r">
-        <div class="casetools"><button type="button" class="btn sm" id="undo" disabled>↶ Rückgängig</button><button type="button" class="btn ghost sm" id="restart">↺ Fall neu starten</button></div>
+        <div class="casetools"><button type="button" class="btn sm" id="undo" disabled>↶ Rückgängig</button></div>
         <div class="actsearch"><input id="actq" type="search" autocomplete="off" placeholder="Maßnahme suchen" aria-label="Maßnahme in allen Gruppen suchen, z.B. Zugang, Puls, Adrenalin"></div>
         <nav class="groups" id="groups" role="group" aria-label="Maßnahmen-Gruppen">${GROUPS.map(g => `<button type="button" class="grp ${g[0] === curGroup ? 'on' : ''}" aria-pressed="${g[0] === curGroup}" data-g="${g[0]}"><span class="gk">${g[1]}</span><span class="gl">${g[2]}</span></button>`).join('')}</nav>
         <div class="acts" id="acts"></div>
@@ -744,8 +744,10 @@ window.ET = window.ET || {};
         <label class="pchk hint"><input type="checkbox" id="scoreAsk" ${scoreAsk() ? 'checked' : ''}> Scores & Schemata selbst ausfüllen (mit „Automatisch ausfüllen“, ★ = passt zum Fall)</label>
         <label class="pchk hint"><input type="checkbox" id="flAsk" ${firstLook() ? 'checked' : ''}> Ersteindruck zu Beginn selbst einschätzen (kritisch / zeitkritisch / nicht kritisch)</label>
         <label class="pchk hint"><input type="checkbox" id="enAsk" ${energyAsk() ? 'checked' : ''}> Energie bei Kardioversion / Pacing selbst eingeben (Joule, Frequenz, mA)</label>
+        <div class="row"><button type="button" class="btn ghost sm" id="restart">Fall neu starten</button></div>
         </details>
       </div>
+      <nav class="casebar" aria-label="Fall-Steuerung"><button type="button" class="btn" id="undo2" disabled>Rückgängig</button><button type="button" class="btn" id="jump">Maßnahmen</button><button type="button" class="btn primary" id="finish2">Übergabe</button></nav>
     </div>
     <div class="fbtoast" id="fbt" aria-live="polite" hidden></div>
     <dialog id="handover" class="dlg"></dialog>
@@ -763,8 +765,11 @@ window.ET = window.ET || {};
     actQ = '';
     $('#actq').oninput = () => { actQ = $('#actq').value.trim(); $$('#groups .grp').forEach(x => grpOn(x, !actQ && x.dataset.g === curGroup)); drawActs(); };
     $('#actq').onkeydown = (e) => { if (e.key === 'Escape') { $('#actq').value = ''; $('#actq').oninput(); } };
-    $('#finish').onclick = openHandover;
-    $('#undo').onclick = undoStep;
+    $('#finish').onclick = $('#finish2').onclick = openHandover;
+    $('#undo').onclick = $('#undo2').onclick = undoStep;
+    // Handy: untere Fall-Leiste springt zwischen Monitor und Maßnahmen (Impeccable Kritik 5, F13)
+    const smooth = () => matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+    $('#jump').onclick = () => { if ($('#jump').dataset.to === 'mon') window.scrollTo({ top: 0, behavior: smooth() }); else { const pb = $('.playbar'), mv = $('#minivit'), y = $('.actsearch').getBoundingClientRect().top + scrollY - pb.offsetHeight - (mv && mv.hidden ? 44 : 0) - 8; window.scrollTo({ top: Math.max(0, y), behavior: smooth() }); } };   // Leiste wächst um die Vitalwerte, sobald der Monitor aus dem Bild ist
     $('#restart').onclick = restartCase;
     // Einsatzprotokoll-Leiste: immer sichtbar, Antippen klappt das ganze Protokoll auf / zu
     const tglLog = () => { const dr = $('#logdrop'), open = dr.hidden; dr.hidden = !open; $('#logbar').setAttribute('aria-expanded', open); $('#logbar .lgt').textContent = open ? 'Protokoll ▴' : 'Protokoll ▾'; updatePlay(); };
@@ -778,7 +783,8 @@ window.ET = window.ET || {};
     // Vitalwerte-Leiste in der Kopfleiste, sobald die Monitor-Kacheln aus dem Bild sind (Impeccable Kritik 4, F3)
     let vitIO = null;
     if ('IntersectionObserver' in window) {
-      vitIO = new IntersectionObserver(([e]) => { const mv = $('#minivit'); if (mv) mv.hidden = e.isIntersecting || needFL() || RUN.finished; }, { rootMargin: '-150px 0px 0px 0px' });
+      vitIO = new IntersectionObserver(([e]) => { const mv = $('#minivit'); if (mv) mv.hidden = e.isIntersecting || needFL() || RUN.finished;
+        const j = $('#jump'); if (j) { j.dataset.to = e.isIntersecting ? '' : 'mon'; j.textContent = e.isIntersecting ? 'Maßnahmen' : 'Monitor'; } }, { rootMargin: '-150px 0px 0px 0px' });
       vitIO.observe($('#nums'));
     }
     ET.setCleanup(() => { MON && MON.stop(); MON = null; vitIO && vitIO.disconnect(); });
@@ -947,13 +953,12 @@ window.ET = window.ET || {};
       const dr = $('#logdrop');
       if (!dr.hidden) { dr.innerHTML = r.log.map(l => `<li class="${l.kind}"><span class="m">${pad2(l.m)}′</span><span>${l.b ? `<b>${esc(l.b)}.</b> ` : ''}${esc(l.x)}</span></li>`).join('') || '<li>Noch keine Maßnahmen.</li>'; dr.scrollTop = dr.scrollHeight; }
     }
-    $$('#log [data-ekg]').forEach(b => b.onclick = () => { const t = $('#twelve'); t.scrollIntoView({ behavior: 'smooth', block: 'center' }); });
+    $$('#log [data-ekg]').forEach(b => b.onclick = () => { const t = $('#twelve'); t.open = true; t.scrollIntoView({ behavior: 'smooth', block: 'center' }); });
     // Rückmeldung auf dem Bildschirm: was die letzte Maßnahme ergeben hat
     const neu = r.log.slice(fresh); r.shown = r.log.length;
     const fb = $('#fbt');
     if (fb && neu.length) {
       fb.innerHTML = neu.map(l => `<p class="${l.kind}">${l.b ? `<b>${esc(l.b)}.</b> ` : ''}${esc(l.x)}</p>`).join('') + '<button type="button" class="fbx" aria-label="Schließen">×</button>';
-      const pb = $('.playbar'); fb.style.setProperty('--fbtop', Math.max(0, pb ? pb.getBoundingClientRect().bottom : 0) + 8 + 'px');   // Handy: oben unter der Kopfleiste, nicht über den Maßnahmen (Impeccable Kritik 4, F5)
       fb.hidden = false; fb.classList.remove('show'); void fb.offsetWidth; fb.classList.add('show');
       fb.querySelector('.fbx').onclick = () => { fb.hidden = true; };
       clearTimeout(fb._t); fb._t = setTimeout(() => { fb.hidden = true; }, neu.some(l => l.kind === 'err' || l.kind === 'warn') ? 7000 : 4000);
@@ -962,13 +967,16 @@ window.ET = window.ET || {};
     const tw = $('#twelve');
     if (tw && tw.dataset.n !== String(r.ekgs.length)) {
       tw.dataset.n = r.ekgs.length; tw.hidden = !r.ekgs.length;
-      tw.innerHTML = r.ekgs.length ? `<h3>EKG-Ausdrucke <small>${r.ekgs.length}</small></h3>` + r.ekgs.map(ekgHTML).reverse().join('') : '';
+      // Handy: eine Zeile, die Maßnahmen rücken nach oben; Desktop: offen (Impeccable Kritik 5, F14)
+      if (!tw.dataset.init) { tw.dataset.init = 1; tw.open = matchMedia('(min-width:900px)').matches; }
+      const le = r.ekgs[r.ekgs.length - 1];
+      tw.innerHTML = r.ekgs.length ? `<summary><b>EKG-Ausdrucke <small>${r.ekgs.length}</small></b><span class="scsum">neuester: ${le.k === 'strip' ? 'Rhythmusstreifen' : '12-Kanal'} · Minute ${pad2(le.t)}</span></summary>` + r.ekgs.map(ekgHTML).reverse().join('') : '';
       if (r.ekgs.length) bindZoom(tw);
     }
     const sb = $('#strip'); if (sb) sb.hidden = !r.seen.ekg;
     const nw = $('#nibpw'); if (nw) { nw.hidden = !r.meas.rr; $('#nibp').value = String(r.nibp || 0); }
     drawActs();
-    const ub = $('#undo'); if (ub) { ub.disabled = !UNDO.length; ub.title = UNDO.length ? 'Rückgängig: ' + UNDO[UNDO.length - 1].label : 'Noch nichts rückgängig zu machen'; }
+    ['#undo', '#undo2'].forEach(id => { const ub = $(id); if (ub) { ub.disabled = !UNDO.length; ub.title = UNDO.length ? 'Rückgängig: ' + UNDO[UNDO.length - 1].label : 'Noch nichts rückgängig zu machen'; } });
     saveRun();
   }
 
