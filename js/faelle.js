@@ -974,11 +974,13 @@ window.ET = window.ET || {};
     const quiet = neu.length === 1 && neu[0].kind === 'info' && matchMedia('(max-width:899px)').matches && lb;   // Handy: ein Kanal statt zwei (Impeccable Kritik 6, F10)
     if (quiet) { lb.classList.remove('lgnew'); void lb.offsetWidth; lb.classList.add('lgnew'); const ml = $('#mlive'); if (ml) ml.textContent = `${neu[0].b ? neu[0].b + '. ' : ''}${neu[0].x}`; }
     if (fb && neu.length && !quiet) {
-      fb.innerHTML = neu.map(l => `<p class="${l.kind}">${l.b ? `<b>${esc(l.b)}.</b> ` : ''}${esc(l.x)}</p>`).join('') + '<button type="button" class="fbx" aria-label="Schließen">×</button>';
+      // Kritik 8, F1: Korrekturen (Fehler / Hinweise) immer ganz zeigen – höchstens 2 Einträge, Fehler und Hinweise zuerst, der Rest steht im Protokoll
+      const rank = { err: 0, warn: 1, event: 2 }, keep = neu.map((l, i) => [l, i]).sort((a, b) => (rank[a[0].kind] ?? 3) - (rank[b[0].kind] ?? 3) || b[1] - a[1]).slice(0, 2).sort((a, b) => a[1] - b[1]).map(x => x[0]), more = neu.length - keep.length;
+      fb.innerHTML = keep.map(l => `<p class="${l.kind}">${l.b ? `<b>${esc(l.b)}.</b> ` : ''}${esc(l.x)}</p>`).join('') + (more ? `<p class="fbmore">+${more} im Protokoll</p>` : '') + '<button type="button" class="fbx" aria-label="Schließen">×</button>';
       fb.hidden = false; fb.classList.remove('show'); void fb.offsetWidth; fb.classList.add('show');
       fb.querySelector('.fbx').onclick = (e) => { e.stopPropagation(); fb.hidden = true; };
       fb.onclick = () => { fb.hidden = true; const dr = $('#logdrop'); if (dr && dr.hidden && matchMedia('(max-width:899px)').matches) $('#logbar').click(); };   // Impeccable Kritik 7, F1
-      clearTimeout(fb._t); fb._t = setTimeout(() => { fb.hidden = true; }, neu.some(l => l.kind === 'err' || l.kind === 'warn') ? 7000 : 4000);
+      clearTimeout(fb._t); fb._t = setTimeout(() => { fb.hidden = true; }, neu.some(l => l.kind === 'err' || l.kind === 'warn') ? 15000 : 4000);   // Korrekturen bleiben 15 s (oder bis zur nächsten Maßnahme / Antippen)
     }
     // EKG-Ausdrucke: jeder Ausdruck einzeln, neuester oben offen, ältere zugeklappt (neu gezeichnet nur, wenn sich die Anzahl ändert)
     const tw = $('#twelve');
@@ -1030,6 +1032,18 @@ window.ET = window.ET || {};
     };
   }
 
+  // Kritik 8, F13: fehlt ein Medikament, nennt die Auswertung die SAA-Dosis für diesen Patienten (aus dem Dosisrechner, mit Volumen)
+  const HAS_DOSE = /\d\s*(mg|g|µg|mcg|ml|I\.E\.|IE|l\/min|mmol)\b/;
+  function doseHint(c, s) {
+    const ids = [...(s.any || []), ...(s.all || [])].filter(i => DOSIS.ACT_DOSE[i] && DOSIS.ACT_DOSE[i].d !== 'vel'), seen = new Set(), out = [];   // VEL: Ziel steht schon im Text (permissive Hypotonie, 500-ml-Schritte)
+    for (const id of s.all ? ids : ids.slice(0, 1)) {
+      const m = DOSIS.ACT_DOSE[id], sid = (typeof m.s === 'function' ? m.s(c) : m.s)[0]; if (seen.has(m.d + sid)) continue; seen.add(m.d + sid);
+      const res = DOSIS.doseFor(m.d, sid, DOSIS.casePatient(c)); if (!res || res.stop || res.info || res.lo == null) continue;
+      const v = (res.vols || [])[0]; const kl = v && ((/\(([^()]*\d[^()]*\/\s*ml)\)\s*$/.exec(v.l) || [])[1] || v.l);
+      out.push(`${m.lk.replace(/\s*\(.*\)$/, '')} ${DOSIS.fmtDose(res)}${v ? ` = ${DOSIS.fmtVol(v)} (${kl})` : ''}`);
+    }
+    return out.length ? ` SAA-Dosis für diesen Patienten: ${out.join('; ')}${ids.length > 1 && !s.all ? ' (eine der Möglichkeiten)' : ''}.` : '';
+  }
   function evaluate() {
     const c = CASE, r = RUN, items = [];
     const first = (ids) => Math.min(...ids.filter(isDone).map(i => r.done[i]));
@@ -1043,6 +1057,7 @@ window.ET = window.ET || {};
       if (s.keep) { ok = Math.min(...r.hist.map(h => h[s.keep.k])) >= s.keep.min; }
       let pts = ok ? s.pts : 0, why = s.why || '';
       if (ok && s.by != null && time > s.by) { pts = Math.ceil(s.pts / 2); why = `Erst in Minute ${time} (Ziel: bis Minute ${s.by}). ` + why; }
+      if (!ok && !s.none && !HAS_DOSE.test(why)) why = (why + doseHint(c, s)).trim();
       items.push({ label: s.l, pts, max: s.pts, why });
     }
     // Pflichtpunkte für alle Fälle (Fahrplan 25 Teil 4) – nur, wenn der Fall den Punkt nicht schon selbst bewertet

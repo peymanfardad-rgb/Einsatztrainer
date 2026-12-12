@@ -139,7 +139,7 @@ window.ET_CASES = [
       { l: 'Blutzucker gemessen', any: ['bz'], pts: 3, by: 6, why: 'Bei jeder Bewusstseinsstörung sofort BZ messen.' },
       { l: 'Bewusstsein beurteilt (GCS)', any: ['gcs'], pts: 1, why: '' },
       { l: 'Venöser Zugang', any: ['iv'], pts: 1, why: '' },
-      { l: 'Glukose i.v. gegeben', any: ['glukose'], pts: 3, by: 12, why: 'Bei Bewusstseinsstörung Glukose i.v. titrieren, bis die Patientin wach ist.' },
+      { l: 'Glukose i.v. gegeben', any: ['glukose'], pts: 3, by: 12, why: 'Bei Bewusstseinsstörung Glukose 10 % i.v. 8–10 g (80–100 ml) in die laufende VEL, titrieren, bis die Patientin wach ist; BZ-Kontrolle nach ca. 5 min.' },
       { l: 'BZ-Kontrolle nach Gabe', after: ['bz', 'glukose'], pts: 2, why: 'BPR: BZ-Kontrolle nach ca. 5 min, Ziel > 90 mg/dl (5 mmol/l); sonst Repetition bzw. weitere Versorgung.' },
       { l: 'SAMPLER (Fremdanamnese)', any: ['sampler'], pts: 2, why: 'Sulfonylharnstoff (Glibenclamid) = Gefahr einer langen, wiederkehrenden Hypoglykämie.' },
       { l: 'Ausschluss Schlaganfall (BE-FAST)', any: ['befast', 'neuro'], pts: 1, why: 'Hypoglykämie kann wie ein Schlaganfall aussehen und umgekehrt.' },
