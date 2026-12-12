@@ -122,7 +122,8 @@ window.ET = window.ET || {};
       <div id="whub">${ET.hubGroup('Lernen & verstehen', [
         ['#/themenfelder', '🎓', 'Themenfelder', `${L.felder.length} Bereiche: Lernseiten, Quiz, Karten · ${g.n ? Math.round(g.k / g.n * 100) : 0} % sicher gelernt`, '', 'hl'],
         ['#/krankheitsbilder', '📚', 'Krankheitsbilder', ET.KB ? `${ET.KB.length} Krankheitsbilder mit Prüfungsfragen` : 'Kompendium mit Prüfungsfragen'],
-        ['#/herangehensweise', '🧭', 'Herangehensweise', `Sicherheit bis Übergabe · ${herSeen}/${her.length} gelesen`]
+        ['#/herangehensweise', '🧭', 'Herangehensweise', `Sicherheit bis Übergabe · ${herSeen}/${her.length} gelesen`],
+        ['#/karten', '🃏', 'Karteikarten', 'Alle Karten der App in einem Plan, fällige zuerst', 'srs']
       ])}${ET.hubGroup('Nachschlagen', [
         ['#/ekg/lex', '📈', 'EKG: Rhythmus-Lexikon', 'Alle Rhythmen mit Kriterien und Beispiel-EKG'],
         ['#/wissen/pruefungsfallen', '📝', 'Prüfungsfallen & Kollisionsregeln', 'Die häufigsten Verwechslungen im Examen'],
@@ -158,7 +159,7 @@ window.ET = window.ET || {};
     const g = mastery('alle');
     app().innerHTML = `<div class="pagehead"><h1>Themenfelder</h1><p>${L.felder.length} Bereiche der Prüfung · ${g.q} Fragen · Quiz, Lernseiten und Karteikarten.</p></div>
       <div class="tffold tfpage"><div class="tfin">
-        <div class="row tfall"><a class="btn primary" href="#/lernen/quiz/alle/10">Quiz: 10 gemischt</a><a class="btn" href="#/lernen/quiz/alle/30">Quiz: 30 gemischt</a><a class="btn" href="#/lernen/karten/alle">Karten gemischt</a></div>
+        <div class="row tfall"><a class="btn primary" href="#/lernen/quiz/alle/10">Quiz: 10 gemischt</a><a class="btn" href="#/lernen/quiz/alle/30">Quiz: 30 gemischt</a><a class="btn" href="#/lernen/karten/alle">Karteikarten: alle Themenfelder</a></div>
       <div class="tfl">${L.felder.map(f => { const m = mastery(f.id); return `<details class="panel tf"><summary><span class="tfn">${f.n}</span><b>${esc(f.name)}</b>${meter(m)}</summary>
         <div class="row"><a class="btn sm" href="#/lernen/quiz/${f.id}/10">Quiz (10)</a><a class="btn sm" href="#/lernen/quiz/${f.id}/20">Quiz (20)</a><a class="btn sm" href="#/lernen/karten/${f.id}">Karteikarten</a><span class="note">${m.q} Fragen · ${m.c} Karten · ${f.subs.filter(([id]) => THEMEN[id]).length}/${f.subs.length} Lernseiten ausgearbeitet</span></div>
         <ul class="subl">${f.subs.map(([id, name]) => { const s = mastery(id); return `<li><span class="sn">${esc(name)}<span class="why">${THEMEN[id] ? 'ausgearbeitet · ' : ''}${seen(id) ? 'gelesen ✓ · ' : ''}${s.q} Fragen · ${s.c} Karten</span></span>${meter(s)}<span class="sb"><a class="btn sm${THEMEN[id] ? '' : ' ghost'}" href="#/lernen/thema/${id}">Lernseite</a>${s.q ? `<a class="btn sm" href="#/lernen/quiz/${id}/10">Quiz</a>` : ''}${s.c ? `<a class="btn ghost sm" href="#/lernen/karten/${id}">Karten</a>` : ''}</span></li>`; }).join('')}</ul></details>`; }).join('')}</div>

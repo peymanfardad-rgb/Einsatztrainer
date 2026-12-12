@@ -50,12 +50,11 @@ window.ET = window.ET || {};
       ${ET.hubRows([
         // hervorgehoben wird, wo Arbeit fällig ist (Impeccable Kritik 4, F36); Gesamtzahl der Karten steht im Profil
         ['#/luecken', '🧩', 'Wissenslücke', gn ? `${gd} fällig · ${gn} Fehler gespeichert` : 'Noch keine Fehler – Falsches landet automatisch hier', 'gap', gd ? 'hl' : ''],
-        ['#/karten/lernen', '🃏', n ? `Karten lernen (${n})` : 'Karten lernen', `${s.due} fällig · ${s.fresh} neu heute`, 'srs', !gd && n ? 'hl' : '']
+        ['#/karten/lernen', '🃏', n ? `Karteikarten lernen (${n})` : 'Karteikarten lernen', `${s.due} fällig · ${s.fresh} neu heute`, 'srs', !gd && n ? 'hl' : '']
       ])}
       <details class="decks"><summary>Alle Decks (${decks.length})</summary>
-        <ul class="checks srsdecks">${decks.map(([k, ic, name]) => { const f = (x) => x.deck === k, d = S.summary(f), q = S.queue(f).all.length;
-          return `<li class="${q ? 'part' : 'ok'}"><span class="ic" aria-hidden="true">${ET.ico(ic)}</span><span><a href="#/karten/lernen/${k}">${esc(name)}</a><span class="why">${d.due} fällig · ${d.fresh} neu · ${d.learned}/${d.total} gelernt</span></span><span class="pts">${q || '✓'}</span></li>`; }).join('')}</ul>
-        <p class="note"><a href="#/karten">Karten-Übersicht und schwierige Karten →</a></p></details></section>`;
+        ${ET.deckRows(decks.map(([k, ic, name]) => [k, ic, name]), false)}
+        <p class="note"><a href="#/karten">Alle Karteikarten und schwierige Karten →</a></p></details></section>`;
   }
   // ======================= Tab „Heute“ (Startseite, Schritt 29) =======================
   // Reihenfolge: Schnellaktionen · Heute empfohlen (max. 3) · Wiederholen. Level/XP, Sicherung (Warnpunkt) und Installieren: Profil-Chip oben.

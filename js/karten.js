@@ -31,6 +31,9 @@ window.ET = window.ET || {};
 
   const DECK_NAMES = [['luecke', '🧩', 'Wissenslücke', 'Karten aus deinen Fehlern'], ['med', '💊', 'Medikamente'], ['score', '🧮', 'Scores & Schemata'], ['leit', '🩺', 'Leitsymptome'], ['kb', '📚', 'Krankheitsbilder'], ['kv', '🔎', 'Klinische Bilder', 'Vignette → Verdachtsdiagnose'], ['rea', '💓', 'Reanimation'], ['lernen', '🎓', 'Themenfelder', 'Fragen, EKG, Behandlungspfade aus Fällen']];
   const deckFilter = (key) => key ? (x) => x.deck === key : null;
+  // Kritik 8, F2/F3/F5: Bereiche als ganze Zeilen (Linien-Icon, ≥ 44 px), leerer Bereich = „leer“ statt ✓
+  const deckRows = (decks, mark = false) => `<div class="srsdecks">${ET.hubRows(decks.map(([k, ic, name, sub]) => { const s = S.summary(deckFilter(k)), n = S.queue(deckFilter(k)).all.length;
+    return ['#/karten/lernen/' + k, ic, n ? `${name} (${n})` : name, s.total ? `${sub ? sub + ' · ' : ''}${s.due} fällig · ${s.fresh} neu · ${s.learned}/${s.total} gelernt` : `${sub ? sub + ' · ' : ''}leer – noch keine Karten`, '', mark && n ? 'hl' : '']; }))}</div>`;
   // Karte nachschlagen: Katalog oder Wissenslücke (Inhalt in P.gaps, js/luecken.js)
   const cardOf = (id) => CARD.get(id) || (/^gap:/.test(id) && ET.gapView ? ET.gapView(id) : null);
   // kurzer Text einer Karte für Listen („Schwierige Karten“)
@@ -119,16 +122,15 @@ window.ET = window.ET || {};
 
   // ---------- Seite „Karten wiederholen“ ----------
   route(/^\/karten$/, () => {
-    app().innerHTML = `<div class="pagehead"><h1>Karten wiederholen</h1><p>Alle Karteikarten der App in einem Plan (FSRS): fällige Karten zuerst, dann neue bis zum Tageslimit. Nach „Antwort zeigen“ bewertest du dich selbst – darunter steht, wann die Karte wiederkommt.</p></div>
+    app().innerHTML = `<div class="pagehead"><h1>Karteikarten</h1><p>Alle Karteikarten der App in einem gemeinsamen Plan: Die App plant, wann jede Karte wiederkommt – fällige zuerst, dann bis zu ${S.cfg().newPerDay} neue pro Tag. Nach „Antwort zeigen“ sagst du selbst, wie gut du es wusstest.</p></div>
       ${srsPanel(null, '#/karten/lernen')}
-      <section class="panel"><h3>Nach Bereich</h3><ul class="checks srsdecks">${DECK_NAMES.map(([k, ic, name, sub]) => { const s = S.summary(deckFilter(k)), n = S.queue(deckFilter(k)).all.length;
-        return `<li class="${n ? 'part' : 'ok'}"><span class="ic" aria-hidden="true">${ic}</span><span><a href="#/karten/lernen/${k}">${esc(name)}</a><span class="why">${sub ? esc(sub) + ' · ' : ''}${s.due} fällig · ${s.fresh} neu · ${s.learned}/${s.total} gelernt</span></span><span class="pts">${n || '✓'}</span></li>`; }).join('')}</ul></section>
-      <p class="note">Neue Karten pro Tag: ${S.cfg().newPerDay} · Merkquote: ${Math.round(S.cfg().retention * 100)} % – einstellbar im <a href="#/profil/einstellungen">Profil → Einstellungen</a>. „Ein Medikament üben“ und das Quiz bleiben freies Üben und ändern keine Termine.</p>`;
+      <section class="panel"><h2 class="sh">Nach Bereich</h2>${deckRows(DECK_NAMES)}</section>
+      <p class="note">Wie viele neue Karten pro Tag dazukommen, stellst du im <a href="#/profil/einstellungen">Profil → Einstellungen</a>. „Ein Medikament üben“ und das Quiz bleiben freies Üben und ändern keine Termine.</p>`;
   });
   route(/^\/karten\/lernen(?:\/(\w+))?$/, (key) => {
     const dn = DECK_NAMES.find(d => d[0] === key);
-    study({ filter: deckFilter(dn ? key : null), title: dn ? 'Karten: ' + dn[2] : 'Karten wiederholen', backHref: '#/karten', backLabel: 'Karten wiederholen' });
+    study({ filter: deckFilter(dn ? key : null), title: dn ? 'Karteikarten: ' + dn[2] : 'Karteikarten', backHref: '#/karten', backLabel: 'Karteikarten' });
   });
 
-  Object.assign(ET, { CARD, cardOf, cardLabel, study, srsPanel, updateSrsBadge, DECK_NAMES });
+  Object.assign(ET, { CARD, cardOf, cardLabel, study, srsPanel, updateSrsBadge, DECK_NAMES, deckRows });
 })(window.ET);

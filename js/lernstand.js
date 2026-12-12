@@ -59,10 +59,10 @@ window.ET = window.ET || {};
           <h3 class="sr-only">Einstellungen</h3>${ET.updateRowHTML ? ET.updateRowHTML() : ''}
           <label class="field">Darstellung <select id="theme"><option value="auto">Wie das Gerät</option><option value="light">Hell</option><option value="dark">Dunkel</option></select></label>
           <label class="field"><input type="checkbox" id="beepSet" ${SET.beep ? 'checked' : ''}> Monitor-Ton standardmäßig an</label>
-          <h4>Karteikarten (FSRS)</h4>
+          <h4>Karteikarten</h4>
           <label class="field">Neue Karten pro Tag <input type="number" id="srsNew" min="0" max="200" step="1" inputmode="numeric" value="${ET.SRS.cfg().newPerDay}"></label>
           <label class="field">Gewünschte Merkquote <select id="srsRet">${[70, 75, 80, 85, 88, 90, 92, 94, 95, 97].map(p => `<option value="${p}" ${Math.round(ET.SRS.cfg().retention * 100) === p ? 'selected' : ''}>${p} %</option>`).join('')}</select></label>
-          <p class="note">Höhere Merkquote = mehr Wiederholungen pro Tag. Gilt ab der nächsten Bewertung. Planung: ${esc(ET.SRS.version)}.</p>
+          <p class="note">Merkquote = wie viel Prozent der Karten du beim Wiederholen noch wissen sollst. Höher = Karten kommen früher wieder, also mehr Wiederholungen pro Tag. Gilt ab der nächsten Bewertung. Planung: ${esc(ET.SRS.version)}.</p>
           <div class="row"><button class="btn" id="srsCsv">Review-Log als CSV exportieren</button><span class="note" id="srsLogN"></span></div>
           <div class="row" id="oldbk" hidden><button class="btn" id="oldbkDl">Stand vor der Umstellung herunterladen</button><span class="note" id="oldbkN"></span></div>
           <h4>Zurücksetzen</h4>
