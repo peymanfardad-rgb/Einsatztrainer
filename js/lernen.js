@@ -76,9 +76,9 @@ window.ET = window.ET || {};
   route(/^\/training$/, () => {
     const done = CASES.filter(c => P.best[c.id] != null).length, cpr = ET.CPR_SCEN || [], cprDone = cpr.filter(x => (P.cpr || {})[x.id] != null).length;
     const skOk = ET.SKILLS ? ET.SKILLS.filter(s => ((P.skills || {})[s.id] || {}).ok).length : 0;
-    app().innerHTML = `<div class="pagehead"><h1>Training</h1><p>Selbst handeln: Einsätze simulieren, Prüfung üben, gezielt drillen.</p></div>
+    app().innerHTML = `<div class="pagehead"><h1>Training</h1><p>Selbst handeln: Fälle spielen, Prüfung üben, gezielt drillen.</p></div>
       ${ET.hubGroup('Simulation & Prüfung', [
-        ['#/faelle', '🚑', 'Fälle', `${done}/${CASES.length} gespielt · Einsätze mit Live-Monitor`, '', 'hl'],
+        ['#/faelle', '🚑', 'Fälle', `${done}/${CASES.length} gespielt · mit Live-Monitor`, '', 'hl'],
         ['#/pruefung', '📝', 'Prüfungssimulation', 'Fall, 30 Fragen und Megacode – wie im Examen'],
         ['#/reanimation/megacode', '⚡', 'Megacode', `${cprDone}/${cpr.length} Szenarien gespielt · ALS und PLS`]
       ])}
@@ -113,7 +113,7 @@ window.ET = window.ET || {};
   }
   route(/^\/wissen$/, () => {
     const her = ET.HERAN ? ET.HERAN.topics : [], herSeen = her.filter(t => (P.heranSeen || {})[t.id]).length, g = mastery('alle');
-    app().innerHTML = `<div class="pagehead"><h1>Wissen</h1><p>Nachlesen und verstehen. Medikamente, Scores und Algorithmen stehen im Tab <a href="#/einsatz-ordner">Einsatz</a>.</p></div>
+    app().innerHTML = `<div class="pagehead"><h1>Wissen</h1><p>Nachlesen und verstehen.</p></div>
       <div class="esearch"><input class="search" id="wq" type="search" enterkeyhint="go" autocomplete="off" placeholder="Thema, Begriff, Krankheitsbild …" aria-label="Im Tab Wissen suchen: Lernseiten, Krankheitsbilder, Herangehensweise, Prüfungsfallen, eigene Begriffe" aria-controls="whits"></div>
       <div id="whits" aria-live="polite"></div>
       <div id="whub">${ET.hubRows([

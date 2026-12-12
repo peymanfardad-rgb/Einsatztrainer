@@ -39,7 +39,7 @@ window.ET = window.ET || {};
     const recs = [...(gd ? [{ i: '🧩', t: `${gd} Fehler aus der Wissenslücke`, d: 'Wiederholen, solange sie frisch sind.', h: '#/luecken/lernen' }] : []),
       ...recommendations().filter(r => r.h !== '#/karten/lernen')].slice(0, first ? 1 : 3);
     return `<section class="panel today"><h2>${first ? 'Als Nächstes' : 'Heute empfohlen'}</h2>
-      ${runs + cpr + ans ? `<p class="note">Heute erledigt: ${runs} ${runs === 1 ? 'Einsatz' : 'Einsätze'} · ${cpr} Megacode · ${ans} Fragen / Karten</p>` : ''}
+      ${runs + cpr + ans ? `<p class="note">Heute erledigt: ${runs} ${runs === 1 ? 'Fall' : 'Fälle'} · ${cpr} Megacode · ${ans} Fragen / Karten</p>` : ''}
       ${recs.length ? `<div class="recs">${recs.map(r => `<a class="rec" href="${r.h}"><span class="ri" aria-hidden="true">${ET.ico(r.i)}</span><span><b>${esc(r.t)}</b><span class="why">${esc(r.d)}</span></span></a>`).join('')}</div>` : '<p class="note">Für heute ist alles erledigt.</p>'}</section>`;
   }
   // „Wiederholen“: Wissenslücke zuerst, dann fällige Karten, dann alle Decks als kompakte Liste
@@ -73,9 +73,9 @@ window.ET = window.ET || {};
     const lastBtn = lastCase ? `<a class="btn ${retry ? 'primary ' : ''}big" href="#/fall/${lastCase.id}" id="lastCase" title="Den zuletzt gespielten Fall noch einmal spielen">↺ ${retry ? 'Nochmal' : 'Letzter Fall'}: ${esc(lastCase.title)}${retry ? ` <small>(${lastRun.pct} %)</small>` : ''}</a>` : '';
     app().innerHTML = `<div class="pagehead"><h1>Heute</h1></div>
     ${welcome ? `<section class="panel welcome" id="welcome"><h2>Willkommen im EinsatzTrainer</h2>
-      <p>Du übst echte Einsätze nach SAA/BPR 2025: Alarmierung lesen, einschätzen, handeln, übergeben. Ein Fall dauert 5–10 Minuten, danach siehst du deine Bewertung.</p>
+      <p>Du übst Fälle wie echte Einsätze nach SAA/BPR 2025: Alarmierung lesen, einschätzen, handeln, übergeben. Ein Fall dauert 5–10 Minuten, danach siehst du deine Bewertung.</p>
       <div class="row"><a class="btn primary" href="#/fall/${firstCase.id}" id="welcomeGo">▶ Ersten Fall spielen</a><button type="button" class="btn ghost sm" id="welcomeOk">Später</button></div>
-      <p class="note">Fehler landen automatisch in der Wissenslücke. Nachschlagen im Dienst: Tab Einsatz. Alles im Überblick: <a href="#/anleitung">So funktioniert's</a></p></section>` : ''}
+      <p class="note">Fehler landen automatisch in der Wissenslücke. Alles im Überblick: <a href="#/anleitung">So funktioniert's</a></p></section>` : ''}
     ${welcome ? '' : `<div class="row qact">${resume}${retry ? lastBtn : ''}<a class="btn ${sv || retry ? '' : 'primary '}big" href="#/fall/zufall" id="heroDice" title="Zufälliger Fall ohne Titel und Diagnose – wie eine echte Alarmierung">🎲 Zufallsfall</a>${!sv && lastCase && !retry ? lastBtn : ''}</div>`}
     ${P.fsrsNotice ? `<section class="panel backupbar" id="fsrsNote"><span>🃏 <b>Karteikarten neu: Planung wie bei Anki (FSRS).</b> Nach „Antwort zeigen“ bewertest du mit Nochmal / Schwer / Gut / Einfach. Der alte Kartenstand wurde gesichert (Profil → Einstellungen), die Karten beginnen neu – dein Level bleibt.</span>
       <span class="row"><a class="btn primary sm" href="#/karten">Karten ansehen</a><button class="btn ghost sm" id="fsrsOk">OK</button></span></section>` : ''}

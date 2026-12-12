@@ -153,7 +153,7 @@ window.ET = window.ET || {};
       <h4>EKG</h4>${list(ekg, 'Kein EKG abgeleitet.')}
       ${ev.length ? `<h4>Ereignisse</h4>${list(ev, '')}` : ''}
       <h4>Maßnahmen</h4>${list(hand, 'Keine Maßnahmen durchgeführt.')}
-      <p class="note">Nur was du in diesem Einsatz erhoben hast – „nicht erhoben“ = nicht gemessen bzw. nicht gefragt. Rot = außerhalb des Normbereichs. Aufklappen hat keinen Einfluss auf den Selbstcheck.</p></details>`;
+      <p class="note">Nur was du in diesem Durchgang erhoben hast – „nicht erhoben“ = nicht gemessen bzw. nicht gefragt. Rot = außerhalb des Normbereichs. Aufklappen hat keinen Einfluss auf den Selbstcheck.</p></details>`;
   }
   ET.ueProtokoll = protokollHTML;
 
@@ -184,7 +184,7 @@ window.ET = window.ET || {};
       const m = model(c, r), box = $('#ueans');
       btn.hidden = true; box.hidden = false;
       box.innerHTML = `<div class="answer">${modelHTML(m)}</div>
-        <p class="note">„Handlung“ zeigt, was du in diesem Einsatz getan hast – ob das richtig war, steht in der Bewertung.</p>
+        <p class="note">„Handlung“ zeigt, was du in diesem Durchgang getan hast – ob das richtig war, steht in der Bewertung.</p>
         <p class="note"><b>Selbstcheck:</b> Welche Punkte hattest du in deiner Übergabe (sinngemäß)?</p>
         <div class="fqpts">${m.map((x, n) => `<label class="fqp"><input type="checkbox" data-n="${n}"><span><b>${x.L}</b> ${esc(x.n)}</span></label>`).join('')}</div>
         <div class="row"><button type="button" class="btn primary" id="uesave">Selbstcheck speichern</button><span class="note" id="uepct"></span></div>

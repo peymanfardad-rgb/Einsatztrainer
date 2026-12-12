@@ -17,7 +17,7 @@ window.ET = window.ET || {};
   function xpParts() {
     const best = vals(P.best);
     return [
-      ['🚑', 'Fälle gespielt', (P.runs || []).reduce((s, r) => s + Math.min(10, Math.round((r.pct || 0) / 10)), 0), 'bis 10 XP je Einsatz (nach Ergebnis)'],
+      ['🚑', 'Fälle gespielt', (P.runs || []).reduce((s, r) => s + Math.min(10, Math.round((r.pct || 0) / 10)), 0), 'bis 10 XP je Fall (nach Ergebnis)'],
       ['🏆', 'Fälle gemeistert (≥ 85 %)', best.filter(b => b >= 85).length * 15, '15 XP je Fall mit Bestwert ≥ 85 %'],
       ['💓', 'Megacode', (P.cprRuns || []).reduce((s, r) => s + 5 + Math.round((r.pct || 0) / 10), 0), '5–15 XP je Durchgang'],
       ['🎓', 'Quiz richtig beantwortet', vals(P.lern).reduce((s, q) => s + (q.r || 0) * 2, 0), '2 XP je richtige Antwort'],
@@ -74,9 +74,9 @@ window.ET = window.ET || {};
   const playedCases = () => new Set((P.runs || []).map(r => r.id)).size;
   const quizRight = () => vals(P.lern).reduce((s, q) => s + (q.r || 0), 0);
   const BADGES = [
-    ['einsatz1', '🚑', 'Erster Einsatz', 'Den ersten Fall gespielt', () => (P.runs || []).length >= 1],
+    ['einsatz1', '🚑', 'Erster Fall', 'Den ersten Fall gespielt', () => (P.runs || []).length >= 1],
     ['einsatz10', '🚨', 'Routinier', '10 verschiedene Fälle gespielt', () => playedCases() >= 10],
-    ['einsatzAlle', '🗺️', 'Alle Einsätze', `Alle ${CASES.length} Fälle gespielt`, () => playedCases() >= CASES.length],
+    ['einsatzAlle', '🗺️', 'Alle Fälle', `Alle ${CASES.length} Fälle gespielt`, () => playedCases() >= CASES.length],
     ['meister5', '🏆', 'Meister', '5 Fälle mit Bestwert ≥ 85 %', () => vals(P.best).filter(b => b >= 85).length >= 5],
     ['meister20', '👑', 'Großmeister', '20 Fälle mit Bestwert ≥ 85 %', () => vals(P.best).filter(b => b >= 85).length >= 20],
     ['fehlerfrei', '✨', 'Fehlerfrei', 'Einen Fall ohne Fehler mit ≥ 85 % abgeschlossen', () => (P.runs || []).some(r => !r.err && r.pct >= 85)],

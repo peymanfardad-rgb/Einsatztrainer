@@ -40,7 +40,7 @@ window.ET = window.ET || {};
       .filter(f => f.list.length);
     const open = openSet();
     const played = CASES.filter(c => P.best[c.id] != null).length;
-    app().innerHTML = `<div class="pagehead"><h1>Fälle</h1><p>Einsätze mit Live-Monitor: Jede Maßnahme kostet Zeit, der Patient reagiert. Ordner nach Fachgebiet, leicht → schwer.</p></div>
+    app().innerHTML = `<div class="pagehead"><h1>Fälle</h1><p>Mit Live-Monitor: Jede Maßnahme kostet Zeit, der Patient reagiert. Ordner nach Fachgebiet, leicht → schwer.</p></div>
     <div class="row"><a class="btn primary" href="#/fall/zufall" id="dice" title="Zufälliger Fall ohne Titel und Diagnose – wie eine echte Alarmierung">🎲 Zufallsfall</a></div>
     <div class="row"><input class="search" id="fq" type="search" placeholder="Fall suchen, z.B. Sepsis" aria-label="Fälle durchsuchen"></div>
     <p class="note">${CASES.length} Fälle in ${groups.length} Ordnern · ${played} gespielt</p>
@@ -989,13 +989,13 @@ window.ET = window.ET || {};
       <h2>Übergabe & Transport</h2>
       <fieldset><legend>Verdachtsdiagnose</legend>${dxOrder().map(i => `<label class="opt"><input type="radio" name="dx" value="${i}" ${RUN.dx === i ? 'checked' : ''}><span>${esc(c.dx.opts[i])}</span></label>`).join('')}</fieldset>
       <fieldset><legend>Transportziel</legend>${Object.entries(TARGETS).map(([k, l]) => `<label class="opt"><input type="radio" name="tg" value="${k}" ${RUN.tg === k ? 'checked' : ''}><span>${esc(l)}</span></label>`).join('')}</fieldset>
-      <div class="hofoot"><p class="hoerr" id="hoErr" role="alert" hidden></p><div class="row end"><button class="btn ghost" value="cancel">Weiter versorgen</button><button class="btn primary" value="ok" id="hoOk">Einsatz beenden & auswerten</button></div></div>
+      <div class="hofoot"><p class="hoerr" id="hoErr" role="alert" hidden></p><div class="row end"><button class="btn ghost" value="cancel">Weiter versorgen</button><button class="btn primary" value="ok" id="hoOk">Fall beenden & auswerten</button></div></div>
     </form>`;
     d.showModal();
     // Verdachtsdiagnose / Transportziel fehlen: einmal nachfragen, dann „Trotzdem beenden“ (Impeccable Kritik 4, F6)
     let force = false;
     const fm = d.querySelector('form'), lack = () => [fm.dx.value === '' && 'Verdachtsdiagnose', !fm.tg.value && 'Transportziel'].filter(Boolean);
-    fm.onchange = () => { if (force && !lack().length) { force = false; $('#hoErr').hidden = true; $('#hoOk').textContent = 'Einsatz beenden & auswerten'; } };
+    fm.onchange = () => { if (force && !lack().length) { force = false; $('#hoErr').hidden = true; $('#hoOk').textContent = 'Fall beenden & auswerten'; } };
     $('#hoOk').onclick = (e) => {
       e.preventDefault();
       const l = lack();
@@ -1087,7 +1087,7 @@ window.ET = window.ET || {};
           <div class="meter"><i class="${pct >= 85 ? 'good' : pct >= 65 ? 'warn' : 'bad'}" style="width:${pct}%"></i></div>
           <div class="verdict">${pct} % · ${verdict}${newBest ? ' <span class="tag good">Neuer Bestwert</span>' : firstTry ? ' <span class="tag">Erster Versuch</span>' : ''}</div>
           ${gm.length ? `<p class="gline">${gm.map(esc).join(' · ')}</p>` : ''}
-          <p class="note">Einsatzdauer ${r.t} min · ${Object.keys(r.done).length} ${Object.keys(r.done).length === 1 ? 'Maßnahme' : 'Maßnahmen'}${errN ? ` · ${errN} Fehler (je −2 Punkte)` : ''}${meds.length ? ` · Medikamente: ${esc(meds.join(', '))}` : ''}</p>
+          <p class="note">Falldauer ${r.t} min · ${Object.keys(r.done).length} ${Object.keys(r.done).length === 1 ? 'Maßnahme' : 'Maßnahmen'}${errN ? ` · ${errN} Fehler (je −2 Punkte)` : ''}${meds.length ? ` · Medikamente: ${esc(meds.join(', '))}` : ''}</p>
           <div class="row"><button class="btn${quizFirst ? '' : ' primary'}" id="again">Nochmal spielen</button><a class="btn" href="#/fall/${next.id}">Nächster Fall</a><a class="btn" href="#/fall/zufall" id="dice2">🎲 Zufallsfall</a></div>
           ${ET.fqHas && ET.fqHas(c.id) ? `<div class="row"><a class="btn${quizFirst ? ' primary' : ''}" href="#/fallquiz/${c.id}" id="fqgo">Fachwissen-Quiz zu diesem Fall</a>${ET.fqBest(c.id) != null ? `<span class="note">Bestwert ${ET.fqBest(c.id)} %</span>` : ''}</div>` : ''}
           ${ET.skillsUsed ? ET.skillsUsed(r.own).map(s => `<div class="row"><a class="btn sm" href="#/skills/${s.id}">Skill üben: ${esc(s.name)}</a><span class="note">${ET.skRecTxt(s)}</span></div>`).join('') : ''}</section>

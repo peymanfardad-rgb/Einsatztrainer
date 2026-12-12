@@ -5,7 +5,7 @@
  * Aufbau: abschnitte[] mit t (Überschrift), icon, p[] (Absätze), optional tabs[] (Rundgang), schritte[] (nummeriert),
  * links[] ([href, Text]), install: true (Installationshilfe für das aktuelle Gerät einfügen). **fett** ist erlaubt. */
 window.ET_ANLEITUNG = {
-  intro: 'Der EinsatzTrainer ist dein Übungs-Rettungswagen: echte Einsätze spielen, Wissen nachlesen und im Dienst schnell nachschlagen – alles nach SAA/BPR 2025 und komplett offline. Hier siehst du in drei Minuten, wie alles zusammenhängt.',
+  intro: 'Der EinsatzTrainer ist dein Übungs-Rettungswagen: Fälle wie echte Einsätze spielen, Wissen nachlesen und im Dienst schnell nachschlagen – alles nach SAA/BPR 2025 und komplett offline. Hier siehst du in drei Minuten, wie alles zusammenhängt.',
   abschnitte: [
     {
       id: 'start', icon: '📲', t: 'Installieren, offline, Updates',
@@ -24,7 +24,7 @@ window.ET_ANLEITUNG = {
       tabs: [
         { name: 'Heute', href: '#/', icon: '☀️', text: 'Dein Startpunkt: Fall fortsetzen, 🎲 Zufallsfall (ohne Titel – wie eine echte Alarmierung) – nach einem schwachen Fall zuerst „Nochmal“ –, Empfehlungen für heute und „Wiederholen“ mit Wissenslücke und fälligen Karten.' },
         { name: 'Training', href: '#/training', icon: '🚑', text: 'Selbst handeln und üben.', items: [
-          ['Fälle', 'Einsätze mit Live-Monitor – von der Alarmierung bis zur Übergabe, mit Auswertung; dazu der Ordner ⚖️ Recht, Organisation & Kommunikation mit Entscheidungs-Szenarien (Geschichte in Abschnitten, nach jedem eine Frage)'],
+          ['Fälle', 'Mit Live-Monitor – von der Alarmierung bis zur Übergabe, mit Auswertung; dazu der Ordner ⚖️ Recht, Organisation & Kommunikation mit Entscheidungs-Szenarien (Geschichte in Abschnitten, nach jedem eine Frage)'],
           ['Prüfungssimulation', 'Fall, 30 Fragen und Megacode – wie im Examen'],
           ['Megacode', 'Reanimation nach ALS und PLS'],
           ['EKG-Trainer', 'Rhythmus erkennen, schockbar oder nicht, STEMI lokalisieren'],
