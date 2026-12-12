@@ -1356,3 +1356,6 @@ body:not(.footfull) footer.site{padding-top:10px;padding-bottom:10px}
 .tgset .tggrp+.tggrp{margin-top:6px}
 .tgset .tgh{margin:6px 0 2px;font-size:.78rem;font-weight:700;color:var(--muted)}
 .tgset .tgv{margin-left:4px;font-size:.72rem;padding:1px 7px;white-space:nowrap}
+
+/* 1.127.16 Auswertung + Dosis im Chip (Impeccable Kritik 7, F6/F7) */
+.dmorepan .dmorebtn{margin-top:0;padding-top:0;border-top:0}

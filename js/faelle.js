@@ -1111,9 +1111,10 @@ window.ET = window.ET || {};
           ${gm.length ? `<p class="gline">${gm.map(esc).join(' · ')}</p>` : ''}
           <p class="note">Falldauer ${r.t} min · ${Object.keys(r.done).length} ${Object.keys(r.done).length === 1 ? 'Maßnahme' : 'Maßnahmen'}${errN ? ` · ${errN} Fehler (je −2 Punkte)` : ''}${meds.length ? ` · Medikamente: ${esc(meds.join(', '))}` : ''}</p>
           <div class="row dnext">${quizFirst ? quizB(' primary') : againB(' primary')}<a class="btn" href="#/fall/${next.id}">Nächster Fall</a></div>
-          <div class="dmorebtn"><span class="note">Weiter üben</span>${more.join('')}</div></section>
+          </section>
         ${good.length ? `<section class="panel dgood"><h3>Gut gemacht</h3><ul class="checks">${good.map(checkLi).join('')}</ul></section>` : ''}
         ${miss.length || harm.length ? `<section class="panel dfirst"><h3>Beim nächsten Mal zuerst</h3>${harm.length ? `<p class="dharm">Das hat dem Patienten geschadet:</p><ul class="checks">${harm.map(errLi).join('')}</ul>` : ''}${miss.length ? `${harm.length ? '<p class="dharm">Und diese Punkte fehlten:</p>' : ''}<ul class="checks">${miss.map(checkLi).join('')}</ul>` : ''}</section>` : ''}
+        <section class="panel dmorepan"><div class="dmorebtn"><span class="note">Weiter üben</span>${more.join('')}</div></section>   <!-- Kritik 7, F6: erst lesen, was fehlte, dann weiter üben -->
         ${r.doses.length ? `<section class="panel"><h3>Medikamente & Dosen</h3><ul class="checks">${r.doses.map(x => { const cl = x.j === 'ok' ? 'ok' : x.j === 'low' ? 'part' : 'no'; return `<li class="${cl}"><span class="ic">${cl === 'ok' ? '✓' : cl === 'part' ? '◐' : '✗'}</span><span>${esc(x.name)}: ${esc(x.given)}<span class="why">${esc(x.how)} · Minute ${x.m} · ${x.stop ? 'keine Anwendung: ' + esc(x.stop) : 'SAA: ' + esc(x.should)}</span></span><span class="pts">${x.j === 'ok' ? 'richtig' : x.j === 'low' ? 'zu wenig' : x.j === 'high' ? 'zu viel' : 'KI'}</span></li>`; }).join('')}</ul></section>` : ''}
         ${hints.length ? `<section class="panel"><h3>Hinweise</h3><ul class="checks">${hints.map(errLi).join('')}</ul></section>` : ''}
         ${ET.ueHTML ? ET.ueHTML(c, r) : ''}

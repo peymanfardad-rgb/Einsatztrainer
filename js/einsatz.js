@@ -204,9 +204,12 @@ window.ET = window.ET || {};
   // Kritik 4, F11: die Liste selbst steht offen über der Dosis (zuklappbar), unten im Medikament nicht noch einmal
   const kiTop = (d) => { const l = (d.ki || []).filter(x => !/^entfällt$/i.test(x)), n = l.filter(x => !x.startsWith('## ')).length;
     return n ? `<details class="df df-ki kitop" open><summary><h4><span class="ii">${ET.ico('⚠')}</span> Erst prüfen: keine Anwendung, wenn … <small>${n} ${n === 1 ? 'Kontraindikation' : 'Kontraindikationen'}</small></h4></summary>${ET.listHTML(l)}</details>` : ''; };
+  // Kritik 7, F7: Dosis der 1. Gabe schon im Anwendungs-Chip (die Kontraindikationen bleiben darunter offen und vor der Dosisbox)
+  const chipDose = (d, sid) => { if (!sid || mustAsk(d, sid)) return ''; const res = X.doseFor(d.id, sid, patientFor(d.id));
+    return res && !res.stop && !res.info && res.lo != null ? `<span class="cdose"> · ${esc(X.fmtDose(res))}</span>` : ''; };
   function drugBody(d, p, fid, fs) {
     const sch = X.D[d.id] || [], sid = schemeOf(d, fid, fs);
-    return `${sch.length > 1 ? `<div class="chips llinks dsch" role="group" aria-label="Anwendung">${sch.map(s => `<button type="button" class="chip ${s.id === sid ? 'on' : ''}" data-s="${s.id}">${esc(s.l)}</button>`).join('')}</div>` : sch.length ? `<p class="dsch1">${esc(sch[0].l)}</p>` : ''}
+    return `${sch.length > 1 ? `<div class="chips llinks dsch" role="group" aria-label="Anwendung">${sch.map(s => `<button type="button" class="chip ${s.id === sid ? 'on' : ''}" data-s="${s.id}">${esc(s.l)}${chipDose(d, s.id)}</button>`).join('')}</div>` : sch.length ? `<p class="dsch1" data-s="${sch[0].id}">${esc(sch[0].l)}${chipDose(d, sch[0].id)}</p>` : ''}
       ${kiTop(d)}
       ${kidBoxHTML(d, sid)}
       <div class="dresw" data-s="${sid || ''}">${sid ? resultOrAsk(d, sid) : ''}</div>
@@ -311,6 +314,7 @@ window.ET = window.ET || {};
           $$('[data-kid]', el).forEach(cb => cb.onchange = () => { S.kid = S.kid || {}; S.kid[d.id] = cb.checked; saveS(); $$(`details.drug[open][data-id="${d.id}"]`).forEach(fillBody); });
           bindKidSet(el);
         }
+        $$('.dsch .chip, .dsch1', el).forEach(b => { const o = b.querySelector('.cdose'), h = chipDose(d, b.dataset.s); if (o) o.outerHTML = h; else if (h) b.insertAdjacentHTML('beforeend', h); });   // Chip-Dosis nach Patientenänderung
       });
     }
     const bindDrug = (el) => {
