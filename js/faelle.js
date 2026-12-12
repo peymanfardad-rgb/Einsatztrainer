@@ -42,7 +42,8 @@ window.ET = window.ET || {};
     app().innerHTML = `<div class="pagehead"><h1>Fälle</h1><p>Einsätze mit Live-Monitor: Jede Maßnahme kostet Zeit, der Patient reagiert. Ordner nach Fachgebiet, leicht → schwer.</p></div>
     <div class="row"><a class="btn primary" href="#/fall/zufall" id="dice" title="Zufälliger Fall ohne Titel und Diagnose – wie eine echte Alarmierung">🎲 Zufälliger Einsatz</a></div>
     <div class="row"><input class="search" id="fq" type="search" placeholder="Fall suchen, z.B. Sepsis" aria-label="Fälle durchsuchen"></div>
-    <div class="row"><span class="note">${CASES.length} Fälle in ${groups.length} Ordnern · ${played} gespielt</span><button type="button" class="btn ghost sm" id="fopen">Alle öffnen</button><button type="button" class="btn ghost sm" id="fclose">Alle schließen</button></div>
+    <p class="note">${CASES.length} Fälle in ${groups.length} Ordnern · ${played} gespielt</p>
+    <div class="row frow"><button type="button" class="btn ghost sm" id="fopen">Alle Ordner öffnen</button><button type="button" class="btn ghost sm" id="fclose">Alle schließen</button></div>
     <div id="fsearch"></div>
     <div class="folders" id="folders">${groups.map(f => {
       const done = f.list.filter(c => P.best[c.id] != null), avg = done.length ? Math.round(done.reduce((s, c) => s + P.best[c.id], 0) / done.length) : null;
@@ -414,7 +415,7 @@ window.ET = window.ET || {};
     $$('[data-act]', d).forEach(b => b.onclick = (e) => {
       e.preventDefault(); d.close();
       const t = b.dataset.act, g = ACT[t].g;
-      if (curGroup !== g) { curGroup = g; $$('#groups .grp').forEach(x => x.classList.toggle('on', x.dataset.g === g)); drawActs(); }
+      if (curGroup !== g) { curGroup = g; $$('#groups .grp').forEach(x => grpOn(x, x.dataset.g === g)); drawActs(); }
       pressAct(t);
     });
     $('#dskip').onclick = (e) => { e.preventDefault(); never(); d.close(); doAction(id); };
@@ -655,6 +656,8 @@ window.ET = window.ET || {};
 
   // ======================= Fall spielen =======================
   let MON = null, curGroup = 'org', showLog = true;
+  // Gruppen-Knöpfe: aktiv sichtbar und für Screenreader (Impeccable F22)
+  const grpOn = (x, on) => { x.classList.toggle('on', on); x.setAttribute('aria-pressed', on); };
   // Blindmodus (Fahrplan 25 Teil 5): eigene Adresse, damit die Fall-id die Diagnose nicht verrät; bevorzugt ungespielte / schwache Fälle
   let NEW_BLIND = false;
   ET.fcNewBlind = () => { NEW_BLIND = true; };
@@ -731,7 +734,7 @@ window.ET = window.ET || {};
       <div class="col-r">
         <div class="casetools"><button type="button" class="btn sm" id="undo" disabled>↶ Rückgängig</button><button type="button" class="btn ghost sm" id="restart">↺ Fall neu starten</button></div>
         <div class="actsearch"><input id="actq" type="search" autocomplete="off" placeholder="Maßnahme suchen" aria-label="Maßnahme in allen Gruppen suchen, z.B. Zugang, Puls, Adrenalin"></div>
-        <nav class="groups" id="groups">${GROUPS.map(g => `<button class="grp ${g[0] === curGroup ? 'on' : ''}" data-g="${g[0]}"><span class="gk">${g[1]}</span><span class="gl">${g[2]}</span></button>`).join('')}</nav>
+        <nav class="groups" id="groups" role="group" aria-label="Maßnahmen-Gruppen">${GROUPS.map(g => `<button type="button" class="grp ${g[0] === curGroup ? 'on' : ''}" aria-pressed="${g[0] === curGroup}" data-g="${g[0]}"><span class="gk">${g[1]}</span><span class="gl">${g[2]}</span></button>`).join('')}</nav>
         <div class="acts" id="acts"></div>
         <p class="hint">Jede Maßnahme kostet Zeit. Vitalwerte siehst du erst, wenn du sie misst oder das Gerät angeschlossen ist.</p>
         <details class="casesets"><summary>⚙ Fall-Einstellungen</summary>
@@ -753,10 +756,10 @@ window.ET = window.ET || {};
     $('#flAsk').onchange = () => { SET.firstLook = $('#flAsk').checked; store.set('et-settings', SET); drawActs(); };
     $('#enAsk').onchange = () => { SET.energyAsk = $('#enAsk').checked; store.set('et-settings', SET); };
     RUN.shown = RUN.log.length;
-    $$('#groups .grp').forEach(b => b.onclick = () => { actQ = ''; $('#actq').value = ''; curGroup = b.dataset.g; $$('#groups .grp').forEach(x => x.classList.toggle('on', x === b)); drawActs(); });
+    $$('#groups .grp').forEach(b => b.onclick = () => { actQ = ''; $('#actq').value = ''; curGroup = b.dataset.g; $$('#groups .grp').forEach(x => grpOn(x, x === b)); drawActs(); });
     // Suche über alle Gruppen (Escape leert die Suche)
     actQ = '';
-    $('#actq').oninput = () => { actQ = $('#actq').value.trim(); $$('#groups .grp').forEach(x => x.classList.toggle('on', !actQ && x.dataset.g === curGroup)); drawActs(); };
+    $('#actq').oninput = () => { actQ = $('#actq').value.trim(); $$('#groups .grp').forEach(x => grpOn(x, !actQ && x.dataset.g === curGroup)); drawActs(); };
     $('#actq').onkeydown = (e) => { if (e.key === 'Escape') { $('#actq').value = ''; $('#actq').oninput(); } };
     $('#finish').onclick = openHandover;
     $('#undo').onclick = undoStep;
@@ -850,7 +853,7 @@ window.ET = window.ET || {};
       .concat(Object.entries(drugs).sort((x, y) => drugName(x[0]).localeCompare(drugName(y[0]), 'de')).map(([dr, acts]) => `<button class="act" data-drug="${dr}"><span class="al">${esc(drugName(dr))}</span><span class="am">Medikamente · ${acts.length} ${acts.length === 1 ? 'Form' : 'Formen'}</span></button>`)).join('');
     $('#acts').innerHTML = html || `<p class="empty">Keine Maßnahme zu „${esc(actQ)}“. Andere Schreibweise versuchen oder eine Gruppe wählen.</p>`;
     // nach dem Antippen die Suche leeren, damit der nächste Schritt frisch gesucht werden kann
-    const done = () => { actQ = ''; const i = $('#actq'); if (i) i.value = ''; $$('#groups .grp').forEach(x => x.classList.toggle('on', x.dataset.g === curGroup)); };
+    const done = () => { actQ = ''; const i = $('#actq'); if (i) i.value = ''; $$('#groups .grp').forEach(x => grpOn(x, x.dataset.g === curGroup)); };
     $$('#acts [data-a]').forEach(b => b.onclick = () => { const id = b.dataset.a; done(); pressAct(id); });
     $$('#acts [data-drug]').forEach(b => b.onclick = () => { const dr = b.dataset.drug; done(); drawActs(); pickForm(dr); });
   }

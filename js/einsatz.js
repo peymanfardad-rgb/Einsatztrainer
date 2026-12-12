@@ -256,7 +256,7 @@ window.ET = window.ET || {};
     <div id="dsearch" class="drugs"></div>
     <div class="folders" id="dfold">${areaHTML()}</div>
     ${(() => { const n = ET.SRS ? ET.SRS.queue((x) => x.deck === 'med').all.length : 0; return `<section class="panel ueben"><h2>Üben</h2><div class="row"><a class="btn sm" href="#/medikamente/karten" id="medDeck">🃏 Karteikarten Medikamente${n ? ` (${n})` : ''}</a><span class="note">Fällige und neue Karten aller Medikamente inkl. Dosis-Fragen. Ein einzelnes Medikament: im Medikament ganz unten „üben“.</span></div></section>`; })()}
-    <p class="note">Für jede Anwendung: 1. Gabe, Repetition, Höchstdosis und Dosierschema – nie über der Höchstdosis. Alter und Gewicht kannst du oben („Berechnet für …“ antippen) oder direkt im geöffneten Medikament eingeben. Nur zu Ausbildungszwecken. Maßgeblich sind die SAA/BPR 2025 und die Freigaben deines ÄLRD. Ohne Gewicht wird es aus dem Alter geschätzt, ohne Alter gilt ein Erwachsener. Volumenangaben „Beispiel“ sind übliche Verdünnungen, keine SAA-Vorgabe.</p>`;
+    <p class="note mfoot">Für jede Anwendung: 1. Gabe, Repetition, Höchstdosis und Dosierschema – nie über der Höchstdosis. Alter und Gewicht kannst du oben („Berechnet für …“ antippen) oder direkt im geöffneten Medikament eingeben. Nur zu Ausbildungszwecken. Maßgeblich sind die SAA/BPR 2025 und die Freigaben deines ÄLRD. Ohne Gewicht wird es aus dem Alter geschätzt, ohne Alter gilt ein Erwachsener. Volumenangaben „Beispiel“ sind übliche Verdünnungen, keine SAA-Vorgabe.</p>`;
 
     const bindPat = (root) => $$('[data-k]', root).forEach(el => {
       el.addEventListener(el.type === 'checkbox' || el.tagName === 'SELECT' ? 'change' : 'input', () => {
@@ -282,6 +282,8 @@ window.ET = window.ET || {};
         $$(`details.drug[open][data-id="${d.id}"]`).forEach(fillBody);
       });
       bindKidSet(body);
+      // Überschriften im Medikament eine Ebene unter dem Medikamentnamen (Impeccable F26)
+      $$('.df h4', body).forEach(h => h.setAttribute('aria-level', fid === 'alle' ? 4 : 5));
       $$('.dntext', body).forEach(ta => ta.addEventListener('input', () => {
         setNote(d.id, ta.value);
         $$(`.dnote[data-dn="${d.id}"] .dntext`).forEach(o => { if (o !== ta) o.value = ta.value; });   // dasselbe Medikament in einem anderen Ordner
@@ -329,8 +331,15 @@ window.ET = window.ET || {};
       const q = $('#dq').value.trim().toLowerCase();
       $('#dfold').hidden = !!q;
       const hits = q ? items.filter(d => [d.name, d.wirkstoff, d.gruppe, ...(d.ind || []), ...(d.bpr || []).map(b => b.t), ...(X.D[d.id] || []).map(s => s.l), dnote(d.id)].join(' ').toLowerCase().includes(q)) : [];
-      $('#dsearch').innerHTML = q ? (hits.length ? hits.map(d => drugDetails(d, 'suche', null)).join('') : '<p class="empty">Kein Medikament gefunden.</p>') : '';
+      // keine Treffer: ähnliche Namen vorschlagen und zurück zur Liste A–Z (Impeccable F18)
+      const near = () => { const w = q.slice(0, 3), tok = (d) => [d.name, d.wirkstoff].join(' ').toLowerCase().split(/[\s(),/-]+/);
+        const st = items.filter(d => tok(d).some(t => t.startsWith(w)));
+        return (st.length ? st : w.length > 2 ? items.filter(d => tok(d).some(t => t.includes(w))) : []).slice(0, 5); };
+      const none = () => { const n = near(); return `<div class="empty dnone"><p>Kein Medikament zu „${esc($('#dq').value.trim())}“ gefunden.</p>${n.length ? `<p>Meintest du: ${n.map(d => `<button type="button" class="chip" data-dq="${esc(d.name)}">${esc(d.name)}</button>`).join(' ')}</p>` : ''}<button type="button" class="btn sm" id="dqAll">Alle Medikamente A–Z zeigen</button></div>`; };
+      $('#dsearch').innerHTML = q ? (hits.length ? hits.map(d => drugDetails(d, 'suche', null)).join('') : none()) : '';
       $$('#dsearch details.drug').forEach(bindDrug);
+      $$('#dsearch [data-dq]').forEach(b => b.onclick = () => { $('#dq').value = b.dataset.dq; $('#dq').oninput(); });
+      const all = $('#dqAll'); if (all) all.onclick = () => { $('#dq').value = ''; $('#dq').oninput(); const f = $('#dfold details.folder[data-f="alle"]'); if (f) { f.open = true; f.scrollIntoView({ block: 'start' }); } };
     };
     // Sprung zum Medikament: nach kurzem Warten erneut prüfen (die Seite kann beim Start noch einmal neu gezeichnet werden);
     // nur scrollen, wenn das Medikament nicht schon oben sichtbar ist (Impeccable F3)

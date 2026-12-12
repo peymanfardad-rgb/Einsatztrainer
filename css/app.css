@@ -1152,3 +1152,10 @@ details.panel.dall>summary h3{margin:0}
 .gtoast{top:auto;bottom:calc(80px + env(safe-area-inset-bottom))}
 @media (min-width:760px){.gtoast{bottom:24px}}
 .rec .ri{display:grid;place-items:center;width:36px;height:36px;border-radius:9px;background:var(--accent-soft);color:var(--accent);flex:none}
+
+/* Feinschliff 1.124.1 (Impeccable P3) */
+.dplan th{background:transparent}
+.mfoot{max-width:70ch}
+.dnone{display:grid;gap:8px;justify-items:start}
+.dnone p{margin:0}
+.dnone .chip{margin:2px 4px 2px 0}
