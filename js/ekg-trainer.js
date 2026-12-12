@@ -13,9 +13,12 @@ window.ET = window.ET || {};
   const ROUND = 10;
   let Q = null;
   route(/^\/ekg$/, () => {
-    app().innerHTML = `<div class="pagehead"><h1>EKG-Trainer</h1><p>Die Streifen werden jedes Mal neu erzeugt, du lernst die Kriterien und nicht die Bilder auswendig.</p></div>
-    <div class="cards">${Object.entries(MODES).map(([k, m]) => `<a class="case" href="#/ekg/${k}"><h3>${m.t}</h3><p>${m.d}</p><div class="case-bot">${P.ekg[k] != null ? `<span class="best ${P.ekg[k] >= 8 ? 'good' : 'warn'}">Bestwert ${P.ekg[k]}/${ROUND}</span>` : k === 'lex' ? '<span class="best none">Nachschlagen</span>' : '<span class="best none">Noch nicht gespielt</span>'}<span class="go">Öffnen</span></div></a>`).join('')}</div>
-    <section class="panel"><h3>Beispiel: Sinusrhythmus</h3><div class="strip">${EKG.stripSVG('sinus')}</div></section>`;
+    // Kritik 9, F5/F18: gleiche Zeilen wie in den Hubs; Lexikon getrennt unter „Nachschlagen“; kein Beispiel-Streifen als Deko
+    const best = (k) => P.ekg[k] != null ? `Bestwert ${P.ekg[k]}/${ROUND}` : 'noch nicht gespielt';
+    const IC = { rhythm: '💓', shock: '⚡', stemi: '📈' };
+    app().innerHTML = `<div class="pagehead"><h1>EKG-Trainer</h1><p>Die Streifen werden jedes Mal neu erzeugt – du lernst die Kriterien, nicht die Bilder. 10 Fragen pro Runde.</p></div>
+    ${ET.hubGroup('Üben', ['rhythm', 'shock', 'stemi'].map(k => ['#/ekg/' + k, IC[k], MODES[k].t, `${MODES[k].d} · ${best(k)}`]))}
+    ${ET.hubGroup('Nachschlagen', [['#/ekg/lex', '📖', 'Rhythmus-Lexikon', MODES.lex.d]])}`;
   });
   route(/^\/ekg\/lex$/, () => {
     const R = EKG.RHYTHMS, I = EKG.INFO;
@@ -80,13 +83,22 @@ window.ET = window.ET || {};
     if (m === 'stemi') { const keys = Object.keys(EKG.INFARCT); const key = pick(keys); Q.cur = { key, svg: EKG.twelveSVG(key, Math.round(rnd(62, 92))), opts: shuffle(keys), label: k => EKG.INFARCT[k].name, twelve: true }; }
     drawQ();
   }
+  // Kritik 9, F11: schmale Bildschirme – 6-s-Streifen als zwei Zeilen à 3 s (gleiche Rasterproportion, doppelt so hoch)
+  const narrow = () => window.matchMedia && matchMedia('(max-width:599px)').matches;
+  function splitSVG(svg) {
+    const m = /viewBox="0 0 ([\d.]+) ([\d.]+)"/.exec(svg); if (!m) return svg;
+    const w = +m[1], h = +m[2], half = w / 2;
+    const a = svg.replace(m[0], `viewBox="0 0 ${half} ${h}"`);
+    const b = svg.replace(m[0], `viewBox="${half} 0 ${half} ${h}"`).replace(/id="([^"]+)"/g, 'id="$1z"').replace(/url\(#([^)]+)\)/g, 'url(#$1z)').replace(/role="img"[^>]*?aria-label="[^"]*"/, 'aria-hidden="true"');
+    return a + b + `<template class="zfull">${svg}</template>`;
+  }
   function drawQ() {
     const c = Q.cur, m = MODES[Q.mode];
     app().innerHTML = `<div class="pagehead"><a class="btn ghost sm" href="#/ekg">← EKG-Trainer</a><h1>${m.t}</h1><p>Frage ${Q.n} von ${ROUND} · ${Q.ok} richtig</p></div>
     <div class="qprog"><i style="width:${(Q.n - 1) / ROUND * 100}%"></i></div>
-    <section class="panel"><div class="strip zoomable ${c.twelve ? 'tw' : ''}" tabindex="0">${c.svg}</div><p class="note">Antippen zum Vergrößern.</p></section>
+    <section class="panel ekgq">${!c.twelve && narrow() ? `<div class="strip zoomable split" tabindex="0" aria-label="EKG-Streifen, antippen zum Vergrößern">${splitSVG(c.svg)}</div>` : `<div class="strip zoomable ${c.twelve ? 'tw' : ''}" tabindex="0">${c.svg}</div><p class="note">Antippen zum Vergrößern.</p>`}</section>
     <div class="answers">${c.opts.map(o => `<button class="ans" data-o="${o}">${esc(c.label(o))}</button>`).join('')}</div>
-    <div id="fb"></div>`;
+    <div id="fb" role="status" aria-live="polite"></div>`;
     bindZoom(app());
     $$('.ans').forEach(b => b.onclick = () => answer(b.dataset.o));
   }
@@ -103,7 +115,7 @@ window.ET = window.ET || {};
     $$('.ans').forEach(b => { b.disabled = true; if (b.dataset.o === right) b.classList.add('right'); else if (b.dataset.o === o) b.classList.add('wrong'); });
     const R = EKG.RHYTHMS;
     const expl = Q.mode === 'stemi' ? `<p>${esc(EKG.INFARCT[c.key].name)}. ${esc(stemiText(c.key) || 'Keine ST-Hebungen, keine spiegelbildlichen Senkungen.')}</p>` : `<p><b>${esc(R[c.key].name)}</b></p>${crit(c.key)}`;
-    $('#fb').innerHTML = `<section class="panel fb ${ok ? 'ok' : 'no'}"><h3>${ok ? 'Richtig!' : 'Leider falsch.'}</h3>${expl}<button class="btn primary" id="nq">${Q.n >= ROUND ? 'Auswertung' : 'Nächste Frage'}</button></section>`;
+    $('#fb').innerHTML = `<section class="panel fb ${ok ? 'ok' : 'no'}"><h3 id="fbh">${ok ? 'Richtig!' : 'Leider falsch.'}</h3>${expl}<button class="btn primary" id="nq" aria-describedby="fbh">${Q.n >= ROUND ? 'Auswertung' : 'Nächste Frage'}</button></section>`;
     $('#nq').onclick = nextQ; $('#nq').focus();
   }
   function roundEnd() {

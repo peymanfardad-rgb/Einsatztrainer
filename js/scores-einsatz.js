@@ -44,7 +44,7 @@ window.ET = window.ET || {};
   function uebenHTML(r) {
     const D = ET.SCORE_DECK, it = r && D && D.learnable.find(x => x.id === r.id); if (!it) return '';
     const [k, n] = D.learnedOf(it);
-    return `<section class="df ueben"><h4>Üben</h4><div class="row"><a class="btn primary sm" href="#/score/karten/${r.id}">🃏 ${esc(r.name)} üben</a><span class="note">${n} Karten · ${k}/${n} gelernt · freies Üben, ändert keine Termine</span></div></section>`;
+    return `<section class="df ueben"><h4>Üben</h4><div class="row"><a class="btn primary sm" href="#/score/karten/${r.id}">${esc(r.name)} üben</a><span class="note">${n} Karten · ${k}/${n} gelernt · freies Üben, ändert keine Termine</span></div></section>`;
   }
   function bindCalc(el, d) {
     const sel = state[d.id];
@@ -78,7 +78,7 @@ window.ET = window.ET || {};
     app().innerHTML = `<div class="pagehead"><h1>Scores & Schemata</h1><p>Schnell ausrechnen im Einsatz: Kriterien antippen, das Ergebnis erscheint sofort. Darunter Bedeutung, Tabellen und Merke, ganz unten „Üben“.</p></div>
       <div class="folders" id="scfold">${FOLDERS.map(f => `<details class="panel folder" data-f="${f.id}" ${f.closed && !f.ids.includes(open) ? '' : 'open'}><summary><span class="fic" aria-hidden="true">${ET.ico(f.icon)}</span><b>${esc(f.name)}</b><span class="note">${f.id === 'uebergabe' ? 'Schema' : f.id === 'pruef' ? f.ids.length + ' Übersicht(en)' : f.ids.length + ' ' + (f.ids.length === 1 ? 'Score' : 'Scores')}</span></summary>
         <div class="drugs fdrugs">${f.ids.map(def).filter(Boolean).map(d => { const r = refOf(d); return `<details class="panel drug" data-id="${d.id}" id="sc-${d.id}"><summary><b>${esc(d.name)}</b><span>${esc(r ? r.kurz : d.kurz || (d.id === 'si' ? 'Herzfrequenz / RR systolisch' : ''))}</span></summary><div class="dbody"></div></details>`; }).join('')}</div></details>`).join('')}</div>`;
-    app().insertAdjacentHTML('beforeend', (() => { const n = ET.SRS ? ET.SRS.queue((x) => x.deck === 'score').all.length : 0; return `<section class="panel ueben"><h3>Üben</h3><div class="row"><a class="btn sm" href="#/score/karten" id="scoreDeck">🃏 Karteikarten Scores & Schemata${n ? ` (${n})` : ''}</a><span class="note">Fällige und neue Karten aller Scores. Ein einzelner Score: im Score ganz unten „üben“.</span></div></section>`; })());
+    app().insertAdjacentHTML('beforeend', (() => { const n = ET.SRS ? ET.SRS.queue((x) => x.deck === 'score').all.length : 0; return `<section class="panel ueben"><h3>Üben</h3><div class="row"><a class="btn sm" href="#/score/karten" id="scoreDeck">Karteikarten Scores & Schemata${n ? ` (${n})` : ''}</a><span class="note">Fällige und neue Karten aller Scores. Ein einzelner Score: im Score ganz unten „üben“.</span></div></section>`; })());
     $$('#scfold details.drug').forEach(el => el.addEventListener('toggle', () => fill(el, def(el.dataset.id))));
     // direkt geöffnet (z.B. #/einsatz-scores/sinnhaft aus der Lernseite)
     const el = open && $('#sc-' + open); if (el) { el.open = true; fill(el, def(open)); setTimeout(() => el.scrollIntoView({ block: 'start' }), 0); }

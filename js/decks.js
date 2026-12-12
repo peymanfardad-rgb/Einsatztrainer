@@ -58,12 +58,13 @@ window.ET = window.ET || {};
     else route(new RegExp('^' + cfg.base + '(?:/zeige/([\\w-]+))?$'), (showId) => {
       const deckN = cfg.lookup && ET.SRS ? ET.SRS.queue((x) => x.deck === cfg.key).all.length : 0;
       app().innerHTML = `<div class="pagehead"><h1>${esc(cfg.title)}</h1><p>${cfg.intro()}</p></div>
-      ${cfg.lookup ? '' : ET.srsPanel ? ET.srsPanel(cfg.key, '#' + cfg.base + '/karten') : ''}
-      ${cfg.noSingle || cfg.lookup ? '' : `<div class="row">${pickerHTML()}</div>`}
+      ${cfg.lookup || cfg.contentFirst ? '' : ET.srsPanel ? ET.srsPanel(cfg.key, '#' + cfg.base + '/karten') : ''}
+      ${cfg.noSingle || cfg.lookup || cfg.contentFirst ? '' : `<div class="row">${pickerHTML()}</div>`}
       <div class="row"><input class="search" id="q" type="search" placeholder="${esc(cfg.searchPh)}" aria-label="Suchen"></div>
       <div class="drugs" id="items"></div>
-      ${cfg.lookup ? `<section class="panel ueben" id="deckUeben"><h3>Üben</h3><div class="row"><a class="btn sm" href="#${cfg.base}/karten">🃏 Karteikarten ${esc(cfg.title)}${deckN ? ` (${deckN})` : ''}</a>${cfg.uebenExtra ? cfg.uebenExtra() : ''}</div><p class="note">Fällige und neue Karten. Ein einzelner Eintrag: ganz unten „üben“.</p></section>` : ''}`;
-      if (!cfg.noSingle && !cfg.lookup) bindPicker();
+      ${cfg.contentFirst && ET.srsPanel ? `<h2 class="sh deckh">Karteikarten ${esc(cfg.title)}</h2>${ET.srsPanel(cfg.key, '#' + cfg.base + '/karten')}` : ''}
+      ${cfg.lookup ? `<section class="panel ueben" id="deckUeben"><h3>Üben</h3><div class="row"><a class="btn sm" href="#${cfg.base}/karten">Karteikarten ${esc(cfg.title)}${deckN ? ` (${deckN})` : ''}</a>${cfg.uebenExtra ? cfg.uebenExtra() : ''}</div><p class="note">Fällige und neue Karten. Ein einzelner Eintrag: ganz unten „üben“.</p></section>` : ''}`;
+      if (!cfg.noSingle && !cfg.lookup && !cfg.contentFirst) bindPicker();
       const draw = () => {
         const q = $('#q').value.trim().toLowerCase();
         const nm = (it) => q && (it.name + ' ' + (it.wirkstoff || '')).toLowerCase().includes(q);
@@ -71,9 +72,9 @@ window.ET = window.ET || {};
         const nNm = list.filter(nm).length;
         // Nachschlage-Modus: Inhalt → „Passend dazu“ → „Üben“ ganz unten
         const lookupHTML = (it) => { const can = learnable.includes(it), [lk, ln] = can ? learnedOf(it) : [0, 0]; return `<details class="panel drug" data-id="${it.id}" ${list.length === 1 || (nm(it) && nNm <= 2) ? 'open' : ''}><summary><b>${esc(it.name)}</b><span>${esc(cfg.sub(it))}</span></summary>
-          ${cfg.details(it)}${cfg.links ? cfg.links(it) : ''}${can ? `<section class="df ueben"><h4>Üben</h4><div class="row"><a class="btn primary sm" href="#${cfg.base}/karten/${it.id}">🃏 ${esc(it.name)} üben</a><span class="note">${ln} Karten · ${lk}/${ln} gelernt · freies Üben, ändert keine Termine</span></div></section>` : ''}</details>`; };
+          ${cfg.details(it)}${cfg.links ? cfg.links(it) : ''}${can ? `<section class="df ueben"><h4>Üben</h4><div class="row"><a class="btn primary sm" href="#${cfg.base}/karten/${it.id}">${esc(it.name)} üben</a><span class="note">${ln} Karten · ${lk}/${ln} gelernt · freies Üben, ändert keine Termine</span></div></section>` : ''}</details>`; };
         const itemHTML = (it) => { if (cfg.lookup) return lookupHTML(it); const can = learnable.includes(it), [lk, ln] = can ? learnedOf(it) : [0, 0]; return `<details class="panel drug" ${list.length === 1 || (nm(it) && nNm <= 2) ? 'open' : ''}><summary><b>${esc(it.name)}</b><span>${esc(cfg.sub(it))}</span>${can ? `<span class="fach" title="Karten im Langzeitgedächtnis (FSRS „gelernt“)">${lk}/${ln} gelernt</span>` : '<span class="fach">keine Karten</span>'}</summary>
-          ${can && !cfg.noSingle ? `<div class="row"><a class="btn primary sm" href="#${cfg.base}/karten/${it.id}">🃏 ${esc(cfg.learnLabel)}</a><span class="note">${ln} Karten · freies Üben</span></div>` : ''}${cfg.details(it)}${cfg.more ? cfg.more(it) : ''}</details>`; };
+          ${can && !cfg.noSingle ? `<div class="row"><a class="btn primary sm" href="#${cfg.base}/karten/${it.id}">${esc(cfg.learnLabel)}</a><span class="note">${ln} Karten · freies Üben</span></div>` : ''}${cfg.details(it)}${cfg.more ? cfg.more(it) : ''}</details>`; };
         // cfg.groups(list) → [{ name, items }]: Ordner (z.B. Krankheitsbilder nach Block); bei Suche flache Liste
         const groups = cfg.groups && !q ? cfg.groups(list) : null;
         $('#items').innerHTML = (groups ? groups.map(g => `<details class="panel folder dfold" ${g.open ? 'open' : ''}><summary><span class="fic" aria-hidden="true">${ET.ico(g.icon)}</span><b>${esc(g.name)}</b><span class="note">${g.items.length}</span></summary><div class="drugs">${g.items.map(itemHTML).join('')}</div></details>`).join('')
@@ -198,17 +199,17 @@ window.ET = window.ET || {};
   const REA_MODE = { als: ['als'], pls: ['pls'], neugeborene: ['pls'], nls: ['pls'], postrosc: ['als', 'pls'] };
   const chip = (h, t) => `<a class="chip cchip" href="${h}">${esc(t)}</a>`;
   const linksBox = (chips) => chips.length ? `<section class="df df-combo passend"><h4>Passend dazu</h4><div class="cgo">${chips.join('')}</div></section>` : '';
-  const lernseite = (sub) => ET.SUBS && ET.SUBS[sub] ? [chip('#/lernen/thema/' + sub, '📖 Lernseite: ' + ET.SUBS[sub].name)] : [];
+  const lernseite = (sub) => ET.SUBS && ET.SUBS[sub] ? [chip('#/lernen/thema/' + sub, 'Lernseite: ' + ET.SUBS[sub].name)] : [];
   function lsLinks(a) {
     const m = LS_LINKS[a.id] || {}, kbs = (m.kb || []).map(id => (ET.KB || []).find(k => k.id === id)).filter(Boolean);
     const caseIds = [...new Set([...kbs.flatMap(k => k.faelle || []), ...(ET.CASES || []).filter(c => (m.cat || []).includes(c.cat)).map(c => c.id)])];
     const cs = caseIds.map(id => (ET.CASES || []).find(c => c.id === id)).filter(Boolean).slice(0, 6);
-    return linksBox([...kbs.map(k => chip('#/krankheitsbilder/zeige/' + k.id, '📚 ' + k.name)), ...cs.map(c => chip('#/fall/' + c.id, '🚑 ' + c.title)), ...lernseite('tf2-ls')]);
+    return linksBox([...kbs.map(k => chip('#/krankheitsbilder/zeige/' + k.id, k.name)), ...cs.map(c => chip('#/fall/' + c.id, 'Fall: ' + c.title)), ...lernseite('tf2-ls')]);
   }
   function reaLinks(a) {
     const modes = REA_MODE[a.id] || ['als', 'pls'];
     const sc = (ET.CPR_SCEN || []).filter(x => modes.includes(x.mode));
-    return linksBox([...sc.map(x => chip('#/reanimation/megacode/' + x.id, '❤️ Megacode: ' + x.title)), ...lernseite((ET.ALGO_SUB || {})[a.id])]);
+    return linksBox([...sc.map(x => chip('#/reanimation/megacode/' + x.id, 'Megacode: ' + x.title)), ...lernseite((ET.ALGO_SUB || {})[a.id])]);
   }
   makeDeck({
     key: 'leit', base: '/leitsymptome', title: 'Leitsymptome', one: 'Leitsymptom', many: 'Leitsymptome',

@@ -218,7 +218,7 @@ window.ET = window.ET || {};
     $$('.zoomable', root).forEach(el => {
       const open = () => {
         const d = document.createElement('dialog'); d.className = 'dlg zoom';
-        d.innerHTML = `<div class="zoom-bar"><b>EKG</b><span><button class="btn sm" data-z="-1">−</button><button class="btn sm" data-z="1">+</button><button class="btn sm" data-x>Schließen</button></span></div><div class="zoom-body"><div class="zoom-inner">${el.innerHTML}</div></div>`;
+        d.innerHTML = `<div class="zoom-bar"><b>EKG</b><span><button class="btn sm" data-z="-1">−</button><button class="btn sm" data-z="1">+</button><button class="btn sm" data-x>Schließen</button></span></div><div class="zoom-body"><div class="zoom-inner">${(el.querySelector('template.zfull') || el).innerHTML}</div></div>`;
         document.body.appendChild(d); d.showModal();
         let z = 1.5; const inner = d.querySelector('.zoom-inner'); const ap = () => inner.style.width = (z * 100) + '%'; ap();
         d.querySelectorAll('[data-z]').forEach(b => b.onclick = () => { z = Math.max(1, Math.min(4, z + (+b.dataset.z) * 0.5)); ap(); });

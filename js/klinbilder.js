@@ -29,7 +29,7 @@ window.ET = window.ET || {};
       <section class="df df-ki"><h4>Differenzialdiagnosen</h4>${listHTML(it.dd)}</section>
       <section class="df df-vorsicht"><h4>Red Flags</h4>${listHTML(it.red)}</section>
       ${kb && ET.kbBox ? ET.kbBox(kb, { link: true }) : ''}
-      ${fs.length ? `<section class="df df-bpr"><h4>Passender Fall</h4><ul>${fs.map(c => `<li><a href="#/fall/${c.id}">🚑 ${esc(c.title)}</a></li>`).join('')}</ul></section>` : ''}
+      ${fs.length ? `<section class="df df-bpr"><h4>Passender Fall</h4><ul>${fs.map(c => `<li><a href="#/fall/${c.id}">${esc(c.title)}</a></li>`).join('')}</ul></section>` : ''}
       <p class="note">Quelle: ${esc(it.src)}. Vorrang: SAA/BPR 2025 – maßgeblich sind die SOPs deines ÄLRD.</p></div>`;
   }
 

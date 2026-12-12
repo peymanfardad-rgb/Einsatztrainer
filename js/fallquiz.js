@@ -88,7 +88,7 @@ window.ET = window.ET || {};
         app().innerHTML = head(i) + `<section class="panel quiz"><p class="eyebrow">Multiple Choice</p><h2 class="qq">${esc(q.q)}</h2>
           <p class="note">Eine oder mehrere Antworten sind richtig.</p>
           <div class="mc">${o.map((x, n) => `<button type="button" class="mco" data-j="${n}" aria-pressed="false"><span class="box"></span><span>${esc(x)}</span></button>`).join('')}</div>
-          <div class="row"><button class="btn primary" id="chk" disabled>Prüfen</button></div><div id="fb"></div></section>`;
+          <div class="row"><button class="btn primary" id="chk" disabled>Prüfen</button></div><div id="fb" role="status" aria-live="polite"></div></section>`;
         $$('.mco').forEach(b => b.onclick = () => { if (b.disabled) return; const j = +b.dataset.j; sel.has(j) ? sel.delete(j) : sel.add(j); b.classList.toggle('on', sel.has(j)); b.setAttribute('aria-pressed', sel.has(j)); $('#chk').disabled = !sel.size; });
         $('#chk').onclick = () => {
           const ok = k.length === sel.size && k.every(n => sel.has(n));

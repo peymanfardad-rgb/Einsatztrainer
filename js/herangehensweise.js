@@ -11,9 +11,9 @@ window.ET = window.ET || {};
   const seen = (id) => !!P.heranSeen[id];
   const LINK = {
     score: (id) => { const s = (SCORES || []).find(x => x.id === id); return s && ['Score: ' + s.name, ET.scoreHref(id)]; },
-    algo: (id) => { const a = (ALGOS || []).find(x => x.id === id); return a && ['🧭 ' + a.name, '#/' + (a.gruppe === 'Reanimation' ? 'reanimation' : 'leitsymptome') + '/zeige/' + id]; },
-    fall: (id) => { const c = (CASES || []).find(x => x.id === id); return c && ['🚑 Fall: ' + c.title, '#/fall/' + id]; },
-    inv: (id) => { const v = (window.ET_INVASIV || []).find(x => x.id === id); return v && ['💉 ' + (v.name || v.t || id), '#/invasiv/' + id]; }
+    algo: (id) => { const a = (ALGOS || []).find(x => x.id === id); return a && [a.name, '#/' + (a.gruppe === 'Reanimation' ? 'reanimation' : 'leitsymptome') + '/zeige/' + id]; },
+    fall: (id) => { const c = (CASES || []).find(x => x.id === id); return c && ['Fall: ' + c.title, '#/fall/' + id]; },
+    inv: (id) => { const v = (window.ET_INVASIV || []).find(x => x.id === id); return v && [(v.name || v.t || id), '#/invasiv/' + id]; }
   };
   const links = (t) => (t.links || []).map(([k, id]) => LINK[k] && LINK[k](id)).filter(Boolean);
 

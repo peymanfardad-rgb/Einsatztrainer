@@ -31,7 +31,7 @@ window.ET = window.ET || {};
   // Nur beim Nachschlagen: passende Fälle (mit Fachwissen-Quiz) und vollständiger Kompendiumstext, je Abschnitt aufklappbar
   function kbMore(it) {
     const fs = (it.faelle || []).map(id => (ET.CASES || []).find(c => c.id === id)).filter(Boolean);
-    const cases = fs.length ? `<section class="df df-ind kbfaelle"><h4>Passende Fälle</h4><ul>${fs.map(c => `<li><a href="#/fall/${c.id}">🚑 ${esc(c.title)}</a>${ET.fqHas && ET.fqHas(c.id) ? ` · <a href="#/fallquiz/${c.id}">🧠 Fachwissen-Quiz</a>` : ''}</li>`).join('')}</ul></section>` : '';
+    const cases = fs.length ? `<section class="df df-ind kbfaelle"><h4>Passende Fälle</h4><ul>${fs.map(c => `<li><a href="#/fall/${c.id}">${esc(c.title)}</a>${ET.fqHas && ET.fqHas(c.id) ? ` · <a href="#/fallquiz/${c.id}">Fachwissen-Quiz</a>` : ''}</li>`).join('')}</ul></section>` : '';
     if (!(it.voll && it.voll.length)) return cases;
     return cases + `<details class="kbvoll"><summary>Vollständiger Text (Kompendium)</summary>
       ${it.voll.map(s => `<details class="kbsec"><summary>${esc(s.h)}</summary>${paras(s.t)}</details>`).join('')}</details>`;
@@ -55,7 +55,7 @@ window.ET = window.ET || {};
   makeDeck({
     key: 'kb', base: '/krankheitsbilder', title: 'Krankheitsbilder', one: 'Krankheitsbild', many: 'Krankheitsbilder',
     items: KB,
-    intro: () => `${KB.length} Krankheitsbilder mit Prüfungsfragen aus deinem Kompendium (Ordner „Themenbloecke“), geprüft gegen SAA/BPR 2025. Nachschlagen oder mit Karteikarten lernen.`,
+    intro: () => `${KB.length} Krankheitsbilder zum Nachschlagen, mit Prüfungsfragen als Karteikarten – geprüft gegen SAA/BPR 2025.`, contentFirst: true,   // Kritik 9, F9
     searchPh: 'Suchen (z.B. Heparin, Killip, V2R …)', pickLabel: 'Ein Krankheitsbild lernen', learnLabel: 'Nur dieses Krankheitsbild lernen',
     sub: (it) => it.kurz || '', details: kbFacts, more: kbMore, questions: kbQ, groups
   });

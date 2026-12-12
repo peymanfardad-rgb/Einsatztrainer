@@ -152,7 +152,7 @@ window.ET = window.ET || {};
     const r = SCORES.find(x => x.id === 'fallen'); if (!r) { location.replace('#/wissen'); return; }
     const D = ET.SCORE_DECK, it = D && D.learnable.find(x => x.id === r.id), [k, n] = it ? D.learnedOf(it) : [0, 0];
     app().innerHTML = `<div class="pagehead"><h1>${esc(r.name)}</h1><p>${esc(r.kurz || '')}. Bei Abweichungen gilt die SAA/BPR 2025.</p></div>
-      <section class="panel">${ET.scoreFacts(r)}${it ? `<section class="df ueben"><h4>Üben</h4><div class="row"><a class="btn primary sm" href="#/score/karten/${r.id}">🃏 Prüfungsfallen üben</a><span class="note">${n} Karten · ${k}/${n} gelernt · freies Üben, ändert keine Termine</span></div></section>` : ''}</section>`;
+      <section class="panel">${ET.scoreFacts(r)}${it ? `<section class="df ueben"><h4>Üben</h4><div class="row"><a class="btn primary sm" href="#/score/karten/${r.id}">Prüfungsfallen üben</a><span class="note">${n} Karten · ${k}/${n} gelernt · freies Üben, ändert keine Termine</span></div></section>` : ''}</section>`;
   });
 
   // Themenfelder: eigene Seite (im Tab Wissen)
@@ -173,16 +173,16 @@ window.ET = window.ET || {};
   const seen = (sub) => !!P.lernSeen[sub];
   const rt = ET.rt;   // **fett** im Lerntext
   const algoHref = (a) => '#/' + (a.gruppe === 'Reanimation' ? 'reanimation' : 'leitsymptome') + '/zeige/' + a.id;
-  const EKG_LINKS = { lex: ['📈 EKG-Lexikon', '#/ekg/lex'], rhythm: ['📈 EKG-Trainer: Rhythmus erkennen', '#/ekg/rhythm'], shock: ['📈 EKG-Trainer: Schockbar oder nicht?', '#/ekg/shock'], stemi: ['📈 EKG-Trainer: STEMI lokalisieren', '#/ekg/stemi'] };
+  const EKG_LINKS = { lex: ['EKG-Lexikon', '#/ekg/lex'], rhythm: ['EKG-Trainer: Rhythmus erkennen', '#/ekg/rhythm'], shock: ['EKG-Trainer: Schockbar oder nicht?', '#/ekg/shock'], stemi: ['EKG-Trainer: STEMI lokalisieren', '#/ekg/stemi'] };
   // Link-Arten in data/themen: ['med', id] ['score', id] ['algo', id] ['fall', id] ['mega', id] ['ekg', lex|rhythm|shock|stemi] ['sz', Szenario-id]
   const LINK = {
-    med: (id) => { const d = DRUGS.find(x => x.id === id); return d && ['💊 ' + d.name, '#/einsatz/' + id]; },
+    med: (id) => { const d = DRUGS.find(x => x.id === id); return d && [d.name, '#/einsatz/' + id]; },
     score: (id) => { const s = SCORES.find(x => x.id === id); return s && ['Score: ' + s.name, ET.scoreHref(id)]; },
-    algo: (id) => { const a = ALGOS.find(x => x.id === id); return a && ['🧭 ' + a.name, algoHref(a)]; },
-    fall: (id) => { const c = CASES.find(x => x.id === id); return c && ['🚑 Fall: ' + c.title, '#/fall/' + id]; },
-    mega: (id) => { const s = (ET.CPR_SCEN || []).find(x => x.id === id); return s && ['❤️ Megacode: ' + s.title, '#/reanimation/megacode/' + id]; },
+    algo: (id) => { const a = ALGOS.find(x => x.id === id); return a && [a.name, algoHref(a)]; },
+    fall: (id) => { const c = CASES.find(x => x.id === id); return c && ['Fall: ' + c.title, '#/fall/' + id]; },
+    mega: (id) => { const s = (ET.CPR_SCEN || []).find(x => x.id === id); return s && ['Megacode: ' + s.title, '#/reanimation/megacode/' + id]; },
     ekg: (id) => EKG_LINKS[id],
-    inv: (id) => { const v = (window.ET_INVASIV || []).find(x => x.id === id); return v && ['💉 ' + v.name, '#/invasiv/' + id]; },
+    inv: (id) => { const v = (window.ET_INVASIV || []).find(x => x.id === id); return v && [v.name, '#/invasiv/' + id]; },
     sz: (id) => { const s = (window.ET_SZENARIEN || []).find(x => x.id === id); return s && ['Szenario: ' + s.title, '#/szenario/' + id]; }
   };
   const resolveLink = ([kind, id]) => (LINK[kind] && LINK[kind](id)) || null;
@@ -226,7 +226,7 @@ window.ET = window.ET || {};
         ${t.quellen && t.quellen.length ? `<p class="note">Quellen: ${t.quellen.map(esc).join(' · ')}. Bei Abweichungen gilt die SAA/BPR 2025.</p>` : ''}`
       : `<section class="panel"><p><b>Diese Lernseite ist noch nicht ausgearbeitet.</b> Sag Claude im App-Ordner: „Füge Themenfeld ${S.tf.n} zur App hinzu“. Bis dahin findest du unten alles, was die App zu diesem Thema schon hat.</p></section>`}
       <section class="panel" id="ls-ueben"><h2 class="sh">Üben</h2><div class="row">${m.q ? `<a class="btn primary" href="#/lernen/quiz/${sub}/10">Quiz · ${Math.min(10, m.q)} von ${m.q} Fragen</a>` : ''}${m.c ? `<a class="btn" href="#/lernen/karten/${sub}">Karteikarten (${m.c})</a>` : ''}${!m.q && !m.c ? '<span class="note">Noch keine Fragen oder Karten.</span>' : ''}</div>${meter(m)}</section>
-      ${links.length ? `<section class="panel"><h2 class="sh">Passt dazu in der App</h2>${linkGroups(links).map(([g, ls]) => `<div class="lgrp"><h3 class="lgh">${g}</h3><div class="chips llinks">${ls.map(([l, h]) => `<a class="chip" href="${h}">${esc(l)}</a>`).join('')}</div></div>`).join('')}</section>` : ''}
+      ${links.length ? `<section class="panel"><h2 class="sh">Passt dazu in der App</h2>${linkGroups(links).map(([g, ls]) => `<div class="lgrp"><h3 class="lgh">${g}</h3><div class="chips llinks">${ls.map(([l, h]) => `<a class="chip" href="${h}">${esc(l.replace(/^(Fall|Megacode|Score): /, ''))}</a>`).join('')}</div></div>`).join('')}</section>` : ''}
       <div class="row"><button class="btn ${seen(sub) ? 'good' : ''}" id="seen">${seen(sub) ? '✓ Als gelesen markiert' : 'Als gelesen markieren'}</button>
         ${prev ? `<a class="btn ghost" href="#/lernen/thema/${prev[0]}">← ${esc(prev[1])}</a>` : ''}${next ? `<a class="btn ghost" href="#/lernen/thema/${next[0]}">${esc(next[1])} →</a>` : ''}</div>`;
     $('#seen').onclick = () => { if (seen(sub)) delete P.lernSeen[sub]; else P.lernSeen[sub] = Date.now(); save(); render(); };
@@ -249,7 +249,7 @@ window.ET = window.ET || {};
         <div class="qprog"><i style="width:${i / pool.length * 100}%"></i></div>
         <section class="panel quiz"><p class="eyebrow">${esc(SUBS[x.sub].tf.n + ' · ' + SUBS[x.sub].name)}</p><h2 class="qq">${esc(x.q)}</h2><p class="note">Eine oder mehrere Antworten sind richtig.</p>
           <div class="mc">${x.o.map((o, j) => `<button type="button" class="mco" data-j="${j}" aria-pressed="false"><span class="box"></span><span>${esc(o)}</span></button>`).join('')}</div>
-          <div class="row"><button class="btn primary" id="chk" disabled>Prüfen</button></div><div id="fb"></div></section>`;
+          <div class="row"><button class="btn primary" id="chk" disabled>Prüfen</button></div><div id="fb" role="status" aria-live="polite"></div></section>`;
       $$('.mco').forEach(b => b.onclick = () => { if (b.disabled) return; const j = +b.dataset.j; sel.has(j) ? sel.delete(j) : sel.add(j); b.classList.toggle('on', sel.has(j)); b.setAttribute('aria-pressed', sel.has(j)); $('#chk').disabled = !sel.size; });
       $('#chk').onclick = () => {
         const ok = x.k.length === sel.size && x.k.every(j => sel.has(j));

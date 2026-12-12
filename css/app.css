@@ -1416,3 +1416,7 @@ body:has(#skfb:not([hidden])) .skrun{padding-bottom:160px}
 .gapl .gapdel{min-height:44px;flex:none;color:var(--muted)}
 .gtoast.undo{flex-direction:row;align-items:center;gap:12px;padding:6px 8px 6px 16px}
 .gtoast.undo .btn{min-height:44px}
+
+/* 1.127.25 Übungsseiten (Impeccable Kritik 9, F5/F9/F11) */
+.strip.split svg + svg{border-top:1px solid var(--line)}
+.deckh{margin:18px 0 8px}
