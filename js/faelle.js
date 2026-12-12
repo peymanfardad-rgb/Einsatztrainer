@@ -21,6 +21,7 @@ window.ET = window.ET || {};
     { id: 'trauma', name: 'Trauma', icon: '🚑', cats: ['Trauma'] },
     { id: 'umwelt', name: 'Thermische & Umweltnotfälle', icon: '🔥', cats: ['Umwelt'], ids: ['strom', 'verbrennung'] }
   ];
+  const folderName = (c) => (FOLDERS.find(f => f.id === folderOf(c)) || { name: c.cat }).name;   // Fall-Kopf und Auswertung: derselbe Name wie der Ordner (Impeccable Kritik 4, F27)
   const folderOf = (c) => (FOLDERS.find(f => (f.ids || []).includes(c.id)) || FOLDERS.find(f => f.cats.includes(c.cat)) || { id: 'rest' }).id;
   const OPEN_KEY = 'et-faelle-open';
   const openSet = () => { try { return new Set(JSON.parse(localStorage.getItem(OPEN_KEY) || '[]')); } catch (e) { return new Set(); } };
@@ -40,7 +41,7 @@ window.ET = window.ET || {};
     const open = openSet();
     const played = CASES.filter(c => P.best[c.id] != null).length;
     app().innerHTML = `<div class="pagehead"><h1>Fälle</h1><p>Einsätze mit Live-Monitor: Jede Maßnahme kostet Zeit, der Patient reagiert. Ordner nach Fachgebiet, leicht → schwer.</p></div>
-    <div class="row"><a class="btn primary" href="#/fall/zufall" id="dice" title="Zufälliger Fall ohne Titel und Diagnose – wie eine echte Alarmierung">🎲 Zufälliger Einsatz</a></div>
+    <div class="row"><a class="btn primary" href="#/fall/zufall" id="dice" title="Zufälliger Fall ohne Titel und Diagnose – wie eine echte Alarmierung">🎲 Zufallsfall</a></div>
     <div class="row"><input class="search" id="fq" type="search" placeholder="Fall suchen, z.B. Sepsis" aria-label="Fälle durchsuchen"></div>
     <p class="note">${CASES.length} Fälle in ${groups.length} Ordnern · ${played} gespielt</p>
     <div class="row frow"><button type="button" class="btn ghost sm" id="fopen">Alle Ordner öffnen</button><button type="button" class="btn ghost sm" id="fclose">Alle schließen</button></div>
@@ -663,7 +664,7 @@ window.ET = window.ET || {};
   ET.fcNewBlind = () => { NEW_BLIND = true; };
   ET.fcDropMemory = () => { RUN = null; CASE = null; UNDO = []; };   // Selbsttest: Neuladen nachstellen (Lauf nur noch in localStorage)
   // für Heute → „Fall fortsetzen“: { href, title, t } oder null
-  ET.savedCase = () => { const sv = savedRun(); return sv && { href: sv.run.blind ? '#/fall/zufall' : '#/fall/' + sv.c.id, title: sv.run.blind ? '🎲 Einsatz' : sv.c.title, t: sv.run.t || 0, blind: !!sv.run.blind }; };   // Startseite „🎲 Zufälliger Einsatz“ (Fahrplan 28)
+  ET.savedCase = () => { const sv = savedRun(); return sv && { href: sv.run.blind ? '#/fall/zufall' : '#/fall/' + sv.c.id, title: sv.run.blind ? '🎲 Zufallsfall' : sv.c.title, t: sv.run.t || 0, blind: !!sv.run.blind }; };   // Startseite „🎲 Zufälliger Einsatz“ (Fahrplan 28)
   function pickBlind() {
     const lastId = (P.runs[P.runs.length - 1] || {}).id, pool = CASES.filter(c => c.id !== lastId);
     const wt = (c) => P.best[c.id] == null || P.best[c.id] < 65 ? 3 : 1, sum = pool.reduce((a, c) => a + wt(c), 0);
@@ -713,7 +714,7 @@ window.ET = window.ET || {};
     app().innerHTML = `
     <div class="playbar">
       <a class="btn ghost sm" href="#/faelle" aria-label="Zur Übersicht">←</a>
-      <div class="pt">${RUN.blind ? '<b>🎲 Einsatz</b><span>Titel und Diagnose verborgen</span>' : `<b>${esc(c.title)}</b><span>${esc(c.cat)} · ${LVL[c.level]}</span>`}</div>
+      <div class="pt">${RUN.blind ? '<b>🎲 Zufallsfall</b><span>Titel und Diagnose verborgen</span>' : `<b>${esc(c.title)}</b><span>${esc(folderName(c))} · ${LVL[c.level]}</span>`}</div>
       <div class="clock" id="clock" title="Einsatzzeit">00′</div>
       <button class="btn sm" id="finish">Übergabe</button>
       <div class="minivit" id="minivit" aria-hidden="true" hidden></div>
@@ -1071,7 +1072,7 @@ window.ET = window.ET || {};
     const harm = r.errs.filter(e => e.sev === 'err'), hints = r.errs.filter(e => e.sev !== 'err');
     const errLi = (e) => `<li class="${e.sev === 'err' ? 'no' : 'part'}"><span class="ic">${e.sev === 'err' ? '✗' : '!'}</span><span>${esc(e.t)}<span class="why">${esc(e.w)}</span></span><span class="pts">${e.sev === 'err' ? '−2' : ''}</span></li>`;
     const checkLi = (i) => { const cl = i.pts === i.max ? 'ok' : i.pts > 0 ? 'part' : 'no'; return `<li class="${cl}"><span class="ic">${cl === 'ok' ? '✓' : cl === 'part' ? '◐' : '✗'}</span><span>${esc(i.label)}${i.why ? `<span class="why">${esc(i.why)}</span>` : ''}</span><span class="pts">${i.pts}/${i.max}</span></li>`; };
-    app().innerHTML = `<div class="pagehead"><a class="btn ghost sm" href="#/faelle">← Übersicht</a><h1>Auswertung: ${esc(c.title)}</h1>${r.blind ? `<p><span class="tag">🎲 Blindeinsatz</span> Aufgelöst: ${esc(c.cat)} · ${LVL[c.level]}</p>` : ''}</div>
+    app().innerHTML = `<div class="pagehead"><a class="btn ghost sm" href="#/faelle">← Übersicht</a><h1>Auswertung: ${esc(c.title)}</h1>${r.blind ? `<p><span class="tag">🎲 Zufallsfall</span> Aufgelöst: ${esc(folderName(c))} · ${LVL[c.level]}</p>` : ''}</div>
     <div class="result">
       <div class="stack">
         <section class="panel"><h3>Ergebnis</h3><div class="score">${pts}<small> / ${max} Punkte</small></div>
@@ -1079,9 +1080,9 @@ window.ET = window.ET || {};
           <div class="verdict">${pct} % · ${verdict}${newBest ? ' <span class="tag good">Neuer Bestwert</span>' : firstTry ? ' <span class="tag">Erster Versuch</span>' : ''}</div>
           ${gm.length ? `<p class="gline">${gm.map(esc).join(' · ')}</p>` : ''}
           <p class="note">Einsatzdauer ${r.t} min · ${Object.keys(r.done).length} ${Object.keys(r.done).length === 1 ? 'Maßnahme' : 'Maßnahmen'}${errN ? ` · ${errN} Fehler (je −2 Punkte)` : ''}${meds.length ? ` · Medikamente: ${esc(meds.join(', '))}` : ''}</p>
-          <div class="row"><button class="btn${quizFirst ? '' : ' primary'}" id="again">Nochmal spielen</button><a class="btn" href="#/fall/${next.id}">Nächster Fall</a><a class="btn" href="#/fall/zufall" id="dice2">🎲 Zufälliger Einsatz</a></div>
-          ${ET.fqHas && ET.fqHas(c.id) ? `<div class="row"><a class="btn${quizFirst ? ' primary' : ''}" href="#/fallquiz/${c.id}" id="fqgo">🧠 Fachwissen-Quiz zu diesem Fall</a>${ET.fqBest(c.id) != null ? `<span class="note">Bestwert ${ET.fqBest(c.id)} %</span>` : ''}</div>` : ''}
-          ${ET.skillsUsed ? ET.skillsUsed(r.own).map(s => `<div class="row"><a class="btn sm" href="#/skills/${s.id}">🖐️ Skill üben: ${esc(s.name)}</a><span class="note">${ET.skRecTxt(s)}</span></div>`).join('') : ''}</section>
+          <div class="row"><button class="btn${quizFirst ? '' : ' primary'}" id="again">Nochmal spielen</button><a class="btn" href="#/fall/${next.id}">Nächster Fall</a><a class="btn" href="#/fall/zufall" id="dice2">🎲 Zufallsfall</a></div>
+          ${ET.fqHas && ET.fqHas(c.id) ? `<div class="row"><a class="btn${quizFirst ? ' primary' : ''}" href="#/fallquiz/${c.id}" id="fqgo">Fachwissen-Quiz zu diesem Fall</a>${ET.fqBest(c.id) != null ? `<span class="note">Bestwert ${ET.fqBest(c.id)} %</span>` : ''}</div>` : ''}
+          ${ET.skillsUsed ? ET.skillsUsed(r.own).map(s => `<div class="row"><a class="btn sm" href="#/skills/${s.id}">Skill üben: ${esc(s.name)}</a><span class="note">${ET.skRecTxt(s)}</span></div>`).join('') : ''}</section>
         ${miss.length || harm.length ? `<section class="panel dfirst"><h3>Beim nächsten Mal zuerst</h3>${harm.length ? `<p class="dharm">Das hat dem Patienten geschadet:</p><ul class="checks">${harm.map(errLi).join('')}</ul>` : ''}${miss.length ? `${harm.length ? '<p class="dharm">Und diese Punkte fehlten:</p>' : ''}<ul class="checks">${miss.map(checkLi).join('')}</ul>` : ''}</section>` : ''}
         ${r.doses.length ? `<section class="panel"><h3>Medikamente & Dosen</h3><ul class="checks">${r.doses.map(x => { const cl = x.j === 'ok' ? 'ok' : x.j === 'low' ? 'part' : 'no'; return `<li class="${cl}"><span class="ic">${cl === 'ok' ? '✓' : cl === 'part' ? '◐' : '✗'}</span><span>${esc(x.name)}: ${esc(x.given)}<span class="why">${esc(x.how)} · Minute ${x.m} · ${x.stop ? 'keine Anwendung: ' + esc(x.stop) : 'SAA: ' + esc(x.should)}</span></span><span class="pts">${x.j === 'ok' ? 'richtig' : x.j === 'low' ? 'zu wenig' : x.j === 'high' ? 'zu viel' : 'KI'}</span></li>`; }).join('')}</ul></section>` : ''}
         ${hints.length ? `<section class="panel"><h3>Hinweise</h3><ul class="checks">${hints.map(errLi).join('')}</ul></section>` : ''}

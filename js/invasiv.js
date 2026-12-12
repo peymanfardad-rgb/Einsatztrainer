@@ -39,7 +39,7 @@ window.ET = window.ET || {};
       ${siehe.length ? `<section class="df df-combo"><h4>Siehe auch</h4><div class="cgo">${siehe.map(x => `<a class="chip cchip" href="#/invasiv/${x.id}">→ ${esc(x.name)}</a>`).join('')}</div></section>` : ''}
       ${meds ? `<section class="df df-combo"><h4>Medikamente auf diesem Weg (Tab Einsatz)</h4><div class="cgo">${meds}</div></section>` : ''}
       <p class="note">Quelle: ${esc(window.ET_INVASIV_SOURCE || '')}, SAA S. ${it.s}</p>
-      ${sk ? `<section class="df ueben"><h4>Üben</h4><div class="row"><a class="btn primary sm" href="#/skills/${sk.id}">🖐️ Skill üben: ${esc(sk.name)}</a><span class="note">Schritte in der richtigen Reihenfolge – Lernmodus oder Prüfung</span></div></section>` : ''}</div>`;
+      ${sk ? `<section class="df ueben"><h4>Üben</h4><div class="row"><a class="btn primary sm" href="#/skills/${sk.id}">Skill üben: ${esc(sk.name)}</a><span class="note">Schritte in der richtigen Reihenfolge – Lernmodus oder Prüfung</span></div></section>` : ''}</div>`;
   }
   const itemHTML = (it, fid) => `<details class="panel drug" data-id="${it.id}" data-f="${fid}" id="i-${fid}-${it.id}" ${S.open.includes(fid + ':' + it.id) ? 'open' : ''}><summary><b role="heading" aria-level="3">${esc(it.name)}</b><span>SAA S. ${it.s}</span></summary><div class="dbody"></div></details>`;
 

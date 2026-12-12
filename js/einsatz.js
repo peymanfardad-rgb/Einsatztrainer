@@ -182,7 +182,7 @@ window.ET = window.ET || {};
   const firstLine = (s) => { const l = String(s).trim().split(/\n/)[0]; return l.length > 70 ? l.slice(0, 68) + ' …' : l; };
   const dnMark = (id) => dnote(id) ? '<span class="dnmark" role="img" aria-label="mit eigener Notiz" title="Meine Notiz">📝</span>' : '';
   const noteHTML = (d) => { const n = dnote(d.id);
-    return `<details class="dnote" data-dn="${d.id}"><summary><span aria-hidden="true">📝</span><b>Meine Notiz</b><span class="dnprev">${n ? esc(firstLine(n)) : 'hinzufügen'}</span></summary>
+    return `<details class="dnote" data-dn="${d.id}"><summary><span class="dnic" aria-hidden="true">${ET.ico('📝')}</span><b>Meine Notiz</b><span class="dnprev">${n ? esc(firstLine(n)) : 'hinzufügen'}</span></summary>
       <textarea class="dntext" rows="4" aria-label="Meine Notiz zu ${esc(d.name)}" placeholder="z. B. auf unserer Wache als Fertigspritze, Fach 3">${esc(n)}</textarea>
       <p class="note dnst">Wird automatisch gespeichert – nur auf diesem Gerät (und in der Sicherung).</p></details>`; };
   let dnTimer = null;
@@ -217,7 +217,7 @@ window.ET = window.ET || {};
   function uebenHTML(d) {
     const D = ET.DRUG_DECK, it = D && D.learnable.find(x => x.id === d.id); if (!it) return '';
     const [k, n] = D.learnedOf(it);
-    return `<section class="df ueben"><h4>Üben</h4><div class="row"><a class="btn primary sm" href="#/medikamente/karten/${d.id}">🃏 ${esc(d.name)} üben</a><span class="note">${n} Karten inkl. Dosis-Fragen · ${k}/${n} gelernt · freies Üben, ändert keine Termine</span></div></section>`;
+    return `<section class="df ueben"><h4>Üben</h4><div class="row"><a class="btn primary sm" href="#/medikamente/karten/${d.id}">${esc(d.name)} üben</a><span class="note">${n} Karten inkl. Dosis-Fragen · ${k}/${n} gelernt · freies Üben, ändert keine Termine</span></div></section>`;
   }
   const drugDetails = (d, fid, fs, note) => {
     const key = fid + ':' + d.id, sch = fs && (X.D[d.id] || []).find(s => s.id === fs);
@@ -256,7 +256,7 @@ window.ET = window.ET || {};
     <div class="row frow"><button type="button" class="btn ghost sm" id="fAll">Alle Ordner öffnen</button><button type="button" class="btn ghost sm" id="fNone">Alle schließen</button></div>
     <div id="dsearch" class="drugs"></div>
     <div class="folders" id="dfold">${areaHTML()}</div>
-    ${(() => { const n = ET.SRS ? ET.SRS.queue((x) => x.deck === 'med').all.length : 0; return `<section class="panel ueben"><h2>Üben</h2><div class="row"><a class="btn sm" href="#/medikamente/karten" id="medDeck">🃏 Karteikarten Medikamente${n ? ` (${n})` : ''}</a><span class="note">Fällige und neue Karten aller Medikamente inkl. Dosis-Fragen. Ein einzelnes Medikament: im Medikament ganz unten „üben“.</span></div></section>`; })()}
+    ${(() => { const n = ET.SRS ? ET.SRS.queue((x) => x.deck === 'med').all.length : 0; return `<section class="panel ueben"><h2>Üben</h2><div class="row"><a class="btn sm" href="#/medikamente/karten" id="medDeck">Karteikarten Medikamente${n ? ` (${n})` : ''}</a><span class="note">Fällige und neue Karten aller Medikamente inkl. Dosis-Fragen. Ein einzelnes Medikament: im Medikament ganz unten „üben“.</span></div></section>`; })()}
     <p class="note mfoot">Für jede Anwendung: 1. Gabe, Repetition, Höchstdosis und Dosierschema – nie über der Höchstdosis. Alter und Gewicht kannst du oben („Berechnet für …“ antippen) oder direkt im geöffneten Medikament eingeben. Nur zu Ausbildungszwecken. Maßgeblich sind die SAA/BPR 2025 und die Freigaben deines ÄLRD. Ohne Gewicht wird es aus dem Alter geschätzt, ohne Alter gilt ein Erwachsener. Volumenangaben „Beispiel“ sind übliche Verdünnungen, keine SAA-Vorgabe.</p>`;
 
     const bindPat = (root) => $$('[data-k]', root).forEach(el => {
@@ -329,7 +329,7 @@ window.ET = window.ET || {};
     // Suche: flache Trefferliste A–Z (jedes Medikament einmal), Ordner ausgeblendet
     $('#dq').oninput = () => {
       const q = $('#dq').value.trim().toLowerCase();
-      $('#dfold').hidden = !!q;
+      $('#dfold').hidden = !!q; $('.msearch').classList.toggle('searching', !!q);
       const hits = q ? items.filter(d => [d.name, d.wirkstoff, d.gruppe, ...(d.ind || []), ...(d.bpr || []).map(b => b.t), ...(X.D[d.id] || []).map(s => s.l), dnote(d.id)].join(' ').toLowerCase().includes(q)) : [];
       // keine Treffer: ähnliche Namen vorschlagen und zurück zur Liste A–Z (Impeccable F18)
       const near = () => { const w = q.slice(0, 3), tok = (d) => [d.name, d.wirkstoff].join(' ').toLowerCase().split(/[\s(),/-]+/);

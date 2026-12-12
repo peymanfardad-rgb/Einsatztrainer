@@ -63,7 +63,7 @@ main.wrap{padding-top:16px;padding-bottom:24px;min-height:60vh}
 
 /* Tabbar unten (Handy) */
 .tabbar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--surface);border-top:1px solid var(--line);display:grid;grid-auto-flow:column;grid-auto-columns:minmax(58px,1fr);overflow-x:auto;scrollbar-width:none;padding-bottom:env(safe-area-inset-bottom)}
-.tabbar a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 0 7px;font-size:.7rem;min-width:0;overflow:hidden;font-weight:600;color:var(--muted);text-decoration:none}
+.tabbar a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 0 7px;font-size:.78rem;min-width:0;overflow:hidden;font-weight:600;color:var(--muted);text-decoration:none}
 .tabbar svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .tabbar a.on{color:var(--accent)}
 body.playing .tabbar{display:none} body.playing{padding-bottom:0}
@@ -126,7 +126,7 @@ details.panel[open]>summary::after{transform:rotate(180deg)}
 .playbar .pt{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.2}
 .playbar .pt b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .playbar .pt span{color:var(--muted);font-size:.8rem}
-.clock{font:800 1.25rem/1 ui-monospace,SFMono-Regular,Consolas,monospace;background:#05090a;color:#F3D23F;padding:8px 12px;border-radius:8px}
+.clock{font:800 1.25rem/1 ui-monospace,SFMono-Regular,Consolas,monospace;background:#05090a;color:#F4F4F0;padding:8px 12px;border-radius:8px}
 .play{display:grid;gap:14px}
 .col-l,.col-r{display:grid;gap:14px;align-content:start;min-width:0}
 @media (min-width:900px){
@@ -384,11 +384,11 @@ body.playing .exambar{bottom:calc(16px + env(safe-area-inset-bottom))}
 .dsch{margin:10px 0 6px}
 .dsch .chip{font-size:.84rem;min-height:36px;padding:6px 12px;text-align:left}
 .dsch1{margin:10px 0 6px;font-weight:700;color:var(--accent)}
-.dres{border:2px solid var(--good);background:var(--good-soft);border-radius:12px;padding:10px 12px;display:grid;gap:6px}
+.dres{border:2px solid var(--accent);background:var(--accent-soft);border-radius:12px;padding:10px 12px;display:grid;gap:6px}
 .dres.stop{border-color:var(--bad);background:var(--surface-2)}
 .dres.stop .dbig b{color:var(--muted);text-decoration:line-through}
 .dbig{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
-.dbig b{font-size:1.7rem;line-height:1.1;color:var(--good)}
+.dbig b{font-size:1.7rem;line-height:1.1;color:var(--accent)}
 .dlab{font-size:.75rem;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
 .dcalc{margin:0;font-size:.88rem;color:var(--muted)}
 .drow{display:grid;grid-template-columns:9.5em 1fr;gap:8px;font-size:.9rem}
@@ -449,10 +449,6 @@ details.ind .drug{background:var(--surface)}
 .scfind .m{font-family:ui-monospace,Consolas,monospace;color:var(--muted)}
 .act.fit{border-color:var(--warn)}
 .opt .why{display:block;color:var(--muted);font-size:.84rem}
-/* Tab „Anwendung“ hervorgehoben: Kreis um das Symbol (unten) bzw. Rahmen (oben) */
-.tabbar a.hl .ring{display:grid;place-items:center;width:36px;height:36px;margin:-6px 0 -2px;border-radius:50%;border:2px solid var(--accent);background:var(--accent-soft)}
-.tabbar a.hl .ring svg{width:22px;height:22px}
-.tabbar a.hl.on .ring{background:var(--accent);color:var(--accent-ink)}
 .swatch{display:inline-block;width:14px;height:14px;border-radius:4px;border:1px solid var(--line);margin-right:6px;vertical-align:-2px}
 .stbl tr.szhit td{background:var(--good-soft);font-weight:700}
 .szres{font-weight:650}
@@ -852,7 +848,7 @@ details.ekgp[open]>summary{margin-bottom:8px}
 /* Krankheitsbilder (1.79): Kennzahlen, Fall auf der Karte, vollständiger Text, Musterlösung */
 .kbzahlen{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
 .kbz{border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--surface-2)}
-.kbz span{display:block;font-size:.75rem;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.kbz span{display:block;font-size:.8rem;font-weight:600;color:var(--muted)}
 .kbz b{display:block;font-size:.95rem;margin-top:2px}
 .kbfall{text-align:left;font-size:.9rem;background:var(--surface-2);border-radius:8px;padding:8px 10px;margin:6px 0 10px}
 details.kbvoll{margin-top:12px;border:1px solid var(--line);border-radius:10px;padding:8px 10px}
@@ -1083,8 +1079,6 @@ details.lsec>summary{padding:10px 2px}
 .lsec .lsb .checks li{background:var(--surface-2)}
 
 /* Feinschliff Runde 2 1.99.16 (Impeccable Kritik 2, F10/F11 + Pfeil) */
-/* F10: Einsatz-Tab nur als aktiv gefüllt; sonst neutraler Ring wie die anderen Tabs (Form bleibt, kein Springen) */
-.tabbar a.hl:not(.on) .ring{border-color:var(--line);background:transparent}
 /* Pfeil ▾ bleibt rechts mittig, auch wenn die Beschreibung zweizeilig umbricht */
 .drug>summary{position:relative;padding-right:24px}
 .drug>summary::after{position:absolute;right:2px;top:0;bottom:0;display:flex;align-items:center}
@@ -1221,3 +1215,11 @@ details.panel.dmore>summary h3 small{font-weight:600;color:var(--muted)}
 .gline{margin:8px 0 0;font-weight:700;color:var(--accent)}
 /* F18: Linien-Icons im Profil */
 .lsec .lsi .ico{width:22px;height:22px}
+
+/* 1.126.1 Kritik 4, P3: Dosis blau statt „richtig“-grün (F12), Uhr nicht in AF-Gelb (F22), Tab-Beschriftung größer (F37),
+   Krankheitsbild-Etiketten ohne Versalien (F26), Lernseiten-Abschnitte mit Luft (F29), Notiz-Icon (F19), Ordner-Knöpfe bei Suche weg (F24) */
+.dnote>summary .dnic .ico{width:18px;height:18px;color:var(--accent)}
+.dnote>summary .dnic{display:inline-flex}
+.msearch.searching ~ .frow{display:none}
+#app>.panel:is(.lkurz,.lab,.lmerke,.lfallen)+.panel{margin-top:14px}
+.dnone{margin-bottom:14px}
