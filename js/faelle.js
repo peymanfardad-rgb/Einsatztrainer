@@ -729,7 +729,7 @@ window.ET = window.ET || {};
         <section class="monitor" aria-label="Patientenmonitor">
           <canvas id="mon"></canvas>
           <div class="nums" id="nums"></div>
-          <div class="mon-tools"><button class="mt" id="beep" aria-pressed="${SET.beep}">${ET.ico(SET.beep ? '🔊' : '🔈')} Ton</button><button class="mt" id="strip" hidden title="Rhythmusstreifen ausdrucken – kostet keine Zeit">${ET.ico('🖨')} Streifen drucken</button><label class="mt nibpsel" id="nibpw" hidden title="Automatische Blutdruckmessung – kostet keine Zeit">NIBP auto <select id="nibp" aria-label="Intervall der automatischen Blutdruckmessung"><option value="0">aus</option><option value="3">3 min</option><option value="5">5 min</option><option value="10">10 min</option></select></label></div>
+          <div class="mon-tools"><button class="mt" id="beep" aria-pressed="${SET.beep}">${ET.ico(SET.beep ? '🔊' : '🔈')} Ton</button><button class="mt" id="strip" hidden title="Rhythmusstreifen ausdrucken – kostet keine Zeit">${ET.ico('🖨')} Streifen drucken</button><span class="nibpw" id="nibpw" hidden><select class="mt" id="nibp" title="Automatische Blutdruckmessung – kostet keine Zeit" aria-label="Automatische Blutdruckmessung (NIBP), Intervall"><option value="0">NIBP auto: aus</option><option value="3">NIBP alle 3 min</option><option value="5">NIBP alle 5 min</option><option value="10">NIBP alle 10 min</option></select></span></div>
         </section>
         <p class="monoff">Monitor: noch nichts angeschlossen.</p>
         <details class="panel twelve-wrap" id="twelve" hidden></details>
@@ -967,7 +967,8 @@ window.ET = window.ET || {};
     if (fb && neu.length && !quiet) {
       fb.innerHTML = neu.map(l => `<p class="${l.kind}">${l.b ? `<b>${esc(l.b)}.</b> ` : ''}${esc(l.x)}</p>`).join('') + '<button type="button" class="fbx" aria-label="Schließen">×</button>';
       fb.hidden = false; fb.classList.remove('show'); void fb.offsetWidth; fb.classList.add('show');
-      fb.querySelector('.fbx').onclick = () => { fb.hidden = true; };
+      fb.querySelector('.fbx').onclick = (e) => { e.stopPropagation(); fb.hidden = true; };
+      fb.onclick = () => { fb.hidden = true; const dr = $('#logdrop'); if (dr && dr.hidden && matchMedia('(max-width:899px)').matches) $('#logbar').click(); };   // Impeccable Kritik 7, F1
       clearTimeout(fb._t); fb._t = setTimeout(() => { fb.hidden = true; }, neu.some(l => l.kind === 'err' || l.kind === 'warn') ? 7000 : 4000);
     }
     // EKG-Ausdrucke: jeder Ausdruck einzeln, neuester oben offen, ältere zugeklappt (neu gezeichnet nur, wenn sich die Anzahl ändert)
