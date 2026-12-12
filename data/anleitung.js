@@ -22,7 +22,7 @@ window.ET_ANLEITUNG = {
       id: 'tabs', icon: '🧭', t: 'Die vier Tabs',
       p: ['Unten (am PC oben) wechselst du zwischen vier Bereichen. Oben rechts ist dein **Profil** (auch ganz unten auf „Heute“).'],
       tabs: [
-        { name: 'Heute', href: '#/', icon: '☀️', text: 'Dein Startpunkt: Fall fortsetzen, 🎲 Zufallsfall (ohne Titel – wie eine echte Alarmierung), Empfehlungen für heute und „Wiederholen“ mit Wissenslücke und fälligen Karten.' },
+        { name: 'Heute', href: '#/', icon: '☀️', text: 'Dein Startpunkt: Fall fortsetzen, 🎲 Zufallsfall (ohne Titel – wie eine echte Alarmierung) – nach einem schwachen Fall zuerst „Nochmal“ –, Empfehlungen für heute und „Wiederholen“ mit Wissenslücke und fälligen Karten.' },
         { name: 'Training', href: '#/training', icon: '🚑', text: 'Selbst handeln und üben.', items: [
           ['Fälle', 'Einsätze mit Live-Monitor – von der Alarmierung bis zur Übergabe, mit Auswertung; dazu der Ordner ⚖️ Recht, Organisation & Kommunikation mit Entscheidungs-Szenarien (Geschichte in Abschnitten, nach jedem eine Frage)'],
           ['Prüfungssimulation', 'Fall, 30 Fragen und Megacode – wie im Examen'],
@@ -41,7 +41,7 @@ window.ET_ANLEITUNG = {
           ['Meine Begriffe', 'deine eigenen Erklärungen und Notizen zu Medikamenten']
         ] },
         { name: 'Einsatz', href: '#/einsatz-ordner', icon: '💊', text: 'Schnell nachschlagen im Dienst. Die Suche oben findet Medikamente, Scores, Algorithmen und Maßnahmen.', items: [
-          ['Medikamente & Dosisrechner', 'jede Anwendung nach SAA/BPR 2025, Dosis für Alter und Gewicht – nie über der Höchstdosis; zuerst die Kontraindikationen prüfen'],
+          ['Medikamente & Dosisrechner', 'jede Anwendung nach SAA/BPR 2025, Dosis für Alter und Gewicht – nie über der Höchstdosis; die Kontraindikationen stehen offen über der Dosis'],
           ['Scores & Schemata', 'Schnellrechner: GCS, BE-FAST, NEXUS, qSOFA, NEWS2 und mehr'],
           ['Reanimation', 'ALS, PLS, Neugeborene, Post-ROSC'],
           ['Leitsymptome (BPR)', 'Dyspnoe, Brustschmerz, Synkope, Blutung, Schock, Neuro …'],
@@ -69,7 +69,7 @@ window.ET_ANLEITUNG = {
       id: 'sicherung', icon: '💾', t: 'Dein Lernstand und die Sicherung',
       p: [
         'Dein Fortschritt liegt **nur auf diesem Gerät** – kein Konto, keine Cloud.',
-        'Sichere ihn regelmäßig: Profil → „Sicherung & Übertragen“ → **„Lernstand sichern (Datei)“**. Wird es Zeit, zeigt der Profil-Chip oben einen Punkt.',
+        'Sichere ihn regelmäßig: Profil → „Sicherung & Übertragen“ → **„Lernstand sichern (Datei)“**. Wird es Zeit, steht am Profil-Chip oben „Sichern“.',
         '**Neues Handy:** die Sicherungsdatei auf das neue Gerät schicken (Messenger, E-Mail, Cloud) und dort „Sicherung laden“. Karten-Plan, Begriffe und Notizen kommen mit.',
         'Achtung: Browserdaten löschen oder die App deinstallieren löscht den Lernstand – vorher sichern.'
       ],

@@ -453,7 +453,6 @@ details.ind .drug{background:var(--surface)}
 .tabbar a.hl .ring{display:grid;place-items:center;width:36px;height:36px;margin:-6px 0 -2px;border-radius:50%;border:2px solid var(--accent);background:var(--accent-soft)}
 .tabbar a.hl .ring svg{width:22px;height:22px}
 .tabbar a.hl.on .ring{background:var(--accent);color:var(--accent-ink)}
-.nav a.hl{box-shadow:inset 0 0 0 2px var(--accent)}
 .swatch{display:inline-block;width:14px;height:14px;border-radius:4px;border:1px solid var(--line);margin-right:6px;vertical-align:-2px}
 .stbl tr.szhit td{background:var(--good-soft);font-weight:700}
 .szres{font-weight:650}
@@ -639,7 +638,7 @@ details.lsec>summary{cursor:pointer;list-style:none;display:grid;grid-template-c
 details.lsec>summary::-webkit-details-marker{display:none}
 details.lsec>summary::after{content:"▾";grid-area:c;color:var(--muted);transition:transform .2s}
 details.lsec[open]>summary::after{transform:rotate(180deg)}
-.lsec .lsi{grid-area:i;font-size:1.3rem}
+.lsec .lsi{grid-area:i;color:var(--accent)}
 .lsec summary b{grid-area:t;font-family:var(--fd);font-size:1.05rem}
 .lsec .lsn{grid-area:n;color:var(--muted);font-size:.86rem}
 .lsec summary .meter.sm{grid-area:m;width:90px;min-width:0;flex:none;height:8px;margin:0}
@@ -1042,7 +1041,6 @@ details.ind .drug{background:var(--surface-2);box-shadow:none}
 .folders{grid-template-columns:minmax(0,1fr)}
 
 /* KI zuerst 1.99.11 (Impeccable Kritik 2, F2) */
-.kijump{display:block;width:100%;text-align:left;margin:8px 0;padding:8px 12px;min-height:44px;border:1px solid var(--bad);border-radius:10px;background:var(--bad-soft);color:var(--bad);font:inherit;font-weight:700;cursor:pointer}
 .df-ki{scroll-margin-top:140px}
 .df-ki:focus{outline:2px solid var(--bad);outline-offset:4px}
 
@@ -1200,3 +1198,26 @@ table.stbl.stack{display:table}
 .df-ki{background:var(--bad-soft);border:1px solid var(--bad)}
 .df-vorsicht,.df-ueber{background:var(--warn-soft)}
 .df-vorsicht h4,.df-ueber h4{color:var(--warn)}
+
+/* 1.126.0 Kritik 4, restliche P2 */
+/* F16: „Einsatz“ oben durch Trennstrich abgesetzt, nicht durch einen Rahmen wie ein Fokus-/Aktiv-Zustand */
+.nav a.hl{position:relative;margin-left:9px}
+.nav a.hl::before{content:"";position:absolute;left:-7px;top:22%;bottom:22%;width:1px;background:var(--line)}
+/* F17: Sicherung fällig als Text am Profil-Chip */
+.gdot{width:auto;height:auto;border-radius:99px;box-shadow:none;background:var(--warn-soft);color:var(--warn);font-size:.72rem;font-weight:700;padding:1px 7px}
+/* F11: Kontraindikationen offen über der Dosis */
+.kitop{margin:4px 0 10px}
+.drug .kitop>summary{cursor:pointer;list-style:none;display:flex;flex-wrap:nowrap;align-items:baseline;gap:8px;min-height:32px}
+.kitop h4{flex:1;min-width:0}
+.kitop>summary::-webkit-details-marker{display:none}
+.kitop>summary::after{content:"▾";margin-left:auto;color:var(--bad);transition:transform .2s}
+.kitop[open]>summary::after{transform:rotate(180deg)}
+.kitop h4{margin:0}
+.kitop h4 small{font-weight:600;color:var(--muted);margin-left:4px}
+.kitop ul{margin-top:6px}
+/* F8 / F9: Auswertung – Nebensachen zugeklappt, Abzeichen als Zeile */
+details.panel.dmore>summary h3{margin:0}
+details.panel.dmore>summary h3 small{font-weight:600;color:var(--muted)}
+.gline{margin:8px 0 0;font-weight:700;color:var(--accent)}
+/* F18: Linien-Icons im Profil */
+.lsec .lsi .ico{width:22px;height:22px}

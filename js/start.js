@@ -48,8 +48,9 @@ window.ET = window.ET || {};
     const decks = (ET.DECK_NAMES || []).filter(([k]) => k !== 'luecke');
     return `<section class="panel wdh"><h2>Wiederholen</h2>
       ${ET.hubRows([
-        ['#/luecken', '🧩', 'Wissenslücke', gn ? `${gd} fällig · ${gn} Fehler gespeichert` : 'Noch keine Fehler – Falsches landet automatisch hier', 'gap', 'hl'],
-        ['#/karten/lernen', '🃏', n ? `Karten lernen (${n})` : 'Karten lernen', `${s.due} fällig · ${s.fresh} neu · ${s.learned}/${s.total} gelernt`, 'srs']
+        // hervorgehoben wird, wo Arbeit fällig ist (Impeccable Kritik 4, F36); Gesamtzahl der Karten steht im Profil
+        ['#/luecken', '🧩', 'Wissenslücke', gn ? `${gd} fällig · ${gn} Fehler gespeichert` : 'Noch keine Fehler – Falsches landet automatisch hier', 'gap', gd ? 'hl' : ''],
+        ['#/karten/lernen', '🃏', n ? `Karten lernen (${n})` : 'Karten lernen', `${s.due} fällig · ${s.fresh} neu heute`, 'srs', !gd && n ? 'hl' : '']
       ])}
       <details class="decks"><summary>Alle Decks (${decks.length})</summary>
         <ul class="checks srsdecks">${decks.map(([k, ic, name]) => { const f = (x) => x.deck === k, d = S.summary(f), q = S.queue(f).all.length;
@@ -67,15 +68,18 @@ window.ET = window.ET || {};
     // Erster Besuch (Impeccable F18 / Onboarding): ein Weg zum ersten Fall statt leerer Zähler; weg nach dem ersten Fall oder „Später“
     const firstCase = CASES.filter(c => !c.kits || !c.kits.length).sort((a, b) => a.level - b.level)[0] || CASES[0];
     const welcome = !P.runs.length && !P.welcomeDone && !sv && firstCase;
+    // nach einem schwachen Fall (< 65 %): „Nochmal“ ist der Hauptknopf, der Zufallsfall daneben (Impeccable Kritik 4, F10)
+    const retry = !sv && lastCase && lastRun.pct < 65;
+    const lastBtn = lastCase ? `<a class="btn ${retry ? 'primary ' : ''}big" href="#/fall/${lastCase.id}" id="lastCase" title="Den zuletzt gespielten Fall noch einmal spielen">↺ ${retry ? 'Nochmal' : 'Letzter Fall'}: ${esc(lastCase.title)}${retry ? ` <small>(${lastRun.pct} %)</small>` : ''}</a>` : '';
     app().innerHTML = `<div class="pagehead"><h1>Heute</h1></div>
     ${welcome ? `<section class="panel welcome" id="welcome"><h2>Willkommen im EinsatzTrainer</h2>
       <p>Du übst echte Einsätze nach SAA/BPR 2025: Alarmierung lesen, einschätzen, handeln, übergeben. Ein Fall dauert 5–10 Minuten, danach siehst du deine Bewertung.</p>
       <div class="row"><a class="btn primary" href="#/fall/${firstCase.id}" id="welcomeGo">▶ Ersten Fall spielen</a><button type="button" class="btn ghost sm" id="welcomeOk">Später</button></div>
       <p class="note">Fehler landen automatisch in der Wissenslücke. Nachschlagen im Dienst: Tab Einsatz. Alles im Überblick: <a href="#/anleitung">So funktioniert's</a></p></section>` : ''}
-    <div class="row qact">${resume}<a class="btn ${sv || welcome ? '' : 'primary '}big" href="#/fall/zufall" id="heroDice" title="Zufälliger Fall ohne Titel und Diagnose – wie eine echte Alarmierung">🎲 Zufallsfall</a>${!sv && lastCase ? `<a class="btn big" href="#/fall/${lastCase.id}" id="lastCase" title="Den zuletzt gespielten Fall noch einmal spielen">↺ Letzter Fall: ${esc(lastCase.title)}</a>` : ''}</div>
+    ${welcome ? '' : `<div class="row qact">${resume}${retry ? lastBtn : ''}<a class="btn ${sv || retry ? '' : 'primary '}big" href="#/fall/zufall" id="heroDice" title="Zufälliger Fall ohne Titel und Diagnose – wie eine echte Alarmierung">🎲 Zufallsfall</a>${!sv && lastCase && !retry ? lastBtn : ''}</div>`}
     ${P.fsrsNotice ? `<section class="panel backupbar" id="fsrsNote"><span>🃏 <b>Karteikarten neu: Planung wie bei Anki (FSRS).</b> Nach „Antwort zeigen“ bewertest du mit Nochmal / Schwer / Gut / Einfach. Der alte Kartenstand wurde gesichert (Profil → Einstellungen), die Karten beginnen neu – dein Level bleibt.</span>
       <span class="row"><a class="btn primary sm" href="#/karten">Karten ansehen</a><button class="btn ghost sm" id="fsrsOk">OK</button></span></section>` : ''}
-    ${welcome ? todayHTML(true) : `<div class="homegrid">${todayHTML()}
+    ${welcome ? '' : `<div class="homegrid">${todayHTML()}
     ${reviewHTML()}</div>`}
     <p class="homeprof"><a class="btn" href="#/profil">Profil: Lernstand, Sicherung, Einstellungen</a></p>
 `;

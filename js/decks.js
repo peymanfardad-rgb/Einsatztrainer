@@ -132,11 +132,11 @@ window.ET = window.ET || {};
     : `<ul class="bpr">${b.map(x => `<li><span class="area a-${x.area === 'Krankheitsbild' ? 'kb' : x.area === 'Leitsymptom' ? 'ls' : 'ks'}">${esc(x.area)}</span><span><b>${esc(x.t)}</b>${x.note ? ` <span class="muted">– ${esc(x.note)}</span>` : ''}</span><span class="pg">S. ${x.s}</span></li>`).join('')}</ul>`;
   const hasVal = (v) => v && (!Array.isArray(v) || v.length) && !(Array.isArray(v) ? v.length === 1 && /^entfällt/i.test(v[0]) : /^entfällt/i.test(v));
   // noCombo: Kombinationen nicht anzeigen (der Einsatz-Tab zeigt sie selbst weiter oben)
-  const drugFacts = (d, noCombo) => `<div class="dfacts">
+  const drugFacts = (d, noCombo, skip = []) => `<div class="dfacts">
     ${d.wirkstoff ? `<div class="dmeta"><span><b>Wirkstoff:</b> ${esc(d.wirkstoff)}</span>${d.konz ? `<span><b>Konzentration:</b> ${esc(d.konz)}</span>` : ''}<span><b>Gruppe:</b> ${esc(d.gruppe)}</span></div>` : ''}
     ${noCombo !== true && ET.comboHTML ? ET.comboHTML(d.id, ET.einsatzLink) + `<p class="note"><a href="#/einsatz/${d.id}">Dosis für einen Patienten berechnen (Tab Einsatz) →</a></p>` : ''}
     <section class="df df-bpr"><h4>Krankheitsbilder (BPR)</h4>${bprHTML(d.bpr)}</section>
-    ${DRUG_FIELDS.filter(([k]) => d[k] != null && (Array.isArray(d[k]) ? d[k].length : d[k])).map(([k, l]) => `<section class="df df-${k}"><h4>${l}</h4>${listHTML(d[k])}</section>`).join('')}
+    ${DRUG_FIELDS.filter(([k]) => !skip.includes(k) && d[k] != null && (Array.isArray(d[k]) ? d[k].length : d[k])).map(([k, l]) => `<section class="df df-${k}"><h4>${l}</h4>${listHTML(d[k])}</section>`).join('')}
     ${d.s ? `<p class="note">Quelle: ${esc(window.ET_DRUGS_SOURCE || '')}, SAA S. ${d.s}</p>` : ''}</div>`;
   const DRUG_ASK = [['bpr', 'In welchen Krankheitsbildern (BPR) wird es eingesetzt'], ['ind', 'Indikationen'], ['dosis', 'Dosierung'], ['ki', 'Keine Anwendung, wenn …'], ['vorsicht', 'Nutzen-/Risiko-Abwägung, wenn …'], ['alter', 'Altersbegrenzung'], ['uaw', 'Unerwünschte Wirkungen'], ['bes', 'Besonderheiten'], ['gruppe', 'Arzneimittelgruppe'], ['konz', 'Konzentration']];
   const DRUG_DECK = makeDeck({

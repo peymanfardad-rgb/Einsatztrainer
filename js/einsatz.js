@@ -199,17 +199,18 @@ window.ET = window.ET || {};
     });
   }
   // Erst die Kontraindikationen (Impeccable Kritik 2, F2): rote Zeile über der Dosis, springt zu „Keine Anwendung, wenn …“ im selben Medikament
-  const kiJump = (d) => { const n = (d.ki || []).filter(x => !x.startsWith('## ') && !/^entfällt$/i.test(x)).length;
-    return n ? `<button type="button" class="kijump" data-ki>⚠ Erst prüfen: ${n} ${n === 1 ? 'Kontraindikation' : 'Kontraindikationen'} ↓</button>` : ''; };
+  // Kritik 4, F11: die Liste selbst steht offen über der Dosis (zuklappbar), unten im Medikament nicht noch einmal
+  const kiTop = (d) => { const l = (d.ki || []).filter(x => !/^entfällt$/i.test(x)), n = l.filter(x => !x.startsWith('## ')).length;
+    return n ? `<details class="df df-ki kitop" open><summary><h4>⚠ Erst prüfen: keine Anwendung, wenn … <small>${n} ${n === 1 ? 'Kontraindikation' : 'Kontraindikationen'}</small></h4></summary>${ET.listHTML(l)}</details>` : ''; };
   function drugBody(d, p, fid, fs) {
     const sch = X.D[d.id] || [], sid = schemeOf(d, fid, fs);
     return `${sch.length > 1 ? `<div class="chips llinks dsch" role="group" aria-label="Anwendung">${sch.map(s => `<button type="button" class="chip ${s.id === sid ? 'on' : ''}" data-s="${s.id}">${esc(s.l)}</button>`).join('')}</div>` : sch.length ? `<p class="dsch1">${esc(sch[0].l)}</p>` : ''}
-      ${kiJump(d)}
+      ${kiTop(d)}
       ${kidBoxHTML(d, sid)}
       <div class="dresw" data-s="${sid || ''}">${sid ? resultOrAsk(d, sid) : ''}</div>
       ${noteHTML(d)}
       ${comboHTML(d.id, einsatzLink)}
-      ${ET.drugFacts(d, true)}
+      ${ET.drugFacts(d, true, (d.ki || []).some(x => !x.startsWith('## ') && !/^entfällt$/i.test(x)) ? ['ki'] : [])}
       ${uebenHTML(d)}`;
   }
   // „Üben“ ganz unten im Medikament (Schritt 29: Nachschlagen zuerst, Üben als zweite Tür): freies Üben aller Karten inkl. Dosis-Fragen
@@ -288,7 +289,6 @@ window.ET = window.ET || {};
         setNote(d.id, ta.value);
         $$(`.dnote[data-dn="${d.id}"] .dntext`).forEach(o => { if (o !== ta) o.value = ta.value; });   // dasselbe Medikament in einem anderen Ordner
       }));
-      $$('[data-ki]', body).forEach(b => b.onclick = () => { const k = body.querySelector('.df-ki'); if (k) { k.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); k.setAttribute('tabindex', '-1'); k.focus({ preventScroll: true }); } });
     };
     // Eingabe geändert: alle anderen Felder angleichen, Ergebnisse neu rechnen (Fokus bleibt im Feld)
     function refresh(src) {

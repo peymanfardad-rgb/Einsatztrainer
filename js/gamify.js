@@ -103,22 +103,26 @@ window.ET = window.ET || {};
     clearTimeout(t._t); t._t = setTimeout(() => { t.hidden = true; }, 4500);
   }
   // nach jedem Seitenwechsel: neue Abzeichen / neues Level melden, Kopfzeilen-Chip aktualisieren
-  function check() {
+  // quiet: nichts einblenden, sondern die Meldungen zurückgeben (Auswertung zeigt sie im Ergebnis, Impeccable Kritik 4, F9)
+  function check(opt) {
+    const quiet = !!(opt && opt.quiet), msgs = [];
+    const say = (h, txt) => quiet ? msgs.push(txt) : toast(h);
     P.badges = P.badges || {};
     const fresh = BADGES.filter(b => !P.badges[b[0]] && b[4]());
     const xp = totalXP(), lv = levelOf(xp);
     const first = P.lvlSeen == null; // erster Start: vorhandenen Stand still übernehmen
     let changed = false;
-    if (fresh.length) { fresh.forEach(b => { P.badges[b[0]] = Date.now(); }); changed = true; if (!first) toast(`<b>🏅 Abzeichen freigeschaltet</b><span>${fresh.map(b => `${b[1]} ${esc(b[2])}`).join(' · ')}</span>`); }
-    if (P.lvlSeen !== lv.n) { if (!first && lv.n > P.lvlSeen) toast(`<b>⭐ Level ${lv.n} erreicht</b><span>${esc(lv.name)} – ${xp} XP</span>`); P.lvlSeen = lv.n; changed = true; }
+    if (fresh.length) { fresh.forEach(b => { P.badges[b[0]] = Date.now(); }); changed = true; if (!first) say(`<b>🏅 Abzeichen freigeschaltet</b><span>${fresh.map(b => `${b[1]} ${esc(b[2])}`).join(' · ')}</span>`, `Abzeichen: ${fresh.map(b => b[2]).join(', ')}`); }
+    if (P.lvlSeen !== lv.n) { if (!first && lv.n > P.lvlSeen) say(`<b>⭐ Level ${lv.n} erreicht</b><span>${esc(lv.name)} – ${xp} XP</span>`, `Level ${lv.n} erreicht: ${lv.name}`); P.lvlSeen = lv.n; changed = true; }
     if (changed) save(false);   // Abzeichen/Level merken ist kein Lernen – zählt nicht für die Serie (Impeccable Kritik 3, F20)
     const chip = document.getElementById('gchip');
     if (chip) {
       const s = streak(), bk = ET.needsBackup && ET.needsBackup();
-      chip.innerHTML = `<span class="gpro">Profil</span><span class="gl">Lv ${lv.n}</span>${s.n ? `<span class="gs" title="Tage in Folge gelernt">🔥 ${s.n}</span>` : ''}${bk ? '<span class="gdot" aria-hidden="true"></span>' : ''}`;
+      chip.innerHTML = `<span class="gpro">Profil</span><span class="gl">Lv ${lv.n}</span>${s.n ? `<span class="gs" title="Tage in Folge gelernt">🔥 ${s.n}</span>` : ''}${bk ? '<span class="gdot">Sichern</span>' : ''}`;   // Text statt rotem Punkt (Impeccable Kritik 4, F17)
       chip.title = `${lv.name} – ${xp} XP${bk ? ' · Sicherung fehlt oder ist älter als 7 Tage' : ''}`;
       chip.setAttribute('aria-label', `Profil: Level ${lv.n}, ${xp} XP${bk ? ' – Lernstand sichern!' : ''}`);
     }
+    return msgs;
   }
 
   // Karte für Startseite / Lernstand

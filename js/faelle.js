@@ -1051,7 +1051,7 @@ window.ET = window.ET || {};
     save();
     ET.runCleanup();
     // Auswertung merken: eigene Adresse #/fall/<id>/auswertung, damit „Zurück“ (z.B. aus dem Fachwissen-Quiz) wieder hierher führt
-    LASTD = { c, r, items, max, errN, pts, pct, newBest, firstTry };
+    LASTD = { c, r, items, max, errN, pts, pct, newBest, firstTry, gm: ET.gameCheck ? ET.gameCheck({ quiet: true }) : [] };   // Abzeichen / Level als Zeile im Ergebnis, kein Einblenden über „Beim nächsten Mal zuerst“
     history.replaceState(null, '', '#/fall/' + c.id + '/auswertung');
     renderDebrief(true);
   }
@@ -1059,7 +1059,7 @@ window.ET = window.ET || {};
   const hasDebrief = (id) => !!(LASTD && LASTD.c.id === id && RUN === LASTD.r && RUN.finished);
   route(/^\/fall\/([\w-]+)\/auswertung$/, (id) => { if (hasDebrief(id)) renderDebrief(false); else location.replace('#/fall/' + id); });
   function renderDebrief(first) {
-    const { c, r, items, max, errN, pts, pct, newBest, firstTry } = LASTD;
+    const { c, r, items, max, errN, pts, pct, newBest, firstTry, gm = [] } = LASTD;
     const verdict = pct >= 85 ? 'Sehr gut versorgt.' : pct >= 65 ? 'Solide, mit Lücken.' : 'Diesen Fall nochmal üben.';
     const idx = CASES.indexOf(c), next = CASES[(idx + 1) % CASES.length];
     const meds = ACTIONS.filter(a => a.drug && (r.own || {})[a.id]).map(a => a.l);
@@ -1077,6 +1077,7 @@ window.ET = window.ET || {};
         <section class="panel"><h3>Ergebnis</h3><div class="score">${pts}<small> / ${max} Punkte</small></div>
           <div class="meter"><i class="${pct >= 85 ? 'good' : pct >= 65 ? 'warn' : 'bad'}" style="width:${pct}%"></i></div>
           <div class="verdict">${pct} % · ${verdict}${newBest ? ' <span class="tag good">Neuer Bestwert</span>' : firstTry ? ' <span class="tag">Erster Versuch</span>' : ''}</div>
+          ${gm.length ? `<p class="gline">${gm.map(esc).join(' · ')}</p>` : ''}
           <p class="note">Einsatzdauer ${r.t} min · ${Object.keys(r.done).length} ${Object.keys(r.done).length === 1 ? 'Maßnahme' : 'Maßnahmen'}${errN ? ` · ${errN} Fehler (je −2 Punkte)` : ''}${meds.length ? ` · Medikamente: ${esc(meds.join(', '))}` : ''}</p>
           <div class="row"><button class="btn${quizFirst ? '' : ' primary'}" id="again">Nochmal spielen</button><a class="btn" href="#/fall/${next.id}">Nächster Fall</a><a class="btn" href="#/fall/zufall" id="dice2">🎲 Zufälliger Einsatz</a></div>
           ${ET.fqHas && ET.fqHas(c.id) ? `<div class="row"><a class="btn${quizFirst ? ' primary' : ''}" href="#/fallquiz/${c.id}" id="fqgo">🧠 Fachwissen-Quiz zu diesem Fall</a>${ET.fqBest(c.id) != null ? `<span class="note">Bestwert ${ET.fqBest(c.id)} %</span>` : ''}</div>` : ''}
@@ -1085,33 +1086,32 @@ window.ET = window.ET || {};
         ${r.doses.length ? `<section class="panel"><h3>Medikamente & Dosen</h3><ul class="checks">${r.doses.map(x => { const cl = x.j === 'ok' ? 'ok' : x.j === 'low' ? 'part' : 'no'; return `<li class="${cl}"><span class="ic">${cl === 'ok' ? '✓' : cl === 'part' ? '◐' : '✗'}</span><span>${esc(x.name)}: ${esc(x.given)}<span class="why">${esc(x.how)} · Minute ${x.m} · ${x.stop ? 'keine Anwendung: ' + esc(x.stop) : 'SAA: ' + esc(x.should)}</span></span><span class="pts">${x.j === 'ok' ? 'richtig' : x.j === 'low' ? 'zu wenig' : x.j === 'high' ? 'zu viel' : 'KI'}</span></li>`; }).join('')}</ul></section>` : ''}
         ${hints.length ? `<section class="panel"><h3>Hinweise</h3><ul class="checks">${hints.map(errLi).join('')}</ul></section>` : ''}
         ${ET.ueHTML ? ET.ueHTML(c, r) : ''}
-        <section class="panel"><h3>Verlauf der Vitalwerte</h3><p class="note">Tatsächliche Werte, auch wenn du sie nicht gemessen hast. Grün = Zielbereich.</p>
+        <details class="panel dmore"><summary><h3>Lernpunkte <small>${c.teach.length}</small></h3></summary><ul class="teach">${c.teach.map(t => `<li>${esc(t)}</li>`).join('')}</ul></details>
+        ${r.hist.length > 1 && r.t > 0 ? `<details class="panel dmore"><summary><h3>Verlauf der Vitalwerte</h3></summary><p class="note">Tatsächliche Werte, auch wenn du sie nicht gemessen hast. Grün = Zielbereich.</p>
           <div class="lbl">Herzfrequenz /min</div>${trendSVG('hf', ...((c.ziel && c.ziel.hf) || [60, 100]))}
           <div class="lbl">RR systolisch mmHg</div>${trendSVG('rrs', ...((c.ziel && c.ziel.rrs) || [100, 160]))}
-          <div class="lbl">SpO₂ %</div>${trendSVG('spo2', ...((c.ziel && c.ziel.spo2) || [94, 100]))}</section>
-        <section class="panel"><h3>Lernpunkte</h3><ul class="teach">${c.teach.map(t => `<li>${esc(t)}</li>`).join('')}</ul></section>
+          <div class="lbl">SpO₂ %</div>${trendSVG('spo2', ...((c.ziel && c.ziel.spo2) || [94, 100]))}</details>` : ''}
         ${ET.kbBox && ET.kbForCase && ET.kbForCase(c.id) ? `<section class="panel kbdeb">${ET.kbBox(ET.kbForCase(c.id), { label: 'Krankheitsbild nachlesen', link: true })}</section>` : ''}
         ${bprPanel(c)}
       </div>
       <div class="stack">
         <details class="panel dall"${miss.length ? '' : ' open'}><summary><h3>Alle Bewertungspunkte <small>${items.filter(i => i.pts === i.max).length} von ${items.length} voll erfüllt</small></h3></summary><ul class="checks">${items.map(checkLi).join('')}</ul></details>
         ${c.ekg12 && c.ekg12 !== 'normal' && EKG.INFARCT[c.ekg12] ? `<section class="panel"><h3>12-Kanal-EKG dieses Falls</h3><div class="strip zoomable" tabindex="0">${EKG.twelveSVG(c.ekg12)}</div><p class="note">${esc(EKG.INFARCT[c.ekg12].name)}</p></section>` : ''}
-        <section class="panel log"><h3>Dein Einsatzprotokoll</h3><ol>${r.log.map(l => `<li class="${l.kind}"><span class="m">${pad2(l.m)}′</span><span>${l.b ? `<b>${esc(l.b)}.</b> ` : ''}${esc(l.x)}</span></li>`).join('') || '<li class="empty">Keine Maßnahmen.</li>'}</ol></section>
+        <details class="panel log dmore"><summary><h3>Dein Einsatzprotokoll <small>${r.log.length}</small></h3></summary><ol>${r.log.map(l => `<li class="${l.kind}"><span class="m">${pad2(l.m)}′</span><span>${l.b ? `<b>${esc(l.b)}.</b> ` : ''}${esc(l.x)}</span></li>`).join('') || '<li class="empty">Keine Maßnahmen.</li>'}</ol></details>
       </div>
     </div>`;
     $('#dice2').onclick = () => { NEW_BLIND = true; };
     $('#again').onclick = () => { startCase(c); location.hash = '#/fall/' + c.id; render(); };
     if (ET.ueBind) ET.ueBind(c, r);
     bindZoom(app());
-    if (first && ET.gameCheck) ET.gameCheck(); // neue Abzeichen / Level sofort melden
     window.scrollTo(0, 0);
   }
   function bprPanel(c) {
     const b = c.bpr; if (!b) return '';
     const sec = (h, arr) => arr && arr.length ? `<h4>${esc(h)}</h4><ul class="teach">${arr.map(t => `<li>${esc(t)}</li>`).join('')}</ul>` : '';
     const src = b.src ? `${b.src}${b.s ? ', ' + b.s : ''}` : `${window.ET_DRUGS_SOURCE || 'SAA und BPR 2025'}, S. ${b.s}`;
-    return `<section class="panel bprcase"><h3>${b.src ? 'Krankheitsbild' : 'Behandlungspfad'}: ${esc(b.t)} <small>${esc(src)}</small></h3>
-      ${b.def ? `<p>${esc(b.def)}</p>` : ''}${b.patho ? `<p><b>Pathophysiologie:</b> ${esc(b.patho)}</p>` : ''}${sec('Hinweise / Symptome', b.zeichen)}${sec(b.src ? 'Vorgehen' : 'Vorgehen nach BPR', b.vorgehen)}${(b.tabellen || []).map(tableHTML).join('')}${sec('Wichtig', b.merke)}${sec('No-Gos', b.cave)}</section>`;
+    return `<details class="panel bprcase dmore"><summary><h3>${b.src ? 'Krankheitsbild' : 'Behandlungspfad'}: ${esc(b.t)} <small>${esc(src)}</small></h3></summary>
+      ${b.def ? `<p>${esc(b.def)}</p>` : ''}${b.patho ? `<p><b>Pathophysiologie:</b> ${esc(b.patho)}</p>` : ''}${sec('Hinweise / Symptome', b.zeichen)}${sec(b.src ? 'Vorgehen' : 'Vorgehen nach BPR', b.vorgehen)}${(b.tabellen || []).map(tableHTML).join('')}${sec('Wichtig', b.merke)}${sec('No-Gos', b.cave)}</details>`;
   }
   function trendSVG(k, lo, hi) {
     const h = RUN.hist, W = 300, H = 70;
