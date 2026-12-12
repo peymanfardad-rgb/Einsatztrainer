@@ -975,8 +975,8 @@ h2.sh{font-size:1.1rem;font-weight:600}
 .patbar>.patsum{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer;list-style:none}
 .patbar>.patsum::-webkit-details-marker{display:none}
 .patbar>.patsum #pTxt{flex:1;min-width:0;font-size:.88rem;font-weight:600;color:var(--ink)}
-.patbar .psedit::before{content:"✎ ändern";color:var(--accent);font-weight:700;font-size:.85rem;white-space:nowrap}
-.patbar[open] .psedit::before{content:"▴ fertig"}
+.patbar .psedit::before{content:"ändern";color:var(--accent);font-weight:700;font-size:.85rem;white-space:nowrap}
+.patbar[open] .psedit::before{content:"fertig"}
 .patbar[open]>.patsum{margin-bottom:6px;border-bottom:1px solid var(--line)}
 .frow{margin-bottom:10px}
 .patbar>.patsum::after{content:none}
@@ -1302,3 +1302,15 @@ details.kbinfo[open]>summary::after{transform:rotate(180deg)}
 .logbar.lgnew{animation:lgnew 1.2s ease-out}
 @keyframes lgnew{0%{box-shadow:0 0 0 3px var(--accent);background:var(--accent-soft)}100%{box-shadow:0 0 0 0 transparent}}
 @media (prefers-reduced-motion: reduce){.logbar.lgnew{animation:none}}
+
+/* 1.127.8 Reste (Impeccable Kritik 6, F5–F8, F13, F14) */
+/* F6: Deck-Liste auf Heute mit Linien-Icons */
+.srsdecks .ic .ico{width:20px;height:20px}
+/* F7: Übergabe-Textfeld wie die übrigen Eingabefelder (Barlow, Rand, Radius) */
+#uetxt{display:block;box-sizing:border-box;margin-top:6px;padding:10px 12px;font:inherit;font-weight:400;line-height:1.45;color:var(--ink);background:var(--surface);border:1px solid var(--field);border-radius:8px;resize:vertical;min-height:120px}
+#uetxt::placeholder{color:var(--muted)}
+/* F8: nicht antippbare Etiketten nicht in Einsatzblau */
+.eyebrow{color:var(--muted)}
+.dsch1,.dose .dsch1{color:var(--ink)}
+/* F13: Tags neutral; gut / schlecht behalten ihre Tönung */
+.tag{background:var(--surface-2);color:var(--muted)}

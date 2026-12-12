@@ -735,12 +735,12 @@ window.ET = window.ET || {};
         <section class="panel log" id="logp"><h3>Einsatzprotokoll</h3><ol id="log"></ol></section>
       </div>
       <div class="col-r">
-        <div class="casetools"><button type="button" class="btn sm" id="undo" disabled>↶ Rückgängig</button></div>
+        <div class="casetools"><button type="button" class="btn sm" id="undo" disabled>Rückgängig</button></div>
         <div class="actsearch"><input id="actq" type="search" autocomplete="off" placeholder="Maßnahme suchen" aria-label="Maßnahme in allen Gruppen suchen, z.B. Zugang, Puls, Adrenalin"></div>
         <nav class="groups" id="groups" role="group" aria-label="Maßnahmen-Gruppen">${GROUPS.map(g => `<button type="button" class="grp ${g[0] === curGroup ? 'on' : ''}" aria-pressed="${g[0] === curGroup}" data-g="${g[0]}"><span class="gk">${g[1]}</span><span class="gl">${g[2]}</span></button>`).join('')}</nav>
         <div class="acts" id="acts"></div>
         <p class="hint">Jede Maßnahme kostet Zeit. Vitalwerte siehst du erst, wenn du sie misst oder das Gerät angeschlossen ist.</p>
-        <details class="casesets"><summary>⚙ Fall-Einstellungen</summary>
+        <details class="casesets"><summary>Fall-Einstellungen</summary>
         <label class="pchk hint"><input type="checkbox" id="doseAsk" ${doseAsk() ? 'checked' : ''}> Bei Medikamenten die Dosis abfragen (Anweisung lesen, Dosis eingeben – überspringbar)</label>
         <label class="pchk hint"><input type="checkbox" id="scoreAsk" ${scoreAsk() ? 'checked' : ''}> Scores & Schemata selbst ausfüllen (mit „Automatisch ausfüllen“, ★ = passt zum Fall)</label>
         <label class="pchk hint"><input type="checkbox" id="flAsk" ${firstLook() ? 'checked' : ''}> Ersteindruck zu Beginn selbst einschätzen (kritisch / zeitkritisch / nicht kritisch)</label>

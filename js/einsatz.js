@@ -449,7 +449,7 @@ window.ET = window.ET || {};
       <div id="ehits" aria-live="polite"></div>
       <div id="ehub">
       ${(() => { const rec = (ET.P.recent || []).map(h => IDX.find(e => e.href === h)).filter(Boolean).slice(0, 4);   // „Zuletzt“ (Impeccable Kritik 2, F16)
-        return rec.length ? `<nav class="erecent" aria-label="Zuletzt nachgeschlagen"><span class="note">Zuletzt</span>${rec.map(e => `<a class="chip" href="${e.href}"><span aria-hidden="true">${e.icon}</span> ${esc(e.name)}</a>`).join('')}</nav>` : ''; })()}
+        return rec.length ? `<nav class="erecent" aria-label="Zuletzt nachgeschlagen"><span class="note">Zuletzt</span>${rec.map(e => `<a class="chip" href="${e.href}"><span class="ii" aria-hidden="true">${ET.ico(e.icon)}</span> ${esc(e.name)}</a>`).join('')}</nav>` : ''; })()}
       ${ET.hubGroup('Medikamente & Scores', [
         ['#/einsatz', '💊', 'Medikamente & Dosisrechner', `${DRUGS.length} Medikamente nach Indikation (BPR), Dosis für Alter und Gewicht`, '', 'hl'],
         ['#/einsatz-scores', '🧮', 'Scores & Schemata', 'Schnellrechner: GCS, BE-FAST, NEXUS, qSOFA, NEWS2, Schockindex, Wells, sPESI, APGAR']

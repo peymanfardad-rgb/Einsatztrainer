@@ -54,7 +54,7 @@ window.ET = window.ET || {};
       ])}
       <details class="decks"><summary>Alle Decks (${decks.length})</summary>
         <ul class="checks srsdecks">${decks.map(([k, ic, name]) => { const f = (x) => x.deck === k, d = S.summary(f), q = S.queue(f).all.length;
-          return `<li class="${q ? 'part' : 'ok'}"><span class="ic" aria-hidden="true">${ic}</span><span><a href="#/karten/lernen/${k}">${esc(name)}</a><span class="why">${d.due} fällig · ${d.fresh} neu · ${d.learned}/${d.total} gelernt</span></span><span class="pts">${q || '✓'}</span></li>`; }).join('')}</ul>
+          return `<li class="${q ? 'part' : 'ok'}"><span class="ic" aria-hidden="true">${ET.ico(ic)}</span><span><a href="#/karten/lernen/${k}">${esc(name)}</a><span class="why">${d.due} fällig · ${d.fresh} neu · ${d.learned}/${d.total} gelernt</span></span><span class="pts">${q || '✓'}</span></li>`; }).join('')}</ul>
         <p class="note"><a href="#/karten">Karten-Übersicht und schwierige Karten →</a></p></details></section>`;
   }
   // ======================= Tab „Heute“ (Startseite, Schritt 29) =======================
@@ -64,7 +64,7 @@ window.ET = window.ET || {};
     const lastCase = lastRun && CASES.find(c => c.id === lastRun.id);
     // laufender Fall (gespeichert, js/faelle.js) → „Fall fortsetzen“ zuerst; sonst „Letzter Fall“ (nochmal spielen)
     const sv = ET.savedCase && ET.savedCase();
-    const resume = sv ? `<a class="btn primary big" href="${sv.href}" id="resumeCase" title="Dort weitermachen, wo du aufgehört hast">▶ Fall fortsetzen: ${esc(sv.title)} · Minute ${sv.t}</a>` : '';
+    const resume = sv ? `<a class="btn primary big" href="${sv.href}" id="resumeCase" title="Dort weitermachen, wo du aufgehört hast">Fall fortsetzen: ${esc(sv.title)} · Minute ${sv.t}</a>` : '';
     // Erster Besuch (Impeccable F18 / Onboarding): ein Weg zum ersten Fall statt leerer Zähler; weg nach dem ersten Fall oder „Später“
     const firstCase = CASES.filter(c => !c.kits || !c.kits.length).sort((a, b) => a.level - b.level)[0] || CASES[0];
     const welcome = !P.runs.length && !P.welcomeDone && !sv && firstCase;
@@ -74,7 +74,7 @@ window.ET = window.ET || {};
     app().innerHTML = `<div class="pagehead"><h1>Heute</h1></div>
     ${welcome ? `<section class="panel welcome" id="welcome"><h2>Willkommen im EinsatzTrainer</h2>
       <p>Du übst Fälle wie echte Einsätze nach SAA/BPR 2025: Alarmierung lesen, einschätzen, handeln, übergeben. Ein Fall dauert 5–10 Minuten, danach siehst du deine Bewertung.</p>
-      <div class="row"><a class="btn primary" href="#/fall/${firstCase.id}" id="welcomeGo">▶ Ersten Fall spielen</a><button type="button" class="btn ghost sm" id="welcomeOk">Später</button></div>
+      <div class="row"><a class="btn primary" href="#/fall/${firstCase.id}" id="welcomeGo">Ersten Fall spielen</a><button type="button" class="btn ghost sm" id="welcomeOk">Später</button></div>
       <p class="note">Fehler landen automatisch in der Wissenslücke. Alles im Überblick: <a href="#/anleitung">So funktioniert's</a></p></section>` : ''}
     ${welcome ? '' : `<div class="row qact">${resume}${retry ? lastBtn : ''}<a class="btn ${sv || retry ? '' : 'primary '}big" href="#/fall/zufall" id="heroDice" title="Zufälliger Fall ohne Titel und Diagnose – wie eine echte Alarmierung">Zufallsfall</a>${!sv && lastCase && !retry ? lastBtn : ''}</div>`}
     ${P.fsrsNotice ? `<section class="panel backupbar" id="fsrsNote"><span>🃏 <b>Karteikarten neu: Planung wie bei Anki (FSRS).</b> Nach „Antwort zeigen“ bewertest du mit Nochmal / Schwer / Gut / Einfach. Der alte Kartenstand wurde gesichert (Profil → Einstellungen), die Karten beginnen neu – dein Level bleibt.</span>
