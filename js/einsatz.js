@@ -336,7 +336,7 @@ window.ET = window.ET || {};
     $$('#dfold details.folder, #dfold details.ind').forEach(f => f.addEventListener('toggle', fLbl));
     // Suche: flache Trefferliste A–Z (jedes Medikament einmal), Ordner ausgeblendet
     $('#dq').oninput = () => {
-      const q = $('#dq').value.trim().toLowerCase();
+      const q = $('#dq').value.trim().toLowerCase().replace(/glukos/g, 'glucos');   // „Glukose“ findet „Glucose“
       $('#dfold').hidden = !!q; $('.msearch').classList.toggle('searching', !!q);
       const hits = q ? items.filter(d => [d.name, d.wirkstoff, d.gruppe, ...(d.ind || []), ...(d.bpr || []).map(b => b.t), ...(X.D[d.id] || []).map(s => s.l), dnote(d.id)].join(' ').toLowerCase().includes(q)) : [];
       // keine Treffer: ähnliche Namen vorschlagen und zurück zur Liste A–Z (Impeccable F18)

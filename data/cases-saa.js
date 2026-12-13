@@ -523,7 +523,7 @@
         sampler: 'Mutter: S: seit Wochen Durst, viel Wasserlassen, 8 kg Gewichtsverlust, seit gestern Erbrechen und Bauchschmerzen. A: keine. M: keine. P: keine bekannt. L: gestern. E: Magen-Darm-Infekt vor einer Woche. R: Opa hat Diabetes.',
         opqrst: 'Diffuse Bauchschmerzen seit gestern, NRS 4.',
         vel: { t: 'VEL 1.000 ml läuft zügig.', fx: { hf: -14, rrs: 10, rrd: 6, gcs: 1 } },
-        glukose: { t: 'Glukose gegeben.', fx: { bz: 40 }, err: 'Hyperglykämie: Glukose kontraindiziert.' },
+        glukose: { t: 'Glucose gegeben.', fx: { bz: 40 }, err: 'Hyperglykämie: Glucose kontraindiziert.' },
         ekg12: '12-Kanal-EKG: Sinustachykardie, T-Wellen leicht überhöht und spitz. (Hinweis auf Elektrolytstörung möglich.)',
         temp: 'Temperatur {temp} °C.',
         bodycheck: 'Abdomen diffus druckschmerzhaft, weich. Keine Verletzungen. Kein Infektfokus.'
@@ -538,7 +538,7 @@
         { l: 'Venöser Zugang', any: ['iv'], pts: 1, why: '' },
         { l: 'Vollelektrolytlösung', any: ['vel'], pts: 3, by: 12, why: 'Präklinisch: symptomatische Therapie nach ABCDE und angepasste Volumengabe. Insulin ist präklinisch schlecht praktikabel.' },
         { l: '12-Kanal-EKG', any: ['ekg12'], pts: 2, why: 'Teil des BPR Hyperglykämie (Elektrolytverschiebungen).' },
-        { l: 'Keine Glukose', none: ['glukose'], pts: 1, why: '' }
+        { l: 'Keine Glucose', none: ['glukose'], pts: 1, why: '' }
       ],
       dx: { opts: ['Hyperglykämie mit V.a. Ketoazidose (Diabetes-Erstmanifestation)', 'Hypoglykämie', 'Gastroenteritis mit Exsikkose', 'Intoxikation', 'Hyperventilation'], ok: 0, pts: 3 },
       target: 'na', targetPts: 2,

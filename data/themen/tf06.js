@@ -103,7 +103,7 @@ window.ET_LERN.themen.push(
     kurz: 'Hypoglykämie ist schnell zu erkennen und schnell zu behandeln – wenn man misst. Die Hyperglykämie (DKA, HHS) braucht präklinisch vor allem **Volumen**, **kein Insulin**.',
     abschnitte: [
       { t: 'Warum der Blutzucker so wichtig ist', p: [
-        'Das Gehirn braucht ständig Glukose und hat kaum Reserven. Unter ~60 mg/dl: **autonome Gegenregulation** (Adrenalin, Glukagon → Schwitzen, Zittern, Tachykardie, Heißhunger) und **Neuroglykopenie** (Verwirrtheit, Aggressivität, Krampfanfall, Hemiparese, Koma).',
+        'Das Gehirn braucht ständig Glucose und hat kaum Reserven. Unter ~60 mg/dl: **autonome Gegenregulation** (Adrenalin, Glukagon → Schwitzen, Zittern, Tachykardie, Heißhunger) und **Neuroglykopenie** (Verwirrtheit, Aggressivität, Krampfanfall, Hemiparese, Koma).',
         'Die Warnzeichen können **fehlen**: Betablocker, diabetische Neuropathie, lange Diabetesdauer.',
         'Häufige Ursachen: Insulin oder Sulfonylharnstoffe zu viel, Mahlzeit ausgelassen, körperliche Belastung, **Alkohol** (hemmt die Glukoneogenese).',
         'Ab ~180 mg/dl wird die Nierenschwelle überschritten: Glukosurie → Polyurie → **Exsikkose** bis zum hypovolämischen Schock.'
@@ -136,8 +136,8 @@ window.ET_LERN.themen.push(
       'Nach Sulfonylharnstoff- oder Alkohol-Hypoglykämie drohen Rückfälle → Transport und Überwachung empfehlen.'
     ],
     fallen: [
-      'Glukose 5 % bei Hypoglykämie – zu wenig Zucker, viel freies Wasser (Hirnödem).',
-      'Orale Glukose beim eingetrübten Patienten – Aspiration.',
+      'Glucose 5 % bei Hypoglykämie – zu wenig Zucker, viel freies Wasser (Hirnödem).',
+      'Orale Glucose beim eingetrübten Patienten – Aspiration.',
       'Kussmaul-Atmung als „Hyperventilation“ abtun – bei Azetongeruch an die DKA denken.',
       'DKA mit Bauchschmerz als akutes Abdomen fehldeuten – beim Bauchschmerz immer BZ messen.',
       'Kompendium: Kinder-VEL „10 ml/kgKG/h“ – die SAA nennt 10 ml/kgKG je Gabe (Repetition möglich).'
@@ -303,7 +303,7 @@ window.ET_LERN.fragen.push(
   ['tf6-endo', 'Ein Patient mit BZ 45 mg/dl ist wach und kann sicher schlucken. Was empfiehlt das BPR Hypoglykämie?', ['Glucose oral, BZ-Kontrolle nach ca. 10 min', 'sofort Glucose i.v.', 'Glucagon i.m.', 'abwarten bis zur Klinik'], [0], 'Nicht wach / nicht schluckfähig → i.v.-Gabe, Kontrolle nach ca. 5 min.', 'SAA/BPR 2025, PDF-S. 133'],
   ['tf6-endo', 'Welcher Zielwert gilt nach dem BPR Hypoglykämie?', ['BZ > 90 mg/dl (> 5 mmol/l)', 'BZ > 60 mg/dl', 'BZ > 200 mg/dl', 'BZ zwischen 60 und 70 mg/dl'], [0], 'Wird er nicht erreicht → weitere, ggf. notärztliche Versorgung.', 'SAA/BPR 2025, PDF-S. 133'],
   ['tf6-endo', 'Welche Glucagon-Dosis ist nach SAA richtig?', ['> 25 kgKG: 1 mg i.m.', '< 25 kgKG: 0,5 mg i.m.', 'ab 4 Jahren: 3 mg nasal', '0,1 mg/kgKG i.v.'], [0, 1, 2], 'Glucagon ist die Alternative ohne i.v.-Zugang.', 'SAA/BPR 2025, PDF-S. 53'],
-  ['tf6-endo', 'Wann wirkt Glucagon schlecht oder ist kontraindiziert?', ['leere Glykogenspeicher (Alkoholmissbrauch)', 'schwere Leberfunktionsstörung', 'gleichzeitige Einnahme von Indometacin', 'Typ-1-Diabetes'], [0, 1, 2], 'Glucagon setzt Glukose aus der Leber frei – ohne Speicher keine Wirkung.', 'SAA/BPR 2025, PDF-S. 53'],
+  ['tf6-endo', 'Wann wirkt Glucagon schlecht oder ist kontraindiziert?', ['leere Glykogenspeicher (Alkoholmissbrauch)', 'schwere Leberfunktionsstörung', 'gleichzeitige Einnahme von Indometacin', 'Typ-1-Diabetes'], [0, 1, 2], 'Glucagon setzt Glucose aus der Leber frei – ohne Speicher keine Wirkung.', 'SAA/BPR 2025, PDF-S. 53'],
   ['tf6-endo', 'Ab welchem Blutzucker spricht das BPR von einer kritischen Hyperglykämie?', ['Erwachsene > 250 mg/dl', 'Kinder > 200 mg/dl', 'Erwachsene > 140 mg/dl', 'Kinder > 300 mg/dl'], [0, 1], 'Plus Allgemeinsymptome, ggf. Vigilanzminderung.', 'SAA/BPR 2025, PDF-S. 129–130'],
   ['tf6-endo', 'Warum gibt der Rettungsdienst bei Hyperglykämie kein Insulin?', ['Insulin schiebt Kalium in die Zellen – lebensbedrohliche Hypokaliämie', 'zu schnelle Osmolaritätsänderung kann ein Hirnödem auslösen', 'präklinisch schlecht steuerbar (kein Labor)', 'Insulin erhöht den Blutzucker'], [0, 1, 2], 'Präklinisch: Volumen mit VEL, EKG, Transport.', 'SAA/BPR 2025, PDF-S. 130'],
   ['tf6-endo', 'Welche Maßnahmen gehören zum BPR Hyperglykämie?', ['12-Kanal-EKG', 'i.v.-Zugang und angepasste Volumengabe mit VEL', 'Anamnese: Infekt, Diätfehler, Insulinpumpe', 'Natriumbicarbonat zur Pufferung'], [0, 1, 2], 'Keine Blindpufferung, kein Insulin.', 'SAA/BPR 2025, PDF-S. 129–130'],
@@ -322,7 +322,7 @@ window.ET_LERN.fragen.push(
   ['tf6-abd', 'Welche Dimenhydrinat-Dosis gilt nach SAA?', ['Erwachsene und Kinder > 14 J.: 62 mg langsam i.v.', '6–14 Jahre: 40 mg i.v. oder rektal', 'unter 6 Jahren: 40 mg rektal', 'unter 1 Jahr: 40 mg rektal'], [0, 1, 2], 'Keine rektale Anwendung unter 1 Jahr.', 'SAA/BPR 2025, PDF-S. 47'],
   ['tf6-abd', 'Welcher Blutdruck gilt bei innerer Blutung (z.B. Aortenruptur) als Ziel?', ['permissive Hypotonie, RRsys etwa 80–90 mmHg', 'normaler Blutdruck, viel Volumen geben', 'RRsys > 140 mmHg', 'RRsys 180–200 mmHg'], [0], 'Viel Volumen erhöht die Blutung und verdünnt die Gerinnung.', 'TF6'],
   ['tf6-abd', 'Ein 15-Jähriger hat seit 2 Stunden starke Hodenschmerzen und Übelkeit. Was ist richtig?', ['V.a. Hodentorsion – zeitkritisch', 'schnell in eine Klinik mit Urologie', 'nach etwa 6 Stunden droht der Verlust des Hodens', 'abwarten, das ist meist harmlos'], [0, 1, 2], 'Hoden hochlagern, Analgesie, zügiger Transport.', 'TF6'],
-  ['tf6-abd', 'Welche Gefahr droht beim akuten Nierenversagen?', ['Hyperkaliämie mit Herzrhythmusstörungen', 'Überwässerung bis Lungenödem', 'metabolische Azidose', 'Hypoglykämie durch Glukoseverlust im Urin'], [0, 1, 2], '12-Kanal-EKG: hohe spitze T-Wellen, breite QRS.', 'TF6'],
+  ['tf6-abd', 'Welche Gefahr droht beim akuten Nierenversagen?', ['Hyperkaliämie mit Herzrhythmusstörungen', 'Überwässerung bis Lungenödem', 'metabolische Azidose', 'Hypoglykämie durch Glucoseverlust im Urin'], [0, 1, 2], '12-Kanal-EKG: hohe spitze T-Wellen, breite QRS.', 'TF6'],
 
   // ---- tf6-tox
   ['tf6-tox', 'Was steht im BPR Intoxikation vor allen anderen Maßnahmen?', ['Eigenschutz (Rückzug? Feuerwehr? Schutzkleidung?)', 'Giftnotruf anrufen', 'Naloxon geben', 'Aktivkohle geben'], [0], 'Danach Giftexposition beenden und Basismaßnahmen.', 'SAA/BPR 2025, PDF-S. 141'],

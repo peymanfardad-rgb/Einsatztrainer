@@ -96,7 +96,7 @@ window.ET_KB.push({
     ] },
     { h: '4. Differentialdiagnostik (Mimics & Abgrenzung)', t: [
       '• **Anticholinerges vs. cholinerges Toxidrom:** Vigilanzstörung, Krampfanfälle, Kreislaufstörung · anticholinerg (z. B. Trizyklika, Tollkirsche): Mydriasis, Tachykardie, heiße trockene Haut, Harnverhalt; cholinerg: Miosis, Bradykardie, Bronchorrhö, SLUDGE („feucht und langsam“).',
-      '• **Hypoglykämie:** Somnolenz bis Koma, Verwirrtheit, Krämpfe · obligate sofortige BZ-Messung (< 60 mg/dl bzw. < 3,3 mmol/l); rasche Besserung nach Glukosegabe.',
+      '• **Hypoglykämie:** Somnolenz bis Koma, Verwirrtheit, Krämpfe · obligate sofortige BZ-Messung (< 60 mg/dl bzw. < 3,3 mmol/l); rasche Besserung nach Glucosegabe.',
       '• **Kardiales vs. toxisches Lungenödem:** Dyspnoe, Orthopnoe, schaumiges Sputum, Rasselgeräusche · Anamnese / Umfeld (Brandrauch / Reizgas in den letzten 48 h) vs. kardiale Vorerkrankung (KHK, Hypertonus).',
       '• **Ponsblutung / ICB / SHT:** Koma, Miosis (Ponsblutung), Atemstörung · Traumaanamnese / Sturzzeichen, fokale Neurologie (BE-FAST), fehlendes Ansprechen auf Naloxon.',
       '• **Psychiatrisches Delir vs. sympathomimetisch:** Agitation, Halluzinationen, Wahn, Verwirrtheit · bei Intoxikation ausgeprägte vegetative Zeichen (Mydriasis, Tachykardie, Hyperthermie, starkes Schwitzen) und Auffindesituation.'

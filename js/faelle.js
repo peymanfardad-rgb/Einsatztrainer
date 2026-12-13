@@ -195,7 +195,7 @@ window.ET = window.ET || {};
     fireEvents();
   }
   // Protokoll chronologisch: neueste Einträge unten
-  function logIt(kind, b, x, extra) { RUN.log.push({ m: RUN.t, kind, b, x, ...extra }); }
+  function logIt(kind, b, x, extra) { RUN.log.push({ m: RUN.t, kind, b: typeof b === 'string' ? b.replace(/\.$/, '') : b, x, ...extra }); }   // „i.v.“ am Ende: kein doppelter Punkt in „<b>…</b>.“
   function fireEvents() {
     const c = CASE, r = RUN;
     (c.events || []).forEach((e, i) => {
@@ -225,7 +225,7 @@ window.ET = window.ET || {};
     const a = ACT[id], c = CASE, r = RUN;
     const al = aliasOf(a);
     if (onceDone(a)) { logIt('info', actLabel(a), isDone(id) ? 'Ist bereits erledigt.' : `Ist bereits erledigt (${ACT[al.find(isDone)].l}).`); return updatePlay(); }
-    if (a.iv && !isDone('iv') && !isDone('io')) { logIt('warn', actLabel(a), 'Nicht möglich: Es liegt noch kein Zugang.'); return updatePlay(); }
+    if (a.iv && !isDone('iv') && !isDone('io')) { logIt('warn', actLabel(a), 'Nicht möglich: Es liegt noch kein Zugang.', { iv: 1 }); return updatePlay(); }
     for (let i = 0; i < (a.min || 0); i++) tick();
     let res = c.res && c.res[id];
     // anderer Weg: Wirkung / Fehler / Hinweise aus dem Fall übernehmen, Text des eigenen Wegs
@@ -251,7 +251,7 @@ window.ET = window.ET || {};
       else if (id === 'nitro' && r.v.rrs <= 120 && !res.warn) res = { ...res, warn: `SAA: bei RRsys ≤ 120 mmHg nur nach Nutzen-/Risiko-Abwägung (aktuell ${Math.round(r.v.rrs)} mmHg).` };
       else if (id === 'nitro' && !isDone('iv') && !isDone('io') && !res.warn) res = { ...res, warn: 'SAA: vor Glyceroltrinitrat einen sicheren i.v.-Zugang anlegen.' };
       if (id === 'glukose_oral' && r.v.gcs < 13) res = { ...res, err: 'Keine orale Gabe bei Bewusstseinsstörung: Aspirationsgefahr.' };
-      if (id === 'glukose' && r.v.bz > 120 && !(c.res && c.res.glukose)) res = { ...res, err: 'Glukose ohne nachgewiesene Hypoglykämie.' };
+      if (id === 'glukose' && r.v.bz > 120 && !(c.res && c.res.glukose)) res = { ...res, err: 'Glucose ohne nachgewiesene Hypoglykämie.' };
       if (id === 'midazolam_analgo' && !isDone('esketamin') && !isDone('esketamin_nasal') && !res.warn) res = { ...res, warn: 'SAA: Midazolam zur Analgosedierung nur in Kombination mit Esketamin.' };
       if (id === 'metoprolol' && (r.v.rrs < 120 || r.v.hf < 60)) res = { ...res, err: `SAA Metoprolol: keine Anwendung bei RRsys < 120 mmHg oder HF < 60/min (aktuell ${Math.round(r.v.rrs)} mmHg, ${Math.round(r.v.hf)}/min).` };
       if (c.lag && c.lag.bad && c.lag.bad[id]) res = { ...res, err: 'Falsche Lagerung: ' + c.lag.bad[id] };   // data/case-extra.js
@@ -378,7 +378,6 @@ window.ET = window.ET || {};
         ${comboN ? `<details class="dinstr dcombo"><summary>Kombinationen & Alternativen <span>${comboN}</span></summary>${combo}</details>` : ''}
       </div>
       <div class="dact"><button class="btn" value="skip" id="dskip">Ohne Dosis geben</button><button class="btn primary" value="ok" id="dok">Geben</button></div>
-      <label class="dnever"><input type="checkbox" id="dnever"> Dosis künftig nicht mehr abfragen</label>
     </form>`;
     // Vorauswahl Kinder-/Erwachsenendosis bewusst leer lassen: muss festgelegt werden
     $$('input[name=kidq]', d).forEach(x => { x.checked = false; });
@@ -412,7 +411,7 @@ window.ET = window.ET || {};
     $('#dval').oninput = () => { volHint(); derr(''); };
     // Enter im Dosisfeld = „Geben“ (sonst würde das Formular den ersten Knopf „Abbrechen“ auslösen)
     $('#dval').onkeydown = (e) => { if (e.key === 'Enter') { e.preventDefault(); $('#dok').click(); } };
-    const never = () => { if ($('#dnever').checked) { SET.doseAsk = false; store.set('et-settings', SET); } };
+    // Kritik 10, F9: „Dosis nicht mehr abfragen“ nur noch in den Fall-Einstellungen (nicht direkt unter „Geben“)
     $('#dcancel').onclick = (e) => { e.preventDefault(); d.close(); };
     // Kombination antippen → Dialog des anderen Medikaments (Rx-Gruppe wird geöffnet)
     $$('[data-act]', d).forEach(b => b.onclick = (e) => {
@@ -421,14 +420,14 @@ window.ET = window.ET || {};
       if (curGroup !== g) { curGroup = g; $$('#groups .grp').forEach(x => grpOn(x, x.dataset.g === g)); drawActs(); }
       pressAct(t);
     });
-    $('#dskip').onclick = (e) => { e.preventDefault(); never(); d.close(); doAction(id); };
+    $('#dskip').onclick = (e) => { e.preventDefault(); d.close(); doAction(id); };
     $('#dok').onclick = (e) => {
       e.preventDefault();
       const v = parseFloat(($('#dval').value || '').replace(',', '.'));
       if (isNaN(v) || v <= 0) { $('#dval').focus(); derr('Bitte eine Dosis eingeben – oder „Ohne Dosis geben“.'); return; }
       let kid = null;
       if (greyAsk) { const k = d.querySelector('input[name=kidq]:checked'); if (!k) { derr('Bitte zuerst festlegen: Kinder- oder Erwachsenendosis.'); return; } kid = k.value === '1'; }
-      never(); d.close(); doAction(id, { d: m.d, s: sid, val: v, kid });
+      d.close(); doAction(id, { d: m.d, s: sid, val: v, kid });
     };
     d.showModal();
     // Fokus: am Computer direkt ins Dosisfeld; am Handy keine Tastatur, bevor man gelesen hat
@@ -728,6 +727,7 @@ window.ET = window.ET || {};
         <details class="panel scene" ${Object.keys(RUN.done).length ? '' : 'open'}><summary><b>Alarmierung</b><span class="scsum">${esc(c.alarm)}</span></summary><p class="alarm">${esc(c.alarm)}</p><p>${esc(c.scene)}</p></details>
         <section class="monitor" aria-label="Patientenmonitor">
           <canvas id="mon"></canvas>
+          <p class="monnc">Kurven erscheinen, sobald EKG, SpO₂ oder Kapnografie angeschlossen sind.</p>
           <div class="nums" id="nums"></div>
           <div class="mon-tools"><button class="mt" id="beep" aria-pressed="${SET.beep}">${ET.ico(SET.beep ? '🔊' : '🔈')} Ton</button><button class="mt" id="strip" hidden title="Rhythmusstreifen ausdrucken – kostet keine Zeit">${ET.ico('🖨')} Streifen drucken</button><span class="nibpw" id="nibpw" hidden><select class="mt" id="nibp" title="Automatische Blutdruckmessung – kostet keine Zeit" aria-label="Automatische Blutdruckmessung (NIBP), Intervall"><option value="0">NIBP auto: aus</option><option value="3">NIBP alle 3 min</option><option value="5">NIBP alle 5 min</option><option value="10">NIBP alle 10 min</option></select></span></div>
         </section>
@@ -815,6 +815,11 @@ window.ET = window.ET || {};
     furosemid: 'Injektion i.v.', naloxon: 'Injektion i.v. (fraktioniert)', glucagon: 'Injektion i.m.', glucagon_nasal: 'Nasenpulver (nasal)',
     ibuprofen: 'Saft / Zäpfchen', ibuprofen_iv: 'Kurzinfusion i.v.', metoprolol: 'Injektion i.v.', amiodaron: 'Bolus i.v. / i.o.', lidocain: 'Bolus i.v. / i.o.'
   };
+  // Kritik 10, F15: Medikamente im Fall nach Indikation (wie die Ordner im Tab Einsatz steht ein Medikament in jeder passenden Gruppe)
+  const DRUG_GROUPS = [['Schmerz, Sedierung, Krampfanfall', ['esketamin', 'fentanyl', 'morphin', 'nalbuphin', 'paracetamol', 'ibuprofen', 'butylscopolamin', 'midazolam']],
+    ['Kreislauf & Rhythmus', ['adre', 'amiodaron', 'lidocain', 'atropin', 'metoprolol', 'urapidil']], ['Herz & Gefäße', ['ass', 'heparin', 'nitro', 'furosemid']],
+    ['Atemwege & Allergie', ['salbu', 'ipra', 'adre', 'predni', 'dimetinden']], ['Stoffwechsel & Gegenmittel', ['glukose', 'glucagon', 'naloxon']], ['Übelkeit & Blutung', ['dimenhydrinat', 'txa']]];
+  const RECENT_KEY = 'et-recentdrugs';   // zuletzt in beendeten Fällen gegebene Medikamente (max. 4), ändert sich nicht während des Falls
   const drugOfAct = (id) => (DOSIS.ACT_DOSE[id] || {}).d || ({ glukose_oral: 'glukose' })[id] || id;
   const drugName = (dr) => ((ET.DRUGS || []).find(x => x.id === dr) || { name: (ACT[dr] || { l: dr }).l }).name;
   const visibleActs = (g) => ACTIONS.filter(a => a.g === g && (!a.kit || [].concat(a.kit).some(k => (CASE.kits || []).includes(k))));
@@ -835,7 +840,7 @@ window.ET = window.ET || {};
       if (!o) opts.push(o = { label: route, pairs: [] });
       o.pairs.push({ a, s: s.id, use: s.l });
     });
-    // Knöpfe ohne SAA-Dosierung (z.B. Glukose oral)
+    // Knöpfe ohne SAA-Dosierung (z.B. Glucose oral)
     acts.filter(a => !used.has(a.id)).forEach(a => opts.push({ label: RX_FORM[a.id] || a.l, pairs: [{ a, s: null, use: '' }] }));
     // passende Anwendung zuerst: im Fall vorgesehen (Bewertung / Befunde), sonst Analgosedierung nach Esketamin, sonst die erste
     const inCase = (id) => !!((CASE.res || {})[id] || (CASE.score || []).some(x => [...(x.any || []), ...(x.all || [])].includes(id)));
@@ -849,15 +854,21 @@ window.ET = window.ET || {};
     // Darstellung wie im Dosisrechner (Einsatz-Tab): Wege als Chips, Angaben zum gewählten Weg darunter
     const info = opts.map(o => { const a = o.pairs[0].a, blocked = a.iv && !isDone('iv') && !isDone('io'), given = o.pairs.some(p => own[p.a.id]);
       return { blocked, given, txt: `${a.min ? a.min + ' min' : 'sofort'}${a.iv ? ' · braucht Zugang' + (blocked ? ' – noch keiner gelegt' : '') : ''}${given ? ' · schon gegeben' : ''}` }; });
+    // Kritik 10, F7: liegt für den gewählten Weg kein Zugang, ist „Erst Zugang legen“ der Hauptknopf. Bewusst kein Sprung auf einen anderen Weg
+    // (bei Hypoglykämie mit Bewusstseinsstörung wäre das „oral“ – ein Fehler, den die App nicht vorschlagen darf)
+    const first = 0;
     d.innerHTML = `<form method="dialog" class="ho dose rpick">
       <header class="dhead"><div><h2>${esc(drugName(dr))}</h2><p class="rsub">Applikationsweg wählen</p></div><button class="dx" id="fcancel" aria-label="Abbrechen">×</button></header>
-      <div class="chips llinks rchips" role="radiogroup" aria-label="Applikationsweg">${opts.map((o, i) => `<label class="chip rchip ${i === 0 ? 'on' : ''} ${info[i].blocked ? 'blk' : ''}"><input type="radio" name="form" value="${i}" data-a="${o.pairs.map(p => p.a.id).join(' ')}" ${i === 0 ? 'checked' : ''}><span>${esc(o.label)}</span>${info[i].given ? '<i aria-label="schon gegeben">✓</i>' : ''}</label>`).join('')}</div>
+      <div class="chips llinks rchips" role="radiogroup" aria-label="Applikationsweg">${opts.map((o, i) => `<label class="chip rchip ${i === first ? 'on' : ''} ${info[i].blocked ? 'blk' : ''}"><input type="radio" name="form" value="${i}" data-a="${o.pairs.map(p => p.a.id).join(' ')}" ${i === first ? 'checked' : ''}><span>${esc(o.label)}</span>${info[i].given ? '<i aria-label="schon gegeben">✓</i>' : ''}</label>`).join('')}</div>
       <p class="rinfo" id="rinfo" aria-live="polite"></p>
+      <button type="button" class="btn primary rgo" id="fiv" hidden>Erst Zugang legen</button>
       <button class="btn primary rgo" id="fok">Weiter</button>
     </form>`;
-    const sel = () => { const i = +((d.querySelector('input[name=form]:checked') || {}).value || 0); $$('.rchip', d).forEach((l, k) => l.classList.toggle('on', k === i)); $('#rinfo').textContent = info[i].txt; $('#rinfo').classList.toggle('warn', info[i].blocked); };
+    const sel = () => { const i = +((d.querySelector('input[name=form]:checked') || {}).value || 0); $$('.rchip', d).forEach((l, k) => l.classList.toggle('on', k === i)); $('#rinfo').textContent = info[i].txt; $('#rinfo').classList.toggle('warn', info[i].blocked);
+      $('#fiv').hidden = !info[i].blocked; $('#fok').classList.toggle('primary', !info[i].blocked); };
     $$('input[name=form]', d).forEach(x => x.onchange = sel); sel();
     $('#fcancel').onclick = (e) => { e.preventDefault(); d.close(); };
+    $('#fiv').onclick = (e) => { e.preventDefault(); d.close(); pressAct('iv'); };
     d.querySelector('form').onkeydown = (e) => { if (e.key === 'Enter' && e.target.tagName !== 'BUTTON') { e.preventDefault(); $('#fok').click(); } };
     $('#fok').onclick = (e) => {
       e.preventDefault(); const v = (d.querySelector('input[name=form]:checked') || {}).value; d.close(); if (v == null) return;
@@ -869,12 +880,12 @@ window.ET = window.ET || {};
   let actQ = '';
   // Suchergebnis: passende Maßnahmen aus allen Gruppen (mit Gruppenname), Medikamente als Wirkstoff-Knopf
   function drawSearch() {
-    const q = actQ.toLowerCase(), gName = (g) => (GROUPS.find(x => x[0] === g) || [, , g])[2];
+    const q = actQ.toLowerCase().replace(/glukos/g, 'glucos'), gName = (g) => (GROUPS.find(x => x[0] === g) || [, , g])[2];
     const non = ACTIONS.filter(a => a.g !== 'med' && (!a.kit || [].concat(a.kit).some(k => (CASE.kits || []).includes(k))) && (actLabel(a).toLowerCase().includes(q) || a.id.includes(q)));
     const drugs = {};
     visibleActs('med').forEach(a => { const dr = drugOfAct(a.id); if (drugName(dr).toLowerCase().includes(q) || (RX_FORM[a.id] || '').toLowerCase().includes(q)) (drugs[dr] = drugs[dr] || []).push(a); });
     const html = non.map(a => { const d = isDone(a.id), blocked = a.iv && !isDone('iv') && !isDone('io');
-      return `<button class="act ${d ? 'done' : ''} ${blocked ? 'blocked' : ''}" data-a="${a.id}"><span class="al">${esc(actLabel(a))}</span><span class="am">${esc(gName(a.g))} · ${a.min ? a.min + ' min' : 'sofort'}${d && RUN.cnt[a.id] ? ' · ✓' : ''}</span></button>`; })
+      return `<button class="act ${d ? 'done' : ''} ${blocked ? 'blocked' : ''}" data-a="${a.id}"><span class="al">${esc(actLabel(a))}</span><span class="am">${esc(gName(a.g))} · ${a.min ? a.min + ' min' : 'sofort'}${blocked ? ' · <span class="need">braucht Zugang</span>' : ''}${d && RUN.cnt[a.id] ? ' · ✓' : ''}</span></button>`; })
       .concat(Object.entries(drugs).sort((x, y) => drugName(x[0]).localeCompare(drugName(y[0]), 'de')).map(([dr, acts]) => `<button class="act" data-drug="${dr}"><span class="al">${esc(drugName(dr))}</span><span class="am">Medikamente · ${acts.length} ${acts.length === 1 ? 'Form' : 'Formen'}</span></button>`)).join('');
     $('#acts').innerHTML = html || `<p class="empty">Keine Maßnahme zu „${esc(actQ)}“. Andere Schreibweise versuchen oder eine Gruppe wählen.</p>`;
     // Suchbegriff bleibt nach dem Antippen stehen (Impeccable Kritik 6, F23); beim nächsten Antippen des Feldes ist er markiert und wird überschrieben
@@ -907,17 +918,21 @@ window.ET = window.ET || {};
     if (needFL()) return drawFL();
     if (actQ) return drawSearch();
     if (curGroup === 'med') {
-      // Medikamente: je Wirkstoff ein Knopf, A–Z
+      // Medikamente: je Wirkstoff ein Knopf, nach Indikation gruppiert (Kritik 10, F15), in der Gruppe A–Z; oben die zuletzt in Fällen gegebenen
       const own = RUN.own || {}, groups = {};
       visibleActs('med').forEach(a => { (groups[drugOfAct(a.id)] = groups[drugOfAct(a.id)] || []).push(a); });
-      const list = Object.entries(groups).map(([dr, acts]) => ({ dr, acts, name: drugName(dr) })).sort((x, y) => x.name.localeCompare(y.name, 'de'));
-      $('#acts').innerHTML = list.map(e => {
+      const all = Object.entries(groups).map(([dr, acts]) => ({ dr, acts, name: drugName(dr) })).sort((x, y) => x.name.localeCompare(y.name, 'de'));
+      const placed = new Set(DRUG_GROUPS.flatMap(([, ks]) => ks)), recent = store.get(RECENT_KEY, []).filter(dr => groups[dr]);
+      const sect = [['Zuletzt verwendet', all.filter(e => recent.includes(e.dr)).sort((x, y) => recent.indexOf(x.dr) - recent.indexOf(y.dr))],
+        ...DRUG_GROUPS.map(([n, ks]) => [n, all.filter(e => ks.includes(e.dr))]), ['Weitere', all.filter(e => !placed.has(e.dr))]].filter(([, l]) => l.length);
+      const btn = (e) => {
         const n = e.acts.reduce((s, a) => s + (own[a.id] ? RUN.cnt[a.id] || 1 : 0), 0), blocked = e.acts.every(a => a.iv && !isDone('iv') && !isDone('io'));
         // Zeitbedarf wie früher: „sofort“, „1 min“ oder Spanne über alle Darreichungsformen; „i.v.“ wenn alle einen Zugang brauchen
         const mins = e.acts.map(a => a.min || 0), lo = Math.min(...mins), hi = Math.max(...mins);
         const t = (x) => x ? x + ' min' : 'sofort', time = lo === hi ? t(lo) : `${t(lo)} – ${hi} min`;
-        return `<button class="act ${n ? 'done' : ''} ${blocked ? 'blocked' : ''}" data-drug="${e.dr}"><span class="al">${esc(e.name)}</span><span class="am">${time}${e.acts.every(a => a.iv) ? ' · i.v.' : ''}${n ? ` · ✓${n > 1 ? '×' + n : ''}` : ''}</span></button>`;
-      }).join('');
+        return `<button class="act ${n ? 'done' : ''} ${blocked ? 'blocked' : ''}" data-drug="${e.dr}"><span class="al">${esc(e.name)}</span><span class="am">${time}${e.acts.every(a => a.iv) ? (blocked ? ' · <span class="need">braucht Zugang</span>' : ' · i.v.') : ''}${n ? ` · ✓${n > 1 ? '×' + n : ''}` : ''}</span></button>`;
+      };
+      $('#acts').innerHTML = sect.map(([n, l]) => `<h2 class="actgh">${esc(n)}</h2>${l.map(btn).join('')}`).join('');
       $$('#acts .act').forEach(b => b.onclick = () => pickForm(b.dataset.drug));
       return;
     }
@@ -928,7 +943,7 @@ window.ET = window.ET || {};
     $('#acts').innerHTML = list.map(a => {
       const d = isDone(a.id), blocked = a.iv && !isDone('iv') && !isDone('io');
       const ask = doseAsk() && doseMap(a.id), star = fit.includes(a.id), selfSc = a.g === 'sc' && scoreAsk() && SCH_DEF(a.id);
-      return `<button class="act ${d ? 'done' : ''} ${blocked ? 'blocked' : ''} ${star ? 'fit' : ''}" data-a="${a.id}"><span class="al">${star ? '★ ' : ''}${esc(actLabel(a))}</span><span class="am">${a.min ? a.min + ' min' : 'sofort'}${a.iv ? ' · i.v.' : ''}${ask ? ' · Dosis eingeben' : ''}${selfSc ? ' · selbst ausfüllen' : ''}${star ? ' · passt zum Fall' : ''}${d && RUN.cnt[a.id] ? ` · ✓${RUN.cnt[a.id] > 1 ? '×' + RUN.cnt[a.id] : ''}` : ''}</span></button>`;
+      return `<button class="act ${d ? 'done' : ''} ${blocked ? 'blocked' : ''} ${star ? 'fit' : ''}" data-a="${a.id}"><span class="al">${star ? '★ ' : ''}${esc(actLabel(a))}</span><span class="am">${a.min ? a.min + ' min' : 'sofort'}${a.iv ? (blocked ? ' · <span class="need">braucht Zugang</span>' : ' · i.v.') : ''}${ask ? ' · Dosis eingeben' : ''}${selfSc ? ' · selbst ausfüllen' : ''}${star ? ' · passt zum Fall' : ''}${d && RUN.cnt[a.id] ? ` · ✓${RUN.cnt[a.id] > 1 ? '×' + RUN.cnt[a.id] : ''}` : ''}</span></button>`;
     }).join('');
     $$('#acts .act').forEach(b => b.onclick = () => pressAct(b.dataset.a));
   }
@@ -976,9 +991,12 @@ window.ET = window.ET || {};
     if (fb && neu.length && !quiet) {
       // Kritik 8, F1: Korrekturen (Fehler / Hinweise) immer ganz zeigen – höchstens 2 Einträge, Fehler und Hinweise zuerst, der Rest steht im Protokoll
       const rank = { err: 0, warn: 1, event: 2 }, keep = neu.map((l, i) => [l, i]).sort((a, b) => (rank[a[0].kind] ?? 3) - (rank[b[0].kind] ?? 3) || b[1] - a[1]).slice(0, 2).sort((a, b) => a[1] - b[1]).map(x => x[0]), more = neu.length - keep.length;
-      fb.innerHTML = keep.map(l => `<p class="${l.kind}">${l.b ? `<b>${esc(l.b)}.</b> ` : ''}${esc(l.x)}</p>`).join('') + (more ? `<p class="fbmore">+${more} im Protokoll</p>` : '') + '<button type="button" class="fbx" aria-label="Schließen">×</button>';
+      fb.innerHTML = keep.map(l => `<p class="${l.kind}">${l.b ? `<b>${esc(l.b)}.</b> ` : ''}${esc(l.x)}</p>`).join('') + (more ? `<p class="fbmore">+${more} im Protokoll</p>` : '')
+        + (keep.some(l => l.iv) && !isDone('iv') && !isDone('io') ? '<button type="button" class="btn sm fbgo" id="fbiv">Venösen Zugang legen</button>' : '')   // Kritik 10, F8: nächster Schritt direkt im Hinweis
+        + '<button type="button" class="fbx" aria-label="Schließen">×</button>';
       fb.hidden = false; fb.classList.remove('show'); void fb.offsetWidth; fb.classList.add('show');
       fb.querySelector('.fbx').onclick = (e) => { e.stopPropagation(); fb.hidden = true; };
+      const fiv = fb.querySelector('#fbiv'); if (fiv) fiv.onclick = (e) => { e.stopPropagation(); fb.hidden = true; pressAct('iv'); };
       fb.onclick = () => { fb.hidden = true; const dr = $('#logdrop'); if (dr && dr.hidden && matchMedia('(max-width:899px)').matches) $('#logbar').click(); };   // Impeccable Kritik 7, F1
       clearTimeout(fb._t); fb._t = setTimeout(() => { fb.hidden = true; }, neu.some(l => l.kind === 'err' || l.kind === 'warn') ? 15000 : 4000);   // Korrekturen bleiben 15 s (oder bis zur nächsten Maßnahme / Antippen)
     }
@@ -994,6 +1012,9 @@ window.ET = window.ET || {};
     }
     const sb = $('#strip'); if (sb) sb.hidden = !r.seen.ekg;
     const nw = $('#nibpw'); if (nw) { nw.hidden = !r.meas.rr; $('#nibp').value = String(r.nibp || 0); }
+    // Kritik 10, F6: ohne angeschlossene Kurve kein leerer schwarzer Kurvenbereich – nur die Werte-Kacheln (wie ein Monitor vor dem Anlegen)
+    const curve = !!(r.seen.ekg || r.seen.spo2 || r.seen.etco2), mon = $('.monitor');
+    if (mon) { mon.classList.toggle('nocurve', !curve); $('#beep').hidden = !curve; $('.mon-tools').hidden = !curve && !r.meas.rr; }
     drawActs();
     const nDone = Object.keys(r.done).filter(k => k !== 'ersteindruck').length; if ($('#acthint')) $('#acthint').hidden = nDone > 0; ['#finish', '#finish2'].forEach(id => { const fbtn = $(id); if (fbtn) fbtn.classList.toggle('primary', nDone >= 3); });   // Übergabe wird nach 3 Maßnahmen zum Hauptknopf (Impeccable Kritik 6, F18)
     ['#undo', '#undo2'].forEach(id => { const ub = $(id); if (ub) { ub.disabled = !UNDO.length; ub.title = UNDO.length ? 'Rückgängig: ' + UNDO[UNDO.length - 1].label : 'Noch nichts rückgängig zu machen'; } });
@@ -1007,8 +1028,9 @@ window.ET = window.ET || {};
   const TG_GROUPS = [['Herz & Gefäße', ['pci', 'aorta', 'gefaess', 'ecls']], ['Neurologie', ['stroke', 'neurochir']], ['Trauma & Verbrennung', ['trauma', 'verbrennung']], ['Frau & Kind', ['geburt', 'gyn', 'kinder']], ['Allgemein', ['na', 'hbo', 'none']]];
   const tgGroups = () => { const seen = new Set(), grp = TG_GROUPS.map(([n, ks]) => [n, ks.filter(k => TARGETS[k])]); grp.forEach(([, ks]) => ks.forEach(k => seen.add(k)));
     const rest = Object.keys(TARGETS).filter(k => !seen.has(k)); if (rest.length) grp[grp.length - 1][1].push(...rest);
-    return grp.filter(([, ks]) => ks.length).map(([n, ks]) => `<div class="tggrp"><p class="tgh">${esc(n)}</p>${ks.map(k => { const l = TARGETS[k], vor = /, Voranmeldung$/.test(l);
-      return `<label class="opt"><input type="radio" name="tg" value="${k}" ${RUN.tg === k ? 'checked' : ''}><span>${esc(l.replace(/, Voranmeldung$/, ''))}${vor ? ' <span class="tag tgv">Voranmeldung</span>' : ''}</span></label>`; }).join('')}</div>`).join(''); };
+    // Kritik 10, F16: Gruppen zum Aufklappen – offen ist nur die Gruppe mit dem gewählten Ziel
+    return grp.filter(([, ks]) => ks.length).map(([n, ks]) => `<details class="tggrp" ${ks.includes(RUN.tg) ? 'open' : ''}><summary class="tgh">${esc(n)} <span>${ks.length}</span></summary>${ks.map(k => { const l = TARGETS[k], vor = /, Voranmeldung$/.test(l);
+      return `<label class="opt"><input type="radio" name="tg" value="${k}" ${RUN.tg === k ? 'checked' : ''}><span>${esc(l.replace(/, Voranmeldung$/, ''))}${vor ? ' <span class="tag tgv">Voranmeldung</span>' : ''}</span></label>`; }).join('')}</details>`).join(''); };
   function openHandover() {
     const c = CASE, d = $('#handover');
     d.innerHTML = `<form method="dialog" class="ho">
@@ -1096,6 +1118,8 @@ window.ET = window.ET || {};
   const actsDone = (r) => Object.keys(r.done).filter(k => k !== 'ersteindruck').length;
   function finishCase() {
     const c = CASE, r = RUN; r.finished = true; document.body.classList.remove('playing'); saveRun();
+    const used = [...new Set(Object.keys(r.own || {}).filter(id => ACT[id] && ACT[id].g === 'med').map(drugOfAct))];
+    if (used.length) store.set(RECENT_KEY, [...used, ...store.get(RECENT_KEY, []).filter(x => !used.includes(x))].slice(0, 4));
     const items = evaluate();
     // Kritik 10, F11: ohne echte Versorgung (< 2 Maßnahmen) kein Versäumtes als Lückenkarte – sonst landen 8 Karten für einen leeren Fall in der Wissenslücke;
     // echte Fehler (falscher Ersteindruck, gewählte Diagnose / Ziel falsch, Fehler im Protokoll) zählen weiter

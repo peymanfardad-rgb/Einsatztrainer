@@ -11,7 +11,7 @@ Object.assign(window.ET_LERN.quellen, {
 window.ET_LERN.fragen.push(
   // Sepsis (S3 2025)
   ['tf4-schock', 'Was empfiehlt die S3-Leitlinie Sepsis 2025 zum Beginn der Behandlung?', ['Sepsis und septischer Schock sind Notfälle – Behandlung und Kreislaufstabilisierung unverzüglich beginnen', 'erst nach Laborbestätigung behandeln', 'erst in der Klinik mit der Flüssigkeitsgabe beginnen', 'abwarten, ob Fieber auftritt'], [0], 'Präklinisch: Sepsis erkennen (qSOFA / NEWS2), VEL nach SAA, O₂ nach Zielwert, Voranmeldung.', 'LLSEP'],
-  ['tf4-schock', 'Welche Flüssigkeit empfiehlt die Sepsis-Leitlinie als erste Wahl?', ['balancierte Kristalloide (z. B. VEL)', 'Glukose 5 %', 'kolloidale Lösungen (HES)', 'Natriumbicarbonat'], [0], 'Richtwert bei Hypoperfusion / Schock: 30 ml/kg in den ersten 3 Stunden; präklinisch gilt die SAA VEL.', 'LLSEP'],
+  ['tf4-schock', 'Welche Flüssigkeit empfiehlt die Sepsis-Leitlinie als erste Wahl?', ['balancierte Kristalloide (z. B. VEL)', 'Glucose 5 %', 'kolloidale Lösungen (HES)', 'Natriumbicarbonat'], [0], 'Richtwert bei Hypoperfusion / Schock: 30 ml/kg in den ersten 3 Stunden; präklinisch gilt die SAA VEL.', 'LLSEP'],
   ['tf4-schock', 'Wie schnell sollen bei septischem Schock laut Leitlinie Antiinfektiva gegeben werden?', ['idealerweise innerhalb einer Stunde', 'innerhalb von 24 Stunden', 'erst nach dem Erregernachweis', 'gar nicht, wenn Fieber fehlt'], [0], 'Deshalb zählt die frühe Erkennung und zügige Voranmeldung durch den Rettungsdienst.', 'LLSEP'],
   ['tf4-schock', 'Welche Screening-Werkzeuge für Sepsis nennt die Leitlinie?', ['qSOFA', 'NEWS / NEWS2', 'SIRS', 'NEXUS'], [0, 1, 2], 'NEXUS ist ein Wirbelsäulen-Score. Empfohlen wird zusätzlich eine Laktatmessung.', 'LLSEP'],
   // Anaphylaxie (S2k)

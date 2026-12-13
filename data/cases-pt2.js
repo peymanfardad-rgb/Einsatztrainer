@@ -242,7 +242,7 @@
         { l: 'Kapnografie', any: ['kapno'], pts: 1, why: 'Kussmaul-Atmung kompensiert die Azidose – etCO₂ niedrig.' },
         { l: 'Eltern deeskaliert', any: ['beruhigen'], pts: 2, why: 'Ruhig bleiben, keine Gegenvorwürfe, Notwendigkeit erklären (4-Seiten-Modell: Hinter dem Appell steckt Angst).' },
         { l: 'Notarzt nachgefordert, Intubation vorbereitet', all: ['na', 'rsi_vorb'], pts: 2, why: '' },
-        { l: 'Keine Glukose', none: ['glukose'], pts: 1, why: 'BZ 464 mg/dl. Insulin präklinisch kontraindiziert (Hypokaliämie).' }
+        { l: 'Keine Glucose', none: ['glukose'], pts: 1, why: 'BZ 464 mg/dl. Insulin präklinisch kontraindiziert (Hypokaliämie).' }
       ],
       dx: { opts: ['Diabetische Ketoazidose (Erstmanifestation Typ-1-Diabetes)', 'Hypoglykämie', 'Sepsis bei Grippe', 'Intoxikation mit Grippemitteln', 'Meningitis'], ok: 0, pts: 3 },
       target: 'na', targetPts: 2,
@@ -257,7 +257,7 @@
         t: 'Diabetische Ketoazidose', src: PT('5.7'), s: '',
         zeichen: ['Bewusstseinsstörung bis Koma', 'Kussmaul-Atmung, Azetongeruch', 'Exsikkose, Hypotonie, Tachykardie'],
         vorgehen: ['Atemweg schützen (Seitenlage), O₂', '1–2 großlumige Zugänge, balancierte VEL 500–1.000 ml (SAA > 12 J.), Repetition möglich', 'BZ-Kontrollen, Kapnografie', 'Notarzt: Intubation bei GCS ≤ 8, Klinik mit Intensivstation'],
-        cave: ['Kein Insulin präklinisch.', 'Keine großen Mengen NaCl 0,9 %.', 'Keine Glukose.']
+        cave: ['Kein Insulin präklinisch.', 'Keine großen Mengen NaCl 0,9 %.', 'Keine Glucose.']
       }
     },
     // ===================================================================== 5.8

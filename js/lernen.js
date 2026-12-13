@@ -99,7 +99,7 @@ window.ET = window.ET || {};
       ])}`;
   });
   // ---------- Suche im Tab Wissen (Impeccable Kritik 2, F6): Lernseiten (Seite + Abschnitte), Krankheitsbilder, Herangehensweise, Prüfungsfallen, eigene Begriffe ----------
-  const wFold = (t) => String(t || '').toLowerCase().replace(/ß/g, 'ss').normalize('NFD').replace(/[̀-ͯ]/g, '');
+  const wFold = (t) => String(t || '').toLowerCase().replace(/ß/g, 'ss').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/glukos/g, 'glucos');   // Kritik 10, F19: App schreibt „Glucose“ (SAA), Suche findet auch „Glukose“
   const wFlat = (x) => Array.isArray(x) ? x.map(wFlat).join(' ') : x && typeof x === 'object' ? Object.values(x).map(wFlat).join(' ') : String(x == null ? '' : x);
   const wClean = (s) => String(s || '').replace(/\*\*/g, '');
   function wissenIndex() {

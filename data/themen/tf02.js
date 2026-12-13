@@ -12,7 +12,7 @@ window.ET_LERN.themen.push(
     kurz: 'Das **<c>ABCDE-Schema** ordnet die Erstuntersuchung nach Lebensgefahr: **Treat first what kills first.** Jedes gefundene Problem wird sofort behandelt, bevor der nächste Buchstabe kommt – der Primary Survey dauert nur rund 90 Sekunden.',
     abschnitte: [
       { t: 'Warum die Reihenfolge zählt', p: [
-        'Ohne Sauerstoff stoppt die **oxidative Phosphorylierung**: aus Glukose entstehen nur noch **2 statt rund 32 ATP**, Pyruvat wird zu **Laktat** → metabolische Azidose.',
+        'Ohne Sauerstoff stoppt die **oxidative Phosphorylierung**: aus Glucose entstehen nur noch **2 statt rund 32 ATP**, Pyruvat wird zu **Laktat** → metabolische Azidose.',
         'ATP-Mangel lässt die **Na⁺/K⁺-ATPase** versagen → Natrium und Wasser strömen in die Zelle (zytotoxisches Ödem), das Membranpotenzial bricht zusammen.',
         'Der Körper kompensiert über **Barorezeptoren** (Sinus caroticus, Aortenbogen) und den **Sympathikus**: α-Vasokonstriktion (Zentralisation für Gehirn und Herz), β-Steigerung von Frequenz und Kontraktilität.',
         'Erschöpft sich die Kompensation, droht das **Multiorganversagen** – deshalb Perfusion und Oxygenierung vor jeder Detaildiagnostik.'
@@ -22,7 +22,7 @@ window.ET_LERN.themen.push(
         ['A Atemweg', 'Schnarchen, Gurgeln, Stridor, Fremdkörper, Blut/Erbrochenes', 'Esmarch, Absaugen, Guedel/Wendl, Magill-Zange; bei Trauma HWS manuell stabilisieren'],
         ['B Belüftung', 'Atemfrequenz, Zyanose, Thoraxbewegung, Auskultation, SpO₂, etCO₂', 'Sauerstoff nach SAA, Beutel-Masken-Beatmung, Entlastung bei Spannungspneu'],
         ['C Kreislauf', 'Puls zentral/peripher, Rekap > 2 s, Haut, RR, EKG', 'Lagerung, Zugang (i.v./i.o.), VEL, 12-Kanal-EKG'],
-        ['D Neurologie', 'WASB/GCS, Pupillen, **Blutzucker**, BE-FAST', 'Glukose bei Hypoglykämie, Seitenlage, Stroke Unit'],
+        ['D Neurologie', 'WASB/GCS, Pupillen, **Blutzucker**, BE-FAST', 'Glucose bei Hypoglykämie, Seitenlage, Stroke Unit'],
         ['E Exposure', 'Ganzkörper, Temperatur, Verletzungen, Haut, Schmerz (NRS)', 'Wärmeerhalt, Analgesie, Wunden versorgen']
       ], q: 'Themenfeld-2-Kompendium, PDF-S. 4–5; SAA/BPR 2025, PDF-S. 75–76' },
       { t: 'Instabilitätszeichen – sofort Notarzt', p: [

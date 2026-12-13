@@ -67,7 +67,7 @@ window.ET_KB.push({
       '• **Auslöser:** Kälte, Wind (Konvektion), Nässe (Verdunstung), kalter Boden (Konduktion), Immersion / Submersion (im Wasser bis zu 30x schnellerer Wärmeentzug als an Land), aber auch ganzjährig bei Polytrauma, Intoxikation (Alkohol), Obdachlosigkeit oder in unzureichend geheizten RTW (bereits ab ca. 20 °C).',
       '• **Zellulärer Schutz:** Pro 1 °C KKT-Abfall sinkt der O₂-Bedarf um ca. 6 % (bei 28 °C ca. 50 %). Tritt Hypothermie vor Hypoxie ein, überlebt das ZNS deutlich längere Ischämien.',
       '**Pathophysiologische Kaskaden & Bergungstod:**',
-      '• **Kompensation (Stad. I):** Katecholamine (Tachykardie, Vasokonstriktion), Kältezittern (3–4x O₂- / Glukoseverbrauch → Hypoglykämie / Azidose).',
+      '• **Kompensation (Stad. I):** Katecholamine (Tachykardie, Vasokonstriktion), Kältezittern (3–4x O₂- / Glucoseverbrauch → Hypoglykämie / Azidose).',
       '• **Dekompensation (Stad. II–III):** Zittern erlischt (< 32 °C), Bradykardie, Hypotonie, Bradypnoe, Kälte-Koagulopathie (−10 % Gerinnung pro −1 °C).',
       '• **Myokard & Pharmakokinetik:** Blockade von Ionenpumpen → PQ / QRS / QTc verlängert, Osborn-Welle; unter 30 °C erlischt der hepatische / renale Abbau (Akkumulationsgefahr).',
       '• **Bergungstod / Afterdrop:** Peripher stagniert kaltes Azidoseblut. Bewegung, Aufrichten oder Extremitätenwärmung öffnet Gefäße → KKT-Sturz um 1–3 °C → refraktäres Kammerflimmern.'
@@ -178,7 +178,7 @@ window.ET_KB.push({
       a: ['Kein Signal: **periphere Vasokonstriktion**.',
         'BZ 52 = **Hypoglykämie** – Folge (Glykogenverbrauch beim Zittern) oder Ursache (Alkohol, Fasten) → **Glucose i.v. 8–10 g** (SAA).',
         'KKT: **Ösophagussonde oder rektal**, kein Infrarot-Ohr.'],
-      lang: ['Kältebedingte periphere Vasokonstriktion verhindert ein SpO₂-Signal. Der BZ von 52 mg/dl (< 60 mg/dl = Hypoglykämie!) kann Folge des Glykogenverbrauchs beim Kältezittern oder Ursache (Alkohol-Fasten) der Bewusstlosigkeit sein und erfordert i.v.-Glukose (SAA Glucose: 8–12 g [SAA: 8–10 g]). KKT-Messung leitlinienkonform mittels Ösophagussonde oder rektal (kein Infrarot-Ohrthermometer!).'] },
+      lang: ['Kältebedingte periphere Vasokonstriktion verhindert ein SpO₂-Signal. Der BZ von 52 mg/dl (< 60 mg/dl = Hypoglykämie!) kann Folge des Glykogenverbrauchs beim Kältezittern oder Ursache (Alkohol-Fasten) der Bewusstlosigkeit sein und erfordert i.v.-Glucose (SAA Glucose: 8–12 g [SAA: 8–10 g]). KKT-Messung leitlinienkonform mittels Ösophagussonde oder rektal (kein Infrarot-Ohrthermometer!).'] },
     { n: 'c4', typ: 'Fallfrage', fall: 'c1', q: 'Wie rettest und lagerst du den Patienten, wie entfernst du die nasse Kleidung, und wo darfst du aktiv wärmen?',
       a: ['**Strikt horizontal**, Ganzkörperimmobilisation (Schaufeltrage / Vakuummatratze), **kein Aufrichten, keine Beinhochlagerung**.',
         'Im **vorgeheizten RTW** Kleidung **aufschneiden, nicht ausziehen**; abtrocknen, winddicht isolieren, Mütze.',

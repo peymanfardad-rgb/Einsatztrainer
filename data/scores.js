@@ -89,7 +89,7 @@ window.ET_SCORES = [
       'BPR Basismaßnahmen, Atemwege sichern / ggf. beatmen, 30°-Oberkörperhochlagerung, i.v.-Zugang am nicht gelähmten Arm',
       'titrierende O₂-Gabe, Ziel-SpO₂ 94–98 %',
       'erst ab RRsys > 220 und / oder RRdia > 120 mmHg vorsichtig mit Urapidil auf 180–200 mmHg systolisch senken',
-      'RRsys < 120 mmHg: 500 ml VEL (Cave Herzinsuffizienz); BZ < 60 mg/dl: 8–10 g Glukose i.v. (80–100 ml Glucose 10 %; BPR nennt 8–12 g); Temperatur > 38 °C: physikalisch senken',
+      'RRsys < 120 mmHg: 500 ml VEL (Cave Herzinsuffizienz); BZ < 60 mg/dl: 8–10 g Glucose i.v. (80–100 ml Glucose 10 %; BPR nennt 8–12 g); Temperatur > 38 °C: physikalisch senken',
       'Load-and-Go in eine Stroke Unit, frühzeitig RTH erwägen, Voranmeldung: Symptome, Beginn, Antikoagulation, Vorerkrankungen, Alter, Angehörigen-Telefonnummer'
     ],
     merke: [
@@ -109,7 +109,7 @@ window.ET_SCORES = [
       { q: 'Pflicht-Differenzialdiagnosen im BPR Schlaganfall?', a: ['Hypoglykämie', 'Hypovolämie', 'Epilepsie', 'Intoxikationen', 'Sepsis'] },
       { q: 'Schlaganfall: Ab welchem Blutdruck wird gesenkt, womit und auf welchen Zielwert?', a: ['erst ab RRsys > 220 und / oder RRdia > 120 mmHg', 'Urapidil i.v.', 'Ziel 180–200 mmHg systolisch', 'Werte ≤ 220/120 nicht senken (Penumbra)'] },
       { q: 'Schlaganfall: Ziel-SpO₂, Lagerung, Zugang?', a: ['Ziel-SpO₂ 94–98 %, titrierend', '30°-Oberkörperhochlagerung', 'i.v.-Zugang am nicht gelähmten Arm'] },
-      { q: 'Schlaganfall: Maßnahmen bei RRsys < 120 mmHg, BZ < 60 mg/dl, Temperatur > 38 °C?', a: ['RRsys < 120: 500 ml VEL (Cave Herzinsuffizienz)', 'BZ < 60: 8–10 g Glukose i.v. (80–100 ml G10 %; BPR nennt 8–12 g)', '> 38 °C: physikalische Temperatursenkung'] },
+      { q: 'Schlaganfall: Maßnahmen bei RRsys < 120 mmHg, BZ < 60 mg/dl, Temperatur > 38 °C?', a: ['RRsys < 120: 500 ml VEL (Cave Herzinsuffizienz)', 'BZ < 60: 8–10 g Glucose i.v. (80–100 ml G10 %; BPR nennt 8–12 g)', '> 38 °C: physikalische Temperatursenkung'] },
       { q: 'Was gehört in die Voranmeldung an die Stroke Unit?', a: ['Symptome', 'Symptombeginn / „last seen normal“', 'Vormedikation, v.a. Antikoagulation', 'Vorerkrankungen, Alter', 'Kontakt / Telefonnummer der Angehörigen'] },
       { q: 'Zeitfenster i.v.-Thrombolyse?', a: ['regulär bis 4,5 h nach Symptombeginn', 'erweitert 4,5–9 h bei Infarktkern-Penumbra-Mismatch', 'Wake-up-Stroke: bis 4,5 h nach Bemerken bei DWI-FLAIR-Mismatch'] },
       { q: 'Zeitfenster mechanische Thrombektomie?', a: ['regulär bis 6 h (bis Leistenpunktion)', '6–24 h nach „last seen normal“ bei Großgefäßverschluss und rettbarem Gewebe'] }

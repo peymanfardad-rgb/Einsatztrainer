@@ -167,7 +167,8 @@ details.panel[open]>summary::after{transform:rotate(180deg)}
 .act .al{font-weight:650;font-size:.95rem;line-height:1.25}
 .act .am{font-size:.76rem;color:var(--muted)}
 .act.done{background:var(--surface-2)} .act.done .am{color:var(--good);font-weight:700}
-.act.blocked{opacity:.55}
+.act.blocked{border-style:dashed;background:var(--surface-2)}   /* Kritik 10, F14: volle Schrift, Grund steht dabei */
+.act .need{color:var(--warn);font-weight:600}
 .hint{color:var(--muted);font-size:.82rem;margin:0}
 
 .log ol{list-style:none;margin:0;padding:0;display:grid;gap:6px;max-height:420px;overflow:auto}
@@ -691,7 +692,6 @@ details.lsec>summary::after{justify-self:end}
 .dose .dcombo .df h4{display:none}
 .dose .dact{display:grid;grid-template-columns:1fr 1.4fr;gap:8px}
 .dose .dact .btn{min-height:48px}
-.dose .dnever{display:flex;align-items:center;justify-content:center;gap:8px;color:var(--muted);font-size:.85rem;font-weight:500;min-height:36px}
 .dose,.dose>*{min-width:0;max-width:100%}
 .dose .dinp .pin{min-width:0;width:100%}
 .dose .dinp .pin input{min-width:0;width:100%}
@@ -1357,8 +1357,14 @@ body:not(.footfull) footer.site{padding-top:10px;padding-bottom:10px}
 @keyframes fbup{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 
 /* 1.127.15 Transportziele gruppiert (Impeccable Kritik 7, F5) */
-.tgset .tggrp+.tggrp{margin-top:6px}
-.tgset .tgh{margin:6px 0 2px;font-size:.78rem;font-weight:700;color:var(--muted)}
+/* Kritik 10, F16: Gruppen zum Aufklappen */
+.tgset .tggrp+.tggrp{border-top:1px solid var(--line)}
+.tgset .tgh{list-style:none;display:flex;align-items:center;gap:8px;min-height:44px;margin:0;font-size:.95rem;font-weight:650;color:var(--ink);cursor:pointer}
+.tgset .tgh::-webkit-details-marker{display:none}
+.tgset .tgh span{color:var(--muted);font-weight:500;font-size:.85rem}
+.tgset .tgh::after{content:"▾";margin-left:auto;color:var(--muted);transition:transform .2s}
+.tgset .tggrp[open]>.tgh::after{transform:rotate(180deg)}
+.tgset .tggrp[open]{padding-bottom:6px}
 .tgset .tgv{margin-left:4px;font-size:.72rem;padding:1px 7px;white-space:nowrap}
 
 /* 1.127.16 Auswertung + Dosis im Chip (Impeccable Kritik 7, F6/F7) */
@@ -1434,3 +1440,16 @@ body.lookup .drug>summary>b+span{flex-basis:100%}
 .srsum .srstats div+div{border-left:1px solid var(--line)}
 /* F20: Tasten-Hinweis in Übungen nur mit Maus/Tastatur */
 .quiz .kbdh,.kbdh{margin:8px 0 0}
+
+/* 1.127.28 Fall auf dem Handy (Impeccable Kritik 10, Schritt 2) */
+/* F6/F18: ohne angeschlossene Kurve nur Werte-Kacheln */
+.monnc{display:none;margin:2px 4px 0;color:#9FB0B4;font-size:.82rem}
+.monitor.nocurve canvas{display:none}
+.monitor.nocurve .monnc{display:block}
+/* F15: Gruppenüberschriften in der Medikamentenliste */
+.acts .actgh{grid-column:1/-1;margin:10px 0 -2px;font-size:.8rem;font-weight:700;color:var(--muted);letter-spacing:0}
+.acts .actgh:first-child{margin-top:0}
+/* F8: nächster Schritt im Hinweis */
+.fbtoast .fbgo{margin:6px 0 2px;pointer-events:auto}
+/* F7: Hauptknopf im Weg-Fenster, wenn noch kein Zugang liegt */
+.rpick .rgo:not([hidden])+.rgo{margin-top:8px}

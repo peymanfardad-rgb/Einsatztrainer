@@ -262,7 +262,7 @@
     { id: 'paracetamol', name: 'Paracetamol', s: 65,
       wirkstoff: 'Paracetamol', konz: '10 mg/ml (Kurzinfusion 1 g / 100 ml, 0,5 g / 50 ml); Supp. 75 mg, 125 mg, 250 mg, 500 mg', gruppe: 'Nicht-Opioid-Analgetikum, antipyretisch wirksam',
       ind: ['Schmerzen NRS ≥ 3', 'Fieber beim Kind nach stattgehabtem Krampfanfall / Fieberkrampf'],
-      ki: ['Überempfindlichkeit gegen den Wirkstoff', 'schwere Leberfunktionsstörung', 'bekannter Glukose-6-Phosphat-Dehydrogenase-Mangel'],
+      ki: ['Überempfindlichkeit gegen den Wirkstoff', 'schwere Leberfunktionsstörung', 'bekannter Glucose-6-Phosphat-Dehydrogenase-Mangel'],
       vorsicht: ['schwere Niereninsuffizienz', 'Leberfunktionsstörung (z.B. bei schwerer Mangelernährung, Alkoholabusus)', 'Schwangerschaft, Stillzeit', 'Blutbildungsstörungen, angeboren oder erworben'],
       alter: 'siehe Durchführung / Dosierung',
       dosis: ['## Rektale Applikation (identisch für Schmerztherapie und Fiebersenkung)', 'Kinder 7 - 12 kgKG (6 Monate - 2 Jahre): 125 mg', 'Kinder 13 - 25 kgKG (2 - 8 Jahre): 250 mg', 'Kinder 26 - 43 kgKG (8 - 12 Jahre): 500 mg',

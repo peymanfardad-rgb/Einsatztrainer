@@ -35,7 +35,7 @@ window.ET_KB.push({
     dd: [
       '**Ischämischer Schlaganfall / TIA**: präklinisch **nicht sicher trennbar** (nur cCT); ICB eher progredient mit frühem Koma, Erbrechen, RR > 220.',
       '**SAB**: perakuter Vernichtungskopfschmerz, Meningismus, jünger (~50 J.).',
-      '**Hypoglykämie**: imitiert jedes Defizit – **BZ < 60 mg/dl**, Besserung nach Glukose.',
+      '**Hypoglykämie**: imitiert jedes Defizit – **BZ < 60 mg/dl**, Besserung nach Glucose.',
       '**Postiktal**: Fremdanamnese, seitlicher Zungenbiss, Todd-Parese, langsame Reorientierung.',
       'Hypertensive Enzephalopathie (ohne fokales Defizit), **Sepsis** (NEWS2 ≥ 5 / qSOFA ≥ 2); BPR-Pflicht-DD: Hypoglykämie, Hypovolämie, Epilepsie, Intoxikation, Sepsis.'
     ],
@@ -45,7 +45,7 @@ window.ET_KB.push({
       'O₂ titrierend **SpO₂ 94–98 %** (COPD 88–92 %); > 38 °C physikalisch kühlen; Zugang + RR am **nicht gelähmten Arm**.',
       'GCS ≤ 8: Atemweg sichern (NA), **Normokapnie etCO₂ 35–40**; < 30 = Ischämie, > 45 = ICP ↑; **milde Hyperventilation 30–35 nur kurz bei Einklemmung**.',
       'RR **≤ 220/120 nicht senken**; **> 220 und / oder > 120**: **Urapidil 5 mg** langsam i.v. (Rep. möglich, max. 25 mg) auf **180–200 systolisch**.',
-      '**RRsys < 120**: **500 ml VEL** (Cave Herzinsuffizienz); **BZ < 60**: Glukose **8–10 g** i.v. = 80–100 ml G10 % mit laufender VEL (BPR Schlaganfall nennt 8–12 g); oral erst nach Ausschluss einer Schluckstörung',
+      '**RRsys < 120**: **500 ml VEL** (Cave Herzinsuffizienz); **BZ < 60**: Glucose **8–10 g** i.v. = 80–100 ml G10 % mit laufender VEL (BPR Schlaganfall nennt 8–12 g); oral erst nach Ausschluss einer Schluckstörung',
       'Bedarf: **Dimenhydrinat 62 mg** bei Erbrechen (KI Krampfanfall); Morphin 2 mg nur bei starkem Schmerz und **GCS ≥ 14**; Krampfanfall → BPR Krampfanfall (Midazolam).',
       '**Verboten**: **ASS, Heparin** (Blutung ↑), **Glyceroltrinitrat** (ICP ↑); kein Esketamin bei Hirndruck (SAA-KI).'
     ],
@@ -97,7 +97,7 @@ window.ET_KB.push({
       '**Krankheitsbild · Gemeinsamkeiten · präklinische Abgrenzung / Hinweise:**',
       '• **Ischämischer Schlaganfall / TIA:** Akutes fokales Defizit, BE-FAST positiv, oft Hypertonie · Präklinisch nicht sicher trennbar (nur cCT / cMRT). ICB oft progredient über min–h mit frühem Koma, Erbrechen, RR > 220 mmHg.',
       '• **Subarachnoidalblutung (SAB):** Hirndruckzeichen, Erbrechen, Bewusstseinsstörung · Perakuter „Vernichtungskopfschmerz“ binnen Sekunden, Meningismus, oft jüngeres Alter (~50 J.).',
-      '• **Hypoglykämie:** Hemiparese, Aphasie, Verwirrtheit, Koma, Krampf · Sofortige BZ-Messung < 60 mg/dl (< 3,3 mmol/l); rasche Besserung nach Glukosegabe i.v.',
+      '• **Hypoglykämie:** Hemiparese, Aphasie, Verwirrtheit, Koma, Krampf · Sofortige BZ-Messung < 60 mg/dl (< 3,3 mmol/l); rasche Besserung nach Glucosegabe i.v.',
       '• **Epilepsie / Postiktal:** Vigilanzminderung, Todd-Parese, Einnässen · Fremdanamnese (Krampfanfall), seitlicher Zungenbiss, langsame Reorientierung.',
       '• **Hypertensive Enzephalopathie / Sepsis:** Kopfschmerz, Sehstörung, Verwirrtheit, Koma · Enzephalopathie ohne fokales Defizit; Sepsis mit NEWS2 ≥ 5 / qSOFA ≥ 2.'
     ] },
@@ -118,7 +118,7 @@ window.ET_KB.push({
       '• START: V. a. Schlaganfall / ICB – <c>ABCDE-Check, Basismonitoring, BE-FAST, GCS, Pupillen.',
       '• A- / B-Störung oder GCS ≤ 8 (SpO₂ < 90 %, AF < 8 o. > 30/min, Schutzreflexverlust)? JA → BPR Atemwegsmanagement + NA: Seitenlage (nicht gelähmte Seite), 2-Hand-Beatmung, ggf. EGA / Intubation; Ziel-etCO₂ 35–40 mmHg.',
       '• NEIN → Lagerung, O₂ & i.v.-Zugang (BPR / SAA): 30°-OK-Hochlagerung (Kopf neutral, KEIN Stiffneck!); O₂-Titration: Ziel-SpO₂ 94–98 % | i.v. nicht gelähmter Arm.',
-      '• Blutzucker < 60 mg/dl (< 3,3 mmol/l)? (obligate BZ-Messung unter D – Hypoglykämie = Mimic) JA → BPR Hypoglykämie / SAA Glucose: 8–10 g Glukose i.v. (BPR Schlaganfall: 8–12 g) (max. 20 %ig in laufende VEL) oder p.o. bei erhaltenen Schutzreflexen; Kontrolle 5 min.',
+      '• Blutzucker < 60 mg/dl (< 3,3 mmol/l)? (obligate BZ-Messung unter D – Hypoglykämie = Mimic) JA → BPR Hypoglykämie / SAA Glucose: 8–10 g Glucose i.v. (BPR Schlaganfall: 8–12 g) (max. 20 %ig in laufende VEL) oder p.o. bei erhaltenen Schutzreflexen; Kontrolle 5 min.',
       '• Blutdruck-Check (BPR Schlaganfall 2025): RRsys > 220 und / oder RRdiast > 120 mmHg → SAA Urapidil + NA-Nachforderung: 5 mg langsam i.v. (Rep. nach 5 min, max. 25 mg), Ziel 180–200 mmHg syst. (max. −20 %); KI prüfen! RRsys < 120 mmHg → SAA VEL: 500 ml balancierte VEL i.v. zur CPP-Sicherung (Cave: Herzinsuffizienz) + NA-Nachforderung. 120–220 → nicht senken.',
       '• Strikte KI & Begleittherapie: KEIN ASS, KEIN Heparin, KEIN Nitro (GTN)! Temp > 38 °C kühlen | Erbrechen: Dimenhydrinat 62 mg i.v.',
       '• Komplikationen (Anschluss-BPR, bei Bedarf): Krampfanfall → BPR Krampfanfall (Midazolam); starke Schmerzen (GCS ≥ 14) → Morphin 2 mg titr.',
@@ -127,7 +127,7 @@ window.ET_KB.push({
     { h: '7. Besondere Patientengruppen, NA-Nachforderung & Red Flags', t: [
       '• **Geriatrie:** Altersbedingte Hirnatrophie schafft mehr Pufferraum – Blutungen nach Bagatelltrauma können verzögert symptomatisch werden. Hohes Nachblutungsrisiko durch VKA / DOAK.',
       '• **Kinder & Schwangere:** Bei Kindern (AVM / Trauma) Kinder-GCS (< 36 Mon.) nutzen; Urapidil < 12 Jahren absolut kontraindiziert. Bei Schwangeren ab 20. SSW an Präeklampsie / Eklampsie denken – Urapidil in der Schwangerschaft durch NotSan laut SAA 2025 absolut kontraindiziert (NA-Indikation).',
-      '• **Notarztindikation (BPR Schlaganfall 2025) & § 2a NotSanG:** NA zwingend bei GCS < 11, starkem Kopfschmerz, Krampfanfall, Hypoxie, RRsys > 220 oder < 120 mmHg, Tachy- / Bradykardie, Hypo- / krit. Hyperglykämie. Eigenverantwortlich durch NotSan: <c>ABCDE, Lagerung, O₂, i.v.-Zugang, Glukose, Urapidil bei RR > 220/120 ohne KI.',
+      '• **Notarztindikation (BPR Schlaganfall 2025) & § 2a NotSanG:** NA zwingend bei GCS < 11, starkem Kopfschmerz, Krampfanfall, Hypoxie, RRsys > 220 oder < 120 mmHg, Tachy- / Bradykardie, Hypo- / krit. Hyperglykämie. Eigenverantwortlich durch NotSan: <c>ABCDE, Lagerung, O₂, i.v.-Zugang, Glucose, Urapidil bei RR > 220/120 ohne KI.',
       '• **Red Flags:** Unkontrollierte RR-Senkung (≤ 220/120), Übersehen der Cushing-Trias (kein Atropin bei Hirndruck-Bradykardie!), Stiffneck bei Hirndruck, ASS / Heparin-Gabe.'
     ] },
     { h: '8. Transportziel, Taktik & Übergabe (ISBAR)', t: [
@@ -195,10 +195,10 @@ window.ET_KB.push({
         '**Prüfer-Fallstrick:** Beim schweren SHT / Hirndruck niemals routinemäßig einen Stiffneck erzwingen.'] },
     { n: 'b6', typ: 'Theorie', q: 'Nenne die Notarzt-Nachforderungskriterien nach BPR Schlaganfall und grenze sie von den Maßnahmen ab, die du nach § 2a NotSanG selbst durchführst.',
       a: ['NA: **GCS < 11**, **starker Kopfschmerz**, **epileptischer Anfall**, kardiorespiratorische Störung (Hypoxie, **RRsys > 220 oder < 120**, relevante HRST), Hypo- / kritische Hyperglykämie, relevante äußere Verletzungen.',
-        'Selbst: <c>ABCDE, **30° OK hoch** neutral, O₂ **94–98 %**, Zugang am nicht gelähmten Arm, **Glukose bei BZ < 60**, **Urapidil 5 mg** bei RR > 220/120 nach KI-Ausschluss.',
+        'Selbst: <c>ABCDE, **30° OK hoch** neutral, O₂ **94–98 %**, Zugang am nicht gelähmten Arm, **Glucose bei BZ < 60**, **Urapidil 5 mg** bei RR > 220/120 nach KI-Ausschluss.',
         'Akute Lebensgefahr erlaubt und **verlangt** den sofortigen Therapiebeginn bis zum NA.'],
       lang: ['**1. Zwingende NA-Nachforderung (BPR Schlaganfall 2025):** Bewusstseinsstörung (GCS < 11), starker Kopfschmerz, epileptischer Anfall, kardiorespiratorische Störung (Hypoxie, RRsys > 220 oder < 120 mmHg, relevante Herzrhythmusstörungen), Hypoglykämie / kritische Hyperglykämie, relevante äußere Verletzungen.',
-        '**2. Eigenverantwortliche Maßnahmen (§ 2a NotSanG):** <c>ABCDE-Stabilisierung, 30°-Oberkörperhochlagerung in Neutralposition, titrierende O₂-Gabe (Ziel-SpO₂ 94–98 %), i.v.-Zugang am nicht gelähmten Arm, Glukosegabe bei BZ < 60 mg/dl sowie vorsichtige Urapidil-Gabe (5 mg i.v.) bei RR > 220/120 mmHg nach Ausschluss aller Kontraindikationen.',
+        '**2. Eigenverantwortliche Maßnahmen (§ 2a NotSanG):** <c>ABCDE-Stabilisierung, 30°-Oberkörperhochlagerung in Neutralposition, titrierende O₂-Gabe (Ziel-SpO₂ 94–98 %), i.v.-Zugang am nicht gelähmten Arm, Glucosegabe bei BZ < 60 mg/dl sowie vorsichtige Urapidil-Gabe (5 mg i.v.) bei RR > 220/120 mmHg nach Ausschluss aller Kontraindikationen.',
         '**Prüfer-Fallstrick:** Eine akute Lebensbedrohung bei RR > 220/120 mmHg oder Hypoglykämie erlaubt und erfordert den sofortigen eigenverantwortlichen Therapiebeginn bis zum Eintreffen des NA.'] },
     { n: 'c1', typ: 'Fallfrage', fall: 'c1', q: 'Bewerte Herrn M. initial nach <c>ABCDE und benenne alle Instabilitäten nach BPR Basismaßnahmen.',
       a: ['A: offen, aber **schnarchend** – aspirationsgefährdet; B: AF 16, **SpO₂ 92 %** (leichte Hypoxämie).',
@@ -281,7 +281,7 @@ window.ET_KB.push({
         '**Postiktal / Todd-Parese**, hypertensive Enzephalopathie, Sepsis, Intoxikation, Hypovolämie.'] },
     { n: 'k3', typ: 'Kurzabfrage', q: 'ICB: Therapie nach BPR Schlaganfall / SAA mit Dosen?',
       a: ['**30° OK hoch**, Kopf neutral, kein Stiffneck; SpO₂ **94–98 %**; beatmet etCO₂ **35–40**.',
-        '**> 220 / > 120 → Urapidil 5 mg** (max. 25 mg), Ziel **180–200**; **< 120 → 500 ml VEL**; BZ < 60 → **8–10 g Glukose** (80–100 ml G10 %; BPR nennt 8–12 g).',
+        '**> 220 / > 120 → Urapidil 5 mg** (max. 25 mg), Ziel **180–200**; **< 120 → 500 ml VEL**; BZ < 60 → **8–10 g Glucose** (80–100 ml G10 %; BPR nennt 8–12 g).',
         'Dimenhydrinat **62 mg** bei Erbrechen; **kein ASS / Heparin / Nitro**.'] },
     { n: 'k4', typ: 'Kurzabfrage', q: 'ICB: Red Flags und Prüfungsfallen?',
       a: ['**Cushing-Trias** → kein Atropin, keine aggressive Senkung; ipsilaterale Mydriasis = N.-III-Kompression.',

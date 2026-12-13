@@ -52,7 +52,7 @@ window.ET_KB.push({
       '**LTB**: **Epinephrin 4 mg pur vernebelt** (Rep. nach 10 min) + **Prednisolon 100 mg rektal**.',
       'Obstruktion: **Salbutamol** 4–12 J. 1,25 mg, > 12 J. 2,5 mg inh. (**KI < 4 J.**); **Ipratropium** 6–12 J. 0,25 mg, > 12 J. 0,5 mg (**KI < 6 J.**, Rep. nach 30 min); Prednisolon ≤ 12 J. 2 mg/kg i.v. (max. 80 mg) oder 100 mg rektal.',
       '**Anaphylaxie ≥ II**: Epinephrin i.m. **< 6 J. 0,15 mg · 6–12 J. 0,3 mg · > 12 J. 0,5 mg**.',
-      'Schock / Dehydratation: **VEL 10 ml/kg i.v. / i.o.**, Repetition möglich (SAA). BZ < 60: **Glukose 0,2 g/kg**. Status > 5 min: Midazolam (**< 10 kg keine Repetition**). Schmerz / Fieber: Paracetamol / Ibuprofen nach Gewicht.',
+      'Schock / Dehydratation: **VEL 10 ml/kg i.v. / i.o.**, Repetition möglich (SAA). BZ < 60: **Glucose 0,2 g/kg**. Status > 5 min: Midazolam (**< 10 kg keine Repetition**). Schmerz / Fieber: Paracetamol / Ibuprofen nach Gewicht.',
       'Altersgrenzen Analgesie: **Esketamin KI < 10 kg** (~12 Mon.), **Morphin KI < 21 kg** (~6 J.). Re-Evaluation **alle 2–5 min** und nach jeder Medikamentengabe.'
     ],
     redflags: [
@@ -124,7 +124,7 @@ window.ET_KB.push({
       '• **Midazolam:** Status epilepticus (> 5 min); Krampfanfall Kind · < 3 Mon. (Analgosedierung < 10 kg KG); primär hypoxischer Anfall · nasal / buccal / i.m.: < 10 kg: 0,2 mg/kg bzw. 2,5 mg (KEINE Rep.!); 10–20 kg: 5 mg (1× Rep.); > 20 kg: 10 mg (1× Rep.) [SAA: Kinder nasal 2,5 / 5 / 10 mg, buccal nach Alter, i.v. 0,1 mg/kg; buccal 1–4 J. keine Rep.] · Atemdepression, Hypotonie, Sedierung.',
       '• **Paracetamol / Ibuprofen:** Schmerzen (NRS ≥ 3); Fieber nach Krampf (> 38,5 °C) · Leberinsuff. (PCM); Blutung / < 6 Mon. od. < 7 kg (Ibu) · PCM rekt.: 7–12 kg: 125 mg; 13–25 kg: 250 mg; 26–43 kg: 500 mg. Ibu: 7–9 kg: 50 mg; 10–15 kg: 100 mg; 16–19 kg: 150 mg · Lebertoxizität (PCM), GI-Blutung (Ibu).',
       '• **Balancierte VEL:** Dehydratation, Schock, Anaphylaxie · Hypervolämie, Lungenödem, Anurie · ≤ 12 Jahre: 10 ml/kg KG i.v. (Repetition möglich; Schock / Dehydratation 20 ml/kg KG [SAA VEL: 10 ml/kg, Repetition möglich]) · Hyperhydratation, Dilution.',
-      '• **Glukose:** Sympt. Hypoglykämie (< 60 mg/dl; NG < 40 mg/dl) · Hyperglykämie · ≤ 30 kg KG: 0,2 g/kg KG i.v. (> 30 kg: 8–10 g i.v.); nachrangiger Lehrbuchhinweis: 0,5 g/kg KG als 20 %-Lsg. · Venenreizung, Nekrose bei Paravasat.',
+      '• **Glucose:** Sympt. Hypoglykämie (< 60 mg/dl; NG < 40 mg/dl) · Hyperglykämie · ≤ 30 kg KG: 0,2 g/kg KG i.v. (> 30 kg: 8–10 g i.v.); nachrangiger Lehrbuchhinweis: 0,5 g/kg KG als 20 %-Lsg. · Venenreizung, Nekrose bei Paravasat.',
       '**Analgetika-Altersgrenzen (SAA 2025) & Re-Evaluation:** Esketamin ist bei Kindern < 10 kg KG (ca. 12 Mon.) und Morphin bei Kindern < 21 kg KG (ca. 6 J.) kontraindiziert. Engmaschige Re-Evaluation (AF, HF, SpO₂, Rekap, WASB) alle 2 bis 5 Minuten sowie nach jeder Medikamentengabe.'
     ] },
     { h: '6. Behandlungsablauf (Flussdiagramm)', t: [
@@ -132,7 +132,7 @@ window.ET_KB.push({
       '• **1. Einsatzstelle & PBD (15–30 s):** audiovisuell ohne Körperkontakt: Appearance, Breathing, Circulation. Mind. 1 PBD-Seite abnorm (kritisches Kind)? JA → sofort <c>ABCDE + NA-Ruf (Kopf-nach-Fuß, unmittelbare Interventionen, Eltern einbinden). NEIN → behutsam (KASPERLE): Augenhöhe, Elternschoß, Fuß-nach-Kopf-<c>ABCDE.',
       '• **A / B frei & SpO₂ > 92–95 %? (Atemstillstand / HF < 60?)** NEIN → A / B-Therapie (SAA / BPR 2025): Apnoe / HF < 60: 5 Beatmungen → BPR PLS; LTB: Epinephrin 4 mg inh. + Prednisolon 100 mg rekt.; Obstr. ≥ 4 J.: Salbutamol inh. | FK: BPR FK; Epiglottitis: KEIN Mundspatel! O₂-Dusche.',
       '• **C stabil (Rekap < 2–3 s, HF normal)? (Schock / Anaphylaxie?)** NEIN → C-Therapie & Zugangsregel: i.v. max. 2 Versuche / 5 min → sonst EZ-IO Tibia; Schock / Exsikkose: VEL 10–20 ml/kg KG i.v. / i.o. [SAA: 10 ml/kg je Gabe]; Anaphylaxie ≥ II: Epinephrin i.m. (0,15 / 0,3 / 0,5 mg); Hypotonie = Spätzeichen (sofort handeln!).',
-      '• **D & E:** WASB / Kinder-GCS, Pupillen, BZ, Temp. & SAMPLER / OPQRST; Wärmeerhalt (Umgebung < 23 °C kritisch!), Ganzkörpercheck (Petechien, Misshandlung?); BZ < 60 mg/dl (NG < 40): Glukose 0,2 g/kg i.v.; Krampf > 5 min: Midazolam (< 10 kg keine Rep.!). Anschluss-BPR je nach Befund: PLS | Krampfanfall Kind | Obstruktion obere Atemwege | Schmerz.',
+      '• **D & E:** WASB / Kinder-GCS, Pupillen, BZ, Temp. & SAMPLER / OPQRST; Wärmeerhalt (Umgebung < 23 °C kritisch!), Ganzkörpercheck (Petechien, Misshandlung?); BZ < 60 mg/dl (NG < 40): Glucose 0,2 g/kg i.v.; Krampf > 5 min: Midazolam (< 10 kg keine Rep.!). Anschluss-BPR je nach Befund: PLS | Krampfanfall Kind | Obstruktion obere Atemwege | Schmerz.',
       '• **Re-Evaluation (alle 2–5 min) & Transport:** mit Bezugsperson, Kinderrückhaltesystem, SINNHAFT. Zielklinik (Voranmeldung!): Kinderklinik mit pädiatrischer Intensivstation.'
     ] },
     { h: '7. Besondere Patientengruppen, NA-Nachforderung & Red Flags', t: [
@@ -295,7 +295,7 @@ window.ET_KB.push({
         'Asthma / **Bronchiolitis** (< 2 J.), **Fieberkrampf vs. Meningitis / Hypoglykämie**.'] },
     { n: 'k3', typ: 'Kurzabfrage', q: 'Kindernotfall: Therapie nach SAA/BPR mit Dosen?',
       a: ['LTB: **Epinephrin 4 mg vernebelt** + **Prednisolon 100 mg rektal**; Anaphylaxie i.m. **0,15 / 0,3 / 0,5 mg**.',
-        'Salbutamol ab 4 J. (1,25 / 2,5 mg), Ipratropium ab 6 J. (0,25 / 0,5 mg); **VEL 10 ml/kg**; **Glukose 0,2 g/kg**.',
+        'Salbutamol ab 4 J. (1,25 / 2,5 mg), Ipratropium ab 6 J. (0,25 / 0,5 mg); **VEL 10 ml/kg**; **Glucose 0,2 g/kg**.',
         'Esketamin ab **10 kg**, Morphin ab **21 kg**; Midazolam **< 10 kg ohne Repetition**; i.v. 2 Versuche / 5 min, dann **i.o.**'] },
     { n: 'k4', typ: 'Kurzabfrage', q: 'Kindernotfall: Red Flags und Prüfungsfallen?',
       a: ['**Bradykardie = Hypoxie** → beatmen, HF < 60 → PLS; **Hypotonie = Spätzeichen**.',

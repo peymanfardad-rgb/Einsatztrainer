@@ -42,7 +42,7 @@ window.ET_KB.push({
       '**Status**: frühestmöglich durchbrechen, **keine Unterdosierung**: **Midazolam** i.v. **0,1 mg/kg**, wenn ein Zugang sicher liegt; sonst **10 mg nasal** (MAD, 5 mg/ml, 1 ml je Nasenloch), **buccal** (2 ml) oder **i.m.**',
       '**Einmalige Repetition** (BPR: 2. Durchgang), **unabhängig von Eigen- / Laienmedikation**, **max. 20 mg**; NA nachfordern.',
       '**KI**: **primär hypoxischer Krampfanfall** (Bolus, Ertrinken, Stillstand) → Atemweg, O₂, ggf. ALS; Applikations-KI: nasal bei Nasentrauma / Nasenbluten / viel Schleim, i.m. bei Schock / Antikoagulation.',
-      '**BZ < 60**: BPR Hypoglykämie – nicht wach: **8–10 g Glukose i.v.** (max. 20 %ig, mit laufender VEL), Kontrolle nach 5 min, Ziel **> 90 mg/dl**.',
+      '**BZ < 60**: BPR Hypoglykämie – nicht wach: **8–10 g Glucose i.v.** (max. 20 %ig, mit laufender VEL), Kontrolle nach 5 min, Ziel **> 90 mg/dl**.',
       'Atemdepression nach Benzodiazepin (AF ↓, etCO₂ ↑): **Beutel-Maske mit O₂**, Normokapnie.',
       'Refraktärer Status (nach Repetition) → NA: Levetiracetam / Valproat, dann Narkose / RSI.'
     ],
@@ -50,7 +50,7 @@ window.ET_KB.push({
       '**Midazolam beim hypoxischen Krampf** (Bolus, Ertrinken, Stillstand) – potenziell tödlich.',
       '**Unterdosierung** oder Zuwarten → GABA-A-Internalisierung, refraktärer Status.',
       '**Beißkeil**, Festhalten, Guedel im Krampf; **Antikonvulsiva postiktal**.',
-      '**BZ vergessen** – Hypoglykämie imitiert jeden Anfall; ohne Glukose wirkt nichts.',
+      '**BZ vergessen** – Hypoglykämie imitiert jeden Anfall; ohne Glucose wirkt nichts.',
       'Repetition nicht wegen bereits gegebener Laien-Notfalldosis weglassen; **20 mg nicht überschreiten**.',
       'Geriatrie: Spätepilepsie, postiktal > 24 h verwirrt, Benzodiazepin-empfindlich, Sturz-ICB / -SDH unter Antikoagulation.',
       'Alkohol: Entzugsanfall ~**24 h** nach letztem Konsum, oft Beginn eines Delirs (NA: Thiamin 100 mg).',
@@ -100,7 +100,7 @@ window.ET_KB.push({
       '• **Applikationsstrategie (BPR Krampfanfall 2025):** „i.v.-Zugang, wenn möglich – Benzodiazepin i.v., **alternativ** nasal, buccal, i.m.“ Liegt ein sicherer Zugang, wird i.v. gegeben; sonst ohne Zeitverlust intranasal (via MAD, höchstmögliche Konzentration 5 mg/ml), i.m. oder buccal – keine frustranen Punktionen im Krampf. Maximal **einmalige** Wiederholung, unabhängig von einer Eigenmedikation; ein festes Intervall nennen SAA/BPR nicht. [Kompendium: nicht-invasive Gabe als Erstwahl vor i.v. und Repetition nach 5 min; DBRD-Algorithmus: 2 min.]',
       '**Medikamente (Wirkstoff: Indikation · absolute Kontraindikationen NotSan · Dosierung & Applikation · wichtigste UAW):**',
       '• **Midazolam (SAA S. 61):** Status epilepticus (> 5 min oder Serie ohne Aufwachen) · Überempfindlichkeit ggü. Benzodiazepinen; primär hypoxisch bedingter Krampfanfall. Applikations-KI: i.n. bei Nasentrauma / -bluten; i.m. bei Schock / Antikoagulation · Nicht-invasiv: 10 mg i.m. ODER 10 mg nasal (MAD: 1 ml = 5 mg je Nasenloch) ODER 10 mg buccal (2,0 ml). i.v.: 0,1 mg/kgKG langsam i.v. (adäquat hoch, nicht titrieren) [Kompendium: teils 5 mg bzw. 1 mg bei > 60 J. / < 50 kg – die 1-mg-Dosis gilt laut SAA nur für die Analgosedierung]. Repetition: max. 1×, kein festes Intervall (unabhängig v. Eigenmed.), max. 20 mg · Atemdepression bis Apnoe, Hypotonie, Müdigkeit, anterograde Amnesie, paradoxe Erregung.',
-      '• **Glukose (SAA S. 54):** Hypoglykämie (< 60 mg/dl bzw. < 3,3 mmol/l) als Ursache · keine Anwendung bei Normo- oder Hyperglykämie (bei wachem Pat. p.o. bevorzugen) · Erwachsene (> 30 kgKG): 8–10 g Glukose i.v. (Repetition nach ca. 5 min möglich; Ziel BZ > 90 mg/dl) · Venenreizung, Nekrosen bei Paravasat, Hyperglykämie.',
+      '• **Glucose (SAA S. 54):** Hypoglykämie (< 60 mg/dl bzw. < 3,3 mmol/l) als Ursache · keine Anwendung bei Normo- oder Hyperglykämie (bei wachem Pat. p.o. bevorzugen) · Erwachsene (> 30 kgKG): 8–10 g Glucose i.v. (Repetition nach ca. 5 min möglich; Ziel BZ > 90 mg/dl) · Venenreizung, Nekrosen bei Paravasat, Hyperglykämie.',
       '• **Re-Evaluation:** Im postiktalen Zustand keine Antikonvulsiva! Kontinuierliche Überwachung von AF, SpO₂, etCO₂ (Benzodiazepin-Atemdepression), NIBP, HF, EKG, GCS / Pupillen und Rezidiven (Krampfschwelle postiktal erniedrigt!).'
     ] },
     { h: '6. Behandlungsablauf (BPR Krampfanfall Erwachsene 2025)', t: [
@@ -240,9 +240,9 @@ window.ET_KB.push({
         '**Prüfer-Fallstrick:** Überschreiten der Maximaldosis von 20 mg Midazolam durch wiederholte Gaben ohne Notarzt.'] },
     { n: 'c8', typ: 'Fallfrage', fall: 'c7', q: 'Postiktal AF 7, SpO₂ 86 %, etCO₂ 52 und BZ 38 mg/dl: Welche zwei Probleme liegen vor, und wie behandelst du sie nach SAA/BPR?',
       a: ['(1) **Benzodiazepin-Atemdepression / Hypoventilation**: Atemweg frei (Esmarch, Wendl), **Beutel-Maske mit O₂ (FiO₂ 1,0)** bis suffiziente Spontanatmung und Normokapnie – Maske allein reicht nicht.',
-        '(2) **Schwere Hypoglykämie** als Krampfursache: nicht schluckfähig → sicherer Zugang mit laufender VEL, **8–10 g Glukose i.v.** (z. B. **80–100 ml Glucose 10 %**), **BZ-Kontrolle nach 5 min**, Ziel **> 90 mg/dl**.'],
+        '(2) **Schwere Hypoglykämie** als Krampfursache: nicht schluckfähig → sicherer Zugang mit laufender VEL, **8–10 g Glucose i.v.** (z. B. **80–100 ml Glucose 10 %**), **BZ-Kontrolle nach 5 min**, Ziel **> 90 mg/dl**.'],
       lang: ['**1. Benzodiazepin-bedingte Atemdepression (AF 7/min, SpO₂ 86 %, etCO₂ 52 mmHg):** Sofortiges Freimachen der Atemwege (Esmarch-Handgriff, ggf. Wendl-Tubus) und assistierte Beutel-Masken-Beatmung mit hochdosiertem Sauerstoff (FiO₂ 1,0) bis zur suffizienten Spontanatmung und Normokapnie (etCO₂ 35–45 mmHg).',
-        '**2. Schwere Hypoglykämie als Krampfursache (BZ 38 mg/dl = 2,1 mmol/l < 60 mg/dl):** Sofortige Anwendung des Anschluss-BPR Hypoglykämie (SAA Glucose, S. 54): Da der Patient nicht wach / schluckfähig ist, Anlage eines sicher rücklaufenden peripheren i.v.-Zugangs (mit laufender VEL) und langsame Gabe von 8–10 g Glukose i.v. (RTW: Glucose 10 % = 80–100 ml; SAA Glucose: höchstens 20 %ige Lösung i.v., höher konzentrierte verdünnen). BZ-Kontrolle nach ca. 5 min (Ziel BZ > 90 mg/dl bzw. > 5 mmol/l).',
+        '**2. Schwere Hypoglykämie als Krampfursache (BZ 38 mg/dl = 2,1 mmol/l < 60 mg/dl):** Sofortige Anwendung des Anschluss-BPR Hypoglykämie (SAA Glucose, S. 54): Da der Patient nicht wach / schluckfähig ist, Anlage eines sicher rücklaufenden peripheren i.v.-Zugangs (mit laufender VEL) und langsame Gabe von 8–10 g Glucose i.v. (RTW: Glucose 10 % = 80–100 ml; SAA Glucose: höchstens 20 %ige Lösung i.v., höher konzentrierte verdünnen). BZ-Kontrolle nach ca. 5 min (Ziel BZ > 90 mg/dl bzw. > 5 mmol/l).',
         '**Prüfer-Fallstrick:** Alleinige Sauerstoffgabe per Maske bei AF 7/min und etCO₂ 52 mmHg reicht nicht – es besteht eine manifeste Hypoventilation mit Beatmungspflicht!'] },
     { n: 'c9', typ: 'Fallfrage', fall: 'c7', q: 'Welche Untersuchung musst du wegen des Sturzes vom Stuhl nachholen, und was kontrollierst du bis zur Übergabe engmaschig?',
       a: ['**Kraniokaudaler Body-Check / STU**: SHT, HWS-Schmerz, Frakturen.',
@@ -252,10 +252,10 @@ window.ET_KB.push({
         '**Prüfer-Fallstrick:** Übersehen eines Begleit-SHT nach Sturz vom Stuhl bei fortbestehender Bewusstseinstrübung.'] },
     { n: 'c10', typ: 'Fallfrage', fall: 'c7', q: 'Welche Zielklinik wählst du, und wie lautet die ISBAR-Übergabe?',
       a: ['Notaufnahme mit **Neurologie und Intensivstation** (Abklärung des Erstereignisses, cCT, Labor).',
-        'ISBAR: Status epilepticus bei **schwerer Hypoglykämie (BZ 38)**; Initialschrei, zweimal ohne Erwachen, Zungenbiss, Einnässen; **20 mg Midazolam nasal (2 × 10 mg)**, Beutel-Maske überbrückt, **10 g Glukose → BZ 108**, GCS 11, SpO₂ 97 %, etCO₂ 39.',
+        'ISBAR: Status epilepticus bei **schwerer Hypoglykämie (BZ 38)**; Initialschrei, zweimal ohne Erwachen, Zungenbiss, Einnässen; **20 mg Midazolam nasal (2 × 10 mg)**, Beutel-Maske überbrückt, **10 g Glucose → BZ 108**, GCS 11, SpO₂ 97 %, etCO₂ 39.',
         'Falle: Gesamtdosis Midazolam und initialen BZ in der Übergabe vergessen.'],
       lang: ['**Taktik & Zielklinik:** Nach Stabilisierung der Vitalfunktionen (Beatmung / O₂, BZ-Ausgleich) Transport in eine geeignete Notaufnahme mit neurologischer Abteilung und Intensivstation (ICU) zur Abklärung des Erstereignisses (cCT / Labordiagnostik).',
-        '**Muster-Übergabe (ISBAR):** I: NotSan [Name], RTW [Kennung]. Wir übergeben Herrn M., ca. 46 Jahre. S: Zustand nach generalisiertem Status epilepticus bei schwerer Hypoglykämie (initial BZ 38 mg/dl), aktuell postiktal stabilisiert. B: Im Restaurant plötzlich mit Initialschrei vom Stuhl gestürzt und zweimalig ohne zwischenzeitliches Erwachen generalisiert gekrampft; keine bekannte Epilepsie, lateraler Zungenbiss, Einnässen. A: Anfall nach insgesamt 20 mg Midazolam nasal (2× 10 mg) sistiert; passagere Hypoventilation mittels Beutel-Masken-Beatmung überbrückt. Nach 10 g Glukose i.v. BZ jetzt 108 mg/dl, GCS 11 in stabiler Seitenlage, SpO₂ 97 % unter 10 l O₂, etCO₂ 39 mmHg, HF 94/min, RR 130/80 mmHg, Body-Check ohne Hinweis auf schweres Sturztrauma. R: Übernahme in den Überwachungsbereich zur weiteren neurologisch-internistischen Abklärung und BZ-Verlaufskontrolle.',
+        '**Muster-Übergabe (ISBAR):** I: NotSan [Name], RTW [Kennung]. Wir übergeben Herrn M., ca. 46 Jahre. S: Zustand nach generalisiertem Status epilepticus bei schwerer Hypoglykämie (initial BZ 38 mg/dl), aktuell postiktal stabilisiert. B: Im Restaurant plötzlich mit Initialschrei vom Stuhl gestürzt und zweimalig ohne zwischenzeitliches Erwachen generalisiert gekrampft; keine bekannte Epilepsie, lateraler Zungenbiss, Einnässen. A: Anfall nach insgesamt 20 mg Midazolam nasal (2× 10 mg) sistiert; passagere Hypoventilation mittels Beutel-Masken-Beatmung überbrückt. Nach 10 g Glucose i.v. BZ jetzt 108 mg/dl, GCS 11 in stabiler Seitenlage, SpO₂ 97 % unter 10 l O₂, etCO₂ 39 mmHg, HF 94/min, RR 130/80 mmHg, Body-Check ohne Hinweis auf schweres Sturztrauma. R: Übernahme in den Überwachungsbereich zur weiteren neurologisch-internistischen Abklärung und BZ-Verlaufskontrolle.',
         '**Prüfer-Fallstrick:** Unvollständige Übergabe ohne Nennung der Gesamtdosis Midazolam (20 mg!) und des initialen Hypoglykämie-Werts.'] },
     { n: 'k1', typ: 'Kurzabfrage', q: 'Krampfanfall: Leitsymptome des Grand Mal und Definition des Status?',
       a: ['Aura → **tonisch** (Schrei, Starre, Apnoe, Zyanose) → **klonisch** (Zuckungen, Schaum, lateraler Zungenbiss, Einnässen) → **postiktal** (Terminalschlaf, Verwirrtheit, Todd-Parese).',
@@ -266,7 +266,7 @@ window.ET_KB.push({
     { n: 'k3', typ: 'Kurzabfrage', q: 'Krampfanfall: Therapie nach SAA/BPR mit Dosen?',
       a: ['Schutz, **kein Beißkeil**, nicht festhalten; postiktal **keine Antikonvulsiva**, OK ≥ 30° / Seitenlage, O₂ Ziel 92–96 %.',
         'Status: **Midazolam 0,1 mg/kg i.v.** oder **10 mg nasal / buccal / i.m.**, **1× Repetition**, max. **20 mg**, unabhängig von Eigenmedikation.',
-        'BZ < 60: **8–10 g Glukose i.v.**, Kontrolle nach 5 min, Ziel > 90 mg/dl.'] },
+        'BZ < 60: **8–10 g Glucose i.v.**, Kontrolle nach 5 min, Ziel > 90 mg/dl.'] },
     { n: 'k4', typ: 'Kurzabfrage', q: 'Krampfanfall: Red Flags und Prüfungsfallen?',
       a: ['**Kein Midazolam beim hypoxischen Krampf**; keine Unterdosierung; i.m. nicht bei Antikoagulation / Schock.',
         '**BZ immer messen**; Atemdepression nach Benzodiazepin → **beatmen**, nicht nur Maske.',
@@ -274,6 +274,6 @@ window.ET_KB.push({
     { n: 'k5', typ: 'Kurzabfrage', q: 'Krampfanfall: Nenne die wichtigsten Zahlen.',
       a: ['Anfall normal **< 2 min** (Grand Mal 1–3 min); Status **> 5 min**; Exzitotoxizität **> 30 min**, pH **< 7,0**.',
         'Midazolam **10 mg** (MAD 5 mg/ml = 1 ml je Nasenloch) / **0,1 mg/kg i.v.**, max. **20 mg**.',
-        'Hypoglykämie-Krampf ab **< 20 mg/dl**; Glukose **8–10 g**, Ziel **> 90 mg/dl**; Entzugsanfall **~24 h**.'] }
+        'Hypoglykämie-Krampf ab **< 20 mg/dl**; Glucose **8–10 g**, Ziel **> 90 mg/dl**; Entzugsanfall **~24 h**.'] }
   ]
 });

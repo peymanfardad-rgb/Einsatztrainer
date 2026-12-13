@@ -54,7 +54,7 @@ window.ET = window.ET || {};
     { id: 'hits', ph: 'cpr', l: '4 Hs & HITS prüfen (Anamnese, Untersuchung)', s: 20 },
     { id: 'entlastung', ph: 'cpr', l: 'Thoraxentlastungspunktion', s: 30 },
     { id: 'bz', ph: 'cpr', l: 'Blutzucker messen', s: 10 },
-    { id: 'glu', ph: 'cpr', l: 'Glukose 0,2 g/kg i.v./i.o. (Glucose 10 % = 2 ml/kg)', s: 10, acc: true },
+    { id: 'glu', ph: 'cpr', l: 'Glucose 0,2 g/kg i.v./i.o. (Glucose 10 % = 2 ml/kg)', s: 10, acc: true },
     // Post-ROSC
     { id: 'p_atemweg', ph: 'rosc', l: 'A: Atemweg / Lage EGA kontrollieren', s: 15 },
     { id: 'p_beatm', ph: 'rosc', l: 'B: Normoventilation, etCO₂ 35–45 mmHg', s: 15 },
@@ -119,7 +119,7 @@ window.ET = window.ET || {};
         break;
       }
       case 'vel': txt = s.mode === 'pls' ? `VEL ${20 * s.kg} ml (20 ml/kg) als Bolus, Wiederholung bis 2× möglich.` : 'VEL läuft.'; break;
-      case 'glu': txt = `Glukose ${fmt((0.2 * s.kg).toFixed(1))} g (0,2 g/kg) = ${fmt((2 * s.kg).toFixed(0))} ml Glucose 10 % gegeben.`; if (r.done.bz == null) cErr('Vor der Glukosegabe den Blutzucker messen.', 'warn'); else if (s.cause !== 'hypovol') cErr('Glukose ohne nachgewiesene Hypoglykämie.'); break;
+      case 'glu': txt = `Glucose ${fmt((0.2 * s.kg).toFixed(1))} g (0,2 g/kg) = ${fmt((2 * s.kg).toFixed(0))} ml Glucose 10 % gegeben.`; if (r.done.bz == null) cErr('Vor der Glucosegabe den Blutzucker messen.', 'warn'); else if (s.cause !== 'hypovol') cErr('Glucose ohne nachgewiesene Hypoglykämie.'); break;
       case 'hits': txt = s.hits; break;
       case 'entlastung':
         if (s.cause === 'spannung') { txt = r.done.entlastung === r.t && first ? 'Punktion 2. ICR medioklavikulär rechts: Luft entweicht zischend.' : 'Bereits entlastet.'; }
@@ -178,6 +178,7 @@ window.ET = window.ET || {};
     const inCyc = r.phase === 'cpr' ? r.t - r.cycStart : 0;
     $('#cnums').innerHTML = tile('hf', 'Einsatzzeit', mmss(r.t), '', false) + tile('sp', 'Zyklus', r.phase === 'pre' ? '–' : r.cyc + 1, r.phase === 'cpr' && r.firstAnalysis != null ? mmss(inCyc) + ' / 2:00' : '', inCyc > 150) +
       tile('rr', 'Schocks', r.shocks, '', false) + tile('af', 'Adrenalin', r.adre.length, r.adre.length ? 'zuletzt ' + mmss(r.t - r.adre[r.adre.length - 1].t) + ' her' : '', false);
+    const mon = $('.cpr .monitor'); if (mon) mon.classList.toggle('nocurve', !r.shown && r.phase !== 'rosc');   // Kritik 10, F18
     const ph = r.phase;
     let main = '';
     if (ph === 'analyse') main = `<section class="panel cprq"><h3>Rhythmusanalyse</h3><div class="strip">${EKG.stripSVG(RH_INFO[r.rh][0], { hf: RH_INFO[r.rh][1] || undefined, dur: 6 })}</div>
@@ -198,7 +199,7 @@ window.ET = window.ET || {};
     app().innerHTML = `<div class="pagehead"><a class="btn ghost sm" href="#/reanimation/megacode">← Szenarien</a><h1>${esc(s.title)}</h1></div>
     <div class="cpr"><div class="stack c-a">
       <details class="panel scene" open><summary><b>Alarmierung</b></summary><p class="alarm">${esc(s.alarm)}</p><p>${esc(s.scene)}</p><p class="note">${s.mode === 'pls' ? 'BPR Reanimation Kinder – PLS' : 'BPR Reanimation Erwachsene – ALS'} · ca. ${s.kg} kg</p></details>
-      <section class="monitor" aria-label="Defibrillator-Monitor"><canvas id="mon"></canvas><div class="nums" id="cnums"></div></section>
+      <section class="monitor" aria-label="Defibrillator-Monitor"><canvas id="mon"></canvas><p class="monnc">Die Kurve erscheint, sobald die Defi-Elektroden kleben.</p><div class="nums" id="cnums"></div></section>
       </div>
       <div class="stack c-b"><div id="cmain"></div><div class="acts" id="cacts"></div><p class="hint">Jede Maßnahme kostet Zeit; während eines Zyklus laufen die Kompressionen weiter. Medikamente brauchen einen Zugang.</p></div>
       <section class="panel log c-c"><h3>Protokoll</h3><ol id="clog"></ol></section></div>`;
@@ -229,7 +230,7 @@ window.ET = window.ET || {};
     }
     add('4 Hs & HITS geprüft', D('hits'), 2, 'Hypoxie, Hypovolämie, Hypo-/Hyperkaliämie, Hypothermie; Herzbeuteltamponade, Intoxikation, Thromboembolie, Spannungspneumothorax.');
     if (s.cause === 'spannung') add('Spannungspneumothorax entlastet', D('entlastung'), 3, 'Reversible Ursache behandeln: Thoraxentlastungspunktion.');
-    if (s.cause === 'hypovol') { add('Volumenbolus 20 ml/kg (Hypovolämie)', D('vel'), 2, 'Stehende Hautfalten = Exsikkose: 20 ml/kg balancierte VEL, bis 2× wiederholen.'); add('Hypoglykämie erkannt und behandelt', D('bz') && D('glu'), 2, 'Säugling: Hypoglykämie < 50 mg/dl. SAA Glukose Kinder: 0,2 g/kg, max. 20 %.'); add('Ursachensuche (4 H / HITS)', D('hits'), 1, 'Hinweise auf Misshandlung sachlich dokumentieren.'); }
+    if (s.cause === 'hypovol') { add('Volumenbolus 20 ml/kg (Hypovolämie)', D('vel'), 2, 'Stehende Hautfalten = Exsikkose: 20 ml/kg balancierte VEL, bis 2× wiederholen.'); add('Hypoglykämie erkannt und behandelt', D('bz') && D('glu'), 2, 'Säugling: Hypoglykämie < 50 mg/dl. SAA Glucose Kinder: 0,2 g/kg, max. 20 %.'); add('Ursachensuche (4 H / HITS)', D('hits'), 1, 'Hinweise auf Misshandlung sachlich dokumentieren.'); }
     if (s.cause === 'hypox') add('Frühe Beatmung (Hypoxie)', (D('bmv') && r.done.bmv <= 120) || (D('ega') && r.done.ega <= 120), 2, 'Bei hypoxischem Kreislaufstillstand ist die frühe Oxygenierung entscheidend.');
     add('Positionswechsel bei den Analysen', r.wechsel > 0, 1, 'Bei Ermüdung bzw. vermehrten Feedback-Hinweisen Drücker wechseln.');
     add('ROSC erreicht', r.roscT != null, 2, '');
@@ -239,7 +240,7 @@ window.ET = window.ET || {};
     return it;
   }
   function cprFinish(rosc) {
-    const r = CR, s = r.s; r.fin = true;
+    const r = CR, s = r.s; r.fin = true; document.body.classList.remove('playing');   // Auswertung wieder mit Tab-Leiste
     if (!rosc) cLog('warn', 'Ende', 'Nach 20 Minuten kein ROSC. Die Reanimation wird im Team mit dem NA beendet bzw. fortgeführt.');
     const items = cprEval(); const max = items.reduce((a, i) => a + i.max, 0);
     {
@@ -267,7 +268,7 @@ window.ET = window.ET || {};
       ${r.errs.length ? `<section class="panel"><h3>Fehler & Hinweise</h3><ul class="checks">${r.errs.map(e => `<li class="${e.sev === 'err' ? 'no' : 'part'}"><span class="ic">${e.sev === 'err' ? '✗' : '!'}</span><span>${esc(e.w)}</span><span class="pts">${e.sev === 'err' ? '−2' : ''}</span></li>`).join('')}</ul></section>` : ''}
       <section class="panel log"><h3>Protokoll</h3><ol>${r.log.map(l => `<li class="${l.kind === 'good' ? 'info' : l.kind}"><span class="m">${mmss(l.t)}</span><span>${l.b ? `<b>${esc(l.b)}.</b> ` : ''}${esc(l.x)}</span></li>`).join('')}</ol></section>
     </div></div>`;
-    $('#cagain').onclick = (e) => { e.preventDefault(); cprStart(s); cprRender(); };
+    $('#cagain').onclick = (e) => { e.preventDefault(); cprStart(s); cprRender(); document.body.classList.add('playing'); };
     window.scrollTo(0, 0);
   }
   route(/^\/reanimation\/megacode$/, () => {
@@ -277,6 +278,7 @@ window.ET = window.ET || {};
   route(/^\/reanimation\/megacode\/([\w-]+)$/, (id) => {
     const s = CPR_SCEN.find(x => x.id === id); if (!s) { location.hash = '#/reanimation/megacode'; return; }
     cprStart(s); cprRender();
+    document.body.classList.add('playing');   // Kritik 10, F17: während des Megacodes keine Tab-Leiste (wie im Fall)
   });
 
   Object.assign(ET, { CPR_SCEN, mmss, CR, CMON, RH_INFO, cprDose, CACT, cprStart, cLog, cErr, cprReady, cprAct, cprAnalyse, cprDecide, cprDraw, cprRender, cprEval, cprFinish });

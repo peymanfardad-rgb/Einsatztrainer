@@ -285,7 +285,7 @@
     predni: { d: 'predni', s: (c) => /anaph|aproblem/.test(c.id) || c.cat === 'Allergie' ? ['anaph'] : ['obstr'], lk: 'Prednisolon i.v.' },
     adre_im: { d: 'adre', s: ['im'], lk: 'Adrenalin i.m.' },
     dimetinden: { d: 'dimetinden', s: ['iv'], lk: 'Dimetinden i.v.' },
-    glukose: { d: 'glukose', s: ['iv'], lk: 'Glukose i.v. (in laufende VEL)' },
+    glukose: { d: 'glukose', s: ['iv'], lk: 'Glucose 10 % i.v. (in laufende VEL)' },
     txa: { d: 'txa', s: ['iv'], lk: 'Tranexamsäure i.v.' },
     esketamin_nasal: { d: 'esketamin', s: ['nasal'], lk: 'Esketamin nasal (MAD) / i.m.' },
     esketamin: { d: 'esketamin', s: ['iv'], lk: 'Esketamin i.v. (Analgesie)' },

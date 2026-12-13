@@ -38,9 +38,9 @@ window.ET_LERN.themen.push(
     abschnitte: [
       { t: 'Zelle und Energie', p: [
         '**Mitochondrien:** Zitratzyklus in der Matrix, Atmungskette an den Cristae',
-        '**aerob** ca. 30–36 ATP pro Glukose, **anaerob** nur **2 ATP** plus **Laktat** → Laktatazidose im Schock (Laktat > 2 mmol/l)',
+        '**aerob** ca. 30–36 ATP pro Glucose, **anaerob** nur **2 ATP** plus **Laktat** → Laktatazidose im Schock (Laktat > 2 mmol/l)',
         'ATP-Mangel → Na⁺/K⁺-ATPase versagt → zytotoxisches Zellödem',
-        'Membran frei durchlässig für O₂, CO₂ und fettlösliche Stoffe; Ionen und Glukose brauchen Kanäle oder Transporter'], q: 'Themenfeld-1-Kompendium, PDF-S. 1, 8' },
+        'Membran frei durchlässig für O₂, CO₂ und fettlösliche Stoffe; Ionen und Glucose brauchen Kanäle oder Transporter'], q: 'Themenfeld-1-Kompendium, PDF-S. 1, 8' },
       { t: 'pH-Wert und Puffer', p: [
         'Norm **pH 7,35–7,45**; Azidose < 7,35, Alkalose > 7,45',
         '**Bikarbonatpuffer** (ca. 75 % der Pufferkapazität): CO₂ + H₂O ⇌ H₂CO₃ ⇌ HCO₃⁻ + H⁺',
@@ -215,7 +215,7 @@ window.ET_LERN.fragen.push(
   ['tf1-term', 'Welche Aussagen zu malignen Tumoren stimmen?', ['wachsen infiltrierend', 'können metastasieren', 'Karzinome gehen vom Epithel aus', 'haben immer eine Kapsel'], [0, 1, 2], 'Eine Kapsel und verdrängendes Wachstum sprechen eher für benigne Tumoren.', 'TF1'],
   ['tf1-term', 'Was beschreibt die Ätiologie?', ['die Ursache einer Krankheit', 'den zeitlichen Verlauf', 'die Behandlung', 'die Häufigkeit in der Bevölkerung'], [0], 'Pathogenese = Entstehung; Epidemiologie = Häufigkeit.', 'TF1'],
   // 1.2
-  ['tf1-zell', 'Wie viel ATP liefert die anaerobe Glykolyse pro Glukose ungefähr?', ['2 ATP', '10 ATP', '32 ATP', '100 ATP'], [0], 'Aerob ca. 30–36 ATP; anaerob nur 2 ATP und Laktat.', 'TF1'],
+  ['tf1-zell', 'Wie viel ATP liefert die anaerobe Glykolyse pro Glucose ungefähr?', ['2 ATP', '10 ATP', '32 ATP', '100 ATP'], [0], 'Aerob ca. 30–36 ATP; anaerob nur 2 ATP und Laktat.', 'TF1'],
   ['tf1-zell', 'Was pumpt die Na⁺/K⁺-ATPase?', ['3 Na⁺ hinaus und 2 K⁺ hinein', '2 Na⁺ hinaus und 3 K⁺ hinein', '3 K⁺ hinaus und 2 Na⁺ hinein', 'nur Calcium'], [0], 'Sie verbraucht dabei ATP und hält das Ruhemembranpotenzial aufrecht.', 'TF1'],
   ['tf1-zell', 'Welches Ion trägt Phase 0 des Aktionspotenzials im Arbeitsmyokard?', ['Natrium (schneller Einstrom)', 'Kalium (Ausstrom)', 'Calcium (Plateau)', 'Chlorid'], [0], 'Phase 2 (Plateau) = Calcium; Phase 3 = Kaliumausstrom.', 'TF1'],
   ['tf1-zell', 'Welcher pH-Bereich ist normal?', ['7,35–7,45', '7,0–7,2', '7,5–7,6', '6,8–7,0'], [0], 'Unter 7,35 Azidose, über 7,45 Alkalose.', 'TF1'],

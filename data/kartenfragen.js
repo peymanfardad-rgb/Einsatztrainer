@@ -59,7 +59,7 @@ window.ET_KARTEN_FRONT = {
   'Welche Aussagen zur Neugeborenen-Reanimation (NLS) stimmen?':
     'Neugeborenen-Reanimation (NLS): Wie viele Blähbeatmungen, womit beatmest du reife Neugeborene zuerst, welches Verhältnis Kompression : Beatmung?',
   'Welche Aussagen zur Hypoglykämie (SAA/BPR) stimmen?':
-    'Hypoglykämie nach SAA/BPR: Ab welchem Blutzucker, welche Glukosedosis i.v. beim Erwachsenen – und was ohne Zugang?',
+    'Hypoglykämie nach SAA/BPR: Ab welchem Blutzucker, welche Glucosedosis i.v. beim Erwachsenen – und was ohne Zugang?',
   'Welche Aussage zum hyperosmolaren hyperglykämischen Syndrom (HHS) stimmt?':
     'Was kennzeichnet das hyperosmolare hyperglykämische Syndrom (HHS)?',
   'Welche Aussagen zu Bauchschmerzen stimmen?':
