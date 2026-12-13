@@ -25,11 +25,11 @@ window.ET = window.ET || {};
   function kvFacts(it) {
     const kb = kbOf(it), fs = (it.faelle || []).map(caseOf).filter(Boolean);
     return `<div class="dfacts">
-      <section class="df df-ind"><h4>Leitbefunde</h4>${listHTML(it.leit)}</section>
-      <section class="df df-ki"><h4>Differenzialdiagnosen</h4>${listHTML(it.dd)}</section>
-      <section class="df df-vorsicht"><h4>Red Flags</h4>${listHTML(it.red)}</section>
+      <section class="df df-ind"><h3>Leitbefunde</h3>${listHTML(it.leit)}</section>
+      <section class="df df-ki"><h3>Differenzialdiagnosen</h3>${listHTML(it.dd)}</section>
+      <section class="df df-vorsicht"><h3>Red Flags</h3>${listHTML(it.red)}</section>
       ${kb && ET.kbBox ? ET.kbBox(kb, { link: true }) : ''}
-      ${fs.length ? `<section class="df df-bpr"><h4>Passender Fall</h4><ul>${fs.map(c => `<li><a href="#/fall/${c.id}">${esc(c.title)}</a></li>`).join('')}</ul></section>` : ''}
+      ${fs.length ? `<section class="df df-bpr"><h3>Passender Fall</h3><ul>${fs.map(c => `<li><a href="#/fall/${c.id}">${esc(c.title)}</a></li>`).join('')}</ul></section>` : ''}
       <p class="note">Quelle: ${esc(it.src)}. Vorrang: SAA/BPR 2025 – maßgeblich sind die SOPs deines ÄLRD.</p></div>`;
   }
 
@@ -45,8 +45,8 @@ window.ET = window.ET || {};
         const sel = document.querySelector(`input[name="${name}"]:checked`), pick = sel ? opts[+sel.value] : null, good = pick === ok;
         document.querySelectorAll('.kvopt').forEach(l => { const o = opts[+l.querySelector('input').value]; l.classList.add(o === ok ? 'right' : o === pick ? 'wrong' : 'off'); });
         return { ok: good, html: `<p><b>${esc(ok)}</b></p>${!pick ? '<p>Keine Antwort gewählt.</p>' : !good ? `<p><b>Deine Wahl – ${esc(pick)}:</b> ${rt(why[pick])}</p>` : ''}
-          <h4>Warum?</h4>${listHTML(v.warum)}
-          <h4>Die anderen Optionen</h4><ul>${v.falsch.filter(f => f[0] !== pick).map(([o, w]) => `<li><b>${esc(o)}:</b> ${rt(w)}</li>`).join('')}</ul>` };
+          <h3>Warum?</h3>${listHTML(v.warum)}
+          <h3>Die anderen Optionen</h3><ul>${v.falsch.filter(f => f[0] !== pick).map(([o, w]) => `<li><b>${esc(o)}:</b> ${rt(w)}</li>`).join('')}</ul>` };
       }
     };
   }

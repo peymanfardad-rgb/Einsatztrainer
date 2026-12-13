@@ -157,7 +157,7 @@ window.ET = window.ET || {};
     const r = SCORES.find(x => x.id === 'fallen'); if (!r) { location.replace('#/wissen'); return; }
     const D = ET.SCORE_DECK, it = D && D.learnable.find(x => x.id === r.id), [k, n] = it ? D.learnedOf(it) : [0, 0];
     app().innerHTML = `<div class="pagehead"><h1>${esc(r.name)}</h1><p>${esc(r.kurz || '')}. Bei Abweichungen gilt die SAA/BPR 2025.</p></div>
-      <section class="panel">${ET.scoreFacts(r)}${it ? `<section class="df ueben"><h4>Üben</h4><div class="row"><a class="btn primary sm" href="#/score/karten/${r.id}">Prüfungsfallen üben</a><span class="note">${n} Karten · ${k}/${n} gelernt · freies Üben, ändert keine Termine</span></div></section>` : ''}</section>`;
+      <section class="panel"><h2 class="sr-only">Regeln im Überblick</h2>${ET.scoreFacts(r)}${it ? `<section class="df ueben"><h3>Üben</h3><div class="row"><a class="btn primary sm" href="#/score/karten/${r.id}">Prüfungsfallen üben</a><span class="note">${n} Karten · ${k}/${n} gelernt · freies Üben, ändert keine Termine</span></div></section>` : ''}</section>`;
   });
 
   // Themenfelder: eigene Seite (im Tab Wissen)

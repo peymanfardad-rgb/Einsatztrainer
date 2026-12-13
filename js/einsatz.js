@@ -159,7 +159,7 @@ window.ET = window.ET || {};
   // Kombinationen / Alternativen mit Sprung zum anderen Medikament (href oder data-Attribute je nach Ort)
   function comboHTML(id, link) {
     const list = X.combosFor(id); if (!list.length) return '';
-    return `<section class="df df-combo"><h4>Kombinationen & Alternativen</h4><ul class="combos">${list.map(c => `<li><span class="ck ck-${c.kind}">${esc(X.COMBO_KIND[c.kind])}</span><span>${esc(c.t)}<span class="cgo">${c.others.map(o => link(o)).join('')}</span></span></li>`).join('')}</ul></section>`;
+    return `<section class="df df-combo"><h3>Kombinationen & Alternativen</h3><ul class="combos">${list.map(c => `<li><span class="ck ck-${c.kind}">${esc(X.COMBO_KIND[c.kind])}</span><span>${esc(c.t)}<span class="cgo">${c.others.map(o => link(o)).join('')}</span></span></li>`).join('')}</ul></section>`;
   }
   const einsatzLink = (o) => `<a class="chip cchip" href="#/einsatz/${o.id}${o.s ? '/' + o.s : ''}">→ ${esc(drugName(o.id))}</a>`;
 
@@ -196,14 +196,14 @@ window.ET = window.ET || {};
     $$(`.dnote[data-dn="${id}"] .dnprev`).forEach(e => { e.textContent = has ? firstLine(v) : 'hinzufügen'; });
     $$(`details.drug[data-id="${id}"] > summary`).forEach(s => {
       const m = s.querySelector('.dnmark');
-      if (has && !m) s.querySelector('b').insertAdjacentHTML('afterend', dnMark(id));
+      if (has && !m) s.querySelector('.hb, b').insertAdjacentHTML('afterend', dnMark(id));
       if (!has && m) m.parentNode.removeChild(m);
     });
   }
   // Erst die Kontraindikationen (Impeccable Kritik 2, F2): rote Zeile über der Dosis, springt zu „Keine Anwendung, wenn …“ im selben Medikament
   // Kritik 4, F11: die Liste selbst steht offen über der Dosis (zuklappbar), unten im Medikament nicht noch einmal
   const kiTop = (d) => { const l = (d.ki || []).filter(x => !/^entfällt$/i.test(x)), n = l.filter(x => !x.startsWith('## ')).length;
-    return n ? `<details class="df df-ki kitop" open><summary><h4><span class="ii">${ET.ico('⚠')}</span> Erst prüfen: keine Anwendung, wenn … <small>${n} ${n === 1 ? 'Kontraindikation' : 'Kontraindikationen'}</small></h4></summary>${ET.listHTML(l)}</details>` : ''; };
+    return n ? `<details class="df df-ki kitop" open><summary><h3><span class="ii">${ET.ico('⚠')}</span> Erst prüfen: keine Anwendung, wenn … <small>${n} ${n === 1 ? 'Kontraindikation' : 'Kontraindikationen'}</small></h3></summary>${ET.listHTML(l)}</details>` : ''; };
   // Kritik 7, F7: Dosis der 1. Gabe schon im Anwendungs-Chip (die Kontraindikationen bleiben darunter offen und vor der Dosisbox)
   const chipDose = (d, sid) => { if (!sid || mustAsk(d, sid)) return ''; const res = X.doseFor(d.id, sid, patientFor(d.id));
     return res && !res.stop && !res.info && res.lo != null ? `<span class="cdose"> · ${esc(X.fmtDose(res))}</span>` : ''; };
@@ -222,18 +222,18 @@ window.ET = window.ET || {};
   function uebenHTML(d) {
     const D = ET.DRUG_DECK, it = D && D.learnable.find(x => x.id === d.id); if (!it) return '';
     const [k, n] = D.learnedOf(it);
-    return `<section class="df ueben"><h4>Üben</h4><div class="row"><a class="btn primary sm" href="#/medikamente/karten/${d.id}">${esc(d.name)} üben</a><span class="note">${n} Karten inkl. Dosis-Fragen · ${k}/${n} gelernt · freies Üben, ändert keine Termine</span></div></section>`;
+    return `<section class="df ueben"><h3>Üben</h3><div class="row"><a class="btn primary sm" href="#/medikamente/karten/${d.id}">${esc(d.name)} üben</a><span class="note">${n} Karten inkl. Dosis-Fragen · ${k}/${n} gelernt · freies Üben, ändert keine Termine</span></div></section>`;
   }
   const drugDetails = (d, fid, fs, note) => {
     const key = fid + ':' + d.id, sch = fs && (X.D[d.id] || []).find(s => s.id === fs);
     const sub = [sch ? sch.l : '', note ? 'BPR: ' + note : ''].filter(Boolean).join(' · ') || (d.ind || []).filter(x => !x.startsWith('## ')).slice(0, 2).join(' · ');
-    return `<details class="panel drug" data-id="${d.id}" data-f="${fid}" data-fs="${fs || ''}" id="d-${fid}-${d.id}" ${S.open.includes(key) ? 'open' : ''}><summary><b role="heading" aria-level="${fid === 'alle' ? 3 : 4}">${esc(d.name)}</b>${dnMark(d.id)}<span>${esc(sub)}</span></summary><div class="dbody"></div></details>`;
+    return `<details class="panel drug" data-id="${d.id}" data-f="${fid}" data-fs="${fs || ''}" id="d-${fid}-${d.id}" ${S.open.includes(key) ? 'open' : ''}><summary><h${fid === 'alle' ? 3 : 4} class="hb">${esc(d.name)}</h${fid === 'alle' ? 3 : 4}>${dnMark(d.id)}<span>${esc(sub)}</span></summary><div class="dbody"></div></details>`;
   };
   // Bereich → Indikationen (BPR mit Seite) → Medikamente; zusätzlich „Alle Medikamente (A–Z)“
   // Reihenfolge: „Alle Medikamente (A–Z)“ zuerst, dann Reanimation und die übrigen Bereiche
-  const areaHTML = () => `<details class="panel folder" data-f="alle" ${S.fopen.includes('alle') ? 'open' : ''}><summary><span class="fic" aria-hidden="true">${ET.ico('💊')}</span><b role="heading" aria-level="2">Alle Medikamente <span class="nw">(A–Z)</span></b><span class="note">${items.length} Medikamente</span></summary>
-      <div class="drugs fdrugs">${items.map(d => drugDetails(d, 'alle', null)).join('')}</div></details>` + AREAS.map(a => `<details class="panel folder" data-f="${a.id}" ${S.fopen.includes(a.id) ? 'open' : ''}><summary><span class="fic" aria-hidden="true">${ET.ico(a.icon)}</span><b role="heading" aria-level="2">${esc(a.name)}</b><span class="note">${a.inds.length} ${a.inds.length === 1 ? 'Indikation' : 'Indikationen'}</span></summary>
-      <div class="inds">${a.inds.map(i => { const fid = 's' + i.s; return `<details class="ind" data-f="${fid}" ${S.fopen.includes(fid) ? 'open' : ''}><summary><b role="heading" aria-level="3">${esc(i.t)}</b><span class="note">BPR S. ${i.s} · ${i.entries.length} ${i.entries.length === 1 ? 'Medikament' : 'Medikamente'}</span></summary>
+  const areaHTML = () => `<details class="panel folder" data-f="alle" ${S.fopen.includes('alle') ? 'open' : ''}><summary><span class="fic" aria-hidden="true">${ET.ico('💊')}</span><h2 class="hb">Alle Medikamente <span class="nw">(A–Z)</span></h2><span class="note">${items.length} Medikamente</span></summary>
+      <div class="drugs fdrugs">${items.map(d => drugDetails(d, 'alle', null)).join('')}</div></details>` + AREAS.map(a => `<details class="panel folder" data-f="${a.id}" ${S.fopen.includes(a.id) ? 'open' : ''}><summary><span class="fic" aria-hidden="true">${ET.ico(a.icon)}</span><h2 class="hb">${esc(a.name)}</h2><span class="note">${a.inds.length} ${a.inds.length === 1 ? 'Indikation' : 'Indikationen'}</span></summary>
+      <div class="inds">${a.inds.map(i => { const fid = 's' + i.s; return `<details class="ind" data-f="${fid}" ${S.fopen.includes(fid) ? 'open' : ''}><summary><h3 class="hb">${esc(i.t)}</h3><span class="note">BPR S. ${i.s} · ${i.entries.length} ${i.entries.length === 1 ? 'Medikament' : 'Medikamente'}</span></summary>
         <div class="drugs fdrugs">${i.entries.map(e => drugDetails(e.d, fid, e.s, e.note)).join('')}</div></details>`; }).join('')}</div></details>`).join('');
 
   route(/^\/einsatz(?:\/([\w-]+)(?:\/([\w-]+))?)?$/, (focus, fsch) => {

@@ -63,7 +63,7 @@ window.ET = window.ET || {};
       <div class="row"><input class="search" id="q" type="search" placeholder="${esc(cfg.searchPh)}" aria-label="Suchen"></div>
       <div class="drugs" id="items"></div>
       ${cfg.contentFirst && ET.srsPanel ? `<h2 class="sh deckh">Karteikarten ${esc(cfg.title)}</h2>${ET.srsPanel(cfg.key, '#' + cfg.base + '/karten')}` : ''}
-      ${cfg.lookup ? `<section class="panel ueben" id="deckUeben"><h3>Üben</h3><div class="row"><a class="btn sm" href="#${cfg.base}/karten">Karteikarten ${esc(cfg.title)}${deckN ? ` (${deckN})` : ''}</a>${cfg.uebenExtra ? cfg.uebenExtra() : ''}</div><p class="note">Fällige und neue Karten. Ein einzelner Eintrag: ganz unten „üben“.</p></section>` : ''}`;
+      ${cfg.lookup ? `<section class="panel ueben" id="deckUeben"><h2 class="sh">Üben</h2><div class="row"><a class="btn sm" href="#${cfg.base}/karten">Karteikarten ${esc(cfg.title)}${deckN ? ` (${deckN})` : ''}</a>${cfg.uebenExtra ? cfg.uebenExtra() : ''}</div><p class="note">Fällige und neue Karten. Ein einzelner Eintrag: ganz unten „üben“.</p></section>` : ''}`;
       if (!cfg.noSingle && !cfg.lookup && !cfg.contentFirst) bindPicker();
       const draw = () => {
         const q = $('#q').value.trim().toLowerCase();
@@ -71,13 +71,13 @@ window.ET = window.ET || {};
         const list = cfg.items.filter(it => !q || JSON.stringify(it).toLowerCase().includes(q)).sort((x, y) => nm(y) - nm(x));
         const nNm = list.filter(nm).length;
         // Nachschlage-Modus: Inhalt → „Passend dazu“ → „Üben“ ganz unten
-        const lookupHTML = (it) => { const can = learnable.includes(it), [lk, ln] = can ? learnedOf(it) : [0, 0]; return `<details class="panel drug" data-id="${it.id}" ${list.length === 1 || (nm(it) && nNm <= 2) ? 'open' : ''}><summary><b>${esc(it.name)}</b><span>${esc(cfg.sub(it))}</span></summary>
-          ${cfg.details(it)}${cfg.links ? cfg.links(it) : ''}${can ? `<section class="df ueben"><h4>Üben</h4><div class="row"><a class="btn primary sm" href="#${cfg.base}/karten/${it.id}">${esc(it.name)} üben</a><span class="note">${ln} Karten · ${lk}/${ln} gelernt · freies Üben, ändert keine Termine</span></div></section>` : ''}</details>`; };
-        const itemHTML = (it) => { if (cfg.lookup) return lookupHTML(it); const can = learnable.includes(it), [lk, ln] = can ? learnedOf(it) : [0, 0]; return `<details class="panel drug" ${list.length === 1 || (nm(it) && nNm <= 2) ? 'open' : ''}><summary><b>${esc(it.name)}</b><span>${esc(cfg.sub(it))}</span>${can ? `<span class="fach" title="Karten im Langzeitgedächtnis (FSRS „gelernt“)">${lk}/${ln} gelernt</span>` : '<span class="fach">keine Karten</span>'}</summary>
+        const lookupHTML = (it) => { const can = learnable.includes(it), [lk, ln] = can ? learnedOf(it) : [0, 0]; return `<details class="panel drug" data-id="${it.id}" ${list.length === 1 || (nm(it) && nNm <= 2) ? 'open' : ''}><summary><h2 class="hb">${esc(it.name)}</h2><span>${esc(cfg.sub(it))}</span></summary>
+          ${cfg.details(it)}${cfg.links ? cfg.links(it) : ''}${can ? `<section class="df ueben"><h3>Üben</h3><div class="row"><a class="btn primary sm" href="#${cfg.base}/karten/${it.id}">${esc(it.name)} üben</a><span class="note">${ln} Karten · ${lk}/${ln} gelernt · freies Üben, ändert keine Termine</span></div></section>` : ''}</details>`; };
+        const itemHTML = (it) => { if (cfg.lookup) return lookupHTML(it); const can = learnable.includes(it), [lk, ln] = can ? learnedOf(it) : [0, 0]; return `<details class="panel drug" ${list.length === 1 || (nm(it) && nNm <= 2) ? 'open' : ''}><summary><h2 class="hb">${esc(it.name)}</h2><span>${esc(cfg.sub(it))}</span>${can ? `<span class="fach" title="Karten im Langzeitgedächtnis (FSRS „gelernt“)">${lk}/${ln} gelernt</span>` : '<span class="fach">keine Karten</span>'}</summary>
           ${can && !cfg.noSingle ? `<div class="row"><a class="btn primary sm" href="#${cfg.base}/karten/${it.id}">${esc(cfg.learnLabel)}</a><span class="note">${ln} Karten · freies Üben</span></div>` : ''}${cfg.details(it)}${cfg.more ? cfg.more(it) : ''}</details>`; };
         // cfg.groups(list) → [{ name, items }]: Ordner (z.B. Krankheitsbilder nach Block); bei Suche flache Liste
         const groups = cfg.groups && !q ? cfg.groups(list) : null;
-        $('#items').innerHTML = (groups ? groups.map(g => `<details class="panel folder dfold" ${g.open ? 'open' : ''}><summary><span class="fic" aria-hidden="true">${ET.ico(g.icon)}</span><b>${esc(g.name)}</b><span class="note">${g.items.length}</span></summary><div class="drugs">${g.items.map(itemHTML).join('')}</div></details>`).join('')
+        $('#items').innerHTML = (groups ? groups.map(g => `<details class="panel folder dfold" ${g.open ? 'open' : ''}><summary><span class="fic" aria-hidden="true">${ET.ico(g.icon)}</span><h2 class="hb">${esc(g.name)}</h2><span class="note">${g.items.length}</span></summary><div class="drugs">${g.items.map(itemHTML).join('')}</div></details>`).join('')
           : list.map(itemHTML).join('')) || '<p class="empty">Nichts gefunden.</p>';
       };
       $('#q').oninput = draw;
@@ -136,8 +136,8 @@ window.ET = window.ET || {};
   const drugFacts = (d, noCombo, skip = []) => `<div class="dfacts">
     ${d.wirkstoff ? `<div class="dmeta"><span><b>Wirkstoff:</b> ${esc(d.wirkstoff)}</span>${d.konz ? `<span><b>Konzentration:</b> ${esc(d.konz)}</span>` : ''}<span><b>Gruppe:</b> ${esc(d.gruppe)}</span></div>` : ''}
     ${noCombo !== true && ET.comboHTML ? ET.comboHTML(d.id, ET.einsatzLink) + `<p class="note"><a href="#/einsatz/${d.id}">Dosis für einen Patienten berechnen (Tab Einsatz) →</a></p>` : ''}
-    <section class="df df-bpr"><h4>Krankheitsbilder (BPR)</h4>${bprHTML(d.bpr)}</section>
-    ${DRUG_FIELDS.filter(([k]) => !skip.includes(k) && d[k] != null && (Array.isArray(d[k]) ? d[k].length : d[k])).map(([k, l]) => `<section class="df df-${k}"><h4>${l}</h4>${listHTML(d[k])}</section>`).join('')}
+    <section class="df df-bpr"><h3>Krankheitsbilder (BPR)</h3>${bprHTML(d.bpr)}</section>
+    ${DRUG_FIELDS.filter(([k]) => !skip.includes(k) && d[k] != null && (Array.isArray(d[k]) ? d[k].length : d[k])).map(([k, l]) => `<section class="df df-${k}"><h3>${l}</h3>${listHTML(d[k])}</section>`).join('')}
     ${d.s ? `<p class="note">Quelle: ${esc(window.ET_DRUGS_SOURCE || '')}, SAA S. ${d.s}</p>` : ''}</div>`;
   const DRUG_ASK = [['bpr', 'In welchen Krankheitsbildern (BPR) wird es eingesetzt'], ['ind', 'Indikationen'], ['dosis', 'Dosierung'], ['ki', 'Keine Anwendung, wenn …'], ['vorsicht', 'Nutzen-/Risiko-Abwägung, wenn …'], ['alter', 'Altersbegrenzung'], ['uaw', 'Unerwünschte Wirkungen'], ['bes', 'Besonderheiten'], ['gruppe', 'Arzneimittelgruppe'], ['konz', 'Konzentration']];
   const DRUG_DECK = makeDeck({
@@ -159,12 +159,12 @@ window.ET = window.ET || {};
 
   // ======================= Scores & Schemata =======================
   const scoreFacts = (s) => `<div class="dfacts">
-    ${s.anwendung ? `<section class="df df-ind"><h4>Anwendung & SAA/BPR 2025</h4>${listHTML(s.anwendung)}</section>` : ''}
+    ${s.anwendung ? `<section class="df df-ind"><h3>Anwendung & SAA/BPR 2025</h3>${listHTML(s.anwendung)}</section>` : ''}
     ${(s.tabellen || []).map(tableHTML).join('')}
-    ${s.ergebnis ? `<section class="df df-dosis"><h4>Ergebnisbedeutung</h4>${listHTML(s.ergebnis)}</section>` : ''}
-    ${s.massnahmen ? `<section class="df df-bpr"><h4>Maßnahmen</h4>${listHTML(s.massnahmen)}</section>` : ''}
-    ${s.merke ? `<section class="df df-vorsicht"><h4>Merke</h4>${listHTML(s.merke)}</section>` : ''}
-    ${s.fehlt ? `<section class="df df-fehlt"><h4>In der Quelle nicht dokumentiert</h4>${listHTML(s.fehlt)}</section>` : ''}
+    ${s.ergebnis ? `<section class="df df-dosis"><h3>Ergebnisbedeutung</h3>${listHTML(s.ergebnis)}</section>` : ''}
+    ${s.massnahmen ? `<section class="df df-bpr"><h3>Maßnahmen</h3>${listHTML(s.massnahmen)}</section>` : ''}
+    ${s.merke ? `<section class="df df-vorsicht"><h3>Merke</h3>${listHTML(s.merke)}</section>` : ''}
+    ${s.fehlt ? `<section class="df df-fehlt"><h3>In der Quelle nicht dokumentiert</h3>${listHTML(s.fehlt)}</section>` : ''}
     <p class="note">Quelle: ${esc(window.ET_SCORES_SOURCE || '')}, S. ${s.s}</p></div>`;
   const SCORES = window.ET_SCORES || [];
   // Score-Einträge, die kein Einsatz-Werkzeug sind, liegen im Tab Wissen (Schritt 29 Teil 8: „Prüfungsfallen & Kollisionsregeln“)
@@ -185,11 +185,11 @@ window.ET = window.ET || {};
   const ALGOS = window.ET_ALGOS || [];
   P.cpr = P.cpr || {};
   const algoFacts = (a) => `<div class="dfacts">
-    ${a.def ? `<section class="df df-ind"><h4>Definition / Grundsatz</h4>${listHTML([a.def])}</section>` : ''}
-    ${a.zeichen ? `<section class="df df-ki"><h4>Hinweise / Symptome</h4>${listHTML(a.zeichen)}</section>` : ''}
-    ${a.vorgehen ? `<section class="df df-dosis"><h4>Vorgehen nach BPR</h4>${listHTML(a.vorgehen)}</section>` : ''}
+    ${a.def ? `<section class="df df-ind"><h3>Definition / Grundsatz</h3>${listHTML([a.def])}</section>` : ''}
+    ${a.zeichen ? `<section class="df df-ki"><h3>Hinweise / Symptome</h3>${listHTML(a.zeichen)}</section>` : ''}
+    ${a.vorgehen ? `<section class="df df-dosis"><h3>Vorgehen nach BPR</h3>${listHTML(a.vorgehen)}</section>` : ''}
     ${(a.tabellen || []).map(tableHTML).join('')}
-    ${a.merke ? `<section class="df df-vorsicht"><h4>Merke</h4>${listHTML(a.merke)}</section>` : ''}
+    ${a.merke ? `<section class="df df-vorsicht"><h3>Merke</h3>${listHTML(a.merke)}</section>` : ''}
     <p class="note">Quelle: ${esc(window.ET_ALGOS_SOURCE || '')}, BPR S. ${esc(a.s)}</p></div>`;
   const LS_ITEMS = ALGOS.filter(a => a.gruppe === 'Leitsymptom'), REA_ITEMS = ALGOS.filter(a => a.gruppe === 'Reanimation');
   const algoQ = (a) => (a.karten || []).map((k, i) => ({ id: `ka-${a.id}-${i}`, top: a.name, main: k.q, a: listHTML(k.a) }));
@@ -198,7 +198,7 @@ window.ET = window.ET || {};
     schock: { kb: ['schock'] }, neuro: { kb: ['schlaganfall', 'hypertensiv'], cat: ['Neurologie'] }, blutung: { cat: ['Trauma'] }, schmerzen: { kb: ['arterie', 'aorta'], cat: ['Abdomen'] } };
   const REA_MODE = { als: ['als'], pls: ['pls'], neugeborene: ['pls'], nls: ['pls'], postrosc: ['als', 'pls'] };
   const chip = (h, t) => `<a class="chip cchip" href="${h}">${esc(t)}</a>`;
-  const linksBox = (chips) => chips.length ? `<section class="df df-combo passend"><h4>Passend dazu</h4><div class="cgo">${chips.join('')}</div></section>` : '';
+  const linksBox = (chips) => chips.length ? `<section class="df df-combo passend"><h3>Passend dazu</h3><div class="cgo">${chips.join('')}</div></section>` : '';
   const lernseite = (sub) => ET.SUBS && ET.SUBS[sub] ? [chip('#/lernen/thema/' + sub, 'Lernseite: ' + ET.SUBS[sub].name)] : [];
   function lsLinks(a) {
     const m = LS_LINKS[a.id] || {}, kbs = (m.kb || []).map(id => (ET.KB || []).find(k => k.id === id)).filter(Boolean);

@@ -176,12 +176,12 @@ window.ET = window.ET || {};
   function cprDraw() {
     const r = CR, s = r.s; if (!$('#cacts')) return;
     const inCyc = r.phase === 'cpr' ? r.t - r.cycStart : 0;
-    $('#cnums').innerHTML = tile('hf', 'Einsatzzeit', mmss(r.t), '', false) + tile('sp', 'Zyklus', r.phase === 'pre' ? '–' : r.cyc + 1, r.phase === 'cpr' && r.firstAnalysis != null ? mmss(inCyc) + ' / 2:00' : '', inCyc > 150) +
-      tile('rr', 'Schocks', r.shocks, '', false) + tile('af', 'Adrenalin', r.adre.length, r.adre.length ? 'zuletzt ' + mmss(r.t - r.adre[r.adre.length - 1].t) + ' her' : '', false);
+    $('#cnums').innerHTML = tile('cn', 'Einsatzzeit', mmss(r.t), '', false) + tile('cn', 'Zyklus', r.phase === 'pre' ? '–' : r.cyc + 1, r.phase === 'cpr' && r.firstAnalysis != null ? mmss(inCyc) + ' / 2:00' : '', inCyc > 150) +
+      tile('cn', 'Schocks', r.shocks, '', false) + tile('cn', 'Adrenalin', r.adre.length, r.adre.length ? 'zuletzt ' + mmss(r.t - r.adre[r.adre.length - 1].t) + ' her' : '', false);
     const mon = $('.cpr .monitor'); if (mon) mon.classList.toggle('nocurve', !r.shown && r.phase !== 'rosc');   // Kritik 10, F18
     const ph = r.phase;
     let main = '';
-    if (ph === 'analyse') main = `<section class="panel cprq"><h3>Rhythmusanalyse</h3><div class="strip">${EKG.stripSVG(RH_INFO[r.rh][0], { hf: RH_INFO[r.rh][1] || undefined, dur: 6 })}</div>
+    if (ph === 'analyse') main = `<section class="panel cprq"><h2 class="sh">Rhythmusanalyse</h2><div class="strip">${EKG.stripSVG(RH_INFO[r.rh][0], { hf: RH_INFO[r.rh][1] || undefined, dur: 6 })}</div>
       <p>Was tust du? (Hands-off < 10 s)</p><div class="row"><button class="btn bad" data-d="shock">Defibrillieren</button><button class="btn" data-d="noshock">Kein Schock: entladen, weiterdrücken</button><button class="btn ghost" data-d="pulse">Puls tasten</button><button class="btn ghost" data-d="wechsel">Positionswechsel</button></div></section>`;
     else if (ph === 'cpr') main = `<div class="row"><button class="btn primary big" id="cycend">${r.firstAnalysis == null ? 'Rhythmusanalyse' : '2-min-Zyklus beenden → Rhythmusanalyse'}</button></div>`;
     else if (ph === 'rosc') main = `<p class="note">ROSC nach ${mmss(r.roscT)}. Postreanimationstherapie nach ABCDE, dann Transport.</p>`;
@@ -202,7 +202,7 @@ window.ET = window.ET || {};
       <section class="monitor" aria-label="Defibrillator-Monitor"><canvas id="mon"></canvas><p class="monnc">Die Kurve erscheint, sobald die Defi-Elektroden kleben.</p><div class="nums" id="cnums"></div></section>
       </div>
       <div class="stack c-b"><div id="cmain"></div><div class="acts" id="cacts"></div><p class="hint">Jede Maßnahme kostet Zeit; während eines Zyklus laufen die Kompressionen weiter. Medikamente brauchen einen Zugang.</p></div>
-      <section class="panel log c-c"><h3>Protokoll</h3><ol id="clog"></ol></section></div>`;
+      <section class="panel log c-c"><h2 class="sh">Protokoll</h2><ol id="clog"></ol></section></div>`;
     CMON = EKG.Monitor($('#mon'), () => { const i = RH_INFO[CR.rh]; return { rhythm: CR.shown ? i[0] : 'asys', hf: CR.phase === 'rosc' ? 96 : i[1], spo2: CR.phase === 'rosc' ? 95 : 0, showEkg: CR.shown, showPleth: CR.phase === 'rosc' }; });
     ET.setCleanup(() => { CMON && CMON.stop(); CMON = null; });
     cprDraw();
@@ -257,23 +257,23 @@ window.ET = window.ET || {};
     const algo = ALGOS.find(a => a.id === (s.mode === 'pls' ? 'pls' : 'als'));
     app().innerHTML = `<div class="pagehead"><a class="btn ghost sm" href="#/reanimation/megacode">← Szenarien</a><h1>Auswertung: ${esc(s.title)}</h1></div>
     <div class="result"><div class="stack">
-      <section class="panel"><h3>Ergebnis</h3><div class="score">${pts}<small> / ${max} Punkte</small></div>
+      <section class="panel"><h2 class="sh">Ergebnis</h2><div class="score">${pts}<small> / ${max} Punkte</small></div>
         <div class="meter"><i class="${pct >= 85 ? 'good' : pct >= 65 ? 'warn' : 'bad'}" style="width:${pct}%"></i></div>
         <div class="verdict">${pct} %${nb ? ' <span class="tag good">Neuer Bestwert</span>' : ''}</div>
         <p class="note">${r.roscT != null ? `ROSC nach ${mmss(r.roscT)}` : 'Kein ROSC'} · ${r.shocks} Schocks · ${r.adre.length}× Adrenalin · ${r.cyc} Zyklen${errN ? ` · ${errN} Fehler (je −2)` : ''}</p>
         <div class="row"><a class="btn primary" href="#/reanimation/megacode/${s.id}" id="cagain">Nochmal</a><a class="btn" href="#/reanimation/megacode">Andere Szenarien</a></div></section>
       ${algo ? `<details class="panel"><summary><b>${esc(algo.name)}</b> (BPR S. ${esc(algo.s)})</summary>${algoFacts(algo)}</details>` : ''}
     </div><div class="stack">
-      <section class="panel"><h3>Bewertung</h3><ul class="checks">${items.map(i => { const cl = i.pts === i.max ? 'ok' : i.pts > 0 ? 'part' : 'no'; return `<li class="${cl}"><span class="ic">${cl === 'ok' ? '✓' : cl === 'part' ? '◐' : '✗'}</span><span>${esc(i.label)}${i.why ? `<span class="why">${esc(i.why)}</span>` : ''}</span><span class="pts">${i.pts}/${i.max}</span></li>`; }).join('')}</ul></section>
-      ${r.errs.length ? `<section class="panel"><h3>Fehler & Hinweise</h3><ul class="checks">${r.errs.map(e => `<li class="${e.sev === 'err' ? 'no' : 'part'}"><span class="ic">${e.sev === 'err' ? '✗' : '!'}</span><span>${esc(e.w)}</span><span class="pts">${e.sev === 'err' ? '−2' : ''}</span></li>`).join('')}</ul></section>` : ''}
-      <section class="panel log"><h3>Protokoll</h3><ol>${r.log.map(l => `<li class="${l.kind === 'good' ? 'info' : l.kind}"><span class="m">${mmss(l.t)}</span><span>${l.b ? `<b>${esc(l.b)}.</b> ` : ''}${esc(l.x)}</span></li>`).join('')}</ol></section>
+      <section class="panel"><h2 class="sh">Bewertung</h2><ul class="checks">${items.map(i => { const cl = i.pts === i.max ? 'ok' : i.pts > 0 ? 'part' : 'no'; return `<li class="${cl}"><span class="ic">${cl === 'ok' ? '✓' : cl === 'part' ? '◐' : '✗'}</span><span>${esc(i.label)}${i.why ? `<span class="why">${esc(i.why)}</span>` : ''}</span><span class="pts">${i.pts}/${i.max}</span></li>`; }).join('')}</ul></section>
+      ${r.errs.length ? `<section class="panel"><h2 class="sh">Fehler & Hinweise</h2><ul class="checks">${r.errs.map(e => `<li class="${e.sev === 'err' ? 'no' : 'part'}"><span class="ic">${e.sev === 'err' ? '✗' : '!'}</span><span>${esc(e.w)}</span><span class="pts">${e.sev === 'err' ? '−2' : ''}</span></li>`).join('')}</ul></section>` : ''}
+      <section class="panel log"><h2 class="sh">Protokoll</h2><ol>${r.log.map(l => `<li class="${l.kind === 'good' ? 'info' : l.kind}"><span class="m">${mmss(l.t)}</span><span>${l.b ? `<b>${esc(l.b)}.</b> ` : ''}${esc(l.x)}</span></li>`).join('')}</ol></section>
     </div></div>`;
     $('#cagain').onclick = (e) => { e.preventDefault(); cprStart(s); cprRender(); document.body.classList.add('playing'); };
     window.scrollTo(0, 0);
   }
   route(/^\/reanimation\/megacode$/, () => {
     app().innerHTML = `<div class="pagehead"><a class="btn ghost sm" href="#/training">← Training</a><h1>Megacode</h1><p>Reanimation üben nach BPR ALS / PLS: Zyklen à 2 Minuten, Rhythmusanalyse, Defibrillation, Medikamente nach SAA, reversible Ursachen und Post-ROSC-Therapie.</p></div>
-    <div class="cards">${CPR_SCEN.map(s => { const b = P.cpr[s.id]; return `<a class="case" href="#/reanimation/megacode/${s.id}"><div class="case-top"><span class="tag">${s.mode === 'pls' ? 'PLS Kind' : 'ALS'} · ${s.rh === 'vf' ? 'schockbar' : 'nicht schockbar'}</span>${lvlDots(s.lvl)}</div><h3>${esc(s.title)}</h3><p>${esc(s.alarm.replace(/^[^:]+:\s*/, ''))}</p><div class="case-bot">${b != null ? `<span class="best ${b >= 85 ? 'good' : b >= 65 ? 'warn' : 'bad'}">Bestwert ${b} %</span>` : '<span class="best none">Noch nicht gespielt</span>'}<span class="go">Starten →</span></div></a>`; }).join('')}</div>`;
+    <div class="cards">${CPR_SCEN.map(s => { const b = P.cpr[s.id]; return `<a class="case" href="#/reanimation/megacode/${s.id}"><div class="case-top"><span class="tag">${s.mode === 'pls' ? 'PLS Kind' : 'ALS'} · ${s.rh === 'vf' ? 'schockbar' : 'nicht schockbar'}</span>${lvlDots(s.lvl)}</div><h2 class="sh">${esc(s.title)}</h2><p>${esc(s.alarm.replace(/^[^:]+:\s*/, ''))}</p><div class="case-bot">${b != null ? `<span class="best ${b >= 85 ? 'good' : b >= 65 ? 'warn' : 'bad'}">Bestwert ${b} %</span>` : '<span class="best none">Noch nicht gespielt</span>'}<span class="go">Starten →</span></div></a>`; }).join('')}</div>`;
   });
   route(/^\/reanimation\/megacode\/([\w-]+)$/, (id) => {
     const s = CPR_SCEN.find(x => x.id === id); if (!s) { location.hash = '#/reanimation/megacode'; return; }

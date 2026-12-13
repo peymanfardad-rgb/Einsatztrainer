@@ -186,8 +186,8 @@ window.ET = window.ET || {};
   const hubGroup = (title, rows) => `<section class="hubg"><h2 class="tileh">${esc(title)}</h2>${hubRows(rows)}</section>`;
   // Seitenwechsel für Screenreader (Impeccable Kritik 5, F22/F23): Titel je Seite, Fokus auf die Überschrift der neuen Seite
   const pageName = () => {
-    const drug = location.hash.startsWith('#/einsatz/') && $('#app details.panel.drug[open] > summary [role="heading"]');
-    const el = drug || $('.playbar .pt b') || $('#app h1');
+    const drug = location.hash.startsWith('#/einsatz/') && $('#app details.panel.drug[open] > summary .hb');
+    const el = drug || $('.playbar .pt .hb, .playbar .pt b') || $('#app h1');
     return el ? el.textContent.replace(/\s+/g, ' ').trim() : '';
   };
   const setTitle = () => { const n = pageName(); document.title = n && n !== 'EinsatzTrainer' ? n + ' – EinsatzTrainer' : 'EinsatzTrainer'; };

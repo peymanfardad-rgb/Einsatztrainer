@@ -48,7 +48,7 @@ window.ET = window.ET || {};
     <div id="fsearch"></div>
     <div class="folders" id="folders">${groups.map(f => {
       const done = f.list.filter(c => P.best[c.id] != null), avg = done.length ? Math.round(done.reduce((s, c) => s + P.best[c.id], 0) / done.length) : null;
-      return `<details class="panel folder" data-f="${f.id}" ${open.has(f.id) ? 'open' : ''}><summary><span class="fic" aria-hidden="true">${ET.ico(f.icon)}</span><b role="heading" aria-level="2">${esc(f.name)}</b><span class="note">${f.list.length} ${f.list.length === 1 ? 'Fall' : 'Fälle'}${done.length ? ` · ${done.length} gespielt` : ''}${avg != null ? ` · Ø ${avg} %` : ''}</span></summary>
+      return `<details class="panel folder" data-f="${f.id}" ${open.has(f.id) ? 'open' : ''}><summary><span class="fic" aria-hidden="true">${ET.ico(f.icon)}</span><h2 class="hb">${esc(f.name)}</h2><span class="note">${f.list.length} ${f.list.length === 1 ? 'Fall' : 'Fälle'}${done.length ? ` · ${done.length} gespielt` : ''}${avg != null ? ` · Ø ${avg} %` : ''}</span></summary>
         <div class="cards">${f.list.map(caseCard).join('')}</div></details>`; }).join('')}</div>
     <div class="folders" id="szfolders">${ET.szFolderHTML ? ET.szFolderHTML(open.has('sz')) : ''}</div>`;
     const fLbl = () => { const b = $('#fopen'); if (b) b.textContent = $$('#folders details, #szfolders details').some(d => !d.open) ? 'Alle Ordner öffnen' : 'Alle schließen'; };   // ein Umschalter (Impeccable Kritik 5, F41)
@@ -348,7 +348,7 @@ window.ET = window.ET || {};
     const unitOf = (s) => (DOSIS.doseFor(m.d, s, p) || {}).unit || '';
     // 16–17 Jahre bei Anwendung ohne Altersgrenze: nachfragen, ob Kinder- oder Erwachsenendosis
     const greyAsk = p.ageKnown && p.age >= 16 && p.age < 18 && list.some(s => s.kidBox);
-    const sec = (k, l) => drug[k] && (Array.isArray(drug[k]) ? drug[k].length : drug[k]) ? `<section class="df df-${k}"><h4>${l}</h4>${ET.listHTML(drug[k])}</section>` : '';
+    const sec = (k, l) => drug[k] && (Array.isArray(drug[k]) ? drug[k].length : drug[k]) ? `<section class="df df-${k}"><h3>${l}</h3>${ET.listHTML(drug[k])}</section>` : '';
     // bereits gegebene Dosen dieses Medikaments (alle Wege) – wichtig für Repetition und Höchstdosis
     const given = Object.entries(RUN.dose).filter(([hk, h]) => hk.startsWith(m.d + ':') && h.length).map(([hk, h]) => {
       const sc = (DOSIS.D[m.d] || []).find(x => x.id === hk.split(':')[1]), u = (DOSIS.doseFor(m.d, sc.id, p) || {}).unit || '';
@@ -715,7 +715,7 @@ window.ET = window.ET || {};
     app().innerHTML = `
     <div class="playbar">
       <a class="btn ghost sm" href="#/faelle" aria-label="Zurück zu den Fällen">←</a>
-      <div class="pt">${RUN.blind ? '<b>Zufallsfall</b><span>Titel und Diagnose verborgen</span>' : `<b role="heading" aria-level="1">${esc(c.title)}</b><span>${esc(folderName(c))} · ${LVL[c.level]}</span>`}</div>
+      <div class="pt">${RUN.blind ? '<b>Zufallsfall</b><span>Titel und Diagnose verborgen</span>' : `<h1 class="hb">${esc(c.title)}</h1><span>${esc(folderName(c))} · ${LVL[c.level]}</span>`}</div>
       <div class="clock" id="clock" title="Einsatzzeit">00′</div>
       <button class="btn sm" id="finish" aria-keyshortcuts="U">Übergabe</button>
       <div class="minivit" id="minivit" aria-hidden="true" hidden></div>
@@ -733,7 +733,7 @@ window.ET = window.ET || {};
         </section>
         <p class="monoff">Monitor: noch nichts angeschlossen.</p>
         <details class="panel twelve-wrap" id="twelve" hidden></details>
-        <section class="panel log" id="logp"><h3>Einsatzprotokoll</h3><ol id="log"></ol></section>
+        <section class="panel log" id="logp"><h2 class="sh">Einsatzprotokoll</h2><ol id="log"></ol></section>
       </div>
       <div class="col-r">
         <div class="casetools"><button type="button" class="btn sm" id="undo" aria-keyshortcuts="Z" disabled>Rückgängig</button></div>

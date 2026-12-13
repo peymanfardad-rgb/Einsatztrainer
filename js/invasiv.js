@@ -24,11 +24,11 @@ window.ET = window.ET || {};
   };
   function body(it) {
     const flow = it.flow ? `<ol class="flow">${it.flow.map(([a, b]) => `<li><b>${esc(a)}</b>${b ? `<span>${esc(b)}</span>` : ''}</li>`).join('')}</ol>` : '';
-    const secs = FIELDS.filter(([k]) => it[k] && it[k].length).map(([k, l, cls]) => `<section class="df df-${cls}"><h4>${esc(l)}</h4>${listHTML(it[k])}</section>`
+    const secs = FIELDS.filter(([k]) => it[k] && it[k].length).map(([k, l, cls]) => `<section class="df df-${cls}"><h3>${esc(l)}</h3>${listHTML(it[k])}</section>`
       + (k === 'durchf' ? (it.tabellen || []).map(tableHTML).join('') : '')).join('');
     const siehe = (it.siehe || []).map(id => ITEMS.find(x => x.id === id)).filter(Boolean);
     // Größentabelle mit Farbcode und Auswahl nach Gewicht (i-gel®)
-    const sz = it.sizes ? `<section class="df df-combo"><h4>Größe nach Gewicht</h4>
+    const sz = it.sizes ? `<section class="df df-combo"><h3>Größe nach Gewicht</h3>
       <label class="dinp"><span>Gewicht</span><span class="pin"><input class="szkg" inputmode="decimal" placeholder="kg" aria-label="Gewicht in kg"><b>kg</b></span></label>
       <p class="szres note">Gewicht eingeben → passende Größe(n).</p>
       <div class="tblwrap"><table class="stbl"><thead><tr><th>Farbe</th><th>Größe</th><th>Patient</th><th>Gewicht</th></tr></thead><tbody>${it.sizes.rows.map(r => `<tr data-min="${r.min}" data-max="${r.max == null ? '' : r.max}"><td><span class="swatch" style="background:${r.css}"></span>${esc(r.color)}</td><td><b>${esc(r.size)}</b></td><td>${esc(r.group)}</td><td>${r.max == null ? `über ${r.min}` : `${r.min}–${r.max}`} kg</td></tr>`).join('')}</tbody></table></div>
@@ -36,12 +36,12 @@ window.ET = window.ET || {};
     const meds = (it.routes || []).map(drugsByRoute).join('');
     const sk = ET.skillFor && ET.skillFor(it.id);   // Skill-Trainer (js/skills.js)
     return `<div class="dfacts">${flow}${sz}${secs}
-      ${siehe.length ? `<section class="df df-combo"><h4>Siehe auch</h4><div class="cgo">${siehe.map(x => `<a class="chip cchip" href="#/invasiv/${x.id}">→ ${esc(x.name)}</a>`).join('')}</div></section>` : ''}
-      ${meds ? `<section class="df df-combo"><h4>Medikamente auf diesem Weg (Tab Einsatz)</h4><div class="cgo">${meds}</div></section>` : ''}
+      ${siehe.length ? `<section class="df df-combo"><h3>Siehe auch</h3><div class="cgo">${siehe.map(x => `<a class="chip cchip" href="#/invasiv/${x.id}">→ ${esc(x.name)}</a>`).join('')}</div></section>` : ''}
+      ${meds ? `<section class="df df-combo"><h3>Medikamente auf diesem Weg (Tab Einsatz)</h3><div class="cgo">${meds}</div></section>` : ''}
       <p class="note">Quelle: ${esc(window.ET_INVASIV_SOURCE || '')}, SAA S. ${it.s}</p>
-      ${sk ? `<section class="df ueben"><h4>Üben</h4><div class="row"><a class="btn primary sm" href="#/skills/${sk.id}">Skill üben: ${esc(sk.name)}</a><span class="note">Schritte in der richtigen Reihenfolge – Lernmodus oder Prüfung</span></div></section>` : ''}</div>`;
+      ${sk ? `<section class="df ueben"><h3>Üben</h3><div class="row"><a class="btn primary sm" href="#/skills/${sk.id}">Skill üben: ${esc(sk.name)}</a><span class="note">Schritte in der richtigen Reihenfolge – Lernmodus oder Prüfung</span></div></section>` : ''}</div>`;
   }
-  const itemHTML = (it, fid) => `<details class="panel drug" data-id="${it.id}" data-f="${fid}" id="i-${fid}-${it.id}" ${S.open.includes(fid + ':' + it.id) ? 'open' : ''}><summary><b role="heading" aria-level="3">${esc(it.name)}</b><span>SAA S. ${it.s}</span></summary><div class="dbody"></div></details>`;
+  const itemHTML = (it, fid) => `<details class="panel drug" data-id="${it.id}" data-f="${fid}" id="i-${fid}-${it.id}" ${S.open.includes(fid + ':' + it.id) ? 'open' : ''}><summary><h3 class="hb">${esc(it.name)}</h3><span>SAA S. ${it.s}</span></summary><div class="dbody"></div></details>`;
 
   route(/^\/invasiv(?:\/([\w-]+))?$/, (focus) => {
     const fit = focus && ITEMS.find(x => x.id === focus);
@@ -49,7 +49,7 @@ window.ET = window.ET || {};
     app().innerHTML = `<div class="pagehead"><h1>Invasive Maßnahmen</h1><p>Alle ${ITEMS.length} Standardarbeitsanweisungen „invasive Maßnahme“ der ${esc(window.ET_INVASIV_SOURCE || 'SAA und BPR 2025')} (S. 20–38): Indikation, Kontraindikationen, Alternativen, Aufklärung, Durchführung, Erfolgsprüfung, Gegenmaßnahmen und Verlaufskontrolle.</p></div>
       <div class="row"><input class="search" id="iq" type="search" placeholder="Maßnahme suchen, z.B. Zugang" aria-label="Maßnahmen durchsuchen"><button type="button" class="btn ghost sm" id="iAll">Alle öffnen</button><button type="button" class="btn ghost sm" id="iNone">Alle schließen</button></div>
       <div id="isearch" class="drugs"></div>
-      <div class="folders" id="ifold">${GROUPS.map(g => { const list = ITEMS.filter(x => x.gruppe === g.id).sort(byName); return `<details class="panel folder" data-f="${g.id}" ${S.fopen.includes(g.id) ? 'open' : ''}><summary><span class="fic" aria-hidden="true">${ET.ico(g.icon)}</span><b role="heading" aria-level="2">${esc(g.name)}</b><span class="note">${list.length} ${list.length === 1 ? 'Maßnahme' : 'Maßnahmen'}</span></summary>
+      <div class="folders" id="ifold">${GROUPS.map(g => { const list = ITEMS.filter(x => x.gruppe === g.id).sort(byName); return `<details class="panel folder" data-f="${g.id}" ${S.fopen.includes(g.id) ? 'open' : ''}><summary><span class="fic" aria-hidden="true">${ET.ico(g.icon)}</span><h2 class="hb">${esc(g.name)}</h2><span class="note">${list.length} ${list.length === 1 ? 'Maßnahme' : 'Maßnahmen'}</span></summary>
         <div class="drugs fdrugs">${list.map(it => itemHTML(it, g.id)).join('')}</div></details>`; }).join('')}</div>
       <p class="note">Nur zu Ausbildungszwecken. Maßgeblich sind die SAA/BPR 2025 und die Freigaben deines ÄLRD. Größentabellen für Larynxtubus und i-gel® stehen in der SAA nur als Abbildung (S. 24 / 26).</p>`;
     const fill = (el) => {

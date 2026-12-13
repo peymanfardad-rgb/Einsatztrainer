@@ -69,9 +69,9 @@ window.ET = window.ET || {};
       <div class="row">${learned(s.id)
         ? `<a class="btn primary" href="#/skills/${s.id}/pruefung">Prüfungsmodus starten</a><a class="btn" href="#/skills/${s.id}/ueben">Üben im Lernmodus</a>`
         : `<a class="btn primary" href="#/skills/${s.id}/ueben">Üben im Lernmodus</a><a class="btn" href="#/skills/${s.id}/pruefung">Prüfungsmodus starten</a>`}${s.inv ? `<a class="btn ghost sm" href="#/invasiv/${s.inv}">SAA-Seite</a>` : ''}</div>
-      <section class="panel"><h3>Ablauf</h3><ol class="skflow">${li}</ol><p class="note">⚠ = kritischer Schritt: übersprungen oder zu spät → Abbruch im Prüfungsmodus.</p></section>
-      <section class="panel"><h3>Fallen (führen zum Abbruch)</h3><ul class="checks">${s.traps.map(x => `<li class="no"><span class="ic">✗</span><span>${esc(x.t)}<span class="why">${esc(x.why)}</span></span><span class="pts"></span></li>`).join('')}</ul></section>
-      ${s.kids ? `<section class="panel"><h3>Beim Kind</h3><p>${esc(s.kids)}</p></section>` : ''}
+      <section class="panel"><h2 class="sh">Ablauf</h2><ol class="skflow">${li}</ol><p class="note">⚠ = kritischer Schritt: übersprungen oder zu spät → Abbruch im Prüfungsmodus.</p></section>
+      <section class="panel"><h2 class="sh">Fallen (führen zum Abbruch)</h2><ul class="checks">${s.traps.map(x => `<li class="no"><span class="ic">✗</span><span>${esc(x.t)}<span class="why">${esc(x.why)}</span></span><span class="pts"></span></li>`).join('')}</ul></section>
+      ${s.kids ? `<section class="panel"><h2 class="sh">Beim Kind</h2><p>${esc(s.kids)}</p></section>` : ''}
       <p class="note">Quellen: ${esc(s.src.join(' · '))}</p>`;
   });
 
@@ -161,13 +161,13 @@ window.ET = window.ET || {};
       } else if (!st.abort) { P.skillsL[s.id] = 1; save(); }
       const verdict = st.abort ? 'Abbruch – nicht bestanden' : passed ? 'Bestanden' : 'Nicht bestanden (mehr als 1 Fehler)';
       app().innerHTML = head(s, exam ? 'Prüfungsmodus – Auswertung' : 'Lernmodus – zählt nicht für den Bestwert') + `
-        <section class="panel"><h3>Ergebnis</h3><div class="score">${pct}<small> %</small></div>
+        <section class="panel"><h2 class="sh">Ergebnis</h2><div class="score">${pct}<small> %</small></div>
           <div class="meter"><i class="${passed ? 'good' : pct >= 65 ? 'warn' : 'bad'}" style="width:${pct}%"></i></div>
           <div class="verdict">${verdict}${saved}</div>
           <p class="note">${st.miss.length} ${st.miss.length === 1 ? 'Fehler' : 'Fehler'}${exam && (st.miss.length || st.abort) ? ' · in der Wissenslücke gespeichert' : ''}</p>
           <div class="row"><a class="btn primary" href="#/skills/${s.id}/pruefung" id="skagain">Nochmal (Prüfung)</a><a class="btn" href="#/skills/${s.id}">Ablauf ansehen</a></div></section>
-        ${st.abort ? `<section class="panel"><h3>✗ Abbruch</h3><p><b>${esc(st.abort.skipped ? '⚠ übersprungen: ' + st.abort.t : st.abort.t)}</b></p><p>${esc(st.abort.why)}</p></section>` : ''}
-        <section class="panel"><h3>Richtiger Ablauf</h3><ol class="skflow">${s.steps.map((x, i) => `<li class="${st.miss.includes(i) ? 'skmiss' : ''}">${x.crit ? '<span class="skcrit">⚠</span> ' : ''}${esc(x.t)}${st.miss.includes(i) ? `<span class="why">${esc(x.why)}</span>` : ''}</li>`).join('')}</ol></section>`;
+        ${st.abort ? `<section class="panel"><h2 class="sh">✗ Abbruch</h2><p><b>${esc(st.abort.skipped ? '⚠ übersprungen: ' + st.abort.t : st.abort.t)}</b></p><p>${esc(st.abort.why)}</p></section>` : ''}
+        <section class="panel"><h2 class="sh">Richtiger Ablauf</h2><ol class="skflow">${s.steps.map((x, i) => `<li class="${st.miss.includes(i) ? 'skmiss' : ''}">${x.crit ? '<span class="skcrit">⚠</span> ' : ''}${esc(x.t)}${st.miss.includes(i) ? `<span class="why">${esc(x.why)}</span>` : ''}</li>`).join('')}</ol></section>`;
       $('#skagain').onclick = (ev) => { if (location.hash === '#/skills/' + s.id + '/pruefung') { ev.preventDefault(); run(s, true); } };
       if (ET.gameCheck) ET.gameCheck();
       window.scrollTo(0, 0);
