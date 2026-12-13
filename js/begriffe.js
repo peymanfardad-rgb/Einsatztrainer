@@ -57,8 +57,17 @@ window.ET = window.ET || {};
   const watch = () => { const el = app(); if (el) obs.observe(el, { childList: true, subtree: true }); };
   function run() {
     obs.disconnect();
-    if (active()) markIn(app());
+    if (active()) { markIn(app()); addBtn(); }
     watch();
+  }
+  // Kritik 10, F36: sichtbarer Einstieg statt nur der versteckten Geste (Wort markieren → „Notiz“)
+  function addBtn() {
+    const ph = app() && app().querySelector('.pagehead'); if (!ph || ph.querySelector('.ubadd')) return;
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'btn ghost sm ubadd'; b.textContent = '+ Begriff notieren';
+    b.title = 'Tipp: Wort auf der Seite markieren, dann „Notiz“ tippen';
+    b.onclick = () => openSheet('');
+    ph.append(b);
   }
   // Begriffe geändert → alle Markierungen neu
   function remark() {

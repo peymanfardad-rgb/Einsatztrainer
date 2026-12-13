@@ -88,8 +88,9 @@
         const g = Math.max(3, Math.min(15, pt.gcs)), e = g >= 14 ? 4 : g >= 11 ? 3 : g >= 7 ? 2 : 1, r = g - e, m = Math.min(6, r - 1); return { augen: 4 - e, verbal: 5 - (r - m), motorik: 6 - m, total: g };
       },
       result: (sum, sel) => {
-        const all = ['augen', 'verbal', 'motorik'].every(k => sel[k] != null);
-        if (!all) return { big: sum ? `${sum} (unvollständig)` : '–', txt: 'Augen, Verbal und Motorik bewerten', bad: false };
+        // Kritik 10, F35: Zwischenstand ab dem ersten Teil, offene Teile werden genannt
+        const open = [['augen', 'Augen'], ['verbal', 'Verbal'], ['motorik', 'Motorik']].filter(([k]) => sel[k] == null).map(([, l]) => l);
+        if (open.length) return { big: sum ? `${sum} (Zwischenstand)` : '–', txt: open.length === 3 ? 'Augen, Verbal und Motorik bewerten' : 'Noch offen: ' + open.join(' und '), bad: false, part: true };
         return { big: `GCS ${sum}`, txt: sum >= 15 ? 'wach, orientiert' : `${sum >= 13 ? 'leichtes' : sum >= 9 ? 'mittelschweres' : 'schweres'} SHT nach GCS${sum <= 8 ? ' – Red Flag: Schutzreflexe gefährdet' : ''}`, bad: sum < 15 };
       } },
 

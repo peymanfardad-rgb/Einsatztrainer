@@ -50,7 +50,7 @@ window.ET_CASES = [
       haut: 'Haut blass, kaltschweißig. Rekapillarisierung 2 s.',
       puls: 'Puls radial tastbar, regelmäßig, etwas langsam: {hf}/min.',
       monitor: 'Monitor-EKG: Sinusrhythmus, Frequenz grenzwertig niedrig. In Ableitung II wirkt die ST-Strecke angehoben.',
-      ekg12: 'Das 12-Kanal-EKG ist geschrieben. Befunde es selbst (siehe Bild). BPR ACS: bei Hebungen in II, III, aVF zusätzlich V2R–V4R ableiten und das EKG telemetrisch an die PCI-Klinik übertragen.',
+      ekg12: 'Das 12-Kanal-EKG ist geschrieben. Befunde es selbst (siehe Bild). BPR ACS: je nach Lokalisation zusätzliche Ableitungen schreiben (V2R–V4R oder V7–V9) und das EKG telemetrisch an die PCI-Klinik übertragen.',
       opqrst: 'O: Beginn vor 35 min beim Rasenmähen, plötzlich. P: Ruhe bessert nicht. Q: drückend, „wie ein Elefant auf der Brust“. R: Ausstrahlung in den Unterkiefer und Oberbauch. S: NRS 8. T: konstant seit Beginn.',
       sampler: 'S: Brustdruck, Übelkeit. A: keine bekannt. M: Ramipril, Atorvastatin. Vor zwei Stunden hat er Sildenafil genommen („für später, meine Frau weiß nichts davon“). P: Bluthochdruck, Hypercholesterinämie. L: Frühstück um 8 Uhr. E: körperliche Anstrengung. R: Raucher, 30 Packungsjahre.',
       nrs: 'Schmerz NRS {nrs} von 10.',

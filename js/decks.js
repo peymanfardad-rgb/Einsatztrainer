@@ -21,8 +21,9 @@ window.ET = window.ET || {};
     // Kartenstand eines Eintrags: gelernt (FSRS-Zustand Review) von allen Karten
     const learnedOf = (it) => { const ids = cfg.questions(it).map(q => q.id); return [ids.filter(id => ET.SRS.stateOf(id) === ET.SRS.F.State.Review).length, ids.length]; };
     const pickId = 'pick-' + cfg.key;
-    const pickerHTML = (sel = '') => `<label class="picker"><span>${esc(cfg.pickLabel)}:</span><select id="${pickId}"><option value="">– auswählen –</option>${learnable.map(it => `<option value="${it.id}" ${it.id === sel ? 'selected' : ''}>${esc(it.name)}</option>`).join('')}</select><button class="btn" id="${pickId}-go" type="button">Lernen</button></label>`;
-    const bindPicker = () => { const go = () => { const v = $('#' + pickId).value; if (v) location.hash = '#' + cfg.base + '/karten/' + v; }; $('#' + pickId + '-go').onclick = go; $('#' + pickId).onchange = go; };
+    // Kritik 10, F27: Auswahl wirkt sofort (kein „Lernen“-Knopf); beim Üben eines Eintrags heißt sie „Wechseln zu“ und wiederholt den Titel nicht
+    const pickerHTML = (cur = '') => `<label class="picker"><span>${cur ? 'Wechseln zu' : esc(cfg.pickLabel)}:</span><select id="${pickId}"><option value="">– auswählen –</option>${learnable.filter(it => it.id !== cur).map(it => `<option value="${it.id}">${esc(it.name)}</option>`).join('')}</select></label>`;
+    const bindPicker = () => { $('#' + pickId).onchange = () => { const v = $('#' + pickId).value; if (v) location.hash = '#' + cfg.base + '/karten/' + v; }; };
     let curCard = null;
     // q.custom.make() → { html, check() → { ok, html, front, back } }: Eingabe-Frage (z.B. Dosis eintippen) statt Karteikarte
     const cardHTML = (it, q) => {
@@ -32,8 +33,8 @@ window.ET = window.ET || {};
         <div id="ansx" hidden><div id="dqres"></div><details><summary>Alle Infos</summary>${cfg.details(it)}</details>
         <div class="row center"><button class="btn primary" id="nextd">Weiter</button></div></div></section>`;
       return `<section class="flash" id="card"><p class="eyebrow">${esc(q.top)}</p>${q.pre || ''}<h2 class="${q.main.length > 40 ? 'long' : ''}">${esc(q.main)}</h2>
-      <button class="btn primary big" id="rev">Antwort zeigen</button><div id="ansx" hidden><div class="answer">${q.a}</div><details><summary>Alle Infos</summary>${cfg.details(it)}</details>
-      <div class="row center"><button class="btn bad" id="no">Nicht gewusst</button><button class="btn good" id="yes">Gewusst</button></div></div></section>`;
+      <button class="btn primary big" id="rev">Antwort zeigen</button><div id="ansx" hidden><div class="answer" tabindex="-1">${q.a}</div><details><summary>Alle Infos</summary>${cfg.details(it)}</details>
+      <div class="row center fcact"><button class="btn bad" id="no">Nicht gewusst</button><button class="btn good" id="yes">Gewusst</button></div></div></section>`;
     };
     const bindCard = (rate) => {
       const c = curCard;
@@ -47,7 +48,7 @@ window.ET = window.ET || {};
         };
         return;
       }
-      $('#rev').onclick = () => { $('#rev').hidden = true; $('#ansx').hidden = false; $('#yes').focus(); }; $('#yes').onclick = () => rate(true); $('#no').onclick = () => rate(false);
+      $('#rev').onclick = () => { $('#rev').hidden = true; $('#ansx').hidden = false; $('#card .answer').focus({ preventScroll: true }); }; $('#yes').onclick = () => rate(true); $('#no').onclick = () => rate(false);
     };
     const home = cfg.home || '#' + cfg.base;
     const back = `<a class="btn ghost sm" href="${home}">← ${esc(cfg.title)}</a>`;

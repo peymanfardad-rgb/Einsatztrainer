@@ -90,7 +90,7 @@ window.ET = window.ET || {};
             <div id="ansx" hidden><div id="dqres"></div>${c.details ? `<details><summary>Alle Infos</summary>${c.details()}</details>` : ''}<div id="rrow"></div></div></section>`
           : `<section class="flash" id="card"><p class="eyebrow">${esc(c.eyebrow)}</p>${c.front}
             <button class="btn primary big" id="rev">Antwort zeigen</button>
-            <div id="ansx" hidden><div class="answer">${c.back}</div>${c.details ? `<details><summary>Alle Infos</summary>${c.details()}</details>` : ''}${c.src ? `<p class="note">Quelle: ${esc(c.src)}</p>` : ''}${rateRow(id)}</div></section>`);
+            <div id="ansx" hidden><div class="answer" tabindex="-1">${c.back}</div>${c.details ? `<details><summary>Alle Infos</summary>${c.details()}</details>` : ''}${c.src ? `<p class="note">Quelle: ${esc(c.src)}</p>` : ''}${rateRow(id)}</div></section>`);
       bindZoom(app());
       const bindRates = () => $$('#card [data-r]').forEach(b => b.onclick = () => rate(+b.dataset.r));
       if (sc && sc.bind) sc.bind($('#card'));
@@ -105,7 +105,7 @@ window.ET = window.ET || {};
           bindRates(); const first = $('#rrow [data-r]'); if (first) first.focus();
         };
       } else {
-        $('#rev').onclick = () => { $('#rev').hidden = true; $('#ansx').hidden = false; const g = $('#card .r-good'); if (g) g.focus({ preventScroll: true }); };
+        $('#rev').onclick = () => { $('#rev').hidden = true; $('#ansx').hidden = false; $('#card .answer').focus({ preventScroll: true }); };   // Kritik 10, F26: kein Bewertungsknopf vorgewählt
         bindRates();
       }
       // Tastatur: Leertaste = Antwort zeigen, 1–4 = bewerten

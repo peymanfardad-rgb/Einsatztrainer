@@ -61,7 +61,7 @@ window.ET_ANLEITUNG = {
         '**XP und Level:** Für Fälle, Quiz und Karten gibt es XP. Level, Abzeichen und deine Lernserie (Flamme = Tage in Folge – nur Tage, an denen du wirklich gelernt hast) siehst du im Profil.'
       ],
       p: [
-        '**Meine Begriffe:** Auf einer Wissen-Seite ein Wort markieren → „Notiz“ → eigene Erklärung schreiben. Das Wort ist danach überall markiert; antippen zeigt deine Notiz.',
+        '**Meine Begriffe:** Auf einer Wissen-Seite „+ Begriff notieren“ tippen (oder ein Wort markieren → „Notiz“) → eigene Erklärung schreiben. Das Wort ist danach überall markiert; antippen zeigt deine Notiz.',
         '**Meine Notiz:** Im Medikament (Tab Einsatz) direkt unter der Dosis kannst du eigene Hinweise speichern – z. B. wo es auf deiner Wache liegt. Die Suche findet sie wieder.'
       ],
       links: [['#/faelle', '🚑 Zu den Fällen'], ['#/luecken', '🧩 Wissenslücke'], ['#/karten/lernen', '🃏 Karteikarten lernen']]

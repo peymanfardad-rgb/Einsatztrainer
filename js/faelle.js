@@ -529,7 +529,7 @@ window.ET = window.ET || {};
       $$('.scb', d).forEach(b => { const on = b.dataset.i != null ? sel[b.dataset.k] === +b.dataset.i : !!sel[b.dataset.k]; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
       const res = def.result(sumOf(def, items, sel), sel, { ...def, items });
       $('#scbig').textContent = res.big; $('#sctxt').textContent = res.txt;
-      $('#scres').classList.toggle('bad', !!res.bad); $('#scres').classList.toggle('good', !res.bad && res.big !== '–');
+      $('#scres').classList.toggle('bad', !!res.bad); $('#scres').classList.toggle('good', !res.bad && !res.part && res.big !== '–');
     };
     $$('.scb', d).forEach(b => b.onclick = () => { auto = false; if (b.dataset.i != null) sel[b.dataset.k] = sel[b.dataset.k] === +b.dataset.i ? null : +b.dataset.i; else sel[b.dataset.k] = !sel[b.dataset.k]; draw(); });
     if ($('#scval')) { $('#scval').oninput = () => { auto = false; draw(); }; $('#scval').onkeydown = (e) => { if (e.key === 'Enter') { e.preventDefault(); $('#scok').click(); } }; }
@@ -963,7 +963,8 @@ window.ET = window.ET || {};
         : tile('af', 'AF', m.af ? Math.round(m.af.v) : '--', '/min', m.af && out('af', m.af.v))) +
       `<div class="num misc"><span class="nl">BZ</span><span class="nv s">${m.bz ? Math.round(m.bz.v) : '--'}</span><span class="nl">GCS</span><span class="nv s">${m.gcsN ? Math.round(m.gcsN.v) : '--'}</span><span class="nl">Temp</span><span class="nv s">${m.temp ? m.temp.v.toFixed(1).replace('.', ',') : '--'}</span></div>`;
     const al = $$('#nums .num.alarm').map(x => `${x.querySelector('.nl').textContent} ${x.querySelector('.nv').textContent}`), alNew = al.filter(x => !(r.alSaid || []).some(y => y.split(' ')[0] === x.split(' ')[0]));   // Kritik 6, F27
-    if (alNew.length && $('#malarm')) $('#malarm').textContent = 'Monitor-Alarm: ' + alNew.join(', ');
+    // Kritik 10, F37: Ansage = angezeigter Wert; danach leeren, damit kein veralteter Wert neben der aktualisierten Kachel stehen bleibt
+    const ma = $('#malarm'); if (alNew.length && ma) { ma.textContent = 'Monitor-Alarm: ' + alNew.join(', '); clearTimeout(ma._t); ma._t = setTimeout(() => { ma.textContent = ''; }, 5000); }
     r.alSaid = al;
     const mv = $('#minivit');
     if (mv) mv.innerHTML = `<span class="hf">HF <b>${hfVis ? Math.round(r.v.hf) : '--'}</b></span><span class="sp">SpO₂ <b>${sp ? Math.round(r.v.spo2) : '--'}</b></span><span class="rr">NIBP <b>${m.rr ? `${m.rr.s}/${m.rr.d}` : '--/--'}</b></span>`
@@ -1034,9 +1035,10 @@ window.ET = window.ET || {};
   function openHandover() {
     const c = CASE, d = $('#handover');
     d.innerHTML = `<form method="dialog" class="ho">
-      <div class="hohead"><h2>Übergabe & Transport</h2><button type="button" class="btn ghost sm hoab" id="hoAbort">Abbrechen ohne Wertung</button></div>
+      <header class="hohead"><h2>Übergabe & Transport</h2><button class="dx" value="cancel" aria-label="Schließen und weiter versorgen">×</button></header>
       <fieldset><legend>Verdachtsdiagnose</legend>${dxOrder().map(i => `<label class="opt"><input type="radio" name="dx" value="${i}" ${RUN.dx === i ? 'checked' : ''}><span>${esc(c.dx.opts[i])}</span></label>`).join('')}</fieldset>
       <fieldset class="tgset"><legend>Transportziel</legend>${tgGroups()}</fieldset>
+      <p class="hoab"><button type="button" class="btn ghost sm" id="hoAbort">Abbrechen ohne Wertung</button></p>
       <div class="hofoot"><p class="hoerr" id="hoErr" role="alert" hidden></p><div class="row end"><button class="btn ghost" value="cancel">Weiter versorgen</button><button class="btn primary" value="ok" id="hoOk">Fall beenden & auswerten</button></div></div>
     </form>`;
     d.showModal();

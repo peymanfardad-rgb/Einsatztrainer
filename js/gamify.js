@@ -81,7 +81,7 @@ window.ET = window.ET || {};
     ['meister20', '👑', 'Großmeister', '20 Fälle mit Bestwert ≥ 85 %', () => vals(P.best).filter(b => b >= 85).length >= 20],
     ['fehlerfrei', '✨', 'Fehlerfrei', 'Einen Fall ohne Fehler mit ≥ 85 % abgeschlossen', () => (P.runs || []).some(r => !r.err && r.pct >= 85)],
     ['rea1', '💓', 'Erste Reanimation', 'Einen Megacode durchgespielt', () => (P.cprRuns || []).length >= 1],
-    ['reaAlle', '❤️‍🔥', 'Rea-Profi', 'Alle Megacode-Szenarien mit ≥ 85 %', () => (ET.CPR_SCEN || []).length > 0 && ET.CPR_SCEN.every(s => (P.cpr || {})[s.id] >= 85)],
+    ['reaAlle', '❤', 'Rea-Profi', 'Alle Megacode-Szenarien mit ≥ 85 %', () => (ET.CPR_SCEN || []).length > 0 && ET.CPR_SCEN.every(s => (P.cpr || {})[s.id] >= 85)],
     ['ekg', '📈', 'Rhythmus-Kenner', 'In einem EKG-Modus 8 von 10 richtig', () => vals(P.ekg).some(v => v >= 8)],
     ['quiz100', '🎓', 'Wissensdurst', '100 Quizfragen richtig beantwortet', () => quizRight() >= 100],
     ['quiz500', '🧠', 'Wandelndes Lehrbuch', '500 Quizfragen richtig beantwortet', () => quizRight() >= 500],
@@ -112,8 +112,8 @@ window.ET = window.ET || {};
     const xp = totalXP(), lv = levelOf(xp);
     const first = P.lvlSeen == null; // erster Start: vorhandenen Stand still übernehmen
     let changed = false;
-    if (fresh.length) { fresh.forEach(b => { P.badges[b[0]] = Date.now(); }); changed = true; if (!first) say(`<b>🏅 Abzeichen freigeschaltet</b><span>${fresh.map(b => `${b[1]} ${esc(b[2])}`).join(' · ')}</span>`, `Abzeichen: ${fresh.map(b => b[2]).join(', ')}`); }
-    if (P.lvlSeen !== lv.n) { if (!first && lv.n > P.lvlSeen) say(`<b>⭐ Level ${lv.n} erreicht</b><span>${esc(lv.name)} – ${xp} XP</span>`, `Level ${lv.n} erreicht: ${lv.name}`); P.lvlSeen = lv.n; changed = true; }
+    if (fresh.length) { fresh.forEach(b => { P.badges[b[0]] = Date.now(); }); changed = true; if (!first) say(`<b>Abzeichen freigeschaltet</b><span>${fresh.map(b => esc(b[2])).join(' · ')}</span>`, `Abzeichen: ${fresh.map(b => b[2]).join(', ')}`); }
+    if (P.lvlSeen !== lv.n) { if (!first && lv.n > P.lvlSeen) say(`<b>Level ${lv.n} erreicht</b><span>${esc(lv.name)} – ${xp} XP</span>`, `Level ${lv.n} erreicht: ${lv.name}`); P.lvlSeen = lv.n; changed = true; }
     if (changed) save(false);   // Abzeichen/Level merken ist kein Lernen – zählt nicht für die Serie (Impeccable Kritik 3, F20)
     const chip = document.getElementById('gchip');
     if (chip) {
@@ -135,7 +135,7 @@ window.ET = window.ET || {};
         <div class="gtxt"><span class="eyebrow">Level ${lv.n}</span><b>${esc(lv.name)}</b><div class="meter sm gbar"><i style="width:${lv.pct}%"></i></div>
         <span class="note">${xp} XP${lv.kept ? ' · Level gesichert (Umstellung der Karteikarten)' : ''}${lv.next ? ` · noch ${Math.max(0, lv.next - xp)} XP bis Level ${lv.n + 1}` : ' · höchstes Level'}</span></div></div>
       <div class="gside"><div class="gstreak ${s.today ? 'on' : ''}"><b><span class="ii">${ET.ico('🔥')}</span> ${s.n}</b><span>${s.n === 1 ? 'Tag' : 'Tage'} in Folge${s.today ? '' : s.n ? ' – heute noch lernen!' : ''}</span></div>
-        ${last.length ? `<a class="gbadges" href="#/profil/erfolge">${last.map(b => `<span title="${esc(b[2])}">${b[1]}</span>`).join('')}<span class="go">${got.length}/${BADGES.length} Abzeichen ansehen</span></a>` : ''}</div>
+        ${last.length ? `<a class="gbadges" href="#/profil/erfolge">${last.map(b => `<span class="gbi" title="${esc(b[2])}">${ET.ico(b[1])}</span>`).join('')}<span class="go">${got.length}/${BADGES.length} Abzeichen ansehen</span></a>` : ''}</div>
     </section>`;
   }
 
@@ -145,8 +145,8 @@ window.ET = window.ET || {};
     const days = []; for (let i = 13; i >= 0; i--) { const d = new Date(); d.setDate(d.getDate() - i); days.push([d, !!(P.days || {})[dayKey(d)]]); }
     return `<section class="gsec"><h3>Lernserie – letzte 14 Tage</h3><div class="gdays">${days.map(([d, on]) => `<span class="${on ? 'on' : ''}" title="${d.toLocaleDateString('de-DE')}">${['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa'][d.getDay()]}</span>`).join('')}</div>
         <p class="note">Aktuell ${s.n} ${s.n === 1 ? 'Tag' : 'Tage'} in Folge · längste Serie ${bestStreak()} Tage. Ein Tag zählt, sobald du etwas lernst (Fall, Quiz, Karte …).</p></section>
-      <section class="gsec"><h3>Abzeichen</h3><div class="gbgrid">${BADGES.map(b => { const t = (P.badges || {})[b[0]]; return `<div class="gb ${t ? 'on' : ''}"><span class="gbi">${b[1]}</span><b>${esc(b[2])}</b><span>${esc(b[3])}</span>${t ? `<small>seit ${new Date(t).toLocaleDateString('de-DE')}</small>` : '<small>noch offen</small>'}</div>`; }).join('')}</div></section>
-      <section class="gsec"><h3>So kommen deine ${xp} XP zustande</h3><ul class="checks">${parts.map(p => `<li class="${p[2] ? 'ok' : 'none'}"><span class="ic">${p[0]}</span><span>${esc(p[1])}<span class="why">${esc(p[3])}</span></span><span class="pts">${p[2]} XP</span></li>`).join('')}</ul>
+      <section class="gsec"><h3>Abzeichen</h3><div class="gbgrid">${BADGES.map(b => { const t = (P.badges || {})[b[0]]; return `<div class="gb ${t ? 'on' : ''}"><span class="gbi" aria-hidden="true">${ET.ico(b[1])}</span><b>${esc(b[2])}</b><span>${esc(b[3])}</span>${t ? `<small>seit ${new Date(t).toLocaleDateString('de-DE')}</small>` : '<small>noch offen</small>'}</div>`; }).join('')}</div></section>
+      <section class="gsec"><h3>So kommen deine ${xp} XP zustande</h3><ul class="checks">${parts.map(p => `<li class="${p[2] ? 'ok' : 'none'}"><span class="ic gxi" aria-hidden="true">${ET.ico(p[0])}</span><span>${esc(p[1])}<span class="why">${esc(p[3])}</span></span><span class="pts">${p[2]} XP</span></li>`).join('')}</ul>
         <p class="note">Level: ${LEVELS.map((l, i) => `${i + 1} ${l[1]} (${l[0]})`).join(' · ')}</p></section>`;
   }
   route(/^\/erfolge$/, () => { location.replace('#/profil/erfolge'); });   // alte Seite (bis Version 1.86)

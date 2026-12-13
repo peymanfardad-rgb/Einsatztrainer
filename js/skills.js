@@ -69,7 +69,9 @@ window.ET = window.ET || {};
       <div class="row">${learned(s.id)
         ? `<a class="btn primary" href="#/skills/${s.id}/pruefung">Prüfungsmodus starten</a><a class="btn" href="#/skills/${s.id}/ueben">Üben im Lernmodus</a>`
         : `<a class="btn primary" href="#/skills/${s.id}/ueben">Üben im Lernmodus</a><a class="btn" href="#/skills/${s.id}/pruefung">Prüfungsmodus starten</a>`}${s.inv ? `<a class="btn ghost sm" href="#/invasiv/${s.inv}">SAA-Seite</a>` : ''}</div>
-      <section class="panel"><h2 class="sh">Ablauf</h2><ol class="skflow">${li}</ol><p class="note">⚠ = kritischer Schritt: übersprungen oder zu spät → Abbruch im Prüfungsmodus.</p></section>
+      ${learned(s.id)   // Kritik 10, F33: geübter Skill → Prüfung ist der Hauptknopf, der Ablauf steht nicht offen direkt darunter
+        ? `<details class="panel dmore skab"><summary><h2 class="sh">Ablauf ansehen <small>${s.steps.length} Schritte</small></h2></summary><ol class="skflow">${li}</ol><p class="note">⚠ = kritischer Schritt: übersprungen oder zu spät → Abbruch im Prüfungsmodus.</p></details>`
+        : `<section class="panel"><h2 class="sh">Ablauf</h2><ol class="skflow">${li}</ol><p class="note">⚠ = kritischer Schritt: übersprungen oder zu spät → Abbruch im Prüfungsmodus.</p></section>`}
       <section class="panel"><h2 class="sh">Fallen (führen zum Abbruch)</h2><ul class="checks">${s.traps.map(x => `<li class="no"><span class="ic">✗</span><span>${esc(x.t)}<span class="why">${esc(x.why)}</span></span><span class="pts"></span></li>`).join('')}</ul></section>
       ${s.kids ? `<section class="panel"><h2 class="sh">Beim Kind</h2><p>${esc(s.kids)}</p></section>` : ''}
       <p class="note">Quellen: ${esc(s.src.join(' · '))}</p>`;

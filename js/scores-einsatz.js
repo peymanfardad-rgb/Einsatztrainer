@@ -58,7 +58,7 @@ window.ET = window.ET || {};
       $$('.scb', el).forEach(b => { const on = b.dataset.i != null ? sel[b.dataset.k] === +b.dataset.i : !!sel[b.dataset.k]; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
       const res = d.result(sum, sel, { ...d, items: items() });
       el.querySelector('[data-big]').textContent = res.big; el.querySelector('[data-txt]').textContent = res.txt;
-      const box = el.querySelector('[data-res]'); box.classList.toggle('bad', !!res.bad); box.classList.toggle('good', !res.bad && res.big !== '–');
+      const box = el.querySelector('[data-res]'); box.classList.toggle('bad', !!res.bad); box.classList.toggle('good', !res.bad && !res.part && res.big !== '–');   // Kritik 10, F35: Zwischenstand neutral
     };
     $$('.scb', el).forEach(b => b.onclick = () => { if (b.dataset.i != null) sel[b.dataset.k] = sel[b.dataset.k] === +b.dataset.i ? null : +b.dataset.i; else sel[b.dataset.k] = !sel[b.dataset.k]; draw(); });
     $$('[data-v]', el).forEach(i => { i.oninput = draw; });

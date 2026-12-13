@@ -82,7 +82,7 @@ body.playing .site{display:none}
 .btn.good{background:var(--good);border-color:var(--good);color:#fff}
 .btn.bad{background:var(--bad-soft);border-color:transparent;color:var(--bad)}
 .btn.big{min-height:52px;padding:0 22px;font-size:1.05rem}
-.btn.sm{min-height:38px;padding:0 12px;font-size:.92rem}
+.btn.sm{min-height:38px;padding:5px 12px;font-size:.92rem;line-height:1.3}   /* Kritik 10, F40: Luft, wenn die Beschriftung umbricht */
 .linkbtn{background:none;border:0;color:var(--accent);font:inherit;font-weight:700;text-decoration:underline;cursor:pointer;padding:0}
 :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 
@@ -511,10 +511,17 @@ details.ind .drug{background:var(--surface)}
 .gdays{display:grid;grid-template-columns:repeat(14,1fr);gap:4px}
 .gdays span{display:grid;place-items:center;aspect-ratio:1;border-radius:8px;background:var(--surface-2);color:var(--muted);font-size:.7rem;font-weight:700}
 .gdays span.on{background:var(--warn);color:var(--surface)}
-.gbgrid{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
-.gb{display:flex;flex-direction:column;gap:2px;padding:10px;border-radius:12px;border:1px solid var(--line);background:var(--surface-2);opacity:.55;filter:grayscale(1)}
-.gb.on{opacity:1;filter:none;background:var(--surface);border-color:var(--warn)}
-.gb .gbi{font-size:1.6rem}
+/* Kritik 10, F41: Abzeichen als flaches Raster (keine Karte in der Karte), Linien-Icon im Kreis; freigeschaltet = Einsatzblau */
+.gbgrid{display:grid;gap:14px 16px;grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}
+.gb{display:grid;grid-template-columns:40px 1fr;column-gap:10px;row-gap:1px;align-content:start;color:var(--muted)}
+.gb>*{grid-column:2}
+.gb .gbi{grid-column:1;grid-row:1 / span 3;width:40px;height:40px;border-radius:50%;background:var(--surface-2);display:grid;place-items:center;color:var(--muted)}
+.gb.on .gbi{background:var(--accent-soft);color:var(--accent)}
+.gb:not(.on) b{color:var(--muted)}
+.gbadges .gbi{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--accent-soft);color:var(--accent)}
+.gbadges .gbi .ico{width:20px;height:20px}
+.checks .ic.gxi{display:grid;place-items:center;color:var(--muted)} .checks li.ok .ic.gxi{color:var(--accent)}
+.checks .ic.gxi .ico{width:20px;height:20px}
 .gb b{font-size:.92rem}
 .gb span{font-size:.8rem;color:var(--muted)}
 .gb small{font-size:.72rem;color:var(--muted)}
@@ -581,6 +588,11 @@ h3{font-size:1.1rem;font-weight:600}
 .playbar{top:61px}
 .patbar{top:calc(61px + env(safe-area-inset-top))}
 @media (min-width:900px){.col-r{top:175px}}
+/* Kritik 10, F32: Ersteindruck auf dem Desktop nicht in die schmale rechte Spalte mit eigenem Scrollbereich – eine Spalte, Lage oben, Entscheidung darunter */
+@media (min-width:900px){
+  .play.flmode{grid-template-columns:minmax(0,1fr);max-width:760px}
+  .play.flmode .col-r{position:static;max-height:none;overflow:visible;padding-bottom:0}
+}
 /* Beschriftungen in Satzschreibung statt Versalien */
 .eyebrow{text-transform:none;letter-spacing:0;font-size:.9rem;font-weight:700}
 .tileh{text-transform:none;letter-spacing:0;font-size:1.15rem;color:var(--ink);font-weight:700;margin:22px 0 8px}
@@ -643,6 +655,14 @@ details.lsec[open]>summary::after{transform:rotate(180deg)}
 .lsb{padding:0 12px 12px}
 .folder>.lsb{padding:12px 0 2px}
 .lsfold{margin-top:12px}
+.asec p,.asec li,.gsec .note,.gsec .why{max-width:65ch}   /* Kritik 10, F40: Lesezeilen ≤ 65 Zeichen */
+.pagehead .ubadd{margin-top:6px;color:var(--muted)}   /* Kritik 10, F36 */
+/* Kritik 10, F34: beim ersten Start Seitengerüst statt nacktem „Lädt …“ */
+.boot{display:grid;gap:12px;padding-top:18px}
+.bk{background:var(--surface-2);border-radius:10px;animation:bkp 1.4s ease-in-out infinite}
+.bk-h{height:34px;width:min(260px,70%)}.bk-p{height:16px;width:min(520px,90%);margin-bottom:10px}.bk-c{height:72px;border:1px solid var(--line);background:var(--surface)}
+@keyframes bkp{50%{opacity:.55}}
+@media (prefers-reduced-motion: reduce){.bk{animation:none}}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 details.lsec>summary::after{justify-self:end}
 .lsec .lsb .checks li{background:var(--surface)}
@@ -652,8 +672,8 @@ details.lsec>summary::after{justify-self:end}
 .dose .dhead{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
 .dose .dhead h2{margin:0;font-size:1.45rem;line-height:1.15}
 .dose .dsch1{margin:2px 0 0;font-weight:600;color:var(--accent);font-size:.95rem}
-.dose .dx{flex:none;width:44px;height:44px;margin:-8px -8px 0 0;border:0;border-radius:8px;background:transparent;color:var(--muted);font-size:1.7rem;line-height:1;cursor:pointer}
-.dose .dx:hover,.dose .dx:focus-visible{background:var(--surface-2);color:var(--ink)}
+.ho .dx{flex:none;width:44px;height:44px;margin:-8px -8px 0 0;border:0;border-radius:8px;background:transparent;color:var(--muted);font-size:1.7rem;line-height:1;cursor:pointer}
+.ho .dx:hover,.ho .dx:focus-visible{background:var(--surface-2);color:var(--ink)}
 .dose .dpat{margin:-4px 0 0;padding:0;background:none;color:var(--muted);font-size:.9rem}
 .dose .dpat span{opacity:.85}
 .dose .dpick{border:0;padding:0;margin:0}
@@ -695,7 +715,7 @@ details.lsec>summary::after{justify-self:end}
 .dose,.dose>*{min-width:0;max-width:100%}
 .dose .dinp .pin{min-width:0;width:100%}
 .dose .dinp .pin input{min-width:0;width:100%}
-.dose .dx{margin:-8px -4px 0 0}
+.ho .dx{margin:-8px -4px 0 0}
 .dose .dact{grid-template-columns:1fr 1fr}
 .dose .dact .btn{white-space:nowrap;padding:0 10px;font-size:.95rem}
 .dose .dcombo .combos{padding-left:0}
@@ -780,6 +800,19 @@ details.tffold[open]>summary::after{transform:rotate(180deg)}
 .rbtn.r-good{background:var(--accent);color:var(--accent-ink)}
 .rbtn.r-easy{background:var(--good-soft);color:var(--good)}
 .rbtn:hover{filter:brightness(.96)}
+/* Kritik 10, F26: vier gleichwertige Bewertungen (nur die Beschriftung trägt die Farbe), keine ist vorgewählt */
+.rbtn.r-again,.rbtn.r-hard,.rbtn.r-good,.rbtn.r-easy{background:var(--surface);border-color:var(--line);color:var(--ink)}
+.rbtn.r-again b{color:var(--bad)} .rbtn.r-hard b{color:var(--warn)} .rbtn.r-good b{color:var(--accent)} .rbtn.r-easy b{color:var(--good)}
+.rbtn:hover{filter:none;background:var(--surface-2)}
+/* Karteikarte: Frage linksbündig, lange Fragen in Lesegewicht; „Antwort zeigen“ und Bewertung bleiben unten am Daumen */
+.flash{text-align:left}
+.flash h2{font-size:1.5rem;line-height:1.25}
+.flash h2.long{font-family:var(--f);font-size:1.15rem;line-height:1.45;font-weight:500}
+.flash>#rev{display:block;width:100%;margin-top:20px}
+.flash>#rev,.flash .rate,.flash .fcact{position:sticky;bottom:calc(80px + env(safe-area-inset-bottom));z-index:2}
+.flash .rate,.flash .fcact{background:var(--surface);padding:8px 0;margin-bottom:0}
+.flash .answer:focus{outline:none}
+@media (min-width:760px){.flash>#rev,.flash .rate,.flash .fcact{bottom:12px}}
 .rbtn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .srsum .srstats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}
 .srsum .srstats div{display:flex;flex-direction:column;align-items:center;padding:8px 4px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
@@ -838,7 +871,7 @@ details.ekgp{border:1px solid var(--line);border-radius:10px;padding:8px 10px;ba
 details.ekgp>summary{cursor:pointer;font-weight:600}
 details.ekgp[open]>summary{margin-bottom:8px}
 /* Ersteindruck (First Look) vor der ersten Maßnahme (1.77) */
-.flpanel{margin:0}
+.flpanel{margin:0;grid-column:1 / -1}   /* Kritik 10, F32: Ersteindruck über die ganze Breite */
 .flpanel p{margin:4px 0 10px}
 .flopts{display:grid;gap:8px}
 .flopt{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:2px;white-space:normal;padding:10px 12px}
@@ -969,6 +1002,7 @@ mark.ub:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
 /* Überschriften-Ebenen 1.99.1 (Impeccable F20): Abschnitte als h2, gleiche Optik wie h3 */
 h2.sh{font-size:1.1rem;font-weight:600}
 /* Sprungziel unter der festen Kopfzeile (Impeccable F3) */
+.panel.quiz{scroll-margin-top:calc(68px + env(safe-area-inset-top))}
 .panel.drug{scroll-margin-top:calc(140px + env(safe-area-inset-top))}
 
 /* Medikamente nachschlagen 1.99.2 (Impeccable F4, F6): Suche zuerst, Patient als eine Zeile */
@@ -1185,8 +1219,8 @@ table.stbl.stack{display:table}
 .hofoot .row{margin:0}
 .hoerr{margin:0;padding:8px 10px;border-radius:8px;background:var(--warn-soft);color:var(--warn);font-weight:600;font-size:.9rem}
 .hoerr[hidden]{display:none}
-.hohead{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 12px}.hohead h2{margin:0}
-.hoab{color:var(--muted);margin:0 -12px}   /* Kritik 10, F11: Abbrechen ohne Wertung – leise, neben dem Titel */
+.hohead{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}.hohead h2{margin:0}
+.hoab{margin:0}.hoab .btn{color:var(--muted);margin-left:-12px}   /* Kritik 10, F11/F24: × schließt wie in den anderen Fenstern; Abbrechen ohne Wertung leise unter den Zielen */
 /* F2: Schaden zuerst */
 .dharm{margin:4px 0 6px;font-weight:700;font-size:.9rem;color:var(--muted)}
 .dfirst .checks+.dharm{margin-top:12px}
@@ -1398,6 +1432,8 @@ details.tf>summary:has(.tfnew){flex-wrap:nowrap}details.tf>summary:has(.tfnew)>b
 .result .panel h2 small{color:var(--muted);font-weight:500;font-size:.8rem}
 .result details>summary h2{margin:0}
 details.panel.dmore>summary h2 small{font-weight:600;color:var(--muted)}
+details.panel.dmore>summary h2{margin:0}
+details.panel.skab[open]>summary{margin-bottom:10px}
 .result h3{font-size:.95rem;font-weight:700}
 .bprcase h3{margin:12px 0 6px;font-size:.9rem;font-weight:700}
 .num.alarm .nl,.num.alarm .nu{color:#fff}   /* F21: kleine Beschriftung im roten Alarmfeld lesbar (Wert bleibt in Monitorfarbe) */
@@ -1425,6 +1461,16 @@ body:has(#skfb:not([hidden])) .skrun{padding-bottom:160px}
 .gapl .gapdel{min-height:44px;flex:none;color:var(--muted)}
 .gtoast.undo{flex-direction:row;align-items:center;gap:12px;padding:6px 8px 6px 16px}
 .gtoast.undo .btn{min-height:44px}
+.gtoast.undo{width:max-content;max-width:calc(100vw - 32px);border-color:var(--line)} .gtoast.undo b{white-space:nowrap}   /* Kritik 10, F29: Rückgängig-Leiste einzeilig, neutral (kein Warn-Ocker) */
+/* Kritik 10, F28: Einstellung als eine Zeile unten neben „Alle löschen“ statt eigener Kasten */
+.gapset{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;margin:4px 0 12px}
+.gqsw{display:flex;align-items:center;gap:10px;min-height:44px;font-size:.95rem;cursor:pointer}
+.gqsw input{appearance:none;-webkit-appearance:none;flex:none;width:40px;height:24px;margin:0;border-radius:99px;background:var(--muted);position:relative;cursor:pointer;transition:background .15s}
+.gqsw input::after{content:'';position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:var(--surface);box-shadow:0 1px 2px rgba(0,0,0,.25);transition:transform .15s}
+.gqsw input:checked{background:var(--accent)}
+.gqsw input:checked::after{transform:translateX(16px)}
+.gqsw input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media (prefers-reduced-motion: reduce){.gqsw input,.gqsw input::after{transition:none}}
 
 /* 1.127.25 Übungsseiten (Impeccable Kritik 9, F5/F9/F11) */
 .strip.split svg + svg{border-top:1px solid var(--line)}

@@ -29,7 +29,7 @@
         opqrst: 'O: seit 50 min, in Ruhe. P: nicht lage- oder atemabhängig. Q: Druck im Oberbauch und hinter dem Brustbein. R: Ausstrahlung in den Unterkiefer. S: NRS 7. T: konstant.',
         sampler: 'S: Druck Oberbauch / Brust, Übelkeit, zweimal erbrochen. A: keine. M: Ramipril, Metformin, kein PDE-5-Hemmer. P: Hypertonie, Diabetes. L: Frühstück. E: beim Zeitunglesen. R: Raucher, Vater Herzinfarkt mit 60.',
         monitor: 'Monitor: Sinusrhythmus {hf}/min, ST-Strecke in Ableitung II angehoben.',
-        ekg12: '12-Kanal-EKG: ST-Hebungen in II, III und aVF (III > II), spiegelbildliche ST-Senkungen in I und aVL. Inferiorer STEMI. An die rechtsventrikulären Ableitungen denken!',
+        ekg12: '12-Kanal-EKG geschrieben. Befunde es selbst (siehe Bild). BPR ACS: je nach Lokalisation zusätzliche Ableitungen schreiben (V2R–V4R oder V7–V9).',
         ekg_rechts: 'Rechtspräkordiale Ableitungen: ST-Hebung in V3R und V4R (0,15 mV). Rechtsherzbeteiligung!',
         rr_beide: 'Rechts 112/70, links 110/70 mmHg, Pulse seitengleich. Kein Hinweis auf ein Aortensyndrom.',
         pads: 'Defi-Elektroden kleben. In der Frühphase des Infarkts droht Kammerflimmern.',

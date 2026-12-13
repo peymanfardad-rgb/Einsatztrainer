@@ -249,21 +249,24 @@ window.ET = window.ET || {};
     if (!pool.length) { location.hash = '#/themenfelder'; return; }
     let i = 0, right = 0; const wrongs = [];
     if (ET.drillKeys) ET.drillKeys('.mco', '#nq, #chk');   // Kritik 9, F20
-    const back = ET.navTab && ET.navTab() === 'training' ? '<a class="btn ghost sm" href="#/training">← Training</a>' : '<a class="btn ghost sm" href="#/themenfelder">← Themenfelder</a>';   // Kritik 9, F3
+    // Kritik 10, F23: Quiz zu einem Unterthema führt zurück zu dessen Lernseite (Name = deren Überschrift)
+    const back = SUBS[scope] ? `<a class="btn ghost sm" href="#/lernen/thema/${scope}">← ${esc(SUBS[scope].name)}</a>`
+      : ET.navTab && ET.navTab() === 'training' ? '<a class="btn ghost sm" href="#/training">← Training</a>' : '<a class="btn ghost sm" href="#/themenfelder">← Themenfelder</a>';   // Kritik 9, F3
     const show = () => {
       if (i >= pool.length) return end();
       const x = pool[i], sel = new Set();
-      app().innerHTML = `<div class="pagehead">${back}<h1>Quiz: ${esc(scopeName(scope))}</h1><p>Frage ${i + 1} von ${pool.length} · ${right} richtig</p></div>
+      app().innerHTML = `<div class="pagehead">${back}<h1>Quiz: ${esc(scopeName(scope))}</h1><p>Frage ${i + 1} von ${pool.length} · <span id="qright">${right} richtig</span></p></div>
         <div class="qprog"><i style="width:${i / pool.length * 100}%"></i></div>
         <section class="panel quiz"><p class="eyebrow">${esc(SUBS[x.sub].tf.n + ' · ' + SUBS[x.sub].name)}</p><h2 class="qq">${esc(x.q)}</h2><p class="note">Eine oder mehrere Antworten sind richtig.</p>
           <div class="mc">${x.o.map((o, j) => `<button type="button" class="mco" data-j="${j}" aria-pressed="false"><span class="box"></span><span>${esc(o)}</span></button>`).join('')}</div>
           <div class="row"><button class="btn primary" id="chk" disabled>Prüfen</button></div><div id="fb" role="status" aria-live="polite"></div>
           <p class="hint kbdh">Tastatur: <kbd>1</kbd>–<kbd>${x.o.length}</kbd> Antwort wählen · <kbd>Enter</kbd> Prüfen / Weiter</p></section>`;
+      const qp = $('.quiz'); if (i && qp.getBoundingClientRect().top < 70) qp.scrollIntoView({ block: 'start' });   // Kritik 10, F25: Thema der neuen Frage nicht unter dem Kopf
       $$('.mco').forEach(b => b.onclick = () => { if (b.disabled) return; const j = +b.dataset.j; sel.has(j) ? sel.delete(j) : sel.add(j); b.classList.toggle('on', sel.has(j)); b.setAttribute('aria-pressed', sel.has(j)); $('#chk').disabled = !sel.size; });
       $('#chk').onclick = () => {
         const ok = x.k.length === sel.size && x.k.every(j => sel.has(j));
         $$('.mco').forEach(b => { const j = +b.dataset.j, c = x.k.includes(j), s = sel.has(j); b.disabled = true; b.classList.add(c && s ? 'right' : c ? 'missed' : s ? 'wrong' : 'neutral'); });
-        record(x.id, ok); if (ok) right++; else { wrongs.push(x); gapAdd('q:' + x.id, { src: 'Quiz: ' + SUBS[x.sub].name, top: SUBS[x.sub].name, front: x.q, back: okList(x.o, x.k) + (x.e ? `<p>${esc(x.e)}</p>` : '') }); }
+        record(x.id, ok); if (ok) { right++; $('#qright').textContent = right + ' richtig'; } else { wrongs.push(x); gapAdd('q:' + x.id, { src: 'Quiz: ' + SUBS[x.sub].name, top: SUBS[x.sub].name, front: x.q, back: okList(x.o, x.k) + (x.e ? `<p>${esc(x.e)}</p>` : '') }); }
         $('#chk').hidden = true;
         $('#fb').innerHTML = `<div class="fb ${ok ? 'ok' : 'no'}"><h3>${ok ? 'Richtig!' : 'Leider nicht ganz.'}</h3>${ok ? '' : `<p><b>Richtig ist:</b></p>${okList(x.o, x.k)}`}${x.e ? `<p>${esc(x.e)}</p>` : ''}<p class="note">Quelle: ${esc(srcShow(x.src))}${ok ? '' : ' · in die Wissenslücke aufgenommen'}</p><button class="btn primary" id="nq">${i + 1 >= pool.length ? 'Auswertung' : 'Nächste Frage'}</button></div>`;
         $('#nq').onclick = () => { i++; show(); }; $('#nq').focus();
@@ -282,7 +285,7 @@ window.ET = window.ET || {};
   });
 
   // Karteikarten eines Themenfelds / Unterthemas: fällige + neue Karten aus dem gemeinsamen FSRS-Speicher (js/karten.js)
-  route(/^\/lernen\/karten\/([\w-]+)$/, (scope) => ET.study({ filter: (x) => !!x.sub && inScope(scope)(x), title: 'Karteikarten: ' + scopeName(scope), backHref: '#/themenfelder', backLabel: 'Themenfelder' }));
+  route(/^\/lernen\/karten\/([\w-]+)$/, (scope) => ET.study({ filter: (x) => !!x.sub && inScope(scope)(x), title: 'Karteikarten: ' + scopeName(scope), backHref: SUBS[scope] ? '#/lernen/thema/' + scope : '#/themenfelder', backLabel: SUBS[scope] ? SUBS[scope].name : 'Themenfelder' }));
 
   updateGapBadge();
 
