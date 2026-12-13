@@ -359,6 +359,7 @@ legend{font-weight:800;padding:0 4px}
 body.playing .exambar{bottom:calc(16px + env(safe-area-inset-bottom))}
 
 .badge[hidden]{display:none}
+.hrow .badge,.recs .badge{background:var(--surface-2);color:var(--ink);border:1px solid var(--line)}   /* Kritik 10, F12: Rot nur als Tab-Badge */
 /* Lernseiten (Lernen → Unterthema) */
 .llinks{flex-wrap:wrap;overflow:visible;margin-bottom:0}
 .llinks .chip{text-decoration:none;display:inline-flex;align-items:center}
@@ -1184,6 +1185,8 @@ table.stbl.stack{display:table}
 .hofoot .row{margin:0}
 .hoerr{margin:0;padding:8px 10px;border-radius:8px;background:var(--warn-soft);color:var(--warn);font-weight:600;font-size:.9rem}
 .hoerr[hidden]{display:none}
+.hohead{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 12px}.hohead h2{margin:0}
+.hoab{color:var(--muted);margin:0 -12px}   /* Kritik 10, F11: Abbrechen ohne Wertung – leise, neben dem Titel */
 /* F2: Schaden zuerst */
 .dharm{margin:4px 0 6px;font-weight:700;font-size:.9rem;color:var(--muted)}
 .dfirst .checks+.dharm{margin-top:12px}

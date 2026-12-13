@@ -102,13 +102,14 @@ window.ET = window.ET || {};
   // ---------- Übersicht: fällig heute · neu · gelernt ----------
   function summary(filter, now = Date.now()) {
     const m = match(filter), end = dayEnd(now), q = queue(filter, now);
-    let due = 0, learned = 0;
+    // Kritik 10, F10: „fällig“ = jetzt abfragbar (wie Badge und Lernen-Knopf); Lernkarten, die später heute dran sind, zählen extra
+    let later = 0, learned = 0;
     for (const id of Object.keys(P.srs)) {
       const s = P.srs[id], x = info(id); if (!x || !m(x)) continue;
       if (s.c.state === F.State.Review) learned++;
-      if (s.c.state !== F.State.New && s.c.due < end) due++;
+      else if (s.c.state !== F.State.New && s.c.due > now && s.c.due < end) later++;
     }
-    return { due, fresh: q.fresh.length, learned, total: [...REG.values()].filter(x => m(x) && (!x.noNew || P.srs[x.id])).length };
+    return { due: q.learn.length + q.review.length, later, fresh: q.fresh.length, learned, total: [...REG.values()].filter(x => m(x) && (!x.noNew || P.srs[x.id])).length };
   }
 
   // ---------- Intervalle anzeigen ----------

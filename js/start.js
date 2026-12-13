@@ -34,12 +34,10 @@ window.ET = window.ET || {};
     const t0 = DAY0();
     const runs = P.runs.filter(r => r.at >= t0).length, cpr = (P.cprRuns || []).filter(r => r.at >= t0).length;
     const ans = Object.values(P.lern || {}).filter(x => x.last >= t0).length;
-    // fällige Karten stehen unten in „Wiederholen“; frische Fehler aus der Wissenslücke bleiben als Empfehlung (max. 3 Karten)
-    const gd = gapDue().length;
-    const recs = [...(gd ? [{ i: '🧩', t: `${gd} Fehler aus der Wissenslücke`, d: 'Wiederholen, solange sie frisch sind.', h: '#/luecken/lernen' }] : []),
-      ...recommendations().filter(r => r.h !== '#/karten/lernen')].slice(0, first ? 1 : 3);
+    // fällige Karten und die Wissenslücke stehen unten in „Wiederholen“ (Kritik 10, F12: keine zweite Wissenslücke-Empfehlung mehr)
+    const recs = recommendations().filter(r => r.h !== '#/karten/lernen' && r.h !== '#/luecken/lernen').slice(0, first ? 1 : 3);
     return `<section class="panel today"><h2>${first ? 'Als Nächstes' : 'Heute empfohlen'}</h2>
-      ${runs + cpr + ans ? `<p class="note">Heute erledigt: ${runs} ${runs === 1 ? 'Fall' : 'Fälle'} · ${cpr} Megacode · ${ans} Fragen / Karten</p>` : ''}
+      ${runs + cpr + ans ? `<p class="note">Heute erledigt: ${runs} ${runs === 1 ? 'Fall' : 'Fälle'} · ${cpr} Megacode · ${ans} ${ans === 1 ? 'Frage / Karte' : 'Fragen / Karten'}</p>` : ''}
       ${recs.length ? `<div class="recs">${recs.map(r => `<a class="rec" href="${r.h}"><span class="ri" aria-hidden="true">${ET.ico(r.i)}</span><span><b>${esc(r.t)}</b><span class="why">${esc(r.d)}</span></span></a>`).join('')}</div>` : '<p class="note">Für heute ist alles erledigt.</p>'}</section>`;
   }
   // „Wiederholen“: Wissenslücke zuerst, dann fällige Karten, dann alle Decks als kompakte Liste
@@ -49,8 +47,8 @@ window.ET = window.ET || {};
     return `<section class="panel wdh"><h2>Wiederholen</h2>
       ${ET.hubRows([
         // hervorgehoben wird, wo Arbeit fällig ist (Impeccable Kritik 4, F36); Gesamtzahl der Karten steht im Profil
-        ['#/luecken', '🧩', 'Wissenslücke', gn ? `${gd} fällig · ${gn} Fehler gespeichert` : 'Noch keine Fehler – Falsches landet automatisch hier', 'gap', gd ? 'hl' : ''],
-        ['#/karten/lernen', '🃏', n ? `Karteikarten lernen (${n})` : 'Karteikarten lernen', `${s.due} fällig · ${s.fresh} neu heute`, 'srs', !gd && n ? 'hl' : '']
+        ['#/luecken', '🧩', 'Wissenslücke', gn ? `${gd} fällig · ${gn} Fehler gespeichert` : 'Noch keine Fehler – Falsches landet automatisch hier', null, gd ? 'hl' : ''],   // Kritik 10, F12: Zahl steht in der Zeile, kein zweites Badge
+        ['#/karten/lernen', '🃏', n ? `Karteikarten lernen (${n})` : 'Karteikarten lernen', `${s.due} fällig · ${s.fresh} neu heute`, null, !gd && n ? 'hl' : '']
       ])}
       <details class="decks"><summary>Alle Decks (${decks.length})</summary>
         ${ET.deckRows(decks.map(([k, ic, name]) => [k, ic, name]), false)}

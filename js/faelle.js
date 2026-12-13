@@ -747,7 +747,7 @@ window.ET = window.ET || {};
         <label class="pchk hint"><input type="checkbox" id="scoreAsk" ${scoreAsk() ? 'checked' : ''}> Scores & Schemata selbst ausfüllen (mit „Automatisch ausfüllen“, ★ = passt zum Fall)</label>
         <label class="pchk hint"><input type="checkbox" id="flAsk" ${firstLook() ? 'checked' : ''}> Ersteindruck zu Beginn selbst einschätzen (kritisch / zeitkritisch / nicht kritisch)</label>
         <label class="pchk hint"><input type="checkbox" id="enAsk" ${energyAsk() ? 'checked' : ''}> Energie bei Kardioversion / Pacing selbst eingeben (Joule, Frequenz, mA)</label>
-        <div class="row"><button type="button" class="btn ghost sm" id="restart">Fall neu starten</button></div>
+        <div class="row"><button type="button" class="btn ghost sm" id="restart">Fall neu starten</button><button type="button" class="btn ghost sm" id="discard">Abbrechen ohne Wertung</button></div>
         </details>
       </div>
       <nav class="casebar" aria-label="Fall-Steuerung"><button type="button" class="btn" id="undo2" disabled>Rückgängig</button><button type="button" class="btn" id="jump">Maßnahmen</button><button type="button" class="btn" id="finish2">Übergabe</button></nav>
@@ -774,7 +774,7 @@ window.ET = window.ET || {};
     // Handy: untere Fall-Leiste springt zwischen Monitor und Maßnahmen (Impeccable Kritik 5, F13)
     const smooth = () => matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
     $('#jump').onclick = () => { if ($('#jump').dataset.to === 'mon') window.scrollTo({ top: 0, behavior: smooth() }); else { const pb = $('.playbar'), mv = $('#minivit'), y = $('.actsearch').getBoundingClientRect().top + scrollY - pb.offsetHeight - (mv && mv.hidden ? 44 : 0) - 8; window.scrollTo({ top: Math.max(0, y), behavior: smooth() }); } };   // Leiste wächst um die Vitalwerte, sobald der Monitor aus dem Bild ist
-    $('#restart').onclick = restartCase;
+    $('#restart').onclick = restartCase; $('#discard').onclick = discardCase;
     // Kritik 7, F22: Tastenkürzel am Computer – nicht beim Tippen, nicht bei offenem Fenster, nur im laufenden Fall
     if (!ET.caseKeys) { ET.caseKeys = true; document.addEventListener('keydown', (e) => {
       if (!document.body.classList.contains('playing') || !document.getElementById('actq') || e.ctrlKey || e.metaKey || e.altKey || document.querySelector('dialog[open]')) return;
@@ -1012,7 +1012,7 @@ window.ET = window.ET || {};
   function openHandover() {
     const c = CASE, d = $('#handover');
     d.innerHTML = `<form method="dialog" class="ho">
-      <h2>Übergabe & Transport</h2>
+      <div class="hohead"><h2>Übergabe & Transport</h2><button type="button" class="btn ghost sm hoab" id="hoAbort">Abbrechen ohne Wertung</button></div>
       <fieldset><legend>Verdachtsdiagnose</legend>${dxOrder().map(i => `<label class="opt"><input type="radio" name="dx" value="${i}" ${RUN.dx === i ? 'checked' : ''}><span>${esc(c.dx.opts[i])}</span></label>`).join('')}</fieldset>
       <fieldset class="tgset"><legend>Transportziel</legend>${tgGroups()}</fieldset>
       <div class="hofoot"><p class="hoerr" id="hoErr" role="alert" hidden></p><div class="row end"><button class="btn ghost" value="cancel">Weiter versorgen</button><button class="btn primary" value="ok" id="hoOk">Fall beenden & auswerten</button></div></div>
@@ -1030,6 +1030,15 @@ window.ET = window.ET || {};
       RUN.dx = dx === '' ? null : +dx; RUN.tg = tg || null;
       d.close(); finishCase();
     };
+    $('#hoAbort').onclick = () => { if (discardCase()) d.close(); };
+  }
+  // Kritik 10, F11: Fall ohne Wertung verlassen – kein Eintrag in den Ergebnissen, keine Lückenkarten, „Fall fortsetzen“ gelöscht
+  function discardCase() {
+    if (actsDone(RUN) >= 3 && !confirm('Fall ohne Wertung abbrechen? Deine Maßnahmen werden nicht gespeichert.')) return false;
+    RUN.finished = true; RUN.log = []; MON && MON.stop(); document.body.classList.remove('playing');
+    try { localStorage.removeItem(RUN_KEY); } catch (e) { }
+    ET.runCleanup(); location.hash = '#/faelle';
+    return true;
   }
 
   // Kritik 8, F13: fehlt ein Medikament, nennt die Auswertung die SAA-Dosis für diesen Patienten (aus dem Dosisrechner, mit Volumen)
@@ -1058,7 +1067,9 @@ window.ET = window.ET || {};
       let pts = ok ? s.pts : 0, why = s.why || '';
       if (ok && s.by != null && time > s.by) { pts = Math.ceil(s.pts / 2); why = `Erst in Minute ${time} (Ziel: bis Minute ${s.by}). ` + why; }
       if (!ok && !s.none && !HAS_DOSE.test(why)) why = (why + doseHint(c, s)).trim();
-      items.push({ label: s.l, pts, max: s.pts, why });
+      // Kritik 10, F2: Maßnahmen und Zeitziel mitgeben – die Lückenkarte beantwortet damit „was“, auch wenn der Fall kein „warum“ hat
+      const acts = s.none || s.keep || s.maxTime ? [] : (s.any || s.all || (s.after ? [s.after[1], s.after[0]] : [])).map(i => ACT[i] ? ACT[i].l : i);
+      items.push({ label: s.l, pts, max: s.pts, why, acts, all: !!s.all || !!s.after, by: s.by, none: s.none ? s.none.map(i => ACT[i] ? ACT[i].l : i) : null });
     }
     // Pflichtpunkte für alle Fälle (Fahrplan 25 Teil 4) – nur, wenn der Fall den Punkt nicht schon selbst bewertet
     const scored = (ids) => (c.score || []).some(s => [...(s.any || []), ...(s.all || []), ...(s.alt || []).flat()].some(i => ids.includes(i)));
@@ -1075,17 +1086,27 @@ window.ET = window.ET || {};
     return items;
   }
 
+  // Kritik 10, F2: Rückseite einer Lückenkarte aus einem Bewertungspunkt – was (Maßnahmen, Zeitziel) und warum; „Vorgehen“ (BPR) offen, wenn der Fall kein „warum“ hat
+  function gapBack(c, i) {
+    const acts = (i.acts || []).filter((x, n, a) => a.indexOf(x) === n), vg = c.bpr && c.bpr.vorgehen ? c.bpr.vorgehen : null;
+    const what = acts.length ? `<p><b>${acts.length > 1 ? (i.all ? 'Dazu gehören: ' : 'Eine davon: ') : 'Maßnahme: '}</b>${acts.map(esc).join(i.all ? ' + ' : ' oder ')}${i.by != null ? ` – bis Minute ${i.by}` : ''}</p>`
+      : i.none ? `<p><b>Nicht tun:</b> ${i.none.map(esc).join(', ')}</p>` : '';
+    return `<p><b>${esc(i.label)}</b></p>${what}${i.why ? `<p>${esc(i.why)}</p>` : ''}${vg ? `<details${i.why ? '' : ' open'}><summary>${c.bpr.src ? 'Vorgehen' : 'Vorgehen nach BPR'}</summary>${listHTML(vg)}</details>` : ''}`;
+  }
+  const actsDone = (r) => Object.keys(r.done).filter(k => k !== 'ersteindruck').length;
   function finishCase() {
     const c = CASE, r = RUN; r.finished = true; document.body.classList.remove('playing'); saveRun();
     const items = evaluate();
+    // Kritik 10, F11: ohne echte Versorgung (< 2 Maßnahmen) kein Versäumtes als Lückenkarte – sonst landen 8 Karten für einen leeren Fall in der Wissenslücke;
+    // echte Fehler (falscher Ersteindruck, gewählte Diagnose / Ziel falsch, Fehler im Protokoll) zählen weiter
+    const fewActs = actsDone(r) < 2, chosen = (i) => (i.label === 'Ersteindruck' && r.fl != null) || (i.label === 'Verdachtsdiagnose' && r.dx != null) || (i.label === 'Transportziel' && r.tg != null);
     {
       const dxN = c.dx.opts[c.dx.ok], src = 'Fall: ' + c.title, top = 'Fall „' + c.title + '“';
-      const vg = c.bpr && c.bpr.vorgehen ? `<details><summary>Vorgehen</summary>${listHTML(c.bpr.vorgehen)}</details>` : '';
       items.forEach(i => {
-        if (i.pts >= i.max) return;
+        if (i.pts >= i.max || (fewActs && !chosen(i))) return;
         if (i.label === 'Verdachtsdiagnose') gapAdd(`f:${c.id}:dx`, { src, top, front: `${c.alarm.replace(/^[^:]+:\s*/, '')} – Welche Verdachtsdiagnose?`, back: `<p><b>${esc(dxN)}</b></p>${listHTML((c.teach || []).slice(0, 3))}` });
         else if (i.label === 'Transportziel') gapAdd(`f:${c.id}:tg`, { src, top, front: `${dxN}: Welches Transportziel?`, back: `<p><b>${esc(TARGETS[c.target])}</b></p>` });
-        else gapAdd(`f:${c.id}:${hashId(i.label)}`, { src, top, front: `${dxN}: ${i.label} – was und warum?`, back: `<p><b>${esc(i.label)}</b></p>${i.why ? `<p>${esc(i.why)}</p>` : ''}${vg}` });
+        else gapAdd(`f:${c.id}:${hashId(i.label)}`, { src, top, front: `${dxN}: ${i.label} – ${i.why ? 'was und warum?' : 'was gehört dazu?'}`, back: gapBack(c, i) });
       });
       r.errs.forEach(e => gapAdd(`f:${c.id}:e:${hashId(e.t + e.w)}`, { src, top, front: `${dxN}: Was ist bei „${e.t}“ zu beachten?`, back: `<p>${esc(e.w)}</p>` }));
     }
@@ -1095,19 +1116,47 @@ window.ET = window.ET || {};
     const pct = Math.round(pts / max * 100);
     const prevBest = P.best[c.id], firstTry = prevBest == null, newBest = !firstTry && pct > prevBest;   // erster Versuch ist kein „Bestwert“ (Impeccable Kritik 3, F5)
     if (firstTry || newBest) P.best[c.id] = pct;
-    P.runs.push({ id: c.id, pct, t: r.t, err: errN, at: Date.now(), v: 2 });   // v 2 = Bewertung mit Pflichtpunkten (1.77) if (P.runs.length > 300) P.runs.shift();
+    const at = Date.now();
+    P.runs.push({ id: c.id, pct, t: r.t, err: errN, at, v: 2 });   // v 2 = Bewertung mit Pflichtpunkten (1.77) if (P.runs.length > 300) P.runs.shift();
     save();
     ET.runCleanup();
     // Auswertung merken: eigene Adresse #/fall/<id>/auswertung, damit „Zurück“ (z.B. aus dem Fachwissen-Quiz) wieder hierher führt
-    LASTD = { c, r, items, max, errN, pts, pct, newBest, firstTry, gm: ET.gameCheck ? ET.gameCheck({ quiet: true }) : [] };   // Abzeichen / Level als Zeile im Ergebnis, kein Einblenden über „Beim nächsten Mal zuerst“
+    LASTD = { c, r, items, max, errN, pts, pct, newBest, firstTry, fewActs, at, gm: ET.gameCheck ? ET.gameCheck({ quiet: true }) : [] };   // Abzeichen / Level als Zeile im Ergebnis, kein Einblenden über „Beim nächsten Mal zuerst“
+    saveDebrief();
     history.replaceState(null, '', '#/fall/' + c.id + '/auswertung');
     renderDebrief(true); if (ET.pageChanged) ET.pageChanged();
   }
-  let LASTD = null;   // nur im Speicher: nach Neuladen der Seite führt die Adresse zurück zum Fall
+  // Kritik 10, F1: Auswertungen gespeichert (et-debriefs, die letzten 12) – übersteht Neuladen, Sperrbildschirm und App-Neustart;
+  // „Letzte Fälle“ im Profil öffnet sie über #/fall/<id>/auswertung/<at>
+  const DEB_KEY = 'et-debriefs', DEB_MAX = 12;
+  let LASTD = null;
+  const debList = () => { const l = store.get(DEB_KEY, []); return Array.isArray(l) ? l : []; };
+  function saveDebrief() {
+    if (!LASTD) return;
+    const { c, r, items, max, errN, pts, pct, newBest, firstTry, fewActs, at, gm } = LASTD;
+    const l = debList().filter(x => x.at !== at);
+    l.push({ id: c.id, at, d: { items, max, errN, pts, pct, newBest, firstTry, fewActs, gm }, run: r });
+    while (l.length > DEB_MAX) l.shift();
+    store.set(DEB_KEY, l);
+  }
+  // gespeicherte Auswertung laden: genau diese (at) oder die neueste dieses Falls
+  function loadDebrief(id, at) {
+    const l = debList(), sv = at ? l.find(x => x.at === at && x.id === id) : l.filter(x => x.id === id).pop();
+    const c = sv && CASES.find(x => x.id === sv.id); if (!c || !sv.run || !sv.d) return false;
+    RUN = sv.run; RUN.finished = true; RUN.shown = (RUN.log || []).length; CASE = c; UNDO = [];
+    LASTD = { c, r: RUN, at: sv.at, ...sv.d };
+    return true;
+  }
+  const debAt = (id, at) => debList().some(x => x.id === id && x.at === at);
   const hasDebrief = (id) => !!(LASTD && LASTD.c.id === id && RUN === LASTD.r && RUN.finished);
-  route(/^\/fall\/([\w-]+)\/auswertung$/, (id) => { if (hasDebrief(id)) renderDebrief(false); else location.replace('#/fall/' + id); });
-  function renderDebrief(first) {
-    const { c, r, items, max, errN, pts, pct, newBest, firstTry, gm = [] } = LASTD;
+  route(/^\/fall\/([\w-]+)\/auswertung(?:\/(\d+))?$/, (id, at) => {
+    at = /^\d+$/.test(at || '') ? +at : null;   // Router reicht eine fehlende Gruppe als „undefined“ weiter
+    if (hasDebrief(id) && (!at || LASTD.at === at)) renderDebrief(false, !!at);
+    else if (loadDebrief(id, at)) renderDebrief(false, !!at);
+    else location.replace('#/fall/' + id);
+  });
+  function renderDebrief(first, past) {
+    const { c, r, items, max, errN, pts, pct, newBest, firstTry, fewActs, at, gm = [] } = LASTD;
     const verdict = pct >= 85 ? 'Sehr gut versorgt.' : pct >= 65 ? 'Solide, mit Lücken.' : 'Unter 65 % – die Punkte unten zeigen, woran es lag.';   // Kritik 8, F14: kein zweites „Nochmal“
     const idx = CASES.indexOf(c), next = CASES[(idx + 1) % CASES.length];
     const meds = ACTIONS.filter(a => a.drug && (r.own || {})[a.id]).map(a => a.l);
@@ -1126,14 +1175,17 @@ window.ET = window.ET || {};
       .concat(ET.skillsUsed ? ET.skillsUsed(r.own).map(sk => `<a class="btn sm" href="#/skills/${sk.id}" title="${esc(ET.skRecTxt(sk))}">Skill üben: ${esc(sk.name)}</a>`) : []).filter(Boolean);
     const errLi = (e) => `<li class="${e.sev === 'err' ? 'no' : 'part'}"><span class="ic">${e.sev === 'err' ? '✗' : '!'}</span><span>${esc(e.t)}<span class="why">${esc(e.w)}</span></span><span class="pts">${e.sev === 'err' ? '−2' : ''}</span></li>`;
     const checkLi = (i) => { const cl = i.pts === i.max ? 'ok' : i.pts > 0 ? 'part' : 'no'; return `<li class="${cl}"><span class="ic">${cl === 'ok' ? '✓' : cl === 'part' ? '◐' : '✗'}</span><span>${esc(i.label)}${i.why ? `<span class="why">${esc(i.why)}</span>` : ''}</span><span class="pts">${i.pts}/${i.max}</span></li>`; };
-    app().innerHTML = `<div class="pagehead"><a class="btn ghost sm" href="#/faelle">← Fälle</a><h1>Auswertung: ${esc(c.title)}</h1>${r.blind ? `<p><span class="tag">Zufallsfall</span> Aufgelöst: ${esc(folderName(c))} · ${LVL[c.level]}</p>` : ''}</div>
+    // Kritik 10, F1: aus „Letzte Fälle“ geöffnet → zurück ins Profil, mit Datum
+    const when = at ? new Date(at).toLocaleString('de-DE', { dateStyle: 'short', timeStyle: 'short' }) : '';
+    app().innerHTML = `<div class="pagehead">${past ? '<a class="btn ghost sm" href="#/profil">← Profil</a>' : '<a class="btn ghost sm" href="#/faelle">← Fälle</a>'}<h1>Auswertung: ${esc(c.title)}</h1>${r.blind ? `<p><span class="tag">Zufallsfall</span> Aufgelöst: ${esc(folderName(c))} · ${LVL[c.level]}</p>` : ''}${past && when ? `<p>Gespielt am ${esc(when)}</p>` : ''}</div>
     <div class="result">
       <div class="stack">
         <section class="panel"><h3>Ergebnis</h3><div class="score" data-pct="${pct}">${pts}<small> / ${max} Punkte · ${pct} %</small></div>
           <div class="meter"><i class="${pct >= 85 ? 'good' : pct >= 65 ? 'warn' : 'bad'}" style="width:${pct}%"></i></div>
           <div class="verdict">${verdict}${newBest ? ' <span class="tag good">Neuer Bestwert</span>' : firstTry ? ' <span class="tag">Erster Versuch</span>' : ''}</div>
           <p class="note">Falldauer ${r.t} min · ${Object.keys(r.done).length} ${Object.keys(r.done).length === 1 ? 'Maßnahme' : 'Maßnahmen'}${errN ? ` · ${errN} Fehler (je −2 Punkte)` : ''}${meds.length ? ` · Medikamente: ${esc(meds.join(', '))}` : ''}</p>
-          <div class="row dnext">${quizFirst ? quizB(' primary') : againB(' primary')}<a class="btn" href="#/fall/${next.id}">Nächster Fall</a></div>${gm.length ? `<p class="gline">${gm.map(esc).join(' · ')}</p>` : ''}
+          ${fewActs ? '<p class="note">Weniger als 2 Maßnahmen – Versäumtes kommt nicht in die Wissenslücke, nur echte Fehler.</p>' : ''}
+          <div class="row dnext">${quizFirst ? quizB(' primary') : againB(' primary')}<a class="btn" href="#/fall/${next.id}">Nächster Fall</a></div>${gm.length && !past ? `<p class="gline">${gm.map(esc).join(' · ')}</p>` : ''}
           </section>
         ${good.length ? `<section class="panel dgood"><h3>Gut gemacht</h3><ul class="checks">${good.map(checkLi).join('')}</ul></section>` : ''}
         ${miss.length || harm.length ? `<section class="panel dfirst"><h3>Beim nächsten Mal zuerst</h3>${harm.length ? `<p class="dharm">Das hat dem Patienten geschadet:</p><ul class="checks">${harm.map(errLi).join('')}</ul>` : ''}${miss.length ? `${harm.length ? '<p class="dharm">Und diese Punkte fehlten:</p>' : ''}<ul class="checks">${miss.map(checkLi).join('')}</ul>` : ''}</section>` : ''}
@@ -1161,6 +1213,8 @@ window.ET = window.ET || {};
     $('#dice2').onclick = () => { NEW_BLIND = true; };
     $('#again').onclick = () => { startCase(c); location.hash = '#/fall/' + c.id; render(); };
     if (ET.ueBind) ET.ueBind(c, r);
+    // Übergabe-Entwurf mit der gespeicherten Auswertung sichern (ueBind schreibt ihn in r.ueText)
+    const ut = $('#uetxt'); let utT = 0; if (ut) ut.addEventListener('input', () => { clearTimeout(utT); utT = setTimeout(saveDebrief, 600); });
     bindZoom(app());
     window.scrollTo(0, 0);
   }
@@ -1184,5 +1238,5 @@ window.ET = window.ET || {};
       <text x="${W - 6}" y="12" text-anchor="end" font-size="10" fill="var(--muted)">${Math.round(vals[vals.length - 1])}</text></svg>`;
   }
 
-  Object.assign(ET, { listCat, lvlDots, RUN, CASE, NORMAL, BOUNDS, clampV, out, startCase, isDone, tgt, tick, logIt, fireEvents, val, fill, doAction, askDose, pressAct, judgeDose, doseAsk, SEEN_NAME, missing, V, fmt, ageOf, needMsg, SCALC, MON, curGroup, showLog, monitorRhythm, renderPlay, drawActs, tile, updatePlay, openHandover, evaluate, finishCase, bprPanel, trendSVG, fcHasDebrief: hasDebrief, run: () => RUN, curCase: () => CASE, numClaims, numOff, FL_NAME });
+  Object.assign(ET, { listCat, lvlDots, RUN, CASE, NORMAL, BOUNDS, clampV, out, startCase, isDone, tgt, tick, logIt, fireEvents, val, fill, doAction, askDose, pressAct, judgeDose, doseAsk, SEEN_NAME, missing, V, fmt, ageOf, needMsg, SCALC, MON, curGroup, showLog, monitorRhythm, renderPlay, drawActs, tile, updatePlay, openHandover, evaluate, finishCase, bprPanel, trendSVG, fcHasDebrief: hasDebrief, fcDebAt: debAt, run: () => RUN, curCase: () => CASE, numClaims, numOff, FL_NAME });
 })(window.ET);
