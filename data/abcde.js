@@ -12,7 +12,7 @@
 window.ET_ABCDE = {
   quelle: 'SAA/BPR 2025 S. 75–76; Prüfungswissen Notfallsanitäter Tab. 2.6–2.10; Normwerte Kinder: Retten Tab. 35.1',
   patienten: [['erw', 'Erwachsen'], ['kind', 'Kind'], ['schwanger', 'Schwanger'], ['geri', 'Geriatrisch']],
-  notfaelle: [['allg', 'Allgemein'], ['trauma', 'Trauma'], ['kardio', 'Kardio'], ['atmung', 'Atmung'], ['stoff', 'Stoffw./Sepsis'], ['neuro', 'Neuro'], ['intox', 'Intox/Umwelt']],
+  notfaelle: [['allg', 'Allgemein'], ['trauma', 'Trauma'], ['kardio', 'Herz-Kreislauf'], ['atmung', 'Atmung'], ['stoff', 'Stoffwechsel / Sepsis'], ['neuro', 'Neurologie'], ['intox', 'Intoxikation / Umwelt']],   // Kritik 11, F8: ganze Wörter
   alter: [['ng', 'Neugeborenes', '0–28 Tage'], ['sgl', 'Säugling', '< 1 Jahr'], ['kk', 'Kleinkind', '1–5 Jahre'], ['sk', 'Schulkind', '6–12 Jahre']],
   buchstaben: [['c', '<c>', 'Critical bleeding – kritische Blutung'], ['a', 'A', 'Airway – Atemweg'], ['b', 'B', 'Breathing – Atmung'], ['c2', 'C', 'Circulation – Kreislauf'], ['d', 'D', 'Disability – Neurologie'], ['e', 'E', 'Exposure / Environment – Entkleiden, Umgebung']],
 

@@ -1524,12 +1524,12 @@ body.lookup .drug>summary>:is(b,.hb)+span{flex-basis:100%}
 /* Schritt 36.2: <c>ABCDE nach Notfallart – Auswahl in Chip-Zeilen (umbrechend, keine versteckten Chips), Buchstaben mit Prüfen / Werte / Sofort */
 .abpick{display:grid;gap:10px}
 .abrow{display:grid;gap:4px}
-.abrl{font-size:.74rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.abrl{font-size:.85rem;font-weight:700;color:var(--muted)}
 .abchips{display:flex;flex-wrap:wrap;gap:6px}
 .abchips .chip{min-height:44px;padding:8px 12px}
 .abnow{margin:0}
 .abletter h2 .abL{display:inline-grid;place-items:center;min-width:1.9em;height:1.9em;padding:0 .3em;margin-right:6px;border-radius:8px;background:var(--surface-2);border:1px solid var(--line);font-weight:900}
-.abh{font-size:.78rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin:14px 0 6px}
+.abh{font-size:.9rem;font-weight:700;color:var(--muted);margin:14px 0 6px}
 .abletter .abh:first-of-type{margin-top:6px}
 .abx{display:inline-block;font-size:.72rem;font-weight:700;color:var(--ink);background:var(--surface-2);border:1px solid var(--line);border-radius:99px;padding:0 7px;line-height:1.5;vertical-align:1px}
 .abws{display:grid;gap:10px}
@@ -1542,7 +1542,7 @@ body.lookup .drug>summary>:is(b,.hb)+span{flex-basis:100%}
 .abst .lv1 dt{color:var(--warn)}
 .abst .lv2 dt{color:var(--bad)}
 .abst dd{margin:0}
-.abq{display:inline-block;font-size:.72rem;font-weight:600;color:var(--muted);border:1px solid var(--line);border-radius:4px;padding:0 4px;line-height:1.45;vertical-align:1px;white-space:nowrap}
+.abq{display:inline-block;font-size:.72rem;font-weight:600;color:var(--muted);border:1px solid var(--line);border-radius:99px;padding:0 7px;line-height:1.45;vertical-align:1px;white-space:nowrap}
 .abq.saa{color:var(--ink);font-weight:700}
 .abhn{margin:4px 0 0;font-size:.9rem}
 .scabcde{margin:0 0 12px}
@@ -1561,3 +1561,33 @@ body.lookup .drug>summary>:is(b,.hb)+span{flex-basis:100%}
   .col-r{position:static;max-height:none;overflow:visible;padding-bottom:0}
   body.playing .fbtoast:not(.sktoast){left:auto;right:max(16px,calc((100vw - 1240px) / 2 + 16px));transform:none;width:calc((min(100vw,1240px) - 46px) / 2.25);animation-name:fbup}
 }
+
+/* 1.135.0 ABCDE-Seite (Impeccable Kritik 11, Schritt 3) */
+/* F8: Patient als Segment-Leiste, Alter 2 × 2 (ab 560 px in einer Reihe), Notfall als Wisch-Zeile mit ganzen Wörtern */
+.abseg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.abseg .abc{border:0;border-radius:0;min-height:44px;padding:6px 4px;font-size:.88rem;text-align:center;background:var(--surface)}
+.abseg .abc.on{background:var(--accent);color:var(--accent-ink)}
+.abage{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (min-width:560px){.abage{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.abage .abc{display:grid;align-content:center;gap:1px;line-height:1.2}
+.abage .abc small{font-size:.75rem;font-weight:500;opacity:.85}
+.abscroll{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.abscroll::-webkit-scrollbar{display:none}
+.abscroll .abc{flex:none}
+.abask{margin:0 0 12px;color:var(--muted)}
+/* F7: Auswahl + Buchstaben-Sprung bleiben oben stehen (unter der Kopfleiste), solange die Buchstaben im Bild sind */
+.abbar{position:sticky;top:calc(61px + env(safe-area-inset-top));z-index:6;display:grid;gap:6px;background:var(--bg);padding:8px 0;margin:0 0 6px;border-bottom:1px solid var(--line)}
+.abbar1{display:flex;gap:8px;align-items:center}
+.abnowb{flex:1;min-width:0;min-height:44px;display:flex;align-items:center;gap:8px;padding:0 12px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);font:inherit;font-weight:650;font-size:.92rem;text-align:left;cursor:pointer}
+.abnowb>span:first-child{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.abnowb .abedit{flex:none;color:var(--accent);font-weight:600;font-size:.85rem}
+.abvt{min-height:44px}
+.abjump{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.abjump button{min-height:44px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);font:inherit;font-weight:800;cursor:pointer}
+.abjump button[aria-current]{background:var(--accent-soft);border-color:var(--accent);color:var(--ink)}
+.abjump button:disabled{opacity:.4;cursor:default}
+.abletter h2[tabindex="-1"]:focus{outline:none}
+/* „Nur Werte“: Prüfen / Sofort und Buchstaben ohne Werte ausgeblendet */
+.abvals .abletter .abli,.abvals .abletter .abh:not(.abhw){display:none}
+.abvals .abletter:not(:has(.abws)){display:none}
+.abvals .abletter .abhw{margin-top:6px}
