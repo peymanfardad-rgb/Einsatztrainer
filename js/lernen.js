@@ -113,7 +113,7 @@ window.ET = window.ET || {};
       if ((t.fallen || []).length) add('Prüfungsfallen', '⚠', 'Prüfungsfallen: ' + S.name, pg, `#/lernen/thema/${sid}/ls-fallen`, wFlat(t.fallen));
     });
     (ET.KB || []).forEach(k => add('Krankheitsbild', '📚', k.name, k.kurz || '', '#/krankheitsbilder/zeige/' + k.id, wFlat(k)));
-    (ET.HERAN ? ET.HERAN.topics : []).forEach(h => add('Herangehensweise', '🧭', h.t, h.kurz || '', '#/herangehensweise/' + h.id, wFlat(h.abschnitte)));
+    (ET.HERAN ? ET.HERAN.topics : []).forEach(h => add('Herangehensweise', '🧭', h.t, h.kurz || '', '#/herangehensweise/' + h.id, wFlat(h.abschnitte) + ' ' + (h.such || '')));
     const fa = SCORES.find(x => x.id === 'fallen'); if (fa) add('Prüfungsfallen', '📝', fa.name, fa.kurz || '', '#/wissen/pruefungsfallen', wFlat(fa));
     Object.values(P.notizen || {}).forEach(nz => add('Mein Begriff', '🔖', nz.t, nz.n || '', '#/wissen/begriffe', ''));
     if (ET.anleitung) add('Anleitung', '📖', "So funktioniert's", 'Anleitung: Tabs, Lernen, Sicherung', '#/anleitung', ET.anleitung.plain());   // Schritt 34

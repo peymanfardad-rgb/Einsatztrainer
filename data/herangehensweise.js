@@ -45,6 +45,7 @@ window.ET_HERAN = {
     },
     {
       id: 'abcde', icon: '🔤', t: '<c>ABCDE – Herangehensweise', sub: 'tf2-abcde', s: '75',
+      such: 'Normwerte Normalwerte Grenzwerte Atemfrequenz Normopnoe Bradypnoe Tachypnoe SpO2 Sättigung Herzfrequenz Blutdruck Rekapillarisierungszeit Schockindex GCS Blutzucker Temperatur Fieber Hypothermie Kind Neugeborenes Säugling Kleinkind Schulkind Schwangerschaft Schwangere Geriatrie Trauma Kardio Atmung Sepsis Stoffwechsel Neuro Intoxikation Umwelt Primary Survey xABCDE',
       kurz: 'Strukturierte Erstuntersuchung nach dem Leitsatz **„Treat first what kills first“**: Jedes Problem wird sofort behandelt, bevor es weitergeht. Danach Versorgungsstrategie nach Leitsymptom, passende BPR / SAA und **regelmäßige Re-Evaluation**.',
       abschnitte: [
         { t: 'Untersuchung und Sofortmaßnahme je Buchstabe', tab: [['', 'Prüfen', 'Sofortmaßnahme'],

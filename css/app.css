@@ -1521,3 +1521,28 @@ body.lookup .drug>summary>:is(b,.hb)+span{flex-basis:100%}
 .herl .hi .ico{width:24px;height:24px}
 /* F38: Namen in Ordner-/Karten-Köpfen sind echte Überschriften (.hb), sehen aber aus wie vorher (fett, Schrift des Kopfs) */
 .hb{font:inherit;font-weight:700;margin:0;letter-spacing:inherit}
+/* Schritt 36.2: <c>ABCDE nach Notfallart – Auswahl in Chip-Zeilen (umbrechend, keine versteckten Chips), Buchstaben mit Prüfen / Werte / Sofort */
+.abpick{display:grid;gap:10px}
+.abrow{display:grid;gap:4px}
+.abrl{font-size:.74rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.abchips{display:flex;flex-wrap:wrap;gap:6px}
+.abchips .chip{min-height:44px;padding:8px 12px}
+.abnow{margin:0}
+.abletter h2 .abL{display:inline-grid;place-items:center;min-width:1.9em;height:1.9em;padding:0 .3em;margin-right:6px;border-radius:8px;background:var(--surface-2);border:1px solid var(--line);font-weight:900}
+.abh{font-size:.78rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin:14px 0 6px}
+.abletter .abh:first-of-type{margin-top:6px}
+.abx{display:inline-block;font-size:.72rem;font-weight:700;color:var(--ink);background:var(--surface-2);border:1px solid var(--line);border-radius:99px;padding:0 7px;line-height:1.5;vertical-align:1px}
+.abws{display:grid;gap:10px}
+.abw{border-top:1px solid var(--line);padding-top:8px}
+.abw:first-child{border-top:0;padding-top:0}
+.abwn{font-size:.95rem;margin:0 0 4px}
+.abst{margin:0;display:grid;gap:3px}
+.abst>div{display:grid;grid-template-columns:6.2em 1fr;gap:8px;align-items:baseline}
+.abst dt{font-size:.8rem;font-weight:700;color:var(--muted)}
+.abst .lv1 dt{color:var(--warn)}
+.abst .lv2 dt{color:var(--bad)}
+.abst dd{margin:0}
+.abq{display:inline-block;font-size:.72rem;font-weight:600;color:var(--muted);border:1px solid var(--line);border-radius:4px;padding:0 4px;line-height:1.45;vertical-align:1px;white-space:nowrap}
+.abq.saa{color:var(--ink);font-weight:700}
+.abhn{margin:4px 0 0;font-size:.9rem}
+.scabcde{margin:0 0 12px}

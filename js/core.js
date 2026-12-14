@@ -85,7 +85,7 @@ window.ET = window.ET || {};
     return best;
   }
   // Kritik 9, F3: Seiten, die aus zwei Tabs erreichbar sind, behalten den Tab, aus dem man kam (sonst Standard nach tabOf)
-  const SHARED = [['/lernen/quiz', ['training', 'wissen']], ['/karten', ['heute', 'wissen']], ['/luecken', ['heute', 'wissen']]];
+  const SHARED = [['/lernen/quiz', ['training', 'wissen']], ['/karten', ['heute', 'wissen']], ['/luecken', ['heute', 'wissen']], ['/herangehensweise/abcde', ['wissen', 'einsatz']]];   // Schritt 36.2: <c>ABCDE auch aus Einsatz → Scores & Schemata
   let curTab = null;
   function tabFor(path) {
     const sh = SHARED.find(([p]) => path === p || path.startsWith(p + '/'));
@@ -95,7 +95,8 @@ window.ET = window.ET || {};
   let lastMain = null;   // Kritik 8, F15: letzte Seite außerhalb von Profil / Anleitung
   function crumb(path) {
     const t = tabFor(path), profil = PROFIL.some(p => path.startsWith(p));
-    const parent = /^\/herangehensweise\/./.test(path) ? ['#/herangehensweise', 'Herangehensweise']
+    const parent = /^\/herangehensweise\/abcde/.test(path) && t && t.id === 'einsatz' ? ['#/einsatz-scores', 'Scores & Schemata']
+      : /^\/herangehensweise\/./.test(path) ? ['#/herangehensweise', 'Herangehensweise']
       : profil ? (lastMain ? ['#' + lastMain, 'Zurück'] : ['#/', 'Heute']) : t && path !== t.hub && !/^\/fall\//.test(path) ? [t.href, t.name] : null;
     if (!parent) return;
     const el = app(); if (!el || el.querySelector('.crumb, .pagehead > a.btn.ghost:first-child')) return;

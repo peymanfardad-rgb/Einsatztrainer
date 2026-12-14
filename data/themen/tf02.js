@@ -86,15 +86,15 @@ window.ET_LERN.themen.push(
         'Metallisch-klingende Darmgeräusche sprechen für einen **mechanischen Ileus**, „Totenstille“ für Peritonitis bzw. paralytischen Ileus.'
       ], q: 'Themenfeld-2-Kompendium, PDF-S. 6' },
       { t: 'Normwerte und Alarmgrenzen (Erwachsene)', tab: [['Parameter', 'Norm', 'Alarm / Bedeutung'],
-        ['Atemfrequenz', '12–20 /min', '< 10 Bradypnoe (Opioide, ZNS); > 20–25 Tachypnoe = frühester Marker für Schock, Sepsis, Azidose'],
-        ['SpO₂', 'Ziel nach SAA 92–96 % (Hyperkapnierisiko 88–92 %)', '< 90 % Hypoxämie; CO-Vergiftung täuscht normale Werte vor'],
+        ['Atemfrequenz', '12–20 /min', '< 12 Bradypnoe (Opioide, ZNS); > 20 Tachypnoe = frühester Marker für Schock, Sepsis, Azidose; kritisch < 8 / > 30 (SAA/BPR)'],
+        ['SpO₂', '94–98 % an Raumluft; Ziel unter O₂ nach SAA 92–96 % (Hyperkapnierisiko 88–92 %)', '< 90 % Hypoxämie; CO-Vergiftung täuscht normale Werte vor'],
         ['etCO₂', '35–45 mmHg', '< 25 mmHg bei normaler Atmung: Schock oder Lungenembolie; plötzlicher Anstieg unter Reanimation: ROSC'],
         ['RR', 'um 120/80 mmHg', '< 90 mmHg systolisch: Schock; > 220/120 mit Organschaden: hypertensiver Notfall'],
         ['Herzfrequenz', '60–100 /min', 'Brady-/Tachykardie: Instabilitätszeichen prüfen; Pulsdefizit z. B. bei Vorhofflimmern'],
         ['Schockindex (HF/RRsys)', '0,5–0,7', '≥ 1: Volumenmangel trotz „normalem“ RR'],
         ['Blutzucker', '60–100 mg/dl nüchtern', '< 60 mg/dl Hypoglykämie (SAA Glucose)'],
-        ['Temperatur', '36,5–37,5 °C', '< 35 °C Hypothermie (Gerinnung!), > 38 °C Fieber']
-      ], q: 'Themenfeld-2-Kompendium, PDF-S. 6–7; Sauerstoff-Ziele nach SAA (App-Daten)' },
+        ['Temperatur', '36,0–37,5 °C', '< 35 °C Hypothermie (Gerinnung!), > 38 °C Fieber']
+      ], q: 'Themenfeld-2-Kompendium, PDF-S. 6–7; SpO₂ 94–98 % Retten Kap. 19; Temperatur Notfallsanitäter Heute Kap. 17; Sauerstoff-Ziele nach SAA (App-Daten)' },
       { t: 'Kapnografie verstehen', p: [
         'etCO₂ hängt von drei Dingen ab: **Stoffwechsel** (CO₂-Produktion), **Lungendurchblutung** (Herzzeitvolumen) und **Belüftung**.',
         'Fällt etCO₂ bei gleicher Atmung ab, ist meist die **Perfusion** eingebrochen – Schock, Lungenembolie, Kreislaufstillstand.',
@@ -379,7 +379,7 @@ window.ET_LERN.karten.push(
   // ---- tf2-unters
   ['tf2-unters', 'IPPAF – wofür stehen die Buchstaben?', ['Inspektion', 'Palpation', 'Perkussion', 'Auskultation', 'Funktion (DMS)', 'Abdomen: IAPPF – erst hören'], 'TF2'],
   ['tf2-unters', 'Perkussionsbefunde am Thorax?', ['sonor: normal', 'hypersonor: Pneumothorax, Emphysem', 'gedämpft: Blut, Erguss, Infiltrat'], 'TF2'],
-  ['tf2-unters', 'Normwerte Erwachsene?', ['AF 12–20/min', 'HF 60–100/min', 'RR um 120/80 mmHg', 'etCO₂ 35–45 mmHg', 'Temperatur 36,5–37,5 °C', 'Schockindex 0,5–0,7'], 'TF2'],
+  ['tf2-unters', 'Normwerte Erwachsene?', ['AF 12–20/min', 'HF 60–100/min', 'RR um 120/80 mmHg', 'etCO₂ 35–45 mmHg', 'Temperatur 36,0–37,5 °C', 'Schockindex 0,5–0,7'], 'TF2'],
   ['tf2-unters', 'Was bestimmt den etCO₂-Wert?', ['Stoffwechsel (CO₂-Produktion)', 'Lungendurchblutung (Herzzeitvolumen)', 'Belüftung', '→ Abfall bei gleicher Atmung = Perfusion gesunken'], 'TF2'],
   ['tf2-unters', 'Wann misst die Pulsoxymetrie falsch?', ['CO-Vergiftung (falsch hoch)', 'Zentralisation, Kälte', 'Bewegung', 'Methämoglobinämie'], 'TF2'],
   ['tf2-unters', 'Schockindex – Berechnung und Bedeutung?', ['HF ÷ RRsys', 'Norm 0,5–0,7', '≥ 1: Volumenmangel trotz scheinbar normalem RR', 'unzuverlässig bei Betablocker, Schwangerschaft'], 'TF2'],

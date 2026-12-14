@@ -437,6 +437,7 @@ window.ET = window.ET || {};
     const SCH = (window.ET_SCHEMATA || { S: [] }).S, REF = window.ET_SCORES || [];
     REF.filter(r => !(ET.WISSEN_SCORES || {})[r.id]).forEach(r => add('Score', '🧮', r.name, r.kurz || '', '#/einsatz-scores/' + r.id, flat(r.anwendung)));
     SCH.filter(x => !REF.some(r => r.id === (x.ref || x.id))).forEach(x => add('Score', '🧮', x.name, x.id === 'si' ? 'Herzfrequenz / RR systolisch' : x.kurz || '', '#/einsatz-scores/' + x.id, ''));
+    add('Schema', '🔤', '<c>ABCDE nach Notfallart', 'Prüfen, Normwerte, Sofortmaßnahmen – Erwachsen, Kind, Schwanger, Geriatrisch', '#/herangehensweise/abcde', 'normwerte normalwerte grenzwerte atemfrequenz tachypnoe bradypnoe spo2 blutzucker blutdruck temperatur herzfrequenz kind saeugling schwangerschaft geriatrie trauma xabcde cabcde primary survey');
     add('Score', '🗣️', 'SINNHAFT – Übergabe', 'Übergabe in der Klinik Schritt für Schritt', '#/einsatz-scores/sinnhaft', 'uebergabe klinik');
     (ET.ALGOS || []).forEach(a => add(a.gruppe === 'Reanimation' ? 'Reanimation' : 'Leitsymptom (BPR)', a.gruppe === 'Reanimation' ? '💓' : '🩺', a.name, a.kurz || '', '#/' + (a.gruppe === 'Reanimation' ? 'reanimation' : 'leitsymptome') + '/zeige/' + a.id, [a.def, flat(a.zeichen)].join(' ')));
     const GR = window.ET_INVASIV_GROUPS || [];
