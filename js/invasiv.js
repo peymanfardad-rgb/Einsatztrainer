@@ -48,7 +48,7 @@ window.ET = window.ET || {};
     const fit = focus && ITEMS.find(x => x.id === focus);
     if (fit) { if (!S.fopen.includes(fit.gruppe)) S.fopen.push(fit.gruppe); const k = fit.gruppe + ':' + fit.id; if (!S.open.includes(k)) S.open.push(k); saveS(); }
     app().innerHTML = `<div class="pagehead"><h1>Invasive Maßnahmen</h1><p>Alle ${ITEMS.length} Standardarbeitsanweisungen „invasive Maßnahme“ der ${esc(window.ET_INVASIV_SOURCE || 'SAA und BPR 2025')} (S. 20–38): Indikation, Kontraindikationen, Alternativen, Aufklärung, Durchführung, Erfolgsprüfung, Gegenmaßnahmen und Verlaufskontrolle.</p></div>
-      <div class="row"><input class="search" id="iq" type="search" placeholder="Maßnahme suchen, z.B. Zugang" aria-label="Maßnahmen durchsuchen"><button type="button" class="btn ghost sm" id="iAll">Alle öffnen</button><button type="button" class="btn ghost sm" id="iNone">Alle schließen</button></div>
+      <div class="row"><input class="search" id="iq" type="search" placeholder="Maßnahme suchen, z.B. Zugang" aria-label="Maßnahmen durchsuchen"></div><div class="row frow"><button type="button" class="btn sm" id="iAll">Alle Ordner öffnen</button></div>
       <div id="isearch" class="drugs"></div>
       <div class="folders" id="ifold">${GROUPS.map(g => { const list = ITEMS.filter(x => x.gruppe === g.id).sort(byName); return `<details class="panel folder" data-f="${g.id}" ${S.fopen.includes(g.id) ? 'open' : ''}><summary><span class="fic" aria-hidden="true">${ET.ico(g.icon)}</span><h2 class="hb">${esc(g.name)}</h2><span class="note">${list.length} ${list.length === 1 ? 'Maßnahme' : 'Maßnahmen'}</span></summary>
         <div class="drugs fdrugs">${list.map(it => itemHTML(it, g.id)).join('')}</div></details>`; }).join('')}</div>
@@ -72,7 +72,9 @@ window.ET = window.ET || {};
     $$('#ifold details.drug').forEach(bind);
     $$('#ifold details.folder').forEach(f => f.addEventListener('toggle', () => { S.fopen = S.fopen.filter(x => x !== f.dataset.f); if (f.open) S.fopen.push(f.dataset.f); saveS(); }));
     const setAll = (on) => { $$('#ifold details.folder').forEach(f => { f.open = on; }); S.fopen = on ? GROUPS.map(g => g.id) : []; saveS(); };
-    $('#iAll').onclick = () => setAll(true); $('#iNone').onclick = () => setAll(false);
+    // Kritik 12, F16: ein Umschalter wie in Fälle / Einsatz / Nachschlagen
+    const iLbl = () => { $('#iAll').textContent = $$('#ifold details.folder').some(f => !f.open) ? 'Alle Ordner öffnen' : 'Alle schließen'; };
+    $('#iAll').onclick = () => { setAll($$('#ifold details.folder').some(f => !f.open)); iLbl(); }; $$('#ifold details.folder').forEach(f => f.addEventListener('toggle', iLbl)); iLbl();
     $('#iq').oninput = () => {
       const q = $('#iq').value.trim().toLowerCase();
       $('#ifold').hidden = !!q;

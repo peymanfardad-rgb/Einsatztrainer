@@ -66,13 +66,14 @@ window.ET = window.ET || {};
   }
 
   // ---------- Übersicht fällig heute · neu · gelernt (auch in den Decks) ----------
-  function srsPanel(key, href) {
+  // Kritik 12, F12: scope = Name des Bereichs im Knopf („Karteikarten lernen · Medikamente (12)“), damit jeder Einstieg sagt, welche Karten er meint
+  function srsPanel(key, href, scope) {
     const now = Date.now();   // ein Zeitpunkt für Zahl und Knopf – sonst kann eine Karte dazwischen fällig werden (Zahl ≠ Knopf um 1)
     const f = typeof key === 'function' ? key : deckFilter(key), s = S.summary(f, now), q = S.queue(f, now), n = q.all.length;
     const ahead = !n && S.next(f, now), inMs = ahead ? S.nextLearnIn(f, now) : null;   // Kritik 11, F12: Lernkarte in den nächsten 20 min → schon jetzt lernbar (wie die Lernansicht)
     return `<section class="panel srsum"><div class="srstats">
         <div><b>${s.due}</b><span>jetzt fällig</span></div><div><b>${s.fresh}</b><span>neu heute</span></div><div><b>${s.learned}</b><span>gelernt von ${s.total}</span></div></div>
-      ${n ? `<div class="row"><a class="btn primary" href="${href}">Karteikarten lernen (${n})</a></div>` : ahead ? `<div class="row"><a class="btn primary" href="${href}">Jetzt schon lernen</a></div><p class="note">Die nächste Karte wäre ${inMs ? 'in ' + S.fmtIvl(inMs) : 'gleich'} dran – frische Fehler darfst du vorziehen.</p>` : `<p class="note">Gerade ist nichts fällig${s.total ? ' – die nächsten Karten kommen, sobald sie dran sind' : ''}.</p>`}${s.later ? `<p class="note">Später heute ${s.later === 1 ? 'kommt noch 1 Karte' : `kommen noch ${s.later} Karten`} wieder.</p>` : ''}</section>`;   // Kritik 10, F10: Zahl = Knopf = Badge   // Kritik 9, F2: kein Hauptknopf ins Leere
+      ${n ? `<div class="row"><a class="btn primary" href="${href}">Karteikarten lernen${scope ? ' · ' + esc(scope) : ''} (${n})</a></div>` : ahead ? `<div class="row"><a class="btn primary" href="${href}">Jetzt schon lernen</a></div><p class="note">Die nächste Karte wäre ${inMs ? 'in ' + S.fmtIvl(inMs) : 'gleich'} dran – frische Fehler darfst du vorziehen.</p>` : `<p class="note">Gerade ist nichts fällig${s.total ? ' – die nächsten Karten kommen, sobald sie dran sind' : ''}.</p>`}${s.later ? `<p class="note">Später heute ${s.later === 1 ? 'kommt noch 1 Karte' : `kommen noch ${s.later} Karten`} wieder.</p>` : ''}</section>`;   // Kritik 10, F10: Zahl = Knopf = Badge   // Kritik 9, F2: kein Hauptknopf ins Leere
   }
 
   // ---------- Lernansicht ----------
@@ -143,7 +144,7 @@ window.ET = window.ET || {};
   // ---------- Seite „Karten wiederholen“ ----------
   route(/^\/karten$/, () => {
     app().innerHTML = `<div class="pagehead"><h1>Karteikarten</h1><p>Alle Karteikarten der App in einem gemeinsamen Plan: Die App plant, wann jede Karte wiederkommt – fällige zuerst, dann bis zu ${S.cfg().newPerDay} neue pro Tag. Nach „Antwort zeigen“ sagst du selbst, wie gut du es wusstest.</p></div>
-      ${srsPanel(null, '#/karten/lernen')}
+      ${srsPanel(null, '#/karten/lernen', 'alle Bereiche')}
       <section class="panel"><h2 class="sh">Nach Bereich</h2>${deckRows(DECK_NAMES)}</section>
       <p class="note">Wie viele neue Karten pro Tag dazukommen, stellst du im <a href="#/profil/einstellungen">Profil → Einstellungen</a>. „Ein Medikament üben“ und das Quiz bleiben freies Üben und ändern keine Termine.</p>`;
   });

@@ -50,7 +50,7 @@ window.ET = window.ET || {};
     }
     const st = stations(ex), all = st.every(s => s.pct != null);
     app().innerHTML = `<div class="pagehead"><h1>Prüfungssimulation</h1><p>Gestartet ${new Date(ex.at).toLocaleString('de-DE', { dateStyle: 'short', timeStyle: 'short' })}. Bearbeite alle drei Stationen.</p></div>
-      <div class="cards">${st.map((s, i) => `<a class="case" href="${s.href}"><div class="case-top"><span class="tag">Station ${i + 1}</span>${s.pct != null ? `<span class="best ${s.pct >= 70 ? 'good' : 'bad'}">${s.pct} %</span>` : ''}</div><h3>${esc(s.t)}</h3><p>${esc(s.d)}</p><div class="case-bot"><span class="go">${s.pct != null ? 'Erledigt' : 'Starten →'}</span></div></a>`).join('')}</div>
+      <div class="cards">${st.map((s, i) => `<a class="case" href="${s.href}"><div class="case-top"><span class="tag">Station ${i + 1}</span>${s.pct != null ? `<span class="best ${s.pct >= 70 ? 'good' : 'bad'}">${s.pct} %</span>` : ''}</div><h3>${esc(s.t)}</h3><p>${esc(s.d)}</p><div class="case-bot"><span class="go">${s.pct != null ? 'Erledigt' : 'Starten'}</span></div></a>`).join('')}</div>
       <div class="row">${all ? '<button class="btn primary big" id="fin">Prüfung abschließen & Bericht</button>' : '<p class="note">Der Bericht wird freigeschaltet, sobald alle drei Stationen erledigt sind.</p>'}<button class="btn ghost" id="abort">Prüfung abbrechen</button></div>`;
     if (all) $('#fin').onclick = () => finish();
     $('#abort').onclick = () => { if (confirm('Prüfung abbrechen? Die Ergebnisse dieser Prüfung werden verworfen.')) { delete P.exam; save(); examBar(); render(); } };

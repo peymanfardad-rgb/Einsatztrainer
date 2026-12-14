@@ -51,10 +51,16 @@ window.ET = window.ET || {};
     };
   }
   const kvQ = (it) => (it.v || []).map(v => ({
-    id: `kv-${it.id}-${v.n}`, top: `Klinisches Bild · ${BEREICH[it.bereich][0]}${v.typ ? ' · ' + TYP[v.typ] : ''}`, main: 'Verdachtsdiagnose?', a: '',
+    id: `kv-${it.id}-${v.n}`, top: `Klinisches Bild · ${(ET.FACH.find(f => f.id === kvFach(it)) || { name: BEREICH[it.bereich][0] }).name}${v.typ ? ' · ' + TYP[v.typ] : ''}`, main: 'Verdachtsdiagnose?', a: '',
     custom: { make: () => makeMC(it, v) }
   }));
-  const groups = (list) => Object.keys(BEREICH).map(Number).map(b => { const items = list.filter(it => it.bereich === b); return items.length ? { name: `${b} ${BEREICH[b][0]}`, items, icon: BEREICH[b][1] } : null; }).filter(Boolean);
+  // Kritik 12, F15: Ordner = gemeinsame Fachgebiete (wie Fälle und Krankheitsbilder) statt fünf nummerierter Pakete
+  const kvFach = (it) => { const n = it.name;
+    if (it.bereich === 1) return 'herz'; if (it.bereich === 2) return 'atmung';
+    if (it.bereich === 3) return /Hypogly|Ketoazid|Exsikk/.test(n) ? 'stoff' : /Schlaganfall|Blutung|Krampf/.test(n) ? 'neuro' : /Sepsis/.test(n) ? 'infekt' : /Gallen/.test(n) ? 'abdomen' : 'tox';
+    if (it.bereich === 4) return /Hypotherm|Strom|Verbrenn/.test(n) ? 'umwelt' : 'trauma';
+    return /Fieberkrampf|Pseudokrupp|Epiglott|Kind|Kleinkind/.test(n) ? 'kind' : 'gyn'; };
+  const groups = (list) => ET.fachGroups(list, kvFach);
   const nV = KV.reduce((s, it) => s + (it.v || []).length, 0);
 
   makeDeck({
@@ -85,5 +91,5 @@ window.ET = window.ET || {};
     (it.faelle || []).forEach(f => { if (!caseOf(f)) bad.push(n + ': Fall ' + f + ' unbekannt'); });
     return bad;
   }
-  ET.KV = KV; ET.kvValidate = kvValidate; ET.KV_BEREICH = BEREICH;
+  ET.KV = KV; ET.kvValidate = kvValidate; ET.KV_BEREICH = BEREICH; ET.kvFach = kvFach;
 })(window.ET);

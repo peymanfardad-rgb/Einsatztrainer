@@ -304,7 +304,7 @@
       ctx.font = '600 11px system-ui, sans-serif';
       const label = (txt, color, y) => { ctx.fillStyle = '#05090a'; ctx.fillRect(0, y, Math.ceil(Math.max(ctx.measureText(txt).width, ctx.measureText('EKG – keine Elektroden').width)) + 12, 16); ctx.fillStyle = color; ctx.fillText(txt, 6, y + 12); };
       label(st.showEkg ? 'II  ×1' : 'EKG – keine Elektroden', st.showEkg ? '#3EE06E' : '#5c6b6d', 0);
-      label(st.showPleth ? 'Pleth' : 'SpO₂ – kein Sensor', st.showPleth ? '#3CC6EE' : '#5c6b6d', plLab);
+      if (st.showPleth || !st.noPleth) label(st.showPleth ? 'Pleth' : 'SpO₂ – kein Sensor', st.showPleth ? '#3CC6EE' : '#5c6b6d', plLab);   // Kritik 12, F22: unter Reanimation keine Sensor-Zeile
       if (cap) label('CO₂', '#F2D14B', H * 0.7);
     }
     const ro = new ResizeObserver(resize); ro.observe(canvas); resize();

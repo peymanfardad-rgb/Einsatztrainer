@@ -105,7 +105,7 @@ window.ET = window.ET || {};
       : /^\/herangehensweise\/./.test(path) ? ['#/herangehensweise', 'Herangehensweise']
       : profil ? (lastMain ? ['#' + lastMain, 'Zurück'] : ['#/', 'Heute']) : t && path !== t.hub && !/^\/fall\//.test(path) ? [t.href, t.name] : null;
     if (!parent) return;
-    const el = app(); if (!el || el.querySelector('.crumb, .pagehead > a.btn.ghost:first-child')) return;
+    const el = app(); if (!el || el.querySelector('.crumb, .pagehead > a.btn.ghost:first-child, .playbar > a.btn.ghost:first-child')) return;   // Kritik 12, F10: Spieler-Leiste hat ihren eigenen Zurück-Pfeil
     el.insertAdjacentHTML('afterbegin', `<a class="crumb" href="${parent[0]}">← ${parent[1]}</a>`);
   }
   function navState(path) {
@@ -240,6 +240,24 @@ window.ET = window.ET || {};
     if (el === head && !el.hasAttribute('tabindex')) el.setAttribute('tabindex', '-1'); el.focus({ preventScroll: !fine });
     // Kritik 12, F6: auf dem Handy Rückmeldung samt „Weiter“-Knopf ins Bild holen (der Knopf klebt unten über der Tab-Leiste)
     if (!fine) { const box = (btn || head).closest('.fb, #fb') || btn || head; box.scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); } };
+  // Kritik 12, F15: eine Fachgebiet-Liste für Fälle, Krankheitsbilder und Klinische Bilder (gleiche Namen, Icons, Reihenfolge, keine Nummern)
+  const FACH = [
+    { id: 'herz', name: 'Herz & Kreislauf', icon: '❤️' }, { id: 'atmung', name: 'Atmung', icon: '🌬️' }, { id: 'neuro', name: 'Neurologie', icon: '🧠' },
+    { id: 'stoff', name: 'Stoffwechsel', icon: '🩸' }, { id: 'infekt', name: 'Infektion & Sepsis', icon: '🦠' }, { id: 'tox', name: 'Toxikologie & Allergie', icon: '☠️' },
+    { id: 'abdomen', name: 'Abdomen', icon: '🩺' }, { id: 'gyn', name: 'Gynäkologie & Geburtshilfe', icon: '🤰' }, { id: 'kind', name: 'Pädiatrie', icon: '🧸' },
+    { id: 'trauma', name: 'Trauma', icon: '🚑' }, { id: 'umwelt', name: 'Thermische & Umweltnotfälle', icon: '🔥' }
+  ];
+  // Einträge (Krankheitsbild, Klinisches Bild) in Fachgebiet-Ordner sortieren: fachOf(item) → FACH-id
+  const fachGroups = (list, fachOf) => FACH.map(f => { const items = list.filter(it => fachOf(it) === f.id); return items.length ? { name: f.name, items, icon: f.icon } : null; }).filter(Boolean);
+  // Kritik 12, F31: Rückfrage als App-Dialog (wie Übergabe / Dosis) statt Browser-confirm() → Promise<true|false>
+  const ask = (msg, okLabel = 'OK', noLabel = 'Zurück') => new Promise((res) => {
+    let d = document.getElementById('askdlg');
+    if (!d) { d = document.createElement('dialog'); d.id = 'askdlg'; d.className = 'dlg askdlg'; document.body.append(d); }
+    d.innerHTML = `<form method="dialog" class="ho"><p class="askq" id="askq">${esc(msg)}</p><div class="askact"><button class="btn" value="no" id="askno">${esc(noLabel)}</button><button class="btn primary" value="ok" id="askok">${esc(okLabel)}</button></div></form>`;
+    d.setAttribute('aria-labelledby', 'askq'); d.returnValue = '';
+    d.onclose = () => res(d.returnValue === 'ok');
+    d.showModal(); if (!(window.matchMedia && matchMedia('(pointer: fine)').matches)) $('#askno', d).focus();
+  });
   // Scrollposition je Seite (nur in dieser Sitzung): zurück zu einer Suche mit gemerktem Begriff → dieselbe Stelle der Trefferliste
   const SCROLL = {}; let shownPath = (location.hash || '#/').slice(1) || '/';
   window.addEventListener('hashchange', () => {
@@ -317,5 +335,5 @@ window.ET = window.ET || {};
     };
     document.addEventListener('keydown', h); setCleanup(() => document.removeEventListener('keydown', h));
   };
-  Object.assign(ET, { $, $$, esc, rt, pad2, rnd, pick, shuffle, app, EKG, CASES, ACTIONS, GROUPS, TARGETS, DRUGS, ACT, LVL, store, P, save, SET, applyTheme, route, render, keepSearch, navState, TABS, tabOf, hubRows, hubGroup, ico, softFocus, listHTML, tableHTML, hashId, bindZoom, setCleanup, runCleanup, META, backupData, exportProgress, shareProgress, canShareFile, daysSinceBackup, needsBackup });
+  Object.assign(ET, { $, $$, esc, rt, pad2, rnd, pick, shuffle, app, EKG, CASES, ACTIONS, GROUPS, TARGETS, DRUGS, ACT, LVL, store, P, save, SET, applyTheme, route, render, keepSearch, navState, TABS, tabOf, hubRows, hubGroup, ico, softFocus, ask, FACH, fachGroups, listHTML, tableHTML, hashId, bindZoom, setCleanup, runCleanup, META, backupData, exportProgress, shareProgress, canShareFile, daysSinceBackup, needsBackup });
 })(window.ET);

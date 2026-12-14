@@ -21978,7 +21978,7 @@ window.ET_KV.push(
       ctx.font = '600 11px system-ui, sans-serif';
       const label = (txt, color, y) => { ctx.fillStyle = '#05090a'; ctx.fillRect(0, y, Math.ceil(Math.max(ctx.measureText(txt).width, ctx.measureText('EKG – keine Elektroden').width)) + 12, 16); ctx.fillStyle = color; ctx.fillText(txt, 6, y + 12); };
       label(st.showEkg ? 'II  ×1' : 'EKG – keine Elektroden', st.showEkg ? '#3EE06E' : '#5c6b6d', 0);
-      label(st.showPleth ? 'Pleth' : 'SpO₂ – kein Sensor', st.showPleth ? '#3CC6EE' : '#5c6b6d', plLab);
+      if (st.showPleth || !st.noPleth) label(st.showPleth ? 'Pleth' : 'SpO₂ – kein Sensor', st.showPleth ? '#3CC6EE' : '#5c6b6d', plLab);   // Kritik 12, F22: unter Reanimation keine Sensor-Zeile
       if (cap) label('CO₂', '#F2D14B', H * 0.7);
     }
     const ro = new ResizeObserver(resize); ro.observe(canvas); resize();
@@ -24166,7 +24166,7 @@ window.ET = window.ET || {};
       : /^\/herangehensweise\/./.test(path) ? ['#/herangehensweise', 'Herangehensweise']
       : profil ? (lastMain ? ['#' + lastMain, 'Zurück'] : ['#/', 'Heute']) : t && path !== t.hub && !/^\/fall\//.test(path) ? [t.href, t.name] : null;
     if (!parent) return;
-    const el = app(); if (!el || el.querySelector('.crumb, .pagehead > a.btn.ghost:first-child')) return;
+    const el = app(); if (!el || el.querySelector('.crumb, .pagehead > a.btn.ghost:first-child, .playbar > a.btn.ghost:first-child')) return;   // Kritik 12, F10: Spieler-Leiste hat ihren eigenen Zurück-Pfeil
     el.insertAdjacentHTML('afterbegin', `<a class="crumb" href="${parent[0]}">← ${parent[1]}</a>`);
   }
   function navState(path) {
@@ -24301,6 +24301,24 @@ window.ET = window.ET || {};
     if (el === head && !el.hasAttribute('tabindex')) el.setAttribute('tabindex', '-1'); el.focus({ preventScroll: !fine });
     // Kritik 12, F6: auf dem Handy Rückmeldung samt „Weiter“-Knopf ins Bild holen (der Knopf klebt unten über der Tab-Leiste)
     if (!fine) { const box = (btn || head).closest('.fb, #fb') || btn || head; box.scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); } };
+  // Kritik 12, F15: eine Fachgebiet-Liste für Fälle, Krankheitsbilder und Klinische Bilder (gleiche Namen, Icons, Reihenfolge, keine Nummern)
+  const FACH = [
+    { id: 'herz', name: 'Herz & Kreislauf', icon: '❤️' }, { id: 'atmung', name: 'Atmung', icon: '🌬️' }, { id: 'neuro', name: 'Neurologie', icon: '🧠' },
+    { id: 'stoff', name: 'Stoffwechsel', icon: '🩸' }, { id: 'infekt', name: 'Infektion & Sepsis', icon: '🦠' }, { id: 'tox', name: 'Toxikologie & Allergie', icon: '☠️' },
+    { id: 'abdomen', name: 'Abdomen', icon: '🩺' }, { id: 'gyn', name: 'Gynäkologie & Geburtshilfe', icon: '🤰' }, { id: 'kind', name: 'Pädiatrie', icon: '🧸' },
+    { id: 'trauma', name: 'Trauma', icon: '🚑' }, { id: 'umwelt', name: 'Thermische & Umweltnotfälle', icon: '🔥' }
+  ];
+  // Einträge (Krankheitsbild, Klinisches Bild) in Fachgebiet-Ordner sortieren: fachOf(item) → FACH-id
+  const fachGroups = (list, fachOf) => FACH.map(f => { const items = list.filter(it => fachOf(it) === f.id); return items.length ? { name: f.name, items, icon: f.icon } : null; }).filter(Boolean);
+  // Kritik 12, F31: Rückfrage als App-Dialog (wie Übergabe / Dosis) statt Browser-confirm() → Promise<true|false>
+  const ask = (msg, okLabel = 'OK', noLabel = 'Zurück') => new Promise((res) => {
+    let d = document.getElementById('askdlg');
+    if (!d) { d = document.createElement('dialog'); d.id = 'askdlg'; d.className = 'dlg askdlg'; document.body.append(d); }
+    d.innerHTML = `<form method="dialog" class="ho"><p class="askq" id="askq">${esc(msg)}</p><div class="askact"><button class="btn" value="no" id="askno">${esc(noLabel)}</button><button class="btn primary" value="ok" id="askok">${esc(okLabel)}</button></div></form>`;
+    d.setAttribute('aria-labelledby', 'askq'); d.returnValue = '';
+    d.onclose = () => res(d.returnValue === 'ok');
+    d.showModal(); if (!(window.matchMedia && matchMedia('(pointer: fine)').matches)) $('#askno', d).focus();
+  });
   // Scrollposition je Seite (nur in dieser Sitzung): zurück zu einer Suche mit gemerktem Begriff → dieselbe Stelle der Trefferliste
   const SCROLL = {}; let shownPath = (location.hash || '#/').slice(1) || '/';
   window.addEventListener('hashchange', () => {
@@ -24378,7 +24396,7 @@ window.ET = window.ET || {};
     };
     document.addEventListener('keydown', h); setCleanup(() => document.removeEventListener('keydown', h));
   };
-  Object.assign(ET, { $, $$, esc, rt, pad2, rnd, pick, shuffle, app, EKG, CASES, ACTIONS, GROUPS, TARGETS, DRUGS, ACT, LVL, store, P, save, SET, applyTheme, route, render, keepSearch, navState, TABS, tabOf, hubRows, hubGroup, ico, softFocus, listHTML, tableHTML, hashId, bindZoom, setCleanup, runCleanup, META, backupData, exportProgress, shareProgress, canShareFile, daysSinceBackup, needsBackup });
+  Object.assign(ET, { $, $$, esc, rt, pad2, rnd, pick, shuffle, app, EKG, CASES, ACTIONS, GROUPS, TARGETS, DRUGS, ACT, LVL, store, P, save, SET, applyTheme, route, render, keepSearch, navState, TABS, tabOf, hubRows, hubGroup, ico, softFocus, ask, FACH, fachGroups, listHTML, tableHTML, hashId, bindZoom, setCleanup, runCleanup, META, backupData, exportProgress, shareProgress, canShareFile, daysSinceBackup, needsBackup });
 })(window.ET);
 
 
@@ -24672,11 +24690,11 @@ window.ET = window.ET || {};
       const x = gapQuestion(key); if (!x) return null;
       const sel = new Set(), pic = x.ekg ? `<div class="strip zoomable" tabindex="0">${EKG.stripSVG(x.ekg)}</div>` : x.twelve ? `<div class="strip zoomable tw" tabindex="0">${EKG.twelveSVG(x.twelve)}</div>` : '';
       return {
-        html: `${pic}<h2 class="qq">${esc(x.q)}</h2>${x.multi ? '<p class="note">Eine oder mehrere Antworten sind richtig.</p>' : '<p class="note">Eine Antwort ist richtig.</p>'}
+        html: `${pic}<h2 class="qq">${esc(x.q)}</h2><p class="note">Eine oder mehrere Antworten sind richtig.</p>
           <div class="mc">${x.o.map((o, j) => `<button type="button" class="mco" data-j="${j}" aria-pressed="false"><span class="box"></span><span>${esc(o)}</span></button>`).join('')}</div>`,
         bind: (root) => $$('.mco', root).forEach(b => b.onclick = () => {
           if (b.disabled) return; const j = +b.dataset.j;
-          if (!x.multi) { sel.clear(); $$('.mco', root).forEach(o => { o.classList.remove('on'); o.setAttribute('aria-pressed', 'false'); }); }
+          // Kritik 12, F8: überall dieselbe Regel wie in der Prüfung – eine oder mehrere Antworten wählbar, gleicher Hinweis
           sel.has(j) ? sel.delete(j) : sel.add(j); b.classList.toggle('on', sel.has(j)); b.setAttribute('aria-pressed', sel.has(j));
         }),
         check: () => {
@@ -24714,7 +24732,7 @@ window.ET = window.ET || {};
     const empty = !all.length;
     app().innerHTML = `<div class="pagehead"><h1>Wissenslücke</h1><p>Hier landen automatisch deine Fehler aus Fällen, Megacode, EKG-Trainer, Quiz und Prüfungssimulation – sie kommen als Karteikarten wieder, bis sie sitzen.</p></div>
       ${empty ? `<section class="panel empty-state"><p>Noch keine Wissenslücken.</p><p>Spiele einen Fall (<a href="#/faelle">Training → Fälle</a>) oder mache ein Quiz (<a href="#/themenfelder">Wissen → Themenfelder</a>) – Fehler landen automatisch hier.</p></section>`
-        : (ET.srsPanel ? ET.srsPanel(isGap, '#/luecken/lernen') : '')}
+        : (ET.srsPanel ? ET.srsPanel(isGap, '#/luecken/lernen', 'Wissenslücke') : '')}
       ${hard.length ? `<details class="panel" id="hardp"><summary><b>Schwierige Karten (${hard.length})</b><span class="note"> · alle Karten, die du mindestens 2× vergessen hast</span></summary>
         <ul class="gapl">${hard.map(id => `<li><span>${esc(label(id))}<span class="why">${esc(deckName(id))} · ${P.srs[id].c.lapses}× vergessen · ${relDue(P.srs[id].c.due)}</span></span></li>`).join('')}</ul></details>` : ''}
       <div id="gaplist">${Object.entries(bySrc).map(([s, list]) => `<section class="panel"><h2 class="sh">${esc(s)} <small>${list.length}</small></h2><ul class="gapl">${list.map(g => `<li><span>${esc(g.front)}<span class="why">${isQuizGap(g.key) ? 'Quiz · ' : ''}${esc(g.src || '')} · ${statusOf(g)}${g.n > 1 ? ` · ${g.n}× falsch` : ''}</span></span><button type="button" class="btn ghost sm gapdel" data-del="${esc(g.key)}" aria-label="Karte löschen: ${esc(g.front)}">Löschen</button></li>`).join('')}</ul></section>`).join('')}</div>
@@ -24755,19 +24773,10 @@ window.ET = window.ET || {};
   let listCat = 'Alle';
   // Ordner im Fälle-Tab: Kategorien (c.cat) zusammengefasst; einzelne Fälle per id umsortiert.
   // Neue Kategorie ohne Ordner landet automatisch in „Weitere Fälle“.
-  const FOLDERS = [
-    { id: 'herz', name: 'Herz & Kreislauf', icon: '❤️', cats: ['Kardiologie', 'Gefäße'] },
-    { id: 'atmung', name: 'Atmung', icon: '🌬️', cats: ['Atmung'] },
-    { id: 'neuro', name: 'Neurologie', icon: '🧠', cats: ['Neurologie'] },
-    { id: 'stoff', name: 'Stoffwechsel', icon: '🩸', cats: ['Stoffwechsel'] },
-    { id: 'infekt', name: 'Infektion & Sepsis', icon: '🦠', cats: ['Infektion'] },
-    { id: 'tox', name: 'Toxikologie & Allergie', icon: '☠️', cats: ['Toxikologie', 'Allergie'] },
-    { id: 'abdomen', name: 'Abdomen', icon: '🩺', cats: ['Abdomen'] },
-    { id: 'gyn', name: 'Gynäkologie & Geburtshilfe', icon: '🤰', cats: ['Gynäkologie', 'Geburtshilfe'] },
-    { id: 'kind', name: 'Pädiatrie', icon: '🧸', cats: ['Pädiatrie'] },
-    { id: 'trauma', name: 'Trauma', icon: '🚑', cats: ['Trauma'] },
-    { id: 'umwelt', name: 'Thermische & Umweltnotfälle', icon: '🔥', cats: ['Umwelt'], ids: ['strom', 'verbrennung'] }
-  ];
+  // Ordner = gemeinsame Fachgebiet-Liste ET.FACH (Kritik 12, F15); hier nur, welche Fall-Kategorien hineingehören
+  const FCATS = { herz: ['Kardiologie', 'Gefäße'], atmung: ['Atmung'], neuro: ['Neurologie'], stoff: ['Stoffwechsel'], infekt: ['Infektion'], tox: ['Toxikologie', 'Allergie'],
+    abdomen: ['Abdomen'], gyn: ['Gynäkologie', 'Geburtshilfe'], kind: ['Pädiatrie'], trauma: ['Trauma'], umwelt: ['Umwelt'] };
+  const FOLDERS = ET.FACH.map(f => ({ ...f, cats: FCATS[f.id] || [], ids: f.id === 'umwelt' ? ['strom', 'verbrennung'] : undefined }));
   const folderName = (c) => (FOLDERS.find(f => f.id === folderOf(c)) || { name: c.cat }).name;   // Fall-Kopf und Auswertung: derselbe Name wie der Ordner (Impeccable Kritik 4, F27)
   const folderOf = (c) => (FOLDERS.find(f => (f.ids || []).includes(c.id)) || FOLDERS.find(f => f.cats.includes(c.cat)) || { id: 'rest' }).id;
   const OPEN_KEY = 'et-faelle-open';
@@ -25881,7 +25890,11 @@ window.ET = window.ET || {};
   }
   // Kritik 10, F11: Fall ohne Wertung verlassen – kein Eintrag in den Ergebnissen, keine Lückenkarten, „Fall fortsetzen“ gelöscht
   function discardCase() {
-    if (actsDone(RUN) >= 3 && !confirm('Fall ohne Wertung abbrechen? Deine Maßnahmen werden nicht gespeichert.')) return false;
+    // Kritik 12, F31: Rückfrage als App-Dialog (ET.ask) statt Browser-confirm(); die Übergabe schließt erst nach „Ohne Wertung abbrechen“
+    if (actsDone(RUN) >= 3) { ET.ask('Fall ohne Wertung abbrechen? Deine Maßnahmen werden nicht gespeichert.', 'Ohne Wertung abbrechen', 'Weiterspielen').then(ok => { if (!ok) return; const h = $('#handover'); if (h && h.open) h.close(); dropCase(); }); return false; }
+    return dropCase();
+  }
+  function dropCase() {
     RUN.finished = true; RUN.log = []; MON && MON.stop(); document.body.classList.remove('playing');
     try { localStorage.removeItem(RUN_KEY); } catch (e) { }
     ET.runCleanup(); location.hash = '#/faelle';
@@ -26778,11 +26791,11 @@ window.ET = window.ET || {};
     else route(new RegExp('^' + cfg.base + '(?:/zeige/([\\w-]+))?$'), (showId) => {
       const deckN = cfg.lookup && ET.SRS ? ET.SRS.queue((x) => ET.SRS.inDeck(x, cfg.key)).all.length : 0;
       app().innerHTML = `<div class="pagehead"><h1>${esc(cfg.title)}</h1><p>${cfg.intro()}</p></div>
-      ${cfg.lookup || cfg.contentFirst ? '' : ET.srsPanel ? ET.srsPanel(cfg.key, '#' + cfg.base + '/karten') : ''}
+      ${cfg.lookup || cfg.contentFirst ? '' : ET.srsPanel ? ET.srsPanel(cfg.key, '#' + cfg.base + '/karten', cfg.title) : ''}
       ${cfg.noSingle || cfg.lookup || cfg.contentFirst ? '' : `<div class="row">${pickerHTML()}</div>`}
-      <div class="row"><input class="search" id="q" type="search" placeholder="${esc(cfg.searchPh)}" aria-label="Suchen"></div>
+      <div class="row"><input class="search" id="q" type="search" placeholder="${esc(cfg.searchPh)}" aria-label="Suchen"></div>${cfg.groups ? '<div class="row frow" id="dAllRow"><button type="button" class="btn sm" id="dAll">Alle Ordner öffnen</button></div>' : ''}
       <div class="drugs" id="items"></div>
-      ${cfg.contentFirst && ET.srsPanel ? `<h2 class="sh deckh">Karteikarten ${esc(cfg.title)}</h2>${ET.srsPanel(cfg.key, '#' + cfg.base + '/karten')}` : ''}
+      ${cfg.contentFirst && ET.srsPanel ? `<h2 class="sh deckh">Karteikarten ${esc(cfg.title)}</h2>${ET.srsPanel(cfg.key, '#' + cfg.base + '/karten', cfg.title)}` : ''}
       ${cfg.lookup ? `<section class="panel ueben" id="deckUeben"><h2 class="sh">Üben</h2><div class="row"><a class="btn sm" href="#${cfg.base}/karten">Karteikarten ${esc(cfg.title)}${deckN ? ` (${deckN})` : ''}</a>${cfg.uebenExtra ? cfg.uebenExtra() : ''}</div><p class="note">Fällige und neue Karten. Ein einzelner Eintrag: ganz unten „üben“.</p></section>` : ''}`;
       if (!cfg.noSingle && !cfg.lookup && !cfg.contentFirst) bindPicker();
       const draw = () => {
@@ -26799,6 +26812,9 @@ window.ET = window.ET || {};
         const groups = cfg.groups && !q ? cfg.groups(list) : null;
         $('#items').innerHTML = (groups ? groups.map(g => `<details class="panel folder dfold" ${g.open ? 'open' : ''}><summary><span class="fic" aria-hidden="true">${ET.ico(g.icon)}</span><h2 class="hb">${esc(g.name)}</h2><span class="note">${g.items.length}</span></summary><div class="drugs">${g.items.map(itemHTML).join('')}</div></details>`).join('')
           : list.map(itemHTML).join('')) || '<p class="empty">Nichts gefunden.</p>';
+        // Kritik 12, F16: ein Umschalter wie in Fälle / Einsatz (nur bei Ordnern, nicht in der Suchliste)
+        const da = $('#dAll'); if (da) { const fs = () => $$('#items details.dfold'), lbl = () => { da.textContent = fs().some(f => !f.open) ? 'Alle Ordner öffnen' : 'Alle schließen'; };
+          $('#dAllRow').hidden = !groups; da.onclick = () => { const on = fs().some(f => !f.open); fs().forEach(f => { f.open = on; }); lbl(); }; fs().forEach(f => f.addEventListener('toggle', lbl)); lbl(); }
       };
       $('#q').oninput = draw;
       const shown = showId && cfg.items.find(it => it.id === showId);
@@ -27005,7 +27021,10 @@ window.ET = window.ET || {};
   // Ordner nach Fachgebiet (Fahrplan Schritt 35, ENTSCHIEDEN 09.12.2026; wie die Dateinamen in Sources/Themenbloecke, Symbole wie im Tab Einsatz)
   const GEBIETE = [['kardio', 'Herz & Kreislauf', '❤️'], ['gefaesse', 'Gefäße', '🩸'], ['neuro', 'Neurologie', '🧠'], ['schock', 'Schock & Anaphylaxie', '⚡'], ['trauma', 'Trauma', '🚑'],
     ['gyn', 'Gynäkologie & Geburtshilfe', '🤰'], ['paed', 'Pädiatrie', '🧸'], ['tox', 'Toxikologie', '☠️'], ['umwelt', 'Thermische & Umweltnotfälle', '🔥']];
-  const groups = (list) => GEBIETE.map(([g, name, icon]) => { const items = list.filter(it => it.gebiet === g); return items.length ? { name, items, icon } : null; }).filter(Boolean);
+  // Kritik 12, F15: Ordner = gemeinsame Fachgebiete (wie Fälle); Gefäße + Schock zu Herz & Kreislauf, Anaphylaxie zu Toxikologie & Allergie
+  const KB_FACH = { kardio: 'herz', gefaesse: 'herz', schock: 'herz', neuro: 'neuro', paed: 'kind', gyn: 'gyn', tox: 'tox', umwelt: 'umwelt', trauma: 'trauma' };
+  const kbFach = (it) => /anaphylax/i.test(it.id + ' ' + it.name) ? 'tox' : KB_FACH[it.gebiet] || 'herz';
+  const groups = (list) => ET.fachGroups(list, kbFach);
 
   makeDeck({
     key: 'kb', base: '/krankheitsbilder', title: 'Krankheitsbilder', one: 'Krankheitsbild', many: 'Krankheitsbilder',
@@ -27095,10 +27114,16 @@ window.ET = window.ET || {};
     };
   }
   const kvQ = (it) => (it.v || []).map(v => ({
-    id: `kv-${it.id}-${v.n}`, top: `Klinisches Bild · ${BEREICH[it.bereich][0]}${v.typ ? ' · ' + TYP[v.typ] : ''}`, main: 'Verdachtsdiagnose?', a: '',
+    id: `kv-${it.id}-${v.n}`, top: `Klinisches Bild · ${(ET.FACH.find(f => f.id === kvFach(it)) || { name: BEREICH[it.bereich][0] }).name}${v.typ ? ' · ' + TYP[v.typ] : ''}`, main: 'Verdachtsdiagnose?', a: '',
     custom: { make: () => makeMC(it, v) }
   }));
-  const groups = (list) => Object.keys(BEREICH).map(Number).map(b => { const items = list.filter(it => it.bereich === b); return items.length ? { name: `${b} ${BEREICH[b][0]}`, items, icon: BEREICH[b][1] } : null; }).filter(Boolean);
+  // Kritik 12, F15: Ordner = gemeinsame Fachgebiete (wie Fälle und Krankheitsbilder) statt fünf nummerierter Pakete
+  const kvFach = (it) => { const n = it.name;
+    if (it.bereich === 1) return 'herz'; if (it.bereich === 2) return 'atmung';
+    if (it.bereich === 3) return /Hypogly|Ketoazid|Exsikk/.test(n) ? 'stoff' : /Schlaganfall|Blutung|Krampf/.test(n) ? 'neuro' : /Sepsis/.test(n) ? 'infekt' : /Gallen/.test(n) ? 'abdomen' : 'tox';
+    if (it.bereich === 4) return /Hypotherm|Strom|Verbrenn/.test(n) ? 'umwelt' : 'trauma';
+    return /Fieberkrampf|Pseudokrupp|Epiglott|Kind|Kleinkind/.test(n) ? 'kind' : 'gyn'; };
+  const groups = (list) => ET.fachGroups(list, kvFach);
   const nV = KV.reduce((s, it) => s + (it.v || []).length, 0);
 
   makeDeck({
@@ -27129,7 +27154,7 @@ window.ET = window.ET || {};
     (it.faelle || []).forEach(f => { if (!caseOf(f)) bad.push(n + ': Fall ' + f + ' unbekannt'); });
     return bad;
   }
-  ET.KV = KV; ET.kvValidate = kvValidate; ET.KV_BEREICH = BEREICH;
+  ET.KV = KV; ET.kvValidate = kvValidate; ET.KV_BEREICH = BEREICH; ET.kvFach = kvFach;
 })(window.ET);
 
 
@@ -27685,7 +27710,7 @@ window.ET = window.ET || {};
     const fit = focus && ITEMS.find(x => x.id === focus);
     if (fit) { if (!S.fopen.includes(fit.gruppe)) S.fopen.push(fit.gruppe); const k = fit.gruppe + ':' + fit.id; if (!S.open.includes(k)) S.open.push(k); saveS(); }
     app().innerHTML = `<div class="pagehead"><h1>Invasive Maßnahmen</h1><p>Alle ${ITEMS.length} Standardarbeitsanweisungen „invasive Maßnahme“ der ${esc(window.ET_INVASIV_SOURCE || 'SAA und BPR 2025')} (S. 20–38): Indikation, Kontraindikationen, Alternativen, Aufklärung, Durchführung, Erfolgsprüfung, Gegenmaßnahmen und Verlaufskontrolle.</p></div>
-      <div class="row"><input class="search" id="iq" type="search" placeholder="Maßnahme suchen, z.B. Zugang" aria-label="Maßnahmen durchsuchen"><button type="button" class="btn ghost sm" id="iAll">Alle öffnen</button><button type="button" class="btn ghost sm" id="iNone">Alle schließen</button></div>
+      <div class="row"><input class="search" id="iq" type="search" placeholder="Maßnahme suchen, z.B. Zugang" aria-label="Maßnahmen durchsuchen"></div><div class="row frow"><button type="button" class="btn sm" id="iAll">Alle Ordner öffnen</button></div>
       <div id="isearch" class="drugs"></div>
       <div class="folders" id="ifold">${GROUPS.map(g => { const list = ITEMS.filter(x => x.gruppe === g.id).sort(byName); return `<details class="panel folder" data-f="${g.id}" ${S.fopen.includes(g.id) ? 'open' : ''}><summary><span class="fic" aria-hidden="true">${ET.ico(g.icon)}</span><h2 class="hb">${esc(g.name)}</h2><span class="note">${list.length} ${list.length === 1 ? 'Maßnahme' : 'Maßnahmen'}</span></summary>
         <div class="drugs fdrugs">${list.map(it => itemHTML(it, g.id)).join('')}</div></details>`; }).join('')}</div>
@@ -27709,7 +27734,9 @@ window.ET = window.ET || {};
     $$('#ifold details.drug').forEach(bind);
     $$('#ifold details.folder').forEach(f => f.addEventListener('toggle', () => { S.fopen = S.fopen.filter(x => x !== f.dataset.f); if (f.open) S.fopen.push(f.dataset.f); saveS(); }));
     const setAll = (on) => { $$('#ifold details.folder').forEach(f => { f.open = on; }); S.fopen = on ? GROUPS.map(g => g.id) : []; saveS(); };
-    $('#iAll').onclick = () => setAll(true); $('#iNone').onclick = () => setAll(false);
+    // Kritik 12, F16: ein Umschalter wie in Fälle / Einsatz / Nachschlagen
+    const iLbl = () => { $('#iAll').textContent = $$('#ifold details.folder').some(f => !f.open) ? 'Alle Ordner öffnen' : 'Alle schließen'; };
+    $('#iAll').onclick = () => { setAll($$('#ifold details.folder').some(f => !f.open)); iLbl(); }; $$('#ifold details.folder').forEach(f => f.addEventListener('toggle', iLbl)); iLbl();
     $('#iq').oninput = () => {
       const q = $('#iq').value.trim().toLowerCase();
       $('#ifold').hidden = !!q;
@@ -28084,7 +28111,16 @@ window.ET = window.ET || {};
     { id: 'p_ohl', ph: 'rosc', l: 'Oberkörper 30° hoch (RRsys > 100)', s: 10 },
     { id: 'p_transport', ph: 'rosc', l: 'Transport in geeignete Klinik → Einsatz beenden', s: 0 }
   ];
+  // Kritik 12, F10: Rückgängig wie im Fall – Stand vor jedem Schritt (max. 60), Szenario bleibt dasselbe Objekt
+  let CUNDO = [], ZKEY = null;
+  const cSnap = (label) => { CUNDO.push({ label, st: JSON.stringify({ ...CR, s: null }) }); if (CUNDO.length > 60) CUNDO.shift(); };
+  function cprUndo() {
+    const u = CUNDO.pop(); if (!u || !CR || CR.fin) return;
+    const s = CR.s; CR = JSON.parse(u.st); CR.s = s;
+    cprDraw(); const l = $('#clive'); if (l) l.textContent = `Rückgängig: ${u.label}. Zeit zurück auf ${mmss(CR.t)}.`;
+  }
   function cprStart(s) {
+    CUNDO = [];
     CR = { s, t: 0, phase: 'pre', cyc: 0, cycStart: 0, shocks: 0, missed: 0, wrong: 0, pulseErr: 0, wechsel: 0, done: {}, adre: [], amio: [], lido: [], log: [], errs: [], rh: s.rh, shown: false, ivTries: 0, access: false, firstAnalysis: null, accessT: null, roscT: null, fin: false };
   }
   const cLog = (kind, b, x) => CR.log.push({ t: CR.t, kind, b, x }); // chronologisch, neueste unten
@@ -28100,6 +28136,7 @@ window.ET = window.ET || {};
   function cprAct(id) {
     const r = CR, s = r.s, a = CACT.find(x => x.id === id); if (!a || r.fin) return;
     const lab = typeof a.l === 'function' ? a.l() : a.l;
+    cSnap(lab);
     if (a.acc && !r.access) { cLog('warn', lab, 'Nicht möglich: Es liegt noch kein Zugang.'); return cprDraw(); }
     if (['check', 'b5', 'hdm', 'pads', 'ega', 'kapno', 'feedback', 'hits', 'entlastung', 'io'].includes(id) && r.done[id] != null && !['entlastung'].includes(id)) { cLog('info', lab, 'Ist bereits erledigt.'); return cprDraw(); }
     r.t += a.s;
@@ -28159,7 +28196,7 @@ window.ET = window.ET || {};
     cprDraw();
   }
   function cprAnalyse() {
-    const r = CR;
+    const r = CR; cSnap('Rhythmusanalyse');
     if (r.phase === 'cpr' && r.firstAnalysis != null) r.t = Math.max(r.t, r.cycStart + 120);
     if (r.firstAnalysis == null) r.firstAnalysis = r.t;
     if (r.rh !== 'rosc' && cprReady()) r.rh = 'rosc';
@@ -28168,7 +28205,7 @@ window.ET = window.ET || {};
     cprDraw();
   }
   function cprDecide(d) {
-    const r = CR, rh = r.rh;
+    const r = CR, rh = r.rh; cSnap({ shock: 'Defibrillieren', noshock: 'Kein Schock', pulse: 'Puls tasten', wechsel: 'Positionswechsel' }[d] || d);
     if (d === 'wechsel') { r.wechsel++; cLog('info', 'Positionswechsel', 'Neuer Drücker übernimmt nach der Analyse.'); return cprDraw(); }
     if (d === 'pulse') {
       r.t += 8;
@@ -28193,13 +28230,14 @@ window.ET = window.ET || {};
   function cprDraw() {
     const r = CR, s = r.s; if (!$('#cacts')) return;
     const inCyc = r.phase === 'cpr' ? r.t - r.cycStart : 0;
-    $('#cnums').innerHTML = tile('cn', 'Einsatzzeit', mmss(r.t), '', false) + tile('cn', 'Zyklus', r.phase === 'pre' ? '–' : r.cyc + 1, r.phase === 'cpr' && r.firstAnalysis != null ? mmss(inCyc) + ' / 2:00' : '', inCyc > 150) +
+    const ck = $('#cclock'); if (ck) ck.textContent = mmss(r.t);
+    $('#cnums').innerHTML = tile('cn', 'Zyklus', r.phase === 'pre' ? '–' : r.cyc + 1, r.phase === 'cpr' && r.firstAnalysis != null ? mmss(inCyc) + ' / 2:00' : '', inCyc > 150) +
       tile('cn', 'Schocks', r.shocks, '', false) + tile('cn', 'Adrenalin', r.adre.length, r.adre.length ? 'zuletzt ' + mmss(r.t - r.adre[r.adre.length - 1].t) + ' her' : '', false);
     const mon = $('.cpr .monitor'); if (mon) mon.classList.toggle('nocurve', !r.shown && r.phase !== 'rosc');   // Kritik 10, F18
     const ph = r.phase;
     let main = '';
     if (ph === 'analyse') main = `<section class="panel cprq"><h2 class="sh">Rhythmusanalyse</h2><div class="strip">${EKG.stripSVG(RH_INFO[r.rh][0], { hf: RH_INFO[r.rh][1] || undefined, dur: 6 })}</div>
-      <p>Was tust du? (Hands-off < 10 s)</p><div class="row"><button class="btn bad" data-d="shock">Defibrillieren</button><button class="btn" data-d="noshock">Kein Schock: entladen, weiterdrücken</button><button class="btn ghost" data-d="pulse">Puls tasten</button><button class="btn ghost" data-d="wechsel">Positionswechsel</button></div></section>`;
+      <p>Was tust du? (Hands-off < 10 s)</p><div class="cprdec"><button class="btn" data-d="shock">Defibrillieren</button><button class="btn" data-d="noshock">Kein Schock: entladen, weiterdrücken</button><button class="btn" data-d="pulse">Puls tasten</button><button class="btn" data-d="wechsel">Positionswechsel</button></div></section>`;
     else if (ph === 'cpr') main = `<div class="row"><button class="btn primary big" id="cycend">${r.firstAnalysis == null ? 'Rhythmusanalyse' : '2-min-Zyklus beenden → Rhythmusanalyse'}</button></div>`;
     else if (ph === 'rosc') main = `<p class="note">ROSC nach ${mmss(r.roscT)}. Postreanimationstherapie nach ABCDE, dann Transport.</p>`;
     $('#cmain').innerHTML = main;
@@ -28208,20 +28246,31 @@ window.ET = window.ET || {};
     $$('#cacts [data-c]').forEach(b => b.onclick = () => cprAct(b.dataset.c));
     $$('#cmain [data-d]').forEach(b => b.onclick = () => cprDecide(b.dataset.d));
     const ce = $('#cycend'); if (ce) { ce.disabled = r.done.pads == null; ce.title = ce.disabled ? 'Zuerst Defi-Elektroden kleben' : ''; ce.onclick = cprAnalyse; }
+    ['#cundo', '#cundo2'].forEach(id => { const ub = $(id); if (ub) { ub.disabled = !CUNDO.length; ub.title = CUNDO.length ? 'Rückgängig: ' + CUNDO[CUNDO.length - 1].label : 'Noch nichts rückgängig zu machen'; } });
     $('#clog').innerHTML = r.log.map(l => `<li class="${l.kind === 'good' ? 'info' : l.kind}"><span class="m">${mmss(l.t)}</span><span>${l.b ? `<b>${esc(l.b)}.</b> ` : ''}${esc(l.x)}</span></li>`).join('') || '<li class="empty">Noch nichts passiert. Beginne mit der Prüfung von Bewusstsein und Atmung.</li>';
     $('#clog').scrollTop = $('#clog').scrollHeight;
   }
   function cprRender() {
     const s = CR.s;
-    app().innerHTML = `<div class="pagehead"><a class="btn ghost sm" href="#/reanimation/megacode">← Megacode</a><h1>${esc(s.title)}</h1></div>
+    // Kritik 12, F10: gleicher Spieler-Rahmen wie im Fall – Playbar (← · Titel · Einsatzzeit), unten Maßnahmen / Protokoll auf dem Handy
+    app().innerHTML = `<div class="playbar"><a class="btn ghost sm" href="#/reanimation/megacode" aria-label="Zurück zu Megacode">←</a>
+      <div class="pt"><h1 class="hb">${esc(s.title)}</h1><span>Megacode · ${s.mode === 'pls' ? 'PLS' : 'ALS'}</span></div><div class="clock" id="cclock" title="Einsatzzeit">0:00</div></div>
     <div class="cpr"><div class="stack c-a">
       <details class="panel scene" open><summary><b>Alarmierung</b></summary><p class="alarm">${esc(s.alarm)}</p><p>${esc(s.scene)}</p><p class="note">${s.mode === 'pls' ? 'BPR Reanimation Kinder – PLS' : 'BPR Reanimation Erwachsene – ALS'} · ca. ${s.kg} kg</p></details>
       <section class="monitor" aria-label="Defibrillator-Monitor"><canvas id="mon"></canvas><p class="monnc">Die Kurve erscheint, sobald die Defi-Elektroden kleben.</p><div class="nums" id="cnums"></div></section>
       </div>
-      <div class="stack c-b"><div id="cmain"></div><div class="acts" id="cacts"></div><p class="hint">Jede Maßnahme kostet Zeit; während eines Zyklus laufen die Kompressionen weiter. Medikamente brauchen einen Zugang.</p></div>
-      <section class="panel log c-c"><h2 class="sh">Protokoll</h2><ol id="clog"></ol></section></div>`;
-    CMON = EKG.Monitor($('#mon'), () => { const i = RH_INFO[CR.rh]; return { rhythm: CR.shown ? i[0] : 'asys', hf: CR.phase === 'rosc' ? 96 : i[1], spo2: CR.phase === 'rosc' ? 95 : 0, showEkg: CR.shown, showPleth: CR.phase === 'rosc' }; });
-    ET.setCleanup(() => { CMON && CMON.stop(); CMON = null; });
+      <div class="stack c-b"><div class="casetools"><button type="button" class="btn sm" id="cundo" aria-keyshortcuts="Z" disabled>Rückgängig</button></div><div class="sr-only" id="clive" role="status" aria-live="polite"></div><div id="cmain"></div><div class="acts" id="cacts"></div><p class="hint">Jede Maßnahme kostet Zeit; während eines Zyklus laufen die Kompressionen weiter. Medikamente brauchen einen Zugang.</p></div>
+      <section class="panel log c-c" id="clogp"><h2 class="sh">Protokoll</h2><ol id="clog"></ol></section>
+      <nav class="casebar cprbar" aria-label="Megacode-Steuerung"><button type="button" class="btn" id="cundo2" disabled>Rückgängig</button><button type="button" class="btn" id="cjact">Maßnahmen</button><button type="button" class="btn" id="cjlog">Protokoll</button></nav></div>`;
+    const jumpTo = (el) => { if (!el) return; const pb = $('.playbar'); window.scrollTo({ top: el.getBoundingClientRect().top + scrollY - (pb ? pb.offsetHeight : 0) - 8, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); };
+    $('#cjact').onclick = () => jumpTo($('#cmain'));
+    $('#cjlog').onclick = () => jumpTo($('#clogp'));
+    $('#cundo').onclick = $('#cundo2').onclick = cprUndo;
+    if (ZKEY) document.removeEventListener('keydown', ZKEY);
+    const zKey = ZKEY = (e) => { if ((e.key === 'z' || e.key === 'Z') && !e.ctrlKey && !e.metaKey && !e.altKey && !/^(INPUT|TEXTAREA|SELECT)$/.test((e.target || {}).tagName || '') && !document.querySelector('dialog[open]')) { e.preventDefault(); cprUndo(); } };
+    document.addEventListener('keydown', zKey);
+    CMON = EKG.Monitor($('#mon'), () => { const i = RH_INFO[CR.rh]; return { rhythm: CR.shown ? i[0] : 'asys', hf: CR.phase === 'rosc' ? 96 : i[1], spo2: CR.phase === 'rosc' ? 95 : 0, showEkg: CR.shown, showPleth: CR.phase === 'rosc', noPleth: CR.phase !== 'rosc' }; });
+    ET.setCleanup(() => { CMON && CMON.stop(); CMON = null; document.removeEventListener('keydown', zKey); });
     cprDraw();
   }
   function cprEval() {
@@ -28290,7 +28339,7 @@ window.ET = window.ET || {};
   }
   route(/^\/reanimation\/megacode$/, () => {
     app().innerHTML = `<div class="pagehead"><a class="btn ghost sm" href="#/training">← Training</a><h1>Megacode</h1><p>Reanimation üben nach BPR ALS / PLS: Zyklen à 2 Minuten, Rhythmusanalyse, Defibrillation, Medikamente nach SAA, reversible Ursachen und Post-ROSC-Therapie.</p></div>
-    <div class="cards">${CPR_SCEN.map(s => { const b = P.cpr[s.id]; return `<a class="case" href="#/reanimation/megacode/${s.id}"><div class="case-top"><span class="tag">${s.mode === 'pls' ? 'PLS Kind' : 'ALS'}</span>${lvlDots(s.lvl)}</div><h2 class="sh">${esc(s.title)}</h2><p>${esc(s.alarm.replace(/^[^:]+:\s*/, ''))}</p><div class="case-bot">${b != null ? `<span class="best ${b >= 85 ? 'good' : b >= 65 ? 'warn' : 'bad'}">Bestwert ${b} %</span>` : '<span class="best none">Noch nicht gespielt</span>'}<span class="go">Starten →</span></div></a>`; }).join('')}</div>`;
+    <div class="cards">${CPR_SCEN.map(s => { const b = P.cpr[s.id]; return `<a class="case" href="#/reanimation/megacode/${s.id}"><div class="case-top"><span class="tag">${s.mode === 'pls' ? 'PLS Kind' : 'ALS'}</span>${lvlDots(s.lvl)}</div><h2 class="sh">${esc(s.title)}</h2><p>${esc(s.alarm.replace(/^[^:]+:\s*/, ''))}</p><div class="case-bot">${b != null ? `<span class="best ${b >= 85 ? 'good' : b >= 65 ? 'warn' : 'bad'}">Bestwert ${b} %</span>` : '<span class="best none">Noch nicht gespielt</span>'}<span class="go">Starten</span></div></a>`; }).join('')}</div>`;
   });
   route(/^\/reanimation\/megacode\/([\w-]+)$/, (id) => {
     const s = CPR_SCEN.find(x => x.id === id); if (!s) { location.hash = '#/reanimation/megacode'; return; }
@@ -28473,7 +28522,7 @@ window.ET = window.ET || {};
       <div class="tffold tfpage"><div class="tfin">
         <div class="row tfall"><a class="btn primary" href="#/lernen/quiz/alle/10">Quiz · 10 Fragen gemischt</a><a class="btn" href="#/lernen/quiz/alle/30">Quiz · 30 Fragen</a><a class="btn" href="#/lernen/karten/alle">Karteikarten: alle Themenfelder</a></div>
       <div class="tfl">${L.felder.map(f => { const m = mastery(f.id); return `<details class="panel tf"><summary><span class="tfn">${f.n}</span><b>${esc(f.name)}</b>${meter(m)}</summary>
-        <div class="row"><a class="btn sm" href="#/lernen/quiz/${f.id}/10">Quiz · 10 Fragen</a><a class="btn sm" href="#/lernen/quiz/${f.id}/20">Quiz · 20 Fragen</a><a class="btn sm" href="#/lernen/karten/${f.id}">Karteikarten</a><span class="note">${m.q} Fragen · ${m.c} Karten · ${f.subs.filter(([id]) => THEMEN[id]).length}/${f.subs.length} Lernseiten ausgearbeitet</span></div>
+        <div class="row"><a class="btn sm" href="#/lernen/quiz/${f.id}/10">Quiz · 10 Fragen</a><a class="btn sm" href="#/lernen/quiz/${f.id}/20">Quiz · 20 Fragen</a><a class="btn sm" href="#/lernen/karten/${f.id}">Karteikarten zum Themenfeld</a><span class="note">${m.q} Fragen · ${m.c} Karten · ${f.subs.filter(([id]) => THEMEN[id]).length}/${f.subs.length} Lernseiten ausgearbeitet</span></div>
         <ul class="subl">${f.subs.map(([id, name]) => { const s = mastery(id); return `<li><a class="subrow" href="#/lernen/thema/${id}"><span class="sn">${esc(name)}<span class="why">${THEMEN[id] ? 'ausgearbeitet · ' : ''}${seen(id) ? 'gelesen ✓ · ' : ''}${s.q} Fragen · ${s.c} Karten</span></span>${meter(s)}<span class="chev" aria-hidden="true">›</span></a></li>`; }).join('')}</ul></details>`; }).join('')}</div>
       </div></div>`;
   });
@@ -28538,7 +28587,7 @@ window.ET = window.ET || {};
         ${t.fallen && t.fallen.length ? `<section class="panel lfallen" id="ls-fallen"><h2 class="sh">Prüfungsfallen</h2><ul class="teach">${t.fallen.map(x => `<li>${rt(x)}</li>`).join('')}</ul></section>` : ''}
         ${t.quellen && t.quellen.length ? `<p class="note">Quellen: ${t.quellen.map(q => esc(srcShow(q))).join(' · ')}. Bei Abweichungen gilt die SAA/BPR 2025.</p>` : ''}`
       : `<section class="panel"><p><b>Diese Lernseite ist noch nicht ausgearbeitet.</b> Sag Claude im App-Ordner: „Füge Themenfeld ${S.tf.n} zur App hinzu“. Bis dahin findest du unten alles, was die App zu diesem Thema schon hat.</p></section>`}
-      <section class="panel" id="ls-ueben"><h2 class="sh">Üben</h2><div class="row">${m.q ? `<a class="btn primary" href="#/lernen/quiz/${sub}/10">Quiz · ${Math.min(10, m.q)} von ${m.q} Fragen</a>` : ''}${m.c ? `<a class="btn" href="#/lernen/karten/${sub}">Karteikarten (${m.c})</a>` : ''}${!m.q && !m.c ? '<span class="note">Noch keine Fragen oder Karten.</span>' : ''}</div>${m.a ? meter(m) : ''}</section>
+      <section class="panel" id="ls-ueben"><h2 class="sh">Üben</h2><div class="row">${m.q ? `<a class="btn primary" href="#/lernen/quiz/${sub}/10">Quiz · ${Math.min(10, m.q)} von ${m.q} Fragen</a>` : ''}${m.c ? `<a class="btn" href="#/lernen/karten/${sub}">Karteikarten zum Thema (${m.c})</a>` : ''}${!m.q && !m.c ? '<span class="note">Noch keine Fragen oder Karten.</span>' : ''}</div>${m.a ? meter(m) : ''}</section>
       ${links.length ? `<section class="panel"><h2 class="sh">Passt dazu in der App</h2>${linkGroups(links).map(([g, ls]) => `<div class="lgrp"><h3 class="lgh">${g}</h3><div class="chips llinks">${ls.map(([l, h]) => `<a class="chip" href="${h}">${esc(l.replace(/^(Fall|Megacode|Score): /, ''))}</a>`).join('')}</div></div>`).join('')}</section>` : ''}
       <div class="row"><button class="btn ${seen(sub) ? 'good' : ''}" id="seen">${seen(sub) ? '✓ Als gelesen markiert' : 'Als gelesen markieren'}</button>
         ${prev ? `<a class="btn ghost" href="#/lernen/thema/${prev[0]}">← ${esc(prev[1])}</a>` : ''}${next ? `<a class="btn ghost" href="#/lernen/thema/${next[0]}">${esc(next[1])} →</a>` : ''}</div>`;
@@ -28867,13 +28916,14 @@ window.ET = window.ET || {};
   }
 
   // ---------- Übersicht fällig heute · neu · gelernt (auch in den Decks) ----------
-  function srsPanel(key, href) {
+  // Kritik 12, F12: scope = Name des Bereichs im Knopf („Karteikarten lernen · Medikamente (12)“), damit jeder Einstieg sagt, welche Karten er meint
+  function srsPanel(key, href, scope) {
     const now = Date.now();   // ein Zeitpunkt für Zahl und Knopf – sonst kann eine Karte dazwischen fällig werden (Zahl ≠ Knopf um 1)
     const f = typeof key === 'function' ? key : deckFilter(key), s = S.summary(f, now), q = S.queue(f, now), n = q.all.length;
     const ahead = !n && S.next(f, now), inMs = ahead ? S.nextLearnIn(f, now) : null;   // Kritik 11, F12: Lernkarte in den nächsten 20 min → schon jetzt lernbar (wie die Lernansicht)
     return `<section class="panel srsum"><div class="srstats">
         <div><b>${s.due}</b><span>jetzt fällig</span></div><div><b>${s.fresh}</b><span>neu heute</span></div><div><b>${s.learned}</b><span>gelernt von ${s.total}</span></div></div>
-      ${n ? `<div class="row"><a class="btn primary" href="${href}">Karteikarten lernen (${n})</a></div>` : ahead ? `<div class="row"><a class="btn primary" href="${href}">Jetzt schon lernen</a></div><p class="note">Die nächste Karte wäre ${inMs ? 'in ' + S.fmtIvl(inMs) : 'gleich'} dran – frische Fehler darfst du vorziehen.</p>` : `<p class="note">Gerade ist nichts fällig${s.total ? ' – die nächsten Karten kommen, sobald sie dran sind' : ''}.</p>`}${s.later ? `<p class="note">Später heute ${s.later === 1 ? 'kommt noch 1 Karte' : `kommen noch ${s.later} Karten`} wieder.</p>` : ''}</section>`;   // Kritik 10, F10: Zahl = Knopf = Badge   // Kritik 9, F2: kein Hauptknopf ins Leere
+      ${n ? `<div class="row"><a class="btn primary" href="${href}">Karteikarten lernen${scope ? ' · ' + esc(scope) : ''} (${n})</a></div>` : ahead ? `<div class="row"><a class="btn primary" href="${href}">Jetzt schon lernen</a></div><p class="note">Die nächste Karte wäre ${inMs ? 'in ' + S.fmtIvl(inMs) : 'gleich'} dran – frische Fehler darfst du vorziehen.</p>` : `<p class="note">Gerade ist nichts fällig${s.total ? ' – die nächsten Karten kommen, sobald sie dran sind' : ''}.</p>`}${s.later ? `<p class="note">Später heute ${s.later === 1 ? 'kommt noch 1 Karte' : `kommen noch ${s.later} Karten`} wieder.</p>` : ''}</section>`;   // Kritik 10, F10: Zahl = Knopf = Badge   // Kritik 9, F2: kein Hauptknopf ins Leere
   }
 
   // ---------- Lernansicht ----------
@@ -28944,7 +28994,7 @@ window.ET = window.ET || {};
   // ---------- Seite „Karten wiederholen“ ----------
   route(/^\/karten$/, () => {
     app().innerHTML = `<div class="pagehead"><h1>Karteikarten</h1><p>Alle Karteikarten der App in einem gemeinsamen Plan: Die App plant, wann jede Karte wiederkommt – fällige zuerst, dann bis zu ${S.cfg().newPerDay} neue pro Tag. Nach „Antwort zeigen“ sagst du selbst, wie gut du es wusstest.</p></div>
-      ${srsPanel(null, '#/karten/lernen')}
+      ${srsPanel(null, '#/karten/lernen', 'alle Bereiche')}
       <section class="panel"><h2 class="sh">Nach Bereich</h2>${deckRows(DECK_NAMES)}</section>
       <p class="note">Wie viele neue Karten pro Tag dazukommen, stellst du im <a href="#/profil/einstellungen">Profil → Einstellungen</a>. „Ein Medikament üben“ und das Quiz bleiben freies Üben und ändern keine Termine.</p>`;
   });
@@ -28989,7 +29039,7 @@ window.ET = window.ET || {};
     const prev = T[i - 1], next = T[i + 1], ln = [...extraLinks, ...links(t)];
     return `${t.merke && t.merke.length ? `<section class="panel lmerke"><h2 class="sh">Merke</h2><ul class="teach">${t.merke.map(x => `<li>${rt(x)}</li>`).join('')}</ul></section>` : ''}
       ${t.fallen && t.fallen.length ? `<section class="panel lfallen"><h2 class="sh">Prüfungsfallen</h2><ul class="teach">${t.fallen.map(x => `<li>${rt(x)}</li>`).join('')}</ul></section>` : ''}
-      <section class="panel"><h2 class="sh">Üben</h2><div class="row"><a class="btn primary" href="#/lernen/quiz/${t.sub}/10">Quiz zum Thema</a><a class="btn" href="#/lernen/karten/${t.sub}">Karteikarten</a>${t.id === 'sinnhaft' ? '<a class="btn" href="#/einsatz-scores/sinnhaft">SINNHAFT im Einsatz abhaken</a>' : ''}</div><p class="note">Fragen aus Themenfeld 2 – ${esc((window.ET_LERN.felder[1].subs.find(s => s[0] === t.sub) || [, ''])[1])}.</p></section>
+      <section class="panel"><h2 class="sh">Üben</h2><div class="row"><a class="btn primary" href="#/lernen/quiz/${t.sub}/10">Quiz zum Thema</a><a class="btn" href="#/lernen/karten/${t.sub}">Karteikarten zum Thema</a>${t.id === 'sinnhaft' ? '<a class="btn" href="#/einsatz-scores/sinnhaft">SINNHAFT im Einsatz abhaken</a>' : ''}</div><p class="note">Fragen aus Themenfeld 2 – ${esc((window.ET_LERN.felder[1].subs.find(s => s[0] === t.sub) || [, ''])[1])}.</p></section>
       ${ln.length ? `<section class="panel"><h2 class="sh">Passt dazu in der App</h2><div class="chips llinks">${ln.map(([l, h]) => `<a class="chip" href="${h}">${esc(l)}</a>`).join('')}</div></section>` : ''}
       <div class="row"><button class="btn ${seen(t.id) ? 'good' : ''}" id="hseen">${seen(t.id) ? '✓ Als gelesen markiert' : 'Als gelesen markieren'}</button>
         ${prev ? `<a class="btn ghost" href="#/herangehensweise/${prev.id}">← ${esc(prev.t)}</a>` : ''}${next ? `<a class="btn ghost" href="#/herangehensweise/${next.id}">${esc(next.t)} →</a>` : ''}</div>`;
@@ -29106,7 +29156,7 @@ window.ET = window.ET || {};
     const recs = [];
     // Karteikarten (FSRS): fällige zuerst, dann neue bis zum Tageslimit – Wissenslücke ist dabei
     const q = ET.SRS.queue(null), due = q.learn.length + q.review.length, gd = gapDue().length;
-    if (due || q.fresh.length) recs.push({ i: '🃏', t: due ? `${due} ${due === 1 ? 'Karte' : 'Karten'} fällig${q.fresh.length ? ` · ${q.fresh.length} neu` : ''}` : `${q.fresh.length} neue Karten für heute`, d: gd ? `Davon ${gd} aus der Wissenslücke – Fehler wiederholen, solange sie frisch sind.` : 'Karten wiederholen: fällige zuerst, dann neue.', h: '#/karten/lernen' });
+    if (due || q.fresh.length) recs.push({ i: '🃏', t: due ? `${due} ${due === 1 ? 'Karte' : 'Karten'} fällig${q.fresh.length ? ` · ${q.fresh.length} neu` : ''}` : `${q.fresh.length} neue Karten für heute`, d: gd ? `Davon ${gd} aus der Wissenslücke – Fehler wiederholen, solange sie frisch sind.` : 'Alle Bereiche der App: fällige zuerst, dann neue.', h: '#/karten/lernen' });
     const tfs = L.felder.map(f => { const m = mastery(f.id); return { f, p: m.n ? m.k / m.n : 0 }; }).sort((a, b) => a.p - b.p);
     const weak = tfs[0];
     // noch nichts geübt: kein „schwächstes Themenfeld (0 %)“, sondern ein Einstieg (Impeccable Kritik 2, F5)
@@ -29118,7 +29168,7 @@ window.ET = window.ET || {};
     const c = unplayed.find(x => subsOf.has(caseSub(x))) || unplayed.sort((a, b) => a.level - b.level)[0]
       || CASES.filter(x => P.best[x.id] < 85).sort((a, b) => P.best[a.id] - P.best[b.id])[0];
     if (c) recs.push({ i: '🚑', t: `Fall: ${c.title}`, d: P.best[c.id] == null ? `Noch nicht gespielt · ${c.cat}` : `Bestwert ${P.best[c.id]} % – nochmal versuchen`, h: `#/fall/${c.id}` });
-    if (P.ekg.rhythm == null || P.ekg.rhythm < 8) recs.push({ i: '💓', t: 'EKG: Rhythmus erkennen', d: P.ekg.rhythm == null ? '34 Rhythmen – noch keine Runde gespielt.' : `Bestwert ${P.ekg.rhythm}/10 – Ziel 8.`, h: '#/ekg/rhythm' });
+    if (P.ekg.rhythm == null || P.ekg.rhythm < 8) recs.push({ i: '💓', t: 'EKG: Rhythmus erkennen', d: P.ekg.rhythm == null ? `${Object.keys(ET.EKG.INFO).length - 1} Rhythmen – noch keine Runde gespielt.` : `Bestwert ${P.ekg.rhythm}/10 – Ziel 8.`, h: '#/ekg/rhythm' });
     else if (P.ekg.shock == null || P.ekg.shock < 9) recs.push({ i: '⚡', t: 'EKG: Schockbar oder nicht?', d: 'Inklusive feinem Kammerflimmern und Torsade.', h: '#/ekg/shock' });
     const cpr = CPR_SCEN.find(x => P.cpr[x.id] == null) || CPR_SCEN.find(x => P.cpr[x.id] < 85);
     if (cpr) recs.push({ i: '❤️', t: `Megacode: ${cpr.title}`, d: P.cpr[cpr.id] == null ? 'Noch nicht gespielt.' : `Bestwert ${P.cpr[cpr.id]} %.`, h: `#/reanimation/megacode/${cpr.id}` });
@@ -29134,7 +29184,7 @@ window.ET = window.ET || {};
     const recs = recommendations().filter(r => r.h !== '#/karten/lernen' && r.h !== '#/luecken/lernen').slice(0, first ? 1 : 3);
     return `<section class="panel today"><h2>${first ? 'Als Nächstes' : 'Heute empfohlen'}</h2>
       ${runs + cpr + ans ? `<p class="note">Heute erledigt: ${runs} ${runs === 1 ? 'Fall' : 'Fälle'} · ${cpr} Megacode · ${ans} ${ans === 1 ? 'Frage / Karte' : 'Fragen / Karten'}</p>` : ''}
-      ${recs.length ? `<div class="recs">${recs.map(r => `<a class="rec" href="${r.h}"><span class="ri" aria-hidden="true">${ET.ico(r.i)}</span><span><b>${esc(r.t)}</b><span class="why">${esc(r.d)}</span></span></a>`).join('')}</div>` : '<p class="note">Für heute ist alles erledigt.</p>'}</section>`;
+      ${recs.length ? `<div class="recs">${ET.hubRows(recs.map(r => [r.h, r.i, r.t, r.d]))}</div>` : '<p class="note">Für heute ist alles erledigt.</p>'}</section>`;
   }
   // „Wiederholen“: Wissenslücke zuerst, dann fällige Karten, dann alle Decks als kompakte Liste
   function reviewHTML() {
@@ -29239,7 +29289,7 @@ window.ET = window.ET || {};
     }
     const st = stations(ex), all = st.every(s => s.pct != null);
     app().innerHTML = `<div class="pagehead"><h1>Prüfungssimulation</h1><p>Gestartet ${new Date(ex.at).toLocaleString('de-DE', { dateStyle: 'short', timeStyle: 'short' })}. Bearbeite alle drei Stationen.</p></div>
-      <div class="cards">${st.map((s, i) => `<a class="case" href="${s.href}"><div class="case-top"><span class="tag">Station ${i + 1}</span>${s.pct != null ? `<span class="best ${s.pct >= 70 ? 'good' : 'bad'}">${s.pct} %</span>` : ''}</div><h3>${esc(s.t)}</h3><p>${esc(s.d)}</p><div class="case-bot"><span class="go">${s.pct != null ? 'Erledigt' : 'Starten →'}</span></div></a>`).join('')}</div>
+      <div class="cards">${st.map((s, i) => `<a class="case" href="${s.href}"><div class="case-top"><span class="tag">Station ${i + 1}</span>${s.pct != null ? `<span class="best ${s.pct >= 70 ? 'good' : 'bad'}">${s.pct} %</span>` : ''}</div><h3>${esc(s.t)}</h3><p>${esc(s.d)}</p><div class="case-bot"><span class="go">${s.pct != null ? 'Erledigt' : 'Starten'}</span></div></a>`).join('')}</div>
       <div class="row">${all ? '<button class="btn primary big" id="fin">Prüfung abschließen & Bericht</button>' : '<p class="note">Der Bericht wird freigeschaltet, sobald alle drei Stationen erledigt sind.</p>'}<button class="btn ghost" id="abort">Prüfung abbrechen</button></div>`;
     if (all) $('#fin').onclick = () => finish();
     $('#abort').onclick = () => { if (confirm('Prüfung abbrechen? Die Ergebnisse dieser Prüfung werden verworfen.')) { delete P.exam; save(); examBar(); render(); } };
@@ -29719,7 +29769,7 @@ window.ET = window.ET || {};
     const got = (ET.BADGES || []).filter(b => (P.badges || {})[b[0]]).length, st = ET.streak ? ET.streak() : { n: 0 };
     const fresh = !played.length && !tfK && !cprDone.length && !skDone.length && !exams.length;   // Kritik 8, F16: ohne Daten keine leeren Balken
     app().innerHTML = `<div class="pagehead"><h1>Profil</h1><p>Level, Lernfortschritt, Erfolge, Sicherung und Einstellungen – alles liegt nur auf diesem Gerät.</p><p class="aprof"><a href="#/anleitung">${ET.ico('📖')} So funktioniert's – Einstieg in die App</a></p></div>
-      ${fresh ? `<section class="panel welcome"><h2>Noch nichts geübt</h2><p>Nach deinem ersten Fall stehen hier Bestwerte, Fortschritt je Themenfeld und deine Abzeichen.</p><div class="row"><a class="btn primary" href="#/faelle">Fall auswählen</a></div></section>` : ''}
+      ${fresh ? `<section class="panel welcome"><h2>Noch nichts geübt</h2><p>Nach deinem ersten Fall stehen hier Bestwerte, Fortschritt je Themenfeld und deine Abzeichen.</p><div class="row"><a class="btn primary" href="#/faelle">Ersten Fall auswählen</a></div></section>` : ''}
       ${ET.gamePanel ? ET.gamePanel() : ''}
       ${needsBackup() ? `<section class="panel backupbar" id="bkWarn"><span>${ET.ico('💾')} <b>${days == null ? 'Dein Lernstand wurde noch nie gesichert.' : `Letzte Sicherung vor ${days} Tagen.`}</b> Er liegt nur in diesem Browser – sichere ihn regelmäßig.</span>
         <span class="row"><button class="btn primary sm" id="bkNow">Jetzt sichern</button><a class="btn sm" href="#/profil/sicherung">Teilen / Übertragen</a></span></section>` : ''}

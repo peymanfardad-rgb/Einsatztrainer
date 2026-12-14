@@ -10,7 +10,7 @@ window.ET = window.ET || {};
     const recs = [];
     // Karteikarten (FSRS): fällige zuerst, dann neue bis zum Tageslimit – Wissenslücke ist dabei
     const q = ET.SRS.queue(null), due = q.learn.length + q.review.length, gd = gapDue().length;
-    if (due || q.fresh.length) recs.push({ i: '🃏', t: due ? `${due} ${due === 1 ? 'Karte' : 'Karten'} fällig${q.fresh.length ? ` · ${q.fresh.length} neu` : ''}` : `${q.fresh.length} neue Karten für heute`, d: gd ? `Davon ${gd} aus der Wissenslücke – Fehler wiederholen, solange sie frisch sind.` : 'Karten wiederholen: fällige zuerst, dann neue.', h: '#/karten/lernen' });
+    if (due || q.fresh.length) recs.push({ i: '🃏', t: due ? `${due} ${due === 1 ? 'Karte' : 'Karten'} fällig${q.fresh.length ? ` · ${q.fresh.length} neu` : ''}` : `${q.fresh.length} neue Karten für heute`, d: gd ? `Davon ${gd} aus der Wissenslücke – Fehler wiederholen, solange sie frisch sind.` : 'Alle Bereiche der App: fällige zuerst, dann neue.', h: '#/karten/lernen' });
     const tfs = L.felder.map(f => { const m = mastery(f.id); return { f, p: m.n ? m.k / m.n : 0 }; }).sort((a, b) => a.p - b.p);
     const weak = tfs[0];
     // noch nichts geübt: kein „schwächstes Themenfeld (0 %)“, sondern ein Einstieg (Impeccable Kritik 2, F5)
@@ -22,7 +22,7 @@ window.ET = window.ET || {};
     const c = unplayed.find(x => subsOf.has(caseSub(x))) || unplayed.sort((a, b) => a.level - b.level)[0]
       || CASES.filter(x => P.best[x.id] < 85).sort((a, b) => P.best[a.id] - P.best[b.id])[0];
     if (c) recs.push({ i: '🚑', t: `Fall: ${c.title}`, d: P.best[c.id] == null ? `Noch nicht gespielt · ${c.cat}` : `Bestwert ${P.best[c.id]} % – nochmal versuchen`, h: `#/fall/${c.id}` });
-    if (P.ekg.rhythm == null || P.ekg.rhythm < 8) recs.push({ i: '💓', t: 'EKG: Rhythmus erkennen', d: P.ekg.rhythm == null ? '34 Rhythmen – noch keine Runde gespielt.' : `Bestwert ${P.ekg.rhythm}/10 – Ziel 8.`, h: '#/ekg/rhythm' });
+    if (P.ekg.rhythm == null || P.ekg.rhythm < 8) recs.push({ i: '💓', t: 'EKG: Rhythmus erkennen', d: P.ekg.rhythm == null ? `${Object.keys(ET.EKG.INFO).length - 1} Rhythmen – noch keine Runde gespielt.` : `Bestwert ${P.ekg.rhythm}/10 – Ziel 8.`, h: '#/ekg/rhythm' });
     else if (P.ekg.shock == null || P.ekg.shock < 9) recs.push({ i: '⚡', t: 'EKG: Schockbar oder nicht?', d: 'Inklusive feinem Kammerflimmern und Torsade.', h: '#/ekg/shock' });
     const cpr = CPR_SCEN.find(x => P.cpr[x.id] == null) || CPR_SCEN.find(x => P.cpr[x.id] < 85);
     if (cpr) recs.push({ i: '❤️', t: `Megacode: ${cpr.title}`, d: P.cpr[cpr.id] == null ? 'Noch nicht gespielt.' : `Bestwert ${P.cpr[cpr.id]} %.`, h: `#/reanimation/megacode/${cpr.id}` });
@@ -38,7 +38,7 @@ window.ET = window.ET || {};
     const recs = recommendations().filter(r => r.h !== '#/karten/lernen' && r.h !== '#/luecken/lernen').slice(0, first ? 1 : 3);
     return `<section class="panel today"><h2>${first ? 'Als Nächstes' : 'Heute empfohlen'}</h2>
       ${runs + cpr + ans ? `<p class="note">Heute erledigt: ${runs} ${runs === 1 ? 'Fall' : 'Fälle'} · ${cpr} Megacode · ${ans} ${ans === 1 ? 'Frage / Karte' : 'Fragen / Karten'}</p>` : ''}
-      ${recs.length ? `<div class="recs">${recs.map(r => `<a class="rec" href="${r.h}"><span class="ri" aria-hidden="true">${ET.ico(r.i)}</span><span><b>${esc(r.t)}</b><span class="why">${esc(r.d)}</span></span></a>`).join('')}</div>` : '<p class="note">Für heute ist alles erledigt.</p>'}</section>`;
+      ${recs.length ? `<div class="recs">${ET.hubRows(recs.map(r => [r.h, r.i, r.t, r.d]))}</div>` : '<p class="note">Für heute ist alles erledigt.</p>'}</section>`;
   }
   // „Wiederholen“: Wissenslücke zuerst, dann fällige Karten, dann alle Decks als kompakte Liste
   function reviewHTML() {

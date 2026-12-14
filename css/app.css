@@ -933,8 +933,6 @@ details.kbinfo>summary{cursor:pointer;font-weight:700}
 .wdh .hrow{box-shadow:none}
 .decks>summary{cursor:pointer;font-weight:700;padding:10px 2px;min-height:44px;display:flex;align-items:center}
 .decks>summary::-webkit-details-marker{display:none}
-.decks>summary::before{content:"▸";width:18px;color:var(--muted)}
-.decks[open]>summary::before{content:"▾"}
 .decks .srsdecks{margin:4px 0 8px}
 .today .recs{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
 .today .rec{padding:8px 12px}
@@ -1628,3 +1626,37 @@ body.lookup .drug>summary>:is(b,.hb)+span{flex-basis:100%}
   .fbtoast:has(p.err,p.warn) p.info.dose{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
   .fbtoast{max-height:38vh}
 }
+
+/* ===== Kritik 12, Schritt 3: Einheitlichkeit ===== */
+/* F9: Auswahl und Auflösung nicht nur über Farbe – Haken / Kreuz im Kästchen + kurzes Wort am Ende */
+.mco .box{display:grid;place-items:center;color:#fff;font-size:.8rem;font-weight:800;line-height:1}
+.mco.on .box::before,.mco.right .box::before{content:"✓"}
+.mco.wrong .box::before{content:"✕"}
+.mco:is(.right,.wrong,.missed)::after,.ans:is(.right,.wrong)::after{margin-left:auto;flex:none;align-self:center;font-size:.8rem;font-weight:700;padding-left:8px}
+.mco.right::after{content:"Richtig";color:var(--good)}
+.mco.wrong::after{content:"Falsch";color:var(--bad)}
+.mco.missed::after{content:"Fehlte";color:var(--good)}
+.ans:is(.right,.wrong){display:flex;align-items:center}
+.ans.right::after{content:"✓ Richtig"}
+.ans.wrong::after{content:"✕ Deine Wahl"}
+.df-dosis h3{color:var(--ink)}   /* F29: Grün heißt „richtig“ – Abschnittsüberschrift in Schriftfarbe */
+.askdlg{width:min(420px,calc(100vw - 32px))}
+.askdlg .askq{margin:0;font-size:1.02rem;line-height:1.45}
+.askact{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+/* F10: Megacode im Spieler-Rahmen des Falls – Leiste unten (Rückgängig · Maßnahmen · Protokoll), Platz darüber */
+@media (max-width:899px){body.playing .cpr{padding-bottom:calc(68px + env(safe-area-inset-bottom))}}
+/* F23: Rhythmus-Entscheidung – vier gleichwertige Knöpfe im Raster */
+.cprdec{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.cprdec .btn{min-height:52px;white-space:normal;line-height:1.25}
+/* F13: ein Aufklapp-Zeichen überall – ▾ rechts, dreht beim Öffnen (Krankheitsbild-Abschnitte, Kompendium, GCS-Erklärung, Heute-Decks) */
+:is(details.kbvoll,details.kbsec,.dinstr)>summary{list-style:none;display:flex;align-items:center;gap:8px;min-height:44px}
+:is(details.kbvoll,details.kbsec,.dinstr)>summary::-webkit-details-marker{display:none}
+:is(details.kbvoll,details.kbsec,.dinstr)>summary::after{content:"▾";margin-left:auto;color:var(--muted);transition:transform .2s}
+:is(details.kbvoll,details.kbsec,.dinstr)[open]>summary::after{transform:rotate(180deg)}
+.decks>summary::after{content:"▾";margin-left:auto;color:var(--muted);transition:transform .2s}
+.decks[open]>summary::after{transform:rotate(180deg)}
+@media (prefers-reduced-motion:reduce){:is(details.kbvoll,details.kbsec,.dinstr,.decks)>summary::after{transition:none}}
+/* F17: Heute empfohlen = dieselben Zeilen wie „Wiederholen“ (hubRows) – .recs ist nur noch der Rahmen */
+.today .recs{display:block;margin-top:8px}
+.today .recs .hubl{margin:0}
+.cpr #cnums{grid-template-columns:repeat(3,minmax(0,1fr))}   /* F10: Einsatzzeit steht als Uhr oben – drei Kacheln in einer Reihe */

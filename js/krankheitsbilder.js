@@ -50,7 +50,10 @@ window.ET = window.ET || {};
   // Ordner nach Fachgebiet (Fahrplan Schritt 35, ENTSCHIEDEN 09.12.2026; wie die Dateinamen in Sources/Themenbloecke, Symbole wie im Tab Einsatz)
   const GEBIETE = [['kardio', 'Herz & Kreislauf', '❤️'], ['gefaesse', 'Gefäße', '🩸'], ['neuro', 'Neurologie', '🧠'], ['schock', 'Schock & Anaphylaxie', '⚡'], ['trauma', 'Trauma', '🚑'],
     ['gyn', 'Gynäkologie & Geburtshilfe', '🤰'], ['paed', 'Pädiatrie', '🧸'], ['tox', 'Toxikologie', '☠️'], ['umwelt', 'Thermische & Umweltnotfälle', '🔥']];
-  const groups = (list) => GEBIETE.map(([g, name, icon]) => { const items = list.filter(it => it.gebiet === g); return items.length ? { name, items, icon } : null; }).filter(Boolean);
+  // Kritik 12, F15: Ordner = gemeinsame Fachgebiete (wie Fälle); Gefäße + Schock zu Herz & Kreislauf, Anaphylaxie zu Toxikologie & Allergie
+  const KB_FACH = { kardio: 'herz', gefaesse: 'herz', schock: 'herz', neuro: 'neuro', paed: 'kind', gyn: 'gyn', tox: 'tox', umwelt: 'umwelt', trauma: 'trauma' };
+  const kbFach = (it) => /anaphylax/i.test(it.id + ' ' + it.name) ? 'tox' : KB_FACH[it.gebiet] || 'herz';
+  const groups = (list) => ET.fachGroups(list, kbFach);
 
   makeDeck({
     key: 'kb', base: '/krankheitsbilder', title: 'Krankheitsbilder', one: 'Krankheitsbild', many: 'Krankheitsbilder',

@@ -8,19 +8,10 @@ window.ET = window.ET || {};
   let listCat = 'Alle';
   // Ordner im Fälle-Tab: Kategorien (c.cat) zusammengefasst; einzelne Fälle per id umsortiert.
   // Neue Kategorie ohne Ordner landet automatisch in „Weitere Fälle“.
-  const FOLDERS = [
-    { id: 'herz', name: 'Herz & Kreislauf', icon: '❤️', cats: ['Kardiologie', 'Gefäße'] },
-    { id: 'atmung', name: 'Atmung', icon: '🌬️', cats: ['Atmung'] },
-    { id: 'neuro', name: 'Neurologie', icon: '🧠', cats: ['Neurologie'] },
-    { id: 'stoff', name: 'Stoffwechsel', icon: '🩸', cats: ['Stoffwechsel'] },
-    { id: 'infekt', name: 'Infektion & Sepsis', icon: '🦠', cats: ['Infektion'] },
-    { id: 'tox', name: 'Toxikologie & Allergie', icon: '☠️', cats: ['Toxikologie', 'Allergie'] },
-    { id: 'abdomen', name: 'Abdomen', icon: '🩺', cats: ['Abdomen'] },
-    { id: 'gyn', name: 'Gynäkologie & Geburtshilfe', icon: '🤰', cats: ['Gynäkologie', 'Geburtshilfe'] },
-    { id: 'kind', name: 'Pädiatrie', icon: '🧸', cats: ['Pädiatrie'] },
-    { id: 'trauma', name: 'Trauma', icon: '🚑', cats: ['Trauma'] },
-    { id: 'umwelt', name: 'Thermische & Umweltnotfälle', icon: '🔥', cats: ['Umwelt'], ids: ['strom', 'verbrennung'] }
-  ];
+  // Ordner = gemeinsame Fachgebiet-Liste ET.FACH (Kritik 12, F15); hier nur, welche Fall-Kategorien hineingehören
+  const FCATS = { herz: ['Kardiologie', 'Gefäße'], atmung: ['Atmung'], neuro: ['Neurologie'], stoff: ['Stoffwechsel'], infekt: ['Infektion'], tox: ['Toxikologie', 'Allergie'],
+    abdomen: ['Abdomen'], gyn: ['Gynäkologie', 'Geburtshilfe'], kind: ['Pädiatrie'], trauma: ['Trauma'], umwelt: ['Umwelt'] };
+  const FOLDERS = ET.FACH.map(f => ({ ...f, cats: FCATS[f.id] || [], ids: f.id === 'umwelt' ? ['strom', 'verbrennung'] : undefined }));
   const folderName = (c) => (FOLDERS.find(f => f.id === folderOf(c)) || { name: c.cat }).name;   // Fall-Kopf und Auswertung: derselbe Name wie der Ordner (Impeccable Kritik 4, F27)
   const folderOf = (c) => (FOLDERS.find(f => (f.ids || []).includes(c.id)) || FOLDERS.find(f => f.cats.includes(c.cat)) || { id: 'rest' }).id;
   const OPEN_KEY = 'et-faelle-open';
@@ -1134,7 +1125,11 @@ window.ET = window.ET || {};
   }
   // Kritik 10, F11: Fall ohne Wertung verlassen – kein Eintrag in den Ergebnissen, keine Lückenkarten, „Fall fortsetzen“ gelöscht
   function discardCase() {
-    if (actsDone(RUN) >= 3 && !confirm('Fall ohne Wertung abbrechen? Deine Maßnahmen werden nicht gespeichert.')) return false;
+    // Kritik 12, F31: Rückfrage als App-Dialog (ET.ask) statt Browser-confirm(); die Übergabe schließt erst nach „Ohne Wertung abbrechen“
+    if (actsDone(RUN) >= 3) { ET.ask('Fall ohne Wertung abbrechen? Deine Maßnahmen werden nicht gespeichert.', 'Ohne Wertung abbrechen', 'Weiterspielen').then(ok => { if (!ok) return; const h = $('#handover'); if (h && h.open) h.close(); dropCase(); }); return false; }
+    return dropCase();
+  }
+  function dropCase() {
     RUN.finished = true; RUN.log = []; MON && MON.stop(); document.body.classList.remove('playing');
     try { localStorage.removeItem(RUN_KEY); } catch (e) { }
     ET.runCleanup(); location.hash = '#/faelle';

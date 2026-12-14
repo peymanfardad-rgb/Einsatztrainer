@@ -71,11 +71,11 @@ window.ET = window.ET || {};
       const x = gapQuestion(key); if (!x) return null;
       const sel = new Set(), pic = x.ekg ? `<div class="strip zoomable" tabindex="0">${EKG.stripSVG(x.ekg)}</div>` : x.twelve ? `<div class="strip zoomable tw" tabindex="0">${EKG.twelveSVG(x.twelve)}</div>` : '';
       return {
-        html: `${pic}<h2 class="qq">${esc(x.q)}</h2>${x.multi ? '<p class="note">Eine oder mehrere Antworten sind richtig.</p>' : '<p class="note">Eine Antwort ist richtig.</p>'}
+        html: `${pic}<h2 class="qq">${esc(x.q)}</h2><p class="note">Eine oder mehrere Antworten sind richtig.</p>
           <div class="mc">${x.o.map((o, j) => `<button type="button" class="mco" data-j="${j}" aria-pressed="false"><span class="box"></span><span>${esc(o)}</span></button>`).join('')}</div>`,
         bind: (root) => $$('.mco', root).forEach(b => b.onclick = () => {
           if (b.disabled) return; const j = +b.dataset.j;
-          if (!x.multi) { sel.clear(); $$('.mco', root).forEach(o => { o.classList.remove('on'); o.setAttribute('aria-pressed', 'false'); }); }
+          // Kritik 12, F8: überall dieselbe Regel wie in der Prüfung – eine oder mehrere Antworten wählbar, gleicher Hinweis
           sel.has(j) ? sel.delete(j) : sel.add(j); b.classList.toggle('on', sel.has(j)); b.setAttribute('aria-pressed', sel.has(j));
         }),
         check: () => {
@@ -113,7 +113,7 @@ window.ET = window.ET || {};
     const empty = !all.length;
     app().innerHTML = `<div class="pagehead"><h1>Wissenslücke</h1><p>Hier landen automatisch deine Fehler aus Fällen, Megacode, EKG-Trainer, Quiz und Prüfungssimulation – sie kommen als Karteikarten wieder, bis sie sitzen.</p></div>
       ${empty ? `<section class="panel empty-state"><p>Noch keine Wissenslücken.</p><p>Spiele einen Fall (<a href="#/faelle">Training → Fälle</a>) oder mache ein Quiz (<a href="#/themenfelder">Wissen → Themenfelder</a>) – Fehler landen automatisch hier.</p></section>`
-        : (ET.srsPanel ? ET.srsPanel(isGap, '#/luecken/lernen') : '')}
+        : (ET.srsPanel ? ET.srsPanel(isGap, '#/luecken/lernen', 'Wissenslücke') : '')}
       ${hard.length ? `<details class="panel" id="hardp"><summary><b>Schwierige Karten (${hard.length})</b><span class="note"> · alle Karten, die du mindestens 2× vergessen hast</span></summary>
         <ul class="gapl">${hard.map(id => `<li><span>${esc(label(id))}<span class="why">${esc(deckName(id))} · ${P.srs[id].c.lapses}× vergessen · ${relDue(P.srs[id].c.due)}</span></span></li>`).join('')}</ul></details>` : ''}
       <div id="gaplist">${Object.entries(bySrc).map(([s, list]) => `<section class="panel"><h2 class="sh">${esc(s)} <small>${list.length}</small></h2><ul class="gapl">${list.map(g => `<li><span>${esc(g.front)}<span class="why">${isQuizGap(g.key) ? 'Quiz · ' : ''}${esc(g.src || '')} · ${statusOf(g)}${g.n > 1 ? ` · ${g.n}× falsch` : ''}</span></span><button type="button" class="btn ghost sm gapdel" data-del="${esc(g.key)}" aria-label="Karte löschen: ${esc(g.front)}">Löschen</button></li>`).join('')}</ul></section>`).join('')}</div>
