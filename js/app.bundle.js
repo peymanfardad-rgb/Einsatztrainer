@@ -11850,7 +11850,7 @@ window.ET_LERN.karten.push(
  *   (Blutvolumen + 30–50 %); App-Krankheitsbilder (SAA-geprüft). Werte-Quelle je Stufe: 'S' = SAA/BPR, 'L' = Lehrbuch. SAA/BPR gewinnt. */
 window.ET_ABCDE = {
   quelle: 'SAA/BPR 2025 S. 75–76; Prüfungswissen Notfallsanitäter Tab. 2.6–2.10; Normwerte Kinder: Retten Tab. 35.1',
-  patienten: [['erw', 'Erwachsen'], ['kind', 'Kind'], ['schwanger', 'Schwanger'], ['geri', 'Geriatrisch']],
+  patienten: [['erw', 'Erwachsene'], ['kind', 'Kind'], ['schwanger', 'Schwanger'], ['geri', 'Geriatrisch']],
   notfaelle: [['allg', 'Allgemein'], ['trauma', 'Trauma'], ['kardio', 'Herz-Kreislauf'], ['atmung', 'Atmung'], ['stoff', 'Stoffwechsel / Sepsis'], ['neuro', 'Neurologie'], ['intox', 'Intoxikation / Umwelt']],   // Kritik 11, F8: ganze Wörter
   alter: [['ng', 'Neugeborenes', '0–28 Tage'], ['sgl', 'Säugling', '< 1 Jahr'], ['kk', 'Kleinkind', '1–5 Jahre'], ['sk', 'Schulkind', '6–12 Jahre']],
   buchstaben: [['c', '<c>', 'Critical bleeding – kritische Blutung'], ['a', 'A', 'Airway – Atemweg'], ['b', 'B', 'Breathing – Atmung'], ['c2', 'C', 'Circulation – Kreislauf'], ['d', 'D', 'Disability – Neurologie'], ['e', 'E', 'Exposure / Environment – Entkleiden, Umgebung']],
@@ -24117,6 +24117,8 @@ window.ET = window.ET || {};
     const k = o.key || inp.id;
     searches.push([inp, k, o.skip ? inp.value.trim() : null]);
     inp.addEventListener('focus', () => { if (inp.value) setTimeout(() => { if (document.activeElement === inp) inp.select(); }, 0); });   // Antippen markiert, Tippen ersetzt
+    // Kritik 12, F4: Sprung aus der Suche des anderen Tabs („Im Tab Einsatz: 3 Treffer“) bringt den Begriff mit
+    if (ET.xSearch && ET.xSearch.k === k) { inp.value = ET.xSearch.q; ET.xSearch = null; draw(); return true; }
     if (o.skip || inp.value || !revisit) return false;   // neuer Seitenaufruf (Tab, Link) = leeres Suchfeld
     let v = ''; try { v = sessionStorage.getItem(SKEY(k)) || ''; } catch (e) { /* privat-Modus */ }
     if (!v) return false;
@@ -24301,6 +24303,12 @@ window.ET = window.ET || {};
     if (el === head && !el.hasAttribute('tabindex')) el.setAttribute('tabindex', '-1'); el.focus({ preventScroll: !fine });
     // Kritik 12, F6: auf dem Handy Rückmeldung samt „Weiter“-Knopf ins Bild holen (der Knopf klebt unten über der Tab-Leiste)
     if (!fine) { const box = (btn || head).closest('.fb, #fb') || btn || head; box.scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); } };
+  // Kritik 12, F4: Querverweis unter den Treffern – dieselbe Suche im anderen Tab (Begriff wird mitgenommen)
+  const crossSearch = (box, q, n, o) => {
+    if (!box || !q || !n) return '';   // keine Treffer drüben → kein Verweis ins Leere
+    box.onclick = (e) => { if (e.target.closest('a.hrow.xs')) ET.xSearch = { k: o.k, q }; };
+    return `<div class="xsearch">${hubRows([[o.href, o.icon, `Im Tab ${o.tab}: ${n} Treffer`, o.sub, null, 'xs']])}</div>`;
+  };
   // Kritik 12, F15: eine Fachgebiet-Liste für Fälle, Krankheitsbilder und Klinische Bilder (gleiche Namen, Icons, Reihenfolge, keine Nummern)
   const FACH = [
     { id: 'herz', name: 'Herz & Kreislauf', icon: '❤️' }, { id: 'atmung', name: 'Atmung', icon: '🌬️' }, { id: 'neuro', name: 'Neurologie', icon: '🧠' },
@@ -24396,7 +24404,7 @@ window.ET = window.ET || {};
     };
     document.addEventListener('keydown', h); setCleanup(() => document.removeEventListener('keydown', h));
   };
-  Object.assign(ET, { $, $$, esc, rt, pad2, rnd, pick, shuffle, app, EKG, CASES, ACTIONS, GROUPS, TARGETS, DRUGS, ACT, LVL, store, P, save, SET, applyTheme, route, render, keepSearch, navState, TABS, tabOf, hubRows, hubGroup, ico, softFocus, ask, FACH, fachGroups, listHTML, tableHTML, hashId, bindZoom, setCleanup, runCleanup, META, backupData, exportProgress, shareProgress, canShareFile, daysSinceBackup, needsBackup });
+  Object.assign(ET, { $, $$, esc, rt, pad2, rnd, pick, shuffle, app, EKG, CASES, ACTIONS, GROUPS, TARGETS, DRUGS, ACT, LVL, store, P, save, SET, applyTheme, route, render, keepSearch, navState, TABS, tabOf, hubRows, hubGroup, ico, softFocus, ask, crossSearch, FACH, fachGroups, listHTML, tableHTML, hashId, bindZoom, setCleanup, runCleanup, META, backupData, exportProgress, shareProgress, canShareFile, daysSinceBackup, needsBackup });
 })(window.ET);
 
 
@@ -24785,7 +24793,7 @@ window.ET = window.ET || {};
   let RUN_ID = null;   // Kritik 12, F5: laufender (gespeicherter) Fall – Karte zeigt „läuft · Fortsetzen“
   const caseCard = (c) => { const b = P.best[c.id], live = c.id === RUN_ID; return `
       <a class="case" href="#/fall/${c.id}">
-        <div class="case-top"><span class="tag">${esc(c.cat)}</span>${ET.fqHas && ET.fqHas(c.id) ? `<span class="fqtag" title="Fachwissen-Quiz nach dem Fall">Quiz${ET.fqBest(c.id) != null ? ' ' + ET.fqBest(c.id) + ' %' : ''}</span>` : ''}${lvlDots(c.level)}</div>
+        <div class="case-top"><span class="tag">${esc(c.cat)}</span>${ET.fqHas && ET.fqHas(c.id) ? `<span class="fqtag" title="Nach dem Fall: Fragen zum Fachwissen">Fachwissen-Quiz${ET.fqBest(c.id) != null ? ' ' + ET.fqBest(c.id) + ' %' : ''}</span>` : ''}${lvlDots(c.level)}</div>
         <h3>${esc(c.title)}</h3>
         <p>${esc(c.alarm.replace(/^[^:]+:\s*/, ''))}</p>
         <div class="case-bot">${live ? '<span class="best run">Läuft gerade</span>' : b != null ? `<span class="best ${b >= 85 ? 'good' : b >= 65 ? 'warn' : 'bad'}">Bestwert ${b} %</span>` : '<span class="best none">Noch nicht gespielt</span>'}<span class="go">${live ? 'Fortsetzen' : 'Starten'}</span></div>
@@ -24803,6 +24811,7 @@ window.ET = window.ET || {};
     <div class="row"><a class="btn${sv ? '' : ' primary'}" href="#/fall/zufall" id="dice" title="Zufälliger Fall ohne Titel und Diagnose – wie eine echte Alarmierung">Zufallsfall</a></div>
     <div class="row"><input class="search" id="fq" type="search" placeholder="Fall suchen, z.B. Sepsis" aria-label="Fälle durchsuchen"></div>
     <p class="note">${CASES.length} Fälle${(window.ET_SZENARIEN || []).length ? ` und ${window.ET_SZENARIEN.length} Szenarien` : ''} in ${groups.length + ((window.ET_SZENARIEN || []).length ? 1 : 0)} Ordnern · ${played} gespielt${lastDebrief() ? ' · ' + lastDebLink() : ''}</p>
+    <div class="chips ffilt" role="group" aria-label="Fälle filtern"><button type="button" class="chip" data-ff="neu" aria-pressed="false">Noch nicht gespielt</button>${[1, 2, 3].map(l => `<button type="button" class="chip" data-ff="l${l}" aria-pressed="false">${LVL[l][0].toUpperCase() + LVL[l].slice(1)}</button>`).join('')}</div>
     <div class="row frow"><button type="button" class="btn sm" id="fopen">Alle Ordner öffnen</button></div>
     <div id="fsearch"></div>
     <div class="folders" id="folders">${groups.map(f => {
@@ -24815,15 +24824,22 @@ window.ET = window.ET || {};
     const setAll = (on) => { $$('#folders details, #szfolders details').forEach(d => { d.open = on; }); saveOpen(new Set(on ? groups.map(f => f.id).concat('sz') : [])); };
     $('#dice').onclick = () => { NEW_BLIND = true; };
     $('#fopen').onclick = () => setAll($$('#folders details, #szfolders details').some(d => !d.open)); fLbl();
+    // Kritik 12, F38: Filter (bleiben in der Sitzung) – „Noch nicht gespielt“ und eine Schwierigkeit; Szenarien nur ohne Filter
+    $$('.ffilt [data-ff]').forEach(b => { const on = b.dataset.ff === 'neu' ? FFILT.neu : FFILT.lvl === +b.dataset.ff.slice(1); b.classList.toggle('on', on); b.setAttribute('aria-pressed', on);
+      b.onclick = () => { if (b.dataset.ff === 'neu') FFILT.neu = !FFILT.neu; else { const l = +b.dataset.ff.slice(1); FFILT.lvl = FFILT.lvl === l ? null : l; }
+        $$('.ffilt [data-ff]').forEach(x => { const o = x.dataset.ff === 'neu' ? FFILT.neu : FFILT.lvl === +x.dataset.ff.slice(1); x.classList.toggle('on', o); x.setAttribute('aria-pressed', o); }); $('#fq').oninput(); }; });
     $('#fq').oninput = () => {
-      const q = $('#fq').value.trim().toLowerCase();
-      $('#folders').hidden = !!q; $('#szfolders').hidden = !!q;
-      const hits = q ? CASES.filter(c => [c.title, c.alarm, c.scene, c.cat, (c.dx && c.dx.opts[c.dx.ok]) || ''].join(' ').toLowerCase().includes(q)) : [];
-      const szHits = q && ET.szSearch ? ET.szSearch(q) : [];
-      $('#fsearch').innerHTML = q ? (hits.length + szHits.length ? `<div class="cards">${hits.map(caseCard).join('')}${szHits.map(ET.szCard).join('')}</div>` : '<p class="empty">Kein Fall gefunden.</p>') : '';
+      const q = $('#fq').value.trim().toLowerCase(), fil = FFILT.neu || FFILT.lvl != null, flat = !!q || fil;
+      $('#folders').hidden = flat; $('#szfolders').hidden = flat; $('.frow').hidden = flat;
+      const hits = flat ? CASES.filter(c => (!q || [c.title, c.alarm, c.scene, c.cat, (c.dx && c.dx.opts[c.dx.ok]) || ''].join(' ').toLowerCase().includes(q)) && (!FFILT.neu || P.best[c.id] == null) && (FFILT.lvl == null || c.level === FFILT.lvl))
+        .sort((a, b) => a.level - b.level || a.title.localeCompare(b.title, 'de')) : [];
+      const szHits = q && !fil && ET.szSearch ? ET.szSearch(q) : [];
+      $('#fsearch').innerHTML = flat ? (hits.length + szHits.length ? `<p class="note" aria-live="polite">${hits.length + szHits.length} Treffer</p><div class="cards">${hits.map(caseCard).join('')}${szHits.map(ET.szCard).join('')}</div>` : '<p class="empty">Kein Fall gefunden.</p>') : '';
     };
+    if (FFILT.neu || FFILT.lvl != null) $('#fq').oninput();
     ET.keepSearch($('#fq'), $('#fq').oninput);   // Schritt 36.1: Begriff bleibt nach „Fall öffnen → zurück“
   });
+  const FFILT = { neu: false, lvl: null };   // Fälle-Filter (Kritik 12, F38), gilt für die Sitzung
   const lvlDots = (n) => `<span class="lvl" title="Schwierigkeit: ${LVL[n]}"><span class="dots">${[1, 2, 3].map(i => `<i class="${i <= n ? 'on' : ''}"></i>`).join('')}</span>${LVL[n]}</span>`;
 
   // ======================= Fall-Engine =======================
@@ -26879,8 +26895,8 @@ window.ET = window.ET || {};
   const DRUG_DECK = makeDeck({
     key: 'med', base: '/medikamente', title: 'Medikamente', one: 'Medikament', many: 'Medikamente',
     items: DRUGS.slice().sort((a, b) => a.name.localeCompare(b.name, 'de')),
-    intro: () => `${DRUGS.length} Medikamente nach ${esc(window.ET_DRUGS_SOURCE || '')}. Nachschlagen oder mit Karteikarten lernen.`,
-    searchPh: 'Suchen (Name, Krankheitsbild, Indikation …)', pickLabel: 'Ein Medikament lernen', learnLabel: 'Nur dieses Medikament lernen',
+    intro: () => `${DRUGS.length} Medikamente (SAA/BPR 2025) – nachschlagen oder mit Karteikarten lernen.`,
+    searchPh: 'Suchen, z.B. Ketamin', pickLabel: 'Ein Medikament lernen', learnLabel: 'Nur dieses Medikament lernen',
     sub: (d) => d.gruppe, details: drugFacts,
     // eine Seite je Medikament: Einsatz (Nachschlagen + Dosisrechner, unten „Üben“) – #/medikamente(/zeige/<id>) leitet dorthin um
     redirect: (id) => '#/einsatz' + (id && DRUGS.some(d => d.id === id) ? '/' + id : ''), home: '#/einsatz',
@@ -26910,7 +26926,7 @@ window.ET = window.ET || {};
     key: 'score', base: '/score', title: 'Scores & Schemata', one: 'Score', many: 'Scores',
     items: SCORES,
     intro: () => `${SCORES.length} Schemata und Scores nach „${esc(window.ET_SCORES_SOURCE || '')}“. Bei Abweichungen gilt die SAA/BPR 2025.`,
-    searchPh: 'Suchen (z.B. Sepsis, Neugeborene, HWS …)', pickLabel: 'Einen Score lernen', learnLabel: 'Nur diesen Score lernen',
+    searchPh: 'Suchen, z.B. Sepsis', pickLabel: 'Einen Score lernen', learnLabel: 'Nur diesen Score lernen',
     sub: (s) => s.kurz || '', details: scoreFacts,
     // eine Seite je Score: Einsatz → Scores & Schemata (Rechner + Bedeutung, unten „Üben“) – #/score(/zeige/<id>) leitet dorthin um
     redirect: (id) => id && SCORES.some(s => s.id === id) ? scoreHref(id) : '#/einsatz-scores', home: '#/einsatz-scores',
@@ -26950,15 +26966,15 @@ window.ET = window.ET || {};
   makeDeck({
     key: 'leit', base: '/leitsymptome', title: 'Leitsymptome', one: 'Leitsymptom', many: 'Leitsymptome',
     items: LS_ITEMS,
-    intro: () => `${LS_ITEMS.length} BPR-Pfade nach ${esc(window.ET_ALGOS_SOURCE || '')}: Vorgehen, Tabellen und Merke. Ganz unten jeweils passende Krankheitsbilder, Fälle und „Üben“.`,
-    searchPh: 'Suchen (z.B. Synkope, Tourniquet, NRS …)', pickLabel: 'Ein Leitsymptom lernen', learnLabel: 'Nur dieses Leitsymptom lernen',
+    intro: () => `${LS_ITEMS.length} BPR-Pfade (SAA/BPR 2025): Vorgehen, Tabellen, Merke.`,
+    searchPh: 'Suchen, z.B. Synkope', pickLabel: 'Ein Leitsymptom lernen', learnLabel: 'Nur dieses Leitsymptom lernen',
     sub: (a) => a.kurz || '', details: algoFacts, questions: algoQ, lookup: true, links: lsLinks
   });
   makeDeck({
     key: 'rea', base: '/reanimation', title: 'Reanimation', one: 'Pfad', many: 'Pfade',
     items: REA_ITEMS,
-    intro: () => `${REA_ITEMS.length} Reanimations-Pfade (ALS, PLS, Neugeborene, Post-ROSC) nach ${esc(window.ET_ALGOS_SOURCE || '')}. Ganz unten jeweils passende Megacode-Szenarien und „Üben“.`,
-    searchPh: 'Suchen (z.B. Adrenalin, Amiodaron, Neugeborene …)', pickLabel: 'Einen Pfad lernen', learnLabel: 'Nur diesen Pfad lernen',
+    intro: () => `${REA_ITEMS.length} Pfade: ALS, PLS, Neugeborene, Post-ROSC (SAA/BPR 2025).`,
+    searchPh: 'Suchen, z.B. Amiodaron', pickLabel: 'Einen Pfad lernen', learnLabel: 'Nur diesen Pfad lernen',
     sub: (a) => a.kurz || '', details: algoFacts, questions: algoQ, lookup: true, links: reaLinks,
     uebenExtra: () => '<a class="btn sm" href="#/reanimation/megacode" id="megaLink">Megacode (Training)</a>'
   });
@@ -27030,7 +27046,7 @@ window.ET = window.ET || {};
     key: 'kb', base: '/krankheitsbilder', title: 'Krankheitsbilder', one: 'Krankheitsbild', many: 'Krankheitsbilder',
     items: KB,
     intro: () => `${KB.length} Krankheitsbilder zum Nachschlagen, mit Prüfungsfragen als Karteikarten – geprüft gegen SAA/BPR 2025.`, contentFirst: true,   // Kritik 9, F9
-    searchPh: 'Suchen (z.B. Heparin, Killip, V2R …)', pickLabel: 'Ein Krankheitsbild lernen', learnLabel: 'Nur dieses Krankheitsbild lernen',
+    searchPh: 'Suchen, z.B. Killip', pickLabel: 'Ein Krankheitsbild lernen', learnLabel: 'Nur dieses Krankheitsbild lernen',
     sub: (it) => it.kurz || '', details: kbFacts, more: kbMore, questions: kbQ, groups
   });
 
@@ -27130,7 +27146,7 @@ window.ET = window.ET || {};
     key: 'kv', base: '/klinische-bilder', title: 'Klinische Bilder', one: 'Diagnose', many: 'Diagnosen', noSingle: true,
     items: KV,
     intro: () => `${nV} Fallvignetten zu ${KV.length} Verdachtsdiagnosen: Patientenbild lesen, Verdachtsdiagnose wählen (typisch, atypisch, knifflige Differenzialdiagnose). Falsch = die Karte kommt bald wieder. Darunter zum Nachschlagen: Leitbefunde, DD und Red Flags je Diagnose.`,
-    searchPh: 'Suchen (z.B. Synkope, Halsvenen, Marfan …)', pickLabel: 'Eine Diagnose', learnLabel: '',
+    searchPh: 'Suchen, z.B. Halsvenen', pickLabel: 'Eine Diagnose', learnLabel: '',
     sub: (it) => `${it.kurz || ''} · ${(it.v || []).length} Vignetten`, details: kvFacts, questions: kvQ, groups
   });
 
@@ -27418,7 +27434,7 @@ window.ET = window.ET || {};
     saveS();
     const p = patient();
     // Nachschlagen im Dienst (Impeccable F4, F6): Suche zuerst, Patient als eine Zeile (antippen zum Ändern), Erklärung unten
-    app().innerHTML = `<div class="pagehead"><h1>Medikamente & Dosisrechner</h1><p>${DRUGS.length} Medikamente nach ${esc(window.ET_DRUGS_SOURCE || 'SAA und BPR 2025')} · nie über der Höchstdosis</p></div>
+    app().innerHTML = `<div class="pagehead"><h1>Medikamente & Dosisrechner</h1><p>${DRUGS.length} Medikamente (SAA/BPR 2025) · nie über der Höchstdosis</p></div>
     <div class="row msearch"><input class="search" id="dq" type="search" placeholder="Medikament oder Indikation" aria-label="Medikamente oder Indikation suchen, z.B. Krampf, Schmerz, Kind"></div>
     <details class="panel pat patbar ${patOdd(p) ? 'patodd' : ''}"><summary class="patsum" aria-label="Patient ändern"><span class="note" id="pTxt">Berechnet für: ${esc(patTxt(p))}</span><span class="psedit" aria-hidden="true"></span></summary>${patFields(true)}
       <div class="patfoot"><label class="pchk sm"><input type="checkbox" data-k="hyperkap" ${S.hyperkap ? 'checked' : ''}> Hyperkapnierisiko</label><button type="button" class="btn ghost sm" id="pReset">Zurücksetzen</button></div>
@@ -27618,7 +27634,7 @@ window.ET = window.ET || {};
   route(/^\/einsatz-ordner$/, () => {
     // Tab „Einsatz“: Sofort-Suche oben, darunter die Bereiche
     const inv = (window.ET_INVASIV || []).length, IDX = searchIndex(), MAX = 12;
-    app().innerHTML = `<div class="pagehead"><h1>Einsatz</h1><p>Schnell nachschlagen nach SAA/BPR 2025: Dosis, Scores, Algorithmen und invasive Maßnahmen.</p></div>
+    app().innerHTML = `<div class="pagehead"><h1>Einsatz</h1><p>Schnell nachschlagen nach ${esc(window.ET_DRUGS_SOURCE || 'SAA/BPR 2025')}: Dosis, Scores, Algorithmen, invasive Maßnahmen.</p></div>
       <div class="esearch"><input class="search" id="eq" type="search" enterkeyhint="go" autocomplete="off" placeholder="Medikament, Score, Maßnahme …" aria-label="Im Einsatz-Tab suchen" aria-controls="ehits"></div>
       <div id="ehits" aria-live="polite"></div>
       <div id="ehub">
@@ -27636,7 +27652,7 @@ window.ET = window.ET || {};
         ['#/invasiv', '💉', 'Invasive Maßnahmen', `${inv} SAA: Zugänge, Atemweg, Blutung, Elektrotherapie`]
       ])}</div>`;
     const inp = $('#eq');
-    let hits = [];
+    let hits = [], WIDX = null;
     const draw = () => {
       const q = inp.value.trim();
       $('#ehub').hidden = !!q;
@@ -27644,6 +27660,8 @@ window.ET = window.ET || {};
       $('#ehits').innerHTML = !q ? '' : hits.length
         ? ET.hubRows(hits.slice(0, MAX).map(e => [e.href, e.icon, e.name, e.type + (e.sub ? ' · ' + e.sub : '')])) + (hits.length > MAX ? `<p class="note">${hits.length - MAX} weitere Treffer – genauer suchen.</p>` : '')
         : `<p class="empty">Nichts gefunden zu „${esc(q)}“. Andere Schreibweise oder einen Wirkstoff / ein Symptom versuchen.</p>`;
+      if (q && ET.wissenIndex) { if (!WIDX) WIDX = ET.wissenIndex(); const n = searchHits(WIDX, q).length;
+        $('#ehits').insertAdjacentHTML('beforeend', ET.crossSearch($('#ehits'), q, n, { k: 'wq', href: '#/wissen', tab: 'Wissen', icon: '🩺', sub: 'Lernseiten, Krankheitsbilder, Herangehensweise, Begriffe' })); }
     };
     inp.oninput = draw;
     inp.onkeydown = (e) => {
@@ -27709,8 +27727,8 @@ window.ET = window.ET || {};
   route(/^\/invasiv(?:\/([\w-]+))?$/, (focus) => {
     const fit = focus && ITEMS.find(x => x.id === focus);
     if (fit) { if (!S.fopen.includes(fit.gruppe)) S.fopen.push(fit.gruppe); const k = fit.gruppe + ':' + fit.id; if (!S.open.includes(k)) S.open.push(k); saveS(); }
-    app().innerHTML = `<div class="pagehead"><h1>Invasive Maßnahmen</h1><p>Alle ${ITEMS.length} Standardarbeitsanweisungen „invasive Maßnahme“ der ${esc(window.ET_INVASIV_SOURCE || 'SAA und BPR 2025')} (S. 20–38): Indikation, Kontraindikationen, Alternativen, Aufklärung, Durchführung, Erfolgsprüfung, Gegenmaßnahmen und Verlaufskontrolle.</p></div>
-      <div class="row"><input class="search" id="iq" type="search" placeholder="Maßnahme suchen, z.B. Zugang" aria-label="Maßnahmen durchsuchen"></div><div class="row frow"><button type="button" class="btn sm" id="iAll">Alle Ordner öffnen</button></div>
+    app().innerHTML = `<div class="pagehead"><h1>Invasive Maßnahmen</h1><p>${ITEMS.length} SAA invasive Maßnahmen (SAA/BPR 2025): Indikation, Durchführung, Erfolgsprüfung.</p></div>
+      <div class="row"><input class="search" id="iq" type="search" placeholder="Suchen, z.B. Zugang" aria-label="Maßnahmen durchsuchen"></div><div class="row frow"><button type="button" class="btn sm" id="iAll">Alle Ordner öffnen</button></div>
       <div id="isearch" class="drugs"></div>
       <div class="folders" id="ifold">${GROUPS.map(g => { const list = ITEMS.filter(x => x.gruppe === g.id).sort(byName); return `<details class="panel folder" data-f="${g.id}" ${S.fopen.includes(g.id) ? 'open' : ''}><summary><span class="fic" aria-hidden="true">${ET.ico(g.icon)}</span><h2 class="hb">${esc(g.name)}</h2><span class="note">${list.length} ${list.length === 1 ? 'Maßnahme' : 'Maßnahmen'}</span></summary>
         <div class="drugs fdrugs">${list.map(it => itemHTML(it, g.id)).join('')}</div></details>`; }).join('')}</div>
@@ -28029,7 +28047,7 @@ window.ET = window.ET || {};
     // #/einsatz-scores/<id>: Rechner-id oder Score-id aus data/scores.js (gcs → gcsscore, befast → befastscore)
     if (open && (ET.WISSEN_SCORES || {})[open]) { location.replace(ET.WISSEN_SCORES[open]); return; }   // z.B. Prüfungsfallen → Tab Wissen
     if (open && !def(open)) open = (SCH.S.find(s => s.ref === open) || {}).id;
-    app().innerHTML = `<div class="pagehead"><h1>Scores & Schemata</h1><p>Schnell ausrechnen im Einsatz: Kriterien antippen, das Ergebnis erscheint sofort. Darunter Bedeutung, Tabellen und Merke, ganz unten „Üben“.</p></div>
+    app().innerHTML = `<div class="pagehead"><h1>Scores & Schemata</h1><p>Kriterien antippen – das Ergebnis erscheint sofort.</p></div>
       <div class="scabcde">${ET.hubRows([['#/herangehensweise/abcde', '☑', '<c>ABCDE nach Notfallart', 'Prüfen, Normwerte, Sofortmaßnahmen – Erwachsen, Kind, Schwanger, Geriatrisch']])}</div>
       <div class="folders" id="scfold">${FOLDERS.map(f => `<details class="panel folder" data-f="${f.id}" ${f.closed && !f.ids.includes(open) ? '' : 'open'}><summary><span class="fic" aria-hidden="true">${ET.ico(f.icon)}</span><h2 class="hb">${esc(f.name)}</h2><span class="note">${f.id === 'uebergabe' ? 'Schema' : f.id === 'pruef' ? f.ids.length + ' Übersicht(en)' : f.ids.length + ' ' + (f.ids.length === 1 ? 'Score' : 'Scores')}</span></summary>
         <div class="drugs fdrugs">${f.ids.map(def).filter(Boolean).map(d => { const r = refOf(d); return `<details class="panel drug" data-id="${d.id}" id="sc-${d.id}"><summary><h3 class="hb">${esc(d.name)}</h3><span>${esc(r ? r.kurz : d.kurz || (d.id === 'si' ? 'Herzfrequenz / RR systolisch' : ''))}</span></summary><div class="dbody"></div></details>`; }).join('')}</div></details>`).join('')}</div>`;
@@ -28490,7 +28508,7 @@ window.ET = window.ET || {};
         ['#/wissen/begriffe', '🔖', `Meine Begriffe${ET.begriffe && ET.begriffe.count() ? ` (${ET.begriffe.count()})` : ''}`, 'Eigene Erklärungen: Wort markieren, dann „Notiz“ tippen']
       ])}</div>`;
     const inp = $('#wq'), MAX = 12, srch = ET.einsatzSearch;
-    let IDX = null, hits = [];
+    let IDX = null, EIDX = null, hits = [];
     const draw = () => {
       const q = inp.value.trim();
       $('#whub').hidden = !!q;
@@ -28498,7 +28516,9 @@ window.ET = window.ET || {};
       hits = q && srch ? srch.searchHits(IDX, q) : [];
       $('#whits').innerHTML = !q ? '' : hits.length
         ? ET.hubRows(hits.slice(0, MAX).map(e => [e.href, e.icon, e.name, e.type + (e.sub ? ' · ' + e.sub : '')])) + (hits.length > MAX ? `<p class="note">${hits.length - MAX} weitere Treffer – genauer suchen.</p>` : '')
-        : `<p class="empty">Nichts gefunden zu „${esc(q)}“. Weniger Wörter versuchen. Medikamente und Scores findest du im Tab <a href="#/einsatz-ordner">Einsatz</a>.</p>`;
+        : `<p class="empty">Nichts gefunden zu „${esc(q)}“. Weniger Wörter versuchen.</p>`;
+      if (q && srch) { if (!EIDX) EIDX = srch.searchIndex(); const n = srch.searchHits(EIDX, q).length;
+        $('#whits').insertAdjacentHTML('beforeend', ET.crossSearch($('#whits'), q, n, { k: 'eq', href: '#/einsatz-ordner', tab: 'Einsatz', icon: '💊', sub: 'Medikamente, Dosis, Scores, Algorithmen, Maßnahmen' })); }
     };
     inp.oninput = draw;
     inp.onkeydown = (e) => {
@@ -28522,8 +28542,8 @@ window.ET = window.ET || {};
       <div class="tffold tfpage"><div class="tfin">
         <div class="row tfall"><a class="btn primary" href="#/lernen/quiz/alle/10">Quiz · 10 Fragen gemischt</a><a class="btn" href="#/lernen/quiz/alle/30">Quiz · 30 Fragen</a><a class="btn" href="#/lernen/karten/alle">Karteikarten: alle Themenfelder</a></div>
       <div class="tfl">${L.felder.map(f => { const m = mastery(f.id); return `<details class="panel tf"><summary><span class="tfn">${f.n}</span><b>${esc(f.name)}</b>${meter(m)}</summary>
-        <div class="row"><a class="btn sm" href="#/lernen/quiz/${f.id}/10">Quiz · 10 Fragen</a><a class="btn sm" href="#/lernen/quiz/${f.id}/20">Quiz · 20 Fragen</a><a class="btn sm" href="#/lernen/karten/${f.id}">Karteikarten zum Themenfeld</a><span class="note">${m.q} Fragen · ${m.c} Karten · ${f.subs.filter(([id]) => THEMEN[id]).length}/${f.subs.length} Lernseiten ausgearbeitet</span></div>
-        <ul class="subl">${f.subs.map(([id, name]) => { const s = mastery(id); return `<li><a class="subrow" href="#/lernen/thema/${id}"><span class="sn">${esc(name)}<span class="why">${THEMEN[id] ? 'ausgearbeitet · ' : ''}${seen(id) ? 'gelesen ✓ · ' : ''}${s.q} Fragen · ${s.c} Karten</span></span>${meter(s)}<span class="chev" aria-hidden="true">›</span></a></li>`; }).join('')}</ul></details>`; }).join('')}</div>
+        <div class="row"><a class="btn sm" href="#/lernen/quiz/${f.id}/10">Quiz · 10 Fragen</a><a class="btn sm" href="#/lernen/quiz/${f.id}/20">Quiz · 20 Fragen</a><a class="btn sm" href="#/lernen/karten/${f.id}">Karteikarten zum Themenfeld</a><span class="note">${m.q} Fragen · ${m.c} Karten · ${f.subs.filter(([id]) => THEMEN[id]).length} von ${f.subs.length} Lernseiten</span></div>
+        <ul class="subl">${f.subs.map(([id, name]) => { const s = mastery(id); return `<li><a class="subrow" href="#/lernen/thema/${id}"><span class="sn">${esc(name)}<span class="why">${THEMEN[id] ? '' : 'nur Quiz + Karten · '}${seen(id) ? 'gelesen ✓ · ' : ''}${s.q} Fragen · ${s.c} Karten</span></span>${meter(s)}<span class="chev" aria-hidden="true">›</span></a></li>`; }).join('')}</ul></details>`; }).join('')}</div>
       </div></div>`;
   });
 
@@ -28579,19 +28599,26 @@ window.ET = window.ET || {};
     const S = SUBS[sub]; if (!S) { location.hash = '#/themenfelder'; return; }
     const t = THEMEN[sub], m = mastery(sub), links = subLinks(sub);
     const i = S.tf.subs.findIndex(([id]) => id === sub), prev = S.tf.subs[i - 1], next = S.tf.subs[i + 1];
-    app().innerHTML = `<div class="pagehead"><a class="btn ghost sm" href="#/themenfelder">← Themenfelder</a><h1>${esc(S.name)}</h1><p>Themenfeld ${S.tf.n}: ${esc(S.tf.name)}${t && t.stand ? ` · ausgearbeitet am ${esc(t.stand)}` : ''}</p></div>
+    app().innerHTML = `<div class="pagehead"><a class="btn ghost sm" href="#/themenfelder">← Themenfelder</a><h1>${esc(S.name)}</h1><p>Themenfeld ${S.tf.n}: ${esc(S.tf.name)}${t && t.stand ? ` · Stand ${esc(t.stand)}` : ''}</p></div>
       ${t && (t.abschnitte || []).length >= 3 ? `<nav class="ljump" aria-label="Auf dieser Seite"><details class="ljtoc"><summary>Inhalt · ${(t.abschnitte || []).length} Abschnitte</summary><div class="ljchips">${(t.abschnitte || []).map((a, i) => `<button type="button" class="chip" data-jump="ls-${i}">${esc(a.t.replace(/\*\*/g, '').replace(/\s*\(.*\)\s*$/, ''))}</button>`).join('')}${t.merke && t.merke.length ? '<button type="button" class="chip" data-jump="ls-merke">Merke</button>' : ''}${t.fallen && t.fallen.length ? '<button type="button" class="chip" data-jump="ls-fallen">Prüfungsfallen</button>' : ''}</div></details><button type="button" class="btn primary sm" data-jump="ls-ueben">Üben ↓</button></nav>` : ''}
       ${t ? `${t.kurz ? `<section class="panel lkurz"><p>${rt(t.kurz)}</p></section>` : ''}
         ${(t.abschnitte || []).map((a, i) => `<section class="panel lab" id="ls-${i}"><h2 class="sh">${rt(a.t)}</h2>${a.p && a.p.length ? `<ul class="teach">${a.p.map(x => `<li>${rt(x)}</li>`).join('')}</ul>` : ''}${a.tab ? tblHTML(a.tab) : ''}${a.q ? `<p class="note">Quelle: ${esc(srcShow(a.q))}</p>` : ''}</section>`).join('')}
         ${t.merke && t.merke.length ? `<section class="panel lmerke" id="ls-merke"><h2 class="sh">Merke</h2><ul class="teach">${t.merke.map(x => `<li>${rt(x)}</li>`).join('')}</ul></section>` : ''}
         ${t.fallen && t.fallen.length ? `<section class="panel lfallen" id="ls-fallen"><h2 class="sh">Prüfungsfallen</h2><ul class="teach">${t.fallen.map(x => `<li>${rt(x)}</li>`).join('')}</ul></section>` : ''}
         ${t.quellen && t.quellen.length ? `<p class="note">Quellen: ${t.quellen.map(q => esc(srcShow(q))).join(' · ')}. Bei Abweichungen gilt die SAA/BPR 2025.</p>` : ''}`
-      : `<section class="panel"><p><b>Diese Lernseite ist noch nicht ausgearbeitet.</b> Sag Claude im App-Ordner: „Füge Themenfeld ${S.tf.n} zur App hinzu“. Bis dahin findest du unten alles, was die App zu diesem Thema schon hat.</p></section>`}
+      : `<section class="panel"><p><b>Zu diesem Unterthema gibt es noch keine Lernseite.</b> Unten findest du alles, was die App zum Thema schon hat: Quiz, Karteikarten und passende Inhalte.</p></section>`}
       <section class="panel" id="ls-ueben"><h2 class="sh">Üben</h2><div class="row">${m.q ? `<a class="btn primary" href="#/lernen/quiz/${sub}/10">Quiz · ${Math.min(10, m.q)} von ${m.q} Fragen</a>` : ''}${m.c ? `<a class="btn" href="#/lernen/karten/${sub}">Karteikarten zum Thema (${m.c})</a>` : ''}${!m.q && !m.c ? '<span class="note">Noch keine Fragen oder Karten.</span>' : ''}</div>${m.a ? meter(m) : ''}</section>
       ${links.length ? `<section class="panel"><h2 class="sh">Passt dazu in der App</h2>${linkGroups(links).map(([g, ls]) => `<div class="lgrp"><h3 class="lgh">${g}</h3><div class="chips llinks">${ls.map(([l, h]) => `<a class="chip" href="${h}">${esc(l.replace(/^(Fall|Megacode|Score): /, ''))}</a>`).join('')}</div></div>`).join('')}</section>` : ''}
-      <div class="row"><button class="btn ${seen(sub) ? 'good' : ''}" id="seen">${seen(sub) ? '✓ Als gelesen markiert' : 'Als gelesen markieren'}</button>
-        ${prev ? `<a class="btn ghost" href="#/lernen/thema/${prev[0]}">← ${esc(prev[1])}</a>` : ''}${next ? `<a class="btn ghost" href="#/lernen/thema/${next[0]}">${esc(next[1])} →</a>` : ''}</div>`;
-    $('#seen').onclick = () => { if (seen(sub)) delete P.lernSeen[sub]; else P.lernSeen[sub] = Date.now(); save(); render(); };
+      <div class="row lsend" id="lsend"></div>
+      <nav class="row lsnav" aria-label="Unterthemen">${prev ? `<a class="btn ghost" href="#/lernen/thema/${prev[0]}">← ${esc(prev[1])}</a>` : ''}${next ? `<a class="btn primary lsnext" href="#/lernen/thema/${next[0]}">Weiter: ${esc(next[1])} →</a>` : ''}</nav>`;
+    // Kritik 12, F37: wer bis ans Ende der Lernseite kommt, hat sie gelesen – automatisch markiert, mit „Als ungelesen markieren“
+    let undone = false;
+    const drawEnd = () => { const on = seen(sub);
+      $('#lsend').innerHTML = on ? `<span class="lseen">✓ Gelesen</span><button type="button" class="btn ghost sm" id="seen">Als ungelesen markieren</button>` : `<button type="button" class="btn" id="seen">Als gelesen markieren</button>`;
+      $('#seen').onclick = () => { if (seen(sub)) { delete P.lernSeen[sub]; undone = true; } else P.lernSeen[sub] = Date.now(); save(); drawEnd(); }; };
+    drawEnd();
+    if (t && !seen(sub) && window.IntersectionObserver) { const io = new IntersectionObserver(([e]) => { if (!e.isIntersecting || undone || seen(sub)) return; P.lernSeen[sub] = Date.now(); save(); drawEnd(); io.disconnect(); }, { threshold: 1 });
+      setTimeout(() => { if ($('#lsend')) io.observe($('#lsend')); }, 800); ET.setCleanup(() => io.disconnect()); }
     // Sprung-Chips (Impeccable Kritik 2, F7): Abschnitt ansteuern, ohne die Hash-Route zu ändern
     $$('.ljump [data-jump]').forEach(b => b.onclick = () => { const el = document.getElementById(b.dataset.jump); if (el) el.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); });
     // Sprung aus der Wissen-Suche: kurz warten (Seite kann neu gezeichnet werden), nur scrollen, wenn der Abschnitt nicht schon oben ist
@@ -28644,7 +28671,7 @@ window.ET = window.ET || {};
 
   updateGapBadge();
 
-  Object.assign(ET, { THEMEN, subLinks, resolveLink, L, SUBS, QUIZ, LCARDS, srcName, okList, clean, pickN, ALGO_SUB, rhyKeys, CASE_SUB, CASE_SUB_ID, caseSub, inScope, scopeName, stat, known, record, prio, mastery, meter });
+  Object.assign(ET, { wissenIndex, THEMEN, subLinks, resolveLink, L, SUBS, QUIZ, LCARDS, srcName, okList, clean, pickN, ALGO_SUB, rhyKeys, CASE_SUB, CASE_SUB_ID, caseSub, inScope, scopeName, stat, known, record, prio, mastery, meter });
 })(window.ET);
 
 
@@ -28715,7 +28742,7 @@ window.ET = window.ET || {};
   function addBtn() {
     const ph = app() && app().querySelector('.pagehead'); if (!ph || ph.querySelector('.ubadd')) return;
     const b = document.createElement('button');
-    b.type = 'button'; b.className = 'btn ghost sm ubadd'; b.textContent = '+ Begriff notieren';
+    b.type = 'button'; b.className = 'btn ghost sm ubadd'; b.textContent = '+ Eigene Notiz zu einem Begriff';   // Kritik 12, F20: Zweck im Namen
     b.title = 'Tipp: Wort auf der Seite markieren, dann „Notiz“ tippen';
     b.onclick = () => openSheet('');
     ph.append(b);
@@ -28764,7 +28791,7 @@ window.ET = window.ET || {};
     d.innerHTML = `<form method="dialog"><h3>${ex ? 'Notiz bearbeiten' : 'Neue Notiz'}</h3>
       <label class="ubf">Begriff<input id="ubT" maxlength="60" autocomplete="off" autocapitalize="off" spellcheck="false" value="${esc(ex ? ex.t : term || '')}"></label>
       <label class="ubf">Notiz<textarea id="ubN" rows="4" maxlength="500" placeholder="Erklärung oder Definition …">${esc(ex ? ex.n : '')}</textarea></label>
-      <p class="note" id="ubMsg">Gilt auf allen Wissen-Seiten, auch mit Endungen („Katecholamin“ findet „Katecholamine“).</p>
+      <p class="note" id="ubMsg">${ex || Object.keys(NOTES()).length ? '' : 'Deine eigene Erklärung zu einem Fachwort. Das Wort wird danach auf allen Wissen-Seiten markiert – antippen zeigt deine Notiz. '}Gilt auch mit Endungen („Katecholamin“ findet „Katecholamine“).</p>
       <div class="row end"><button type="button" class="btn ghost" id="ubX">Abbrechen</button><button type="submit" class="btn primary" id="ubOk">Speichern</button></div></form>`;
     document.body.appendChild(d); d.showModal();
     const T = d.querySelector('#ubT'), N = d.querySelector('#ubN'), msg = d.querySelector('#ubMsg');
@@ -29086,6 +29113,7 @@ window.ET = window.ET || {};
     + (s.p === 'kind' ? abRow('Alter', s.a ? 'Alter' : 'Alter – bitte wählen', 'abseg abage', AB.alter.map(([k, n, sub]) => abBtn('a', k, s.a, `<b>${esc(n)}</b><small>${esc(sub)}</small>`)).join('')) : '')
     + abRow('Notfall', 'Notfall', 'abchips abscroll', AB.notfaelle.map(([k, n]) => abBtn('n', k, s.n, esc(n))).join(''));
   const abNow = (s) => `${lbl(AB.patienten, s.p)}${s.p === 'kind' ? (s.a ? ' (' + AB.alter.find(x => x[0] === s.a).slice(1).join(', ') + ')' : ' – Alter noch nicht gewählt') : ''} · ${lbl(AB.notfaelle, s.n)}${s.n === 'allg' && s.p === 'erw' ? '' : ' – markierte Punkte gelten zusätzlich'}`;
+  const abHint = (s) => s.n === 'allg' && s.p === 'erw' ? '' : 'Markierte Punkte gelten zusätzlich.';   // Kritik 12, F32
   const abShort = (s) => [lbl(AB.patienten, s.p), s.p === 'kind' ? (s.a ? lbl(AB.alter, s.a) : 'Alter?') : '', lbl(AB.notfaelle, s.n)].filter(Boolean).join(' · ');
   // Kritik 11, F7: Leiste mit der Auswahl bleibt oben stehen; Sprung zu <c> A B C D E; „Nur Werte“ zum schnellen Nachschlagen
   const abVals = () => !!ET.SET.abcdeVals;
@@ -29099,7 +29127,7 @@ window.ET = window.ET || {};
     if (location.hash !== href) history.replaceState(null, '', href);
     app().innerHTML = `<div class="pagehead"><h1><span class="hic">${ET.ico(t.icon)}</span> ${esc(t.t)}</h1><p>Prüfen → Werte → Sofortmaßnahme, nach Patient und Notfall · SAA/BPR 2025, S. ${esc(t.s)}</p></div>
       <section class="panel lkurz"><p>${rt(t.kurz)}</p></section>
-      <section class="panel abpick"><h2 class="sr-only">Auswahl</h2><div id="abpick">${abPick(s)}</div><p class="note abnow" id="abnow" aria-live="polite">${esc(abNow(s))}</p></section>
+      <section class="panel abpick"><h2 class="sr-only">Auswahl</h2><div id="abpick">${abPick(s)}</div><p class="note abnow" id="abhint">${esc(abHint(s))}</p><p class="sr-only" id="abnow" aria-live="polite">${esc(abNow(s))}</p></section>
       <div class="abwrap">${abBar(s)}<div id="abbody" class="${abVals() ? 'abvals' : ''}">${abBody(s)}</div></div>
       ${t.abschnitte.slice(1).map(section).join('')}
       <section class="panel lmerke abmerke"><h2 class="sh">Merke zu den Werten</h2><ul class="teach">${AB.merke.map(x => `<li>${rt(x)}</li>`).join('')}</ul><p class="note">Werte mit <span class="abq saa">SAA/BPR</span> stehen in der SAA/BPR 2025. Werte ohne Etikett sind Anhaltspunkte aus Lehrbüchern (${esc(AB.quelle)}). Bei Abweichungen gilt die SAA/BPR.</p></section>
@@ -29112,7 +29140,7 @@ window.ET = window.ET || {};
       $$('#abbody .abletter').forEach(sec => { if (sec.offsetParent && sec.getBoundingClientRect().top <= lim) cur = sec.dataset.l; });
       $$('#abbar [data-j]').forEach(b => { if (b.dataset.j === cur) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); }); };
     let raf = 0; const onScroll = () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; spy(); }); };
-    window.addEventListener('scroll', onScroll, { passive: true }); ET.setCleanup(() => window.removeEventListener('scroll', onScroll));
+    let io = null; window.addEventListener('scroll', onScroll, { passive: true }); ET.setCleanup(() => { window.removeEventListener('scroll', onScroll); if (io) io.disconnect(); });
     $$('#abbar [data-j]').forEach(b => b.onclick = () => { const sec = $(`#abbody .abletter[data-l="${b.dataset.j}"]`); if (!sec) return;
       window.scrollTo({ top: Math.max(0, below(sec, true)), behavior: smooth() }); const h = sec.querySelector('h2'); if (h) h.focus({ preventScroll: true }); });
     $('#abnowb').onclick = () => { window.scrollTo({ top: Math.max(0, below($('.abpick'), false)), behavior: smooth() }); const c = $('#abpick .abc.on') || $('#abpick .abc'); if (c) c.focus({ preventScroll: true }); };
@@ -29122,11 +29150,12 @@ window.ET = window.ET || {};
       s[b.dataset.g] = b.dataset.k; if (b.dataset.g === 'a') ET.SET.abcdeA = b.dataset.k;
       ET.SET.abcde = abSeg(s); store.set('et-settings', ET.SET);
       history.replaceState(null, '', '#/herangehensweise/abcde/' + abSeg(s));
-      $('#abpick').innerHTML = abPick(s); $('#abnow').textContent = abNow(s); $('#abshort').textContent = abShort(s); $('#abbody').innerHTML = abBody(s); bind(); jumps(); spy();
+      $('#abpick').innerHTML = abPick(s); $('#abnow').textContent = abNow(s); $('#abhint').textContent = abHint(s); $('#abshort').textContent = abShort(s); $('#abbody').innerHTML = abBody(s); bind(); jumps(); spy();
       if (ET.begriffe && ET.begriffe.remark) ET.begriffe.remark();   // eigene Begriffe im neuen Inhalt wieder markieren
       const f = $(`#abpick .abc[data-g="${b.dataset.g}"][data-k="${b.dataset.k}"]`); if (f) { f.focus({ preventScroll: true }); if (b.dataset.g === 'n') f.scrollIntoView({ block: 'nearest', inline: 'nearest' }); }
     }; });
     bind(); jumps(); spy(); bindSeen(t);
+    if (window.IntersectionObserver) { io = new IntersectionObserver(([e]) => { const b = $('#abbar'); if (b) b.classList.toggle('pickvis', e.isIntersecting); }, { rootMargin: '-120px 0px 0px 0px' }); io.observe($('.abpick')); }
     { const on = $('#abpick .abscroll .abc.on'); if (on && on.parentNode.scrollWidth > on.parentNode.clientWidth) on.parentNode.scrollLeft = on.offsetLeft - on.parentNode.offsetLeft - 16; }   // gewählter Notfall im Bild
   });
 
@@ -29221,11 +29250,11 @@ window.ET = window.ET || {};
       <p class="note">Fehler landen automatisch in der Wissenslücke. Alles im Überblick: <a href="#/anleitung">So funktioniert's</a></p>
       <p class="note wlinks">Im Dienst nachschlagen: <a href="#/einsatz-ordner">Einsatz</a> · Wissen auffrischen: <a href="#/wissen">Wissen</a></p></section>` : ''}
     ${welcome ? '' : `<div class="row qact">${resume}${retry ? lastBtn : ''}<a class="btn ${sv || retry ? '' : 'primary '}big" href="#/fall/zufall" id="heroDice" title="Zufälliger Fall ohne Titel und Diagnose – wie eine echte Alarmierung">Zufallsfall</a>${!sv && lastCase && !retry ? lastBtn : ''}</div>${ET.lastDebLink && !sv ? `<p class="note">${ET.lastDebLink()}</p>` : ''}`}
-    ${P.fsrsNotice ? `<section class="panel backupbar" id="fsrsNote"><span>🃏 <b>Karteikarten neu: Planung wie bei Anki (FSRS).</b> Nach „Antwort zeigen“ bewertest du mit Nochmal / Schwer / Gut / Einfach. Der alte Kartenstand wurde gesichert (Profil → Einstellungen), die Karten beginnen neu – dein Level bleibt.</span>
+    ${P.fsrsNotice ? `<section class="panel backupbar" id="fsrsNote"><span>🃏 <b>Karteikarten neu: Planung wie bei Anki.</b> Nach „Antwort zeigen“ bewertest du mit Nochmal / Schwer / Gut / Einfach. Der alte Kartenstand wurde gesichert (Profil → Einstellungen), die Karten beginnen neu – dein Level bleibt.</span>
       <span class="row"><a class="btn primary sm" href="#/karten">Karten ansehen</a><button class="btn ghost sm" id="fsrsOk">OK</button></span></section>` : ''}
     ${welcome ? '' : `<div class="homegrid">${todayHTML()}
     ${reviewHTML()}</div>`}
-    ${welcome ? '' : `<p class="homeprof"><a class="btn" href="#/profil">Profil: Lernstand, Sicherung, Einstellungen</a></p>`}
+    ${welcome || !(ET.backupDue && ET.backupDue()) ? '' : `<div class="homeprof">${ET.hubRows([['#/profil', '💾', 'Lernstand sichern', 'Letzte Sicherung fehlt oder ist älter als 7 Tage – eine Datei genügt, z.B. per Messenger an dich selbst.', null, 'hl']])}</div>`}
 `;
     if ($('#heroDice')) $('#heroDice').onclick = () => { if (ET.fcNewBlind) ET.fcNewBlind(); };   // immer ein neuer Zufallsfall
     if ($('#welcomeOk')) $('#welcomeOk').onclick = () => { P.welcomeDone = 1; ET.save(false); render(); };
@@ -29282,7 +29311,7 @@ window.ET = window.ET || {};
     const hist = P.exams.slice().reverse().slice(0, 8);
     if (!ex) {
       app().innerHTML = `<div class="pagehead"><h1>Prüfungssimulation</h1><p>Wie im Staatsexamen: ein Fallbeispiel (praktisch), ${QN} Fragen aus allen 10 Themenfeldern in ${QTIME / 60} Minuten (schriftlich) und ein Megacode (Reanimation). Am Ende bekommst du einen Bericht mit deinen Stärken und Lücken.</p></div>
-        <section class="panel"><div class="row"><button class="btn primary big" id="start">Neue Prüfung starten</button></div><p class="note">Die Stationen kannst du in beliebiger Reihenfolge machen. Bestanden = jede Station mindestens 70 %. Falsche Antworten landen in der Wissenslücke.</p></section>
+        <section class="panel"><div class="row"><button class="btn primary big" id="start">Neue Prüfung starten</button></div><p class="note"><b>Dauer:</b> etwa ${QTIME / 60 + 20} Minuten – Fall ca. 10, schriftlich ${QTIME / 60}, Megacode ca. 10. <b>Pause:</b> zwischen den Stationen jederzeit, die Prüfung bleibt gespeichert. Nur im schriftlichen Teil läuft die Uhr weiter, auch wenn du ihn verlässt.</p><p class="note">Die Stationen kannst du in beliebiger Reihenfolge machen. Bestanden = jede Station mindestens 70 %. Falsche Antworten landen in der Wissenslücke.</p></section>
         ${hist.length ? `<section class="panel"><h3>Bisherige Prüfungen</h3><ul class="checks">${hist.map((h, k) => `<li class="${h.pass ? 'ok' : 'no'}"><span class="ic">${h.pass ? '✓' : '✗'}</span><span>${new Date(h.at).toLocaleDateString('de-DE')}<span class="why">Fall ${h.case} % · Fragen ${h.quiz} % · Megacode ${h.cpr} %${h.qz ? ` · <a href="#/pruefung/bericht/${P.exams.length - 1 - k}">Bericht ansehen</a>` : ''}</span></span><span class="pts">${h.total} %</span></li>`).join('')}</ul></section>` : ''}`;
       $('#start').onclick = () => { newExam(); render(); };
       return;
@@ -29410,7 +29439,7 @@ window.ET = window.ET || {};
       ['🏆', 'Fälle gemeistert (≥ 85 %)', best.filter(b => b >= 85).length * 15, '15 XP je Fall mit Bestwert ≥ 85 %'],
       ['💓', 'Megacode', (P.cprRuns || []).reduce((s, r) => s + 5 + Math.round((r.pct || 0) / 10), 0), '5–15 XP je Durchgang'],
       ['🎓', 'Quiz richtig beantwortet', vals(P.lern).reduce((s, q) => s + (q.r || 0) * 2, 0), '2 XP je richtige Antwort'],
-      ['🃏', 'Karteikarten gelernt', learnedCards() * 2, '2 XP je Karte im Langzeitgedächtnis (FSRS „gelernt“)'],
+      ['🃏', 'Karteikarten gelernt', learnedCards() * 2, '2 XP je Karte im Langzeitgedächtnis („gelernt“)'],
       ['🔁', 'Karten wiederholt', vals(P.srsRev).reduce((s, n) => s + Math.min(50, n || 0), 0), '1 XP je Bewertung, höchstens 50 am Tag'],
       ['🧠', 'Fachwissen-Quiz', vals(P.fallquiz).reduce((s, p) => s + Math.round((p || 0) / 10), 0), 'bis 10 XP je Fall (Bestwert im Quiz nach dem Fall)'],
       ['📖', 'Lernseiten gelesen', Object.keys(P.lernSeen || {}).length * 10, '10 XP je Lernseite'],
@@ -29475,7 +29504,7 @@ window.ET = window.ET || {};
     ['quiz100', '🎓', 'Wissensdurst', '100 Quizfragen richtig beantwortet', () => quizRight() >= 100],
     ['quiz500', '🧠', 'Wandelndes Lehrbuch', '500 Quizfragen richtig beantwortet', () => quizRight() >= 500],
     ['lese10', '📖', 'Leseratte', '10 Lernseiten als gelesen markiert', () => Object.keys(P.lernSeen || {}).length >= 10],
-    ['karten100', '🃏', 'Kartenprofi', '100 Karteikarten gelernt (FSRS)', () => learnedCards() >= 100],
+    ['karten100', '🃏', 'Kartenprofi', '100 Karteikarten gelernt', () => learnedCards() >= 100],
     ['luecke25', '🧩', 'Lückenschließer', '25 Karten aus der Wissenslücke gelernt', () => learnedCards('luecke') >= 25],
     ['karten7', '🗓️', 'Dranbleiber', 'An 7 Tagen alle fälligen Karten erledigt', () => Object.keys(P.srsClear || {}).length >= 7],
     ['pruefung', '📝', 'Prüfung bestanden', 'Eine Prüfungssimulation bestanden', () => (P.exams || []).some(e => e.pass)],
@@ -29507,7 +29536,7 @@ window.ET = window.ET || {};
     const chip = document.getElementById('gchip');
     if (chip) {
       // Kritik 9, F17: erst ab 3 Fällen oder etwas Lernstand – nicht schon nach dem ersten Fall; als Zustand, nicht als Befehl
-      const s = streak(), bk = ET.needsBackup && ET.needsBackup() && (P.runs.length >= 3 || Object.keys(P.lern || {}).length >= 30 || Object.keys(P.gaps || {}).length >= 10);
+      const s = streak(), bk = backupDue();
       chip.innerHTML = `<span class="gpro">Profil</span><span class="gl">Level ${lv.n}</span>${bk ? '<span class="gdot">ungesichert</span>' : ''}`;   // Text statt rotem Punkt (Impeccable Kritik 4, F17)
       chip.title = `${lv.name} – ${xp} XP${bk ? ' · Sicherung fehlt oder ist älter als 7 Tage' : ''}`;
       chip.setAttribute('aria-label', `Profil: Level ${lv.n}, ${xp} XP${bk ? ' – Lernstand sichern!' : ''}`);
@@ -29541,6 +29570,9 @@ window.ET = window.ET || {};
   route(/^\/erfolge$/, () => { location.replace('#/profil/erfolge'); });   // alte Seite (bis Version 1.86)
 
   Object.assign(ET, { gamePanel: panel, gameCheck: check, erfolgeHTML, totalXP, levelOf, streak, BADGES, dayKey, fsrsMigrate, learnedCards });
+  // Kritik 9, F17 / Kritik 12, F19: Sicherung fällig – erst ab etwas Lernstand (3 Fälle, 30 Fragen/Karten oder 10 Fehler), nie / älter als 7 Tage
+  function backupDue() { return !!(ET.needsBackup && ET.needsBackup() && (P.runs.length >= 3 || Object.keys(P.lern || {}).length >= 30 || Object.keys(P.gaps || {}).length >= 10)); }
+  ET.backupDue = backupDue;
 })(window.ET);
 
 
@@ -29660,7 +29692,7 @@ window.ET_ANLEITUNG = {
           ['Themenfelder', 'Lernseiten, Quiz und Karteikarten je Themenfeld der Ausbildung'],
           ['Karteikarten', 'alle Karten der App in einem Plan: fällige zuerst, dann neue; im Themenfeld nur die Karten dieses Themenfelds. Jede Frage gibt es nur einmal – passt sie zu mehreren Themenfeldern, steht sie in jedem davon und zählt überall mit'],
           ['Krankheitsbilder', 'Kompendium mit Prüfungsfragen'],
-          ['Herangehensweise', 'von der Einsatzstelle (Sicherheit) bis zur Übergabe; <c>ABCDE mit Normwerten: oben Patient (Erwachsen, Kind, Schwanger, Geriatrisch) und Notfall (z. B. Trauma, Neuro) antippen – die App merkt sich deine Auswahl'],
+          ['Herangehensweise', 'von der Einsatzstelle (Sicherheit) bis zur Übergabe; <c>ABCDE mit Normwerten: oben Patient (Erwachsene, Kind, Schwanger, Geriatrisch) und Notfall (z. B. Trauma, Neuro) antippen – die App merkt sich deine Auswahl'],
           ['EKG: Rhythmus-Lexikon', 'alle Rhythmen mit Kriterien und Beispiel-EKG'],
           ['Prüfungsfallen & Kollisionsregeln', 'die häufigsten Verwechslungen im Examen'],
           ['Meine Begriffe', 'deine eigenen Erklärungen und Notizen zu Medikamenten']
@@ -29796,7 +29828,7 @@ window.ET = window.ET || {};
         <details class="panel folder" data-o="erfolge" ${op('erfolge')}><summary><span class="fic" aria-hidden="true">${ET.ico('🏅')}</span><h2 class="hb">Erfolge</h2><span class="note">${got ? `${got}/${(ET.BADGES || []).length} Abzeichen` : `${(ET.BADGES || []).length} Abzeichen zu holen`}${st.n ? ` · <span class="ii">${ET.ico('🔥')}</span> ${st.n} ${st.n === 1 ? 'Tag' : 'Tage'}` : ''}</span></summary><div class="lsb">${ET.erfolgeHTML ? ET.erfolgeHTML() : ''}</div></details>
         <details class="panel folder" data-o="sicherung" ${op('sicherung')}><summary><span class="fic" aria-hidden="true">${ET.ico('💾')}</span><h2 class="hb">Sicherung & Übertragen</h2><span class="note${needsBackup() ? ' bkdue' : ''}">${bkTxt}</span></summary><div class="lsb">
           <div class="row"><button class="btn primary" id="exp">Lernstand sichern (Datei)</button>${canShareFile() ? '<button class="btn" id="share">Teilen / auf anderes Gerät</button>' : ''}<label class="btn">Sicherung laden<input type="file" id="imp" accept="application/json" hidden></label></div>
-          <p class="note">Letzte Sicherung: ${days == null ? 'noch nie' : days === 0 ? 'heute' : `vor ${days} Tagen`}. Übertragen auf ein anderes Gerät: Datei sichern oder teilen (z.B. per Messenger, E-Mail, Cloud), dort „Sicherung laden“. Die Datei enthält auch den Karteikarten-Plan und das Review-Log.</p>
+          <p class="note">Letzte Sicherung: ${days == null ? 'noch nie' : days === 0 ? 'heute' : `vor ${days} Tagen`}. Übertragen auf ein anderes Gerät: Datei sichern oder teilen (z.B. per Messenger, E-Mail, Cloud), dort „Sicherung laden“. Die Datei enthält auch deinen Karteikarten-Plan mit allen Bewertungen.</p>
           <p class="note" id="msg"></p>
         </div></details>
         <details class="panel folder" data-o="einstellungen" ${op('einstellungen')}><summary><span class="fic" aria-hidden="true">${ET.ico('⚙️')}</span><h2 class="hb">Einstellungen</h2><span class="note">Darstellung, Ton, Karteikarten</span></summary><div class="lsb">
@@ -29806,8 +29838,10 @@ window.ET = window.ET || {};
           <h4>Karteikarten</h4>
           <label class="field">Neue Karten pro Tag <input type="number" id="srsNew" min="0" max="200" step="1" inputmode="numeric" value="${ET.SRS.cfg().newPerDay}"></label>
           <label class="field">Gewünschte Merkquote <select id="srsRet">${[70, 75, 80, 85, 88, 90, 92, 94, 95, 97].map(p => `<option value="${p}" ${Math.round(ET.SRS.cfg().retention * 100) === p ? 'selected' : ''}>${p} %</option>`).join('')}</select></label>
-          <p class="note">Merkquote = wie viel Prozent der Karten du beim Wiederholen noch wissen sollst. Höher = Karten kommen früher wieder, also mehr Wiederholungen pro Tag. Gilt ab der nächsten Bewertung. Planung: ${esc(ET.SRS.version)}.</p>
-          <div class="row"><button class="btn" id="srsCsv">Review-Log als CSV exportieren</button><span class="note" id="srsLogN"></span></div>
+          <p class="note">Merkquote = wie viel Prozent der Karten du beim Wiederholen noch wissen sollst. Höher = Karten kommen früher wieder, also mehr Wiederholungen pro Tag. Gilt ab der nächsten Bewertung.</p>
+          <details class="adv"><summary>Für Fortgeschrittene</summary>
+            <p class="note">Planungsverfahren: ${esc(ET.SRS.version)} (wie Anki). Die Tabelle enthält jede Bewertung mit Zeitpunkt – z.B. zum Auswerten in einer Tabellenkalkulation.</p>
+            <div class="row"><button class="btn" id="srsCsv">Bewertungen als Tabelle (CSV) exportieren</button><span class="note" id="srsLogN"></span></div></details>
           <div class="row" id="oldbk" hidden><button class="btn" id="oldbkDl">Stand vor der Umstellung herunterladen</button><span class="note" id="oldbkN"></span></div>
           <h4>Zurücksetzen</h4>
           <div class="row"><button class="btn bad" id="reset">Alles zurücksetzen</button><span class="note">Löscht den gesamten Lernstand auf diesem Gerät – vorher sichern.</span></div>

@@ -20,7 +20,7 @@ window.ET = window.ET || {};
   let RUN_ID = null;   // Kritik 12, F5: laufender (gespeicherter) Fall – Karte zeigt „läuft · Fortsetzen“
   const caseCard = (c) => { const b = P.best[c.id], live = c.id === RUN_ID; return `
       <a class="case" href="#/fall/${c.id}">
-        <div class="case-top"><span class="tag">${esc(c.cat)}</span>${ET.fqHas && ET.fqHas(c.id) ? `<span class="fqtag" title="Fachwissen-Quiz nach dem Fall">Quiz${ET.fqBest(c.id) != null ? ' ' + ET.fqBest(c.id) + ' %' : ''}</span>` : ''}${lvlDots(c.level)}</div>
+        <div class="case-top"><span class="tag">${esc(c.cat)}</span>${ET.fqHas && ET.fqHas(c.id) ? `<span class="fqtag" title="Nach dem Fall: Fragen zum Fachwissen">Fachwissen-Quiz${ET.fqBest(c.id) != null ? ' ' + ET.fqBest(c.id) + ' %' : ''}</span>` : ''}${lvlDots(c.level)}</div>
         <h3>${esc(c.title)}</h3>
         <p>${esc(c.alarm.replace(/^[^:]+:\s*/, ''))}</p>
         <div class="case-bot">${live ? '<span class="best run">Läuft gerade</span>' : b != null ? `<span class="best ${b >= 85 ? 'good' : b >= 65 ? 'warn' : 'bad'}">Bestwert ${b} %</span>` : '<span class="best none">Noch nicht gespielt</span>'}<span class="go">${live ? 'Fortsetzen' : 'Starten'}</span></div>
@@ -38,6 +38,7 @@ window.ET = window.ET || {};
     <div class="row"><a class="btn${sv ? '' : ' primary'}" href="#/fall/zufall" id="dice" title="Zufälliger Fall ohne Titel und Diagnose – wie eine echte Alarmierung">Zufallsfall</a></div>
     <div class="row"><input class="search" id="fq" type="search" placeholder="Fall suchen, z.B. Sepsis" aria-label="Fälle durchsuchen"></div>
     <p class="note">${CASES.length} Fälle${(window.ET_SZENARIEN || []).length ? ` und ${window.ET_SZENARIEN.length} Szenarien` : ''} in ${groups.length + ((window.ET_SZENARIEN || []).length ? 1 : 0)} Ordnern · ${played} gespielt${lastDebrief() ? ' · ' + lastDebLink() : ''}</p>
+    <div class="chips ffilt" role="group" aria-label="Fälle filtern"><button type="button" class="chip" data-ff="neu" aria-pressed="false">Noch nicht gespielt</button>${[1, 2, 3].map(l => `<button type="button" class="chip" data-ff="l${l}" aria-pressed="false">${LVL[l][0].toUpperCase() + LVL[l].slice(1)}</button>`).join('')}</div>
     <div class="row frow"><button type="button" class="btn sm" id="fopen">Alle Ordner öffnen</button></div>
     <div id="fsearch"></div>
     <div class="folders" id="folders">${groups.map(f => {
@@ -50,15 +51,22 @@ window.ET = window.ET || {};
     const setAll = (on) => { $$('#folders details, #szfolders details').forEach(d => { d.open = on; }); saveOpen(new Set(on ? groups.map(f => f.id).concat('sz') : [])); };
     $('#dice').onclick = () => { NEW_BLIND = true; };
     $('#fopen').onclick = () => setAll($$('#folders details, #szfolders details').some(d => !d.open)); fLbl();
+    // Kritik 12, F38: Filter (bleiben in der Sitzung) – „Noch nicht gespielt“ und eine Schwierigkeit; Szenarien nur ohne Filter
+    $$('.ffilt [data-ff]').forEach(b => { const on = b.dataset.ff === 'neu' ? FFILT.neu : FFILT.lvl === +b.dataset.ff.slice(1); b.classList.toggle('on', on); b.setAttribute('aria-pressed', on);
+      b.onclick = () => { if (b.dataset.ff === 'neu') FFILT.neu = !FFILT.neu; else { const l = +b.dataset.ff.slice(1); FFILT.lvl = FFILT.lvl === l ? null : l; }
+        $$('.ffilt [data-ff]').forEach(x => { const o = x.dataset.ff === 'neu' ? FFILT.neu : FFILT.lvl === +x.dataset.ff.slice(1); x.classList.toggle('on', o); x.setAttribute('aria-pressed', o); }); $('#fq').oninput(); }; });
     $('#fq').oninput = () => {
-      const q = $('#fq').value.trim().toLowerCase();
-      $('#folders').hidden = !!q; $('#szfolders').hidden = !!q;
-      const hits = q ? CASES.filter(c => [c.title, c.alarm, c.scene, c.cat, (c.dx && c.dx.opts[c.dx.ok]) || ''].join(' ').toLowerCase().includes(q)) : [];
-      const szHits = q && ET.szSearch ? ET.szSearch(q) : [];
-      $('#fsearch').innerHTML = q ? (hits.length + szHits.length ? `<div class="cards">${hits.map(caseCard).join('')}${szHits.map(ET.szCard).join('')}</div>` : '<p class="empty">Kein Fall gefunden.</p>') : '';
+      const q = $('#fq').value.trim().toLowerCase(), fil = FFILT.neu || FFILT.lvl != null, flat = !!q || fil;
+      $('#folders').hidden = flat; $('#szfolders').hidden = flat; $('.frow').hidden = flat;
+      const hits = flat ? CASES.filter(c => (!q || [c.title, c.alarm, c.scene, c.cat, (c.dx && c.dx.opts[c.dx.ok]) || ''].join(' ').toLowerCase().includes(q)) && (!FFILT.neu || P.best[c.id] == null) && (FFILT.lvl == null || c.level === FFILT.lvl))
+        .sort((a, b) => a.level - b.level || a.title.localeCompare(b.title, 'de')) : [];
+      const szHits = q && !fil && ET.szSearch ? ET.szSearch(q) : [];
+      $('#fsearch').innerHTML = flat ? (hits.length + szHits.length ? `<p class="note" aria-live="polite">${hits.length + szHits.length} Treffer</p><div class="cards">${hits.map(caseCard).join('')}${szHits.map(ET.szCard).join('')}</div>` : '<p class="empty">Kein Fall gefunden.</p>') : '';
     };
+    if (FFILT.neu || FFILT.lvl != null) $('#fq').oninput();
     ET.keepSearch($('#fq'), $('#fq').oninput);   // Schritt 36.1: Begriff bleibt nach „Fall öffnen → zurück“
   });
+  const FFILT = { neu: false, lvl: null };   // Fälle-Filter (Kritik 12, F38), gilt für die Sitzung
   const lvlDots = (n) => `<span class="lvl" title="Schwierigkeit: ${LVL[n]}"><span class="dots">${[1, 2, 3].map(i => `<i class="${i <= n ? 'on' : ''}"></i>`).join('')}</span>${LVL[n]}</span>`;
 
   // ======================= Fall-Engine =======================

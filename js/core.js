@@ -56,6 +56,8 @@ window.ET = window.ET || {};
     const k = o.key || inp.id;
     searches.push([inp, k, o.skip ? inp.value.trim() : null]);
     inp.addEventListener('focus', () => { if (inp.value) setTimeout(() => { if (document.activeElement === inp) inp.select(); }, 0); });   // Antippen markiert, Tippen ersetzt
+    // Kritik 12, F4: Sprung aus der Suche des anderen Tabs („Im Tab Einsatz: 3 Treffer“) bringt den Begriff mit
+    if (ET.xSearch && ET.xSearch.k === k) { inp.value = ET.xSearch.q; ET.xSearch = null; draw(); return true; }
     if (o.skip || inp.value || !revisit) return false;   // neuer Seitenaufruf (Tab, Link) = leeres Suchfeld
     let v = ''; try { v = sessionStorage.getItem(SKEY(k)) || ''; } catch (e) { /* privat-Modus */ }
     if (!v) return false;
@@ -240,6 +242,12 @@ window.ET = window.ET || {};
     if (el === head && !el.hasAttribute('tabindex')) el.setAttribute('tabindex', '-1'); el.focus({ preventScroll: !fine });
     // Kritik 12, F6: auf dem Handy Rückmeldung samt „Weiter“-Knopf ins Bild holen (der Knopf klebt unten über der Tab-Leiste)
     if (!fine) { const box = (btn || head).closest('.fb, #fb') || btn || head; box.scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); } };
+  // Kritik 12, F4: Querverweis unter den Treffern – dieselbe Suche im anderen Tab (Begriff wird mitgenommen)
+  const crossSearch = (box, q, n, o) => {
+    if (!box || !q || !n) return '';   // keine Treffer drüben → kein Verweis ins Leere
+    box.onclick = (e) => { if (e.target.closest('a.hrow.xs')) ET.xSearch = { k: o.k, q }; };
+    return `<div class="xsearch">${hubRows([[o.href, o.icon, `Im Tab ${o.tab}: ${n} Treffer`, o.sub, null, 'xs']])}</div>`;
+  };
   // Kritik 12, F15: eine Fachgebiet-Liste für Fälle, Krankheitsbilder und Klinische Bilder (gleiche Namen, Icons, Reihenfolge, keine Nummern)
   const FACH = [
     { id: 'herz', name: 'Herz & Kreislauf', icon: '❤️' }, { id: 'atmung', name: 'Atmung', icon: '🌬️' }, { id: 'neuro', name: 'Neurologie', icon: '🧠' },
@@ -335,5 +343,5 @@ window.ET = window.ET || {};
     };
     document.addEventListener('keydown', h); setCleanup(() => document.removeEventListener('keydown', h));
   };
-  Object.assign(ET, { $, $$, esc, rt, pad2, rnd, pick, shuffle, app, EKG, CASES, ACTIONS, GROUPS, TARGETS, DRUGS, ACT, LVL, store, P, save, SET, applyTheme, route, render, keepSearch, navState, TABS, tabOf, hubRows, hubGroup, ico, softFocus, ask, FACH, fachGroups, listHTML, tableHTML, hashId, bindZoom, setCleanup, runCleanup, META, backupData, exportProgress, shareProgress, canShareFile, daysSinceBackup, needsBackup });
+  Object.assign(ET, { $, $$, esc, rt, pad2, rnd, pick, shuffle, app, EKG, CASES, ACTIONS, GROUPS, TARGETS, DRUGS, ACT, LVL, store, P, save, SET, applyTheme, route, render, keepSearch, navState, TABS, tabOf, hubRows, hubGroup, ico, softFocus, ask, crossSearch, FACH, fachGroups, listHTML, tableHTML, hashId, bindZoom, setCleanup, runCleanup, META, backupData, exportProgress, shareProgress, canShareFile, daysSinceBackup, needsBackup });
 })(window.ET);

@@ -147,8 +147,8 @@ window.ET = window.ET || {};
   const DRUG_DECK = makeDeck({
     key: 'med', base: '/medikamente', title: 'Medikamente', one: 'Medikament', many: 'Medikamente',
     items: DRUGS.slice().sort((a, b) => a.name.localeCompare(b.name, 'de')),
-    intro: () => `${DRUGS.length} Medikamente nach ${esc(window.ET_DRUGS_SOURCE || '')}. Nachschlagen oder mit Karteikarten lernen.`,
-    searchPh: 'Suchen (Name, Krankheitsbild, Indikation …)', pickLabel: 'Ein Medikament lernen', learnLabel: 'Nur dieses Medikament lernen',
+    intro: () => `${DRUGS.length} Medikamente (SAA/BPR 2025) – nachschlagen oder mit Karteikarten lernen.`,
+    searchPh: 'Suchen, z.B. Ketamin', pickLabel: 'Ein Medikament lernen', learnLabel: 'Nur dieses Medikament lernen',
     sub: (d) => d.gruppe, details: drugFacts,
     // eine Seite je Medikament: Einsatz (Nachschlagen + Dosisrechner, unten „Üben“) – #/medikamente(/zeige/<id>) leitet dorthin um
     redirect: (id) => '#/einsatz' + (id && DRUGS.some(d => d.id === id) ? '/' + id : ''), home: '#/einsatz',
@@ -178,7 +178,7 @@ window.ET = window.ET || {};
     key: 'score', base: '/score', title: 'Scores & Schemata', one: 'Score', many: 'Scores',
     items: SCORES,
     intro: () => `${SCORES.length} Schemata und Scores nach „${esc(window.ET_SCORES_SOURCE || '')}“. Bei Abweichungen gilt die SAA/BPR 2025.`,
-    searchPh: 'Suchen (z.B. Sepsis, Neugeborene, HWS …)', pickLabel: 'Einen Score lernen', learnLabel: 'Nur diesen Score lernen',
+    searchPh: 'Suchen, z.B. Sepsis', pickLabel: 'Einen Score lernen', learnLabel: 'Nur diesen Score lernen',
     sub: (s) => s.kurz || '', details: scoreFacts,
     // eine Seite je Score: Einsatz → Scores & Schemata (Rechner + Bedeutung, unten „Üben“) – #/score(/zeige/<id>) leitet dorthin um
     redirect: (id) => id && SCORES.some(s => s.id === id) ? scoreHref(id) : '#/einsatz-scores', home: '#/einsatz-scores',
@@ -218,15 +218,15 @@ window.ET = window.ET || {};
   makeDeck({
     key: 'leit', base: '/leitsymptome', title: 'Leitsymptome', one: 'Leitsymptom', many: 'Leitsymptome',
     items: LS_ITEMS,
-    intro: () => `${LS_ITEMS.length} BPR-Pfade nach ${esc(window.ET_ALGOS_SOURCE || '')}: Vorgehen, Tabellen und Merke. Ganz unten jeweils passende Krankheitsbilder, Fälle und „Üben“.`,
-    searchPh: 'Suchen (z.B. Synkope, Tourniquet, NRS …)', pickLabel: 'Ein Leitsymptom lernen', learnLabel: 'Nur dieses Leitsymptom lernen',
+    intro: () => `${LS_ITEMS.length} BPR-Pfade (SAA/BPR 2025): Vorgehen, Tabellen, Merke.`,
+    searchPh: 'Suchen, z.B. Synkope', pickLabel: 'Ein Leitsymptom lernen', learnLabel: 'Nur dieses Leitsymptom lernen',
     sub: (a) => a.kurz || '', details: algoFacts, questions: algoQ, lookup: true, links: lsLinks
   });
   makeDeck({
     key: 'rea', base: '/reanimation', title: 'Reanimation', one: 'Pfad', many: 'Pfade',
     items: REA_ITEMS,
-    intro: () => `${REA_ITEMS.length} Reanimations-Pfade (ALS, PLS, Neugeborene, Post-ROSC) nach ${esc(window.ET_ALGOS_SOURCE || '')}. Ganz unten jeweils passende Megacode-Szenarien und „Üben“.`,
-    searchPh: 'Suchen (z.B. Adrenalin, Amiodaron, Neugeborene …)', pickLabel: 'Einen Pfad lernen', learnLabel: 'Nur diesen Pfad lernen',
+    intro: () => `${REA_ITEMS.length} Pfade: ALS, PLS, Neugeborene, Post-ROSC (SAA/BPR 2025).`,
+    searchPh: 'Suchen, z.B. Amiodaron', pickLabel: 'Einen Pfad lernen', learnLabel: 'Nur diesen Pfad lernen',
     sub: (a) => a.kurz || '', details: algoFacts, questions: algoQ, lookup: true, links: reaLinks,
     uebenExtra: () => '<a class="btn sm" href="#/reanimation/megacode" id="megaLink">Megacode (Training)</a>'
   });

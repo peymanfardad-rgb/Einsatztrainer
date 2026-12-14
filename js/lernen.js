@@ -136,7 +136,7 @@ window.ET = window.ET || {};
         ['#/wissen/begriffe', '🔖', `Meine Begriffe${ET.begriffe && ET.begriffe.count() ? ` (${ET.begriffe.count()})` : ''}`, 'Eigene Erklärungen: Wort markieren, dann „Notiz“ tippen']
       ])}</div>`;
     const inp = $('#wq'), MAX = 12, srch = ET.einsatzSearch;
-    let IDX = null, hits = [];
+    let IDX = null, EIDX = null, hits = [];
     const draw = () => {
       const q = inp.value.trim();
       $('#whub').hidden = !!q;
@@ -144,7 +144,9 @@ window.ET = window.ET || {};
       hits = q && srch ? srch.searchHits(IDX, q) : [];
       $('#whits').innerHTML = !q ? '' : hits.length
         ? ET.hubRows(hits.slice(0, MAX).map(e => [e.href, e.icon, e.name, e.type + (e.sub ? ' · ' + e.sub : '')])) + (hits.length > MAX ? `<p class="note">${hits.length - MAX} weitere Treffer – genauer suchen.</p>` : '')
-        : `<p class="empty">Nichts gefunden zu „${esc(q)}“. Weniger Wörter versuchen. Medikamente und Scores findest du im Tab <a href="#/einsatz-ordner">Einsatz</a>.</p>`;
+        : `<p class="empty">Nichts gefunden zu „${esc(q)}“. Weniger Wörter versuchen.</p>`;
+      if (q && srch) { if (!EIDX) EIDX = srch.searchIndex(); const n = srch.searchHits(EIDX, q).length;
+        $('#whits').insertAdjacentHTML('beforeend', ET.crossSearch($('#whits'), q, n, { k: 'eq', href: '#/einsatz-ordner', tab: 'Einsatz', icon: '💊', sub: 'Medikamente, Dosis, Scores, Algorithmen, Maßnahmen' })); }
     };
     inp.oninput = draw;
     inp.onkeydown = (e) => {
@@ -168,8 +170,8 @@ window.ET = window.ET || {};
       <div class="tffold tfpage"><div class="tfin">
         <div class="row tfall"><a class="btn primary" href="#/lernen/quiz/alle/10">Quiz · 10 Fragen gemischt</a><a class="btn" href="#/lernen/quiz/alle/30">Quiz · 30 Fragen</a><a class="btn" href="#/lernen/karten/alle">Karteikarten: alle Themenfelder</a></div>
       <div class="tfl">${L.felder.map(f => { const m = mastery(f.id); return `<details class="panel tf"><summary><span class="tfn">${f.n}</span><b>${esc(f.name)}</b>${meter(m)}</summary>
-        <div class="row"><a class="btn sm" href="#/lernen/quiz/${f.id}/10">Quiz · 10 Fragen</a><a class="btn sm" href="#/lernen/quiz/${f.id}/20">Quiz · 20 Fragen</a><a class="btn sm" href="#/lernen/karten/${f.id}">Karteikarten zum Themenfeld</a><span class="note">${m.q} Fragen · ${m.c} Karten · ${f.subs.filter(([id]) => THEMEN[id]).length}/${f.subs.length} Lernseiten ausgearbeitet</span></div>
-        <ul class="subl">${f.subs.map(([id, name]) => { const s = mastery(id); return `<li><a class="subrow" href="#/lernen/thema/${id}"><span class="sn">${esc(name)}<span class="why">${THEMEN[id] ? 'ausgearbeitet · ' : ''}${seen(id) ? 'gelesen ✓ · ' : ''}${s.q} Fragen · ${s.c} Karten</span></span>${meter(s)}<span class="chev" aria-hidden="true">›</span></a></li>`; }).join('')}</ul></details>`; }).join('')}</div>
+        <div class="row"><a class="btn sm" href="#/lernen/quiz/${f.id}/10">Quiz · 10 Fragen</a><a class="btn sm" href="#/lernen/quiz/${f.id}/20">Quiz · 20 Fragen</a><a class="btn sm" href="#/lernen/karten/${f.id}">Karteikarten zum Themenfeld</a><span class="note">${m.q} Fragen · ${m.c} Karten · ${f.subs.filter(([id]) => THEMEN[id]).length} von ${f.subs.length} Lernseiten</span></div>
+        <ul class="subl">${f.subs.map(([id, name]) => { const s = mastery(id); return `<li><a class="subrow" href="#/lernen/thema/${id}"><span class="sn">${esc(name)}<span class="why">${THEMEN[id] ? '' : 'nur Quiz + Karten · '}${seen(id) ? 'gelesen ✓ · ' : ''}${s.q} Fragen · ${s.c} Karten</span></span>${meter(s)}<span class="chev" aria-hidden="true">›</span></a></li>`; }).join('')}</ul></details>`; }).join('')}</div>
       </div></div>`;
   });
 
@@ -225,19 +227,26 @@ window.ET = window.ET || {};
     const S = SUBS[sub]; if (!S) { location.hash = '#/themenfelder'; return; }
     const t = THEMEN[sub], m = mastery(sub), links = subLinks(sub);
     const i = S.tf.subs.findIndex(([id]) => id === sub), prev = S.tf.subs[i - 1], next = S.tf.subs[i + 1];
-    app().innerHTML = `<div class="pagehead"><a class="btn ghost sm" href="#/themenfelder">← Themenfelder</a><h1>${esc(S.name)}</h1><p>Themenfeld ${S.tf.n}: ${esc(S.tf.name)}${t && t.stand ? ` · ausgearbeitet am ${esc(t.stand)}` : ''}</p></div>
+    app().innerHTML = `<div class="pagehead"><a class="btn ghost sm" href="#/themenfelder">← Themenfelder</a><h1>${esc(S.name)}</h1><p>Themenfeld ${S.tf.n}: ${esc(S.tf.name)}${t && t.stand ? ` · Stand ${esc(t.stand)}` : ''}</p></div>
       ${t && (t.abschnitte || []).length >= 3 ? `<nav class="ljump" aria-label="Auf dieser Seite"><details class="ljtoc"><summary>Inhalt · ${(t.abschnitte || []).length} Abschnitte</summary><div class="ljchips">${(t.abschnitte || []).map((a, i) => `<button type="button" class="chip" data-jump="ls-${i}">${esc(a.t.replace(/\*\*/g, '').replace(/\s*\(.*\)\s*$/, ''))}</button>`).join('')}${t.merke && t.merke.length ? '<button type="button" class="chip" data-jump="ls-merke">Merke</button>' : ''}${t.fallen && t.fallen.length ? '<button type="button" class="chip" data-jump="ls-fallen">Prüfungsfallen</button>' : ''}</div></details><button type="button" class="btn primary sm" data-jump="ls-ueben">Üben ↓</button></nav>` : ''}
       ${t ? `${t.kurz ? `<section class="panel lkurz"><p>${rt(t.kurz)}</p></section>` : ''}
         ${(t.abschnitte || []).map((a, i) => `<section class="panel lab" id="ls-${i}"><h2 class="sh">${rt(a.t)}</h2>${a.p && a.p.length ? `<ul class="teach">${a.p.map(x => `<li>${rt(x)}</li>`).join('')}</ul>` : ''}${a.tab ? tblHTML(a.tab) : ''}${a.q ? `<p class="note">Quelle: ${esc(srcShow(a.q))}</p>` : ''}</section>`).join('')}
         ${t.merke && t.merke.length ? `<section class="panel lmerke" id="ls-merke"><h2 class="sh">Merke</h2><ul class="teach">${t.merke.map(x => `<li>${rt(x)}</li>`).join('')}</ul></section>` : ''}
         ${t.fallen && t.fallen.length ? `<section class="panel lfallen" id="ls-fallen"><h2 class="sh">Prüfungsfallen</h2><ul class="teach">${t.fallen.map(x => `<li>${rt(x)}</li>`).join('')}</ul></section>` : ''}
         ${t.quellen && t.quellen.length ? `<p class="note">Quellen: ${t.quellen.map(q => esc(srcShow(q))).join(' · ')}. Bei Abweichungen gilt die SAA/BPR 2025.</p>` : ''}`
-      : `<section class="panel"><p><b>Diese Lernseite ist noch nicht ausgearbeitet.</b> Sag Claude im App-Ordner: „Füge Themenfeld ${S.tf.n} zur App hinzu“. Bis dahin findest du unten alles, was die App zu diesem Thema schon hat.</p></section>`}
+      : `<section class="panel"><p><b>Zu diesem Unterthema gibt es noch keine Lernseite.</b> Unten findest du alles, was die App zum Thema schon hat: Quiz, Karteikarten und passende Inhalte.</p></section>`}
       <section class="panel" id="ls-ueben"><h2 class="sh">Üben</h2><div class="row">${m.q ? `<a class="btn primary" href="#/lernen/quiz/${sub}/10">Quiz · ${Math.min(10, m.q)} von ${m.q} Fragen</a>` : ''}${m.c ? `<a class="btn" href="#/lernen/karten/${sub}">Karteikarten zum Thema (${m.c})</a>` : ''}${!m.q && !m.c ? '<span class="note">Noch keine Fragen oder Karten.</span>' : ''}</div>${m.a ? meter(m) : ''}</section>
       ${links.length ? `<section class="panel"><h2 class="sh">Passt dazu in der App</h2>${linkGroups(links).map(([g, ls]) => `<div class="lgrp"><h3 class="lgh">${g}</h3><div class="chips llinks">${ls.map(([l, h]) => `<a class="chip" href="${h}">${esc(l.replace(/^(Fall|Megacode|Score): /, ''))}</a>`).join('')}</div></div>`).join('')}</section>` : ''}
-      <div class="row"><button class="btn ${seen(sub) ? 'good' : ''}" id="seen">${seen(sub) ? '✓ Als gelesen markiert' : 'Als gelesen markieren'}</button>
-        ${prev ? `<a class="btn ghost" href="#/lernen/thema/${prev[0]}">← ${esc(prev[1])}</a>` : ''}${next ? `<a class="btn ghost" href="#/lernen/thema/${next[0]}">${esc(next[1])} →</a>` : ''}</div>`;
-    $('#seen').onclick = () => { if (seen(sub)) delete P.lernSeen[sub]; else P.lernSeen[sub] = Date.now(); save(); render(); };
+      <div class="row lsend" id="lsend"></div>
+      <nav class="row lsnav" aria-label="Unterthemen">${prev ? `<a class="btn ghost" href="#/lernen/thema/${prev[0]}">← ${esc(prev[1])}</a>` : ''}${next ? `<a class="btn primary lsnext" href="#/lernen/thema/${next[0]}">Weiter: ${esc(next[1])} →</a>` : ''}</nav>`;
+    // Kritik 12, F37: wer bis ans Ende der Lernseite kommt, hat sie gelesen – automatisch markiert, mit „Als ungelesen markieren“
+    let undone = false;
+    const drawEnd = () => { const on = seen(sub);
+      $('#lsend').innerHTML = on ? `<span class="lseen">✓ Gelesen</span><button type="button" class="btn ghost sm" id="seen">Als ungelesen markieren</button>` : `<button type="button" class="btn" id="seen">Als gelesen markieren</button>`;
+      $('#seen').onclick = () => { if (seen(sub)) { delete P.lernSeen[sub]; undone = true; } else P.lernSeen[sub] = Date.now(); save(); drawEnd(); }; };
+    drawEnd();
+    if (t && !seen(sub) && window.IntersectionObserver) { const io = new IntersectionObserver(([e]) => { if (!e.isIntersecting || undone || seen(sub)) return; P.lernSeen[sub] = Date.now(); save(); drawEnd(); io.disconnect(); }, { threshold: 1 });
+      setTimeout(() => { if ($('#lsend')) io.observe($('#lsend')); }, 800); ET.setCleanup(() => io.disconnect()); }
     // Sprung-Chips (Impeccable Kritik 2, F7): Abschnitt ansteuern, ohne die Hash-Route zu ändern
     $$('.ljump [data-jump]').forEach(b => b.onclick = () => { const el = document.getElementById(b.dataset.jump); if (el) el.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); });
     // Sprung aus der Wissen-Suche: kurz warten (Seite kann neu gezeichnet werden), nur scrollen, wenn der Abschnitt nicht schon oben ist
@@ -290,5 +299,5 @@ window.ET = window.ET || {};
 
   updateGapBadge();
 
-  Object.assign(ET, { THEMEN, subLinks, resolveLink, L, SUBS, QUIZ, LCARDS, srcName, okList, clean, pickN, ALGO_SUB, rhyKeys, CASE_SUB, CASE_SUB_ID, caseSub, inScope, scopeName, stat, known, record, prio, mastery, meter });
+  Object.assign(ET, { wissenIndex, THEMEN, subLinks, resolveLink, L, SUBS, QUIZ, LCARDS, srcName, okList, clean, pickN, ALGO_SUB, rhyKeys, CASE_SUB, CASE_SUB_ID, caseSub, inScope, scopeName, stat, known, record, prio, mastery, meter });
 })(window.ET);

@@ -76,6 +76,7 @@ window.ET = window.ET || {};
     + (s.p === 'kind' ? abRow('Alter', s.a ? 'Alter' : 'Alter – bitte wählen', 'abseg abage', AB.alter.map(([k, n, sub]) => abBtn('a', k, s.a, `<b>${esc(n)}</b><small>${esc(sub)}</small>`)).join('')) : '')
     + abRow('Notfall', 'Notfall', 'abchips abscroll', AB.notfaelle.map(([k, n]) => abBtn('n', k, s.n, esc(n))).join(''));
   const abNow = (s) => `${lbl(AB.patienten, s.p)}${s.p === 'kind' ? (s.a ? ' (' + AB.alter.find(x => x[0] === s.a).slice(1).join(', ') + ')' : ' – Alter noch nicht gewählt') : ''} · ${lbl(AB.notfaelle, s.n)}${s.n === 'allg' && s.p === 'erw' ? '' : ' – markierte Punkte gelten zusätzlich'}`;
+  const abHint = (s) => s.n === 'allg' && s.p === 'erw' ? '' : 'Markierte Punkte gelten zusätzlich.';   // Kritik 12, F32
   const abShort = (s) => [lbl(AB.patienten, s.p), s.p === 'kind' ? (s.a ? lbl(AB.alter, s.a) : 'Alter?') : '', lbl(AB.notfaelle, s.n)].filter(Boolean).join(' · ');
   // Kritik 11, F7: Leiste mit der Auswahl bleibt oben stehen; Sprung zu <c> A B C D E; „Nur Werte“ zum schnellen Nachschlagen
   const abVals = () => !!ET.SET.abcdeVals;
@@ -89,7 +90,7 @@ window.ET = window.ET || {};
     if (location.hash !== href) history.replaceState(null, '', href);
     app().innerHTML = `<div class="pagehead"><h1><span class="hic">${ET.ico(t.icon)}</span> ${esc(t.t)}</h1><p>Prüfen → Werte → Sofortmaßnahme, nach Patient und Notfall · SAA/BPR 2025, S. ${esc(t.s)}</p></div>
       <section class="panel lkurz"><p>${rt(t.kurz)}</p></section>
-      <section class="panel abpick"><h2 class="sr-only">Auswahl</h2><div id="abpick">${abPick(s)}</div><p class="note abnow" id="abnow" aria-live="polite">${esc(abNow(s))}</p></section>
+      <section class="panel abpick"><h2 class="sr-only">Auswahl</h2><div id="abpick">${abPick(s)}</div><p class="note abnow" id="abhint">${esc(abHint(s))}</p><p class="sr-only" id="abnow" aria-live="polite">${esc(abNow(s))}</p></section>
       <div class="abwrap">${abBar(s)}<div id="abbody" class="${abVals() ? 'abvals' : ''}">${abBody(s)}</div></div>
       ${t.abschnitte.slice(1).map(section).join('')}
       <section class="panel lmerke abmerke"><h2 class="sh">Merke zu den Werten</h2><ul class="teach">${AB.merke.map(x => `<li>${rt(x)}</li>`).join('')}</ul><p class="note">Werte mit <span class="abq saa">SAA/BPR</span> stehen in der SAA/BPR 2025. Werte ohne Etikett sind Anhaltspunkte aus Lehrbüchern (${esc(AB.quelle)}). Bei Abweichungen gilt die SAA/BPR.</p></section>
@@ -102,7 +103,7 @@ window.ET = window.ET || {};
       $$('#abbody .abletter').forEach(sec => { if (sec.offsetParent && sec.getBoundingClientRect().top <= lim) cur = sec.dataset.l; });
       $$('#abbar [data-j]').forEach(b => { if (b.dataset.j === cur) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); }); };
     let raf = 0; const onScroll = () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; spy(); }); };
-    window.addEventListener('scroll', onScroll, { passive: true }); ET.setCleanup(() => window.removeEventListener('scroll', onScroll));
+    let io = null; window.addEventListener('scroll', onScroll, { passive: true }); ET.setCleanup(() => { window.removeEventListener('scroll', onScroll); if (io) io.disconnect(); });
     $$('#abbar [data-j]').forEach(b => b.onclick = () => { const sec = $(`#abbody .abletter[data-l="${b.dataset.j}"]`); if (!sec) return;
       window.scrollTo({ top: Math.max(0, below(sec, true)), behavior: smooth() }); const h = sec.querySelector('h2'); if (h) h.focus({ preventScroll: true }); });
     $('#abnowb').onclick = () => { window.scrollTo({ top: Math.max(0, below($('.abpick'), false)), behavior: smooth() }); const c = $('#abpick .abc.on') || $('#abpick .abc'); if (c) c.focus({ preventScroll: true }); };
@@ -112,11 +113,12 @@ window.ET = window.ET || {};
       s[b.dataset.g] = b.dataset.k; if (b.dataset.g === 'a') ET.SET.abcdeA = b.dataset.k;
       ET.SET.abcde = abSeg(s); store.set('et-settings', ET.SET);
       history.replaceState(null, '', '#/herangehensweise/abcde/' + abSeg(s));
-      $('#abpick').innerHTML = abPick(s); $('#abnow').textContent = abNow(s); $('#abshort').textContent = abShort(s); $('#abbody').innerHTML = abBody(s); bind(); jumps(); spy();
+      $('#abpick').innerHTML = abPick(s); $('#abnow').textContent = abNow(s); $('#abhint').textContent = abHint(s); $('#abshort').textContent = abShort(s); $('#abbody').innerHTML = abBody(s); bind(); jumps(); spy();
       if (ET.begriffe && ET.begriffe.remark) ET.begriffe.remark();   // eigene Begriffe im neuen Inhalt wieder markieren
       const f = $(`#abpick .abc[data-g="${b.dataset.g}"][data-k="${b.dataset.k}"]`); if (f) { f.focus({ preventScroll: true }); if (b.dataset.g === 'n') f.scrollIntoView({ block: 'nearest', inline: 'nearest' }); }
     }; });
     bind(); jumps(); spy(); bindSeen(t);
+    if (window.IntersectionObserver) { io = new IntersectionObserver(([e]) => { const b = $('#abbar'); if (b) b.classList.toggle('pickvis', e.isIntersecting); }, { rootMargin: '-120px 0px 0px 0px' }); io.observe($('.abpick')); }
     { const on = $('#abpick .abscroll .abc.on'); if (on && on.parentNode.scrollWidth > on.parentNode.clientWidth) on.parentNode.scrollLeft = on.offsetLeft - on.parentNode.offsetLeft - 16; }   // gewählter Notfall im Bild
   });
 

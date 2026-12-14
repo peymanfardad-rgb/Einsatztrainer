@@ -1660,3 +1660,30 @@ body.lookup .drug>summary>:is(b,.hb)+span{flex-basis:100%}
 .today .recs{display:block;margin-top:8px}
 .today .recs .hubl{margin:0}
 .cpr #cnums{grid-template-columns:repeat(3,minmax(0,1fr))}   /* F10: Einsatzzeit steht als Uhr oben – drei Kacheln in einer Reihe */
+/* ===== Kritik 12, Schritt 4: Suche + Texte ===== */
+/* F4: Querverweis unter den Treffern – dieselbe Suche im anderen Tab */
+.xsearch{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}
+.xsearch .hubl{grid-template-columns:1fr;margin:0}
+.xsearch .hrow{background:var(--surface-2);box-shadow:none}
+/* F11: Technisches (Planungsverfahren, CSV) aufgeklappt nur für Fortgeschrittene */
+details.adv{margin:6px 0 10px}
+details.adv>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px;min-height:44px;font-weight:650;color:var(--muted)}
+details.adv>summary::-webkit-details-marker{display:none}
+details.adv>summary::after{content:"▾";margin-left:auto;transition:transform .2s}
+details.adv[open]>summary::after{transform:rotate(180deg)}
+/* F28: Hinweis-Etikett ist nicht antippbar – grau statt Akzentblau, Bedeutung im Text */
+.fqtag{color:var(--muted);background:var(--surface-2);border:1px solid var(--line);font-weight:600}
+/* F32: Auswahl-Knopf in der Leiste erst, wenn die Auswahl selbst aus dem Bild ist */
+.abbar.pickvis .abnowb{display:none}
+.abbar.pickvis .abbar1{justify-content:flex-end}
+.abnow:empty{display:none}
+/* F34: Dosierschema – schmale Tabelle (4 Spalten), auf dem Desktop nicht über die ganze Breite */
+.tblwrap:has(> .dplan){max-width:560px}
+/* F37: Lernseiten-Ende – „Gelesen“ als Zustand, „Weiter“ als echter Knopf */
+.lsend{align-items:center;margin-top:12px}
+.lseen{font-weight:700;color:var(--good)}
+.lsnav{justify-content:space-between;margin-top:8px}
+.lsnav .lsnext{margin-left:auto}
+/* F38: Fälle-Filter */
+.ffilt{margin:4px 0 10px}
+.ffilt{flex-wrap:wrap;overflow:visible}

@@ -75,7 +75,7 @@ window.ET = window.ET || {};
     // #/einsatz-scores/<id>: Rechner-id oder Score-id aus data/scores.js (gcs → gcsscore, befast → befastscore)
     if (open && (ET.WISSEN_SCORES || {})[open]) { location.replace(ET.WISSEN_SCORES[open]); return; }   // z.B. Prüfungsfallen → Tab Wissen
     if (open && !def(open)) open = (SCH.S.find(s => s.ref === open) || {}).id;
-    app().innerHTML = `<div class="pagehead"><h1>Scores & Schemata</h1><p>Schnell ausrechnen im Einsatz: Kriterien antippen, das Ergebnis erscheint sofort. Darunter Bedeutung, Tabellen und Merke, ganz unten „Üben“.</p></div>
+    app().innerHTML = `<div class="pagehead"><h1>Scores & Schemata</h1><p>Kriterien antippen – das Ergebnis erscheint sofort.</p></div>
       <div class="scabcde">${ET.hubRows([['#/herangehensweise/abcde', '☑', '<c>ABCDE nach Notfallart', 'Prüfen, Normwerte, Sofortmaßnahmen – Erwachsen, Kind, Schwanger, Geriatrisch']])}</div>
       <div class="folders" id="scfold">${FOLDERS.map(f => `<details class="panel folder" data-f="${f.id}" ${f.closed && !f.ids.includes(open) ? '' : 'open'}><summary><span class="fic" aria-hidden="true">${ET.ico(f.icon)}</span><h2 class="hb">${esc(f.name)}</h2><span class="note">${f.id === 'uebergabe' ? 'Schema' : f.id === 'pruef' ? f.ids.length + ' Übersicht(en)' : f.ids.length + ' ' + (f.ids.length === 1 ? 'Score' : 'Scores')}</span></summary>
         <div class="drugs fdrugs">${f.ids.map(def).filter(Boolean).map(d => { const r = refOf(d); return `<details class="panel drug" data-id="${d.id}" id="sc-${d.id}"><summary><h3 class="hb">${esc(d.name)}</h3><span>${esc(r ? r.kurz : d.kurz || (d.id === 'si' ? 'Herzfrequenz / RR systolisch' : ''))}</span></summary><div class="dbody"></div></details>`; }).join('')}</div></details>`).join('')}</div>`;

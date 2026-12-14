@@ -59,7 +59,7 @@ window.ET = window.ET || {};
     key: 'kb', base: '/krankheitsbilder', title: 'Krankheitsbilder', one: 'Krankheitsbild', many: 'Krankheitsbilder',
     items: KB,
     intro: () => `${KB.length} Krankheitsbilder zum Nachschlagen, mit Prüfungsfragen als Karteikarten – geprüft gegen SAA/BPR 2025.`, contentFirst: true,   // Kritik 9, F9
-    searchPh: 'Suchen (z.B. Heparin, Killip, V2R …)', pickLabel: 'Ein Krankheitsbild lernen', learnLabel: 'Nur dieses Krankheitsbild lernen',
+    searchPh: 'Suchen, z.B. Killip', pickLabel: 'Ein Krankheitsbild lernen', learnLabel: 'Nur dieses Krankheitsbild lernen',
     sub: (it) => it.kurz || '', details: kbFacts, more: kbMore, questions: kbQ, groups
   });
 

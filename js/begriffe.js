@@ -64,7 +64,7 @@ window.ET = window.ET || {};
   function addBtn() {
     const ph = app() && app().querySelector('.pagehead'); if (!ph || ph.querySelector('.ubadd')) return;
     const b = document.createElement('button');
-    b.type = 'button'; b.className = 'btn ghost sm ubadd'; b.textContent = '+ Begriff notieren';
+    b.type = 'button'; b.className = 'btn ghost sm ubadd'; b.textContent = '+ Eigene Notiz zu einem Begriff';   // Kritik 12, F20: Zweck im Namen
     b.title = 'Tipp: Wort auf der Seite markieren, dann „Notiz“ tippen';
     b.onclick = () => openSheet('');
     ph.append(b);
@@ -113,7 +113,7 @@ window.ET = window.ET || {};
     d.innerHTML = `<form method="dialog"><h3>${ex ? 'Notiz bearbeiten' : 'Neue Notiz'}</h3>
       <label class="ubf">Begriff<input id="ubT" maxlength="60" autocomplete="off" autocapitalize="off" spellcheck="false" value="${esc(ex ? ex.t : term || '')}"></label>
       <label class="ubf">Notiz<textarea id="ubN" rows="4" maxlength="500" placeholder="Erklärung oder Definition …">${esc(ex ? ex.n : '')}</textarea></label>
-      <p class="note" id="ubMsg">Gilt auf allen Wissen-Seiten, auch mit Endungen („Katecholamin“ findet „Katecholamine“).</p>
+      <p class="note" id="ubMsg">${ex || Object.keys(NOTES()).length ? '' : 'Deine eigene Erklärung zu einem Fachwort. Das Wort wird danach auf allen Wissen-Seiten markiert – antippen zeigt deine Notiz. '}Gilt auch mit Endungen („Katecholamin“ findet „Katecholamine“).</p>
       <div class="row end"><button type="button" class="btn ghost" id="ubX">Abbrechen</button><button type="submit" class="btn primary" id="ubOk">Speichern</button></div></form>`;
     document.body.appendChild(d); d.showModal();
     const T = d.querySelector('#ubT'), N = d.querySelector('#ubN'), msg = d.querySelector('#ubMsg');

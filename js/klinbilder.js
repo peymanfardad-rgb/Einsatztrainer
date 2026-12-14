@@ -67,7 +67,7 @@ window.ET = window.ET || {};
     key: 'kv', base: '/klinische-bilder', title: 'Klinische Bilder', one: 'Diagnose', many: 'Diagnosen', noSingle: true,
     items: KV,
     intro: () => `${nV} Fallvignetten zu ${KV.length} Verdachtsdiagnosen: Patientenbild lesen, Verdachtsdiagnose wählen (typisch, atypisch, knifflige Differenzialdiagnose). Falsch = die Karte kommt bald wieder. Darunter zum Nachschlagen: Leitbefunde, DD und Red Flags je Diagnose.`,
-    searchPh: 'Suchen (z.B. Synkope, Halsvenen, Marfan …)', pickLabel: 'Eine Diagnose', learnLabel: '',
+    searchPh: 'Suchen, z.B. Halsvenen', pickLabel: 'Eine Diagnose', learnLabel: '',
     sub: (it) => `${it.kurz || ''} · ${(it.v || []).length} Vignetten`, details: kvFacts, questions: kvQ, groups
   });
 

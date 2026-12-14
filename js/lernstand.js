@@ -53,7 +53,7 @@ window.ET = window.ET || {};
         <details class="panel folder" data-o="erfolge" ${op('erfolge')}><summary><span class="fic" aria-hidden="true">${ET.ico('🏅')}</span><h2 class="hb">Erfolge</h2><span class="note">${got ? `${got}/${(ET.BADGES || []).length} Abzeichen` : `${(ET.BADGES || []).length} Abzeichen zu holen`}${st.n ? ` · <span class="ii">${ET.ico('🔥')}</span> ${st.n} ${st.n === 1 ? 'Tag' : 'Tage'}` : ''}</span></summary><div class="lsb">${ET.erfolgeHTML ? ET.erfolgeHTML() : ''}</div></details>
         <details class="panel folder" data-o="sicherung" ${op('sicherung')}><summary><span class="fic" aria-hidden="true">${ET.ico('💾')}</span><h2 class="hb">Sicherung & Übertragen</h2><span class="note${needsBackup() ? ' bkdue' : ''}">${bkTxt}</span></summary><div class="lsb">
           <div class="row"><button class="btn primary" id="exp">Lernstand sichern (Datei)</button>${canShareFile() ? '<button class="btn" id="share">Teilen / auf anderes Gerät</button>' : ''}<label class="btn">Sicherung laden<input type="file" id="imp" accept="application/json" hidden></label></div>
-          <p class="note">Letzte Sicherung: ${days == null ? 'noch nie' : days === 0 ? 'heute' : `vor ${days} Tagen`}. Übertragen auf ein anderes Gerät: Datei sichern oder teilen (z.B. per Messenger, E-Mail, Cloud), dort „Sicherung laden“. Die Datei enthält auch den Karteikarten-Plan und das Review-Log.</p>
+          <p class="note">Letzte Sicherung: ${days == null ? 'noch nie' : days === 0 ? 'heute' : `vor ${days} Tagen`}. Übertragen auf ein anderes Gerät: Datei sichern oder teilen (z.B. per Messenger, E-Mail, Cloud), dort „Sicherung laden“. Die Datei enthält auch deinen Karteikarten-Plan mit allen Bewertungen.</p>
           <p class="note" id="msg"></p>
         </div></details>
         <details class="panel folder" data-o="einstellungen" ${op('einstellungen')}><summary><span class="fic" aria-hidden="true">${ET.ico('⚙️')}</span><h2 class="hb">Einstellungen</h2><span class="note">Darstellung, Ton, Karteikarten</span></summary><div class="lsb">
@@ -63,8 +63,10 @@ window.ET = window.ET || {};
           <h4>Karteikarten</h4>
           <label class="field">Neue Karten pro Tag <input type="number" id="srsNew" min="0" max="200" step="1" inputmode="numeric" value="${ET.SRS.cfg().newPerDay}"></label>
           <label class="field">Gewünschte Merkquote <select id="srsRet">${[70, 75, 80, 85, 88, 90, 92, 94, 95, 97].map(p => `<option value="${p}" ${Math.round(ET.SRS.cfg().retention * 100) === p ? 'selected' : ''}>${p} %</option>`).join('')}</select></label>
-          <p class="note">Merkquote = wie viel Prozent der Karten du beim Wiederholen noch wissen sollst. Höher = Karten kommen früher wieder, also mehr Wiederholungen pro Tag. Gilt ab der nächsten Bewertung. Planung: ${esc(ET.SRS.version)}.</p>
-          <div class="row"><button class="btn" id="srsCsv">Review-Log als CSV exportieren</button><span class="note" id="srsLogN"></span></div>
+          <p class="note">Merkquote = wie viel Prozent der Karten du beim Wiederholen noch wissen sollst. Höher = Karten kommen früher wieder, also mehr Wiederholungen pro Tag. Gilt ab der nächsten Bewertung.</p>
+          <details class="adv"><summary>Für Fortgeschrittene</summary>
+            <p class="note">Planungsverfahren: ${esc(ET.SRS.version)} (wie Anki). Die Tabelle enthält jede Bewertung mit Zeitpunkt – z.B. zum Auswerten in einer Tabellenkalkulation.</p>
+            <div class="row"><button class="btn" id="srsCsv">Bewertungen als Tabelle (CSV) exportieren</button><span class="note" id="srsLogN"></span></div></details>
           <div class="row" id="oldbk" hidden><button class="btn" id="oldbkDl">Stand vor der Umstellung herunterladen</button><span class="note" id="oldbkN"></span></div>
           <h4>Zurücksetzen</h4>
           <div class="row"><button class="btn bad" id="reset">Alles zurücksetzen</button><span class="note">Löscht den gesamten Lernstand auf diesem Gerät – vorher sichern.</span></div>

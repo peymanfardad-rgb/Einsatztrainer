@@ -257,7 +257,7 @@ window.ET = window.ET || {};
     saveS();
     const p = patient();
     // Nachschlagen im Dienst (Impeccable F4, F6): Suche zuerst, Patient als eine Zeile (antippen zum Ändern), Erklärung unten
-    app().innerHTML = `<div class="pagehead"><h1>Medikamente & Dosisrechner</h1><p>${DRUGS.length} Medikamente nach ${esc(window.ET_DRUGS_SOURCE || 'SAA und BPR 2025')} · nie über der Höchstdosis</p></div>
+    app().innerHTML = `<div class="pagehead"><h1>Medikamente & Dosisrechner</h1><p>${DRUGS.length} Medikamente (SAA/BPR 2025) · nie über der Höchstdosis</p></div>
     <div class="row msearch"><input class="search" id="dq" type="search" placeholder="Medikament oder Indikation" aria-label="Medikamente oder Indikation suchen, z.B. Krampf, Schmerz, Kind"></div>
     <details class="panel pat patbar ${patOdd(p) ? 'patodd' : ''}"><summary class="patsum" aria-label="Patient ändern"><span class="note" id="pTxt">Berechnet für: ${esc(patTxt(p))}</span><span class="psedit" aria-hidden="true"></span></summary>${patFields(true)}
       <div class="patfoot"><label class="pchk sm"><input type="checkbox" data-k="hyperkap" ${S.hyperkap ? 'checked' : ''}> Hyperkapnierisiko</label><button type="button" class="btn ghost sm" id="pReset">Zurücksetzen</button></div>
@@ -457,7 +457,7 @@ window.ET = window.ET || {};
   route(/^\/einsatz-ordner$/, () => {
     // Tab „Einsatz“: Sofort-Suche oben, darunter die Bereiche
     const inv = (window.ET_INVASIV || []).length, IDX = searchIndex(), MAX = 12;
-    app().innerHTML = `<div class="pagehead"><h1>Einsatz</h1><p>Schnell nachschlagen nach SAA/BPR 2025: Dosis, Scores, Algorithmen und invasive Maßnahmen.</p></div>
+    app().innerHTML = `<div class="pagehead"><h1>Einsatz</h1><p>Schnell nachschlagen nach ${esc(window.ET_DRUGS_SOURCE || 'SAA/BPR 2025')}: Dosis, Scores, Algorithmen, invasive Maßnahmen.</p></div>
       <div class="esearch"><input class="search" id="eq" type="search" enterkeyhint="go" autocomplete="off" placeholder="Medikament, Score, Maßnahme …" aria-label="Im Einsatz-Tab suchen" aria-controls="ehits"></div>
       <div id="ehits" aria-live="polite"></div>
       <div id="ehub">
@@ -475,7 +475,7 @@ window.ET = window.ET || {};
         ['#/invasiv', '💉', 'Invasive Maßnahmen', `${inv} SAA: Zugänge, Atemweg, Blutung, Elektrotherapie`]
       ])}</div>`;
     const inp = $('#eq');
-    let hits = [];
+    let hits = [], WIDX = null;
     const draw = () => {
       const q = inp.value.trim();
       $('#ehub').hidden = !!q;
@@ -483,6 +483,8 @@ window.ET = window.ET || {};
       $('#ehits').innerHTML = !q ? '' : hits.length
         ? ET.hubRows(hits.slice(0, MAX).map(e => [e.href, e.icon, e.name, e.type + (e.sub ? ' · ' + e.sub : '')])) + (hits.length > MAX ? `<p class="note">${hits.length - MAX} weitere Treffer – genauer suchen.</p>` : '')
         : `<p class="empty">Nichts gefunden zu „${esc(q)}“. Andere Schreibweise oder einen Wirkstoff / ein Symptom versuchen.</p>`;
+      if (q && ET.wissenIndex) { if (!WIDX) WIDX = ET.wissenIndex(); const n = searchHits(WIDX, q).length;
+        $('#ehits').insertAdjacentHTML('beforeend', ET.crossSearch($('#ehits'), q, n, { k: 'wq', href: '#/wissen', tab: 'Wissen', icon: '🩺', sub: 'Lernseiten, Krankheitsbilder, Herangehensweise, Begriffe' })); }
     };
     inp.oninput = draw;
     inp.onkeydown = (e) => {

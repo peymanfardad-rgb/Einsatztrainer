@@ -21,7 +21,7 @@ window.ET = window.ET || {};
       ['🏆', 'Fälle gemeistert (≥ 85 %)', best.filter(b => b >= 85).length * 15, '15 XP je Fall mit Bestwert ≥ 85 %'],
       ['💓', 'Megacode', (P.cprRuns || []).reduce((s, r) => s + 5 + Math.round((r.pct || 0) / 10), 0), '5–15 XP je Durchgang'],
       ['🎓', 'Quiz richtig beantwortet', vals(P.lern).reduce((s, q) => s + (q.r || 0) * 2, 0), '2 XP je richtige Antwort'],
-      ['🃏', 'Karteikarten gelernt', learnedCards() * 2, '2 XP je Karte im Langzeitgedächtnis (FSRS „gelernt“)'],
+      ['🃏', 'Karteikarten gelernt', learnedCards() * 2, '2 XP je Karte im Langzeitgedächtnis („gelernt“)'],
       ['🔁', 'Karten wiederholt', vals(P.srsRev).reduce((s, n) => s + Math.min(50, n || 0), 0), '1 XP je Bewertung, höchstens 50 am Tag'],
       ['🧠', 'Fachwissen-Quiz', vals(P.fallquiz).reduce((s, p) => s + Math.round((p || 0) / 10), 0), 'bis 10 XP je Fall (Bestwert im Quiz nach dem Fall)'],
       ['📖', 'Lernseiten gelesen', Object.keys(P.lernSeen || {}).length * 10, '10 XP je Lernseite'],
@@ -86,7 +86,7 @@ window.ET = window.ET || {};
     ['quiz100', '🎓', 'Wissensdurst', '100 Quizfragen richtig beantwortet', () => quizRight() >= 100],
     ['quiz500', '🧠', 'Wandelndes Lehrbuch', '500 Quizfragen richtig beantwortet', () => quizRight() >= 500],
     ['lese10', '📖', 'Leseratte', '10 Lernseiten als gelesen markiert', () => Object.keys(P.lernSeen || {}).length >= 10],
-    ['karten100', '🃏', 'Kartenprofi', '100 Karteikarten gelernt (FSRS)', () => learnedCards() >= 100],
+    ['karten100', '🃏', 'Kartenprofi', '100 Karteikarten gelernt', () => learnedCards() >= 100],
     ['luecke25', '🧩', 'Lückenschließer', '25 Karten aus der Wissenslücke gelernt', () => learnedCards('luecke') >= 25],
     ['karten7', '🗓️', 'Dranbleiber', 'An 7 Tagen alle fälligen Karten erledigt', () => Object.keys(P.srsClear || {}).length >= 7],
     ['pruefung', '📝', 'Prüfung bestanden', 'Eine Prüfungssimulation bestanden', () => (P.exams || []).some(e => e.pass)],
@@ -118,7 +118,7 @@ window.ET = window.ET || {};
     const chip = document.getElementById('gchip');
     if (chip) {
       // Kritik 9, F17: erst ab 3 Fällen oder etwas Lernstand – nicht schon nach dem ersten Fall; als Zustand, nicht als Befehl
-      const s = streak(), bk = ET.needsBackup && ET.needsBackup() && (P.runs.length >= 3 || Object.keys(P.lern || {}).length >= 30 || Object.keys(P.gaps || {}).length >= 10);
+      const s = streak(), bk = backupDue();
       chip.innerHTML = `<span class="gpro">Profil</span><span class="gl">Level ${lv.n}</span>${bk ? '<span class="gdot">ungesichert</span>' : ''}`;   // Text statt rotem Punkt (Impeccable Kritik 4, F17)
       chip.title = `${lv.name} – ${xp} XP${bk ? ' · Sicherung fehlt oder ist älter als 7 Tage' : ''}`;
       chip.setAttribute('aria-label', `Profil: Level ${lv.n}, ${xp} XP${bk ? ' – Lernstand sichern!' : ''}`);
@@ -152,4 +152,7 @@ window.ET = window.ET || {};
   route(/^\/erfolge$/, () => { location.replace('#/profil/erfolge'); });   // alte Seite (bis Version 1.86)
 
   Object.assign(ET, { gamePanel: panel, gameCheck: check, erfolgeHTML, totalXP, levelOf, streak, BADGES, dayKey, fsrsMigrate, learnedCards });
+  // Kritik 9, F17 / Kritik 12, F19: Sicherung fällig – erst ab etwas Lernstand (3 Fälle, 30 Fragen/Karten oder 10 Fehler), nie / älter als 7 Tage
+  function backupDue() { return !!(ET.needsBackup && ET.needsBackup() && (P.runs.length >= 3 || Object.keys(P.lern || {}).length >= 30 || Object.keys(P.gaps || {}).length >= 10)); }
+  ET.backupDue = backupDue;
 })(window.ET);
