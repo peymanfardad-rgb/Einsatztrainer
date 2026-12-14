@@ -63,6 +63,7 @@ window.ET = window.ET || {};
       const szHits = q && ET.szSearch ? ET.szSearch(q) : [];
       $('#fsearch').innerHTML = q ? (hits.length + szHits.length ? `<div class="cards">${hits.map(caseCard).join('')}${szHits.map(ET.szCard).join('')}</div>` : '<p class="empty">Kein Fall gefunden.</p>') : '';
     };
+    ET.keepSearch($('#fq'), $('#fq').oninput);   // Schritt 36.1: Begriff bleibt nach „Fall öffnen → zurück“
   });
   const lvlDots = (n) => `<span class="lvl" title="Schwierigkeit: ${LVL[n]}"><span class="dots">${[1, 2, 3].map(i => `<i class="${i <= n ? 'on' : ''}"></i>`).join('')}</span>${LVL[n]}</span>`;
 

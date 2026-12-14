@@ -84,7 +84,7 @@ window.ET = window.ET || {};
       $('#q').oninput = draw;
       const shown = showId && cfg.items.find(it => it.id === showId);
       if (shown) $('#q').value = shown.name;
-      draw();
+      if (!ET.keepSearch($('#q'), draw, { key: 'deck-' + cfg.key, skip: !!shown })) draw();   // Schritt 36.1: Begriff je Liste
       if (shown) { const d = $('#items details[open]'); if (d) d.scrollIntoView({ block: 'start' }); }
     });
 

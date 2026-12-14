@@ -224,10 +224,11 @@ window.ET = window.ET || {};
     const [k, n] = D.learnedOf(it);
     return `<section class="df ueben"><h3>Üben</h3><div class="row"><a class="btn primary sm" href="#/medikamente/karten/${d.id}">${esc(d.name)} üben</a><span class="note">${n} Karten inkl. Dosis-Fragen · ${k}/${n} gelernt · freies Üben, ändert keine Termine</span></div></section>`;
   }
+  const HITOPEN = new Set();   // Schritt 36.1: in der Suche geöffnete Medikamente (nur diese Sitzung) – zurück aus einem Link → wieder offen
   const drugDetails = (d, fid, fs, note) => {
     const key = fid + ':' + d.id, sch = fs && (X.D[d.id] || []).find(s => s.id === fs);
     const sub = [sch ? sch.l : '', note ? 'BPR: ' + note : ''].filter(Boolean).join(' · ') || (d.ind || []).filter(x => !x.startsWith('## ')).slice(0, 2).join(' · ');
-    return `<details class="panel drug" data-id="${d.id}" data-f="${fid}" data-fs="${fs || ''}" id="d-${fid}-${d.id}" ${S.open.includes(key) ? 'open' : ''}><summary><h${fid === 'alle' ? 3 : 4} class="hb">${esc(d.name)}</h${fid === 'alle' ? 3 : 4}>${dnMark(d.id)}<span>${esc(sub)}</span></summary><div class="dbody"></div></details>`;
+    return `<details class="panel drug" data-id="${d.id}" data-f="${fid}" data-fs="${fs || ''}" id="d-${fid}-${d.id}" ${S.open.includes(key) || (fid === 'suche' && HITOPEN.has(d.id)) ? 'open' : ''}><summary><h${fid === 'alle' ? 3 : 4} class="hb">${esc(d.name)}</h${fid === 'alle' ? 3 : 4}>${dnMark(d.id)}<span>${esc(sub)}</span></summary><div class="dbody"></div></details>`;
   };
   // Bereich → Indikationen (BPR mit Seite) → Medikamente; zusätzlich „Alle Medikamente (A–Z)“
   // Reihenfolge: „Alle Medikamente (A–Z)“ zuerst, dann Reanimation und die übrigen Bereiche
@@ -322,6 +323,7 @@ window.ET = window.ET || {};
       el.addEventListener('toggle', () => {
         const key = el.dataset.f + ':' + el.dataset.id;
         if (el.dataset.f !== 'suche') { S.open = S.open.filter(x => x !== key); if (el.open) S.open.push(key); saveS(); }
+        else if (el.open) HITOPEN.add(el.dataset.id); else HITOPEN.delete(el.dataset.id);
         fillBody(el);
       });
     };
@@ -349,6 +351,7 @@ window.ET = window.ET || {};
       $$('#dsearch [data-dq]').forEach(b => b.onclick = () => { $('#dq').value = b.dataset.dq; $('#dq').oninput(); });
       const all = $('#dqAll'); if (all) all.onclick = () => { $('#dq').value = ''; $('#dq').oninput(); const f = $('#dfold details.folder[data-f="alle"]'); if (f) { f.open = true; f.scrollIntoView({ block: 'start' }); } };
     };
+    ET.keepSearch($('#dq'), $('#dq').oninput, { skip: !!focusKey });   // Schritt 36.1 – nicht beim Direktsprung zu einem Medikament
     // Sprung zum Medikament: nach kurzem Warten erneut prüfen (die Seite kann beim Start noch einmal neu gezeichnet werden);
     // nur scrollen, wenn das Medikament nicht schon oben sichtbar ist (Impeccable F3)
     if (focusKey) { const sel = '#d-' + focusKey.replace(':', '-'), h = location.hash;
@@ -482,8 +485,9 @@ window.ET = window.ET || {};
       if (e.key === 'Enter' && hits[0]) { e.preventDefault(); location.hash = hits[0].href; }
       else if (e.key === 'Escape') { inp.value = ''; draw(); }
     };
-    // Tastatur nur mit Maus/Trackpad sofort im Feld (auf dem Handy keine aufspringende Tastatur)
-    if (window.matchMedia && matchMedia('(pointer: fine)').matches) inp.focus({ preventScroll: true });
+    const back = ET.keepSearch(inp, draw);   // Schritt 36.1: Begriff bleibt nach „Treffer → zurück“
+    // Tastatur nur mit Maus/Trackpad sofort im Feld (auf dem Handy keine aufspringende Tastatur); zurück aus einem Treffer: nicht fokussieren (sonst Sprung nach oben)
+    if (!back && window.matchMedia && matchMedia('(pointer: fine)').matches) inp.focus({ preventScroll: true });
   });
 
   Object.assign(ET, { drugNote: dnote, einsatzSearch: { searchIndex, searchHits }, comboHTML, einsatzLink, einsatzPatient: patient, doseQuiz, EINSATZ_FOLDERS: FOLDERS, EINSATZ_AREAS: AREAS });

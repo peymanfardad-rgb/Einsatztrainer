@@ -39,7 +39,27 @@ window.ET = window.ET || {};
   let cleanup = null;
   const routes = [];
   const route = (re, fn) => routes.push([re, fn]);
+  // Schritt 36.1: Suchfelder merken sich den Begriff, solange die App offen ist (sessionStorage). Beim Zurückkehren kommen
+  // Begriff, Trefferliste und Scrollposition wieder. Gespeichert wird beim Verlassen der Seite (auch nach × / Esc / „Meintest du“).
+  let searches = [], searchBack = false;
+  const SKEY = (k) => 'etq:' + k;
+  // pre = Begriff, den die Seite beim Direktsprung selbst gesetzt hat: unverändert → nichts speichern (die Liste soll später nicht gefiltert aufgehen)
+  const saveSearches = () => { searches.forEach(([inp, k, pre]) => { try { const v = inp.value.trim(); if (pre != null && v === pre) return; v ? sessionStorage.setItem(SKEY(k), v) : sessionStorage.removeItem(SKEY(k)); } catch (e) { /* privat-Modus */ } }); };
+  // keepSearch(Eingabefeld, Zeichnen, { key: Speichername (Standard: id des Feldes), skip: true = Seite setzt selbst einen Begriff (Direktsprung) })
+  const keepSearch = (inp, draw, o = {}) => {
+    if (!inp) return false;
+    const k = o.key || inp.id;
+    searches.push([inp, k, o.skip ? inp.value.trim() : null]);
+    inp.addEventListener('focus', () => { if (inp.value) setTimeout(() => { if (document.activeElement === inp) inp.select(); }, 0); });   // Antippen markiert, Tippen ersetzt
+    if (o.skip || inp.value) return false;
+    let v = ''; try { v = sessionStorage.getItem(SKEY(k)) || ''; } catch (e) { /* privat-Modus */ }
+    if (!v) return false;
+    inp.value = v; draw(); searchBack = true;
+    return true;
+  };
+  window.addEventListener('pagehide', saveSearches);
   function render() {
+    saveSearches(); searches = []; searchBack = false;
     if (cleanup) { try { cleanup(); } catch (e) { } cleanup = null; }
     const path = (location.hash || '#/').slice(1) || '/';
     // Abzeichen / Level zuerst prüfen, damit die Seite schon den neuen Stand zeigt
@@ -206,7 +226,14 @@ window.ET = window.ET || {};
     if (h !== app && !h.hasAttribute('tabindex')) h.setAttribute('tabindex', '-1');
     h.focus({ preventScroll: true });
   };
-  window.addEventListener('hashchange', () => { render(); window.scrollTo(0, 0); requestAnimationFrame(() => { setTitle(); focusPage(); }); });
+  // Scrollposition je Seite (nur in dieser Sitzung): zurück zu einer Suche mit gemerktem Begriff → dieselbe Stelle der Trefferliste
+  const SCROLL = {}; let shownPath = (location.hash || '#/').slice(1) || '/';
+  window.addEventListener('hashchange', () => {
+    SCROLL[shownPath] = window.scrollY;
+    render(); shownPath = (location.hash || '#/').slice(1) || '/';
+    window.scrollTo(0, searchBack ? SCROLL[shownPath] || 0 : 0);
+    requestAnimationFrame(() => { setTitle(); focusPage(); });
+  });
   ET.pageChanged = () => requestAnimationFrame(() => { setTitle(); focusPage(); });   // für Seitenwechsel ohne hashchange (Fall → Auswertung)
 
 
@@ -271,5 +298,5 @@ window.ET = window.ET || {};
     };
     document.addEventListener('keydown', h); setCleanup(() => document.removeEventListener('keydown', h));
   };
-  Object.assign(ET, { $, $$, esc, rt, pad2, rnd, pick, shuffle, app, EKG, CASES, ACTIONS, GROUPS, TARGETS, DRUGS, ACT, LVL, store, P, save, SET, applyTheme, route, render, navState, TABS, tabOf, hubRows, hubGroup, ico, listHTML, tableHTML, hashId, bindZoom, setCleanup, runCleanup, META, backupData, exportProgress, shareProgress, canShareFile, daysSinceBackup, needsBackup });
+  Object.assign(ET, { $, $$, esc, rt, pad2, rnd, pick, shuffle, app, EKG, CASES, ACTIONS, GROUPS, TARGETS, DRUGS, ACT, LVL, store, P, save, SET, applyTheme, route, render, keepSearch, navState, TABS, tabOf, hubRows, hubGroup, ico, listHTML, tableHTML, hashId, bindZoom, setCleanup, runCleanup, META, backupData, exportProgress, shareProgress, canShareFile, daysSinceBackup, needsBackup });
 })(window.ET);

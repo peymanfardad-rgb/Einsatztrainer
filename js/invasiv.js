@@ -41,7 +41,8 @@ window.ET = window.ET || {};
       <p class="note">Quelle: ${esc(window.ET_INVASIV_SOURCE || '')}, SAA S. ${it.s}</p>
       ${sk ? `<section class="df ueben"><h3>Üben</h3><div class="row"><a class="btn primary sm" href="#/skills/${sk.id}">Skill üben: ${esc(sk.name)}</a><span class="note">Schritte in der richtigen Reihenfolge – Lernmodus oder Prüfung</span></div></section>` : ''}</div>`;
   }
-  const itemHTML = (it, fid) => `<details class="panel drug" data-id="${it.id}" data-f="${fid}" id="i-${fid}-${it.id}" ${S.open.includes(fid + ':' + it.id) ? 'open' : ''}><summary><h3 class="hb">${esc(it.name)}</h3><span>SAA S. ${it.s}</span></summary><div class="dbody"></div></details>`;
+  const HITOPEN = new Set();   // Schritt 36.1: in der Suche geöffnete Maßnahmen (nur diese Sitzung)
+  const itemHTML = (it, fid) => `<details class="panel drug" data-id="${it.id}" data-f="${fid}" id="i-${fid}-${it.id}" ${S.open.includes(fid + ':' + it.id) || (fid === 'suche' && HITOPEN.has(it.id)) ? 'open' : ''}><summary><h3 class="hb">${esc(it.name)}</h3><span>SAA S. ${it.s}</span></summary><div class="dbody"></div></details>`;
 
   route(/^\/invasiv(?:\/([\w-]+))?$/, (focus) => {
     const fit = focus && ITEMS.find(x => x.id === focus);
@@ -66,7 +67,7 @@ window.ET = window.ET || {};
     };
     const bind = (el) => {
       if (el.open) fill(el);
-      el.addEventListener('toggle', () => { const k = el.dataset.f + ':' + el.dataset.id; if (el.dataset.f !== 'suche') { S.open = S.open.filter(x => x !== k); if (el.open) S.open.push(k); saveS(); } fill(el); });
+      el.addEventListener('toggle', () => { const k = el.dataset.f + ':' + el.dataset.id; if (el.dataset.f !== 'suche') { S.open = S.open.filter(x => x !== k); if (el.open) S.open.push(k); saveS(); } else if (el.open) HITOPEN.add(el.dataset.id); else HITOPEN.delete(el.dataset.id); fill(el); });
     };
     $$('#ifold details.drug').forEach(bind);
     $$('#ifold details.folder').forEach(f => f.addEventListener('toggle', () => { S.fopen = S.fopen.filter(x => x !== f.dataset.f); if (f.open) S.fopen.push(f.dataset.f); saveS(); }));
@@ -79,6 +80,7 @@ window.ET = window.ET || {};
       $('#isearch').innerHTML = q ? (hits.length ? hits.map(it => itemHTML(it, 'suche')).join('') : '<p class="empty">Keine Maßnahme gefunden.</p>') : '';
       $$('#isearch details.drug').forEach(bind);
     };
+    ET.keepSearch($('#iq'), $('#iq').oninput, { skip: !!fit });   // Schritt 36.1 – nicht beim Direktsprung zu einer Maßnahme
     if (fit) { const el = $(`#i-${fit.gruppe}-${fit.id}`); if (el) setTimeout(() => el.scrollIntoView({ block: 'start' }), 30); }
   });
   Object.assign(ET, { INVASIV: ITEMS });

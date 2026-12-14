@@ -151,6 +151,7 @@ window.ET = window.ET || {};
       if (e.key === 'Enter' && hits[0]) { e.preventDefault(); location.hash = hits[0].href; }
       else if (e.key === 'Escape') { inp.value = ''; draw(); }
     };
+    ET.keepSearch(inp, draw);   // Schritt 36.1: Begriff bleibt nach „Treffer → zurück“
   });
   // Prüfungsfallen & Kollisionsregeln (Score-Eintrag „fallen“ aus data/scores.js): Lesen zuerst, unten „Üben“
   route(/^\/wissen\/pruefungsfallen$/, () => {

@@ -186,7 +186,7 @@ window.ET = window.ET || {};
       $('#ubl').querySelectorAll('[data-d]').forEach(b => { b.onclick = () => del(keyOf(xs[+b.dataset.d].t)); });
     };
     $('#ubq').oninput = draw; $('#ubAdd').onclick = () => openSheet('');
-    draw();
+    if (!ET.keepSearch($('#ubq'), draw)) draw();   // Schritt 36.1: Begriff bleibt
   });
 
   document.addEventListener('DOMContentLoaded', () => { document.body.append(fab, pop); });
