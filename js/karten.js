@@ -106,10 +106,10 @@ window.ET = window.ET || {};
       app().innerHTML = head(`${q.learn.length + q.review.length} fällig · ${q.fresh.length} neu${wasNew ? ' · <b>neue Karte</b>' : ''}`) +
         (sc ? `<section class="flash dqcard" id="card"><p class="eyebrow">${esc(c.eyebrow)}</p><div class="dq">${sc.html}</div>
             <div class="row center"><button class="btn primary big" id="chkd">Prüfen</button></div>
-            <div id="ansx" hidden><div id="dqres"></div>${c.details ? `<details><summary>Alle Infos</summary>${c.details()}</details>` : ''}<div id="rrow"></div></div></section>`
+            <div id="ansx" hidden><div id="dqres"></div>${c.details ? `<details class="kbinfo"><summary>Alle Infos</summary>${c.details()}</details>` : ''}<div id="rrow"></div></div></section>`
           : `<section class="flash" id="card"><p class="eyebrow">${esc(c.eyebrow)}</p>${c.front}
             <button class="btn primary big" id="rev">Antwort zeigen</button>
-            <div id="ansx" hidden><div class="answer" tabindex="-1">${c.back}</div>${c.details ? `<details><summary>Alle Infos</summary>${c.details()}</details>` : ''}${c.src ? `<p class="note">Quelle: ${esc(c.src)}</p>` : ''}${rateRow(id)}</div></section>`);
+            <div id="ansx" hidden><div class="answer" tabindex="-1">${c.back}</div>${c.details ? `<details class="kbinfo"><summary>Alle Infos</summary>${c.details()}</details>` : ''}${c.src ? `<p class="note">Quelle: ${esc(c.src)}</p>` : ''}${rateRow(id)}</div></section>`);
       bindZoom(app());
       const bindRates = () => $$('#card [data-r]').forEach(b => b.onclick = () => rate(+b.dataset.r));
       if (sc && sc.bind) sc.bind($('#card'));

@@ -30,10 +30,10 @@ window.ET = window.ET || {};
       curCard = { it, q, sc: q.custom ? q.custom.make() : null };
       if (curCard.sc) return `<section class="flash dqcard" id="card"><p class="eyebrow">${esc(q.top)}</p><div class="dq">${curCard.sc.html}</div>
         <div class="row center"><button class="btn primary big" id="chkd">Prüfen</button></div>
-        <div id="ansx" hidden><div id="dqres"></div><details><summary>Alle Infos</summary>${cfg.details(it)}</details>
+        <div id="ansx" hidden><div id="dqres"></div><details class="kbinfo"><summary>Alle Infos</summary>${cfg.details(it)}</details>
         <div class="row center"><button class="btn primary" id="nextd">Weiter</button></div></div></section>`;
       return `<section class="flash" id="card"><p class="eyebrow">${esc(q.top)}</p>${q.pre || ''}<h2 class="${q.main.length > 40 ? 'long' : ''}">${esc(q.main)}</h2>
-      <button class="btn primary big" id="rev">Antwort zeigen</button><div id="ansx" hidden><div class="answer" tabindex="-1">${q.a}</div><details><summary>Alle Infos</summary>${cfg.details(it)}</details>
+      <button class="btn primary big" id="rev">Antwort zeigen</button><div id="ansx" hidden><div class="answer" tabindex="-1">${q.a}</div><details class="kbinfo"><summary>Alle Infos</summary>${cfg.details(it)}</details>
       <div class="row center fcact"><button class="btn bad" id="no">Nicht gewusst</button><button class="btn good" id="yes">Gewusst</button></div></div></section>`;
     };
     const bindCard = (rate) => {
