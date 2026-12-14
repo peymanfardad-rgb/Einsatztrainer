@@ -74,7 +74,7 @@ window.ET = window.ET || {};
       <div class="row"><a class="btn primary" href="#/fall/${firstCase.id}" id="welcomeGo">Ersten Fall spielen</a><button type="button" class="btn ghost sm" id="welcomeOk">Später</button></div>
       <p class="note">Fehler landen automatisch in der Wissenslücke. Alles im Überblick: <a href="#/anleitung">So funktioniert's</a></p>
       <p class="note wlinks">Im Dienst nachschlagen: <a href="#/einsatz-ordner">Einsatz</a> · Wissen auffrischen: <a href="#/wissen">Wissen</a></p></section>` : ''}
-    ${welcome ? '' : `<div class="row qact">${resume}${retry ? lastBtn : ''}<a class="btn ${sv || retry ? '' : 'primary '}big" href="#/fall/zufall" id="heroDice" title="Zufälliger Fall ohne Titel und Diagnose – wie eine echte Alarmierung">Zufallsfall</a>${!sv && lastCase && !retry ? lastBtn : ''}</div>`}
+    ${welcome ? '' : `<div class="row qact">${resume}${retry ? lastBtn : ''}<a class="btn ${sv || retry ? '' : 'primary '}big" href="#/fall/zufall" id="heroDice" title="Zufälliger Fall ohne Titel und Diagnose – wie eine echte Alarmierung">Zufallsfall</a>${!sv && lastCase && !retry ? lastBtn : ''}</div>${ET.lastDebLink && !sv ? `<p class="note">${ET.lastDebLink()}</p>` : ''}`}
     ${P.fsrsNotice ? `<section class="panel backupbar" id="fsrsNote"><span>🃏 <b>Karteikarten neu: Planung wie bei Anki (FSRS).</b> Nach „Antwort zeigen“ bewertest du mit Nochmal / Schwer / Gut / Einfach. Der alte Kartenstand wurde gesichert (Profil → Einstellungen), die Karten beginnen neu – dein Level bleibt.</span>
       <span class="row"><a class="btn primary sm" href="#/karten">Karten ansehen</a><button class="btn ghost sm" id="fsrsOk">OK</button></span></section>` : ''}
     ${welcome ? '' : `<div class="homegrid">${todayHTML()}

@@ -43,7 +43,7 @@ window.ET = window.ET || {};
     app().innerHTML = `<div class="pagehead"><h1>Fälle</h1><p>Mit Live-Monitor: Jede Maßnahme kostet Zeit, der Patient reagiert. Ordner nach Fachgebiet, leicht → schwer.</p></div>
     <div class="row"><a class="btn primary" href="#/fall/zufall" id="dice" title="Zufälliger Fall ohne Titel und Diagnose – wie eine echte Alarmierung">Zufallsfall</a></div>
     <div class="row"><input class="search" id="fq" type="search" placeholder="Fall suchen, z.B. Sepsis" aria-label="Fälle durchsuchen"></div>
-    <p class="note">${CASES.length} Fälle${(window.ET_SZENARIEN || []).length ? ` und ${window.ET_SZENARIEN.length} Szenarien` : ''} in ${groups.length + ((window.ET_SZENARIEN || []).length ? 1 : 0)} Ordnern · ${played} gespielt</p>
+    <p class="note">${CASES.length} Fälle${(window.ET_SZENARIEN || []).length ? ` und ${window.ET_SZENARIEN.length} Szenarien` : ''} in ${groups.length + ((window.ET_SZENARIEN || []).length ? 1 : 0)} Ordnern · ${played} gespielt${lastDebrief() ? ' · ' + lastDebLink() : ''}</p>
     <div class="row frow"><button type="button" class="btn sm" id="fopen">Alle Ordner öffnen</button></div>
     <div id="fsearch"></div>
     <div class="folders" id="folders">${groups.map(f => {
@@ -1175,6 +1175,10 @@ window.ET = window.ET || {};
     return true;
   }
   const debAt = (id, at) => debList().some(x => x.id === id && x.at === at);
+  // Kritik 11, F24: neueste gespeicherte Auswertung als Link (Heute, Fälle) – nicht nur über Profil → Lernfortschritt
+  const lastDebrief = () => { const x = debList().slice().reverse().find(e => e.d && CASES.some(c => c.id === e.id)); if (!x) return null; const c = CASES.find(k => k.id === x.id);
+    return { href: `#/fall/${x.id}/auswertung/${x.at}`, title: c.title, pct: x.d.pct }; };
+  const lastDebLink = () => { const x = lastDebrief(); return x ? `<a class="lastdeb" href="${x.href}" id="lastDeb">Letzte Auswertung: ${esc(x.title)} (${x.pct} %)</a>` : ''; };
   const hasDebrief = (id) => !!(LASTD && LASTD.c.id === id && RUN === LASTD.r && RUN.finished);
   route(/^\/fall\/([\w-]+)\/auswertung(?:\/(\d+))?$/, (id, at) => {
     at = /^\d+$/.test(at || '') ? +at : null;   // Router reicht eine fehlende Gruppe als „undefined“ weiter
@@ -1184,7 +1188,8 @@ window.ET = window.ET || {};
   });
   function renderDebrief(first, past) {
     const { c, r, items, max, errN, pts, pct, newBest, firstTry, fewActs, at, gm = [] } = LASTD;
-    const verdict = pct >= 85 ? 'Sehr gut versorgt.' : pct >= 65 ? 'Solide, mit Lücken.' : 'Unter 65 % – die Punkte unten zeigen, woran es lag.';   // Kritik 8, F14: kein zweites „Nochmal“
+    const need = Math.max(1, Math.ceil(max * 0.65) - pts);   // Kritik 11, F25: 50–64 % als Abstand zu „solide“, nicht als Durchfallen
+    const verdict = pct >= 85 ? 'Sehr gut versorgt.' : pct >= 65 ? 'Solide, mit Lücken.' : pct >= 50 ? `Fast solide – noch ${need} ${need === 1 ? 'Punkt' : 'Punkte'} bis 65 %. Unten steht, wo sie liegen.` : 'Unter 50 % – die Punkte unten zeigen, woran es lag.';   // Kritik 8, F14: kein zweites „Nochmal“
     const idx = CASES.indexOf(c), next = CASES[(idx + 1) % CASES.length];
     const meds = ACTIONS.filter(a => a.drug && (r.own || {})[a.id]).map(a => a.l);
     // ein Hauptknopf (Impeccable Kritik 3, F4): ab 65 % weiter zum Fachwissen-Quiz, darunter erst nochmal spielen
@@ -1198,7 +1203,10 @@ window.ET = window.ET || {};
     // ein Haupt- und ein Nebenknopf (Impeccable Kritik 5, F18); Quiz, Skills und Zufallsfall unter „Weiter üben“
     const fq = !!(ET.fqHas && ET.fqHas(c.id)), fqB = fq && ET.fqBest(c.id) != null ? ` (Bestwert ${ET.fqBest(c.id)} %)` : '';
     const againB = (cls) => `<button class="btn${cls}" id="again">Nochmal spielen</button>`, quizB = (cls) => `<a class="btn${cls}" href="#/fallquiz/${c.id}" id="fqgo">Fachwissen-Quiz${fqB}</a>`;
-    const more = [quizFirst ? againB(' sm') : fq ? quizB(' sm') : '', `<a class="btn sm" href="#/fall/zufall" id="dice2">Zufallsfall</a>`]
+    // Kritik 11, F12: Fehler sofort üben – unter 65 % der Hauptknopf (Lückenkarten dieses Falls), sonst unter „Weiter üben“
+    const gapN = ET.gapCaseN ? ET.gapCaseN(c.id) : 0, gapFirst = gapN > 0 && !quizFirst;
+    const gapB = (cls) => `<a class="btn${cls}" href="#/luecken/fall/${c.id}" id="gapgo">Fehler aus diesem Fall üben (${gapN})</a>`;
+    const more = [quizFirst || gapFirst ? againB(' sm') : '', quizFirst ? (gapN ? gapB(' sm') : '') : fq ? quizB(' sm') : '', `<a class="btn sm" href="#/fall/zufall" id="dice2">Zufallsfall</a>`]
       .concat(ET.skillsUsed ? ET.skillsUsed(r.own).map(sk => `<a class="btn sm" href="#/skills/${sk.id}" title="${esc(ET.skRecTxt(sk))}">Skill üben: ${esc(sk.name)}</a>`) : []).filter(Boolean);
     const errLi = (e) => `<li class="${e.sev === 'err' ? 'no' : 'part'}"><span class="ic">${e.sev === 'err' ? '✗' : '!'}</span><span>${esc(e.t)}<span class="why">${esc(e.w)}</span></span><span class="pts">${e.sev === 'err' ? '−2' : ''}</span></li>`;
     const checkLi = (i) => { const cl = i.pts === i.max ? 'ok' : i.pts > 0 ? 'part' : 'no'; return `<li class="${cl}"><span class="ic">${cl === 'ok' ? '✓' : cl === 'part' ? '◐' : '✗'}</span><span>${esc(i.label)}${i.why ? `<span class="why">${esc(i.why)}</span>` : ''}</span><span class="pts">${i.pts}/${i.max}</span></li>`; };
@@ -1208,11 +1216,11 @@ window.ET = window.ET || {};
     <div class="result">
       <div class="stack">
         <section class="panel"><h3>Ergebnis</h3><div class="score" data-pct="${pct}">${pts}<small> / ${max} Punkte · ${pct} %</small></div>
-          <div class="meter"><i class="${pct >= 85 ? 'good' : pct >= 65 ? 'warn' : 'bad'}" style="width:${pct}%"></i></div>
+          <div class="meter"><i class="${pct >= 85 ? 'good' : pct >= 50 ? 'warn' : 'bad'}" style="width:${pct}%"></i></div>
           <div class="verdict">${verdict}${newBest ? ' <span class="tag good">Neuer Bestwert</span>' : firstTry ? ' <span class="tag">Erster Versuch</span>' : ''}</div>
           <p class="note">Falldauer ${r.t} min · ${Object.keys(r.done).length} ${Object.keys(r.done).length === 1 ? 'Maßnahme' : 'Maßnahmen'}${errN ? ` · ${errN} Fehler (je −2 Punkte)` : ''}${meds.length ? ` · Medikamente: ${esc(meds.join(', '))}` : ''}</p>
           ${fewActs ? '<p class="note">Weniger als 2 Maßnahmen – Versäumtes kommt nicht in die Wissenslücke, nur echte Fehler.</p>' : ''}
-          <div class="row dnext">${quizFirst ? quizB(' primary') : againB(' primary')}<a class="btn" href="#/fall/${next.id}">Nächster Fall</a></div>${gm.length && !past ? `<p class="gline">${gm.map(esc).join(' · ')}</p>` : ''}
+          <div class="row dnext">${gapFirst ? gapB(' primary') : quizFirst ? quizB(' primary') : againB(' primary')}<a class="btn" href="#/fall/${next.id}">Nächster Fall</a></div>${gm.length && !past ? `<p class="gline">${gm.map(esc).join(' · ')}</p>` : ''}
           </section>
         ${good.length ? `<section class="panel dgood"><h3>Gut gemacht</h3><ul class="checks">${good.map(checkLi).join('')}</ul></section>` : ''}
         ${miss.length || harm.length ? `<section class="panel dfirst"><h3>Beim nächsten Mal zuerst</h3>${harm.length ? `<p class="dharm">Das hat dem Patienten geschadet:</p><ul class="checks">${harm.map(errLi).join('')}</ul>` : ''}${miss.length ? `${harm.length ? '<p class="dharm">Und diese Punkte fehlten:</p>' : ''}<ul class="checks">${miss.map(checkLi).join('')}</ul>` : ''}</section>` : ''}
@@ -1265,5 +1273,5 @@ window.ET = window.ET || {};
       <text x="${W - 6}" y="12" text-anchor="end" font-size="10" fill="var(--muted)">${Math.round(vals[vals.length - 1])}</text></svg>`;
   }
 
-  Object.assign(ET, { listCat, lvlDots, RUN, CASE, NORMAL, BOUNDS, clampV, out, startCase, isDone, tgt, tick, logIt, fireEvents, val, fill, doAction, askDose, pressAct, judgeDose, doseAsk, SEEN_NAME, missing, V, fmt, ageOf, needMsg, SCALC, MON, curGroup, showLog, monitorRhythm, renderPlay, drawActs, tile, updatePlay, openHandover, evaluate, finishCase, bprPanel, trendSVG, fcHasDebrief: hasDebrief, fcDebAt: debAt, run: () => RUN, curCase: () => CASE, numClaims, numOff, FL_NAME });
+  Object.assign(ET, { listCat, lvlDots, RUN, CASE, NORMAL, BOUNDS, clampV, out, startCase, isDone, tgt, tick, logIt, fireEvents, val, fill, doAction, askDose, pressAct, judgeDose, doseAsk, SEEN_NAME, missing, V, fmt, ageOf, needMsg, SCALC, MON, curGroup, showLog, monitorRhythm, renderPlay, drawActs, tile, updatePlay, openHandover, evaluate, finishCase, bprPanel, trendSVG, fcHasDebrief: hasDebrief, fcDebAt: debAt, lastDebrief, lastDebLink, run: () => RUN, curCase: () => CASE, numClaims, numOff, FL_NAME });
 })(window.ET);

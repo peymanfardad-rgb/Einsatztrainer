@@ -69,9 +69,10 @@ window.ET = window.ET || {};
   function srsPanel(key, href) {
     const now = Date.now();   // ein Zeitpunkt für Zahl und Knopf – sonst kann eine Karte dazwischen fällig werden (Zahl ≠ Knopf um 1)
     const f = typeof key === 'function' ? key : deckFilter(key), s = S.summary(f, now), q = S.queue(f, now), n = q.all.length;
+    const ahead = !n && S.next(f, now), inMs = ahead ? S.nextLearnIn(f, now) : null;   // Kritik 11, F12: Lernkarte in den nächsten 20 min → schon jetzt lernbar (wie die Lernansicht)
     return `<section class="panel srsum"><div class="srstats">
         <div><b>${s.due}</b><span>jetzt fällig</span></div><div><b>${s.fresh}</b><span>neu heute</span></div><div><b>${s.learned}</b><span>gelernt von ${s.total}</span></div></div>
-      ${n ? `<div class="row"><a class="btn primary" href="${href}">Karteikarten lernen (${n})</a></div>` : `<p class="note">Gerade ist nichts fällig${s.total ? ' – die nächsten Karten kommen, sobald sie dran sind' : ''}.</p>`}${s.later ? `<p class="note">Später heute ${s.later === 1 ? 'kommt noch 1 Karte' : `kommen noch ${s.later} Karten`} wieder.</p>` : ''}</section>`;   // Kritik 10, F10: Zahl = Knopf = Badge   // Kritik 9, F2: kein Hauptknopf ins Leere
+      ${n ? `<div class="row"><a class="btn primary" href="${href}">Karteikarten lernen (${n})</a></div>` : ahead ? `<div class="row"><a class="btn primary" href="${href}">Jetzt schon lernen</a></div><p class="note">Die nächste Karte wäre ${inMs ? 'in ' + S.fmtIvl(inMs) : 'gleich'} dran – frische Fehler darfst du vorziehen.</p>` : `<p class="note">Gerade ist nichts fällig${s.total ? ' – die nächsten Karten kommen, sobald sie dran sind' : ''}.</p>`}${s.later ? `<p class="note">Später heute ${s.later === 1 ? 'kommt noch 1 Karte' : `kommen noch ${s.later} Karten`} wieder.</p>` : ''}</section>`;   // Kritik 10, F10: Zahl = Knopf = Badge   // Kritik 9, F2: kein Hauptknopf ins Leere
   }
 
   // ---------- Lernansicht ----------

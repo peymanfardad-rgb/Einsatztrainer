@@ -41,7 +41,12 @@ window.ET = window.ET || {};
   const route = (re, fn) => routes.push([re, fn]);
   // Schritt 36.1: Suchfelder merken sich den Begriff, solange die App offen ist (sessionStorage). Beim Zurückkehren kommen
   // Begriff, Trefferliste und Scrollposition wieder. Gespeichert wird beim Verlassen der Seite (auch nach × / Esc / „Meintest du“).
-  let searches = [], searchBack = false;
+  let searches = [], searchBack = false, revisit = false;   // revisit: Eintrag schon besucht (Zurück / Vor / Neuladen) – Kritik 11, F4
+  // Art des Seitenwechsels über die Navigation API (Chrome / Edge / Android): „push“ = Tab oder Link → leeres Suchfeld, „traverse“ = Zurück / Vor.
+  // Ohne Navigation API (ältere Browser) bleibt es beim Wiederherstellen wie vor Kritik 11. Kein replaceState je Seite: Chromium sperrt den Verlauf nach ~200 Änderungen in 10 s.
+  const NAV = window.navigation && typeof window.navigation.addEventListener === 'function' ? window.navigation : null;
+  let navType = NAV && NAV.activation && NAV.activation.navigationType || 'push';
+  if (NAV) NAV.addEventListener('navigate', (e) => { navType = e.navigationType; });
   const SKEY = (k) => 'etq:' + k;
   // pre = Begriff, den die Seite beim Direktsprung selbst gesetzt hat: unverändert → nichts speichern (die Liste soll später nicht gefiltert aufgehen)
   const saveSearches = () => { searches.forEach(([inp, k, pre]) => { try { const v = inp.value.trim(); if (pre != null && v === pre) return; v ? sessionStorage.setItem(SKEY(k), v) : sessionStorage.removeItem(SKEY(k)); } catch (e) { /* privat-Modus */ } }); };
@@ -51,7 +56,7 @@ window.ET = window.ET || {};
     const k = o.key || inp.id;
     searches.push([inp, k, o.skip ? inp.value.trim() : null]);
     inp.addEventListener('focus', () => { if (inp.value) setTimeout(() => { if (document.activeElement === inp) inp.select(); }, 0); });   // Antippen markiert, Tippen ersetzt
-    if (o.skip || inp.value) return false;
+    if (o.skip || inp.value || !revisit) return false;   // neuer Seitenaufruf (Tab, Link) = leeres Suchfeld
     let v = ''; try { v = sessionStorage.getItem(SKEY(k)) || ''; } catch (e) { /* privat-Modus */ }
     if (!v) return false;
     inp.value = v; draw(); searchBack = true;
@@ -60,6 +65,7 @@ window.ET = window.ET || {};
   window.addEventListener('pagehide', saveSearches);
   function render() {
     saveSearches(); searches = []; searchBack = false;
+    revisit = !NAV || navType === 'traverse' || navType === 'reload';   // Zurück / Vor / Neuladen → Suchbegriff wiederherstellen
     if (cleanup) { try { cleanup(); } catch (e) { } cleanup = null; }
     const path = (location.hash || '#/').slice(1) || '/';
     // Abzeichen / Level zuerst prüfen, damit die Seite schon den neuen Stand zeigt
@@ -105,7 +111,7 @@ window.ET = window.ET || {};
   function navState(path) {
     const t = tabFor(path);
     $$('[data-tab]').forEach(a => a.classList.toggle('on', !!t && a.dataset.tab === t.id));
-    document.body.classList.toggle('playing', /^\/(fall\/|reanimation\/megacode\/|pruefung\/quiz$)/.test(path));   // Kritik 10, F17: auch Megacode und schriftliche Prüfung ohne Tab-Leiste
+    document.body.classList.toggle('playing', /^\/(fall\/(?![\w-]+\/auswertung)|reanimation\/megacode\/|pruefung\/quiz$)/.test(path));   // Kritik 10, F17: auch Megacode und schriftliche Prüfung ohne Tab-Leiste
     document.body.classList.toggle('footfull', /^\/(profil|anleitung|einsatz)/.test(path));   // ausführliche Fußzeile nur hier (Impeccable Kritik 6, F24)
     document.body.classList.toggle('lookup', !!t && t.id === 'einsatz');
     document.body.classList.toggle('read', /^\/(lernen\/thema|herangehensweise|krankheitsbilder|wissen\/pruefungsfallen|anleitung)/.test(path));   // Lese-Seiten: Zeilenlänge ~75 Zeichen
@@ -235,7 +241,12 @@ window.ET = window.ET || {};
     window.scrollTo(0, searchBack ? SCROLL[shownPath] || 0 : 0);
     requestAnimationFrame(() => { setTitle(); focusPage(); });
   });
-  ET.pageChanged = () => requestAnimationFrame(() => { setTitle(); focusPage(); });   // für Seitenwechsel ohne hashchange (Fall → Auswertung)
+  // für Seitenwechsel ohne hashchange (Fall → Auswertung): Rücksprung aus Profil + Kopf / Tab-Leiste passen zur neuen Adresse (Kritik 11, F1 + F3)
+  ET.pageChanged = () => {
+    const p = (location.hash || '#/').slice(1) || '/'; shownPath = p;
+    if (!PROFIL.some(x => p.startsWith(x))) lastMain = p;
+    navState(p); requestAnimationFrame(() => { setTitle(); focusPage(); });
+  };
 
 
   const listHTML = (v) => {

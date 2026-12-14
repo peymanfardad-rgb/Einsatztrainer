@@ -134,6 +134,10 @@ window.ET = window.ET || {};
   });
   // Lernen: fällige Wissenslücke-Karten (gemeinsame Lernansicht aus js/karten.js)
   route(/^\/luecken\/(lernen|alle)$/, () => ET.study({ filter: isGap, title: 'Wissenslücke', backHref: '#/luecken', backLabel: 'Wissenslücke' }));
+  // Kritik 11, F12: direkt aus der Auswertung – nur die Lückenkarten dieses Falls, auch wenn sie erst in ein paar Minuten fällig wären
+  const caseGap = (id) => (x) => isGap(x) && x.id.startsWith(gid('f:' + id + ':'));
+  const gapCaseN = (id) => Object.keys(P.gaps).filter(k => k.startsWith('f:' + id + ':') && !isLearned({ s: stOf(k) })).length;
+  route(/^\/luecken\/fall\/([\w-]+)$/, (id) => ET.study({ filter: caseGap(id), title: 'Fehler aus diesem Fall', backHref: '#/fall/' + id + '/auswertung', backLabel: 'Auswertung' }));
 
-  Object.assign(ET, { DAY, gid, gapSync, gapList, gapDue, updateGapBadge, gapAdd, gapRemove, gapFront, gapView, relDue, gapQuestion, isQuizGap });
+  Object.assign(ET, { DAY, gid, gapCaseN, gapSync, gapList, gapDue, updateGapBadge, gapAdd, gapRemove, gapFront, gapView, relDue, gapQuestion, isQuizGap });
 })(window.ET);
