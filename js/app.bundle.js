@@ -24958,6 +24958,28 @@ window.ET = window.ET || {};
   // Medikamenten-Knopf mit Dosisabfrage? (Einstellung SET.doseAsk, Standard: an)
   const doseAsk = () => SET.doseAsk !== false;
   const doseMap = (id) => DOSIS && DOSIS.ACT_DOSE[id];
+  // Kritik 12, F1: Wirkungstext ohne den Dosis-Satz des Falls („Morphin 2 mg langsam i.v. Der Druck … lässt nach.“ → „Der Druck … lässt nach.“)
+  const DOSE_RE = /\d[\d.,]*\s?(mg|µg|g|ml|I\.\s?E\.|Hub|Hübe|mg\/kgKG)(?![a-zäöü])/;
+  function effectOnly(t) {
+    t = String(t || '');
+    const m = /\.\s+(?=[A-ZÄÖÜ„])|,\s+(?=(der|die|das|den|es|er|sie|nach)\s)/.exec(t);
+    const first = m ? t.slice(0, m.index) : t, rest = m ? t.slice(m.index + m[0].length) : '';
+    if (!DOSE_RE.test(first)) return t;
+    return rest ? rest.charAt(0).toUpperCase() + rest.slice(1) : 'Gegeben.';
+  }
+  // Überdosis-Bild je Wirkstoff (nur bei deutlicher Überdosis, judgeDose → severe); kind = später aufhebbar (Naloxon / Beatmung)
+  const OPI = { kind: 'opioid', fx: { gcs: -4, af: -8, spo2: -8, etco2: 12, nrs: -3 }, t: 'Der Schmerz ist weg – doch kurz darauf ist der Patient schläfrig, atmet flach und langsam, die Sättigung fällt.' };
+  const OD = {
+    morphin: OPI, fentanyl: OPI, nalbuphin: OPI,
+    midazolam: { kind: 'benzo', fx: { gcs: -5, af: -7, spo2: -8, etco2: 10, rrs: -15, rrd: -8 }, t: 'Kurz darauf ist der Patient kaum noch erweckbar, atmet flach und langsam, die Sättigung und der Blutdruck fallen.' },
+    esketamin: { fx: { hf: 18, rrs: 25, rrd: 12, gcs: -3 }, t: 'Der Patient ist stark dissoziiert und kaum ansprechbar, Puls und Blutdruck steigen deutlich.' },
+    urapidil: { fx: { rrs: -40, rrd: -20, hf: 14, gcs: -1 }, t: 'Der Blutdruck fällt stark ab, dem Patienten wird schwindelig, er wird blass.' },
+    nitro: { fx: { rrs: -40, rrd: -20, hf: 14, gcs: -1 }, t: 'Der Blutdruck fällt stark ab, dem Patienten wird schwindelig, er wird blass.' },
+    metoprolol: { fx: { hf: -30, rrs: -30, rrd: -15 }, t: 'Puls und Blutdruck fallen deutlich ab.' },
+    adre: { fx: { hf: 35, rrs: 45, rrd: 20 }, t: 'Herzrasen und Blutdruckspitze – der Patient klagt über Brustenge und Kopfschmerz.' },
+    atropin: { fx: { hf: 30 }, t: 'Die Herzfrequenz steigt stark an, der Patient wird unruhig, die Haut ist trocken und gerötet.' },
+    glukose: { fx: { bz: 180 }, t: 'Der Patient wird wacher – der Blutzucker schießt aber weit über den Zielwert.' }
+  };
   const actLabel = (a) => doseAsk() && doseMap(a.id) ? doseMap(a.id).lk : a.l;
   // anderer Applikationsweg (alias) zählt wie die Grundmaßnahme des Falls
   const aliasOf = (a) => [].concat(typeof a.alias === 'function' ? a.alias(CASE, DOSIS.casePatient(CASE)) : (a.alias || [])).filter(x => x && ACT[x]);
@@ -24981,6 +25003,28 @@ window.ET = window.ET || {};
     if (id === 'gcs') res = { ...res, t: gcsResult(c, r) };   // D: Bewusstsein ohne GCS-Zahl (Fahrplan 28)
     // Dosis prüfen (vor der Wirkung: Unterdosierung wirkt schwächer)
     const dv = dz ? judgeDose(a, dz) : null;
+    // Kritik 12, F1: Der Falltext nennt die SAA-Dosis („Morphin 2 mg langsam i.v. …“) – bei eigener Dosis nur die Wirkung zeigen;
+    // deutliche Überdosis → Überdosis-Bild statt Besserung (Vitalwerte ändern sich, z. B. Atemdepression bei Opioid / Benzodiazepin)
+    if (dv) {
+      res = { ...res, t: effectOnly(fill(res.t)) };
+      const od = dv.severe && id !== 'adre_rea' && !/Du brichst ab/.test(res.t) && OD[dz.d];
+      if (od) {
+        res = { ...res, t: od.t, fx: { ...(res.fx || {}) }, now: { ...nowOf(res.now), ...Object.fromEntries(Object.keys(od.fx).map(k => [k, 0.6])) } };
+        for (const k in od.fx) res.fx[k] = (res.fx[k] || 0) + od.fx[k];
+        if (od.kind) { const o = (r.od = r.od || {})[od.kind] = r.od[od.kind] || { fx: {} }; for (const k in od.fx) o.fx[k] = (o.fx[k] || 0) + od.fx[k]; o.vent = 0; }
+      }
+    }
+    // Opioid-Überdosis: Naloxon hebt die Atemdepression auf; Beatmung hebt die Sättigung bei Opioid / Benzodiazepin
+    if (id === 'naloxon' && r.od && r.od.opioid && !res.err) {
+      const o = r.od.opioid; delete r.od.opioid;
+      res = { ...res, t: 'Nach etwa einer Minute wird die Atmung tiefer und schneller, die Sättigung steigt, der Patient wird wacher.', fx: { ...(res.fx || {}) }, now: { ...nowOf(res.now), ...Object.fromEntries(Object.keys(o.fx).map(k => [k, 0.7])) } };
+      for (const k in o.fx) res.fx[k] = (res.fx[k] || 0) - o.fx[k];
+    }
+    if (id === 'beutel' && r.od && !res.err) {
+      const add = {};
+      Object.values(r.od).forEach(o => { if (!o.vent && o.fx.spo2) { add.spo2 = (add.spo2 || 0) - o.fx.spo2; o.vent = 1; } });
+      if (add.spo2) res = { ...res, fx: { ...(res.fx || {}), spo2: ((res.fx || {}).spo2 || 0) + add.spo2 }, now: { spo2: 0.7, ...nowOf(res.now) } };
+    }
     // Wirkung (bei Wiederholung abgeschwächt, auch über einen anderen Weg)
     // Regel Beutel-Masken-Beatmung (wenn der Fall nichts anderes vorgibt): Bradypnoe → AF normal (sofort), Hyperkapnie → etCO₂ Richtung 40
     if (id === 'beutel' && !res.err) {
@@ -25026,7 +25070,7 @@ window.ET = window.ET || {};
     const lab = dv ? `${doseMap(id).lk}, ${dv.given}` : a.l;
     (r.acts = r.acts || []).push({ id, m: r.t, lab, li: r.log.length }); // für die SINNHAFT-Übergabe (js/uebergabe.js); li = Protokolleintrag
     if (dv) extra.dose = 1;   // Kritik 11, F26: Dosiszeilen in der Rückmeldung nie gekürzt
-    logIt(res.err ? 'err' : res.warn ? 'warn' : 'info', lab, fill(res.t), extra);
+    logIt(res.err ? 'err' : res.warn ? 'warn' : 'info', dv && dv.vol ? `${lab} · ${dv.vol}` : lab, fill(res.t), extra);
     if (res.err) { r.errs.push({ t: a.l, w: res.err, sev: 'err' }); logIt('err', 'Fehler', res.err); }
     else if (res.warn && !r.warned[id]) { r.warned[id] = 1; r.errs.push({ t: a.l, w: res.warn, sev: 'warn' }); logIt('warn', 'Hinweis', res.warn); }
     if (dv) {
@@ -25072,7 +25116,10 @@ window.ET = window.ET || {};
       if (k > 0 && res.rep && res.rep.gap && last && r.t - last.t < res.rep.gap) msgs.push(['warn', `Zu früh wiederholt: nach ${r.t - last.t} min (SAA: ${res.rep.every}).`]);
     }
     if (!res.stop && j === 'ok' && res.maxTot != null && tot > res.maxTot * 1.1 + 1e-9) msgs.push(['err', `Höchstdosis überschritten: insgesamt ${n(tot)} ${u} (SAA: max. ${n(res.maxTot)} ${u}).`]);
-    return { j, msgs, given, should, name: drug.name, scheme: `${res.scheme.l} · ${nr}`, stop: res.stop };
+    // Kritik 12, F1: deutlich zu viel (≥ doppelte erwartete Dosis oder ≥ 1,5 × Höchstdosis) → Überdosis-Wirkung im Fall
+    const severe = !res.stop && ((j === 'high' && !exp.none && dz.val >= 2 * exp.hi - 1e-9) || (res.maxTot != null && tot >= 1.5 * res.maxTot - 1e-9) || (exp.none && !res.maxTot && dz.val >= (res.hi || Infinity)));
+    const cc = (res.scheme.calc(p).conc || [])[0], vol = cc ? `≙ ${n(dz.val / cc[1])} ${res.per || 'ml'} bei ${cc[0]}` : '';
+    return { j, msgs, given, should, name: drug.name, scheme: `${res.scheme.l} · ${nr}`, stop: res.stop, severe, vol };
   }
 
   // Kombinationen im Dialog: Sprung zum Dosis-Dialog des anderen Medikaments in diesem Fall
@@ -25114,7 +25161,7 @@ window.ET = window.ET || {};
       ${alts ? `<fieldset class="dpick"><legend>Anwendung</legend>${seg('alt', alts.map((x, i) => [i, x.use]))}</fieldset>`
         : list.length > 1 && !chosen ? `<fieldset class="dpick"><legend>Applikationsweg</legend>${seg('sch', list.map(s => [s.id, s.l]))}</fieldset>` : ''}
       ${greyAsk ? `<fieldset id="kidq" class="dpick"><legend>${DOSIS.ageTxt(p.age)}: Kinder- oder Erwachsenendosis?</legend>${seg('kidq', [[1, 'Kinderdosis'], [0, 'Erwachsenendosis']])}<p class="note">Die SAA nennt hierfür keine Altersgrenze.</p></fieldset>` : ''}
-      <label class="dinp"><span>Deine Dosis</span><span class="pin"><input id="dval" inputmode="decimal" autocomplete="off" placeholder="0" aria-label="Dosis"><b id="dunit">${esc(unitOf(sid))}</b></span><span class="dvol" id="dvol"></span></label><p class="derr" id="derr" role="alert"></p>
+      <label class="dinp"><span>Deine Dosis</span><span class="pin"><input id="dval" inputmode="decimal" autocomplete="off" aria-label="Dosis"><b id="dunit">${esc(unitOf(sid))}</b></span><span class="dvol" id="dvol"></span></label><p class="derr" id="derr" role="alert"></p>
       <div id="dstat" aria-live="polite"></div>
       ${given.length ? `<p class="dgiven">Bisher: ${given.map(g => esc(g)).join(' · ')}</p>` : ''}
       <div class="dmore">
@@ -25568,7 +25615,8 @@ window.ET = window.ET || {};
   const RECENT_KEY = 'et-recentdrugs';   // zuletzt in beendeten Fällen gegebene Medikamente (max. 4), ändert sich nicht während des Falls
   const drugOfAct = (id) => (DOSIS.ACT_DOSE[id] || {}).d || ({ glukose_oral: 'glukose' })[id] || id;
   const drugName = (dr) => ((ET.DRUGS || []).find(x => x.id === dr) || { name: (ACT[dr] || { l: dr }).l }).name;
-  const visibleActs = (g) => ACTIONS.filter(a => a.g === g && (!a.kit || [].concat(a.kit).some(k => (CASE.kits || []).includes(k))));
+  // Kritik 12, F21: Ersteindruck nach der Einstiegsfrage nicht mehr als Maßnahme anbieten
+  const visibleActs = (g) => ACTIONS.filter(a => a.g === g && !(a.id === 'ersteindruck' && RUN && RUN.fl != null) && (!a.kit || [].concat(a.kit).some(k => (CASE.kits || []).includes(k))));
   // Auswahl wie im Dosisrechner: nach Indikation gruppiert, je Weg ein Eintrag (Anwendungen aus data/dosis.js).
   // Deckt mehr als ein Knopf denselben Weg ab (z.B. Midazolam nasal: Erwachsene / Kind), wird passend zum Patienten gewählt.
   function formOptions(dr) {
@@ -25813,11 +25861,13 @@ window.ET = window.ET || {};
     // Verdachtsdiagnose / Transportziel fehlen: einmal nachfragen, dann „Trotzdem beenden“ (Impeccable Kritik 4, F6)
     let force = false;
     const fm = d.querySelector('form'), lack = () => [fm.dx.value === '' && 'Verdachtsdiagnose', !fm.tg.value && 'Transportziel'].filter(Boolean);
-    fm.onchange = () => { if (force && !lack().length) { force = false; $('#hoErr').hidden = true; $('#hoOk').textContent = 'Fall beenden & auswerten'; } };
+    // Kritik 12, F3: Warnung bei jeder Auswahl neu berechnen (nicht erst, wenn beides gewählt ist)
+    const lackTxt = (l) => `${l.join(' und ')} ${l.length > 1 ? 'fehlen' : 'fehlt'} – das kostet Punkte. Auswählen oder trotzdem beenden.`;
+    fm.onchange = () => { if (!force) return; const l = lack(); if (!l.length) { force = false; $('#hoErr').hidden = true; $('#hoOk').textContent = 'Fall beenden & auswerten'; } else $('#hoErr').textContent = lackTxt(l); };
     $('#hoOk').onclick = (e) => {
       e.preventDefault();
       const l = lack();
-      if (l.length && !force) { force = true; const er = $('#hoErr'); er.textContent = `${l.join(' und ')} ${l.length > 1 ? 'fehlen' : 'fehlt'} – das kostet Punkte. Auswählen oder trotzdem beenden.`; er.hidden = false; $('#hoOk').textContent = 'Trotzdem beenden'; return; }
+      if (l.length && !force) { force = true; const er = $('#hoErr'); er.textContent = lackTxt(l); er.hidden = false; $('#hoOk').textContent = 'Trotzdem beenden'; return; }
       const f = fm; const dx = f.dx.value, tg = f.tg.value;
       RUN.dx = dx === '' ? null : +dx; RUN.tg = tg || null;
       d.close(); finishCase();
@@ -25857,6 +25907,12 @@ window.ET = window.ET || {};
       if (s.maxTime) { ok = r.t <= s.maxTime; }
       if (s.keep) { ok = Math.min(...r.hist.map(h => h[s.keep.k])) >= s.keep.min; }
       let pts = ok ? s.pts : 0, why = s.why || '';
+      // Kritik 12, F2: „alle“-Kriterium teilweise erfüllt → sagen, was fehlte, und anteilige Punkte (ohne Alternativ-Sets)
+      if (!ok && s.all && !s.alt && s.all.some(isDone)) {
+        const nm = (i) => ACT[i] ? ACT[i].l : i, got = s.all.filter(isDone), miss = s.all.filter(i => !isDone(i));
+        pts = Math.floor(s.pts * got.length / s.all.length);
+        why = `Erledigt: ${got.map(nm).join(', ')}. Fehlte: ${miss.map(nm).join(', ')}. ` + why;
+      }
       if (ok && s.by != null && time > s.by) { pts = Math.ceil(s.pts / 2); why = `Erst in Minute ${time} (Ziel: bis Minute ${s.by}). ` + why; }
       if (!ok && !s.none && !HAS_DOSE.test(why)) why = (why + doseHint(c, s)).trim();
       // Kritik 10, F2: Maßnahmen und Zeitziel mitgeben – die Lückenkarte beantwortet damit „was“, auch wenn der Fall kein „warum“ hat
