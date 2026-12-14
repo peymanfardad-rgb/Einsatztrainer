@@ -50,6 +50,19 @@ window.ET = window.ET || {};
     items.forEach(it => { const old = REG.get(it.id); REG.set(it.id, old ? { ...it, ...old, sub: old.sub || it.sub } : { ...it, deck, grp: it.grp || it.id }); });
   }
   const unregister = (id) => REG.delete(id);
+  // Schritt 36.3: zusammengelegte Karte gehört zu mehreren Decks (decks) und Themenfeldern (subs)
+  const inDeck = (x, key) => x.deck === key || !!(x.decks && x.decks.includes(key));
+  // Lernstand zusammengelegter Karten: der stärkere bleibt (mehr Wiederholungen, bei Gleichstand späteres Fälligkeitsdatum)
+  function alias(map) {
+    let ch = false;
+    Object.entries(map || {}).forEach(([old, neu]) => {
+      const a = P.srs[old]; if (!a) return;
+      const b = P.srs[neu], x = REG.get(neu);
+      if (!b || (a.c.reps || 0) > (b.c.reps || 0) || ((a.c.reps || 0) === (b.c.reps || 0) && a.c.due > b.c.due)) P.srs[neu] = { ...a, deck: x ? x.deck : a.deck, grp: x ? x.grp : a.grp };
+      delete P.srs[old]; ch = true;
+    });
+    if (ch) save();
+  }
   const info = (id) => REG.get(id) || null;
 
   // FSRS-Karte <-> gespeicherter Zustand (Date ↔ ms)
@@ -62,7 +75,7 @@ window.ET = window.ET || {};
   // ---------- Warteschlange ----------
   // filter: { deck: 'name' | [namen] } oder Funktion(info) → true/false
   const match = (filter) => !filter ? () => true : typeof filter === 'function' ? filter
-    : (x) => [].concat(filter.deck).includes(x.deck);
+    : (x) => [].concat(filter.deck).some(d => inDeck(x, d));
   function queue(filter, now = Date.now()) {
     const m = match(filter), day = today(now), end = dayEnd(now), learn = [], rev = [], fresh = [];
     for (const id of Object.keys(P.srs)) {
@@ -196,5 +209,5 @@ window.ET = window.ET || {};
     return csv;
   }
 
-  ET.SRS = { F, cfg, setConfig, dayKey, dayEnd, today, register, unregister, REG, info, isNew, stateOf, queue, next, nextLearnIn, summary, fmtIvl, RATINGS, preview, rate, fail, forget, logAdd, logAll, logCount, logDelete, logClear, logImport, backupPut, backupGet, backupDel, toCSV, exportCSV, CSV_COLS, version: F.FSRSVersion };
+  ET.SRS = { F, cfg, setConfig, dayKey, dayEnd, today, register, unregister, inDeck, alias, REG, info, isNew, stateOf, queue, next, nextLearnIn, summary, fmtIvl, RATINGS, preview, rate, fail, forget, logAdd, logAll, logCount, logDelete, logClear, logImport, backupPut, backupGet, backupDel, toCSV, exportCSV, CSV_COLS, version: F.FSRSVersion };
 })(window.ET);

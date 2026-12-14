@@ -57,7 +57,7 @@ window.ET = window.ET || {};
     // #/<tab>/zeige/<id> öffnet die Übersicht mit genau diesem Eintrag (Links von den Lernseiten)
     if (cfg.redirect) route(new RegExp('^' + cfg.base + '(?:/zeige/([\\w-]+))?$'), (showId) => { location.replace(cfg.redirect(showId)); });
     else route(new RegExp('^' + cfg.base + '(?:/zeige/([\\w-]+))?$'), (showId) => {
-      const deckN = cfg.lookup && ET.SRS ? ET.SRS.queue((x) => x.deck === cfg.key).all.length : 0;
+      const deckN = cfg.lookup && ET.SRS ? ET.SRS.queue((x) => ET.SRS.inDeck(x, cfg.key)).all.length : 0;
       app().innerHTML = `<div class="pagehead"><h1>${esc(cfg.title)}</h1><p>${cfg.intro()}</p></div>
       ${cfg.lookup || cfg.contentFirst ? '' : ET.srsPanel ? ET.srsPanel(cfg.key, '#' + cfg.base + '/karten') : ''}
       ${cfg.noSingle || cfg.lookup || cfg.contentFirst ? '' : `<div class="row">${pickerHTML()}</div>`}
@@ -89,7 +89,7 @@ window.ET = window.ET || {};
     });
 
     // ---------- Karteikarten lernen: fällige + neue Karten dieses Decks (FSRS) ----------
-    route(new RegExp('^' + cfg.base + '/karten$'), () => ET.study({ filter: (x) => x.deck === cfg.key, title: 'Karteikarten: ' + cfg.title, backHref: home, backLabel: cfg.title }));
+    route(new RegExp('^' + cfg.base + '/karten$'), () => ET.study({ filter: (x) => ET.SRS.inDeck(x, cfg.key), title: 'Karteikarten: ' + cfg.title, backHref: home, backLabel: cfg.title }));
 
     // ---------- Ein ausgewähltes Element: freies Üben aller Karten (ändert keine FSRS-Termine) ----------
     route(new RegExp('^' + cfg.base + '/karten/([\\w-]+)$'), (id) => {

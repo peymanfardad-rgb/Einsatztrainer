@@ -68,14 +68,14 @@ window.ET = window.ET || {};
     if (b.cave) LCARDS.push({ id: 'kc-c-' + c.id, sub, top: b.t, front: `${b.t}: Welche No-Gos gelten?`, back: listHTML(b.cave), src });
   });
 
-  const inScope = (scope) => (x) => scope === 'alle' || x.sub === scope || (SUBS[x.sub] && SUBS[x.sub].tf.id === scope);
+  const inScope = (scope) => (x) => scope === 'alle' || (x.subs || [x.sub]).some(s => s === scope || (SUBS[s] && SUBS[s].tf.id === scope));   // subs: zusammengelegte Karte (Schritt 36.3)
   const scopeName = (scope) => scope === 'alle' ? 'Alle Themenfelder' : SUBS[scope] ? SUBS[scope].name : (L.felder.find(f => f.id === scope) || {}).name || scope;
   const stat = (id) => P.lern[id];
   const known = (id) => { const s = stat(id); return s && s.ok; };
   const record = (id, ok) => { const s = P.lern[id] || { r: 0, w: 0 }; if (ok) s.r++; else s.w++; s.ok = ok; s.last = Date.now(); P.lern[id] = s; save(); };
   // Auswahl: Ungesehenes und zuletzt Falsches zuerst, dann der Rest gemischt
   const prio = (list) => shuffle(list).sort((a, b) => { const sa = stat(a.id), sb = stat(b.id); const pa = !sa ? 0 : sa.ok ? 2 : 1, pb = !sb ? 0 : sb.ok ? 2 : 1; return pa - pb; });
-  const mastery = (scope) => { const items = [...QUIZ, ...LCARDS].filter(inScope(scope)); return { n: items.length, a: items.filter(x => stat(x.id)).length, k: items.filter(x => known(x.id)).length, q: QUIZ.filter(inScope(scope)).length, c: LCARDS.filter(inScope(scope)).length }; };
+  const mastery = (scope) => { const items = [...QUIZ, ...LCARDS.filter(c => !c.gleich)].filter(inScope(scope)); return { n: items.length, a: items.filter(x => stat(x.id)).length, k: items.filter(x => known(x.id)).length, q: QUIZ.filter(inScope(scope)).length, c: LCARDS.filter(c => !c.gleich && inScope(scope)(c)).length }; };
   // Kritik 8, F9: ohne eine einzige Antwort kein leerer 0-%-Balken, sondern „neu“
   // Kritik 9, F15: „neu“ nur, wenn anderswo schon Fortschritt da ist – sonst trägt es keine Information
   const meter = (m) => { if (m.a === 0) return Object.keys(P.lern || {}).length ? '<span class="pct tfnew">neu</span>' : ''; const p = m.n ? Math.round(m.k / m.n * 100) : 0; return `<div class="meter sm" title="${p} % zuletzt richtig"><i class="${p >= 80 ? 'good' : p >= 50 ? 'warn' : 'bad'}" style="width:${p}%"></i></div><span class="pct">${p} %</span>`; };

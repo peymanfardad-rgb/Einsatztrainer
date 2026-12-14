@@ -27,15 +27,32 @@ window.ET = window.ET || {};
       eyebrow: (SUBS[c.sub] ? SUBS[c.sub].tf.n + ' · ' : '') + c.top, front: gapFront(c), back: c.back, src: c.src
     });
   });
-  CARD.forEach(c => S.register(c.deck, [{ id: c.id, grp: c.grp, sub: c.sub }]));
+  // Schritt 36.3: gleiche Karten zusammenlegen (data/karten-gleich.js) – eine Karte je Fakt, in JEDEM Themenfeld / Deck der Gruppe,
+  // im gemischten Plan einmal; der stärkere Lernstand bleibt (srs.js alias). Quizfragen bleiben unverändert.
+  const ALIAS = {}, GLEICH_FEHLT = [], LC = new Map(LCARDS.map(c => [c.id, c]));
+  (window.ET_KARTEN_GLEICH || []).forEach(([keep, ...rest]) => {
+    const k = CARD.get(keep); if (!k) { GLEICH_FEHLT.push(keep, ...rest); return; }
+    k.subs = k.subs || (k.sub ? [k.sub] : []); k.decks = k.decks || [k.deck];
+    rest.forEach(id => {
+      const o = CARD.get(id); if (!o) return GLEICH_FEHLT.push(id);
+      if (o.sub && !k.subs.includes(o.sub)) k.subs.push(o.sub);
+      if (!k.decks.includes(o.deck)) k.decks.push(o.deck);
+      CARD.delete(id); ALIAS[id] = keep; if (LC.has(id)) LC.get(id).gleich = keep;   // Lernstand je Themenfeld zählt die behaltene Karte
+    });
+    if (!k.sub) k.sub = k.subs[0];
+    if (k.subs.length) { const l = LC.get(keep); if (l) l.subs = k.subs; else LCARDS.push({ id: keep, sub: k.sub, subs: k.subs, top: k.eyebrow, front: k.front, back: k.back }); }
+  });
+  CARD.forEach(c => S.register(c.deck, [{ id: c.id, grp: c.grp, sub: c.sub, ...(c.subs ? { subs: c.subs } : {}), ...(c.decks && c.decks.length > 1 ? { decks: c.decks } : {}) }]));
+  S.alias(ALIAS);
+  Object.entries(ALIAS).forEach(([o, n]) => { const a = ET.P.lern && ET.P.lern[o]; if (!a) return; const b = ET.P.lern[n]; if (!b || a.r + a.w > b.r + b.w) ET.P.lern[n] = a; delete ET.P.lern[o]; ET.save(); });
 
   const DECK_NAMES = [['luecke', '🧩', 'Wissenslücke', 'Karten aus deinen Fehlern'], ['med', '💊', 'Medikamente'], ['score', '🧮', 'Scores & Schemata'], ['leit', '🩺', 'Leitsymptome'], ['kb', '📚', 'Krankheitsbilder'], ['kv', '🔎', 'Klinische Bilder', 'Vignette → Verdachtsdiagnose'], ['rea', '💓', 'Reanimation'], ['lernen', '🎓', 'Themenfelder', 'Fragen, EKG, Behandlungspfade aus Fällen']];
-  const deckFilter = (key) => key ? (x) => x.deck === key : null;
+  const deckFilter = (key) => key ? (x) => S.inDeck(x, key) : null;
   // Kritik 8, F2/F3/F5: Bereiche als ganze Zeilen (Linien-Icon, ≥ 44 px), leerer Bereich = „leer“ statt ✓
   const deckRows = (decks, mark = false) => `<div class="srsdecks">${ET.hubRows(decks.map(([k, ic, name, sub]) => { const s = S.summary(deckFilter(k)), n = S.queue(deckFilter(k)).all.length;
     return ['#/karten/lernen/' + k, ic, n ? `${name} (${n})` : name, s.total ? `${sub ? sub + ' · ' : ''}${s.due} fällig · ${s.fresh} neu · ${s.learned}/${s.total} gelernt` : `${sub ? sub + ' · ' : ''}leer – noch keine Karten`, '', mark && n ? 'hl' : '']; }))}</div>`;
   // Karte nachschlagen: Katalog oder Wissenslücke (Inhalt in P.gaps, js/luecken.js)
-  const cardOf = (id) => CARD.get(id) || (/^gap:/.test(id) && ET.gapView ? ET.gapView(id) : null);
+  const cardOf = (id) => CARD.get(id) || CARD.get(ALIAS[id]) || (/^gap:/.test(id) && ET.gapView ? ET.gapView(id) : null);
   // kurzer Text einer Karte für Listen („Schwierige Karten“)
   const cardLabel = (id) => {
     const c = CARD.get(id); if (c) return `${c.item ? c.item + ': ' : ''}${String(c.eyebrow || '').replace(/\?$/, '')}${c.item ? '' : ' – ' + c.front.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim()}`.slice(0, 140);
@@ -134,5 +151,5 @@ window.ET = window.ET || {};
     study({ filter: deckFilter(dn ? key : null), title: dn ? 'Karteikarten: ' + dn[2] : 'Karteikarten', backHref: '#/karten', backLabel: 'Karteikarten' });
   });
 
-  Object.assign(ET, { CARD, cardOf, cardLabel, study, srsPanel, updateSrsBadge, DECK_NAMES, deckRows });
+  Object.assign(ET, { CARD, CARD_ALIAS: ALIAS, CARD_GLEICH_FEHLT: GLEICH_FEHLT, cardOf, cardLabel, study, srsPanel, updateSrsBadge, DECK_NAMES, deckRows });
 })(window.ET);
