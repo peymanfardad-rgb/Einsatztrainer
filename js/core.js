@@ -237,7 +237,9 @@ window.ET = window.ET || {};
   // Kritik 11, F22: Fokus nach einer Antwort / in einem Fenster – mit Maus oder Tastatur auf den Knopf, auf Touch auf die Überschrift
   // (kein Fokusring auf dem Knopf unter dem Daumen; Screenreader hören trotzdem, wo sie sind)
   const softFocus = (btn, head) => { const fine = !!(window.matchMedia && matchMedia('(pointer: fine)').matches), el = fine ? btn : head || btn; if (!el) return;
-    if (el === head && !el.hasAttribute('tabindex')) el.setAttribute('tabindex', '-1'); el.focus(); };
+    if (el === head && !el.hasAttribute('tabindex')) el.setAttribute('tabindex', '-1'); el.focus({ preventScroll: !fine });
+    // Kritik 12, F6: auf dem Handy Rückmeldung samt „Weiter“-Knopf ins Bild holen (der Knopf klebt unten über der Tab-Leiste)
+    if (!fine) { const box = (btn || head).closest('.fb, #fb') || btn || head; box.scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); } };
   // Scrollposition je Seite (nur in dieser Sitzung): zurück zu einer Suche mit gemerktem Begriff → dieselbe Stelle der Trefferliste
   const SCROLL = {}; let shownPath = (location.hash || '#/').slice(1) || '/';
   window.addEventListener('hashchange', () => {

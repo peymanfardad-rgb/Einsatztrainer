@@ -82,7 +82,7 @@ window.ET = window.ET || {};
           if (!ok) gapAdd(`sz:${s.id}:${hashId(q.q)}`, { src, top, front: q.q, back: okList(q.o, q.k) + `<p>${esc(q.e)}</p>`, mc: { q: q.q, o: q.o, k: q.k, e: q.e } });
           $('#fb').innerHTML = `<div class="fb ${ok ? 'ok' : 'no'}"><h3>${ok ? 'Richtig!' : 'Nicht ganz – richtig ist:'}</h3>${ok ? '' : okList(q.o, q.k)}<p>${esc(q.e)}</p><p class="note">Quelle: ${esc(q.src)}</p>
             <button class="btn primary" id="nq">${i + 1 < qs.length ? 'Weiter' : 'Auswertung'}</button></div>`;
-          $('#nq').onclick = () => show(i + 1); $('#nq').focus();
+          $('#nq').onclick = () => show(i + 1); ET.softFocus($('#nq'), $('#fb h3'));
         };
       } else {
         app().innerHTML = head(i) + story(q.text) + `<section class="panel quiz"><p class="eyebrow">Warum? – wie in der mündlichen Prüfung</p><h2 class="qq">${esc(q.q)}</h2>

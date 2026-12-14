@@ -97,15 +97,27 @@ window.ET = window.ET || {};
     const fb = (cls, h, p) => `<p class="${cls === 'no' ? 'err' : 'warn'}"><b>${esc(h)}.</b> ${p ? esc(p) : ''}</p>`;
     const stepLi = (i) => `<li class="${st.done.get(i)}"><span class="ic" aria-hidden="true">${st.done.get(i) === 'ok' ? '✓' : '✗'}</span>${esc(s.steps[i].t)}</li>`;
     const sub = () => `${exam ? 'Prüfungsmodus' : 'Lernmodus'} · Schritt ${Math.min(st.done.size + 1, N)} von ${N}`;
-    let lastI = 0;
+    let lastI = 0, showAll = exam;
+    // Kritik 12, F7: im Lernmodus nur 4–6 Kandidaten (richtige Schritte + die nächsten + eine Falle + Zufall), „Alle Schritte zeigen“ für die ganze Liste
+    const cands = () => {
+      const left = pool.filter(k => !st.used.has(k)); if (showAll) return left;
+      const ok = allowed(), want = new Set(ok.map(i => 's' + i));
+      s.steps.map((_, i) => i).filter(i => !st.done.has(i) && !ok.includes(i)).slice(0, 2).forEach(i => want.add('s' + i));
+      const tr = left.filter(k => k[0] === 't'); if (tr.length) want.add(tr[st.done.size % tr.length]);
+      for (const k of left) { if (want.size >= Math.max(5, ok.length + 3)) break; want.add(k); }
+      return left.filter(k => want.has(k));
+    };
+    const optHTML = () => cands().map(k => { const x = k[0] === 's' ? s.steps[+k.slice(1)] : s.traps[+k.slice(1)]; return `<button type="button" class="skopt" data-k="${k}">${esc(x.t)}</button>`; }).join('');
+    const bindOpts = () => $$('.skopt').forEach(b => { b.onclick = () => tap(b.dataset.k); });
     const draw = () => {
       app().innerHTML = `<div class="skrun">${head(s, sub())}<div class="qprog"><i style="width:${st.done.size / N * 100}%"></i></div>
         <section class="panel"><h2 class="tileh">Bisher</h2><ol class="skdone"><li class="empty">Noch kein Schritt.</li></ol></section>
         <h2 class="eyebrow" id="skq">Nächster Schritt?</h2>
-        <div class="skopts" role="group" aria-labelledby="skq">${pool.map(k => { const x = k[0] === 's' ? s.steps[+k.slice(1)] : s.traps[+k.slice(1)]; return `<button type="button" class="skopt" data-k="${k}">${esc(x.t)}</button>`; }).join('')}</div>
-        <div class="row"><a class="btn ghost sm" href="#/skills/${s.id}">Abbrechen</a></div></div>
+        <div class="skopts" role="group" aria-labelledby="skq">${optHTML()}</div>
+        <div class="row">${exam ? '' : '<button type="button" class="btn sm" id="skall" aria-pressed="false">Alle Schritte zeigen</button>'}<a class="btn ghost sm" href="#/skills/${s.id}">Abbrechen</a></div></div>
         <div class="fbtoast sktoast" id="skfb" role="status" aria-live="polite" hidden></div><div class="sr-only" id="sklive" role="status" aria-live="polite"></div>`;
-      $$('.skopt').forEach(b => { b.onclick = () => tap(b.dataset.k); });
+      bindOpts();
+      if ($('#skall')) $('#skall').onclick = () => { showAll = !showAll; $('#skall').textContent = showAll ? 'Nur Auswahl zeigen' : 'Alle Schritte zeigen'; $('#skall').setAttribute('aria-pressed', showAll); $('.skopts').innerHTML = optHTML(); bindOpts(); };
       $('#skfb').onclick = () => { $('#skfb').hidden = true; };
     };
     // nach jedem Tipp: nur Fortschritt, Liste, Optionen und Rückmeldung ändern – Optionen bleiben an ihrer Stelle
@@ -113,7 +125,7 @@ window.ET = window.ET || {};
       const opts = $('.skopts'), y0 = opts.getBoundingClientRect().top;
       const btns = $$('.skopt'), at = btns.findIndex(b => b.dataset.k === k);
       lastI = Math.max(0, at);
-      $$('.skopt').filter(b => st.used.has(b.dataset.k)).forEach(b => b.remove());
+      if (showAll) $$('.skopt').filter(b => st.used.has(b.dataset.k)).forEach(b => b.remove()); else { opts.innerHTML = optHTML(); bindOpts(); }
       const ol = $('.skdone'), em = ol.querySelector('.empty'); if (em) em.remove();
       newly.forEach(i => ol.insertAdjacentHTML('beforeend', stepLi(i)));
       $('.skrun .pagehead p').textContent = sub();

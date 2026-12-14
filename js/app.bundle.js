@@ -24298,7 +24298,9 @@ window.ET = window.ET || {};
   // Kritik 11, F22: Fokus nach einer Antwort / in einem Fenster – mit Maus oder Tastatur auf den Knopf, auf Touch auf die Überschrift
   // (kein Fokusring auf dem Knopf unter dem Daumen; Screenreader hören trotzdem, wo sie sind)
   const softFocus = (btn, head) => { const fine = !!(window.matchMedia && matchMedia('(pointer: fine)').matches), el = fine ? btn : head || btn; if (!el) return;
-    if (el === head && !el.hasAttribute('tabindex')) el.setAttribute('tabindex', '-1'); el.focus(); };
+    if (el === head && !el.hasAttribute('tabindex')) el.setAttribute('tabindex', '-1'); el.focus({ preventScroll: !fine });
+    // Kritik 12, F6: auf dem Handy Rückmeldung samt „Weiter“-Knopf ins Bild holen (der Knopf klebt unten über der Tab-Leiste)
+    if (!fine) { const box = (btn || head).closest('.fb, #fb') || btn || head; box.scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); } };
   // Scrollposition je Seite (nur in dieser Sitzung): zurück zu einer Suche mit gemerktem Begriff → dieselbe Stelle der Trefferliste
   const SCROLL = {}; let shownPath = (location.hash || '#/').slice(1) || '/';
   window.addEventListener('hashchange', () => {
@@ -24771,12 +24773,13 @@ window.ET = window.ET || {};
   const OPEN_KEY = 'et-faelle-open';
   const openSet = () => { try { return new Set(JSON.parse(localStorage.getItem(OPEN_KEY) || '[]')); } catch (e) { return new Set(); } };
   const saveOpen = (s) => { try { localStorage.setItem(OPEN_KEY, JSON.stringify([...s])); } catch (e) { /* privater Modus */ } };
-  const caseCard = (c) => { const b = P.best[c.id]; return `
+  let RUN_ID = null;   // Kritik 12, F5: laufender (gespeicherter) Fall – Karte zeigt „läuft · Fortsetzen“
+  const caseCard = (c) => { const b = P.best[c.id], live = c.id === RUN_ID; return `
       <a class="case" href="#/fall/${c.id}">
         <div class="case-top"><span class="tag">${esc(c.cat)}</span>${ET.fqHas && ET.fqHas(c.id) ? `<span class="fqtag" title="Fachwissen-Quiz nach dem Fall">Quiz${ET.fqBest(c.id) != null ? ' ' + ET.fqBest(c.id) + ' %' : ''}</span>` : ''}${lvlDots(c.level)}</div>
         <h3>${esc(c.title)}</h3>
         <p>${esc(c.alarm.replace(/^[^:]+:\s*/, ''))}</p>
-        <div class="case-bot">${b != null ? `<span class="best ${b >= 85 ? 'good' : b >= 65 ? 'warn' : 'bad'}">Bestwert ${b} %</span>` : '<span class="best none">Noch nicht gespielt</span>'}<span class="go">Starten</span></div>
+        <div class="case-bot">${live ? '<span class="best run">Läuft gerade</span>' : b != null ? `<span class="best ${b >= 85 ? 'good' : b >= 65 ? 'warn' : 'bad'}">Bestwert ${b} %</span>` : '<span class="best none">Noch nicht gespielt</span>'}<span class="go">${live ? 'Fortsetzen' : 'Starten'}</span></div>
       </a>`; };
 
   route(/^\/faelle$/, () => {
@@ -24785,8 +24788,10 @@ window.ET = window.ET || {};
       .filter(f => f.list.length);
     const open = openSet();
     const played = CASES.filter(c => P.best[c.id] != null).length;
+    const sv = ET.savedCase && ET.savedCase(), svr = savedRun(); RUN_ID = svr && !svr.run.blind ? svr.c.id : null;
     app().innerHTML = `<div class="pagehead"><h1>Fälle</h1><p>Mit Live-Monitor: Jede Maßnahme kostet Zeit, der Patient reagiert. Ordner nach Fachgebiet, leicht → schwer.</p></div>
-    <div class="row"><a class="btn primary" href="#/fall/zufall" id="dice" title="Zufälliger Fall ohne Titel und Diagnose – wie eine echte Alarmierung">Zufallsfall</a></div>
+    ${sv ? `<div class="row"><a class="btn primary big" href="${sv.href}" id="resumeF">Fall fortsetzen: ${esc(sv.title)} · Minute ${sv.t}</a></div>` : ''}
+    <div class="row"><a class="btn${sv ? '' : ' primary'}" href="#/fall/zufall" id="dice" title="Zufälliger Fall ohne Titel und Diagnose – wie eine echte Alarmierung">Zufallsfall</a></div>
     <div class="row"><input class="search" id="fq" type="search" placeholder="Fall suchen, z.B. Sepsis" aria-label="Fälle durchsuchen"></div>
     <p class="note">${CASES.length} Fälle${(window.ET_SZENARIEN || []).length ? ` und ${window.ET_SZENARIEN.length} Szenarien` : ''} in ${groups.length + ((window.ET_SZENARIEN || []).length ? 1 : 0)} Ordnern · ${played} gespielt${lastDebrief() ? ' · ' + lastDebLink() : ''}</p>
     <div class="row frow"><button type="button" class="btn sm" id="fopen">Alle Ordner öffnen</button></div>
@@ -25808,7 +25813,7 @@ window.ET = window.ET || {};
       fb.querySelector('.fbx').onclick = (e) => { e.stopPropagation(); fb.hidden = true; };
       const fiv = fb.querySelector('#fbiv'); if (fiv) fiv.onclick = (e) => { e.stopPropagation(); fb.hidden = true; ivThen(ivNext); };
       fb.onclick = () => { fb.hidden = true; const dr = $('#logdrop'); if (dr && dr.hidden && matchMedia('(max-width:899px)').matches) $('#logbar').click(); };   // Impeccable Kritik 7, F1
-      clearTimeout(fb._t); fb._t = setTimeout(() => { fb.hidden = true; }, neu.some(l => l.kind === 'err' || l.kind === 'warn') ? 15000 : 4000);   // Korrekturen bleiben 15 s (oder bis zur nächsten Maßnahme / Antippen)
+      clearTimeout(fb._t); fb._t = setTimeout(() => { fb.hidden = true; }, neu.some(l => l.kind === 'err' || l.kind === 'warn') ? 10000 : 4000);   // Korrekturen bleiben 10 s (Kritik 12, F36; vorher 15 s) (oder bis zur nächsten Maßnahme / Antippen)
     }
     // EKG-Ausdrucke: jeder Ausdruck einzeln, neuester oben offen, ältere zugeklappt (neu gezeichnet nur, wenn sich die Anzahl ändert)
     const tw = $('#twelve');
@@ -26409,7 +26414,7 @@ window.ET = window.ET || {};
           if (!ok) gapAdd(`fq:${c.id}:${hashId(q.q)}`, { src, top, front: q.q, back: okList(q.o, q.k) + `<p>${esc(q.e)}</p>`, mc: { q: q.q, o: q.o, k: q.k, e: q.e } });
           $('#fb').innerHTML = `<div class="fb ${ok ? 'ok' : 'no'}"><h3>${ok ? 'Richtig!' : 'Nicht ganz – richtig ist:'}</h3>${ok ? '' : okList(q.o, q.k)}<p>${esc(q.e)}</p><p class="note">Quelle: ${esc(q.src)}</p>${kbx}
             <button class="btn primary" id="nq">${i + 1 < qs.length ? 'Weiter' : 'Auswertung'}</button></div>`;
-          $('#nq').onclick = () => show(i + 1); $('#nq').focus();
+          $('#nq').onclick = () => show(i + 1); ET.softFocus($('#nq'), $('#fb h3'));
         };
       } else {
         app().innerHTML = head(i) + `<section class="panel quiz"><p class="eyebrow">${q.kb ? `📚 Krankheitsbild: ${esc(kbIt.name)}` : 'Warum? – wie in der mündlichen Prüfung'}</p><h2 class="qq">${esc(q.q)}</h2>
@@ -26533,7 +26538,7 @@ window.ET = window.ET || {};
           if (!ok) gapAdd(`sz:${s.id}:${hashId(q.q)}`, { src, top, front: q.q, back: okList(q.o, q.k) + `<p>${esc(q.e)}</p>`, mc: { q: q.q, o: q.o, k: q.k, e: q.e } });
           $('#fb').innerHTML = `<div class="fb ${ok ? 'ok' : 'no'}"><h3>${ok ? 'Richtig!' : 'Nicht ganz – richtig ist:'}</h3>${ok ? '' : okList(q.o, q.k)}<p>${esc(q.e)}</p><p class="note">Quelle: ${esc(q.src)}</p>
             <button class="btn primary" id="nq">${i + 1 < qs.length ? 'Weiter' : 'Auswertung'}</button></div>`;
-          $('#nq').onclick = () => show(i + 1); $('#nq').focus();
+          $('#nq').onclick = () => show(i + 1); ET.softFocus($('#nq'), $('#fb h3'));
         };
       } else {
         app().innerHTML = head(i) + story(q.text) + `<section class="panel quiz"><p class="eyebrow">Warum? – wie in der mündlichen Prüfung</p><h2 class="qq">${esc(q.q)}</h2>
@@ -27819,15 +27824,27 @@ window.ET = window.ET || {};
     const fb = (cls, h, p) => `<p class="${cls === 'no' ? 'err' : 'warn'}"><b>${esc(h)}.</b> ${p ? esc(p) : ''}</p>`;
     const stepLi = (i) => `<li class="${st.done.get(i)}"><span class="ic" aria-hidden="true">${st.done.get(i) === 'ok' ? '✓' : '✗'}</span>${esc(s.steps[i].t)}</li>`;
     const sub = () => `${exam ? 'Prüfungsmodus' : 'Lernmodus'} · Schritt ${Math.min(st.done.size + 1, N)} von ${N}`;
-    let lastI = 0;
+    let lastI = 0, showAll = exam;
+    // Kritik 12, F7: im Lernmodus nur 4–6 Kandidaten (richtige Schritte + die nächsten + eine Falle + Zufall), „Alle Schritte zeigen“ für die ganze Liste
+    const cands = () => {
+      const left = pool.filter(k => !st.used.has(k)); if (showAll) return left;
+      const ok = allowed(), want = new Set(ok.map(i => 's' + i));
+      s.steps.map((_, i) => i).filter(i => !st.done.has(i) && !ok.includes(i)).slice(0, 2).forEach(i => want.add('s' + i));
+      const tr = left.filter(k => k[0] === 't'); if (tr.length) want.add(tr[st.done.size % tr.length]);
+      for (const k of left) { if (want.size >= Math.max(5, ok.length + 3)) break; want.add(k); }
+      return left.filter(k => want.has(k));
+    };
+    const optHTML = () => cands().map(k => { const x = k[0] === 's' ? s.steps[+k.slice(1)] : s.traps[+k.slice(1)]; return `<button type="button" class="skopt" data-k="${k}">${esc(x.t)}</button>`; }).join('');
+    const bindOpts = () => $$('.skopt').forEach(b => { b.onclick = () => tap(b.dataset.k); });
     const draw = () => {
       app().innerHTML = `<div class="skrun">${head(s, sub())}<div class="qprog"><i style="width:${st.done.size / N * 100}%"></i></div>
         <section class="panel"><h2 class="tileh">Bisher</h2><ol class="skdone"><li class="empty">Noch kein Schritt.</li></ol></section>
         <h2 class="eyebrow" id="skq">Nächster Schritt?</h2>
-        <div class="skopts" role="group" aria-labelledby="skq">${pool.map(k => { const x = k[0] === 's' ? s.steps[+k.slice(1)] : s.traps[+k.slice(1)]; return `<button type="button" class="skopt" data-k="${k}">${esc(x.t)}</button>`; }).join('')}</div>
-        <div class="row"><a class="btn ghost sm" href="#/skills/${s.id}">Abbrechen</a></div></div>
+        <div class="skopts" role="group" aria-labelledby="skq">${optHTML()}</div>
+        <div class="row">${exam ? '' : '<button type="button" class="btn sm" id="skall" aria-pressed="false">Alle Schritte zeigen</button>'}<a class="btn ghost sm" href="#/skills/${s.id}">Abbrechen</a></div></div>
         <div class="fbtoast sktoast" id="skfb" role="status" aria-live="polite" hidden></div><div class="sr-only" id="sklive" role="status" aria-live="polite"></div>`;
-      $$('.skopt').forEach(b => { b.onclick = () => tap(b.dataset.k); });
+      bindOpts();
+      if ($('#skall')) $('#skall').onclick = () => { showAll = !showAll; $('#skall').textContent = showAll ? 'Nur Auswahl zeigen' : 'Alle Schritte zeigen'; $('#skall').setAttribute('aria-pressed', showAll); $('.skopts').innerHTML = optHTML(); bindOpts(); };
       $('#skfb').onclick = () => { $('#skfb').hidden = true; };
     };
     // nach jedem Tipp: nur Fortschritt, Liste, Optionen und Rückmeldung ändern – Optionen bleiben an ihrer Stelle
@@ -27835,7 +27852,7 @@ window.ET = window.ET || {};
       const opts = $('.skopts'), y0 = opts.getBoundingClientRect().top;
       const btns = $$('.skopt'), at = btns.findIndex(b => b.dataset.k === k);
       lastI = Math.max(0, at);
-      $$('.skopt').filter(b => st.used.has(b.dataset.k)).forEach(b => b.remove());
+      if (showAll) $$('.skopt').filter(b => st.used.has(b.dataset.k)).forEach(b => b.remove()); else { opts.innerHTML = optHTML(); bindOpts(); }
       const ol = $('.skdone'), em = ol.querySelector('.empty'); if (em) em.remove();
       newly.forEach(i => ol.insertAdjacentHTML('beforeend', stepLi(i)));
       $('.skrun .pagehead p').textContent = sub();
@@ -28457,7 +28474,7 @@ window.ET = window.ET || {};
         <div class="row tfall"><a class="btn primary" href="#/lernen/quiz/alle/10">Quiz · 10 Fragen gemischt</a><a class="btn" href="#/lernen/quiz/alle/30">Quiz · 30 Fragen</a><a class="btn" href="#/lernen/karten/alle">Karteikarten: alle Themenfelder</a></div>
       <div class="tfl">${L.felder.map(f => { const m = mastery(f.id); return `<details class="panel tf"><summary><span class="tfn">${f.n}</span><b>${esc(f.name)}</b>${meter(m)}</summary>
         <div class="row"><a class="btn sm" href="#/lernen/quiz/${f.id}/10">Quiz · 10 Fragen</a><a class="btn sm" href="#/lernen/quiz/${f.id}/20">Quiz · 20 Fragen</a><a class="btn sm" href="#/lernen/karten/${f.id}">Karteikarten</a><span class="note">${m.q} Fragen · ${m.c} Karten · ${f.subs.filter(([id]) => THEMEN[id]).length}/${f.subs.length} Lernseiten ausgearbeitet</span></div>
-        <ul class="subl">${f.subs.map(([id, name]) => { const s = mastery(id); return `<li><span class="sn">${esc(name)}<span class="why">${THEMEN[id] ? 'ausgearbeitet · ' : ''}${seen(id) ? 'gelesen ✓ · ' : ''}${s.q} Fragen · ${s.c} Karten</span></span>${meter(s)}<span class="sb"><a class="btn sm${THEMEN[id] ? '' : ' ghost'}" href="#/lernen/thema/${id}" aria-label="Lernseite: ${esc(name)}">Lernseite</a></span></li>`; }).join('')}</ul></details>`; }).join('')}</div>
+        <ul class="subl">${f.subs.map(([id, name]) => { const s = mastery(id); return `<li><a class="subrow" href="#/lernen/thema/${id}"><span class="sn">${esc(name)}<span class="why">${THEMEN[id] ? 'ausgearbeitet · ' : ''}${seen(id) ? 'gelesen ✓ · ' : ''}${s.q} Fragen · ${s.c} Karten</span></span>${meter(s)}<span class="chev" aria-hidden="true">›</span></a></li>`; }).join('')}</ul></details>`; }).join('')}</div>
       </div></div>`;
   });
 
@@ -29258,8 +29275,8 @@ window.ET = window.ET || {};
     };
     const show = () => {
       const q = qs[i];
-      app().innerHTML = `<div class="pagehead"><a class="btn ghost sm" href="#/pruefung" id="qleave">← Übersicht</a><h1>Schriftlicher Teil</h1><p>Frage ${i + 1} von ${qs.length} · <b id="clk">${mmss(left())}</b> verbleibend · ${qs.filter(x => x.sel.length).length} beantwortet</p></div>
-        <div class="qprog"><i style="width:${i / qs.length * 100}%"></i></div>
+      app().innerHTML = `<div class="pagehead"><a class="btn ghost sm" href="#/pruefung" id="qleave">← Übersicht</a><h1>Schriftlicher Teil</h1></div>
+        <div class="qsticky"><p class="qclk"><b id="clk">${mmss(left())}</b> verbleibend · Frage ${i + 1} von ${qs.length} · ${qs.filter(x => x.sel.length).length} beantwortet</p><div class="qprog"><i style="width:${i / qs.length * 100}%"></i></div></div>
         <section class="panel quiz"><p class="eyebrow">${esc(SUBS[q.sub].tf.n + ' · ' + SUBS[q.sub].name)}</p><h2 class="qq">${esc(q.q)}</h2><p class="note">Eine oder mehrere Antworten sind richtig.</p>
           <div class="mc">${q.o.map((o, j) => `<button type="button" class="mco ${q.sel.includes(j) ? 'on' : ''}" data-j="${j}" aria-pressed="${q.sel.includes(j)}"><span class="box"></span><span>${esc(o)}</span></button>`).join('')}</div>
           <div class="row"><button class="btn" id="prev" ${i ? '' : 'disabled'}>Zurück</button>${i + 1 < qs.length ? '<button class="btn primary" id="next">Weiter</button>' : '<button class="btn primary" id="done">Abgeben</button>'}</div></section>`;

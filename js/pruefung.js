@@ -86,8 +86,8 @@ window.ET = window.ET || {};
     };
     const show = () => {
       const q = qs[i];
-      app().innerHTML = `<div class="pagehead"><a class="btn ghost sm" href="#/pruefung" id="qleave">← Übersicht</a><h1>Schriftlicher Teil</h1><p>Frage ${i + 1} von ${qs.length} · <b id="clk">${mmss(left())}</b> verbleibend · ${qs.filter(x => x.sel.length).length} beantwortet</p></div>
-        <div class="qprog"><i style="width:${i / qs.length * 100}%"></i></div>
+      app().innerHTML = `<div class="pagehead"><a class="btn ghost sm" href="#/pruefung" id="qleave">← Übersicht</a><h1>Schriftlicher Teil</h1></div>
+        <div class="qsticky"><p class="qclk"><b id="clk">${mmss(left())}</b> verbleibend · Frage ${i + 1} von ${qs.length} · ${qs.filter(x => x.sel.length).length} beantwortet</p><div class="qprog"><i style="width:${i / qs.length * 100}%"></i></div></div>
         <section class="panel quiz"><p class="eyebrow">${esc(SUBS[q.sub].tf.n + ' · ' + SUBS[q.sub].name)}</p><h2 class="qq">${esc(q.q)}</h2><p class="note">Eine oder mehrere Antworten sind richtig.</p>
           <div class="mc">${q.o.map((o, j) => `<button type="button" class="mco ${q.sel.includes(j) ? 'on' : ''}" data-j="${j}" aria-pressed="${q.sel.includes(j)}"><span class="box"></span><span>${esc(o)}</span></button>`).join('')}</div>
           <div class="row"><button class="btn" id="prev" ${i ? '' : 'disabled'}>Zurück</button>${i + 1 < qs.length ? '<button class="btn primary" id="next">Weiter</button>' : '<button class="btn primary" id="done">Abgeben</button>'}</div></section>`;

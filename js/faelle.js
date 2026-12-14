@@ -26,12 +26,13 @@ window.ET = window.ET || {};
   const OPEN_KEY = 'et-faelle-open';
   const openSet = () => { try { return new Set(JSON.parse(localStorage.getItem(OPEN_KEY) || '[]')); } catch (e) { return new Set(); } };
   const saveOpen = (s) => { try { localStorage.setItem(OPEN_KEY, JSON.stringify([...s])); } catch (e) { /* privater Modus */ } };
-  const caseCard = (c) => { const b = P.best[c.id]; return `
+  let RUN_ID = null;   // Kritik 12, F5: laufender (gespeicherter) Fall – Karte zeigt „läuft · Fortsetzen“
+  const caseCard = (c) => { const b = P.best[c.id], live = c.id === RUN_ID; return `
       <a class="case" href="#/fall/${c.id}">
         <div class="case-top"><span class="tag">${esc(c.cat)}</span>${ET.fqHas && ET.fqHas(c.id) ? `<span class="fqtag" title="Fachwissen-Quiz nach dem Fall">Quiz${ET.fqBest(c.id) != null ? ' ' + ET.fqBest(c.id) + ' %' : ''}</span>` : ''}${lvlDots(c.level)}</div>
         <h3>${esc(c.title)}</h3>
         <p>${esc(c.alarm.replace(/^[^:]+:\s*/, ''))}</p>
-        <div class="case-bot">${b != null ? `<span class="best ${b >= 85 ? 'good' : b >= 65 ? 'warn' : 'bad'}">Bestwert ${b} %</span>` : '<span class="best none">Noch nicht gespielt</span>'}<span class="go">Starten</span></div>
+        <div class="case-bot">${live ? '<span class="best run">Läuft gerade</span>' : b != null ? `<span class="best ${b >= 85 ? 'good' : b >= 65 ? 'warn' : 'bad'}">Bestwert ${b} %</span>` : '<span class="best none">Noch nicht gespielt</span>'}<span class="go">${live ? 'Fortsetzen' : 'Starten'}</span></div>
       </a>`; };
 
   route(/^\/faelle$/, () => {
@@ -40,8 +41,10 @@ window.ET = window.ET || {};
       .filter(f => f.list.length);
     const open = openSet();
     const played = CASES.filter(c => P.best[c.id] != null).length;
+    const sv = ET.savedCase && ET.savedCase(), svr = savedRun(); RUN_ID = svr && !svr.run.blind ? svr.c.id : null;
     app().innerHTML = `<div class="pagehead"><h1>Fälle</h1><p>Mit Live-Monitor: Jede Maßnahme kostet Zeit, der Patient reagiert. Ordner nach Fachgebiet, leicht → schwer.</p></div>
-    <div class="row"><a class="btn primary" href="#/fall/zufall" id="dice" title="Zufälliger Fall ohne Titel und Diagnose – wie eine echte Alarmierung">Zufallsfall</a></div>
+    ${sv ? `<div class="row"><a class="btn primary big" href="${sv.href}" id="resumeF">Fall fortsetzen: ${esc(sv.title)} · Minute ${sv.t}</a></div>` : ''}
+    <div class="row"><a class="btn${sv ? '' : ' primary'}" href="#/fall/zufall" id="dice" title="Zufälliger Fall ohne Titel und Diagnose – wie eine echte Alarmierung">Zufallsfall</a></div>
     <div class="row"><input class="search" id="fq" type="search" placeholder="Fall suchen, z.B. Sepsis" aria-label="Fälle durchsuchen"></div>
     <p class="note">${CASES.length} Fälle${(window.ET_SZENARIEN || []).length ? ` und ${window.ET_SZENARIEN.length} Szenarien` : ''} in ${groups.length + ((window.ET_SZENARIEN || []).length ? 1 : 0)} Ordnern · ${played} gespielt${lastDebrief() ? ' · ' + lastDebLink() : ''}</p>
     <div class="row frow"><button type="button" class="btn sm" id="fopen">Alle Ordner öffnen</button></div>
@@ -1063,7 +1066,7 @@ window.ET = window.ET || {};
       fb.querySelector('.fbx').onclick = (e) => { e.stopPropagation(); fb.hidden = true; };
       const fiv = fb.querySelector('#fbiv'); if (fiv) fiv.onclick = (e) => { e.stopPropagation(); fb.hidden = true; ivThen(ivNext); };
       fb.onclick = () => { fb.hidden = true; const dr = $('#logdrop'); if (dr && dr.hidden && matchMedia('(max-width:899px)').matches) $('#logbar').click(); };   // Impeccable Kritik 7, F1
-      clearTimeout(fb._t); fb._t = setTimeout(() => { fb.hidden = true; }, neu.some(l => l.kind === 'err' || l.kind === 'warn') ? 15000 : 4000);   // Korrekturen bleiben 15 s (oder bis zur nächsten Maßnahme / Antippen)
+      clearTimeout(fb._t); fb._t = setTimeout(() => { fb.hidden = true; }, neu.some(l => l.kind === 'err' || l.kind === 'warn') ? 10000 : 4000);   // Korrekturen bleiben 10 s (Kritik 12, F36; vorher 15 s) (oder bis zur nächsten Maßnahme / Antippen)
     }
     // EKG-Ausdrucke: jeder Ausdruck einzeln, neuester oben offen, ältere zugeklappt (neu gezeichnet nur, wenn sich die Anzahl ändert)
     const tw = $('#twelve');
