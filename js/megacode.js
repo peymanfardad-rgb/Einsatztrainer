@@ -260,7 +260,7 @@ window.ET = window.ET || {};
       <section class="panel"><h2 class="sh">Ergebnis</h2><div class="score">${pts}<small> / ${max} Punkte</small></div>
         <div class="meter"><i class="${pct >= 85 ? 'good' : pct >= 65 ? 'warn' : 'bad'}" style="width:${pct}%"></i></div>
         <div class="verdict">${pct} %${nb ? ' <span class="tag good">Neuer Bestwert</span>' : ''}</div>
-        <p class="note">${r.roscT != null ? `ROSC nach ${mmss(r.roscT)}` : 'Kein ROSC'} · ${r.shocks} Schocks · ${r.adre.length}× Adrenalin · ${r.cyc} Zyklen${errN ? ` · ${errN} Fehler (je −2)` : ''}</p>
+        <p class="note">Ausgangsrhythmus: ${({ vf: 'Kammerflimmern (schockbar)', asys: 'Asystolie (nicht schockbar)', pea: 'PEA (nicht schockbar)' })[s.rh] || s.rh} · ${r.roscT != null ? `ROSC nach ${mmss(r.roscT)}` : 'Kein ROSC'} · ${r.shocks} Schocks · ${r.adre.length}× Adrenalin · ${r.cyc} Zyklen${errN ? ` · ${errN} Fehler (je −2)` : ''}</p>
         <div class="row"><a class="btn primary" href="#/reanimation/megacode/${s.id}" id="cagain">Nochmal</a><a class="btn" href="#/reanimation/megacode">Andere Szenarien</a></div></section>
       ${algo ? `<details class="panel"><summary><b>${esc(algo.name)}</b> (BPR S. ${esc(algo.s)})</summary>${algoFacts(algo)}</details>` : ''}
     </div><div class="stack">
@@ -273,7 +273,7 @@ window.ET = window.ET || {};
   }
   route(/^\/reanimation\/megacode$/, () => {
     app().innerHTML = `<div class="pagehead"><a class="btn ghost sm" href="#/training">← Training</a><h1>Megacode</h1><p>Reanimation üben nach BPR ALS / PLS: Zyklen à 2 Minuten, Rhythmusanalyse, Defibrillation, Medikamente nach SAA, reversible Ursachen und Post-ROSC-Therapie.</p></div>
-    <div class="cards">${CPR_SCEN.map(s => { const b = P.cpr[s.id]; return `<a class="case" href="#/reanimation/megacode/${s.id}"><div class="case-top"><span class="tag">${s.mode === 'pls' ? 'PLS Kind' : 'ALS'} · ${s.rh === 'vf' ? 'schockbar' : 'nicht schockbar'}</span>${lvlDots(s.lvl)}</div><h2 class="sh">${esc(s.title)}</h2><p>${esc(s.alarm.replace(/^[^:]+:\s*/, ''))}</p><div class="case-bot">${b != null ? `<span class="best ${b >= 85 ? 'good' : b >= 65 ? 'warn' : 'bad'}">Bestwert ${b} %</span>` : '<span class="best none">Noch nicht gespielt</span>'}<span class="go">Starten →</span></div></a>`; }).join('')}</div>`;
+    <div class="cards">${CPR_SCEN.map(s => { const b = P.cpr[s.id]; return `<a class="case" href="#/reanimation/megacode/${s.id}"><div class="case-top"><span class="tag">${s.mode === 'pls' ? 'PLS Kind' : 'ALS'}</span>${lvlDots(s.lvl)}</div><h2 class="sh">${esc(s.title)}</h2><p>${esc(s.alarm.replace(/^[^:]+:\s*/, ''))}</p><div class="case-bot">${b != null ? `<span class="best ${b >= 85 ? 'good' : b >= 65 ? 'warn' : 'bad'}">Bestwert ${b} %</span>` : '<span class="best none">Noch nicht gespielt</span>'}<span class="go">Starten →</span></div></a>`; }).join('')}</div>`;
   });
   route(/^\/reanimation\/megacode\/([\w-]+)$/, (id) => {
     const s = CPR_SCEN.find(x => x.id === id); if (!s) { location.hash = '#/reanimation/megacode'; return; }

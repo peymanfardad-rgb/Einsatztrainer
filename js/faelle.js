@@ -226,7 +226,7 @@ window.ET = window.ET || {};
     const a = ACT[id], c = CASE, r = RUN;
     const al = aliasOf(a);
     if (onceDone(a)) { logIt('info', actLabel(a), isDone(id) ? 'Ist bereits erledigt.' : `Ist bereits erledigt (${ACT[al.find(isDone)].l}).`); return updatePlay(); }
-    if (a.iv && !isDone('iv') && !isDone('io')) { logIt('warn', actLabel(a), 'Nicht möglich: Es liegt noch kein Zugang.', { iv: 1 }); return updatePlay(); }
+    if (a.iv && !isDone('iv') && !isDone('io')) { ivNext = id; logIt('warn', actLabel(a), 'Nicht möglich: Es liegt noch kein Zugang.', { iv: 1 }); return updatePlay(); }
     for (let i = 0; i < (a.min || 0); i++) tick();
     let res = c.res && c.res[id];
     // anderer Weg: Wirkung / Fehler / Hinweise aus dem Fall übernehmen, Text des eigenen Wegs
@@ -280,6 +280,7 @@ window.ET = window.ET || {};
     if (id === 'ekg12') { const rh = monitorRhythm(); const ok12 = EKG.canTwelve(rh); r.ekgs.push({ t: r.t, rh, hf: Math.round(r.v.hf), k: ok12 ? '12' : 'strip', ...(ok12 ? {} : { ar: 1 }) }); extra.ekg = 1; }
     const lab = dv ? `${doseMap(id).lk}, ${dv.given}` : a.l;
     (r.acts = r.acts || []).push({ id, m: r.t, lab, li: r.log.length }); // für die SINNHAFT-Übergabe (js/uebergabe.js); li = Protokolleintrag
+    if (dv) extra.dose = 1;   // Kritik 11, F26: Dosiszeilen in der Rückmeldung nie gekürzt
     logIt(res.err ? 'err' : res.warn ? 'warn' : 'info', lab, fill(res.t), extra);
     if (res.err) { r.errs.push({ t: a.l, w: res.err, sev: 'err' }); logIt('err', 'Fehler', res.err); }
     else if (res.warn && !r.warned[id]) { r.warned[id] = 1; r.errs.push({ t: a.l, w: res.warn, sev: 'warn' }); logIt('warn', 'Hinweis', res.warn); }
@@ -287,7 +288,7 @@ window.ET = window.ET || {};
       // Fehler, die der Fall selbst schon bewertet (res.err), nicht doppelt abziehen
       dv.msgs.forEach(([kind, txt]) => {
         const k = kind === 'err' && res.err ? 'warn' : kind;
-        logIt(k, 'Dosis', txt);
+        logIt(k, 'Dosis', txt, { dose: 1 });
         if (k !== 'info') r.errs.push({ t: `${dv.name} (Dosis)`, w: txt, sev: k });
       });
       r.doses.push({ m: r.t, name: dv.name, how: dv.scheme, given: dv.given, should: dv.should, j: dv.j, stop: dv.stop });
@@ -716,7 +717,7 @@ window.ET = window.ET || {};
     app().innerHTML = `
     <div class="playbar">
       <a class="btn ghost sm" href="#/faelle" aria-label="Zurück zu den Fällen">←</a>
-      <div class="pt">${RUN.blind ? '<b>Zufallsfall</b><span>Titel und Diagnose verborgen</span>' : `<h1 class="hb">${esc(c.title)}</h1><span>${esc(folderName(c))} · ${LVL[c.level]}</span>`}</div>
+      <div class="pt">${RUN.blind ? '<b>Zufallsfall</b><span>Titel und Diagnose verborgen</span>' : `<h1 class="hb">${esc(c.title)}</h1><span>${LVL[c.level]}</span>`}</div>
       <div class="clock" id="clock" title="Einsatzzeit">00′</div>
       <button class="btn sm" id="finish" aria-keyshortcuts="U">Übergabe</button>
       <div class="minivit" id="minivit" aria-hidden="true" hidden></div>
@@ -793,10 +794,9 @@ window.ET = window.ET || {};
       showCapno: !!RUN.seen.etco2, etco2: RUN.v.etco2, af: RUN.v.af, capForm: CASE.kapnoForm }));
     MON.setBeep(SET.beep);
     // Vitalwerte-Leiste in der Kopfleiste, sobald die Monitor-Kacheln aus dem Bild sind (Impeccable Kritik 4, F3)
-    let vitIO = null;
+    let vitIO = null; monIn = true;
     if ('IntersectionObserver' in window) {
-      vitIO = new IntersectionObserver(([e]) => { const mv = $('#minivit'); if (mv) mv.hidden = e.isIntersecting || needFL() || RUN.finished;
-        const j = $('#jump'); if (j) { j.dataset.to = e.isIntersecting ? '' : 'mon'; j.textContent = e.isIntersecting ? 'Maßnahmen' : 'Monitor'; } }, { rootMargin: '-150px 0px 0px 0px' });
+      vitIO = new IntersectionObserver(([e]) => { monIn = e.isIntersecting; syncMini(); }, { rootMargin: '-150px 0px 0px 0px' });
       vitIO.observe($('#nums'));
     }
     ET.setCleanup(() => { MON && MON.stop(); MON = null; vitIO && vitIO.disconnect(); });
@@ -848,7 +848,15 @@ window.ET = window.ET || {};
     opts.forEach(o => o.pairs.sort((x, y) => (inCase(y.a.id) - inCase(x.a.id)) || ((y.s === 'analgo' && (isDone('esketamin') || isDone('esketamin_nasal'))) - (x.s === 'analgo' && (isDone('esketamin') || isDone('esketamin_nasal'))))));
     return opts;
   }
-  function pickForm(dr) {
+  // Kritik 11, F5: nach „Erst Zugang legen“ dasselbe Medikament wieder öffnen (Weg / Dosis), statt es neu suchen zu lassen.
+  // Nur wenn noch etwas zu wählen ist (mehrere Wege oder Dosis abfragen) – sonst würde das Medikament ungefragt gegeben.
+  let ivNext = null;
+  function ivThen(id) {
+    ivNext = null; pressAct('iv');
+    const a = id && ACT[id]; if (!a || a.g !== 'med' || !(isDone('iv') || isDone('io')) || RUN.finished) return;
+    const dr = drugOfAct(id); if (formOptions(dr).length > 1 || (doseAsk() && doseMap(id))) pickForm(dr, id);
+  }
+  function pickForm(dr, pre) {
     const d = $('#formdlg'), own = RUN.own || {}, opts = formOptions(dr);
     // nur ein Weg → kein Auswahlfenster, direkt weiter
     if (opts.length === 1) { d.innerHTML = ''; const o = opts[0], p0 = o.pairs[0]; return pressAct(p0.a.id, p0.s, o.pairs.length > 1 ? o.pairs.map(p => ({ id: p.a.id, s: p.s, use: p.use })) : null); }
@@ -857,7 +865,7 @@ window.ET = window.ET || {};
       return { blocked, given, txt: `${a.min ? a.min + ' min' : 'sofort'}${a.iv ? ' · braucht Zugang' + (blocked ? ' – noch keiner gelegt' : '') : ''}${given ? ' · schon gegeben' : ''}` }; });
     // Kritik 10, F7: liegt für den gewählten Weg kein Zugang, ist „Erst Zugang legen“ der Hauptknopf. Bewusst kein Sprung auf einen anderen Weg
     // (bei Hypoglykämie mit Bewusstseinsstörung wäre das „oral“ – ein Fehler, den die App nicht vorschlagen darf)
-    const first = 0;
+    const first = Math.max(0, opts.findIndex(o => o.pairs.some(p => p.a.id === pre)));   // Kritik 11, F5: nach dem Zugang derselbe Weg
     d.innerHTML = `<form method="dialog" class="ho dose rpick">
       <header class="dhead"><div><h2>${esc(drugName(dr))}</h2><p class="rsub">Applikationsweg wählen</p></div><button class="dx" id="fcancel" aria-label="Abbrechen">×</button></header>
       <div class="chips llinks rchips" role="radiogroup" aria-label="Applikationsweg">${opts.map((o, i) => `<label class="chip rchip ${i === first ? 'on' : ''} ${info[i].blocked ? 'blk' : ''}"><input type="radio" name="form" value="${i}" data-a="${o.pairs.map(p => p.a.id).join(' ')}" ${i === first ? 'checked' : ''}><span>${esc(o.label)}</span>${info[i].given ? '<i aria-label="schon gegeben">✓</i>' : ''}</label>`).join('')}</div>
@@ -866,11 +874,11 @@ window.ET = window.ET || {};
       <button class="btn primary rgo" id="fok">Weiter</button>
     </form>`;
     const sel = () => { const i = +((d.querySelector('input[name=form]:checked') || {}).value || 0); $$('.rchip', d).forEach((l, k) => l.classList.toggle('on', k === i)); $('#rinfo').textContent = info[i].txt; $('#rinfo').classList.toggle('warn', info[i].blocked);
-      $('#fiv').hidden = !info[i].blocked; $('#fok').classList.toggle('primary', !info[i].blocked); };
+      $('#fiv').hidden = !info[i].blocked; $('#fok').hidden = info[i].blocked; };   // Kritik 11, F6: ohne Zugang kein „Weiter“ – nur „Erst Zugang legen“
     $$('input[name=form]', d).forEach(x => x.onchange = sel); sel();
     $('#fcancel').onclick = (e) => { e.preventDefault(); d.close(); };
-    $('#fiv').onclick = (e) => { e.preventDefault(); d.close(); pressAct('iv'); };
-    d.querySelector('form').onkeydown = (e) => { if (e.key === 'Enter' && e.target.tagName !== 'BUTTON') { e.preventDefault(); $('#fok').click(); } };
+    $('#fiv').onclick = (e) => { e.preventDefault(); const i = +((d.querySelector('input[name=form]:checked') || {}).value || 0); d.close(); ivThen(opts[i].pairs[0].a.id); };
+    d.querySelector('form').onkeydown = (e) => { if (e.key === 'Enter' && e.target.tagName !== 'BUTTON') { e.preventDefault(); ($('#fok').hidden ? $('#fiv') : $('#fok')).click(); } };
     $('#fok').onclick = (e) => {
       e.preventDefault(); const v = (d.querySelector('input[name=form]:checked') || {}).value; d.close(); if (v == null) return;
       const o = opts[+v], p0 = o.pairs[0];
@@ -948,6 +956,13 @@ window.ET = window.ET || {};
     }).join('');
     $$('#acts .act').forEach(b => b.onclick = () => pressAct(b.dataset.a));
   }
+  // Vitalwerte-Leiste + Sprungknopf: auch nach dem Ersteindruck / beim ersten Messwert neu, nicht nur bei einem Scroll (Kritik 11, F10)
+  let monIn = true;
+  function syncMini() {
+    const pl = $('.play'), off = !pl || pl.classList.contains('nomon') || needFL() || RUN.finished, vis = monIn || off;
+    const mv = $('#minivit'); if (mv) mv.hidden = vis;
+    const j = $('#jump'); if (j) { j.dataset.to = vis ? '' : 'mon'; j.textContent = vis ? 'Maßnahmen' : 'Monitor'; }
+  }
   function tile(cls, label, value, unit, alarm, sub) {
     return `<div class="num ${cls} ${alarm ? 'alarm' : ''}"><span class="nl">${label}</span><span class="nv">${value}</span><span class="nu">${unit}${sub ? ' · ' + sub : ''}</span></div>`;
   }
@@ -993,12 +1008,12 @@ window.ET = window.ET || {};
     if (fb && neu.length && !quiet) {
       // Kritik 8, F1: Korrekturen (Fehler / Hinweise) immer ganz zeigen – höchstens 2 Einträge, Fehler und Hinweise zuerst, der Rest steht im Protokoll
       const rank = { err: 0, warn: 1, event: 2 }, keep = neu.map((l, i) => [l, i]).sort((a, b) => (rank[a[0].kind] ?? 3) - (rank[b[0].kind] ?? 3) || b[1] - a[1]).slice(0, 2).sort((a, b) => a[1] - b[1]).map(x => x[0]), more = neu.length - keep.length;
-      fb.innerHTML = keep.map(l => `<p class="${l.kind}">${l.b ? `<b>${esc(l.b)}.</b> ` : ''}${esc(l.x)}</p>`).join('') + (more ? `<p class="fbmore">+${more} im Protokoll</p>` : '')
+      fb.innerHTML = keep.map(l => `<p class="${l.kind}${l.dose ? ' dose' : ''}">${l.b ? `<b>${esc(l.b)}.</b> ` : ''}${esc(l.x)}</p>`).join('') + (more ? `<p class="fbmore">+${more} im Protokoll</p>` : '')
         + (keep.some(l => l.iv) && !isDone('iv') && !isDone('io') ? '<button type="button" class="btn sm fbgo" id="fbiv">Venösen Zugang legen</button>' : '')   // Kritik 10, F8: nächster Schritt direkt im Hinweis
         + '<button type="button" class="fbx" aria-label="Schließen">×</button>';
       fb.hidden = false; fb.classList.remove('show'); void fb.offsetWidth; fb.classList.add('show');
       fb.querySelector('.fbx').onclick = (e) => { e.stopPropagation(); fb.hidden = true; };
-      const fiv = fb.querySelector('#fbiv'); if (fiv) fiv.onclick = (e) => { e.stopPropagation(); fb.hidden = true; pressAct('iv'); };
+      const fiv = fb.querySelector('#fbiv'); if (fiv) fiv.onclick = (e) => { e.stopPropagation(); fb.hidden = true; ivThen(ivNext); };
       fb.onclick = () => { fb.hidden = true; const dr = $('#logdrop'); if (dr && dr.hidden && matchMedia('(max-width:899px)').matches) $('#logbar').click(); };   // Impeccable Kritik 7, F1
       clearTimeout(fb._t); fb._t = setTimeout(() => { fb.hidden = true; }, neu.some(l => l.kind === 'err' || l.kind === 'warn') ? 15000 : 4000);   // Korrekturen bleiben 15 s (oder bis zur nächsten Maßnahme / Antippen)
     }
@@ -1017,6 +1032,9 @@ window.ET = window.ET || {};
     // Kritik 10, F6: ohne angeschlossene Kurve kein leerer schwarzer Kurvenbereich – nur die Werte-Kacheln (wie ein Monitor vor dem Anlegen)
     const curve = !!(r.seen.ekg || r.seen.spo2 || r.seen.etco2), mon = $('.monitor');
     if (mon) { mon.classList.toggle('nocurve', !curve); $('#beep').hidden = !curve; $('.mon-tools').hidden = !curve && !r.meas.rr; }
+    // Kritik 11, F10: solange weder Sensor noch Messwert da ist, nur die Zeile „Monitor: noch nichts angeschlossen“ statt leerer „--“-Kacheln
+    const pl = $('.play'); if (pl) pl.classList.toggle('nomon', !curve && !Object.keys(m).some(k => m[k]));
+    syncMini();
     drawActs();
     const nDone = Object.keys(r.done).filter(k => k !== 'ersteindruck').length; if ($('#acthint')) $('#acthint').hidden = nDone > 0; ['#finish', '#finish2'].forEach(id => { const fbtn = $(id); if (fbtn) fbtn.classList.toggle('primary', nDone >= 3); });   // Übergabe wird nach 3 Maßnahmen zum Hauptknopf (Impeccable Kritik 6, F18)
     ['#undo', '#undo2'].forEach(id => { const ub = $(id); if (ub) { ub.disabled = !UNDO.length; ub.title = UNDO.length ? 'Rückgängig: ' + UNDO[UNDO.length - 1].label : 'Noch nichts rückgängig zu machen'; } });
@@ -1027,22 +1045,26 @@ window.ET = window.ET || {};
   // Verdachtsdiagnosen gemischt anzeigen (in den Daten steht die richtige immer an erster Stelle); Reihenfolge bleibt je Durchgang gleich
   const dxOrder = () => RUN.dxOrder || (RUN.dxOrder = ET.shuffle(CASE.dx.opts.map((_, i) => i)));
   // Transportziele nach Fachgebiet gruppiert, „Voranmeldung“ als kleines Etikett statt am Ende jeder Zeile (Impeccable Kritik 7, F5); Werte und Bewertung unverändert
-  const TG_GROUPS = [['Herz & Gefäße', ['pci', 'aorta', 'gefaess', 'ecls']], ['Neurologie', ['stroke', 'neurochir']], ['Trauma & Verbrennung', ['trauma', 'verbrennung']], ['Frau & Kind', ['geburt', 'gyn', 'kinder']], ['Allgemein', ['na', 'hbo', 'none']]];
-  const tgGroups = () => { const seen = new Set(), grp = TG_GROUPS.map(([n, ks]) => [n, ks.filter(k => TARGETS[k])]); grp.forEach(([, ks]) => ks.forEach(k => seen.add(k)));
+  // Kritik 11, F11: „Nächste Klinik mit Notaufnahme“ und „Keine Mitnahme“ stehen immer offen über den Fachgebieten (sie passen zu jedem Fall und verraten nichts)
+  const TG_TOP = ['na', 'none'];
+  const TG_GROUPS = [['Herz & Gefäße', ['pci', 'aorta', 'gefaess', 'ecls']], ['Neurologie', ['stroke', 'neurochir']], ['Trauma & Verbrennung', ['trauma', 'verbrennung']], ['Frau & Kind', ['geburt', 'gyn', 'kinder']], ['Weitere', ['hbo']]];
+  const tgOpt = (k) => { const l = TARGETS[k], vor = /, Voranmeldung$/.test(l);
+    return `<label class="opt"><input type="radio" name="tg" value="${k}" ${RUN.tg === k ? 'checked' : ''}><span>${esc(l.replace(/, Voranmeldung$/, ''))}${vor ? ' <span class="tag tgv">Voranmeldung</span>' : ''}</span></label>`; };
+  const tgGroups = () => { const seen = new Set(TG_TOP), grp = TG_GROUPS.map(([n, ks]) => [n, ks.filter(k => TARGETS[k])]); grp.forEach(([, ks]) => ks.forEach(k => seen.add(k)));
     const rest = Object.keys(TARGETS).filter(k => !seen.has(k)); if (rest.length) grp[grp.length - 1][1].push(...rest);
     // Kritik 10, F16: Gruppen zum Aufklappen – offen ist nur die Gruppe mit dem gewählten Ziel
-    return grp.filter(([, ks]) => ks.length).map(([n, ks]) => `<details class="tggrp" ${ks.includes(RUN.tg) ? 'open' : ''}><summary class="tgh">${esc(n)} <span>${ks.length}</span></summary>${ks.map(k => { const l = TARGETS[k], vor = /, Voranmeldung$/.test(l);
-      return `<label class="opt"><input type="radio" name="tg" value="${k}" ${RUN.tg === k ? 'checked' : ''}><span>${esc(l.replace(/, Voranmeldung$/, ''))}${vor ? ' <span class="tag tgv">Voranmeldung</span>' : ''}</span></label>`; }).join('')}</details>`).join(''); };
+    return `<div class="tgtop">${TG_TOP.filter(k => TARGETS[k]).map(tgOpt).join('')}</div><p class="tgsub">Spezialklinik nach Fachgebiet:</p>`
+      + grp.filter(([, ks]) => ks.length).map(([n, ks]) => `<details class="tggrp" ${ks.includes(RUN.tg) ? 'open' : ''}><summary class="tgh">${esc(n)} <span>${ks.length}</span></summary>${ks.map(tgOpt).join('')}</details>`).join(''); };
   function openHandover() {
     const c = CASE, d = $('#handover');
     d.innerHTML = `<form method="dialog" class="ho">
-      <header class="hohead"><h2>Übergabe & Transport</h2><button class="dx" value="cancel" aria-label="Schließen und weiter versorgen">×</button></header>
+      <header class="hohead"><h2 tabindex="-1">Übergabe & Transport</h2><button class="dx" value="cancel" aria-label="Schließen und weiter versorgen">×</button></header>
       <fieldset><legend>Verdachtsdiagnose</legend>${dxOrder().map(i => `<label class="opt"><input type="radio" name="dx" value="${i}" ${RUN.dx === i ? 'checked' : ''}><span>${esc(c.dx.opts[i])}</span></label>`).join('')}</fieldset>
       <fieldset class="tgset"><legend>Transportziel</legend>${tgGroups()}</fieldset>
       <p class="hoab"><button type="button" class="btn ghost sm" id="hoAbort">Abbrechen ohne Wertung</button></p>
       <div class="hofoot"><p class="hoerr" id="hoErr" role="alert" hidden></p><div class="row end"><button class="btn ghost" value="cancel">Weiter versorgen</button><button class="btn primary" value="ok" id="hoOk">Fall beenden & auswerten</button></div></div>
     </form>`;
-    d.showModal();
+    d.showModal(); ET.softFocus(null, d.querySelector('h2'));   // Kritik 11, F22
     // Verdachtsdiagnose / Transportziel fehlen: einmal nachfragen, dann „Trotzdem beenden“ (Impeccable Kritik 4, F6)
     let force = false;
     const fm = d.querySelector('form'), lack = () => [fm.dx.value === '' && 'Verdachtsdiagnose', !fm.tg.value && 'Transportziel'].filter(Boolean);
@@ -1212,7 +1234,7 @@ window.ET = window.ET || {};
     const checkLi = (i) => { const cl = i.pts === i.max ? 'ok' : i.pts > 0 ? 'part' : 'no'; return `<li class="${cl}"><span class="ic">${cl === 'ok' ? '✓' : cl === 'part' ? '◐' : '✗'}</span><span>${esc(i.label)}${i.why ? `<span class="why">${esc(i.why)}</span>` : ''}</span><span class="pts">${i.pts}/${i.max}</span></li>`; };
     // Kritik 10, F1: aus „Letzte Fälle“ geöffnet → zurück ins Profil, mit Datum
     const when = at ? new Date(at).toLocaleString('de-DE', { dateStyle: 'short', timeStyle: 'short' }) : '';
-    app().innerHTML = `<div class="pagehead">${past ? '<a class="btn ghost sm" href="#/profil">← Profil</a>' : '<a class="btn ghost sm" href="#/faelle">← Fälle</a>'}<h1>Auswertung: ${esc(c.title)}</h1>${r.blind ? `<p><span class="tag">Zufallsfall</span> Aufgelöst: ${esc(folderName(c))} · ${LVL[c.level]}</p>` : ''}${past && when ? `<p>Gespielt am ${esc(when)}</p>` : ''}</div>
+    app().innerHTML = `<div class="pagehead">${past ? '<a class="btn ghost sm" href="#/profil">← Profil</a>' : '<a class="btn ghost sm" href="#/faelle">← Fälle</a>'}<h1>Auswertung: ${esc(c.title)}</h1><p>${r.blind ? '<span class="tag">Zufallsfall</span> Aufgelöst: ' : ''}${esc(folderName(c))} · ${LVL[c.level]}</p>${past && when ? `<p>Gespielt am ${esc(when)}</p>` : ''}</div>
     <div class="result">
       <div class="stack">
         <section class="panel"><h3>Ergebnis</h3><div class="score" data-pct="${pct}">${pts}<small> / ${max} Punkte · ${pct} %</small></div>

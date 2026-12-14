@@ -233,6 +233,10 @@ window.ET = window.ET || {};
     if (h !== app && !h.hasAttribute('tabindex')) h.setAttribute('tabindex', '-1');
     h.focus({ preventScroll: true });
   };
+  // Kritik 11, F22: Fokus nach einer Antwort / in einem Fenster – mit Maus oder Tastatur auf den Knopf, auf Touch auf die Überschrift
+  // (kein Fokusring auf dem Knopf unter dem Daumen; Screenreader hören trotzdem, wo sie sind)
+  const softFocus = (btn, head) => { const fine = !!(window.matchMedia && matchMedia('(pointer: fine)').matches), el = fine ? btn : head || btn; if (!el) return;
+    if (el === head && !el.hasAttribute('tabindex')) el.setAttribute('tabindex', '-1'); el.focus(); };
   // Scrollposition je Seite (nur in dieser Sitzung): zurück zu einer Suche mit gemerktem Begriff → dieselbe Stelle der Trefferliste
   const SCROLL = {}; let shownPath = (location.hash || '#/').slice(1) || '/';
   window.addEventListener('hashchange', () => {
@@ -310,5 +314,5 @@ window.ET = window.ET || {};
     };
     document.addEventListener('keydown', h); setCleanup(() => document.removeEventListener('keydown', h));
   };
-  Object.assign(ET, { $, $$, esc, rt, pad2, rnd, pick, shuffle, app, EKG, CASES, ACTIONS, GROUPS, TARGETS, DRUGS, ACT, LVL, store, P, save, SET, applyTheme, route, render, keepSearch, navState, TABS, tabOf, hubRows, hubGroup, ico, listHTML, tableHTML, hashId, bindZoom, setCleanup, runCleanup, META, backupData, exportProgress, shareProgress, canShareFile, daysSinceBackup, needsBackup });
+  Object.assign(ET, { $, $$, esc, rt, pad2, rnd, pick, shuffle, app, EKG, CASES, ACTIONS, GROUPS, TARGETS, DRUGS, ACT, LVL, store, P, save, SET, applyTheme, route, render, keepSearch, navState, TABS, tabOf, hubRows, hubGroup, ico, softFocus, listHTML, tableHTML, hashId, bindZoom, setCleanup, runCleanup, META, backupData, exportProgress, shareProgress, canShareFile, daysSinceBackup, needsBackup });
 })(window.ET);

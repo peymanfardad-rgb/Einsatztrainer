@@ -243,8 +243,11 @@ window.ET = window.ET || {};
       // Sprung (Kombination, Link): Ordner mit passender Anwendung öffnen, sonst „Alle Medikamente“
       const okS = fsch && (X.D[focus] || []).some(s => s.id === fsch);
       // zuerst Indikation mit genau dieser Anwendung, dann eine Indikation ohne festgelegte Anwendung, sonst „Alle“
-      const f = FOLDERS.find(f => f.id !== 'alle' && f.entries.some(e => e.d.id === focus && okS && e.s === fsch))
-        || FOLDERS.find(f => f.id !== 'alle' && f.entries.some(e => e.d.id === focus && !e.s))
+      // Kritik 11, F2: unter mehreren Indikationen die, die in der SAA-Indikation des Medikaments steht (Glucose → Hypoglykämie, nicht Schlaganfall)
+      const indTxt = fold(flat(DRUGS.find(d => d.id === focus).ind)), prim = (f) => indTxt.includes(fold(f.name).split(/[\s(/–-]+/)[0]) ? 0 : 1;
+      const best = (l) => l.slice().sort((x, y) => prim(x) - prim(y))[0];
+      const f = best(FOLDERS.filter(f => f.id !== 'alle' && f.entries.some(e => e.d.id === focus && okS && e.s === fsch)))
+        || best(FOLDERS.filter(f => f.id !== 'alle' && f.entries.some(e => e.d.id === focus && !e.s)))
         || FOLDERS.find(f => f.id === 'alle');
       if (okS) S.pick[f.id + ':' + focus] = fsch;
       focusKey = f.id + ':' + focus;

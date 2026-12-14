@@ -116,7 +116,7 @@ window.ET = window.ET || {};
     const R = EKG.RHYTHMS;
     const expl = Q.mode === 'stemi' ? `<p>${esc(EKG.INFARCT[c.key].name)}. ${esc(stemiText(c.key) || 'Keine ST-Hebungen, keine spiegelbildlichen Senkungen.')}</p>` : `<p><b>${esc(R[c.key].name)}</b></p>${crit(c.key)}`;
     $('#fb').innerHTML = `<section class="panel fb ${ok ? 'ok' : 'no'}"><h3 id="fbh">${ok ? 'Richtig!' : 'Leider falsch.'}</h3>${expl}<button class="btn primary" id="nq" aria-describedby="fbh">${Q.n >= ROUND ? 'Auswertung' : 'Nächste Frage'}</button></section>`;
-    $('#nq').onclick = nextQ; $('#nq').focus();
+    $('#nq').onclick = nextQ; ET.softFocus($('#nq'), $('#fbh'));
   }
   function roundEnd() {
     const prev = P.ekg[Q.mode]; if (prev == null || Q.ok > prev) { P.ekg[Q.mode] = Q.ok; save(); }

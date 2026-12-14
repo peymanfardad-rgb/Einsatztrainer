@@ -270,7 +270,7 @@ window.ET = window.ET || {};
         record(x.id, ok); if (ok) { right++; $('#qright').textContent = right + ' richtig'; } else { wrongs.push(x); gapAdd('q:' + x.id, { src: 'Quiz: ' + SUBS[x.sub].name, top: SUBS[x.sub].name, front: x.q, back: okList(x.o, x.k) + (x.e ? `<p>${esc(x.e)}</p>` : '') }); }
         $('#chk').hidden = true;
         $('#fb').innerHTML = `<div class="fb ${ok ? 'ok' : 'no'}"><h3>${ok ? 'Richtig!' : 'Leider nicht ganz.'}</h3>${ok ? '' : `<p><b>Richtig ist:</b></p>${okList(x.o, x.k)}`}${x.e ? `<p>${esc(x.e)}</p>` : ''}<p class="note">Quelle: ${esc(srcShow(x.src))}${ok ? '' : ' · in die Wissenslücke aufgenommen'}</p><button class="btn primary" id="nq">${i + 1 >= pool.length ? 'Auswertung' : 'Nächste Frage'}</button></div>`;
-        $('#nq').onclick = () => { i++; show(); }; $('#nq').focus();
+        $('#nq').onclick = () => { i++; show(); }; ET.softFocus($('#nq'), $('#fb h3'));
       };
     };
     const end = () => {
