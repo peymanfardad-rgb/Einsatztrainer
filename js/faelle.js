@@ -975,6 +975,7 @@ window.ET = window.ET || {};
   }
   function drawActs() {
     const pl = $('.play'); if (pl) pl.classList.toggle('flmode', needFL());   // Ersteindruck offen: nur Alarm + Auswahl zeigen
+    const ac = $('#acts'); if (ac) ac.classList.remove('medacts');
     if (needFL()) return drawFL();
     if (actQ) return drawSearch();
     if (curGroup === 'med') {
@@ -992,8 +993,12 @@ window.ET = window.ET || {};
         const t = (x) => x ? x + ' min' : 'sofort', time = lo === hi ? t(lo) : `${t(lo)} – ${hi} min`;
         return `<button class="act ${n ? 'done' : ''} ${blocked ? 'blocked' : ''}" data-drug="${e.dr}"><span class="al">${esc(e.name)}</span><span class="am">${time}${e.acts.every(a => a.iv) ? (blocked ? ' · <span class="need">braucht Zugang</span>' : ' · i.v.') : ''}${n ? ` · ✓${n > 1 ? '×' + n : ''}` : ''}</span></button>`;
       };
-      $('#acts').innerHTML = sect.map(([n, l]) => `<h2 class="actgh">${esc(n)}</h2>${l.map(btn).join('')}`).join('');
+      // Kritik 13, F4: Sprung-Chips zu den Indikationsgruppen, Liste auf dem Handy zweispaltig (.medacts)
+      const jump = sect.length > 2 ? `<nav class="chips medjump" aria-label="Zu einer Medikamenten-Gruppe springen">${sect.map(([n], i) => n === 'Zuletzt verwendet' ? '' : `<button type="button" class="chip" data-mj="${i}">${esc(n)}</button>`).join('')}</nav>` : '';
+      $('#acts').classList.add('medacts');
+      $('#acts').innerHTML = jump + sect.map(([n, l], i) => `<h2 class="actgh" id="mg-${i}">${esc(n)}</h2>${l.map(btn).join('')}`).join('');
       $$('#acts .act').forEach(b => b.onclick = () => pickForm(b.dataset.drug));
+      $$('#acts [data-mj]').forEach(b => b.onclick = () => { const h = $('#mg-' + b.dataset.mj), pb = $('.playbar'); if (h) window.scrollTo({ top: h.getBoundingClientRect().top + scrollY - (pb ? pb.offsetHeight : 0) - 8, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); });
       return;
     }
     const list = visibleActs(curGroup);
@@ -1012,6 +1017,7 @@ window.ET = window.ET || {};
   function syncMini() {
     const pl = $('.play'), off = !pl || pl.classList.contains('nomon') || needFL() || RUN.finished, vis = monIn || off;
     const mv = $('#minivit'); if (mv) mv.hidden = vis;
+    const pb = $('.playbar'); if (pb) pb.classList.toggle('compact', !monIn && !needFL());   // Kritik 13, F5: Titel einzeilig, „mittel“ ausgeblendet
     const j = $('#jump'); if (j) { j.dataset.to = vis ? '' : 'mon'; j.textContent = vis ? 'Maßnahmen' : 'Monitor'; }
   }
   function tile(cls, label, value, unit, alarm, sub) {
@@ -1058,7 +1064,7 @@ window.ET = window.ET || {};
     if (quiet) { lb.classList.remove('lgnew'); void lb.offsetWidth; lb.classList.add('lgnew'); const ml = $('#mlive'); if (ml) ml.textContent = `${neu[0].b ? neu[0].b + '. ' : ''}${neu[0].x}`; }
     if (fb && neu.length && !quiet) {
       // Kritik 8, F1: Korrekturen (Fehler / Hinweise) immer ganz zeigen – höchstens 2 Einträge, Fehler und Hinweise zuerst, der Rest steht im Protokoll
-      const rank = { err: 0, warn: 1, event: 2 }, keep = neu.map((l, i) => [l, i]).sort((a, b) => (rank[a[0].kind] ?? 3) - (rank[b[0].kind] ?? 3) || b[1] - a[1]).slice(0, 2).sort((a, b) => a[1] - b[1]).map(x => x[0]), more = neu.length - keep.length;
+      const rank = { err: 0, warn: 1, event: 2 }, keep = neu.map((l, i) => [l, i]).sort((a, b) => (rank[a[0].kind] ?? 3) - (rank[b[0].kind] ?? 3) || b[1] - a[1]).slice(0, matchMedia('(max-width:899px)').matches ? 1 : 2).sort((a, b) => a[1] - b[1]).map(x => x[0]), more = neu.length - keep.length;
       fb.innerHTML = keep.map(l => `<p class="${l.kind}${l.dose ? ' dose' : ''}">${l.b ? `<b>${esc(l.b)}.</b> ` : ''}${esc(l.x)}</p>`).join('') + (more ? `<p class="fbmore">+${more} im Protokoll</p>` : '')
         + (keep.some(l => l.iv) && !isDone('iv') && !isDone('io') ? '<button type="button" class="btn sm fbgo" id="fbiv">Venösen Zugang legen</button>' : '')   // Kritik 10, F8: nächster Schritt direkt im Hinweis
         + '<button type="button" class="fbx" aria-label="Schließen">×</button>';

@@ -41,7 +41,7 @@ window.ET_CASE_EXTRA = {
   hypo: { krit: 'kritisch', agb: true, lag: { ok: ['seitenlage', 'flach', 'ohl_leicht'], bad: {} }, meds: ['Glibenclamid', 'Metformin', 'Bisoprolol'] },
   hyperglyk: { krit: 'kritisch', agb: true, lag: { ok: ['ohl_leicht', 'flach', 'seitenlage'], bad: {} }, meds: [] },
   dka2: { krit: 'kritisch', lag: { ok: ['seitenlage', 'flach'], bad: {} }, meds: ['Paracetamol-Kombination (Grippostad)', 'ASS (Aspirin plus C)'] },
-  dehydratation: { krit: 'nicht', lag: { ok: ['flach', 'ohl_leicht', 'schocklage'], bad: {} }, meds: ['Torasemid', 'Ramipril', 'Donepezil'] },
+  dehydratation: { krit: 'kritisch', lag: { ok: ['flach', 'ohl_leicht', 'schocklage'], bad: {} }, meds: ['Torasemid', 'Ramipril', 'Donepezil'] },
   // ---------------- Infektion
   sepsis: { krit: 'kritisch', lag: { ok: ['flach', 'schocklage'], bad: { ohl: 'Septischer Kreislauf (RR 88): nicht aufsetzen.' } }, meds: ['Tamsulosin', 'Metformin', 'Ramipril'] },
   sepsis2: { krit: 'kritisch', lag: { ok: ['seitenlage', 'flach', 'schocklage'], bad: {} }, meds: [] },
@@ -100,7 +100,7 @@ window.ET_CASE_FLWHY = {
   arterie: 'A, B, C stabil, wach – aber das Bein hat ein enges Zeitfenster → zeitkritisch.',
   tracheo: 'A- und B-Problem: Röcheln aus dem Tracheostoma, SpO₂ 80 %, Zyanose.',
   copd: 'B-Problem: Atemhilfsmuskulatur, Lippenbremse, SpO₂ 83 %.',
-  dehydratation: 'Desorientiert und schwach, aber Atemweg frei, Atmung ruhig, Kreislauf noch kompensiert (RR 98/58) → nicht kritisch. Fällt der Blutdruck, neu einschätzen.',
+  dehydratation: 'C- und D-Problem: seit heute verwirrt und schläfrig (GCS 14), Puls 108 bei RR 98/58 (Schockindex > 1), Rekapillarisierung 3 s.',
   geburt: 'Mutter wach, A, B, C stabil – aber die Geburt steht unmittelbar bevor → zeitkritisch.',
   hyperglyk: 'B- und D-Problem: tiefe, schnelle Atmung (AF 30) und eingetrübt (GCS 13), dazu ausgetrocknet.',
   hypertensiv: 'D-Problem: Kopfschmerz und Sehstörung bei RR 236/126.',

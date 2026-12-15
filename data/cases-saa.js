@@ -390,7 +390,7 @@
       rhythm: 'tachy', ekg12: 'normal',
       drift: [],
       res: {
-        ersteindruck: 'Nicht kritisch, aber reduzierter Allgemeinzustand und Desorientierung.',
+        ersteindruck: 'Kritisch: seit heute verwirrt und schläfrig, schwacher schneller Puls, trockene Haut.',
         atemweg: 'Atemweg frei. Zunge trocken und borkig.',
         haut: 'Haut trocken (auch in der Achsel), stehende Hautfalten. Rekapillarisierung 3 s. Schleimhäute trocken.',
         puls: 'Puls schwach, schnell: {hf}/min, geringe Druckamplitude.',

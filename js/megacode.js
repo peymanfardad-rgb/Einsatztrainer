@@ -151,6 +151,8 @@ window.ET = window.ET || {};
     if (r.t > 20 * 60 && r.phase !== 'rosc') return cprFinish(false);
     cprDraw();
   }
+  // Sprung zu einem Abschnitt unter der Playbar (Maßnahmen, Protokoll, Rhythmus-Entscheidung)
+  function cJump(el) { if (!el) return; const pb = $('.playbar'); window.scrollTo({ top: el.getBoundingClientRect().top + scrollY - (pb ? pb.offsetHeight : 0) - 8, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }
   function cprAnalyse() {
     const r = CR; cSnap('Rhythmusanalyse');
     if (r.phase === 'cpr' && r.firstAnalysis != null) r.t = Math.max(r.t, r.cycStart + 120);
@@ -159,6 +161,7 @@ window.ET = window.ET || {};
     r.t += 5; r.phase = 'analyse';
     cLog('info', 'Rhythmusanalyse', `Hands-off. ${RH_INFO[r.rh][2]}.`);
     cprDraw();
+    cJump($('#cmain'));   // Kritik 13, F1: Rhythmus + Entscheidung sichtbar über der unteren Leiste
   }
   function cprDecide(d) {
     const r = CR, rh = r.rh; cSnap({ shock: 'Defibrillieren', noshock: 'Kein Schock', pulse: 'Puls tasten', wechsel: 'Positionswechsel' }[d] || d);
@@ -205,25 +208,31 @@ window.ET = window.ET || {};
     ['#cundo', '#cundo2'].forEach(id => { const ub = $(id); if (ub) { ub.disabled = !CUNDO.length; ub.title = CUNDO.length ? 'Rückgängig: ' + CUNDO[CUNDO.length - 1].label : 'Noch nichts rückgängig zu machen'; } });
     $('#clog').innerHTML = r.log.map(l => `<li class="${l.kind === 'good' ? 'info' : l.kind}"><span class="m">${mmss(l.t)}</span><span>${l.b ? `<b>${esc(l.b)}.</b> ` : ''}${esc(l.x)}</span></li>`).join('') || '<li class="empty">Noch nichts passiert. Beginne mit der Prüfung von Bewusstsein und Atmung.</li>';
     $('#clog').scrollTop = $('#clog').scrollHeight;
+    // Kritik 13, F12: Protokoll-Leiste oben wie im Fall (letzter Eintrag); Alarmierung nach der ersten Maßnahme zu (wie im Fall, F1)
+    const last = r.log[r.log.length - 1], lb = $('#clogbar');
+    if (lb) { lb.className = 'logbar ' + (last ? (last.kind === 'good' ? 'info' : last.kind) : ''); $('#clast').textContent = last ? `${mmss(last.t)} ${last.b ? last.b + '. ' : ''}${last.x}` : 'Noch nichts passiert.'; }
+    const sc = $('.cpr .scene'); if (sc && r.log.length && !r.scShut) { sc.open = false; r.scShut = 1; }
   }
   function cprRender() {
     const s = CR.s;
     // Kritik 12, F10: gleicher Spieler-Rahmen wie im Fall – Playbar (← · Titel · Einsatzzeit), unten Maßnahmen / Protokoll auf dem Handy
     app().innerHTML = `<div class="playbar"><a class="btn ghost sm" href="#/reanimation/megacode" aria-label="Zurück zu Megacode">←</a>
-      <div class="pt"><h1 class="hb">${esc(s.title)}</h1><span>Megacode · ${s.mode === 'pls' ? 'PLS' : 'ALS'}</span></div><div class="clock" id="cclock" title="Einsatzzeit">0:00</div></div>
+      <div class="pt"><h1 class="hb">${esc(s.title)}</h1><span>Megacode · ${s.mode === 'pls' ? 'PLS' : 'ALS'}</span></div><div class="clock" id="cclock" title="Einsatzzeit (Minuten:Sekunden)">0:00</div>
+      <div class="logbar" id="clogbar" role="button" tabindex="0" aria-controls="clogp"><span class="lgt">Protokoll</span><span class="lastlog" id="clast">Noch nichts passiert.</span></div></div>
     <div class="cpr"><div class="stack c-a">
-      <details class="panel scene" open><summary><b>Alarmierung</b></summary><p class="alarm">${esc(s.alarm)}</p><p>${esc(s.scene)}</p><p class="note">${s.mode === 'pls' ? 'BPR Reanimation Kinder – PLS' : 'BPR Reanimation Erwachsene – ALS'} · ca. ${s.kg} kg</p></details>
+      <details class="panel scene" ${CR.log.length ? '' : 'open'}><summary><b>Alarmierung</b><span class="scsum">${esc(s.alarm)}</span></summary><p class="alarm">${esc(s.alarm)}</p><p>${esc(s.scene)}</p><p class="note">${s.mode === 'pls' ? 'BPR Reanimation Kinder – PLS' : 'BPR Reanimation Erwachsene – ALS'} · ca. ${s.kg} kg</p></details>
       <section class="monitor" aria-label="Defibrillator-Monitor"><canvas id="mon"></canvas><p class="monnc">Die Kurve erscheint, sobald die Defi-Elektroden kleben.</p><div class="nums" id="cnums"></div></section>
       </div>
-      <div class="stack c-b"><div class="casetools"><button type="button" class="btn sm" id="cundo" aria-keyshortcuts="Z" disabled>Rückgängig</button></div><div class="sr-only" id="clive" role="status" aria-live="polite"></div><div id="cmain"></div><div class="acts" id="cacts"></div><p class="hint">Jede Maßnahme kostet Zeit; während eines Zyklus laufen die Kompressionen weiter. Medikamente brauchen einen Zugang.</p></div>
+      <div class="stack c-b"><div class="casetools"><button type="button" class="btn sm" id="cundo" aria-keyshortcuts="Z" disabled>Rückgängig</button></div><div class="sr-only" id="clive" role="status" aria-live="polite"></div><p class="hint kbdh">Tastatur: <kbd>Z</kbd> Rückgängig · <kbd>P</kbd> Protokoll</p><div id="cmain"></div><div class="acts" id="cacts"></div><p class="hint">Jede Maßnahme kostet Zeit; während eines Zyklus laufen die Kompressionen weiter. Medikamente brauchen einen Zugang.</p></div>
       <section class="panel log c-c" id="clogp"><h2 class="sh">Protokoll</h2><ol id="clog"></ol></section>
       <nav class="casebar cprbar" aria-label="Megacode-Steuerung"><button type="button" class="btn" id="cundo2" disabled>Rückgängig</button><button type="button" class="btn" id="cjact">Maßnahmen</button><button type="button" class="btn" id="cjlog">Protokoll</button></nav></div>`;
-    const jumpTo = (el) => { if (!el) return; const pb = $('.playbar'); window.scrollTo({ top: el.getBoundingClientRect().top + scrollY - (pb ? pb.offsetHeight : 0) - 8, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); };
+    const jumpTo = cJump;
     $('#cjact').onclick = () => jumpTo($('#cmain'));
-    $('#cjlog').onclick = () => jumpTo($('#clogp'));
+    $('#cjlog').onclick = $('#clogbar').onclick = () => jumpTo($('#clogp'));
+    $('#clogbar').onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); jumpTo($('#clogp')); } };
     $('#cundo').onclick = $('#cundo2').onclick = cprUndo;
     if (ZKEY) document.removeEventListener('keydown', ZKEY);
-    const zKey = ZKEY = (e) => { if ((e.key === 'z' || e.key === 'Z') && !e.ctrlKey && !e.metaKey && !e.altKey && !/^(INPUT|TEXTAREA|SELECT)$/.test((e.target || {}).tagName || '') && !document.querySelector('dialog[open]')) { e.preventDefault(); cprUndo(); } };
+    const zKey = ZKEY = (e) => { const k = (e.key || '').toLowerCase(); if ((k === 'z' || k === 'p') && !e.ctrlKey && !e.metaKey && !e.altKey && !/^(INPUT|TEXTAREA|SELECT)$/.test((e.target || {}).tagName || '') && !document.querySelector('dialog[open]')) { e.preventDefault(); if (k === 'z') cprUndo(); else jumpTo($('#clogp')); } };
     document.addEventListener('keydown', zKey);
     CMON = EKG.Monitor($('#mon'), () => { const i = RH_INFO[CR.rh]; return { rhythm: CR.shown ? i[0] : 'asys', hf: CR.phase === 'rosc' ? 96 : i[1], spo2: CR.phase === 'rosc' ? 95 : 0, showEkg: CR.shown, showPleth: CR.phase === 'rosc', noPleth: CR.phase !== 'rosc' }; });
     ET.setCleanup(() => { CMON && CMON.stop(); CMON = null; document.removeEventListener('keydown', zKey); });

@@ -1687,6 +1687,30 @@ details.adv[open]>summary::after{transform:rotate(180deg)}
 /* F38: Fälle-Filter */
 .ffilt{margin:4px 0 10px}
 .ffilt{flex-wrap:wrap;overflow:visible}
+/* ===== Kritik 13, Schritt 2: Platz auf dem Handy in Fall + Megacode ===== */
+/* F14: klare Stufen im Spiel – Falltitel > Abschnitt > Text */
+.playbar .pt .hb{font-size:1.3rem;line-height:1.15}
+body.playing #app h2.sh{font-size:1rem;font-weight:700}
+body.playing #app h2.flh{font-size:1.2rem;line-height:1.25}
+body.playing .flpanel > p{font-size:.95rem}
+/* F5: kompakte Kopfzeile, sobald der Monitor aus dem Bild ist */
+@media (max-width:899px){
+  .playbar.compact .pt span{display:none}
+  .playbar.compact .pt .hb{-webkit-line-clamp:1;font-size:1.2rem}
+}
+/* F4: Medikamente im Fall – Sprung-Chips, auf dem Handy zwei Spalten */
+.acts .medjump{grid-column:1/-1;margin:0 0 2px}
+.acts .medjump .chip{padding:8px 12px;white-space:nowrap}
+@media (max-width:519px){
+  .acts.medacts{grid-template-columns:1fr 1fr}
+  .acts.medacts .act{min-height:52px;padding:8px 10px}
+  .acts.medacts .act .al{font-size:.92rem;overflow-wrap:anywhere}
+}
+/* F12: Megacode mit Protokoll-Leiste wie im Fall */
+.cpr .scene .scsum{display:none}
+.cpr .scene:not([open]) .scsum{display:block}
+#clogbar{flex:1 1 100%}
+
 /* ===== Kritik 13, Schritt 1: Befunde in der Übergabe (F3) ===== */
 .hobef{margin:0 0 12px}
 .hobef .hovit{margin:0 0 10px}
