@@ -1687,6 +1687,25 @@ details.adv[open]>summary::after{transform:rotate(180deg)}
 /* F38: Fälle-Filter */
 .ffilt{margin:4px 0 10px}
 .ffilt{flex-wrap:wrap;overflow:visible}
+/* ===== Kritik 13, Schritt 4: Einheitlichkeit + Feinschliff ===== */
+/* F8: Heute am Desktop – Empfehlungen in der schmalen Spalte einspaltig */
+@media (min-width:1000px){.homegrid .today .recs .hubl{grid-template-columns:1fr}}
+/* F11: ABCDE – Patient / Alter als Chips (wie Notfall), ein Ausgewählt-Zustand (.chip.on) */
+.abpat .abc,.abage .abc{min-height:44px;padding:8px 14px}
+.abage .abc{text-align:left}
+/* F13: Etiketten sind nicht antippbar – neutral, ohne Rahmen, kein Rot für eine Kategorie */
+.fqtag{border:0}
+.bpr .area.a-kb,.bpr .area.a-ls,.bpr .area.a-ks{background:var(--surface-2);color:var(--muted)}
+/* F22: Kontraindikationen als getönter Abschnitt, nicht als Karte in der Karte */
+.df-ki{border:0}
+.df-ki,.df-vorsicht,.df-ueber{border-radius:8px}
+/* F15: Profil-Chip – „ungesichert“ auch am Handy als Wort; aktiv auf den Profil-Seiten */
+@media (max-width:399px){.gchip .gdot{width:auto;height:auto;padding:1px 7px;font-size:.72rem;border-radius:99px;background:var(--warn-soft)}}
+.gchip[aria-current]{background:var(--accent);color:var(--accent-ink)}
+.gchip[aria-current] .gl{color:var(--accent-ink)}
+/* F18: Notiz-Knopf am Seitenende */
+.ubaddrow{margin:20px 0 0}
+
 /* ===== Kritik 13, Schritt 3: Nachschlagen + Namen ===== */
 /* F17: „Kind“ als Schalter-Chip wie sonst in der App; Altersgrenze als Hinweis */
 .kidrow .kidbox{position:relative;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:8px 16px;border:1px solid var(--line);border-radius:999px;background:var(--surface);font-weight:700;cursor:pointer}

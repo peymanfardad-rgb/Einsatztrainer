@@ -72,8 +72,8 @@ window.ET = window.ET || {};
   // Kritik 11, F8: Patient als Segment-Leiste, Alter (nur Kind) als 2 × 2 mit Altersangabe, Notfall in einer Zeile zum Wischen mit ganzen Wörtern
   const abBtn = (g, k, cur, inner) => `<button type="button" class="chip abc${k === cur ? ' on' : ''}" data-g="${g}" data-k="${k}" aria-pressed="${k === cur}">${inner}</button>`;
   const abRow = (name, label, cls, html) => `<div class="abrow" role="group" aria-label="${name}"><span class="abrl" aria-hidden="true">${label}</span><div class="${cls}">${html}</div></div>`;
-  const abPick = (s) => abRow('Patient', 'Patient', 'abseg', AB.patienten.map(([k, n]) => abBtn('p', k, s.p, esc(n))).join(''))
-    + (s.p === 'kind' ? abRow('Alter', s.a ? 'Alter' : 'Alter – bitte wählen', 'abseg abage', AB.alter.map(([k, n, sub]) => abBtn('a', k, s.a, `<b>${esc(n)}</b><small>${esc(sub)}</small>`)).join('')) : '')
+  const abPick = (s) => abRow('Patient', 'Patient', 'abchips abpat', AB.patienten.map(([k, n]) => abBtn('p', k, s.p, esc(n))).join(''))
+    + (s.p === 'kind' ? abRow('Alter', s.a ? 'Alter' : 'Alter – bitte wählen', 'abchips abage', AB.alter.map(([k, n, sub]) => abBtn('a', k, s.a, `<b>${esc(n)}</b><small>${esc(sub)}</small>`)).join('')) : '')
     + abRow('Notfall', 'Notfall', 'abchips abscroll', AB.notfaelle.map(([k, n]) => abBtn('n', k, s.n, esc(n))).join(''));
   const abNow = (s) => `${lbl(AB.patienten, s.p)}${s.p === 'kind' ? (s.a ? ' (' + AB.alter.find(x => x[0] === s.a).slice(1).join(', ') + ')' : ' – Alter noch nicht gewählt') : ''} · ${lbl(AB.notfaelle, s.n)}${s.n === 'allg' && s.p === 'erw' ? '' : ' – markierte Punkte gelten zusätzlich'}`;
   const abHint = (s) => s.n === 'allg' && s.p === 'erw' ? '' : 'Markierte Punkte gelten zusätzlich.';   // Kritik 12, F32

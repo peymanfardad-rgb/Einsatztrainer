@@ -24239,6 +24239,7 @@ window.ET = window.ET || {};
   function navState(path) {
     const t = tabFor(path);
     $$('[data-tab]').forEach(a => a.classList.toggle('on', !!t && a.dataset.tab === t.id));
+    const gc = document.getElementById('gchip'); if (gc) { if (PROFIL.some(p => path.startsWith(p))) gc.setAttribute('aria-current', 'page'); else gc.removeAttribute('aria-current'); }   // Kritik 13, F15
     document.body.classList.toggle('playing', /^\/(fall\/(?![\w-]+\/auswertung)|reanimation\/megacode\/|pruefung\/quiz$)/.test(path));   // Kritik 10, F17: auch Megacode und schriftliche Prüfung ohne Tab-Leiste
     document.body.classList.toggle('footfull', /^\/(profil|anleitung|einsatz)/.test(path));   // ausführliche Fußzeile nur hier (Impeccable Kritik 6, F24)
     document.body.classList.toggle('lookup', !!t && t.id === 'einsatz');
@@ -28858,12 +28859,12 @@ window.ET = window.ET || {};
   }
   // Kritik 10, F36: sichtbarer Einstieg statt nur der versteckten Geste (Wort markieren → „Notiz“)
   function addBtn() {
-    const ph = app() && app().querySelector('.pagehead'); if (!ph || ph.querySelector('.ubadd')) return;
+    const el = app(), ph = el && el.querySelector('.pagehead'); if (!ph || el.querySelector('.ubadd')) return;   // Kritik 13, F18: Knopf am Seitenende (Meta-Aktion, nicht vor dem Inhalt)
     const b = document.createElement('button');
     b.type = 'button'; b.className = 'btn ghost sm ubadd'; b.textContent = '+ Eigene Notiz zu einem Begriff';   // Kritik 12, F20: Zweck im Namen
     b.title = 'Tipp: Wort auf der Seite markieren, dann „Notiz“ tippen';
     b.onclick = () => openSheet('');
-    ph.append(b);
+    const row = document.createElement('p'); row.className = 'ubaddrow'; row.append(b); el.append(row);
   }
   // Begriffe geändert → alle Markierungen neu
   function remark() {
@@ -29227,8 +29228,8 @@ window.ET = window.ET || {};
   // Kritik 11, F8: Patient als Segment-Leiste, Alter (nur Kind) als 2 × 2 mit Altersangabe, Notfall in einer Zeile zum Wischen mit ganzen Wörtern
   const abBtn = (g, k, cur, inner) => `<button type="button" class="chip abc${k === cur ? ' on' : ''}" data-g="${g}" data-k="${k}" aria-pressed="${k === cur}">${inner}</button>`;
   const abRow = (name, label, cls, html) => `<div class="abrow" role="group" aria-label="${name}"><span class="abrl" aria-hidden="true">${label}</span><div class="${cls}">${html}</div></div>`;
-  const abPick = (s) => abRow('Patient', 'Patient', 'abseg', AB.patienten.map(([k, n]) => abBtn('p', k, s.p, esc(n))).join(''))
-    + (s.p === 'kind' ? abRow('Alter', s.a ? 'Alter' : 'Alter – bitte wählen', 'abseg abage', AB.alter.map(([k, n, sub]) => abBtn('a', k, s.a, `<b>${esc(n)}</b><small>${esc(sub)}</small>`)).join('')) : '')
+  const abPick = (s) => abRow('Patient', 'Patient', 'abchips abpat', AB.patienten.map(([k, n]) => abBtn('p', k, s.p, esc(n))).join(''))
+    + (s.p === 'kind' ? abRow('Alter', s.a ? 'Alter' : 'Alter – bitte wählen', 'abchips abage', AB.alter.map(([k, n, sub]) => abBtn('a', k, s.a, `<b>${esc(n)}</b><small>${esc(sub)}</small>`)).join('')) : '')
     + abRow('Notfall', 'Notfall', 'abchips abscroll', AB.notfaelle.map(([k, n]) => abBtn('n', k, s.n, esc(n))).join(''));
   const abNow = (s) => `${lbl(AB.patienten, s.p)}${s.p === 'kind' ? (s.a ? ' (' + AB.alter.find(x => x[0] === s.a).slice(1).join(', ') + ')' : ' – Alter noch nicht gewählt') : ''} · ${lbl(AB.notfaelle, s.n)}${s.n === 'allg' && s.p === 'erw' ? '' : ' – markierte Punkte gelten zusätzlich'}`;
   const abHint = (s) => s.n === 'allg' && s.p === 'erw' ? '' : 'Markierte Punkte gelten zusätzlich.';   // Kritik 12, F32

@@ -62,12 +62,12 @@ window.ET = window.ET || {};
   }
   // Kritik 10, F36: sichtbarer Einstieg statt nur der versteckten Geste (Wort markieren → „Notiz“)
   function addBtn() {
-    const ph = app() && app().querySelector('.pagehead'); if (!ph || ph.querySelector('.ubadd')) return;
+    const el = app(), ph = el && el.querySelector('.pagehead'); if (!ph || el.querySelector('.ubadd')) return;   // Kritik 13, F18: Knopf am Seitenende (Meta-Aktion, nicht vor dem Inhalt)
     const b = document.createElement('button');
     b.type = 'button'; b.className = 'btn ghost sm ubadd'; b.textContent = '+ Eigene Notiz zu einem Begriff';   // Kritik 12, F20: Zweck im Namen
     b.title = 'Tipp: Wort auf der Seite markieren, dann „Notiz“ tippen';
     b.onclick = () => openSheet('');
-    ph.append(b);
+    const row = document.createElement('p'); row.className = 'ubaddrow'; row.append(b); el.append(row);
   }
   // Begriffe geändert → alle Markierungen neu
   function remark() {
