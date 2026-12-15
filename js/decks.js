@@ -59,11 +59,11 @@ window.ET = window.ET || {};
     else route(new RegExp('^' + cfg.base + '(?:/zeige/([\\w-]+))?$'), (showId) => {
       const deckN = cfg.lookup && ET.SRS ? ET.SRS.queue((x) => ET.SRS.inDeck(x, cfg.key)).all.length : 0;
       app().innerHTML = `<div class="pagehead"><h1>${esc(cfg.title)}</h1><p>${cfg.intro()}</p></div>
-      ${cfg.lookup || cfg.contentFirst ? '' : ET.srsPanel ? ET.srsPanel(cfg.key, '#' + cfg.base + '/karten', cfg.title) : ''}
+      ${cfg.lookup || cfg.contentFirst ? '' : ET.srsPanel ? ET.srsPanel(cfg.key, '#' + cfg.base + '/karten') : ''}
       ${cfg.noSingle || cfg.lookup || cfg.contentFirst ? '' : `<div class="row">${pickerHTML()}</div>`}
       <div class="row"><input class="search" id="q" type="search" placeholder="${esc(cfg.searchPh)}" aria-label="Suchen"></div>${cfg.groups ? '<div class="row frow" id="dAllRow"><button type="button" class="btn sm" id="dAll">Alle Ordner öffnen</button></div>' : ''}
       <div class="drugs" id="items"></div>
-      ${cfg.contentFirst && ET.srsPanel ? `<h2 class="sh deckh">Karteikarten ${esc(cfg.title)}</h2>${ET.srsPanel(cfg.key, '#' + cfg.base + '/karten', cfg.title)}` : ''}
+      ${cfg.contentFirst && ET.srsPanel ? `<h2 class="sh deckh">Karteikarten ${esc(cfg.title)}</h2>${ET.srsPanel(cfg.key, '#' + cfg.base + '/karten')}` : ''}
       ${cfg.lookup ? `<section class="panel ueben" id="deckUeben"><h2 class="sh">Üben</h2><div class="row"><a class="btn sm" href="#${cfg.base}/karten">Karteikarten ${esc(cfg.title)}${deckN ? ` (${deckN})` : ''}</a>${cfg.uebenExtra ? cfg.uebenExtra() : ''}</div><p class="note">Fällige und neue Karten. Ein einzelner Eintrag: ganz unten „üben“.</p></section>` : ''}`;
       if (!cfg.noSingle && !cfg.lookup && !cfg.contentFirst) bindPicker();
       const draw = () => {

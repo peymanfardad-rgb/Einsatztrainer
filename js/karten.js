@@ -46,7 +46,7 @@ window.ET = window.ET || {};
   S.alias(ALIAS);
   Object.entries(ALIAS).forEach(([o, n]) => { const a = ET.P.lern && ET.P.lern[o]; if (!a) return; const b = ET.P.lern[n]; if (!b || a.r + a.w > b.r + b.w) ET.P.lern[n] = a; delete ET.P.lern[o]; ET.save(); });
 
-  const DECK_NAMES = [['luecke', '🧩', 'Wissenslücke', 'Karten aus deinen Fehlern'], ['med', '💊', 'Medikamente'], ['score', '🧮', 'Scores & Schemata'], ['leit', '🩺', 'Leitsymptome'], ['kb', '📚', 'Krankheitsbilder'], ['kv', '🔎', 'Klinische Bilder', 'Vignette → Verdachtsdiagnose'], ['rea', '💓', 'Reanimation'], ['lernen', '🎓', 'Themenfelder', 'Fragen, EKG, Behandlungspfade aus Fällen']];
+  const DECK_NAMES = [['luecke', '🧩', 'Wissenslücke', 'Karten aus deinen Fehlern'], ['med', '💊', 'Medikamente'], ['score', '🧮', 'Scores & Schemata'], ['leit', '🩺', 'Leitsymptome'], ['kb', '📚', 'Krankheitsbilder'], ['kv', '🔎', 'Verdachtsdiagnose üben', 'Fallvignette → Verdachtsdiagnose'], ['rea', '💓', 'Reanimation'], ['lernen', '🎓', 'Themenfelder', 'Fragen, EKG, Behandlungspfade aus Fällen']];
   const deckFilter = (key) => key ? (x) => S.inDeck(x, key) : null;
   // Kritik 8, F2/F3/F5: Bereiche als ganze Zeilen (Linien-Icon, ≥ 44 px), leerer Bereich = „leer“ statt ✓
   const deckRows = (decks, mark = false) => `<div class="srsdecks">${ET.hubRows(decks.map(([k, ic, name, sub]) => { const s = S.summary(deckFilter(k)), n = S.queue(deckFilter(k)).all.length;

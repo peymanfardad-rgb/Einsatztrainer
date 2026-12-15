@@ -176,7 +176,9 @@ window.ET = window.ET || {};
       <div class="row"><button type="button" class="btn sm" data-kidset="1" data-d="${d.id}">Kinderdosis</button><button type="button" class="btn sm" data-kidset="0" data-d="${d.id}">Erwachsenendosis</button></div></div>`;
     const p = patient(), on = kidOf(d.id, p), q = patientFor(d.id);
     const warn = on && p.kgEst ? ` <span class="dwarn kidw">Gewicht ${p.ageKnown ? 'aus dem Alter ' : ''}geschätzt (${X.n(q.kg)} kg) – für die Kinderdosis Gewicht eintragen</span>` : '';
-    return `<div class="kidrow"><label class="pchk kidbox"><input type="checkbox" data-kid="${d.id}" ${on ? 'checked' : ''}> Kind</label><span class="note">Kinderdosis laut SAA (dort ohne Altersgrenze angegeben)</span>${warn}</div>`;
+    // Kritik 13, F17: „ohne Altersgrenze“ meinte den Wechsel Kinder-/Erwachsenendosis – die Mindestgrenze (d.alter) steht jetzt daneben
+    const at = (d.alter || '').trim(), lim = !at || /^(keine\.?|entfällt|siehe\b.*)$/i.test(at) ? '' : /^keine\b/i.test(at) ? at.replace(/^./, (x) => x.toUpperCase()) : 'Altersgrenze laut SAA: ' + at;
+    return `<div class="kidrow"><label class="pchk kidbox"><input type="checkbox" data-kid="${d.id}" ${on ? 'checked' : ''}> Kind</label><span class="note">Kinderdosis laut SAA – ein Alter für den Wechsel zur Erwachsenendosis nennt die SAA nicht.</span>${lim ? `<span class="dwarn kidlim">${esc(lim)}</span>` : ''}${warn}</div>`;
   };
   // „Meine Notiz“ je Medikament (Fahrplan Schritt 33, ENTSCHIEDEN 09.12.2026): eine Freitext-Notiz je Medikament in P.drugNotes
   // = { <id>: { n, at } } (et-progress → Sicherung). Direkt unter der Dosis, zugeklappt mit erster Zeile; nur im Einsatz-Tab, nie in Fällen / Prüfung.
@@ -435,7 +437,7 @@ window.ET = window.ET || {};
   const fold = (t) => String(t || '').toLowerCase().replace(/ß/g, 'ss').normalize('NFD').replace(/[̀-ͯ]/g, '');
   const flat = (v) => Array.isArray(v) ? v.join(' ') : v || '';
   function searchIndex() {
-    const out = [], add = (type, icon, name, sub, href, extra) => out.push({ type, icon, name, sub, href, n: fold(name), t: fold([name, sub, extra].join(' ')) });
+    const out = [], add = (type, icon, name, sub, href, extra, low) => out.push({ type, icon, name, sub, href, low, n: fold(name), t: fold([name, sub, extra].join(' ')) });
     DRUGS.forEach(d => add('Medikament', '💊', d.name, d.gruppe || '', '#/einsatz/' + d.id, [d.wirkstoff, flat(d.ind), (d.bpr || []).map(b => b.t).join(' '), (X.D[d.id] || []).map(s => s.l).join(' '), dnote(d.id)].join(' ')));
     const SCH = (window.ET_SCHEMATA || { S: [] }).S, REF = window.ET_SCORES || [];
     REF.filter(r => !(ET.WISSEN_SCORES || {})[r.id]).forEach(r => add('Score', '🧮', r.name, r.kurz || '', '#/einsatz-scores/' + r.id, flat(r.anwendung)));
@@ -443,6 +445,7 @@ window.ET = window.ET || {};
     add('Schema', '☑', '<c>ABCDE nach Notfallart', 'Prüfen, Normwerte, Sofortmaßnahmen – Erwachsen, Kind, Schwanger, Geriatrisch', '#/herangehensweise/abcde', 'normwerte normalwerte grenzwerte atemfrequenz tachypnoe bradypnoe spo2 blutzucker blutdruck temperatur herzfrequenz kind saeugling schwangerschaft geriatrie trauma xabcde cabcde primary survey');
     add('Score', '🗣️', 'SINNHAFT – Übergabe', 'Übergabe in der Klinik Schritt für Schritt', '#/einsatz-scores/sinnhaft', 'uebergabe klinik');
     (ET.ALGOS || []).forEach(a => add(a.gruppe === 'Reanimation' ? 'Reanimation' : 'Leitsymptom (BPR)', a.gruppe === 'Reanimation' ? '💓' : '🩺', a.name, a.kurz || '', '#/' + (a.gruppe === 'Reanimation' ? 'reanimation' : 'leitsymptome') + '/zeige/' + a.id, [a.def, flat(a.zeichen)].join(' ')));
+    (ET.KB || []).forEach(k => add('Krankheitsbild', '📚', k.name, k.kurz || '', '#/krankheitsbilder/zeige/' + k.id, '', true));   // Kritik 13, F19 (low: eigene kurze Gruppe unter den Treffern): BPR-Vorgehen je Krankheitsbild auch im Einsatz-Tab
     const GR = window.ET_INVASIV_GROUPS || [];
     (window.ET_INVASIV || []).forEach(v => add('Invasive Maßnahme', '💉', v.name, 'SAA S. ' + v.s + ' · ' + ((GR.find(g => g.id === v.gruppe) || {}).name || ''), '#/invasiv/' + v.id, flat(v.ind)));
     return out;
@@ -452,7 +455,7 @@ window.ET = window.ET || {};
     return IDX.filter(e => words.every(w => e.t.includes(w)))
       // Gleichstand: wie oft die Suchwörter im Inhalt vorkommen (zentrale Treffer zuerst, z.B. „Krampf“ → Midazolam vor Ibuprofen), dann A–Z
       .map(e => ({ e, r: e.n.startsWith(words[0]) ? 3 : words.every(w => e.n.includes(w)) ? 2 : 1, k: words.reduce((s, w) => s + e.t.split(w).length - 1, 0) }))
-      .sort((a, b) => b.r - a.r || b.k - a.k || a.e.name.localeCompare(b.e.name, 'de')).map(x => x.e);
+      .sort((a, b) => (a.e.low ? 1 : 0) - (b.e.low ? 1 : 0) || b.r - a.r || b.k - a.k || a.e.name.localeCompare(b.e.name, 'de')).map(x => x.e);
   }
   route(/^\/einsatz-ordner$/, () => {
     // Tab „Einsatz“: Sofort-Suche oben, darunter die Bereiche
@@ -480,8 +483,11 @@ window.ET = window.ET || {};
       const q = inp.value.trim();
       $('#ehub').hidden = !!q;
       hits = q ? searchHits(IDX, q) : [];
+      // Kritik 13, F19: Krankheitsbilder (BPR-Vorgehen) als eigene Gruppe unter den Treffern, höchstens 3 – Medikamente / Scores bleiben oben
+      const mainH = hits.filter(e => !e.low), kbH = hits.filter(e => e.low).slice(0, 3), row = (e) => [e.href, e.icon, e.name, e.type + (e.sub ? ' · ' + e.sub : '')];
       $('#ehits').innerHTML = !q ? '' : hits.length
-        ? ET.hubRows(hits.slice(0, MAX).map(e => [e.href, e.icon, e.name, e.type + (e.sub ? ' · ' + e.sub : '')])) + (hits.length > MAX ? `<p class="note">${hits.length - MAX} weitere Treffer – genauer suchen.</p>` : '')
+        ? ET.hubRows(mainH.slice(0, MAX).map(row)) + (mainH.length > MAX ? `<p class="note">${mainH.length - MAX} weitere Treffer – genauer suchen.</p>` : '')
+          + (kbH.length ? `<h2 class="sh ekbh">Krankheitsbilder</h2>${ET.hubRows(kbH.map(e => [...row(e), '', 'xk']))}` : '')
         : `<p class="empty">Nichts gefunden zu „${esc(q)}“. Andere Schreibweise oder einen Wirkstoff / ein Symptom versuchen.</p>`;
       if (q && ET.wissenIndex) { if (!WIDX) WIDX = ET.wissenIndex(); const n = searchHits(WIDX, q).length;
         $('#ehits').insertAdjacentHTML('beforeend', ET.crossSearch($('#ehits'), q, n, { k: 'wq', href: '#/wissen', tab: 'Wissen', icon: '🩺', sub: 'Lernseiten, Krankheitsbilder, Herangehensweise, Begriffe' })); }

@@ -24204,9 +24204,9 @@ window.ET = window.ET || {};
   // 4 Tabs (Schritt 29): „tun“ = Training, „lesen“ = Wissen, „im Einsatz nachschlagen“ = Einsatz, „wiederholen“ = Heute.
   // Pfad → Tab: der längste passende Anfang gewinnt (/ekg = Training, /ekg/lex = Wissen; /reanimation = Einsatz, /reanimation/megacode = Training).
   const TABS = [
-    { id: 'heute', href: '#/', name: 'Heute', hub: '/', paths: ['/karten', '/luecken'] },
+    { id: 'heute', href: '#/', name: 'Heute', hub: '/', paths: ['/luecken'] },
     { id: 'training', href: '#/training', name: 'Training', hub: '/training', paths: ['/faelle', '/fall/', '/fallquiz', '/pruefung', '/reanimation/megacode', '/ekg', '/skills', '/lernen/quiz', '/klinische-bilder'] },
-    { id: 'wissen', href: '#/wissen', name: 'Wissen', hub: '/wissen', paths: ['/themenfelder', '/lernen/thema', '/lernen/karten', '/krankheitsbilder', '/herangehensweise', '/ekg/lex'] },
+    { id: 'wissen', href: '#/wissen', name: 'Wissen', hub: '/wissen', paths: ['/karten', '/themenfelder', '/lernen/thema', '/lernen/karten', '/krankheitsbilder', '/herangehensweise', '/ekg/lex'] },
     { id: 'einsatz', href: '#/einsatz-ordner', name: 'Einsatz', hub: '/einsatz-ordner', paths: ['/einsatz', '/invasiv', '/reanimation', '/leitsymptome', '/score', '/medikamente'] }
   ];
   const PROFIL = ['/profil', '/lernstand', '/erfolge', '/anleitung'];   // Profil (Chip oben, kein Tab) – Rücksprung nach Heute
@@ -26905,11 +26905,11 @@ window.ET = window.ET || {};
     else route(new RegExp('^' + cfg.base + '(?:/zeige/([\\w-]+))?$'), (showId) => {
       const deckN = cfg.lookup && ET.SRS ? ET.SRS.queue((x) => ET.SRS.inDeck(x, cfg.key)).all.length : 0;
       app().innerHTML = `<div class="pagehead"><h1>${esc(cfg.title)}</h1><p>${cfg.intro()}</p></div>
-      ${cfg.lookup || cfg.contentFirst ? '' : ET.srsPanel ? ET.srsPanel(cfg.key, '#' + cfg.base + '/karten', cfg.title) : ''}
+      ${cfg.lookup || cfg.contentFirst ? '' : ET.srsPanel ? ET.srsPanel(cfg.key, '#' + cfg.base + '/karten') : ''}
       ${cfg.noSingle || cfg.lookup || cfg.contentFirst ? '' : `<div class="row">${pickerHTML()}</div>`}
       <div class="row"><input class="search" id="q" type="search" placeholder="${esc(cfg.searchPh)}" aria-label="Suchen"></div>${cfg.groups ? '<div class="row frow" id="dAllRow"><button type="button" class="btn sm" id="dAll">Alle Ordner öffnen</button></div>' : ''}
       <div class="drugs" id="items"></div>
-      ${cfg.contentFirst && ET.srsPanel ? `<h2 class="sh deckh">Karteikarten ${esc(cfg.title)}</h2>${ET.srsPanel(cfg.key, '#' + cfg.base + '/karten', cfg.title)}` : ''}
+      ${cfg.contentFirst && ET.srsPanel ? `<h2 class="sh deckh">Karteikarten ${esc(cfg.title)}</h2>${ET.srsPanel(cfg.key, '#' + cfg.base + '/karten')}` : ''}
       ${cfg.lookup ? `<section class="panel ueben" id="deckUeben"><h2 class="sh">Üben</h2><div class="row"><a class="btn sm" href="#${cfg.base}/karten">Karteikarten ${esc(cfg.title)}${deckN ? ` (${deckN})` : ''}</a>${cfg.uebenExtra ? cfg.uebenExtra() : ''}</div><p class="note">Fällige und neue Karten. Ein einzelner Eintrag: ganz unten „üben“.</p></section>` : ''}`;
       if (!cfg.noSingle && !cfg.lookup && !cfg.contentFirst) bindPicker();
       const draw = () => {
@@ -27116,7 +27116,10 @@ window.ET = window.ET || {};
   // Nur beim Nachschlagen: passende Fälle (mit Fachwissen-Quiz) und vollständiger Kompendiumstext, je Abschnitt aufklappbar
   function kbMore(it) {
     const fs = (it.faelle || []).map(id => (ET.CASES || []).find(c => c.id === id)).filter(Boolean);
-    const cases = fs.length ? `<section class="df df-ind kbfaelle"><h3>Passende Fälle</h3><ul>${fs.map(c => `<li><a href="#/fall/${c.id}">${esc(c.title)}</a>${ET.fqHas && ET.fqHas(c.id) ? ` · <a href="#/fallquiz/${c.id}">Fachwissen-Quiz</a>` : ''}</li>`).join('')}</ul></section>` : '';
+    let cases = fs.length ? `<section class="df df-ind kbfaelle"><h3>Passende Fälle</h3><ul>${fs.map(c => `<li><a href="#/fall/${c.id}">${esc(c.title)}</a>${ET.fqHas && ET.fqHas(c.id) ? ` · <a href="#/fallquiz/${c.id}">Fachwissen-Quiz</a>` : ''}</li>`).join('')}</ul></section>` : '';
+    // Kritik 13, F6: gleiche Diagnose in „Verdachtsdiagnose üben“ → Leitbefunde, DD, Red Flags nachlesen
+    const kv = (window.ET_KV || []).find(x => x.id === it.id);
+    if (kv) cases += `<section class="df df-ind kbkv"><h3>Erkennen</h3><p><a href="#/klinische-bilder/zeige/${kv.id}">Leitbefunde, DD und Red Flags: ${esc(kv.name)}</a> · <a href="#/klinische-bilder">Verdachtsdiagnose üben</a></p></section>`;
     if (!(it.voll && it.voll.length)) return cases;
     return cases + `<details class="kbvoll"><summary>Vollständiger Text (Kompendium)</summary>
       ${it.voll.map(s => `<details class="kbsec"><summary>${esc(s.h)}</summary>${paras(s.t)}</details>`).join('')}</details>`;
@@ -27228,7 +27231,7 @@ window.ET = window.ET || {};
     };
   }
   const kvQ = (it) => (it.v || []).map(v => ({
-    id: `kv-${it.id}-${v.n}`, top: `Klinisches Bild · ${(ET.FACH.find(f => f.id === kvFach(it)) || { name: BEREICH[it.bereich][0] }).name}${v.typ ? ' · ' + TYP[v.typ] : ''}`, main: 'Verdachtsdiagnose?', a: '',
+    id: `kv-${it.id}-${v.n}`, top: `Fallvignette · ${(ET.FACH.find(f => f.id === kvFach(it)) || { name: BEREICH[it.bereich][0] }).name}${v.typ ? ' · ' + TYP[v.typ] : ''}`, main: 'Verdachtsdiagnose?', a: '',
     custom: { make: () => makeMC(it, v) }
   }));
   // Kritik 12, F15: Ordner = gemeinsame Fachgebiete (wie Fälle und Krankheitsbilder) statt fünf nummerierter Pakete
@@ -27241,7 +27244,8 @@ window.ET = window.ET || {};
   const nV = KV.reduce((s, it) => s + (it.v || []).length, 0);
 
   makeDeck({
-    key: 'kv', base: '/klinische-bilder', title: 'Klinische Bilder', one: 'Diagnose', many: 'Diagnosen', noSingle: true,
+    key: 'kv', base: '/klinische-bilder', title: 'Verdachtsdiagnose üben', one: 'Diagnose',   // Kritik 13, F6: vorher „Klinische Bilder“ (zu nah an „Krankheitsbilder“)
+    many: 'Diagnosen', noSingle: true,
     items: KV,
     intro: () => `${nV} Fallvignetten zu ${KV.length} Verdachtsdiagnosen: Patientenbild lesen, Verdachtsdiagnose wählen (typisch, atypisch, knifflige Differenzialdiagnose). Falsch = die Karte kommt bald wieder. Darunter zum Nachschlagen: Leitbefunde, DD und Red Flags je Diagnose.`,
     searchPh: 'Suchen, z.B. Halsvenen', pickLabel: 'Eine Diagnose', learnLabel: '',
@@ -27451,7 +27455,9 @@ window.ET = window.ET || {};
       <div class="row"><button type="button" class="btn sm" data-kidset="1" data-d="${d.id}">Kinderdosis</button><button type="button" class="btn sm" data-kidset="0" data-d="${d.id}">Erwachsenendosis</button></div></div>`;
     const p = patient(), on = kidOf(d.id, p), q = patientFor(d.id);
     const warn = on && p.kgEst ? ` <span class="dwarn kidw">Gewicht ${p.ageKnown ? 'aus dem Alter ' : ''}geschätzt (${X.n(q.kg)} kg) – für die Kinderdosis Gewicht eintragen</span>` : '';
-    return `<div class="kidrow"><label class="pchk kidbox"><input type="checkbox" data-kid="${d.id}" ${on ? 'checked' : ''}> Kind</label><span class="note">Kinderdosis laut SAA (dort ohne Altersgrenze angegeben)</span>${warn}</div>`;
+    // Kritik 13, F17: „ohne Altersgrenze“ meinte den Wechsel Kinder-/Erwachsenendosis – die Mindestgrenze (d.alter) steht jetzt daneben
+    const at = (d.alter || '').trim(), lim = !at || /^(keine\.?|entfällt|siehe\b.*)$/i.test(at) ? '' : /^keine\b/i.test(at) ? at.replace(/^./, (x) => x.toUpperCase()) : 'Altersgrenze laut SAA: ' + at;
+    return `<div class="kidrow"><label class="pchk kidbox"><input type="checkbox" data-kid="${d.id}" ${on ? 'checked' : ''}> Kind</label><span class="note">Kinderdosis laut SAA – ein Alter für den Wechsel zur Erwachsenendosis nennt die SAA nicht.</span>${lim ? `<span class="dwarn kidlim">${esc(lim)}</span>` : ''}${warn}</div>`;
   };
   // „Meine Notiz“ je Medikament (Fahrplan Schritt 33, ENTSCHIEDEN 09.12.2026): eine Freitext-Notiz je Medikament in P.drugNotes
   // = { <id>: { n, at } } (et-progress → Sicherung). Direkt unter der Dosis, zugeklappt mit erster Zeile; nur im Einsatz-Tab, nie in Fällen / Prüfung.
@@ -27710,7 +27716,7 @@ window.ET = window.ET || {};
   const fold = (t) => String(t || '').toLowerCase().replace(/ß/g, 'ss').normalize('NFD').replace(/[̀-ͯ]/g, '');
   const flat = (v) => Array.isArray(v) ? v.join(' ') : v || '';
   function searchIndex() {
-    const out = [], add = (type, icon, name, sub, href, extra) => out.push({ type, icon, name, sub, href, n: fold(name), t: fold([name, sub, extra].join(' ')) });
+    const out = [], add = (type, icon, name, sub, href, extra, low) => out.push({ type, icon, name, sub, href, low, n: fold(name), t: fold([name, sub, extra].join(' ')) });
     DRUGS.forEach(d => add('Medikament', '💊', d.name, d.gruppe || '', '#/einsatz/' + d.id, [d.wirkstoff, flat(d.ind), (d.bpr || []).map(b => b.t).join(' '), (X.D[d.id] || []).map(s => s.l).join(' '), dnote(d.id)].join(' ')));
     const SCH = (window.ET_SCHEMATA || { S: [] }).S, REF = window.ET_SCORES || [];
     REF.filter(r => !(ET.WISSEN_SCORES || {})[r.id]).forEach(r => add('Score', '🧮', r.name, r.kurz || '', '#/einsatz-scores/' + r.id, flat(r.anwendung)));
@@ -27718,6 +27724,7 @@ window.ET = window.ET || {};
     add('Schema', '☑', '<c>ABCDE nach Notfallart', 'Prüfen, Normwerte, Sofortmaßnahmen – Erwachsen, Kind, Schwanger, Geriatrisch', '#/herangehensweise/abcde', 'normwerte normalwerte grenzwerte atemfrequenz tachypnoe bradypnoe spo2 blutzucker blutdruck temperatur herzfrequenz kind saeugling schwangerschaft geriatrie trauma xabcde cabcde primary survey');
     add('Score', '🗣️', 'SINNHAFT – Übergabe', 'Übergabe in der Klinik Schritt für Schritt', '#/einsatz-scores/sinnhaft', 'uebergabe klinik');
     (ET.ALGOS || []).forEach(a => add(a.gruppe === 'Reanimation' ? 'Reanimation' : 'Leitsymptom (BPR)', a.gruppe === 'Reanimation' ? '💓' : '🩺', a.name, a.kurz || '', '#/' + (a.gruppe === 'Reanimation' ? 'reanimation' : 'leitsymptome') + '/zeige/' + a.id, [a.def, flat(a.zeichen)].join(' ')));
+    (ET.KB || []).forEach(k => add('Krankheitsbild', '📚', k.name, k.kurz || '', '#/krankheitsbilder/zeige/' + k.id, '', true));   // Kritik 13, F19 (low: eigene kurze Gruppe unter den Treffern): BPR-Vorgehen je Krankheitsbild auch im Einsatz-Tab
     const GR = window.ET_INVASIV_GROUPS || [];
     (window.ET_INVASIV || []).forEach(v => add('Invasive Maßnahme', '💉', v.name, 'SAA S. ' + v.s + ' · ' + ((GR.find(g => g.id === v.gruppe) || {}).name || ''), '#/invasiv/' + v.id, flat(v.ind)));
     return out;
@@ -27727,7 +27734,7 @@ window.ET = window.ET || {};
     return IDX.filter(e => words.every(w => e.t.includes(w)))
       // Gleichstand: wie oft die Suchwörter im Inhalt vorkommen (zentrale Treffer zuerst, z.B. „Krampf“ → Midazolam vor Ibuprofen), dann A–Z
       .map(e => ({ e, r: e.n.startsWith(words[0]) ? 3 : words.every(w => e.n.includes(w)) ? 2 : 1, k: words.reduce((s, w) => s + e.t.split(w).length - 1, 0) }))
-      .sort((a, b) => b.r - a.r || b.k - a.k || a.e.name.localeCompare(b.e.name, 'de')).map(x => x.e);
+      .sort((a, b) => (a.e.low ? 1 : 0) - (b.e.low ? 1 : 0) || b.r - a.r || b.k - a.k || a.e.name.localeCompare(b.e.name, 'de')).map(x => x.e);
   }
   route(/^\/einsatz-ordner$/, () => {
     // Tab „Einsatz“: Sofort-Suche oben, darunter die Bereiche
@@ -27755,8 +27762,11 @@ window.ET = window.ET || {};
       const q = inp.value.trim();
       $('#ehub').hidden = !!q;
       hits = q ? searchHits(IDX, q) : [];
+      // Kritik 13, F19: Krankheitsbilder (BPR-Vorgehen) als eigene Gruppe unter den Treffern, höchstens 3 – Medikamente / Scores bleiben oben
+      const mainH = hits.filter(e => !e.low), kbH = hits.filter(e => e.low).slice(0, 3), row = (e) => [e.href, e.icon, e.name, e.type + (e.sub ? ' · ' + e.sub : '')];
       $('#ehits').innerHTML = !q ? '' : hits.length
-        ? ET.hubRows(hits.slice(0, MAX).map(e => [e.href, e.icon, e.name, e.type + (e.sub ? ' · ' + e.sub : '')])) + (hits.length > MAX ? `<p class="note">${hits.length - MAX} weitere Treffer – genauer suchen.</p>` : '')
+        ? ET.hubRows(mainH.slice(0, MAX).map(row)) + (mainH.length > MAX ? `<p class="note">${mainH.length - MAX} weitere Treffer – genauer suchen.</p>` : '')
+          + (kbH.length ? `<h2 class="sh ekbh">Krankheitsbilder</h2>${ET.hubRows(kbH.map(e => [...row(e), '', 'xk']))}` : '')
         : `<p class="empty">Nichts gefunden zu „${esc(q)}“. Andere Schreibweise oder einen Wirkstoff / ein Symptom versuchen.</p>`;
       if (q && ET.wissenIndex) { if (!WIDX) WIDX = ET.wissenIndex(); const n = searchHits(WIDX, q).length;
         $('#ehits').insertAdjacentHTML('beforeend', ET.crossSearch($('#ehits'), q, n, { k: 'wq', href: '#/wissen', tab: 'Wissen', icon: '🩺', sub: 'Lernseiten, Krankheitsbilder, Herangehensweise, Begriffe' })); }
@@ -28574,7 +28584,7 @@ window.ET = window.ET || {};
         ['#/ekg', '📈', 'EKG-Trainer', 'Rhythmus erkennen, schockbar oder nicht, STEMI lokalisieren'],
         ['#/skills', '🖐️', 'Skill-Trainer', ET.SKILLS ? `${skOk}/${ET.SKILLS.length} Maßnahmen bestanden` : 'Maßnahmen Schritt für Schritt'],
         ['#/lernen/quiz/alle/10', '🎓', 'Quiz gemischt', '10 Fragen aus allen Themenfeldern'],
-        ['#/klinische-bilder', '🔎', 'Klinische Bilder', ET.KV ? `${ET.KV.reduce((s, it) => s + it.v.length, 0)} Vignetten: Verdachtsdiagnose erkennen` : 'Vignette → Verdachtsdiagnose']
+        ['#/klinische-bilder', '🔎', 'Verdachtsdiagnose üben', ET.KV ? `${ET.KV.reduce((s, it) => s + it.v.length, 0)} Vignetten: Verdachtsdiagnose erkennen` : 'Vignette → Verdachtsdiagnose']
       ])}`;
   });
   // ---------- Suche im Tab Wissen (Impeccable Kritik 2, F6): Lernseiten (Seite + Abschnitte), Krankheitsbilder, Herangehensweise, Prüfungsfallen, eigene Begriffe ----------
@@ -28592,6 +28602,7 @@ window.ET = window.ET || {};
       if ((t.fallen || []).length) add('Prüfungsfallen', '⚠', 'Prüfungsfallen: ' + S.name, pg, `#/lernen/thema/${sid}/ls-fallen`, wFlat(t.fallen));
     });
     (ET.KB || []).forEach(k => add('Krankheitsbild', '📚', k.name, k.kurz || '', '#/krankheitsbilder/zeige/' + k.id, wFlat(k)));
+    (ET.KV || []).forEach(k => add('Verdachtsdiagnose', '🔎', k.name, 'Leitbefunde, DD, Red Flags', '#/klinische-bilder/zeige/' + k.id, wFlat([k.kurz, k.leit, k.dd, k.red])));   // Kritik 13, F6
     (ET.HERAN ? ET.HERAN.topics : []).forEach(h => add('Herangehensweise', '🧭', h.t, h.kurz || '', '#/herangehensweise/' + h.id, wFlat(h.abschnitte) + ' ' + (h.such || '')));
     const fa = SCORES.find(x => x.id === 'fallen'); if (fa) add('Prüfungsfallen', '📝', fa.name, fa.kurz || '', '#/wissen/pruefungsfallen', wFlat(fa));
     Object.values(P.notizen || {}).forEach(nz => add('Mein Begriff', '🔖', nz.t, nz.n || '', '#/wissen/begriffe', ''));
@@ -29030,7 +29041,7 @@ window.ET = window.ET || {};
   S.alias(ALIAS);
   Object.entries(ALIAS).forEach(([o, n]) => { const a = ET.P.lern && ET.P.lern[o]; if (!a) return; const b = ET.P.lern[n]; if (!b || a.r + a.w > b.r + b.w) ET.P.lern[n] = a; delete ET.P.lern[o]; ET.save(); });
 
-  const DECK_NAMES = [['luecke', '🧩', 'Wissenslücke', 'Karten aus deinen Fehlern'], ['med', '💊', 'Medikamente'], ['score', '🧮', 'Scores & Schemata'], ['leit', '🩺', 'Leitsymptome'], ['kb', '📚', 'Krankheitsbilder'], ['kv', '🔎', 'Klinische Bilder', 'Vignette → Verdachtsdiagnose'], ['rea', '💓', 'Reanimation'], ['lernen', '🎓', 'Themenfelder', 'Fragen, EKG, Behandlungspfade aus Fällen']];
+  const DECK_NAMES = [['luecke', '🧩', 'Wissenslücke', 'Karten aus deinen Fehlern'], ['med', '💊', 'Medikamente'], ['score', '🧮', 'Scores & Schemata'], ['leit', '🩺', 'Leitsymptome'], ['kb', '📚', 'Krankheitsbilder'], ['kv', '🔎', 'Verdachtsdiagnose üben', 'Fallvignette → Verdachtsdiagnose'], ['rea', '💓', 'Reanimation'], ['lernen', '🎓', 'Themenfelder', 'Fragen, EKG, Behandlungspfade aus Fällen']];
   const deckFilter = (key) => key ? (x) => S.inDeck(x, key) : null;
   // Kritik 8, F2/F3/F5: Bereiche als ganze Zeilen (Linien-Icon, ≥ 44 px), leerer Bereich = „leer“ statt ✓
   const deckRows = (decks, mark = false) => `<div class="srsdecks">${ET.hubRows(decks.map(([k, ic, name, sub]) => { const s = S.summary(deckFilter(k)), n = S.queue(deckFilter(k)).all.length;
@@ -29801,7 +29812,7 @@ window.ET_ANLEITUNG = {
           ['EKG-Trainer', 'Rhythmus erkennen, schockbar oder nicht, STEMI lokalisieren'],
           ['Skill-Trainer', 'Maßnahmen Schritt für Schritt, mit den typischen Fallen'],
           ['Quiz gemischt', '10 Fragen aus allen Themenfeldern'],
-          ['Klinische Bilder', 'kurze Fallvignette → Verdachtsdiagnose']
+          ['Verdachtsdiagnose üben', 'kurze Fallvignette → Verdachtsdiagnose']
         ] },
         { name: 'Wissen', href: '#/wissen', icon: '📖', text: 'Nachlesen und verstehen. Die Suche oben findet Lernseiten, Abschnitte, Krankheitsbilder und deine eigenen Notizen.', items: [
           ['Themenfelder', 'Lernseiten, Quiz und Karteikarten je Themenfeld der Ausbildung'],
@@ -29916,7 +29927,7 @@ window.ET = window.ET || {};
     const got = (ET.BADGES || []).filter(b => (P.badges || {})[b[0]]).length, st = ET.streak ? ET.streak() : { n: 0 };
     const fresh = !played.length && !tfK && !cprDone.length && !skDone.length && !exams.length;   // Kritik 8, F16: ohne Daten keine leeren Balken
     app().innerHTML = `<div class="pagehead"><h1>Profil</h1><p>Level, Lernfortschritt, Erfolge, Sicherung und Einstellungen – alles liegt nur auf diesem Gerät.</p><p class="aprof"><a href="#/anleitung">${ET.ico('📖')} So funktioniert's – Einstieg in die App</a></p></div>
-      ${fresh ? `<section class="panel welcome"><h2>Noch nichts geübt</h2><p>Nach deinem ersten Fall stehen hier Bestwerte, Fortschritt je Themenfeld und deine Abzeichen.</p><div class="row"><a class="btn primary" href="#/faelle">Ersten Fall auswählen</a></div></section>` : ''}
+      ${fresh ? `<section class="panel welcome"><h2>Noch nichts geübt</h2><p>Nach deinem ersten Fall stehen hier Bestwerte, Fortschritt je Themenfeld und deine Abzeichen.</p><div class="row"><a class="btn primary" href="#/fall/${(CASES.filter(c => !c.kits || !c.kits.length).sort((a, b) => a.level - b.level)[0] || CASES[0]).id}">Ersten Fall spielen</a></div></section>` : ''}
       ${ET.gamePanel ? ET.gamePanel() : ''}
       ${needsBackup() ? `<section class="panel backupbar" id="bkWarn"><span>${ET.ico('💾')} <b>${days == null ? 'Dein Lernstand wurde noch nie gesichert.' : `Letzte Sicherung vor ${days} Tagen.`}</b> Er liegt nur in diesem Browser – sichere ihn regelmäßig.</span>
         <span class="row"><button class="btn primary sm" id="bkNow">Jetzt sichern</button><a class="btn sm" href="#/profil/sicherung">Teilen / Übertragen</a></span></section>` : ''}

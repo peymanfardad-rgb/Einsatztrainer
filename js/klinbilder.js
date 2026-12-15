@@ -51,7 +51,7 @@ window.ET = window.ET || {};
     };
   }
   const kvQ = (it) => (it.v || []).map(v => ({
-    id: `kv-${it.id}-${v.n}`, top: `Klinisches Bild · ${(ET.FACH.find(f => f.id === kvFach(it)) || { name: BEREICH[it.bereich][0] }).name}${v.typ ? ' · ' + TYP[v.typ] : ''}`, main: 'Verdachtsdiagnose?', a: '',
+    id: `kv-${it.id}-${v.n}`, top: `Fallvignette · ${(ET.FACH.find(f => f.id === kvFach(it)) || { name: BEREICH[it.bereich][0] }).name}${v.typ ? ' · ' + TYP[v.typ] : ''}`, main: 'Verdachtsdiagnose?', a: '',
     custom: { make: () => makeMC(it, v) }
   }));
   // Kritik 12, F15: Ordner = gemeinsame Fachgebiete (wie Fälle und Krankheitsbilder) statt fünf nummerierter Pakete
@@ -64,7 +64,8 @@ window.ET = window.ET || {};
   const nV = KV.reduce((s, it) => s + (it.v || []).length, 0);
 
   makeDeck({
-    key: 'kv', base: '/klinische-bilder', title: 'Klinische Bilder', one: 'Diagnose', many: 'Diagnosen', noSingle: true,
+    key: 'kv', base: '/klinische-bilder', title: 'Verdachtsdiagnose üben', one: 'Diagnose',   // Kritik 13, F6: vorher „Klinische Bilder“ (zu nah an „Krankheitsbilder“)
+    many: 'Diagnosen', noSingle: true,
     items: KV,
     intro: () => `${nV} Fallvignetten zu ${KV.length} Verdachtsdiagnosen: Patientenbild lesen, Verdachtsdiagnose wählen (typisch, atypisch, knifflige Differenzialdiagnose). Falsch = die Karte kommt bald wieder. Darunter zum Nachschlagen: Leitbefunde, DD und Red Flags je Diagnose.`,
     searchPh: 'Suchen, z.B. Halsvenen', pickLabel: 'Eine Diagnose', learnLabel: '',

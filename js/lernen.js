@@ -95,7 +95,7 @@ window.ET = window.ET || {};
         ['#/ekg', '📈', 'EKG-Trainer', 'Rhythmus erkennen, schockbar oder nicht, STEMI lokalisieren'],
         ['#/skills', '🖐️', 'Skill-Trainer', ET.SKILLS ? `${skOk}/${ET.SKILLS.length} Maßnahmen bestanden` : 'Maßnahmen Schritt für Schritt'],
         ['#/lernen/quiz/alle/10', '🎓', 'Quiz gemischt', '10 Fragen aus allen Themenfeldern'],
-        ['#/klinische-bilder', '🔎', 'Klinische Bilder', ET.KV ? `${ET.KV.reduce((s, it) => s + it.v.length, 0)} Vignetten: Verdachtsdiagnose erkennen` : 'Vignette → Verdachtsdiagnose']
+        ['#/klinische-bilder', '🔎', 'Verdachtsdiagnose üben', ET.KV ? `${ET.KV.reduce((s, it) => s + it.v.length, 0)} Vignetten: Verdachtsdiagnose erkennen` : 'Vignette → Verdachtsdiagnose']
       ])}`;
   });
   // ---------- Suche im Tab Wissen (Impeccable Kritik 2, F6): Lernseiten (Seite + Abschnitte), Krankheitsbilder, Herangehensweise, Prüfungsfallen, eigene Begriffe ----------
@@ -113,6 +113,7 @@ window.ET = window.ET || {};
       if ((t.fallen || []).length) add('Prüfungsfallen', '⚠', 'Prüfungsfallen: ' + S.name, pg, `#/lernen/thema/${sid}/ls-fallen`, wFlat(t.fallen));
     });
     (ET.KB || []).forEach(k => add('Krankheitsbild', '📚', k.name, k.kurz || '', '#/krankheitsbilder/zeige/' + k.id, wFlat(k)));
+    (ET.KV || []).forEach(k => add('Verdachtsdiagnose', '🔎', k.name, 'Leitbefunde, DD, Red Flags', '#/klinische-bilder/zeige/' + k.id, wFlat([k.kurz, k.leit, k.dd, k.red])));   // Kritik 13, F6
     (ET.HERAN ? ET.HERAN.topics : []).forEach(h => add('Herangehensweise', '🧭', h.t, h.kurz || '', '#/herangehensweise/' + h.id, wFlat(h.abschnitte) + ' ' + (h.such || '')));
     const fa = SCORES.find(x => x.id === 'fallen'); if (fa) add('Prüfungsfallen', '📝', fa.name, fa.kurz || '', '#/wissen/pruefungsfallen', wFlat(fa));
     Object.values(P.notizen || {}).forEach(nz => add('Mein Begriff', '🔖', nz.t, nz.n || '', '#/wissen/begriffe', ''));

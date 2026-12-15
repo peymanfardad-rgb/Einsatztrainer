@@ -1687,6 +1687,18 @@ details.adv[open]>summary::after{transform:rotate(180deg)}
 /* F38: Fälle-Filter */
 .ffilt{margin:4px 0 10px}
 .ffilt{flex-wrap:wrap;overflow:visible}
+/* ===== Kritik 13, Schritt 3: Nachschlagen + Namen ===== */
+/* F17: „Kind“ als Schalter-Chip wie sonst in der App; Altersgrenze als Hinweis */
+.kidrow .kidbox{position:relative;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:8px 16px;border:1px solid var(--line);border-radius:999px;background:var(--surface);font-weight:700;cursor:pointer}
+.kidrow .kidbox input{position:absolute;opacity:0;width:1px;height:1px;margin:0}
+.kidrow .kidbox::before{content:"";width:14px;height:14px;border-radius:50%;border:2px solid var(--muted)}
+.kidrow .kidbox:has(input:checked){background:var(--accent);border-color:var(--accent);color:#fff}
+.kidrow .kidbox:has(input:checked)::before{border-color:#fff;background:#fff;box-shadow:inset 0 0 0 3px var(--accent)}
+.kidrow .kidbox:has(input:focus-visible){outline:3px solid var(--focus,var(--accent));outline-offset:2px}
+.kidrow .kidlim{display:block;margin-top:6px}
+/* F19: Krankheitsbilder als eigene Gruppe unter den Einsatz-Treffern */
+#ehits .ekbh{margin:16px 0 6px;font-size:.9rem;font-weight:700;color:var(--muted)}
+
 /* ===== Kritik 13, Schritt 2: Platz auf dem Handy in Fall + Megacode ===== */
 /* F14: klare Stufen im Spiel – Falltitel > Abschnitt > Text */
 .playbar .pt .hb{font-size:1.3rem;line-height:1.15}
