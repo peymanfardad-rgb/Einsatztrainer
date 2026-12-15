@@ -11,6 +11,14 @@ window.ET = window.ET || {};
     // Karteikarten (FSRS): fällige zuerst, dann neue bis zum Tageslimit – Wissenslücke ist dabei
     const q = ET.SRS.queue(null), due = q.learn.length + q.review.length, gd = gapDue().length;
     if (due || q.fresh.length) recs.push({ i: '🃏', t: due ? `${due} ${due === 1 ? 'Karte' : 'Karten'} fällig${q.fresh.length ? ` · ${q.fresh.length} neu` : ''}` : `${q.fresh.length} neue Karten für heute`, d: gd ? `Davon ${gd} aus der Wissenslücke – Fehler wiederholen, solange sie frisch sind.` : 'Alle Bereiche der App: fällige zuerst, dann neue.', h: '#/karten/lernen' });
+    // Kritik 13, F7: letzter Fall unter 65 % (letzte 3 Tage) → zuerst dessen Lernseite, sonst Fachwissen-Quiz, sonst Fehler üben
+    const lr = P.runs[P.runs.length - 1], lc = lr && lr.pct < 65 && Date.now() - lr.at < 3 * 864e5 && CASES.find(x => x.id === lr.id);
+    if (lc) {
+      const sub = caseSub(lc), S = (ET.SUBS || {})[sub], of = `Zum Fall „${lc.title}“ (${lr.pct} %)`;
+      if (ET.THEMEN && ET.THEMEN[sub]) recs.push({ i: '📖', t: `Nacharbeiten: ${S ? S.name : 'Lernseite'}`, d: `${of} – erst lesen, dann nochmal spielen.`, h: `#/lernen/thema/${sub}`, x: 'nach' });
+      else if (ET.fqHas && ET.fqHas(lc.id)) recs.push({ i: '🎓', t: `Nacharbeiten: Fachwissen-Quiz „${lc.title}“`, d: `${of} – das Wissen hinter dem Fall.`, h: `#/fallquiz/${lc.id}`, x: 'nach' });
+      else recs.push({ i: '🎓', t: `Nacharbeiten: Fehler aus „${lc.title}“`, d: `${of} – die fehlenden Punkte als Karten.`, h: `#/luecken/fall/${lc.id}`, x: 'nach' });
+    }
     const tfs = L.felder.map(f => { const m = mastery(f.id); return { f, p: m.n ? m.k / m.n : 0 }; }).sort((a, b) => a.p - b.p);
     const weak = tfs[0];
     // noch nichts geübt: kein „schwächstes Themenfeld (0 %)“, sondern ein Einstieg (Impeccable Kritik 2, F5)
@@ -67,7 +75,7 @@ window.ET = window.ET || {};
     const welcome = !P.runs.length && !P.welcomeDone && !sv && firstCase;
     // nach einem schwachen Fall (< 65 %): „Nochmal“ ist der Hauptknopf, der Zufallsfall daneben (Impeccable Kritik 4, F10)
     const retry = !sv && lastCase && lastRun.pct < 65;
-    const lastBtn = lastCase ? `<a class="btn ${retry ? 'primary ' : ''}big" href="#/fall/${lastCase.id}" id="lastCase" title="Den zuletzt gespielten Fall noch einmal spielen">${retry ? 'Nochmal' : 'Letzter Fall'}: ${esc(lastCase.title)}${retry ? ` <small>(${lastRun.pct} %)</small>` : ''}</a>` : '';
+    const lastBtn = lastCase ? `<a class="btn ${retry ? 'primary ' : ''}big" href="#/fall/${lastCase.id}" id="lastCase" title="Den zuletzt gespielten Fall noch einmal spielen"><span>${retry ? 'Nochmal' : 'Letzter Fall'}: ${esc(lastCase.title)}${retry ? ` <small>(${lastRun.pct}&nbsp;%)</small>` : ''}</span></a>` : '';
     app().innerHTML = `<div class="pagehead"><h1>Heute</h1></div>
     ${welcome ? `<section class="panel welcome" id="welcome"><h2>Willkommen im EinsatzTrainer</h2>
       <p>Du übst Fälle wie echte Einsätze nach SAA/BPR 2025: Alarmierung lesen, einschätzen, handeln, übergeben. Ein Fall dauert 5–10 Minuten, danach siehst du deine Bewertung.</p>

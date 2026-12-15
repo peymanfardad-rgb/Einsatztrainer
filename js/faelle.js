@@ -73,7 +73,7 @@ window.ET = window.ET || {};
   let RUN = null, CASE = null;
   const NORMAL = { hf: [60, 100], rrs: [100, 160], spo2: [94, 100], af: [10, 20], gcs: [15, 15], bz: [70, 180], temp: [36, 38], etco2: [35, 45] };
   const BOUNDS = { hf: [0, 230], rrs: [40, 260], rrd: [20, 150], spo2: [50, 100], af: [4, 50], gcs: [3, 15], bz: [15, 600], temp: [30, 42], nrs: [0, 10], etco2: [5, 99] };
-  CASES.forEach(c => { if (c.start.etco2 == null) c.start.etco2 = 38; Object.assign(c, (window.ET_CASE_EXTRA || {})[c.id] || {}); });   // Zusatzfelder: data/case-extra.js
+  CASES.forEach(c => { if (c.start.etco2 == null) c.start.etco2 = 38; Object.assign(c, (window.ET_CASE_EXTRA || {})[c.id] || {}); if (!c.flWhy) c.flWhy = (window.ET_CASE_FLWHY || {})[c.id] || ''; });   // Zusatzfelder: data/case-extra.js
   // Schutzreflexe (Lidschlussreflex, Guedel / Wendl): Fall-Vorgabe c.reflex, sonst aus dem aktuellen GCS (≥ 9 vorhanden, 6–8 abgeschwächt, ≤ 5 erloschen)
   const reflexOf = (c, r) => c.reflex || (r.v.gcs >= 8.5 ? 'vorhanden' : r.v.gcs >= 5.5 ? 'abgeschwächt' : 'erloschen');   // etCO₂ (Kapnografie): Standard Normokapnie, sonst start.etco2 im Fall
   // ---------- GCS aus Augen / Verbal / Motorik (Fahrplan 28) ----------
@@ -558,8 +558,7 @@ window.ET = window.ET || {};
     const valTxt = { hf: `${pt.hf}/min`, rr: `${pt.rrs} mmHg`, spo2: `${pt.spo2} %`, af: `${pt.af}/min`, gcs: pt.gcsN && id !== 'gcsscore' ? `GCS ${pt.gcs}` : pt.gcs >= 15 ? 'wach, orientiert' : 'verändert – siehe Befund', temp: `${String(pt.temp.toFixed ? pt.temp.toFixed(1) : pt.temp).replace('.', ',')} °C` };
     const needs = [...new Set(items.flatMap(it => [it.need, it.need2]).filter(Boolean))];
     // Befunde aus dem Einsatz (Untersuchung, Anamnese, Lage) – Grundlage für die eigene Berechnung
-    const scLabels = ACTIONS.filter(x => x.g === 'sc').map(x => x.l);
-    const finds = RUN.log.filter(l => (l.kind === 'info' || l.kind === 'event') && l.b && !['Dosis', 'Fehler', 'Hinweis', 'Schema'].includes(l.b) && !scLabels.includes(l.b) && !/bereits erledigt/.test(l.x));
+    const finds = findsOf();
     const P0 = DOSIS.casePatient(c);
     d.innerHTML = `<form method="dialog" class="ho scd">
       <div class="scres" id="scres"><span class="scn">${esc(def.name)}</span><b id="scbig">–</b><span id="sctxt"></span></div>
@@ -955,7 +954,8 @@ window.ET = window.ET || {};
   // ---------- Ersteindruck (First Look): vor der ersten Maßnahme selbst einschätzen (Einstellung SET.firstLook, Standard: an) ----------
   const firstLook = () => SET.firstLook !== false;
   const FL_NAME = { kritisch: 'kritisch', zeitkritisch: 'nicht kritisch, aber zeitkritisch (ABC stabil)', nicht: 'nicht kritisch' };
-  const FL_OPTS = [['kritisch', 'Kritisch', 'ABCDE-Problem – sofort handeln'], ['zeitkritisch', 'Nicht kritisch, aber zeitkritisch', 'ABC stabil, das Krankheitsbild braucht schnell die Klinik'], ['nicht', 'Nicht kritisch', 'ABC stabil, kein Zeitdruck']];
+  // Kritik 13, F2: Optionen nennen das Kriterium (welcher Befund), nicht eine Diagnose
+  const FL_OPTS = [['kritisch', 'Kritisch', 'Störung in A, B, C oder D – z. B. Atemnot, Zyanose, Schockzeichen (blass, kaltschweißig), starke Blutung, Bewusstseinsstörung, Krampf'], ['zeitkritisch', 'Nicht kritisch, aber zeitkritisch', 'Wach, A, B, C stabil – aber ein Krankheitsbild mit engem Zeitfenster (z. B. Schlaganfall, Gefäßverschluss, Geburt)'], ['nicht', 'Nicht kritisch', 'Wach, A, B, C stabil, kein enges Zeitfenster']];
   const needFL = () => firstLook() && CASE.krit && RUN.fl == null && !RUN.finished;
   function drawFL() {
     $('#acts').innerHTML = `<div class="panel flpanel" id="fl"><h2 class="flh">Ersteindruck: Wie wirkt der Patient auf den ersten Blick?</h2><p>Lies Alarmierung und Lage – erst entscheiden, dann handeln. Monitor und Maßnahmen erscheinen nach deiner Einschätzung.</p>
@@ -969,7 +969,8 @@ window.ET = window.ET || {};
     const sc = $('.scene'); if (sc) sc.open = false;   // Alarm zuklappen: Monitor und Maßnahmen rücken hoch (Impeccable Kritik 4, F3)
     const ok = k === CASE.krit;
     const cap = (x) => x.charAt(0).toUpperCase() + x.slice(1);   // Kritik 7, F8: Satzanfang groß, falsche Einschätzung rot
-    logIt(ok ? 'info' : 'err', 'Deine Einschätzung', ok ? `${cap(FL_NAME[k])} – richtig.` : `${cap(FL_NAME[k])} – falsch. Richtig wäre: ${FL_NAME[CASE.krit]}.`);
+    const why = CASE.flWhy ? ' ' + CASE.flWhy : '';   // Kritik 13, F2: Urteil mit Begründung
+    logIt(ok ? 'info' : 'err', 'Deine Einschätzung', ok ? `${cap(FL_NAME[k])} – richtig.${why}` : `${cap(FL_NAME[k])} – falsch. Richtig wäre: ${FL_NAME[CASE.krit]}.${why}`);
     updatePlay();
   }
   function drawActs() {
@@ -1086,7 +1087,7 @@ window.ET = window.ET || {};
     const pl = $('.play'); if (pl) pl.classList.toggle('nomon', !curve && !Object.keys(m).some(k => m[k]));
     syncMini();
     drawActs();
-    const nDone = Object.keys(r.done).filter(k => k !== 'ersteindruck').length; if ($('#acthint')) $('#acthint').hidden = nDone > 0; ['#finish', '#finish2'].forEach(id => { const fbtn = $(id); if (fbtn) fbtn.classList.toggle('primary', nDone >= 3); });   // Übergabe wird nach 3 Maßnahmen zum Hauptknopf (Impeccable Kritik 6, F18)
+    const nDone = Object.keys(r.done).filter(k => k !== 'ersteindruck').length; if ($('#acthint')) $('#acthint').hidden = nDone > 0; const hoNow = nDone >= 3 && coreShare() >= 0.6; ['#finish', '#finish2'].forEach(id => { const fbtn = $(id); if (fbtn) fbtn.classList.toggle('primary', hoNow); });   // Kritik 13, F10: erst wenn ≥ 60 % der bewerteten Kernmaßnahmen erledigt sind; vorher: Übergabe wird nach 3 Maßnahmen zum Hauptknopf (Impeccable Kritik 6, F18)
     ['#undo', '#undo2'].forEach(id => { const ub = $(id); if (ub) { ub.disabled = !UNDO.length; ub.title = UNDO.length ? 'Rückgängig: ' + UNDO[UNDO.length - 1].label : 'Noch nichts rückgängig zu machen'; } });
     saveRun();
   }
@@ -1105,10 +1106,24 @@ window.ET = window.ET || {};
     // Kritik 10, F16: Gruppen zum Aufklappen – offen ist nur die Gruppe mit dem gewählten Ziel
     return `<div class="tgtop">${TG_TOP.filter(k => TARGETS[k]).map(tgOpt).join('')}</div><p class="tgsub">Spezialklinik nach Fachgebiet:</p>`
       + grp.filter(([, ks]) => ks.length).map(([n, ks]) => `<details class="tggrp" ${ks.includes(RUN.tg) ? 'open' : ''}><summary class="tgh">${esc(n)} <span>${ks.length}</span></summary>${ks.map(tgOpt).join('')}</details>`).join(''); };
+  // Befunde aus dem Einsatz (Untersuchung, Anamnese, Lage) – Score-Dialog und Übergabe (Kritik 13, F3)
+  function findsOf() {
+    const scLabels = ACTIONS.filter(x => x.g === 'sc').map(x => x.l);
+    return RUN.log.filter(l => (l.kind === 'info' || l.kind === 'event') && l.b && !['Dosis', 'Fehler', 'Hinweis', 'Schema', 'Deine Einschätzung'].includes(l.b) && !scLabels.includes(l.b) && !/bereits erledigt/.test(l.x));
+  }
+  function hoBefunde() {
+    const bf = findsOf(), ek = (RUN.ekgs || []).slice(-1), mv = $('#minivit');
+    return `<details class="dinstr hobef"><summary>Befunde ansehen</summary><div class="scinfo">
+      ${mv && mv.innerHTML ? `<p class="minivit hovit">${mv.innerHTML}</p>` : ''}
+      ${ek.length ? ekgHTML(ek[0], 0, ek) : ''}
+      ${bf.length ? `<ul class="scfind">${bf.slice(-10).map(l => `<li><span class="m">${pad2(l.m)}′</span> <b>${esc(l.b)}.</b> ${esc(l.x)}</li>`).join('')}</ul>` : '<p class="note">Noch keine Befunde erhoben (Untersuchung, Anamnese).</p>'}
+    </div></details>`;
+  }
   function openHandover() {
     const c = CASE, d = $('#handover');
     d.innerHTML = `<form method="dialog" class="ho">
       <header class="hohead"><h2 tabindex="-1">Übergabe & Transport</h2><button class="dx" value="cancel" aria-label="Schließen und weiter versorgen">×</button></header>
+      ${hoBefunde()}
       <fieldset><legend>Verdachtsdiagnose</legend>${dxOrder().map(i => `<label class="opt"><input type="radio" name="dx" value="${i}" ${RUN.dx === i ? 'checked' : ''}><span>${esc(c.dx.opts[i])}</span></label>`).join('')}</fieldset>
       <fieldset class="tgset"><legend>Transportziel</legend>${tgGroups()}</fieldset>
       <p class="hoab"><button type="button" class="btn ghost sm" id="hoAbort">Abbrechen ohne Wertung</button></p>
@@ -1156,6 +1171,19 @@ window.ET = window.ET || {};
     }
     return out.length ? ` SAA-Dosis für diesen Patienten: ${out.join('; ')}${ids.length > 1 && !s.all ? ' (eine der Möglichkeiten)' : ''}.` : '';
   }
+  // Anteil der bewerteten Kernmaßnahmen (any / all / after, nach Punkten), die schon erledigt sind – ohne Fall-Bewertung: 1 (Kritik 13, F10)
+  function coreShare() {
+    const r = RUN, pos = (CASE.score || []).filter(s => s.any || s.all || s.after), tot = pos.reduce((a, s) => a + s.pts, 0);
+    if (!tot) return 1;
+    const got = pos.reduce((a, s) => {
+      let ok = false;
+      if (s.any) ok = s.any.some(isDone);
+      if (s.all) ok = [s.all, ...(s.alt || [])].some(set => set.every(isDone));
+      if (s.after) { const [x, y] = s.after; ok = !!(r.seq[x] && r.seq[y] && Math.max(...r.seq[x]) > Math.min(...r.seq[y])); }
+      return a + (ok ? s.pts : 0);
+    }, 0);
+    return got / tot;
+  }
   function evaluate() {
     const c = CASE, r = RUN, items = [];
     const first = (ids) => Math.min(...ids.filter(isDone).map(i => r.done[i]));
@@ -1182,7 +1210,7 @@ window.ET = window.ET || {};
     }
     // Pflichtpunkte für alle Fälle (Fahrplan 25 Teil 4) – nur, wenn der Fall den Punkt nicht schon selbst bewertet
     const scored = (ids) => (c.score || []).some(s => [...(s.any || []), ...(s.all || []), ...(s.alt || []).flat()].some(i => ids.includes(i)));
-    if (c.krit && (firstLook() || r.fl != null)) { const ok = r.fl === c.krit; items.push({ label: 'Ersteindruck', pts: ok ? 2 : 0, max: 2, why: ok ? 'Richtig eingeschätzt: ' + FL_NAME[c.krit] + '.' : `Deine Einschätzung: ${r.fl ? FL_NAME[r.fl] : 'keine'}. Richtig: ${FL_NAME[c.krit]}.` }); }
+    if (c.krit && (firstLook() || r.fl != null)) { const ok = r.fl === c.krit; items.push({ label: 'Ersteindruck', pts: ok ? 2 : 0, max: 2, why: (ok ? 'Richtig eingeschätzt: ' + FL_NAME[c.krit] + '.' : `Deine Einschätzung: ${r.fl ? FL_NAME[r.fl] : 'keine'}. Richtig: ${FL_NAME[c.krit]}.`) + (c.flWhy ? ' ' + c.flWhy : '') }); }
     if (c.lag && !scored(c.lag.ok)) { const ok = c.lag.ok.some(isDone); items.push({ label: 'Lagerung', pts: ok ? 2 : 0, max: 2, why: ok ? '' : 'Richtig: ' + c.lag.ok.map(i => ACT[i] ? ACT[i].l : i).join(' oder ') + '.' }); }
     if (!scored(['sampler'])) { const ok = isDone('sampler'); items.push({ label: 'SAMPLER-Anamnese', pts: ok ? 2 : 0, max: 2, why: ok ? '' : 'Jeder Einsatz braucht eine SAMPLER-Anamnese – beim bewusstlosen Patienten als Fremdanamnese.' }); }
     if ((c.agb || c.start.gcs <= 12 || (r.gmin != null && r.gmin < 12.5)) && !scored(['agb', 'absaugen'])) {
@@ -1290,8 +1318,8 @@ window.ET = window.ET || {};
     // Kritik 11, F12: Fehler sofort üben – unter 65 % der Hauptknopf (Lückenkarten dieses Falls), sonst unter „Weiter üben“
     const gapN = ET.gapCaseN ? ET.gapCaseN(c.id) : 0, gapFirst = gapN > 0 && !quizFirst;
     const gapB = (cls) => `<a class="btn${cls}" href="#/luecken/fall/${c.id}" id="gapgo">Fehler aus diesem Fall üben (${gapN})</a>`;
-    const more = [quizFirst || gapFirst ? againB(' sm') : '', quizFirst ? (gapN ? gapB(' sm') : '') : fq ? quizB(' sm') : '', `<a class="btn sm" href="#/fall/zufall" id="dice2">Zufallsfall</a>`]
-      .concat(ET.skillsUsed ? ET.skillsUsed(r.own).map(sk => `<a class="btn sm" href="#/skills/${sk.id}" title="${esc(ET.skRecTxt(sk))}">Skill üben: ${esc(sk.name)}</a>`) : []).filter(Boolean);
+    const more = [quizFirst || gapFirst ? againB(' sm') : '', quizFirst ? (gapN ? gapB(' sm') : '') : fq ? quizB(' sm') : '']   // Kritik 13, F9: kein Zufallsfall mehr hier, höchstens ein Skill
+      .concat(ET.skillsUsed ? ET.skillsUsed(r.own).slice(0, 1).map(sk => `<a class="btn sm" href="#/skills/${sk.id}" title="${esc(ET.skRecTxt(sk))}">Skill üben: ${esc(sk.name)}</a>`) : []).filter(Boolean);
     const errLi = (e) => `<li class="${e.sev === 'err' ? 'no' : 'part'}"><span class="ic">${e.sev === 'err' ? '✗' : '!'}</span><span>${esc(e.t)}<span class="why">${esc(e.w)}</span></span><span class="pts">${e.sev === 'err' ? '−2' : ''}</span></li>`;
     const checkLi = (i) => { const cl = i.pts === i.max ? 'ok' : i.pts > 0 ? 'part' : 'no'; return `<li class="${cl}"><span class="ic">${cl === 'ok' ? '✓' : cl === 'part' ? '◐' : '✗'}</span><span>${esc(i.label)}${i.why ? `<span class="why">${esc(i.why)}</span>` : ''}</span><span class="pts">${i.pts}/${i.max}</span></li>`; };
     // Kritik 10, F1: aus „Letzte Fälle“ geöffnet → zurück ins Profil, mit Datum
@@ -1304,7 +1332,7 @@ window.ET = window.ET || {};
           <div class="verdict">${verdict}${newBest ? ' <span class="tag good">Neuer Bestwert</span>' : firstTry ? ' <span class="tag">Erster Versuch</span>' : ''}</div>
           <p class="note">Falldauer ${r.t} min · ${Object.keys(r.done).length} ${Object.keys(r.done).length === 1 ? 'Maßnahme' : 'Maßnahmen'}${errN ? ` · ${errN} Fehler (je −2 Punkte)` : ''}${meds.length ? ` · Medikamente: ${esc(meds.join(', '))}` : ''}</p>
           ${fewActs ? '<p class="note">Weniger als 2 Maßnahmen – Versäumtes kommt nicht in die Wissenslücke, nur echte Fehler.</p>' : ''}
-          <div class="row dnext">${gapFirst ? gapB(' primary') : quizFirst ? quizB(' primary') : againB(' primary')}<a class="btn" href="#/fall/${next.id}">Nächster Fall</a></div>${gm.length && !past ? `<p class="gline">${gm.map(esc).join(' · ')}</p>` : ''}
+          <div class="row dnext">${gapFirst ? gapB(' primary') : quizFirst ? quizB(' primary') : againB(' primary')}<a class="btn" href="#/fall/${next.id}" id="nextcase">Nächster Fall: ${esc(next.title)}</a></div>${gm.length && !past ? `<p class="gline">${gm.map(esc).join(' · ')}</p>` : ''}
           </section>
         ${good.length ? `<section class="panel dgood"><h3>Gut gemacht</h3><ul class="checks">${good.map(checkLi).join('')}</ul></section>` : ''}
         ${miss.length || harm.length ? `<section class="panel dfirst"><h3>Beim nächsten Mal zuerst</h3>${harm.length ? `<p class="dharm">Das hat dem Patienten geschadet:</p><ul class="checks">${harm.map(errLi).join('')}</ul>` : ''}${miss.length ? `${harm.length ? '<p class="dharm">Und diese Punkte fehlten:</p>' : ''}<ul class="checks">${miss.map(checkLi).join('')}</ul>` : ''}</section>` : ''}
@@ -1329,7 +1357,6 @@ window.ET = window.ET || {};
     // Kritik 8, F20: Abschnitte der Auswertung sind Ebene 2, ihre Unterpunkte Ebene 3 (vorher h1 → h3 / h4)
     const swapTag = (h, t) => { const n = document.createElement(t); [...h.attributes].forEach(a => n.setAttribute(a.name, a.value)); while (h.firstChild) n.appendChild(h.firstChild); h.replaceWith(n); };
     $$('#app .result h3').forEach(h => swapTag(h, 'h2')); $$('#app .result h4').forEach(h => swapTag(h, 'h3'));
-    $('#dice2').onclick = () => { NEW_BLIND = true; };
     $('#again').onclick = () => { startCase(c); location.hash = '#/fall/' + c.id; render(); };
     if (ET.ueBind) ET.ueBind(c, r);
     // Übergabe-Entwurf mit der gespeicherten Auswertung sichern (ueBind schreibt ihn in r.ueText)

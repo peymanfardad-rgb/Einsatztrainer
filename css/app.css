@@ -1687,6 +1687,13 @@ details.adv[open]>summary::after{transform:rotate(180deg)}
 /* F38: Fälle-Filter */
 .ffilt{margin:4px 0 10px}
 .ffilt{flex-wrap:wrap;overflow:visible}
+/* ===== Kritik 13, Schritt 1: Befunde in der Übergabe (F3) ===== */
+.hobef{margin:0 0 12px}
+.hobef .hovit{margin:0 0 10px}
+.hobef .ekgp{margin:0 0 10px}
+.hobef .ekgp h4{font-size:.9rem;margin:0 0 4px}
+#nextcase{white-space:normal;text-align:left}
+
 /* ===== Polish nach Kritik 12 (1.140.1) ===== */
 /* Kopfleiste bleibt auf allen Seiten gleich breit (Leseseiten verengen nur den Inhalt); Bildlaufleiste verschiebt nichts */
 html{scrollbar-gutter:stable}
