@@ -12,7 +12,7 @@ window.ET = window.ET || {};
 
   // Maßnahmen, die in die Übergabe-„Handlung“ gehören: alles außer Untersuchung, Messung, Scores und Organisation
   const NO_H = new Set(['lage', 'ersteindruck', 'na', 'nachalarm', 'gefahr', 'giftnotruf', 'voranmeldung', 'rsi_vorb', 'katecho_vorb', 'psa', 'warten',
-    'atemweg', 'af', 'spo2', 'auskult', 'kapno', 'puls', 'haut', 'rr', 'monitor', 'ekg12', 'ekg_rechts', 'rr_beide', 'telemetrie', 'pads', 'blutentnahme',
+    'atemweg', 'af', 'spo2', 'auskult', 'thorax', 'th_i', 'th_pa', 'th_pe', 'th_a', 'th_f', 'abdomen', 'ab_i', 'ab_a', 'ab_pa', 'ab_pe', 'ab_f', 'kapno', 'puls', 'haut', 'rr', 'monitor', 'ekg12', 'ekg_rechts', 'rr_beide', 'telemetrie', 'pads', 'blutentnahme',
     'gcs', 'pupillen', 'lidreflex', 'bz', 'befast', 'neuro', 'bodycheck', 'temp', 'nrs', 'sampler', 'opqrst', 'asservieren']);
   const NORMAL = { hf: [60, 100], rrs: [100, 160], spo2: [94, 100], af: [10, 20], gcs: [15, 15], bz: [70, 180], temp: [36, 38] };
   const num = (k, x) => k === 'temp' ? (+x).toFixed(1).replace('.', ',') : String(Math.round(x));
@@ -89,7 +89,7 @@ window.ET = window.ET || {};
 
   // Fahrplan 31: „Patientendaten & aktueller Zustand“ – NUR was in diesem Durchgang erhoben wurde (wie ein Einsatzprotokoll),
   // nie die Verdachtsdiagnose. Daten aus RUN: m0 (erster Messwert), meas (letzter Messwert), seen (Monitor läuft), acts (+ li = Protokolleintrag), log.
-  const BEF = ['atemweg', 'spatel', 'auskult', 'kapno', 'puls', 'haut', 'rr_beide', 'pupillen', 'lidreflex', 'gcs', 'befast', 'neuro', 'bodycheck', 'vkof'];
+  const BEF = ['atemweg', 'spatel', 'auskult', 'th_i', 'th_pa', 'th_pe', 'th_a', 'th_f', 'kapno', 'puls', 'haut', 'rr_beide', 'pupillen', 'lidreflex', 'gcs', 'befast', 'neuro', 'bodycheck', 'ab_i', 'ab_a', 'ab_pa', 'ab_pe', 'ab_f', 'vkof'];
   const EKG_IDS = { monitor: 'Monitor-EKG', pads: 'Defi-/Pacer-Elektroden', ekg12: '12-Kanal-EKG geschrieben', ekg_rechts: 'Erweiterte Ableitungen geschrieben', telemetrie: '12-Kanal-EKG übertragen' };
   function protokollHTML(c, r) {
     if (!r) return '';

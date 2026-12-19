@@ -170,6 +170,7 @@
       score: [
         { l: 'Schmerzanamnese (OPQRST)', any: ['opqrst'], pts: 2, why: 'Hochrisiko-Schmerz: abrupt, sehr stark, reißend, Brust / Rücken / Bauch, wandernd.' },
         { l: 'Pulse & RR seitenvergleichend', any: ['rr_beide'], pts: 3, by: 12, why: '„Thoraxschmerz plus 1“: Pulsdefizit ist ein stärkerer Hinweis auf eine Dissektion als eine Blutdruckdifferenz. Der höhere Wert zählt.' },
+        { l: 'Abdomen vorsichtig untersucht (Palpation)', any: ['ab_pa'], pts: 1, why: 'Der Schmerz wandert in den Bauch: Druckschmerz im Oberbauch, kein pulsierender Tumor. Bei pulsierender Resistenz sofort aufhören (Rupturgefahr).' },
         { l: 'Erweiterte Anamnese', any: ['sampler'], pts: 2, why: 'Bekanntes Aortenaneurysma und positive Familienanamnese = Hochrisiko-Anamnese.' },
         { l: '12-Kanal-EKG', any: ['ekg12'], pts: 2, by: 12, why: 'ACS als Differenzialdiagnose. Vorsicht: Auch ST-Hebungen sind beim Aortensyndrom möglich.' },
         { l: 'Venöser Zugang', any: ['iv'], pts: 1, why: '' },

@@ -1761,3 +1761,20 @@ html{scrollbar-gutter:stable}
   #folders details.folder>summary::after,#szfolders details.folder>summary::after{order:2}
 }
 .ffilt .chip{padding:8px 12px}
+
+/* ===== Schritt 38: IPPAF-Auswahl (Thorax / Abdomen) – jeder Schritt einzeln, Befunde darunter ===== */
+.xpick .xsteps{display:flex;flex-direction:column;gap:6px}
+.xstep{display:grid;grid-template-columns:36px 1fr auto;align-items:center;gap:10px;min-height:52px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font:inherit;text-align:left;cursor:pointer;touch-action:manipulation}
+.xstep:hover{border-color:var(--accent)}
+.xstep:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.xstep .xl{display:grid;place-items:center;width:36px;height:36px;border-radius:8px;background:var(--surface-2);font-size:1.05rem}
+.xstep .xt{display:flex;flex-direction:column;gap:1px;min-width:0}
+.xstep .xn{font-weight:650;font-size:.95rem}
+.xstep .xn i{font-style:normal;color:var(--good)}
+.xstep .xh{font-size:.8rem;color:var(--muted);line-height:1.3}
+.xstep .xm{font-size:.76rem;color:var(--muted);white-space:nowrap}
+.xstep .xf{font-size:.88rem;color:var(--ink);line-height:1.4}
+.xstep.done{border-color:var(--good)}
+.xstep.done .xl{background:var(--good-soft);color:var(--good)}
+.xpick .xwarn{margin:0;padding:8px 10px;border-radius:8px;background:var(--warn-soft);color:var(--ink);font-size:.88rem;line-height:1.4}
+.xpick .xmore{margin:0;font-size:.88rem}

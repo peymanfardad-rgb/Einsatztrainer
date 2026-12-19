@@ -78,12 +78,13 @@ window.ET_LERN.themen.push(
         ['Palpation', 'schmerzfern beginnen, Seitenvergleich', 'Krepitation/Hautemphysem (Pneu), Abwehrspannung, Loslassschmerz, Pulsdefizit; pulsierender Tumor → sofort aufhören (Aneurysma)'],
         ['Perkussion', 'Finger-Finger, Seitenvergleich', 'sonor = normal; hypersonor = Pneumothorax/Emphysem; gedämpft = Blut, Erguss, Infiltrat'],
         ['Auskultation', 'Lunge beidseits, Abdomen 4 Quadranten', 'Giemen/Brummen (Obstruktion), Rasselgeräusche (Ödem), Stridor, „Silent Chest“; Darm: metallisch (Ileus), Stille (Peritonitis)'],
-        ['Funktion', 'Beweglichkeit, Kraft, Pupillen, **DMS**', 'Paresen, Sensibilitätsstörung; DMS vor und nach jeder Schienung/Umlagerung']
+        ['Funktion', 'Beweglichkeit, Kraft, Pupillen, **DMS**; an Thorax und Abdomen: **Schmerzprovokation**', 'Paresen, Sensibilitätsstörung; DMS vor und nach jeder Schienung/Umlagerung. Thorax: Kompressionsschmerz (Rippenfraktur), atemabhängiger Schmerz (Pleuritis, LAE). Abdomen: Erschütterungsschmerz, Psoas-Zeichen (Peritonismus, Appendizitis)']
       ], q: 'Themenfeld-2-Kompendium, PDF-S. 6' },
       { t: 'Abdomen: IAPPF', p: [
         'Tasten und Klopfen regt die Darmbewegung an und kann Darmgeräusche **vortäuschen**.',
         'Darum beim Bauch zuerst **auskultieren**, dann palpieren und perkutieren.',
-        'Metallisch-klingende Darmgeräusche sprechen für einen **mechanischen Ileus**, „Totenstille“ für Peritonitis bzw. paralytischen Ileus.'
+        'Metallisch-klingende Darmgeräusche sprechen für einen **mechanischen Ileus**, „Totenstille“ für Peritonitis bzw. paralytischen Ileus.',
+        'Bei pulsierender Resistenz (Aortenaneurysma) sofort aufhören zu tasten. In den Fällen der App: „Abdomen untersuchen (IAPPF)“ – jeden Schritt einzeln wählen; wer vor dem Hören tastet, bekommt einen Hinweis.'
       ], q: 'Themenfeld-2-Kompendium, PDF-S. 6' },
       { t: 'Normwerte und Alarmgrenzen (Erwachsene)', tab: [['Parameter', 'Norm', 'Alarm / Bedeutung'],
         ['Atemfrequenz', '12–20 /min', '< 12 Bradypnoe (Opioide, ZNS); > 20 Tachypnoe = frühester Marker für Schock, Sepsis, Azidose; kritisch < 8 / > 30 (SAA/BPR)'],

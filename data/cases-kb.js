@@ -50,6 +50,8 @@
       ],
       score: [
         { l: '12-Kanal-EKG innerhalb von 10 min', any: ['ekg12'], pts: 3, by: 10, why: 'Bei jedem unklaren Oberbauchschmerz gehört ein 12-Kanal-EKG zur Basisdiagnostik (Hinterwandinfarkt!).' },
+        { l: 'Halsvenen und Lunge beurteilt (Thorax: Inspektion + Auskultation)', all: ['th_i', 'th_a'], pts: 1, why: 'Gestaute Halsvenen bei freier Lunge sprechen für eine Rechtsherzbeteiligung – ein Grund mehr für V2R–V4R und gegen Nitrat.' },
+        { l: 'Abdomen untersucht (IAPPF: Auskultation + Palpation)', all: ['ab_a', 'ab_pa'], pts: 1, why: 'Weiches Abdomen ohne Abwehrspannung spricht gegen Gallenkolik, Pankreatitis oder Ulkus – der Oberbauchschmerz kommt hier vom Herzen.' },
         { l: 'Rechtsventrikuläre Ableitungen', any: ['ekg_rechts'], pts: 3, why: 'Bei ST-Hebungen in II, III, aVF zwingend V2R–V4R ableiten (Rechtsherzinfarkt ausschließen).' },
         { l: 'Kein Nitrat', none: ['nitro'], pts: 3, why: 'Nitrat bei Rechtsherzbeteiligung führt zum Kreislaufkollaps.' },
         { l: 'RR an beiden Armen', any: ['rr_beide'], pts: 1, why: 'Vor ASS / Heparin ein Aortensyndrom bedenken (10-for-10).' },

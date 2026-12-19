@@ -74,6 +74,12 @@ window.ET = window.ET || {};
   const NORMAL = { hf: [60, 100], rrs: [100, 160], spo2: [94, 100], af: [10, 20], gcs: [15, 15], bz: [70, 180], temp: [36, 38], etco2: [35, 45] };
   const BOUNDS = { hf: [0, 230], rrs: [40, 260], rrd: [20, 150], spo2: [50, 100], af: [4, 50], gcs: [3, 15], bz: [15, 600], temp: [30, 42], nrs: [0, 10], etco2: [5, 99] };
   CASES.forEach(c => { if (c.start.etco2 == null) c.start.etco2 = 38; Object.assign(c, (window.ET_CASE_EXTRA || {})[c.id] || {}); if (!c.flWhy) c.flWhy = (window.ET_CASE_FLWHY || {})[c.id] || ''; });   // Zusatzfelder: data/case-extra.js
+  // Schritt 38: IPPAF-Befunde je Fall (data/ippaf.js) → c.res.th_i … ab_f. Fehlt ein Schritt: alter Auskultationstext (th_a),
+  // bei Bewusstlosigkeit (GCS < 9) „Funktion nicht prüfbar“, sonst der Normalbefund aus data/actions.js.
+  const IPPAF_KO = 'Nicht prüfbar: Patient nicht ansprechbar – Schmerzangabe nicht möglich.';
+  CASES.forEach(c => { const e = (window.ET_CASE_IPPAF || {})[c.id] || {}, ko = (c.start.gcs == null ? 15 : c.start.gcs) < 9; c.res = c.res || {};
+    ['th', 'ab'].forEach(k => ['i', 'pa', 'pe', 'a', 'f'].forEach(st => { const id = k + '_' + st; if (c.res[id] != null) return;
+      const t = (e[k] || {})[st] != null ? e[k][st] : id === 'th_a' && c.res.auskult != null ? c.res.auskult : st === 'f' && ko ? IPPAF_KO : null; if (t != null) c.res[id] = t; })); });
   // Schutzreflexe (Lidschlussreflex, Guedel / Wendl): Fall-Vorgabe c.reflex, sonst aus dem aktuellen GCS (≥ 9 vorhanden, 6–8 abgeschwächt, ≤ 5 erloschen)
   const reflexOf = (c, r) => c.reflex || (r.v.gcs >= 8.5 ? 'vorhanden' : r.v.gcs >= 5.5 ? 'abgeschwächt' : 'erloschen');   // etCO₂ (Kapnografie): Standard Normokapnie, sonst start.etco2 im Fall
   // ---------- GCS aus Augen / Verbal / Motorik (Fahrplan 28) ----------
@@ -246,6 +252,7 @@ window.ET = window.ET || {};
   // dz = { d: Medikament, s: Anwendung, val: eingegebene Dosis } – fehlt dz, wird ohne Dosis gegeben
   function doAction(id, dz, scoreMsgs) {
     if (!ACT[id] || RUN.finished) return;
+    if (ACT[id].pick) return pickExam(ACT[id].pick);
     snapshot(dz ? `${doseMap(id) ? doseMap(id).lk : ACT[id].l}, ${DOSIS.n(dz.val)}` : actLabel(ACT[id]));
     const a = ACT[id], c = CASE, r = RUN;
     const al = aliasOf(a);
@@ -302,6 +309,8 @@ window.ET = window.ET || {};
       if (id === 'midazolam_analgo' && !isDone('esketamin') && !isDone('esketamin_nasal') && !res.warn) res = { ...res, warn: 'SAA: Midazolam zur Analgosedierung nur in Kombination mit Esketamin.' };
       if (id === 'metoprolol' && (r.v.rrs < 120 || r.v.hf < 60)) res = { ...res, err: `SAA Metoprolol: keine Anwendung bei RRsys < 120 mmHg oder HF < 60/min (aktuell ${Math.round(r.v.rrs)} mmHg, ${Math.round(r.v.hf)}/min).` };
       if (c.lag && c.lag.bad && c.lag.bad[id]) res = { ...res, err: 'Falsche Lagerung: ' + c.lag.bad[id] };   // data/case-extra.js
+      // Schritt 38: Abdomen nach IAPPF – Palpation / Perkussion vor der Auskultation = Hinweis (kein Punktabzug), einmal je Durchgang
+      if ((id === 'ab_pa' || id === 'ab_pe') && !isDone('ab_a') && !r.warned.iappf && !res.warn) { r.warned.iappf = 1; res = { ...res, warn: IAPPF_WARN }; }
     }
     ++r.n; (r.own = r.own || {})[id] = 1;
     [id, ...al].forEach(x => {
@@ -328,6 +337,7 @@ window.ET = window.ET || {};
     (r.acts = r.acts || []).push({ id, m: r.t, lab, li: r.log.length }); // für die SINNHAFT-Übergabe (js/uebergabe.js); li = Protokolleintrag
     if (dv) extra.dose = 1;   // Kritik 11, F26: Dosiszeilen in der Rückmeldung nie gekürzt
     logIt(res.err ? 'err' : res.warn ? 'warn' : 'info', dv && dv.vol ? `${lab} · ${dv.vol}` : lab, fill(res.t), extra);
+    if (a.sub) (r.exam = r.exam || {})[id] = fill(res.t);   // Befund für die IPPAF-Auswahl
     if (res.err) { r.errs.push({ t: a.l, w: res.err, sev: 'err' }); logIt('err', 'Fehler', res.err); }
     else if (res.warn && !r.warned[id]) { r.warned[id] = 1; r.errs.push({ t: a.l, w: res.warn, sev: 'warn' }); logIt('warn', 'Hinweis', res.warn); }
     if (dv) {
@@ -528,6 +538,7 @@ window.ET = window.ET || {};
   }
   function pressAct(id, sid, alts) {
     const a = ACT[id];
+    if (a && a.pick && !RUN.finished) return pickExam(a.pick);   // Schritt 38: IPPAF-Auswahl
     if ((id === 'kardioversion' || id === 'pacing') && energyAsk() && !RUN.finished && !(DOSIS.casePatient(CASE).ageKnown && DOSIS.casePatient(CASE).age < 12)) return askEnergy(id);   // Kinder: keine SAA-Energieangabe
     if (a && a.g === 'sc' && scoreAsk() && SCH_DEF(id) && !RUN.finished) return askScore(id);
     if (a && doseAsk() && doseMap(id) && canRun(a) && !RUN.finished) askDose(id, sid, alts); else doAction(id);
@@ -872,7 +883,7 @@ window.ET = window.ET || {};
   const drugOfAct = (id) => (DOSIS.ACT_DOSE[id] || {}).d || ({ glukose_oral: 'glukose' })[id] || id;
   const drugName = (dr) => ((ET.DRUGS || []).find(x => x.id === dr) || { name: (ACT[dr] || { l: dr }).l }).name;
   // Kritik 12, F21: Ersteindruck nach der Einstiegsfrage nicht mehr als Maßnahme anbieten
-  const visibleActs = (g) => ACTIONS.filter(a => a.g === g && !(a.id === 'ersteindruck' && RUN && RUN.fl != null) && (!a.kit || [].concat(a.kit).some(k => (CASE.kits || []).includes(k))));
+  const visibleActs = (g) => ACTIONS.filter(a => a.g === g && !a.sub && !a.hide && !(a.id === 'ersteindruck' && RUN && RUN.fl != null) && (!a.kit || [].concat(a.kit).some(k => (CASE.kits || []).includes(k))));
   // Auswahl wie im Dosisrechner: nach Indikation gruppiert, je Weg ein Eintrag (Anwendungen aus data/dosis.js).
   // Deckt mehr als ein Knopf denselben Weg ab (z.B. Midazolam nasal: Erwachsene / Kind), wird passend zum Patienten gewählt.
   function formOptions(dr) {
@@ -935,11 +946,37 @@ window.ET = window.ET || {};
     };
     d.showModal(); if (!(window.matchMedia && matchMedia('(pointer: fine)').matches) && document.activeElement) document.activeElement.blur();
   }
+  // ---------- Schritt 38: Untersuchung nach IPPAF (Thorax) / IAPPF (Abdomen) – jeder Schritt einzeln ----------
+  const IAPPF_WARN = 'Abdomen nach IAPPF: erst auskultieren, dann palpieren und perkutieren – Tasten und Klopfen regt die Peristaltik an und verfälscht die Darmgeräusche.';
+  const EXAM = {
+    th: { t: 'Thorax untersuchen', sub: 'IPPAF – jeden Schritt einzeln wählen', steps: [['th_i', 'I', 'Inspektion', 'Form, Atemexkursion, Prellmarken, Halsvenen'], ['th_pa', 'P', 'Palpation', 'Stabilität, Druckschmerz, Krepitation, Hautemphysem'], ['th_pe', 'P', 'Perkussion', 'Klopfschall im Seitenvergleich'], ['th_a', 'A', 'Auskultation', 'Atemgeräusch und Nebengeräusche beidseits'], ['th_f', 'F', 'Funktion', 'Schmerzprovokation: Kompression, tiefe Einatmung, Husten']] },
+    ab: { t: 'Abdomen untersuchen', sub: 'IAPPF – erst hören, dann tasten', steps: [['ab_i', 'I', 'Inspektion', 'Form, Prellmarken, Narben, sichtbare Pulsation'], ['ab_a', 'A', 'Auskultation', 'Darmgeräusche in allen 4 Quadranten'], ['ab_pa', 'P', 'Palpation', 'schmerzfern beginnen: Druckschmerz, Abwehrspannung, Resistenz'], ['ab_pe', 'P', 'Perkussion', 'Klopfschall, Klopfschmerz'], ['ab_f', 'F', 'Funktion', 'Schmerzprovokation: Erschütterung, Psoas-Zeichen, Schonhaltung']] }
+  };
+  function pickExam(k) {
+    const d = $('#formdlg'), X = EXAM[k]; if (!d || !X) return;
+    let last = null;   // zuletzt untersuchter Schritt: Befund steht in seiner Zeile, Ansage für Screenreader
+    const draw = () => {
+      const ex = RUN.exam || {};
+      d.innerHTML = `<form method="dialog" class="ho dose rpick xpick">
+        <header class="dhead"><div><h2>${X.t}</h2><p class="rsub">${X.sub}</p></div><button class="dx" id="xcancel" aria-label="Schließen">×</button></header>
+        <div class="xsteps">${X.steps.map(([id, L, n, h]) => { const a = ACT[id], on = ex[id] != null;
+          return `<button type="button" class="xstep ${on ? 'done' : ''}" data-step="${id}"><b class="xl" aria-hidden="true">${L}</b><span class="xt"><span class="xn">${n}${on ? ' <i aria-label="erledigt">✓</i>' : ''}</span>${on ? `<span class="xf">${esc(ex[id])}</span>` : `<span class="xh">${h}</span>`}</span><span class="xm">${a.min ? a.min + ' min' : 'sofort'}</span></button>`; }).join('')}</div>
+        ${k === 'ab' && RUN.warned.iappf ? `<p class="xwarn" role="note">Hinweis: ${esc(IAPPF_WARN)}</p>` : ''}
+        <p class="sr-only" aria-live="polite">${last && ex[last] != null ? esc(`${X.steps.find(x => x[0] === last)[2]}: ${ex[last]}`) : ''}</p>
+        <p class="xmore"><a href="#/lernen/thema/tf2-unters">Mehr dazu: IPPAF und IAPPF</a></p>
+        <button class="btn primary rgo" id="xdone">Fertig</button>
+      </form>`;
+      $$('[data-step]', d).forEach(b => b.onclick = () => { last = b.dataset.step; doAction(last); if (RUN.finished) { d.close(); return; } drawActs(); draw(); const f = d.querySelector(`[data-step="${b.dataset.step}"]`); if (f) f.focus(); });
+      $('#xcancel').onclick = $('#xdone').onclick = (e) => { e.preventDefault(); d.close(); };
+      const mo = d.querySelector('.xmore a'); if (mo) mo.onclick = () => d.close();
+    };
+    draw(); d.showModal(); if (!(window.matchMedia && matchMedia('(pointer: fine)').matches) && document.activeElement) document.activeElement.blur();
+  }
   let actQ = '';
   // Suchergebnis: passende Maßnahmen aus allen Gruppen (mit Gruppenname), Medikamente als Wirkstoff-Knopf
   function drawSearch() {
     const q = actQ.toLowerCase().replace(/glukos/g, 'glucos'), gName = (g) => (GROUPS.find(x => x[0] === g) || [, , g])[2];
-    const non = ACTIONS.filter(a => a.g !== 'med' && (!a.kit || [].concat(a.kit).some(k => (CASE.kits || []).includes(k))) && (actLabel(a).toLowerCase().includes(q) || a.id.includes(q)));
+    const non = ACTIONS.filter(a => a.g !== 'med' && !a.sub && !a.hide && (!a.kit || [].concat(a.kit).some(k => (CASE.kits || []).includes(k))) && (actLabel(a).toLowerCase().includes(q) || a.id.includes(q) || (a.kw || '').includes(q)));
     const drugs = {};
     visibleActs('med').forEach(a => { const dr = drugOfAct(a.id); if (drugName(dr).toLowerCase().includes(q) || (RX_FORM[a.id] || '').toLowerCase().includes(q)) (drugs[dr] = drugs[dr] || []).push(a); });
     const html = non.map(a => { const d = isDone(a.id), blocked = a.iv && !isDone('iv') && !isDone('io');
@@ -1008,6 +1045,7 @@ window.ET = window.ET || {};
     $('#acts').innerHTML = list.map(a => {
       const d = isDone(a.id), blocked = a.iv && !isDone('iv') && !isDone('io');
       const ask = doseAsk() && doseMap(a.id), star = fit.includes(a.id), selfSc = a.g === 'sc' && scoreAsk() && SCH_DEF(a.id);
+      if (a.pick) { const n = EXAM[a.pick].steps.filter(x => isDone(x[0])).length; return `<button class="act ${n ? 'done' : ''}" data-a="${a.id}"><span class="al">${esc(a.l)}</span><span class="am">${n ? `${n} von 5 Schritten · ✓` : '5 Schritte, einzeln wählbar'}</span></button>`; }
       return `<button class="act ${d ? 'done' : ''} ${blocked ? 'blocked' : ''} ${star ? 'fit' : ''}" data-a="${a.id}"><span class="al">${star ? '★ ' : ''}${esc(actLabel(a))}</span><span class="am">${a.min ? a.min + ' min' : 'sofort'}${a.iv ? (blocked ? ' · <span class="need">braucht Zugang</span>' : ' · i.v.') : ''}${ask ? ' · Dosis eingeben' : ''}${selfSc ? ' · selbst ausfüllen' : ''}${star ? ' · passt zum Fall' : ''}${d && RUN.cnt[a.id] ? ` · ✓${RUN.cnt[a.id] > 1 ? '×' + RUN.cnt[a.id] : ''}` : ''}</span></button>`;
     }).join('');
     $$('#acts .act').forEach(b => b.onclick = () => pressAct(b.dataset.a));

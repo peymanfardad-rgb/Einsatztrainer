@@ -90,7 +90,15 @@ window.ET_ACTIONS = [
   // Breathing
   { id: 'af', g: 'B', l: 'Atemfrequenz zählen', min: 0, show: ['af'], def: 'Atemfrequenz {af}/min.' },
   { id: 'spo2', g: 'B', l: 'Pulsoxymetrie anlegen', min: 0, once: true, show: ['spo2'], def: 'SpO₂ {spo2} %.' },
-  { id: 'auskult', g: 'B', l: 'Thorax inspizieren & auskultieren', min: 1, def: 'Vesikuläres Atemgeräusch beidseits, keine Nebengeräusche.' },
+  // Schritt 38: Untersuchung nach IPPAF (Thorax) / IAPPF (Abdomen) – ein Knopf je Region öffnet die Auswahl, jeder Schritt einzeln (sub).
+  // Befunde je Fall: data/ippaf.js (ET_CASE_IPPAF). „auskult“ bleibt als versteckter Alias von th_a (alte Wertungen any: ['auskult']).
+  { id: 'auskult', g: 'B', hide: true, l: 'Thorax inspizieren & auskultieren', min: 1, def: 'Vesikuläres Atemgeräusch beidseits, keine Nebengeräusche.' },
+  { id: 'thorax', g: 'B', pick: 'th', l: 'Thorax untersuchen (IPPAF)', kw: 'auskultieren auskultation lunge atemgeräusch perkussion klopfschall palpation inspektion ippaf', min: 0, def: '' },
+  { id: 'th_i', g: 'B', sub: 'th', alias: ['thorax'], l: 'Thorax · Inspektion', min: 0, def: 'Thorax symmetrisch, seitengleiche Atemexkursion, keine Prellmarken oder Wunden, keine Einziehungen, Halsvenen nicht gestaut.' },
+  { id: 'th_pa', g: 'B', sub: 'th', alias: ['thorax'], l: 'Thorax · Palpation', min: 0, def: 'Thorax stabil, kein Druckschmerz, keine Krepitation, kein Hautemphysem.' },
+  { id: 'th_pe', g: 'B', sub: 'th', alias: ['thorax'], l: 'Thorax · Perkussion', min: 0, def: 'Sonorer Klopfschall beidseits.' },
+  { id: 'th_a', g: 'B', sub: 'th', alias: ['auskult', 'thorax'], l: 'Thorax · Auskultation', min: 1, def: 'Vesikuläres Atemgeräusch beidseits, keine Nebengeräusche.' },
+  { id: 'th_f', g: 'B', sub: 'th', alias: ['thorax'], l: 'Thorax · Funktion (Schmerzprovokation)', min: 0, def: 'Kein Kompressionsschmerz (sagittal, seitlich), tiefe Einatmung und Husten schmerzfrei.' },
   { id: 'o2', g: 'B', l: 'Sauerstoff über Maske (10 l/min)', min: 0, once: true, def: 'Sauerstoff läuft über Maske mit Reservoir.' },
   { id: 'o2nasal', g: 'B', l: 'Sauerstoff über Nasenbrille (2–4 l/min)', min: 0, once: true, def: 'Sauerstoff läuft über Nasenbrille.' },
   { id: 'beutel', g: 'B', l: 'Assistierte Beutel-Masken-Beatmung', min: 1, def: 'Du beatmest assistiert.' },
@@ -140,6 +148,12 @@ window.ET_ACTIONS = [
 
   // Exposure / Anamnese
   { id: 'bodycheck', g: 'E', l: 'Bodycheck (Kopf bis Fuß)', min: 2, once: true, def: 'Keine Verletzungen, keine Auffälligkeiten.' },
+  { id: 'abdomen', g: 'E', pick: 'ab', l: 'Abdomen untersuchen (IAPPF)', kw: 'bauch abdomen darmgeräusche abwehrspannung druckschmerz palpation perkussion auskultation iappf', min: 0, def: '' },
+  { id: 'ab_i', g: 'E', sub: 'ab', alias: ['abdomen'], l: 'Abdomen · Inspektion', min: 0, def: 'Abdomen nicht gebläht, keine Prellmarken, Hämatome oder frischen Narben, keine sichtbare Pulsation.' },
+  { id: 'ab_a', g: 'E', sub: 'ab', alias: ['abdomen'], l: 'Abdomen · Auskultation', min: 1, def: 'Regelrechte Darmgeräusche in allen 4 Quadranten.' },
+  { id: 'ab_pa', g: 'E', sub: 'ab', alias: ['abdomen'], l: 'Abdomen · Palpation', min: 0, def: 'Bauchdecke weich, kein Druckschmerz, keine Abwehrspannung, keine Resistenz.' },
+  { id: 'ab_pe', g: 'E', sub: 'ab', alias: ['abdomen'], l: 'Abdomen · Perkussion', min: 0, def: 'Tympanitischer Klopfschall, kein Klopfschmerz.' },
+  { id: 'ab_f', g: 'E', sub: 'ab', alias: ['abdomen'], l: 'Abdomen · Funktion (Schmerzprovokation)', min: 0, def: 'Kein Erschütterungsschmerz (Husten, Fersenfall), Psoas-Zeichen negativ, keine Schonhaltung.' },
   { id: 'temp', g: 'E', l: 'Temperatur messen', min: 0, show: ['temp'], def: 'Temperatur {temp} °C.' },
   { id: 'nrs', g: 'E', l: 'Schmerzstärke erfragen (NRS)', min: 0, show: ['nrs'], def: 'Schmerz NRS {nrs} von 10.' },
   { id: 'sampler', g: 'E', l: 'SAMPLER-Anamnese', min: 2, once: true, def: 'Keine Auffälligkeiten in der Anamnese.' },
