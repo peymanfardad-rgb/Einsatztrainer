@@ -702,7 +702,7 @@
         sampler: 'S: Schwindel, kurz bewusstlos. A: keine. M: Bisoprolol, Ramipril, Spironolacton, Kaliumbrause. P: Herzinsuffizienz, Niereninsuffizienz, Bluthochdruck. L: Frühstück. E: zweimal heute „weggesackt“. R: Niereninsuffizienz mit Spironolacton und Kalium.',
         o2: { t: 'Sauerstoff über Maske.', fx: { spo2: 4 } },
         pads: 'Pacer-Elektroden anterior-posterior aufgeklebt, Gerät bereit.',
-        atropin: { t: 'Atropin 0,5 mg i.v. Die Kammerfrequenz ändert sich nicht.', warn: 'Asystoliegefahr (AV-Block III° mit breitem QRS): Der BPR führt hier direkt zur Schrittmachertherapie. Atropin wirkt bei breiten Ersatzrhythmen meist nicht.' },
+        atropin: { t: 'Atropin 0,5 mg i.v. Die Kammerfrequenz ändert sich nicht.', warn: 'Asystoliegefahr (AV-Block III° mit breitem QRS): Der BPR sieht hier kein Atropin vor, sondern direkt Epinephrin (5 µg bolusweise), bei anhaltender Bewusstseinsstörung die Schrittmachertherapie. Atropin wirkt bei breiten Ersatzrhythmen meist nicht.' },
         adre_brady: { t: 'Adrenalin 5 µg i.v. Die Frequenz steigt leicht.', fx: { hf: 8, rrs: 10, rrd: 4 } },
         pacing: { t: 'Transkutanes Pacing mit Frequenz 70/min, Stromstärke schrittweise erhöht bis zum elektrischen und mechanischen Capture. Leistenpuls 70/min tastbar. Frau B. verzieht das Gesicht vor Schmerz.', fx: { hf: 38, rrs: 34, rrd: 18, gcs: 1, nrs: 6 } },
         morphin: { t: 'Morphin 2 mg langsam i.v., die Schmerzen durch das Pacing lassen nach.', fx: { nrs: -3 } },
@@ -723,7 +723,7 @@
         { l: 'EKG ausgedruckt / geschrieben', any: ['ekg12'], pts: 2, why: 'Vor, ggf. während und nach einer Intervention.' },
         { l: 'Venöser Zugang', any: ['iv'], pts: 1, why: '' },
         { l: 'Pacer-Elektroden aufgeklebt', any: ['pads'], pts: 3, by: 10, why: 'Asystoliegefahr: AV-Block III° mit breitem QRS, ventrikuläre Pausen > 3 s.' },
-        { l: 'Schrittmachertherapie', any: ['pacing'], pts: 3, by: 16, why: 'Instabil mit Asystoliegefahr → Schrittmachertherapie.' },
+        { l: 'Schrittmachertherapie', any: ['pacing'], pts: 3, by: 16, why: 'Instabil mit Asystoliegefahr: Epinephrin, bei anhaltender Bewusstseinsstörung (Pausen, Bewusstlosigkeit) Schrittmachertherapie.' },
         { l: 'Analgesie beim Pacing', any: ['morphin', 'fentanyl'], pts: 2, why: 'Im Rahmen einer Schrittmachertherapie muss in der Regel eine Schmerztherapie erfolgen.' },
         { l: 'Medikamentenanamnese (EVA: Hyperkaliämie?)', any: ['sampler'], pts: 2, why: 'Passendes EKG, Vormedikation (Spironolacton, Kalium), Anamnese (Niereninsuffizienz).' },
         { l: 'Notarzt nachgefordert', any: ['na'], pts: 2, by: 4, why: '' }
@@ -732,7 +732,7 @@
       target: 'pci', targetPts: 2,
       teach: [
         'Instabilitätszeichen: HF < 40 und / oder Schock, Bewusstseinsstörung, Synkope, Myokardischämie, schwere Herzinsuffizienz.',
-        'Asystoliegefahr: kürzliche Asystolie, AV-Block II° Mobitz, AV-Block III° mit breitem QRS, ventrikuläre Pausen > 3 s → Pacer-Elektroden kleben, Schrittmachertherapie.',
+        'Asystoliegefahr: kürzliche Asystolie, AV-Block II° Mobitz, AV-Block III° mit breitem QRS, ventrikuläre Pausen > 3 s → Pacer-Elektroden kleben, kein Atropin, direkt Adrenalin 5 µg bolusweise; bei anhaltender Bewusstseinsstörung Schrittmachertherapie.',
         'Ohne Asystoliegefahr: Atropin 0,5 mg (bis 3 mg), bei fehlender Wirkung Adrenalin 5 µg bolusweise, bei anhaltender Bewusstseinsstörung Pacing.',
         'Reversible Ursachen suchen, vor allem Hyperkaliämie („EVA“: EKG, Vormedikation, Anamnese).',
         'Pacing ist schmerzhaft: Analgesie einplanen.'

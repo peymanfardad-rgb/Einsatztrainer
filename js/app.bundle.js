@@ -1387,7 +1387,7 @@ window.ET_CASES = [
         sampler: 'S: Schwindel, kurz bewusstlos. A: keine. M: Bisoprolol, Ramipril, Spironolacton, Kaliumbrause. P: Herzinsuffizienz, Niereninsuffizienz, Bluthochdruck. L: Frühstück. E: zweimal heute „weggesackt“. R: Niereninsuffizienz mit Spironolacton und Kalium.',
         o2: { t: 'Sauerstoff über Maske.', fx: { spo2: 4 } },
         pads: 'Pacer-Elektroden anterior-posterior aufgeklebt, Gerät bereit.',
-        atropin: { t: 'Atropin 0,5 mg i.v. Die Kammerfrequenz ändert sich nicht.', warn: 'Asystoliegefahr (AV-Block III° mit breitem QRS): Der BPR führt hier direkt zur Schrittmachertherapie. Atropin wirkt bei breiten Ersatzrhythmen meist nicht.' },
+        atropin: { t: 'Atropin 0,5 mg i.v. Die Kammerfrequenz ändert sich nicht.', warn: 'Asystoliegefahr (AV-Block III° mit breitem QRS): Der BPR sieht hier kein Atropin vor, sondern direkt Epinephrin (5 µg bolusweise), bei anhaltender Bewusstseinsstörung die Schrittmachertherapie. Atropin wirkt bei breiten Ersatzrhythmen meist nicht.' },
         adre_brady: { t: 'Adrenalin 5 µg i.v. Die Frequenz steigt leicht.', fx: { hf: 8, rrs: 10, rrd: 4 } },
         pacing: { t: 'Transkutanes Pacing mit Frequenz 70/min, Stromstärke schrittweise erhöht bis zum elektrischen und mechanischen Capture. Leistenpuls 70/min tastbar. Frau B. verzieht das Gesicht vor Schmerz.', fx: { hf: 38, rrs: 34, rrd: 18, gcs: 1, nrs: 6 } },
         morphin: { t: 'Morphin 2 mg langsam i.v., die Schmerzen durch das Pacing lassen nach.', fx: { nrs: -3 } },
@@ -1408,7 +1408,7 @@ window.ET_CASES = [
         { l: 'EKG ausgedruckt / geschrieben', any: ['ekg12'], pts: 2, why: 'Vor, ggf. während und nach einer Intervention.' },
         { l: 'Venöser Zugang', any: ['iv'], pts: 1, why: '' },
         { l: 'Pacer-Elektroden aufgeklebt', any: ['pads'], pts: 3, by: 10, why: 'Asystoliegefahr: AV-Block III° mit breitem QRS, ventrikuläre Pausen > 3 s.' },
-        { l: 'Schrittmachertherapie', any: ['pacing'], pts: 3, by: 16, why: 'Instabil mit Asystoliegefahr → Schrittmachertherapie.' },
+        { l: 'Schrittmachertherapie', any: ['pacing'], pts: 3, by: 16, why: 'Instabil mit Asystoliegefahr: Epinephrin, bei anhaltender Bewusstseinsstörung (Pausen, Bewusstlosigkeit) Schrittmachertherapie.' },
         { l: 'Analgesie beim Pacing', any: ['morphin', 'fentanyl'], pts: 2, why: 'Im Rahmen einer Schrittmachertherapie muss in der Regel eine Schmerztherapie erfolgen.' },
         { l: 'Medikamentenanamnese (EVA: Hyperkaliämie?)', any: ['sampler'], pts: 2, why: 'Passendes EKG, Vormedikation (Spironolacton, Kalium), Anamnese (Niereninsuffizienz).' },
         { l: 'Notarzt nachgefordert', any: ['na'], pts: 2, by: 4, why: '' }
@@ -1417,7 +1417,7 @@ window.ET_CASES = [
       target: 'pci', targetPts: 2,
       teach: [
         'Instabilitätszeichen: HF < 40 und / oder Schock, Bewusstseinsstörung, Synkope, Myokardischämie, schwere Herzinsuffizienz.',
-        'Asystoliegefahr: kürzliche Asystolie, AV-Block II° Mobitz, AV-Block III° mit breitem QRS, ventrikuläre Pausen > 3 s → Pacer-Elektroden kleben, Schrittmachertherapie.',
+        'Asystoliegefahr: kürzliche Asystolie, AV-Block II° Mobitz, AV-Block III° mit breitem QRS, ventrikuläre Pausen > 3 s → Pacer-Elektroden kleben, kein Atropin, direkt Adrenalin 5 µg bolusweise; bei anhaltender Bewusstseinsstörung Schrittmachertherapie.',
         'Ohne Asystoliegefahr: Atropin 0,5 mg (bis 3 mg), bei fehlender Wirkung Adrenalin 5 µg bolusweise, bei anhaltender Bewusstseinsstörung Pacing.',
         'Reversible Ursachen suchen, vor allem Hyperkaliämie („EVA“: EKG, Vormedikation, Anamnese).',
         'Pacing ist schmerzhaft: Analgesie einplanen.'
@@ -14012,25 +14012,30 @@ window.ET_KB.push({
 
 
 ;// ---- data/krankheitsbilder/brady.js ----
-/* Krankheitsbild: Instabile Bradykardie – Block 3.
- * Quelle: Sources/Themenbloecke/A2_Kardio_Instabile_Bradykardie.pdf (Hauptteil + Fragen & Antworten; früher Sources/Krankheitsbilder, Inhalt gleich),
+/* Krankheitsbild: Instabile Bradykardie – Block 3, erweitert um Block 2 „Bradykarde Rhythmusbilder & Leitungsstörungen“ (Schritt 39.3b, 1.151.0).
+ * Quellen: Sources/Themenbloecke/A2_Kardio_Instabile_Bradykardie.pdf (Hauptteil + Fragen & Antworten; früher Sources/Krankheitsbilder, Inhalt gleich)
+ * und A2_Kardio_Bradykarde_Rhythmusbilder_Leitungsstoerungen.pdf (Drive-Eingang 19.12.2026; voll-Abschnitte „Rhythmusbilder …“, Karten d1–d6, e1–e3),
  * geprüft gegen SAA/BPR 2025 (BPR Instabile Bradykardie S. 137–138, BPR Reanimation Kinder PLS S. 87–88, SAA Externe Schrittmacheranlage S. 35,
  * Atropin S. 45, Epinephrin S. 49, Esketamin S. 50, Morphin S. 62, Sauerstoff S. 68). Format: data/krankheitsbilder/_index.js */
 window.ET_KB.push({
   id: 'brady', gebiet: 'kardio', name: 'Instabile Bradykardie', kurz: 'HF < 60 mit Instabilität – Atropin, Epinephrin, externes Pacing',
-  src: ['Kompendium Themenbloecke: A2_Kardio_Instabile_Bradykardie (Hauptteil + Fragen & Antworten)', 'SAA/BPR 2025: BPR Instabile Bradykardie S. 137–138, BPR Reanimation Kinder PLS S. 87–88, SAA Externe Schrittmacheranlage S. 35, Atropin S. 45, Epinephrin S. 49, Morphin S. 62, Sauerstoff S. 68'],
-  pdf: ['A2_Kardio_Instabile_Bradykardie.pdf'],
+  src: ['Kompendium Themenbloecke: A2_Kardio_Instabile_Bradykardie (Hauptteil + Fragen & Antworten)', 'Kompendium Themenbloecke: A2_Kardio_Bradykarde_Rhythmusbilder_Leitungsstoerungen (Block 2, Hauptteil + Fragen & Antworten)', 'SAA/BPR 2025: BPR Instabile Bradykardie S. 137–138, BPR Kurzzeitige Bewusstlosigkeit S. 100–101, BPR ACS S. 116–117, SAA Fentanyl S. 51, SAA Heparin S. 56, BPR Reanimation Kinder PLS S. 87–88, SAA Externe Schrittmacheranlage S. 35, Atropin S. 45, Epinephrin S. 49, Morphin S. 62, Sauerstoff S. 68'],
+  pdf: ['A2_Kardio_Instabile_Bradykardie.pdf', 'A2_Kardio_Bradykarde_Rhythmusbilder_Leitungsstoerungen.pdf'],
   faelle: ['brady'],
-  zahlen: [['Bradykardie', '< 60/min – instabil meist < 40/min'], ['Atropin (SAA)', '0,5 mg i.v., Rep. 3–5 min, max. 3 mg'], ['Epinephrin (SAA)', '1 mg / 100 ml: 0,5 ml (5 µg) je min'], ['Pacing (SAA)', 'Demand, 70/min, Start 25 mA, +10 mA, +15 mA'], ['Kinder', 'HF < 60 + Hypoxie → CPR trotz Puls']],
+  zahlen: [['Bradykardie', '< 60/min – instabil meist < 40/min'], ['Atropin (SAA)', '0,5 mg i.v., max. 3 mg – nicht bei Asystoliegefahr'], ['Epinephrin (SAA)', '1 mg / 100 ml: 0,5 ml (5 µg) je min'], ['Pacing (SAA)', 'Demand, 70/min, Start 25 mA, +10 mA, +15 mA'], ['Kinder', 'HF < 60 + Hypoxie → CPR trotz Puls']],
   saa: ['Sauerstoff: Das Kompendium nennt „bei begleitendem ACS Ziel-SpO₂ 94–96 %, keine Routine-O₂ ab SpO₂ ≥ 90 %“ – das stimmt: für das Krankheitsbild ACS gilt der BPR ACS vor der allgemeinen SAA. Falsch ist nur, 92–96 % eine Lehrbuchangabe zu nennen: die **SAA Sauerstoff** nennt allgemein **Ziel-SpO₂ 92–96 %** (mit Hyperkapnierisiko 88–92 %) – das gilt bei der Bradykardie ohne ACS.',
-    'Alkylphosphate: Das Kompendium nennt „Atropin Testdosis 1 mg, dann 2–5 mg i.v. bis die Lunge trocken ist“. Die SAA Atropin gilt nur für die **instabile Bradykardie** (0,5 mg, max. 3 mg, < 18 J. KI) – die Hochdosis-Atropintherapie bei Alkylphosphat-Vergiftung ist **notärztlich**.'],
+    'Alkylphosphate: Das Kompendium nennt „Atropin Testdosis 1 mg, dann 2–5 mg i.v. bis die Lunge trocken ist“. Die SAA Atropin gilt nur für die **instabile Bradykardie** (0,5 mg, max. 3 mg, < 18 J. KI) – die Hochdosis-Atropintherapie bei Alkylphosphat-Vergiftung ist **notärztlich**.',
+    'Asystoliegefahr: Nach **BPR Instabile Bradykardie** (S. 137) wird bei Instabilität zuerst die Asystoliegefahr geprüft (kürzliche Asystolie, AV-Block II° Mobitz, AV-Block III° mit breitem QRS, Pausen > 3 s) – liegt sie vor, gibt es **kein Atropin, sondern direkt Epinephrin** (Pads kleben). Atropin nur im „nein“-Pfad. Die Musterübergaben beider Kompendien (Herr T.) und die frühere Fall-Lösung c5 (Herr K., AV-Block III° breit) gaben zuerst Atropin – in der App korrigiert.',
+    'Sauerstoff (Rhythmusbilder-Kompendium): Es nennt „bei Hypoxie SpO₂ < 90 %, Ziel-SpO₂ 94–98 %“ – die **SAA Sauerstoff** nennt **Ziel-SpO₂ 92–96 %** (Hyperkapnierisiko 88–92 %); bei begleitendem ACS gilt der **BPR ACS 94–96 %**.',
+    'Epinephrin-Perfusor: Das Rhythmusbilder-Kompendium nennt einen Bereich **2–10 µg/min** – die **SAA Epinephrin** nennt nur **0,5 ml (5 µg) jede Minute** bzw. Perfusor **30 ml/h (= 5 µg/min)**; eine Titration darüber hinaus ist notärztlich.'],
   info: {
     def: [
       'Bradykardie: ventrikuläre HF **< 60/min**; **instabil**, wenn die langsame Herzaktion eine lebensbedrohliche Minderperfusion verursacht (meist **< 40/min**).',
       'Ursachen: **Hinterwandinfarkt / RCA** (Sinus- und AV-Knoten), Sick-Sinus, SA-Block, **AV-Block II° Typ 2 und III°**, Hypoxie (Kinder!), Hypothermie, Medikamente / Intoxikation (**Betablocker**, Verapamil / Diltiazem, Digitalis, Opioide, Clonidin, Alkylphosphate), **Hyperkaliämie / BRASH**, Hirndruck (Cushing), Karotissinus, Hypothyreose.',
       '**HZV = SV × HF**: SV kann den Frequenzabfall nicht mehr ausgleichen → MAP fällt, diastolischer Koronarperfusionsdruck < 40–50 mmHg → sekundäre Ischämie → Asystolie / VF-Gefahr.',
       '**Morgagni-Adams-Stokes-Anfall**: Kammerpause (Asystolie > 5 s) → Synkope ohne Prodromi 20–40 s, oft Zuckungen, ab ca. 30 s Atemstillstand.',
-      'Ersatzzentren: AV-Knoten **40–50/min** (schmal), Kammer **20–40/min** (breit) – vegetativ nicht steuerbar.'
+      'Ersatzzentren: AV-Knoten **40–50/min** (schmal), Kammer **20–40/min** (breit) – vegetativ nicht steuerbar.',
+      'Rhythmusbilder: **Sinusbradykardie** (P vor jedem schmalen QRS), **SA-Block** II° Typ 1 (PP verkürzt sich bis P-Ausfall) / Typ 2 (Pause = Vielfaches des PP), III° = Sinusarrest (Sick-Sinus, Brady-Tachy-Syndrom); **AV-Block I°**: PQ > 0,20 s – keine Akuttherapie.'
     ],
     anamnese: [
       'S: Schwindel, Schwarzwerden, **Synkope** (mit / ohne Prodromi), Dyspnoe, Thoraxdruck, Schwäche.',
@@ -14045,27 +14050,31 @@ window.ET_KB.push({
       'Klinik: schwacher / fehlender Radialispuls, RRsys < 90, kaltschweißig, Rekap > 2 s, Angina, Somnolenz bis Koma, MAS-Anfall.',
       '**Manuelle Pulspalpation** (A. radialis / carotis) bei jeder Rhythmusstörung – Pulsdefizit, PEA.',
       '**12-Kanal-EKG** vor, während, nach Intervention (instabil: mindestens Monitorstreifen + sofort nachholen).',
-      'EKG: Wenckebach (PQ zunehmend bis Ausfall), **Mobitz** (Ausfall bei konstanter PQ, 2:1 / 3:1), **AV-Block III°** (AV-Dissoziation); ST-Hebung II / III / aVF? Zelt-T (Hyperkaliämie)?'
+      'EKG: Wenckebach (PQ zunehmend bis Ausfall), **Mobitz** (Ausfall bei konstanter PQ, 2:1 / 3:1), **AV-Block III°** (AV-Dissoziation); ST-Hebung II / III / aVF? Zelt-T (Hyperkaliämie)?',
+      '**Schenkelblock**: QRS ≥ 0,12 s; RSB M-Form in V1/V2, LSB M-Form in V5/V6, I, aVL; **neuer LSB + Ischämie = STEMI-Äquivalent** (modifizierte Sgarbossa-Kriterien).'
     ],
     dd: [
       '**Physiologische Sinusbradykardie** (Sportler, Schlaf): wach, warm, normoton – keine Therapie.',
       '**Hypoxie / Atemweg** (v. a. Kinder): Zyanose, Stridor; bessert sich durch Oxygenierung / Beatmung.',
       '**Hirndruck** (Cushing): Bradykardie + Hypertonie, Anisokorie, GCS-Abfall – RR nicht unkritisch senken.',
       '**Intoxikation / Hyperkaliämie**: Betablocker, Opioide, Alkylphosphate, BRASH; Dialyse, Miosis, Zelt-T – Atropin oft wirkungslos.',
-      '**Epileptischer Anfall vs. MAS**: MAS 20–40 s ohne Postiktalphase, EKG zeigt AV-Block / Asystolie.'
+      '**Epileptischer Anfall vs. MAS**: MAS ohne Aura / Initialschrei, blass-grau, asynchrone Zuckungen < 1 min, kein lateraler Zungenbiss, rasch reorientiert; EKG zeigt AV-Block / Asystolie.',
+      '**Karotissinus-Syndrom**: Synkope bei Kopfdrehen, Rasieren, engem Kragen (Sinusarrest, Pausen > 3 s) – Karotispuls bei Älteren **nur einseitig** tasten.'
     ],
     therapie: [
       'Basis: bei Schock **flach** lagern (Platz für CPR), bei Lungenödem Oberkörper hoch; O₂ bedarfsgerecht (**Ziel 92–96 %**, bei begleitendem ACS **94–96 %** nach BPR ACS); Monitoring, Defi- / CPR-Bereitschaft; reversible Ursachen (Hypoxie, Hypothermie, **Hyperkaliämie**).',
-      '**Atropin 0,5 mg i.v.**; nur bei **Teilwirkung** Repetition nach 3–5 min bis max. **3 mg**; **wirkungslos → keine weitere Gabe, Wechsel auf Epinephrin**. KI: Überempfindlichkeit, Engwinkelglaukom, **< 18 J.**',
+      '**Asystoliegefahr** (kürzliche Asystolie, Mobitz, AV-Block III° mit breitem QRS, Pausen > 3 s) → **kein Atropin, direkt Epinephrin**, Pads kleben (BPR).',
+      'Ohne Asystoliegefahr: **Atropin 0,5 mg i.v.**; nur bei **Teilwirkung** Repetition nach 3–5 min bis max. **3 mg**; **wirkungslos → keine weitere Gabe, Wechsel auf Epinephrin**. KI: Überempfindlichkeit, Engwinkelglaukom, **< 18 J.**',
       '**Epinephrin**: **1 mg in 100 ml NaCl 0,9 %** (10 µg/ml) → **0,5 ml (5 µg) jede Minute** i.v. bis HF-Anstieg, bei Abfall erneut; alternativ Perfusor **30 ml/h**.',
       '**Externes Pacing** bei Instabilität + **anhaltender Bewusstseinsstörung**: Elektroden anterior-posterior (oder rechts-pektoral-apikal), **Demand**, **70/min**, Start **25 mA**, **+10 mA** bis Capture + tastbarer Puls, dann **+15 mA**.',
       'Pacing-KI: technisch unmöglich, absolute Intoleranz, **wacher, stabiler** Patient.',
-      'Unter Pacing Schmerztherapie (BPR Schmerzen, analog ACS): **Morphin 2 mg** alle 3–4 min, max. 10 mg ab NRS ≥ 6.',
+      'Unter Pacing Schmerztherapie (BPR Schmerzen, analog ACS): **Morphin 2 mg** alle 3–4 min, max. 10 mg ab NRS ≥ 6; bei grenzwertigem RR alternativ **Fentanyl 50 µg** alle 3–4 min, max. 2 µg/kgKG.',
       'Re-Evaluation: bei jedem Capture **Puls tasten** (PEA?), <c>ABCDE, HF, NIBP, SpO₂, AF, GCS, NRS.'
     ],
     redflags: [
       '**Capture ≠ Auswurf**: Spike + QRS beweisen keine Zirkulation → Puls tasten; Monitor zählt Spikes oft als HF.',
-      '**Atropin-Versagen** bei infranodalem Block (breiter QRS, Mobitz) – nicht bis 3 mg ausreizen, rasch Epinephrin / Pacing.',
+      '**Atropin-Versagen** bei infranodalem Block (breiter QRS, Mobitz) – bei Asystoliegefahr **gar kein Atropin**, direkt Epinephrin / Pacing-Bereitschaft.',
+      'AV-Block III° bei **Hinterwand-STEMI** (RCA): zusätzlich **ASS 250 mg + Heparin 5.000 I.E. i.v.** (BPR ACS), **keine Nitrate** (RRsys < 100, RV-Infarkt → V3R / V4R).',
       'Atropin **< 0,5 mg** kann paradox verlangsamen; Epinephrin **nie 1 mg unverdünnt** bei erhaltenem Kreislauf.',
       '**FIX-Modus** statt Demand → R-auf-T, Kammerflimmern.',
       'Hyperkaliämie (Dialyse + Zelt-T) → Notarzt (Kalzium, Insulin-Glucose).',
@@ -14080,12 +14089,12 @@ window.ET_KB.push({
     ]
   },
   voll: [
-    { h: '1. Krankheitsbild, Erläuterungen & Pathophysiologie', t: [
+    { h: 'Instabile Bradykardie · 1. Krankheitsbild, Erläuterungen & Pathophysiologie', t: [
       '**Definition:** Eine Bradykardie liegt beim Erwachsenen bei einer ventrikulären Herzfrequenz < 60/min vor. Eine instabile Bradykardie (hämodynamisch instabil meist < 40/min) besteht, wenn die verlangsamte Herzaktion zu einer akuten, lebensbedrohlichen Minderperfusion vitaler Organe führt.',
       '• **Ätiologie:** Myokardiale Ischämie (insbesondere Hinterwandinfarkt / RCA-Verschluss mit Ischämie von Sinus- und AV-Knoten), intrinsische Reizleitungsstörungen (Sick-Sinus-Syndrom, SA-Block, AV-Block II° Typ 2 und III°), schwere Hypoxie (v. a. bei Kindern), Hypothermie (< 30–32 °C), Intoxikationen / UAW (Betablocker, Kalziumantagonisten wie Verapamil / Diltiazem, Digitalis, Opioide, Clonidin, Alkylphosphate), Elektrolytstörungen (schwere Hyperkaliämie / BRASH-Syndrom), erhöhter Hirndruck (Cushing-Reflex), Karotissinus-Syndrom oder hypothyreotes Koma.',
       '• **Pathophysiologie (HZV = SV × HF):** Fällt die Herzfrequenz kritisch ab, kann das Schlagvolumen diesen Abfall nicht mehr kompensieren; es kommt zum Vorwärtsversagen. Der mittlere arterielle Blutdruck (MAP) bricht zusammen, der diastolische Koronarperfusionsdruck sinkt (< 40–50 mmHg) und löst eine sekundäre Myokardischämie mit Asystolie- oder Kammerflimmer-Gefahr aus. Zerebral drohen Schwindel, Vigilanzminderung und Morgagni-Adams-Stokes-Anfälle (MAS). Bei komplettem AV-Block übernimmt ein untergeordnetes Ersatzzentrum (AV-Knoten 40–50/min; His-Bündel / Kammern 20–40/min), das langsam und vegetativ nicht steuerbar ist.'
     ] },
-    { h: '2. Anamnese & Schemata', t: [
+    { h: 'Instabile Bradykardie · 2. Anamnese & Schemata', t: [
       '**SAMPLER & OPQRST:** S: Schwindel, Schwarzwerden vor den Augen, Synkope (mit / ohne Prodromi), Dyspnoe, Thoraxdruck, Schwäche. A: Medikamentenallergien (Atropin, Analgetika). M: Negativ chronotrope / dromotrope Medikation (Betablocker, Verapamil, Digitalis, Amiodaron) sowie kaliumsteigernde Medikamente oder Opioide. P: KHK, Z. n. Infarkt, Herzinsuffizienz, Niereninsuffizienz / Dialyse (Hyperkaliämie), Hypothyreose, Schrittmacher / ICD, Engwinkelglaukom. L: Letzte Mahlzeit / Medikamenteneinnahme (Doppel-Einnahme?), Anurie. E: Auslöser (Ruhe, Belastung, plötzlicher Kollaps ohne Aura, Kälte, Trauma). R: Kardiovaskuläre Risikofaktoren. Bei Thoraxschmerz / Dyspnoe zusätzlich OPQRST.',
       '**Schemata & Grenzwerte (SAA/BPR 2025):**',
       '• **<c>ABCDE-Instabilitäten:** C: HF < 40/min, RRsyst < 80 (bzw. < 90) mmHg, schwache / fehlende Pulse, Rekap > 2 s, kaltschweißige Haut. D: Vigilanzminderung, Synkope.',
@@ -14093,7 +14102,7 @@ window.ET_KB.push({
       '• **Asystolie-Risikozeichen:** Kürzliche Asystolie | AV-Block II° Typ 2 (Mobitz) | AV-Block III° mit breitem QRS-Komplex | Ventrikuläre Pausen > 3 Sekunden.',
       '• **EVA-Akronym & CHESS:** EVA: EKG, Vormedikation, Anamnese (V. a. Hyperkaliämie). CHESS: High-Risk-Synkope bei Herzkrankheit, niedrigem Hb, EKG-Anomalie, Dyspnoe, RRsyst < 90 mmHg.'
     ] },
-    { h: '3. Symptome & Diagnostik', t: [
+    { h: 'Instabile Bradykardie · 3. Symptome & Diagnostik', t: [
       '**Klinische Symptome:** Verlangsamter, schwacher / fehlender Radialispuls, Hypotonie (RRsyst < 90 mmHg), blass-kaltschweißige Haut, Rekap-Zeit > 2 s, gestaute Halsvenen, feuchte Rasselgeräusche, Angina pectoris, Schwindel, Somnolenz bis Koma, MAS-Anfall (plötzlicher Bewusstseinsverlust 20–40 s ohne Prodromi, teils konvulsiv mit Atemstillstand), Dyspnoe / Bradypnoe.',
       '**Apparative & klinische Diagnostik:** Basismonitoring (EKG / HF, SpO₂, AF, NIBP), zwingende manuelle Pulspalpation (A. radialis / A. carotis – einseitig!) zum Ausschluss eines Pulsdefizits bzw. einer PEA, Blutzucker und Körperkerntemperatur. 12-Kanal-EKG (Pflicht): Sobald möglich vor, während und nach Interventionen ableiten (bei akuter Instabilität mindestens Monitorstreifen ausdrucken und 12-Kanal-EKG unverzüglich nachholen):',
       '• **Sinusbradykardie:** Regelmäßig < 60/min, normale P-Welle vor jedem schmalen QRS, normale PQ-Zeit.',
@@ -14101,24 +14110,24 @@ window.ET_KB.push({
       '• **AV-Block II° Typ 2 (Mobitz):** Plötzlicher QRS-Ausfall bei konstanter PQ-Zeit (z. B. 2:1 / 3:1) – hochgradig instabil, Übergang in AV-Block III° droht!',
       '• **AV-Block III° / SA-Block III°:** Vollständige AV-Dissoziation (schmaler junktionaler Ersatzrhythmus 40–50/min oder breiter Kammerersatzrhythmus < 30–40/min) bzw. fehlende P-Wellen (Sinusarrest). Zusatzzeichen prüfen: ST-Hebungen (II, III, aVF bei Hinterwand-STEMI) & Hyperkaliämie (zeltförmige T-Wellen, breite QRS).'
     ] },
-    { h: '4. Differentialdiagnostik (Abgrenzung zu Mimics)', t: [
+    { h: 'Instabile Bradykardie · 4. Differentialdiagnostik (Abgrenzung zu Mimics)', t: [
       '• **Physiologische Sinusbradykardie:** HF < 60/min bei Sportlern oder im Schlaf · Abgrenzung: Normoton, warm-trocken, wach, keine Instabilität; keine Therapie.',
       '• **Hypoxie / Atemwegsproblem:** Sekundäre Bradykardie (v. a. Kinder) · Abgrenzung: Zyanose, Stridor; rasche Besserung durch Oxygenierung / Beatmung.',
       '• **Erhöhter Hirndruck:** Bradykardie + Hypertonie (Cushing-Reflex) · Abgrenzung: Anisokorie, SHT-Anamnese, GCS-Abfall; RR nicht unkritisch senken.',
       '• **Intoxikation / Hyperkaliämie:** Betablocker, Opioide, Alkylphosphate, BRASH · Abgrenzung: Dialyse, Miosis, Zelt-T-Wellen; Atropin oft wirkungslos (Notarzt).',
       '• **Epileptischer Anfall vs. MAS:** Konvulsionen, Bewusstlosigkeit · Abgrenzung: MAS dauert 20–40 s ohne Postiktalphase; EKG zeigt AV-Block / Asystolie.'
     ] },
-    { h: '5. Therapie, Medikamente & Re-Evaluation (Vorrang SAA/BPR 2025)', t: [
+    { h: 'Instabile Bradykardie · 5. Therapie, Medikamente & Re-Evaluation (Vorrang SAA/BPR 2025)', t: [
       '• **Basismaßnahmen:** Flachlagerung bei Schock / Instabilität (Platz für CPR); bei Lungenödem Oberkörperhochlagerung unter Kreislaufkontrolle. Bedarfsgerechte O₂-Gabe (SAA Sauerstoff; bei begleitendem ACS Ziel-SpO₂ 94–96 %, keine Routine-O₂-Gabe ab SpO₂ ≥ 90 %; nachrangige Lehrbücher nennen 92–96 % bzw. 94–98 %) [SAA Sauerstoff allgemein: Ziel-SpO₂ 92–96 %, mit Hyperkapnierisiko 88–92 %; bei begleitendem ACS gilt BPR ACS 94–96 %]. Kontinuierliches Monitoring, Defi- / CPR-Bereitschaft; bei Asystoliegefahr Pads prophylaktisch kleben. Reversible Ursachen beheben (Hypoxie, Hypothermie, Hyperkaliämie).',
       '• **Invasive Maßnahmen (SAA i.v.-Zugang & SAA Externe Schrittmacheranlage 2025, S. 35):** Peripherer i.v.-Zugang. Externes Pacing: Indiziert bei Bradykardie mit Instabilität und Bewusstlosigkeit (KI: technische Unmöglichkeit, absolute Intoleranz, stabiler wacher Patient). Brustkorb trocken / haarfrei, Abstand zu implantiertem SM / ICD wahren. Elektroden bevorzugt anterior-posterior (oder rechts-pektoral-apikal). Demand-Modus, Frequenz 70/min, Start 25 mA, Steigerung um je 10 mA bis elektrisches Capture + tastbare Pulswelle, dann +15 mA Sicherheitsüberschuss. Bei wachem / aufklarendem Patient Analgesie nach BPR Schmerzen. (Nachrangiger Lehrbuchhinweis: teils Start bei 40 mA / 5-mA-Schritte genannt; verbindlich gilt SAA 2025.)',
       '**Medikamente (Indikation · absolute KI NotSan · Dosierung & Applikation · wichtigste UAW):**',
-      '• **Atropin:** instabile Bradykardie · Überempfindlichkeit; Engwinkelglaukom; < 18 J. · 0,5 mg i.v.; Repetition alle 3–5 min bis max. 3 mg bei Teilwirkung; bei Wirkungslosigkeit sofort Epinephrin · Tachykardie, Arrhythmie, Mydriasis, Glaukomanfall, Unruhe.',
+      '• **Atropin:** instabile Bradykardie · Überempfindlichkeit; Engwinkelglaukom; < 18 J. · 0,5 mg i.v.; Repetition alle 3–5 min bis max. 3 mg bei Teilwirkung; bei Wirkungslosigkeit sofort Epinephrin [BPR: bei Asystoliegefahr kein Atropin, direkt Epinephrin] · Tachykardie, Arrhythmie, Mydriasis, Glaukomanfall, Unruhe.',
       '• **Epinephrin:** instabile Bradykardie (Atropin wirkungslos / Asystoliegefahr) · entfällt bei vitaler Gefährdung; keine Altersgrenze · 1 mg in 100 ml NaCl 0,9 % (10 µg/ml): 0,5 ml (5 µg)/min i.v. bis HF-Anstieg; oder Perfusor 30 ml/h (= 5 µg/min) · Tachyarrhythmien, Angina pectoris, Hypertonie, Akren-Nekrosen.',
       '• **Morphin (bei Pacing):** starke Schmerzen (NRS ≥ 6) unter Pacing · Überempfindlichkeit; Sopor / Koma; Atemdepression; < 21 kgKG · 2 mg langsam fraktioniert i.v. alle 3–4 min; Maximaldosis 10 mg · Atemdepression, RR-Abfall, Bradykardie, Übelkeit, Miosis.',
       '**Re-Evaluation:** Zwingende zeitgleiche manuelle Pulskontrolle bei jedem Pacing-Capture (Ausschluss einer PEA!). Engmaschige Kontrolle von <c>ABCDE, HF, NIBP, SpO₂, AF, GCS und Schmerzniveau.',
       '(Im PDF: Abbildung – strukturierter Behandlungsalgorithmus Instabile Bradykardie nach SAA/BPR 2025.)'
     ] },
-    { h: '6. Besondere Patientengruppen, NA-Nachforderung & Red Flags', t: [
+    { h: 'Instabile Bradykardie · 6. Besondere Patientengruppen, NA-Nachforderung & Red Flags', t: [
       '• **Kinder & Säuglinge:** Jede Bradykardie beim Kind ist bis zum Beweis des Gegenteils hypoxisch bedingt. Altersgrenzwerte beachten (Neugeborene < 100/min, Säuglinge < 110/min, Kinder ca. 7 J. < 65/min). Nach BPR Reanimation Kinder PLS 2025 ist bei Säuglingen / Kleinkindern mit hypoxie- oder ischämiebedingter Bradykardie < 60/min sofort eine CPR erforderlich, auch wenn noch ein Puls tastbar ist. Atropin ist < 18 Jahren nicht durch NotSan freigegeben.',
       '• **Schwangere:** Ab der 20. SSW droht ein Vena-cava-Kompressionssyndrom; zwingend 15–30° Linksseitenlage. Atropin nur nach strenger Nutzen-Risiko-Abwägung.',
       '• **Geriatrische / multimorbide Patienten:** Häufige Dauermedikation mit Betablockern, Verapamil oder Digitalis (verfälschte Kreislaufantwort). Bei unklaren Stürzen stets an rhythmogene Synkopen denken.',
@@ -14129,20 +14138,116 @@ window.ET_KB.push({
       '3. **Paradoxe Bradykardie:** Atropin-Einzeldosen < 0,5 mg können die Bradykardie paradox verschlechtern.',
       '4. **Hyperkaliämie-Falle (EVA):** Dialysepatient + Zelt-T-Wellen erfordert zusätzlich kaliumsenkende / membranstabilisierende Notarzttherapie.'
     ] },
-    { h: '7. Transportziel, Taktik & Übergabe (ISBAR / SINNHAFT)', t: [
+    { h: 'Instabile Bradykardie · 7. Transportziel, Taktik & Übergabe (ISBAR / SINNHAFT)', t: [
       '**Taktik & Zielklinik:** Bei schwerer Instabilität unmittelbare Frequenzstabilisierung vor Ort (Pharmakotherapie / Pacing, CPR-Bereitschaft), dann zügiger Transport („Stabilize and Go“ bzw. Load-and-Go bei Refraktärität / STEMI). Ziel: Klinik der Maximalversorgung / Kardiologie mit 24h-Herzkatheterlabor, Intensivstation und transvenöser Schrittmacherbereitschaft.',
       '**Muster-Übergabe (ISBAR):**',
       '• **I:** NotSan [Name], RTW, Übergabe Herr T., 78 J.',
       '• **S:** Instabile Bradykardie bei AV-Block III° mit kardiogenem Schock.',
       '• **B:** KHK, Bisoprolol; vor 20 min plötzlich ohne Prodromi synkopiert.',
-      '• **A:** Initial HF 28/min, RR 65/40 mmHg, GCS 9; 0,5 mg Atropin i.v. wirkungslos; unter externem Pacing (Demand, 70/min, Capture 65 mA + 15 mA = 80 mA) stabiler Radialispuls, RR 110/70 mmHg, GCS 14.',
+      '• **A:** Initial HF 28/min, RR 65/40 mmHg, GCS 9; 0,5 mg Atropin i.v. wirkungslos [BPR: bei AV-Block III° mit breitem QRS (Asystoliegefahr) kein Atropin, direkt Epinephrin]; unter externem Pacing (Demand, 70/min, Capture 65 mA + 15 mA = 80 mA) stabiler Radialispuls, RR 110/70 mmHg, GCS 14.',
       '• **R:** Sofortige Übernahme in Schockraum / Kardiologie zur transvenösen Schrittmacherversorgung.',
       '**Quellen des Kompendiums:** SAA/BPR 2025 (BPR Instabile Bradykardie S. 137–138, BPR Basismaßnahmen / <c>ABCDE / Instabilitäten S. 73–76, BPR Schmerzen S. 104–105, BPR Reanimation Kinder PLS S. 87–88, SAA Externe Schrittmacheranlage S. 35, SAA Atropin S. 45, SAA Epinephrin S. 49, SAA Morphin S. 62, SAA Sauerstoff S. 68, SAA i.v.-Zugang S. 21); Krankheitsbilder.pdf Block 3 Abschnitt 1 (S. 8); Notfallsanitäter – Retten Kap. 24.9, Kap. 26, Kap. 35; Notfallsanitäter Heute Kap. 17.4.8–17.4.9, 23.5.1, 27.2.9; Prüfungswissen Kap. 3.1.7, 10.2, 11.3.1; Prüfungstrainer Fallbeispiel 5.5.'
+    ] },
+    { h: 'Rhythmusbilder & Leitungsstörungen · 1. Krankheitsbild, Erläuterungen & Pathophysiologie', t: [
+      '**Definition & Elektrophysiologische Grundlagen**',
+      'Eine bradykarde Herzrhythmusstörung liegt beim Erwachsenen bei einer ventrikulären Kammerfrequenz (QRS-Frequenz) von < 60/min vor (Säuglinge ca. < 110/min, Schulkinder ca. < 65/min). Sie entsteht entweder durch eine gestörte Erregungsbildung im Sinusknoten (Sinusbradykardie, Sinusarrest, Sick-Sinus-Syndrom) oder durch eine gestörte Erregungsleitung im Vorhofmyokard (SA-Block), im AV-Knoten bzw. His-Bündel (AV-Block I°–III°) oder in den Tawara-Schenkeln (Schenkelblöcke). Schrittmacherzellen im Sinus- und AV-Knoten besitzen kein stabiles Ruhemembranpotenzial, sondern zeigen eine spontane diastolische Depolarisation (Schrittmacherstrom If bis ca. -40 mV). Fällt der Sinusknoten (60–80/min) aus, übernehmen untergeordnete Zentren: AV-Knoten (40–50/min, schmale QRS) bzw. His-Bündel/Kammermyokard (20–40/min, breite QRS).',
+      '**Ätiologie:** Kardial durch myokardiale Ischämie (insbesondere Hinterwand-STEMI mit RCA-Verschluss, da die RCA meist Sinus- und AV-Knoten versorgt), degenerative Fibrose des Reizleitungssystems, Kardiomyopathie oder Myokarditis/Borreliose. Extrakardial durch Hypoxie (häufigste Ursache bei Kindern!), Hypothermie (< 30–32 °C), Hyperkaliämie (inkl. BRASH-Syndrom), Hypothyreose, erhöhten intrakraniellen Druck (Cushing-Reflex), Vagusstimulation (Karotissinus-Syndrom, Erbrechen) sowie Medikamente/Intoxikationen (Betablocker, Kalziumantagonisten, Digitalis, Opioide, Alkylphosphate).',
+      '**Pathophysiologie (Warum wird der Patient instabil?):** Nach der Grundgleichung HZV = SV × HF führt ein starker Frequenzabfall ab dem Ausreizen der Schlagvolumen-Reserve unweigerlich zum kardiogenen Vorwärtsversagen. Der mittlere arterielle Blutdruck (MAP) bricht zusammen. Da ca. 80 % der Koronarperfusion in der Diastole erfolgen, sinkt bei Abfall des diastolischen Aortendrucks (< 40–50 mmHg) der koronare Perfusionsdruck – es drohen myokardiale Ischämie, Kammerflimmern oder Asystolie. Zerebral verursacht die Hypoperfusion Schwindel, Bewusstseinstrübung und bei längerer Asystolie (> 5 s) den Morgagni-Adams-Stokes-Anfall (MAS) mit Sturzgefahr und hypoxischen Konvulsionen (ab > 30 s Atemstillstand, ab > 3 min irreversible Hirnschäden).'
+    ] },
+    { h: 'Rhythmusbilder & Leitungsstörungen · 2. Anamnese & Schemata', t: [
+      '**Gezielte SAMPLER- & OPQRST-Anamnese**',
+      '**S (Symptome):** Schwindel, Schwarzwerden vor Augen, Synkope (mit/ohne Prodromi?), Dyspnoe, Angina pectoris, Palpitationen.',
+      '**A (Allergien):** Unverträglichkeiten gegen Atropin, Katecholamine, Analgetika.',
+      '**M (Medikation):** Betablocker (Metoprolol, Bisoprolol), Kalziumantagonisten (Verapamil, Diltiazem), Digitalis, Amiodaron, Opioide, Augentropfen (Betablocker/Glaukom).',
+      '**P (Patientengeschichte):** KHK, Z. n. Myokardinfarkt, Herzschrittmacher/ICD (Ausweis!), Niereninsuffizienz/Dialyse (Hyperkaliämie!), Schilddrüse, Engwinkelglaukom.',
+      '**L/E/R:** Letzte Mahlzeit (Narkosefähigkeit), Auslöser (Kopfdrehen/Rasieren/enge Krawatte → Karotissinus; Erbrechen → Vagus; Kälteexposition), kardiovaskuläre Risikofaktoren.',
+      '**OPQRST (bei Synkope/AP):** Plötzlicher Beginn ohne Prodromi (High-Risk/MAS) vs. langsames Schwarzwerden im Stehen (Low-Risk).',
+      '**Verbindliche Schemata (SAA/BPR 2025 & ERC)**',
+      '**<c>ABCDE-Schema:** B: Hypoxie/Ateminsuffizienz als Ursache ausschließen! C: Zentralen & peripheren Puls parallel palpieren (Pulsdefizit?), Rekap-Zeit (> 2 s), NIBP, 12-Kanal-EKG. D: GCS/WASB, Pupillen (Cushing/Opioide), BZ. E: Temperatur (Hypothermie < 35 °C!), Schrittmachernarbe unter Klavikula?',
+      '**4 Instabilitätszeichen (BPR Instabile Bradykardie 2025):** [BPR: HF < 40/min und / oder Schock, Bewusstseinsstörung, Synkope, Myokardischämie, schwere Herzinsuffizienz – Synkope und Bewusstseinsstörung zählt der BPR getrennt]',
+      '1. Schock: RRsyst < 90 mmHg (bzw. < 80 mmHg nach BPR Instabilitäten), kaltschweißig, blass, Rekap > 2 s.',
+      '2. Synkope / Bewusstseinsstörung: Zerebrale Minderperfusion.',
+      '3. Myokardischämie: Angina pectoris oder Ischämiezeichen im EKG.',
+      '4. Schwere Herzinsuffizienz: Manifestes Lungenödem und/oder deutliche Halsvenenstauung.',
+      '**CHESS-Kriterien (Synkope):** Herzerkrankung, niedriger Hb/Hkt, EKG-Anomalie, Kurzatmigkeit, RRsyst < 90 mmHg → High-Risk!'
+    ] },
+    { h: 'Rhythmusbilder & Leitungsstörungen · 3. Symptome & Diagnostik', t: [
+      '**Symptome:** Stabile Patienten zeigen oft nur Müdigkeit, leichte Benommenheit oder bleiben asymptomatisch (z. B. Ausdauersportler). Bei hämodynamischer Dekompensation treten akute Schwäche, Kaltschweißigkeit, Blässe, Schwindel, Präsynkopen/Synkopen, Vigilanzminderung bis Koma, Dyspnoe durch Lungenstauung sowie pektanginöse Schmerzen auf. Bei MAS-Anfall kommt es ohne Prodromi zur schlagartigen Bewusstlosigkeit (20–40 s) mit Verlust des Muskeltonus (Gesichtsverletzungen), blass-grauer Haut und oft asynchronen konvulsiven Zuckungen.',
+      '**Klinische & apparative Diagnostik:** Lückenloses Monitoring (EKG, HF, AF, SpO₂, NIBP, Temp., BZ). Zwingend parallele manuelle Pulspalpation (A. radialis oder einseitig A. carotis) zur Aufdeckung eines Pulsdefizits. Ein 12-Kanal-EKG muss vor, ggf. während und nach Intervention geschrieben werden (bei kritisch-instabilen Patienten Therapie nicht verzögern, mindestens Monitorstreifen ausdrucken). Prüfung auf Ischämiezeichen (v. a. Hinterwand II, III, aVF) und Hyperkaliämie (spitze/zeltförmige T-Wellen, verbreiterte QRS, fehlende P-Wellen).',
+      '**Rhythmusbilder (Rhythmusbild: EKG-Kriterien & Pathophysiologie · Klinik / Gefahr · Therapie-Konsequenz):**',
+      '• **Sinusbradykardie:** Regelmäßig, HF < 60/min, normale P-Welle vor jedem schmalen QRS, PQ normal (0,12–0,20 s). · Oft physiologisch (Sportler/Schlaf); pathologisch bei Hypoxie, Hypothermie, RCA-Ischämie, Betablockern. · Nur bei Instabilität therapieren! Kausale Ursache beheben; Atropin 0,5 mg i.v. gut wirksam.',
+      '• **SA-Block I°–III° & Sinusarrest:** I°: Im Oberflächen-EKG nicht sichtbar. II° Typ 1 (Wenckebach): PP-Intervall verkürzt sich bis Ausfall einer P-Welle. II° Typ 2 (Mobitz): Plötzlicher Ausfall von P+QRS (PP-Pause = Vielfaches). III° / Sinusarrest: Keine P-Wellen, AV-/Kammerersatzrhythmus. · Teil des Sick-Sinus-Syndroms (auch Bradykardie-Tachykardie-Syndrom). Bei Ausfall des Ersatzrhythmus Asystolie. · Asymptomatisch: Monitoring. Bei Grad III°/Instabilität: Atropin (oft wirksam bei AV-Ersatz) / Epinephrin / Schrittmacherbereitschaft.',
+      '• **AV-Block I°:** Konstant verlängerte PQ-Zeit > 0,20 s (> 200 ms); auf jede P-Welle folgt ein QRS-Komplex. · Meist Zufallsbefund ohne Krankheitswert (Vagotonie, Medikamente). · Keine Akuttherapie; Ursache/Medikation prüfen.',
+      '• **AV-Block II° Typ 1 (Wenckebach):** Progrediente Verlängerung der PQ-Zeit von Schlag zu Schlag bis zum Ausfall eines QRS-Komplexes, danach Neubeginn. · Block meist im AV-Knoten (suprahisär, 70 %); meist benigne, selten instabil. · Bei Symptomen gute Atropin-Antwort (Vaguswirkung am AV-Knoten).',
+      '• **AV-Block II° Typ 2 (Mobitz):** Konstante PQ-Zeit, aber plötzlicher Ausfall von QRS-Komplexen (festes Verhältnis z. B. 3:2, 2:1, 3:1). · HOCHGRADIG INSTABIL! Block im/unter His-Bündel; hohes Risiko für Übergang in AV-Block III° / Asystolie! · Asystolie-Risikozeichen! Pads kleben! Atropin oft wirkungslos/paradox → direkt Epinephrin/Pacing vorbereiten.',
+      '• **AV-Block III° (Totaler AV-Block):** Vollständige AV-Dissoziation (P-Wellen und QRS unabhängig). Ersatzrhythmus: schmal (junktional, 40–50/min) oder breit (ventrikulär, 20–40/min). · Akute Lebensgefahr! MAS-Anfälle, kardiogener Schock, Kammerstillstand oder Torsade de pointes. Bei breitem QRS Asystoliegefahr! · Atropin bei breitem QRS wirkungslos → direkt Epinephrin / Pacing!',
+      '• **Schenkelblöcke (RSB / LSB):** QRS ≥ 0,12 s (120 ms) (inkomplett 0,10–0,11 s). RSB: M-förmig in V1/V2, tiefes S in V6. LSB: M-förmig in V5/V6, I, aVL; fehlende Q in I, V5/6. · Neuer LSB + Ischämie = STEMI-Äquivalent! Beidseitiger/trifaszikulärer Block → Gefahr AV-Block III° / MAS. · Endstrecken-Beurteilung beim LSB mittels modifizierter Sgarbossa-Kriterien; bei ACS-Symptomen BPR ACS.',
+      '• **Karotissinus-Syndrom:** Hypersensitive Barorezeptoren (A. carotis interna, C4) → vagaler Reflex: Sinusarrest, SA-Block III°, Pausen > 3 s (selten AV-Block). · Synkope bei Kopfdrehen, Rasieren oder engem Kragen; Sturzgefahr. · Auslöser beseitigen, Flachlagerung, Monitoring. Carotispuls bei Älteren stets nur einseitig tasten!'
+    ] },
+    { h: 'Rhythmusbilder & Leitungsstörungen · 4. Differentialdiagnostik (Mimics & Abgrenzung)', t: [
+      '**Krankheitsbild (Mimic): Gemeinsamkeiten mit instabiler Bradykardie · Präklinische Abgrenzung & Konsequenz**',
+      '• **Epileptischer Krampfanfall vs. Konvulsive Synkope (MAS):** Plötzlicher Bewusstseinsverlust mit Sturz und Zuckungen der Extremitäten. · MAS/Synkope: Keine Aura/Initialschrei, blass-grau, asynchrone Zuckungen < 1 min, kein lateraler Zungenbiss, sofortige Re-Orientierung! EKG deckt Rhythmusstörung auf.',
+      '• **Cushing-Reflex (Hirndruck / ICB):** Ausgeprägte Bradykardie, Vigilanzminderung bis Koma. · Kombination aus Hypertonie + Bradykardie + Atemstörung (Cushing-Trias), Anisokorie. Bradykardie ist kompensatorisch – keine unkritische RR-Senkung!',
+      '• **Hyperkaliämie / BRASH-Syndrom:** Schwere Bradykardie, AV-Blockierungen, Schock, breite QRS-Komplexe. · Anamnese (Dialyse, Niereninsuffizienz, Betablocker + K⁺-Retainer), EKG (zeltförmige T-Wellen, fehlende P-Wellen, Sinuswelle). Kausale NA-Therapie!',
+      '• **Hypothermie (< 35 °C) / Intoxikation:** Bradykardie, Bradypnoe, Somnolenz/Koma, Hypotonie. · Temperaturmessung (KKT < 30 °C: Atropin/Pacing oft refraktär; Pulskontrolle bis 60 s!). Bei Opioiden Miosis + AF < 8/min (Naloxon); bei Alkylphosphaten SLUDGE-Symptomatik.'
+    ] },
+    { h: 'Rhythmusbilder & Leitungsstörungen · 5. Therapie, Medikamente & Re-Evaluation (Vorrang SAA/BPR 2025)', t: [
+      '**Basismaßnahmen:** Bei stabiler, asymptomatischer Bradykardie gilt Minimal Handling und engmaschiges Monitoring ohne Frequenztherapie. Bei instabilen Patienten: Flachlagerung (bei Lungenödem Oberkörper leicht erhöht, sofern RR toleriert), Reanimationsbereitschaft (Defi-Pads frühzeitig kleben!), Wärmeerhalt, Beruhigung.',
+      '**Sauerstoffgabe (SAA Sauerstoff):** Bedarfsgerecht bei Hypoxie (SpO₂ < 90 %, Dyspnoe oder Schock; Ziel-SpO₂ 94–98 %, bei COPD 88–92 %) [SAA Sauerstoff: Ziel-SpO₂ 92–96 %, mit Hyperkapnierisiko 88–92 %; bei begleitendem ACS BPR ACS 94–96 %].',
+      '**Invasive Maßnahmen (SAA i.v.-Zugang & SAA Externe Schrittmacheranlage):** Sicherer periphervenöser Zugang. Bei Versagen der Pharmakotherapie (Atropin + Epinephrin) UND anhaltender Bewusstseinsstörung bzw. Schock/Asystoliegefahr erfolgt die transkutane Schrittmachertherapie: Brustkorb sauber/trocken/haarfrei; Abstand zu implantierten Aggregaten (> 8–12 cm) wahren; Pads anterior-posterior (bevorzugt) oder rechts-pectoral-apical kleben; 3-/4-Pol-EKG zwingend anschließen (Sensing!); Modus DEMAND; Frequenz 70/min; Start bei 25 mA, zügige Steigerung um jeweils 10 mA bis zu durchgehendem elektrischem Capture (Spike + QRS) UND mechanischem Capture (tastbarer Puls!); anschließend +15 mA Sicherheitsüberschuss. Bei Schmerzen Analgesie nach BPR Schmerzen (analog ACS, z. B. Morphin/Fentanyl). Nachrangiger Lehrbuchhinweis: Ältere Lehrbücher nennen teils Start bei 40 mA in 5-mA-Schritten und +20 mA Reserve; prüfungsverbindlich nach SAA 2025 sind Start 25 mA, +10 mA-Schritte und +15 mA Sicherheitsüberschuss.',
+      '**Medikamente (Wirkstoff: Indikation · absolute KI (NotSan) · Dosierung & Applikation · wichtigste UAW):**',
+      '• **Atropinsulfat (Parasympatholytikum):** Instabile Bradykardie (sofern keine reine infra-hisäre Blockierung mit fehlender Vaguswirkung) · Überempfindlichkeit; Engwinkelglaukom; Alter < 18 Jahre. Nutzen/Risiko: Myasthenia gravis, Ileus, Schwangerschaft. · 0,5 mg i.v. Einzeldosis. Bei nachweisbarem, aber unzureichendem Effekt Rep. nach 3–5 min bis Max. 3 mg. Wenn wirkungslos: sofortiger Wechsel auf Epinephrin! [BPR: bei Asystoliegefahr kein Atropin, direkt Epinephrin] · Paradoxe Bradykardie (bei < 0,5 mg), Tachykardie, Arrhythmien, Mydriasis, Glaukomanfall, Mundtrockenheit, Verwirrtheit.',
+      '• **Epinephrin (Adrenalin, Sympathomimetikum):** Instabile Bradykardie nach erfolgloser Atropingabe (bzw. bei Asystoliegefahr) · Entfällt bei vitaler Gefährdung; keine Altersbegrenzung. · 1 mg auf 100 ml NaCl 0,9 % (0,01 mg/ml = 10 µg/ml): 0,5 ml (5 µg) jede Minute i.v. bis adäquater HF-Anstieg. Alternativ Perfusor: 1 mg/100 ml mit 30 ml/h (= 5 µg/min; Bereich 2–10 µg/min) [SAA Epinephrin: Perfusor 30 ml/h = 5 µg/min; einen Bereich 2–10 µg/min nennt die SAA nicht – Titration darüber hinaus notärztlich]. · Tachyarrhythmien bis VF, Angina pectoris (MVO₂ ↑), Hypertonie, Tremor, Hyperglykämie.',
+      '• **Morphin (BPR Schmerzen):** Stimulationsschmerz bei transkutanem Pacing (analog ACS, NRS ≥ 6) · Überempfindlichkeit; schwere Bewusstseinsstörung (Sopor/Koma); Atemdepression; < 21 kgKG (~6 J.). · 2 mg langsam fraktioniert i.v. alle 3–4 min; Max. 10 mg (Ziel: tolerabler Schmerz). · Atemdepression, Hypotonie, Bradykardie, Übelkeit, Sedierung.',
+      '**Re-Evaluation:** Kontinuierliches EKG-, SpO₂- und NIBP-Monitoring (alle 3–5 min). Nach jeder Intervention: HF-Anstieg (> 50–60/min), Rückbildung der Instabilitätszeichen (Vigilanzbesserung, RRsyst > 90 mmHg, Rekap < 2 s) und beim Pacing zwingend die mechanische Pulswelle (Radial-/Femoralpuls) synchron zum elektrischen Capture prüfen!'
+    ] },
+    { h: 'Rhythmusbilder & Leitungsstörungen · 6. Behandlungsablauf als Flussdiagramm (BPR Instabile Bradykardie 2025)', t: [
+      '• Bradykardie (HF < 60/min) → Basismaßnahmen: <c>ABCDE, Puls tasten; 12-Kanal-EKG sobald möglich (Ischämie?); Bedarfs-O₂ & i.v.-Zugang (SAA Sauerstoff | SAA i.v.-Zugang).',
+      '• Instabilitätszeichen? (HF < 40, Schock, Synkope, AP, Insuff.) – NEIN → Fortsetzung Basismaßnahmen, Abklärung/Therapie reversibler Ursachen (v. a. Hyperkaliämie) + ABCDE-Kontrolle.',
+      '• JA → Asystoliegefahr? (kürzl. Asyst., Mobitz II, AV III° breit, > 3 s) – NEIN → Atropin 0,5 mg i.v., Rep. nach 3–5 min bis max. 3 mg (SAA Atropin; keine Wirkung → Epi). HF steigend / stabilisiert? JA → Fortsetzung Basismaßnahmen.',
+      '• Asystoliegefahr JA (Pads kleben!) oder Atropin ohne Erfolg → Epinephrin i.v. (SAA Epinephrin): 1 mg/100 ml NaCl: 0,5 ml (5 µg)/min oder Perfusor 30 ml/h (2–10 µg/min). HF steigend / stabilisiert? JA → Fortsetzung Basismaßnahmen.',
+      '• NEIN → Anhaltende Bewusstseinsstörung? JA → Transkutanes Pacing (SAA SM): Demand, 70/min, Start 25 mA (+10 mA); Capture + Puls prüfen! +15 mA | BPR Schmerz. NEIN → Fortsetzung Basismaßnahmen.',
+      '• NA & Transport: Kardiologie / SM-Klinik.',
+      '(Im PDF: Flussdiagramm mit Farblegende – Start/Prozess, Ja/Nein-Entscheidung, SAA Medikament, Asystoliegefahr/Pacing, Diagnostik.)'
+    ] },
+    { h: 'Rhythmusbilder & Leitungsstörungen · 7. Besondere Patientengruppen, NA-Nachforderung & Red Flags', t: [
+      '**Kinder (BPR PLS 2025):** Häufigste Ursache einer Bradykardie ist Hypoxie! Bei Säuglingen und Kleinkindern mit hypoxie- oder ischämiebedingter Bradykardie (HF < 60/min) ist sofortige CPR (5 Initialbeatmungen, 15:2) erforderlich, selbst wenn noch ein Puls tastbar ist! Atropin hat bei Kindern (< 18 J.) im SAA keine Freigabe.',
+      '**Geriatrie & Multimorbide:** Atypische Präsentation (Verwirrtheit, Sturz nach MAS-Anfall). Betablocker-/Kalziumantagonisten-Überdosierung oder Hyperkaliämie bei Niereninsuffizienz bedenken. Carotispuls stets einseitig tasten!',
+      '**Schwangere:** Bei höhergradiger Bradykardie Vena-cava-Kompressionssyndrom ab 20. SSW ausschließen (Linksseitenlage 15–30°); Atropin unter strenger Nutzen-Risiko-Abwägung.',
+      '**Schrittmacher-/ICD-Träger:** Narbe und Aggregat unter Schlüsselbein prüfen, Schrittmacherausweis (ICHD-Code) mitnehmen. Bei externer Defibrillation/Pacing mind. 8–12 cm Abstand zum Aggregat (bevorzugt anterior-posterior).',
+      '**NA-Nachforderung & Recht (§ 2a NotSanG):** Zwingend bei jeder instabilen Bradykardie, Asystoliegefahr, AV-Block II° Mobitz / III°, MAS-Anfall oder notwendiger Analgosedierung beim wachen Pacing-Patienten. Eigenverantwortliche Maßnahmen (Atropin, Epinephrin, Pacing bei Bewusstlosigkeit) bis zum Eintreffen des NA.',
+      '**Red Flags & Typische Staatsexamens-Fallstricke**',
+      '**Atropin-Versagen bei infra-hisären Blöcken:** Bei AV-Block II° Typ 2 (Mobitz) und AV-Block III° mit breitem QRS wirkt Atropin nicht (N. vagus innerviert nur Sinus-/AV-Knoten) und kann durch Vorhofbeschleunigung den Block paradox verschlechtern!',
+      '**Elektrischer Capture ≠ Mechanischer Auswurf:** Ein Spike mit folgendem QRS auf dem Monitor beweist keine Perfusion (Pseudo-Erfolg bei PEA). Immer zeitgleich peripheren/zentralen Puls palpieren!',
+      '**Atropin-Unterdosierung:** Dosen < 0,5 mg können eine paradoxe Reflexbradykardie auslösen.',
+      '**Hypoxie-Warnsignal:** Schlägt eine Tachykardie plötzlich in eine Bradykardie um, droht der unmittelbare hypoxische Kreislaufstillstand!'
+    ] },
+    { h: 'Rhythmusbilder & Leitungsstörungen · 8. Transportziel, Taktik & Übergabe (ISBAR)', t: [
+      '**Taktik & Zielklinik:** Bei Instabilität primäre Kreislaufstabilisierung vor Ort (Medikamente/Pacing) und zügiger Transport in ein Zentrum mit 24/7-Kardiologie, Intensivstation, Herzkatheterlabor (bei Hinterwand-STEMI) und Möglichkeit zur passageren/permanenten Schrittmacherimplantation.',
+      '**Muster-Übergabe nach ISBAR**',
+      '**I:** NotSan [Name], RTW 1/83-1, Übergabe Herr T., 78 Jahre. S: Instabile Bradykardie bei AV-Block III° mit breitem Kammerersatzrhythmus und kardiogenem Schock. B: KHK, Bisoprolol; vor 20 min synkopiert (MAS-Verdacht). A: Initial HF 28/min, RR 65/40 mmHg, GCS 9; nach wirkungslosem Atropin (0,5 mg) [BPR: bei AV-Block III° mit breitem QRS (Asystoliegefahr) kein Atropin, direkt Epinephrin] und Epinephrin-Start transkutanes Pacing (Demand, 70/min, Capture 65 mA + 15 mA Sicherheitsreserve) – jetzt kräftiger Radialispuls, RR 110/70 mmHg, GCS 14. R: Sofortige kardiologische Übernahme zur Notfall-Schrittmacherimplantation.'
+    ] },
+    { h: 'Rhythmusbilder & Leitungsstörungen · 9. Fachlicher Prüfungs-Check, Auflösung & Quellen', t: [
+      '**Staatsexamens-Verständnisfragen**',
+      '1. Pharmakologie & Elektrophysiologie: Warum führt die Gabe von Atropin bei einer vagalen Sinusbradykardie rasch zum Frequenzanstieg, während sie bei einem AV-Block III° mit breitem Kammerersatzrhythmus (28/min) pathophysiologisch wirkungslos bleibt und beim AV-Block II° Typ 2 (Mobitz) den Blockierungsgrad sogar paradox verschlechtern kann?',
+      '2. Pacing & Hämodynamik: Warum beweist ein sichtbares elektrisches Capture (Schrittmacher-Spike gefolgt von einem breiten QRS-Komplex) im Monitor-EKG noch keine suffiziente Kreislauffunktion, und warum wird im SAA 2025 der Demand-Modus gegenüber dem asynchronen Fix-Modus bevorzugt?',
+      '**Auflösung des Prüfungs-Checks (Fragen-PDF):**',
+      '**Prüfungs-Check 1 (Warum wirkt Atropin beim AV-Block III° mit breitem QRS nicht, bei Sinusbradykardie aber schon?):** Atropin blockiert muskarinerge M2-Rezeptoren des Parasympathikus (N. vagus). Der N. vagus innerviert im Herzen ausschließlich den Sinusknoten und den AV-Knoten, nicht jedoch das unterhalb des His-Bündels gelegene Tawara- und Purkinje-System. Bei einer Sinusbradykardie wird der Vagusbremseffekt direkt am Sinusknoten aufgehoben (Frequenz steigt). Beim AV-Block III° mit breitem QRS liegt der Block infra-hisär und der Ersatzrhythmus entsteht im Ventrikelmyokard – hier besitzt Atropin keinen Angriffspunkt. Im Gegenteil: Durch Beschleunigung der Vorhöfe bei blockierter Überleitung droht sogar eine paradoxe Verschlechterung. Therapie der Wahl sind Epinephrin und das externe Pacing.',
+      '**Prüfungs-Check 2 (Warum beweist ein elektrisches Capture keinen mechanischen Auswurf, und was ist bei falscher R-Zacken-Erkennung zu beachten?):** Ein sichtbarer Schrittmacher-Spike mit nachfolgendem breitem QRS-Komplex belegt lediglich die elektrische Depolarisation des Myokards, nicht aber eine hämodynamisch wirksame Kontraktion (elektromechanische Entkopplung / PEA möglich). Deshalb muss immer simultan der zentrale oder periphere Puls getastet werden. Zudem erfordert der Demand-Modus ein sauber geklebtes 3-/4-Pol-EKG: Löst sich eine Elektrode oder werden T-Wellen fälschlich als R-Zacken erkannt, pausiert der Schrittmacher gefährlich (Under-/Oversensing) oder stimuliert in die vulnerable Phase.',
+      '**Verwendete Quellen:**',
+      'SAA/BPR 2025 (6-Länder-AG der ÄLRD, Stand 30.04.2025): BPR Instabile Bradykardie (S. 137–138), SAA Externe Schrittmacheranlage (S. 35), SAA Atropin (S. 45), SAA Epinephrin (S. 49), SAA Sauerstoff (S. 68), BPR Basismaßnahmen & Instabilitäten (S. 73–76), BPR Reanimation Kinder PLS (S. 87–88), BPR Kurzzeitige Bewusstlosigkeit (S. 100–101), BPR Schmerzen (S. 104–105).',
+      '00_Gesamt_Krankheitsbilder.pdf: Block 3 – Instabile Bradykardie (S. 18–21).',
+      'Buch_der_Weisen.pdf: Block 1 – Elektrophysiologie, Rhythmusstörungen & Pharmakologie (S. 1–3).',
+      'Notfallsanitäter – Retten Kap. 6.PDF: Kap. 24.9 Herzrhythmusstörungen (Sinusbradykardie, SA-Block, AV-Block, Schenkelblöcke, Karotissinus-Syndrom, S. 625–646) & Kap. 26 Synkope / MAS-Anfall (S. 702–709).',
+      'Notfallsanitäter Heute Kap. F / G / H: Kap. 17.4.8–17.4.9 (EKG & Schrittmacher, S. 363–372), Kap. 27.2.9 (Herzrhythmusstörungen, S. 667–671) & Muster-Algorithmen (S. 1379– 1380).',
+      'Prüfungswissen Notfallsanitäter / Prüfungstrainer Notfallsanitäter: Kap. 3.1.7 Bradykarde HRST (S. 71–73), Kap. 11.3.1 Pacing (S. 290–291) & Fallbeispiel 5.5 Unklare Synkope (S. 102–104, 248–249).'
     ] }
   ],
   faelle_kurz: {
     c1: 'Herr K., 74 J., vor 15 min beim Aufstehen ohne Vorwarnung umgekippt, **ca. 25 s am ganzen Körper gezuckt und nicht geatmet**, dann wieder zu sich gekommen; jetzt verlangsamt, blass, kaltschweißig. AF 14, **SpO₂ 89 %**, Lunge frei; Radialispuls kaum tastbar, **Karotispuls 32/min, RR 70/40**, Rekap 4 s, keine Halsvenenstauung; **GCS 11**, BZ 118, 36,4 °C. **Bisoprolol 5 mg**, ASS, Ramipril, Atorvastatin; **Z. n. Hinterwandinfarkt**, Hypertonie, kein Glaukom bekannt. **12-Kanal-EKG: P-Wellen 82/min völlig unabhängig von breiten QRS 32/min (150 ms)**, keine ST-Hebungen.',
-    c5: 'Verlauf bei Herrn K.: nach **0,5 mg Atropin** i.v. nach 3 min **kein Frequenzanstieg**; unter Epinephrin kurz 42/min, dann plötzlich **HF 24/min, RR 55/30, GCS 5** (Atmung erhalten). Externes Pacing: **Capture bei 55 mA**; nach 1 min GCS 14, er stöhnt und gibt schmerzhafte Brustmuskelkontraktionen an (**NRS 7**).'
+    c5: 'Verlauf bei Herrn K.: Pads sind geklebt; unter Epinephrin kurz 42/min, dann plötzlich **HF 24/min, RR 55/30, GCS 5** (Atmung erhalten). Externes Pacing: **Capture bei 55 mA**; nach 1 min GCS 14, er stöhnt und gibt schmerzhafte Brustmuskelkontraktionen an (**NRS 7**).',
+    e1: 'Herr W., 74 J., ca. 80 kg, vor 10 min im Bad **ohne Vorwarnung gestürzt**, ca. 20 s Armzuckungen, nach 30 s wieder wach; jetzt blass, kaltschweißig, **GCS 14**, Druck im Oberbauch / Brust (NRS 5). **Bisoprolol 5 mg**, ASS, Ramipril, Atorvastatin; KHK, Hypertonie, Diabetes; keine Antikoagulation. AF 20, **SpO₂ 91 %**, Lunge frei; **HF 32** rhythmisch, Radialis sehr schwach, **RR 78/48**, Rekap 4 s; BZ 134, 36,6 °C. **12-Kanal-EKG: P-Wellen 85/min ohne Bezug zu breiten QRS (150 ms) 32/min, ST-Hebung 0,25 mV in II, III, aVF.**',
+    e3: 'Verlauf bei Herrn W.: plötzlich **HF 22/min, Pausen 4 s, GCS 5**, AF 10, Karotispuls schwach, NIBP nicht messbar. Externes Pacing: **Capture bei 55 mA**, danach Puls tastbar, **RR 105/65**, GCS 14; er klagt über heftige schmerzhafte Thoraxmuskelkontraktionen (**NRS 8**).'
   },
   karten: [
     { n: 'a1', typ: 'Warum-Frage', q: 'Warum führt eine HF < 40/min beim Erwachsenen zum kardiogenen Vorwärtsversagen – was passiert mit der Koronarperfusion, und wie entsteht ein Adams-Stokes-Anfall?',
@@ -14168,10 +14273,10 @@ window.ET_KB.push({
         '**Mobitz**: plötzlicher QRS-Ausfall bei **konstanter PQ** (2:1, 3:1) – hohes Asystolierisiko.',
         '**III°**: komplette **AV-Dissoziation**; Ersatzrhythmus schmal 40–50/min oder breit < 30–40/min.',
         'Atropin hemmt den **N. vagus** – der versorgt nur **Sinus- und AV-Knoten**, nicht His-Bündel / Purkinje; bei Mobitz kann eine höhere Sinusfrequenz die Überleitung sogar verschlechtern.',
-        'BPR / SAA: **0,5 mg wirkungslos → keine weitere Gabe, sofort Epinephrin**, bei Asystoliegefahr Pads kleben.'],
+        'BPR: bei **Asystoliegefahr** (Mobitz, III° mit breitem QRS, Pausen > 3 s) **kein Atropin → direkt Epinephrin**, Pads kleben; sonst 0,5 mg wirkungslos → keine weitere Gabe, Epinephrin.'],
       lang: ['**EKG-Kriterien:** Beim AV-Block II° Typ 1 (Wenckebach) verlängert sich die PQ-Zeit von Schlag zu Schlag zunehmend, bis ein QRS-Komplex ausfällt. Beim AV-Block II° Typ 2 (Mobitz) fällt plötzlich ein QRS-Komplex bei konstant normaler PQ-Zeit aus (z. B. 2:1- oder 3:1-Überleitung; hohes Asystolierisiko). Beim AV-Block III° liegt eine vollständige AV-Dissoziation vor: P-Wellen und QRS-Komplexe schlagen völlig unabhängig voneinander (schmaler junktionaler Ersatzrhythmus 40–50/min oder breiter ventrikulärer Ersatzrhythmus < 30–40/min).',
         '**Ursache des Atropin-Versagens:** Atropin hemmt als Parasympatholytikum den N. vagus. Dieser innerviert jedoch nur den Sinus- und den AV-Knoten, nicht aber das His-Bündel oder die Purkinje-Fasern. Bei einem infranodalen Block (AV-Block III° mit breitem QRS-Komplex oder AV-Block II° Typ 2) hat Atropin keinen Angriffspunkt; zudem kann eine gesteigerte Sinusfrequenz beim Typ 2 das Überleitungsverhältnis sogar verschlechtern.',
-        '**Konsequenz nach BPR Instabile Bradykardie (SAA/BPR 2025):** Bleibt die initiale Atropingabe wirkungslos, erfolgen keine weiteren Atropingaben bis 3 mg, sondern der sofortige Wechsel auf Epinephrin i.v. bzw. bei Asystoliegefahr die prophylaktische Pacing-Bereitschaft (Pads kleben).',
+        '**Konsequenz nach BPR Instabile Bradykardie (SAA/BPR 2025):** Bleibt die initiale Atropingabe wirkungslos, erfolgen keine weiteren Atropingaben bis 3 mg, sondern der sofortige Wechsel auf Epinephrin i.v. bzw. bei Asystoliegefahr die prophylaktische Pacing-Bereitschaft (Pads kleben). [BPR: Bei Asystoliegefahr entfällt Atropin ganz – direkt Epinephrin.]',
         '**Prüfer-Fallstrick:** Stures Ausreizen der 3-mg-Atropin-Maximaldosis bei fehlender Wirkung – dies kostet bei einem infranodalen Block wertvolle Zeit und fördert die Progression in die Asystolie.'] },
     { n: 'b3', typ: 'Theorie', q: 'Atropin und Epinephrin bei instabiler Bradykardie: Indikation, KI, Altersgrenzen, Dosierung und Zubereitung nach SAA – und was steht in älteren Lehrbüchern?',
       a: ['**Atropin**: KI Überempfindlichkeit, **Engwinkelglaukom**, **< 18 J.** (Nutzen-Risiko: Myasthenie, Ileus, Schwangerschaft); **0,5 mg i.v.**, nur bei Teilwirkung Rep. alle 3–5 min bis **max. 3 mg**; wirkungslos → Epinephrin.',
@@ -14244,13 +14349,13 @@ window.ET_KB.push({
         '**Sauerstofftherapie (SAA Sauerstoff / BPR Instabile Bradykardie):** Bedarfsgerechte O₂-Gabe wegen Hypoxämie (SpO₂ 89 %) und Schock, z. B. über Maske mit dem Ziel der Normoxämie [SAA Sauerstoff: Ziel-SpO₂ 92–96 %].',
         '**Monitoring & prophylaktische Pacing-Bereitschaft:** Kontinuierliches EKG-, SpO₂-, AF- und NIBP-Monitoring sowie Etablierung eines sicheren i.v.-Zugangs (SAA i.v.-Zugang). Wegen des bestehenden Asystolierisikos (AV-Block III° mit breitem QRS) werden die Stimulationselektroden (Pads) bereits prophylaktisch aufgeklebt (vorzugsweise anterior-posterior).',
         '**Prüfer-Fallstrick:** Herzbettlagerung oder Oberkörperhochlagerung bei RR 70/40 mmHg verschlechtert die zerebrale Perfusion sofort weiter.'] },
-    { n: 'c5', typ: 'Fallfrage', fall: 'c5', q: 'Atropin bei Herrn K.: Indikation und KI? Warum nach wirkungslosen 0,5 mg keine Repetition bis 3 mg – und wie stellst du Epinephrin her und dosierst es?',
-      a: ['Indikation (instabile Bradykardie) gegeben; KI (Überempfindlichkeit, Glaukom, < 18 J.) ausgeschlossen → **0,5 mg i.v.**',
-        '**Völlig wirkungslos** (infranodaler Block) → laut SAA **keine weitere Gabe**, Wechsel auf **Epinephrin**.',
+    { n: 'c5', typ: 'Fallfrage', fall: 'c1', q: 'Gibst du Herrn K. zuerst Atropin? Begründe nach BPR Instabile Bradykardie und beschreibe Herstellung und Dosierung des Epinephrins.',
+      a: ['**AV-Block III° mit breitem QRS** = **Asystoliegefahr** → BPR: **kein Atropin, direkt Epinephrin**; Pads kleben.',
+        'Grund: infranodaler Block – Atropin hemmt den N. vagus, der nur Sinus- und AV-Knoten erreicht.',
         '**1 mg in 100 ml NaCl 0,9 %** = 10 µg/ml → **0,5 ml (5 µg) jede Minute** bis HF-Anstieg; oder Perfusor **30 ml/h**.',
         'Nie **1 mg unverdünnt** wie bei der Reanimation (Tachyarrhythmie, VF, hypertensive Krise).'],
-      lang: ['**Atropin-Prüfung:** Indikation (instabile Bradykardie) ist gegeben; absolute Kontraindikationen (Überempfindlichkeit, Engwinkelglaukom, < 18 Jahre) sind ausgeschlossen. Initialdosis: 0,5 mg Atropin i.v.',
-        '**Warum keine Repetition auf 3 mg?** Nach SAA Atropin / BPR Instabile Bradykardie 2025 gilt: Bleibt die initiale Gabe von 0,5 mg Atropin völlig wirkungslos (hier kein Frequenzanstieg nach 3 Minuten, da infranodaler Block), erfolgt keine weitere Atropingabe, sondern der sofortige Wechsel auf Epinephrin.',
+      lang: ['**Atropin? (BPR Instabile Bradykardie 2025, S. 137):** Bei Instabilitätszeichen wird zuerst die Asystoliegefahr geprüft (kürzliche Asystolie, AV-Block II° Typ 2, AV-Block III° mit breitem QRS, ventrikuläre Pausen > 3 s). Herr K. hat einen AV-Block III° mit breitem Ersatzrhythmus → Asystoliegefahr → kein Atropin, sondern direkt Epinephrin; Pacing-Bereitschaft durch Aufkleben der Elektroden. [Korrektur der App: Die Kompendium-Lösung gab hier zuerst 0,5 mg Atropin – das ist nur der „nein“-Pfad ohne Asystoliegefahr.]',
+        '**Warum wäre Atropin wirkungslos?** Atropin hemmt den N. vagus, der nur Sinus- und AV-Knoten innerviert; beim infranodalen Block fehlt der Angriffspunkt. Ohne Asystoliegefahr gilt nach SAA Atropin: 0,5 mg i.v., bei Teilwirkung Repetition nach 3–5 min bis max. 3 mg, bei völliger Wirkungslosigkeit keine weitere Gabe, sondern Wechsel auf Epinephrin.',
         '**Exakte Epinephrin-Zubereitung & Dosierung (SAA Epinephrin 2025):** 1 mg Epinephrin auf 100 ml NaCl 0,9 % mischen (= 0,01 mg/ml = 10 µg/ml). Applikation als fraktionierter Bolus von 0,5 ml (= 5 µg) jede Minute i.v. bis zum Anstieg der Herzfrequenz; alternativ kontinuierlich über Spritzenpumpe mit 30 ml/h (= 5 µg/min).',
         '**Prüfer-Fallstrick:** Unverdünnte Bolusgabe von Epinephrin (1 mg i.v. wie bei der Reanimation) beim Patienten mit Spontankreislauf führt zu fatalen Tachyarrhythmien, Kammerflimmern und hypertensiver Krise.'] },
     { n: 'c6', typ: 'Fallfrage', fall: 'c5', q: 'Herr K. fällt auf GCS 5, HF 24, RR 55/30. Begründe das Pacing, beschreibe Elektroden und Einstellungen – auf welche mA stellst du nach Capture bei 55 mA?',
@@ -14283,14 +14388,14 @@ window.ET_KB.push({
       a: ['Notarzt **schon bei der Ersteinschätzung** (AV-Block III°, kardiogener Schock, MAS-Synkope, Epinephrin- / Pacing-Bedarf).',
         'Vor Ort Frequenz stabilisieren, dann zügig mit Pacing- und CPR-Bereitschaft.',
         'Ziel: **Kardiologie mit 24-h-Herzkatheter** und **transvenösem Schrittmacher** (Schockraum / Kardiologie).',
-        'ISBAR: AV-Block III° mit kardiogenem Schock und MAS – Z. n. Hinterwandinfarkt, Bisoprolol – Atropin 0,5 mg und Epinephrin erfolglos, **Pacing Demand 70/min, 70 mA**, RR 105/65, GCS 14, Morphin 2 mg – transvenöser SM, Ischämieabklärung.'],
+        'ISBAR: AV-Block III° mit kardiogenem Schock und MAS – Z. n. Hinterwandinfarkt, Bisoprolol – Epinephrin erfolglos (Atropin wegen Asystoliegefahr übersprungen), **Pacing Demand 70/min, 70 mA**, RR 105/65, GCS 14, Morphin 2 mg – transvenöser SM, Ischämieabklärung.'],
       lang: ['**Notarztnachforderung & Taktik:** Zwingende NA-Indikation bereits ab Ersteinschätzung (kritischer Patient mit AV-Block III°, kardiogenem Schock, MAS-Synkope, Epinephrin- und Pacing-Bedarf). Taktik: unmittelbare Frequenzstabilisierung vor Ort, dann zügiger Transport unter Pacing- und Reanimationsbereitschaft.',
         '**Zielklinik:** Klinik der Maximalversorgung bzw. Krankenhaus mit kardiologischer Abteilung, 24h-Herzkatheterlabor (PCI) und Möglichkeit zur notfallmäßigen transvenösen Schrittmacherimplantation (Übernahme in Schockraum / Kardiologie).',
         '**Muster-Übergabe (ISBAR):**',
         '• **I:** NotSan [Name], RTW [Rufname], Übergabe Herr K., 74 Jahre.',
         '• **S:** Instabile Bradykardie bei AV-Block III° mit kardiogenem Schock und MAS-Synkope.',
         '• **B:** Z. n. Hinterwandinfarkt, Bisoprolol-Dauermedikation; vor Ort erneuter Kollaps (GCS 5, HF 24/min).',
-        '• **A / R:** Nach erfolglosem Atropin (0,5 mg) und Epinephrin-Titration aktuell unter externem Pacing (Demand, 70/min, 70 mA) stabiler Radialispuls, RR 105/65 mmHg, GCS 14, 2 mg Morphin i.v. bei Pacing-Schmerz; erbitten sofortige Übernahme zur transvenösen Schrittmacheranlage und Ischämieabklärung.',
+        '• **A / R:** Nach erfolgloser Epinephrin-Titration (Atropin wegen Asystoliegefahr nach BPR übersprungen) aktuell unter externem Pacing (Demand, 70/min, 70 mA) stabiler Radialispuls, RR 105/65 mmHg, GCS 14, 2 mg Morphin i.v. bei Pacing-Schmerz; erbitten sofortige Übernahme zur transvenösen Schrittmacheranlage und Ischämieabklärung.',
         '**Prüfer-Fallstrick:** Anfahrt einer Klinik ohne kardiologische Intervention / Schrittmacherbereitschaft führt zu gefährlichem Zeitverlust durch notwendige Sekundärverlegung.'] },
     { n: 'k1', typ: 'Kurzabfrage', q: 'Instabile Bradykardie: Instabilitätszeichen und Asystolie-Gefahr nach BPR?',
       a: ['Instabil: **HF < 40** und / oder Schock, Bewusstseinsstörung, Synkope, Myokardischämie, schwere Herzinsuffizienz.',
@@ -14299,42 +14404,118 @@ window.ET_KB.push({
       a: ['**Hyperkaliämie** (EVA: EKG, Vormedikation, Anamnese – z. B. Dialyse, Zelt-T).',
         'Hinterwand-Ischämie, **Hypoxie** (Kinder), Hypothermie, Hirndruck (Cushing).',
         'Medikamente / Gifte: **Betablocker**, Ca-Antagonisten, Digitalis, Opioide, Alkylphosphate.'] },
-    { n: 'k3', typ: 'Kurzabfrage', q: 'Instabile Bradykardie: Stufentherapie nach SAA mit Dosen?',
-      a: ['**Atropin 0,5 mg** i.v.; bei Teilwirkung Rep. 3–5 min bis 3 mg; wirkungslos → Epinephrin.',
+    { n: 'k3', typ: 'Kurzabfrage', q: 'Instabile Bradykardie (Erwachsene): Welche Stufen sieht der BPR vor, und welche Dosen nennt die SAA für Atropin, Epinephrin (Bolus / Perfusor) und das Pacing?',
+      a: ['**Asystoliegefahr** → direkt Epinephrin; sonst **Atropin 0,5 mg** i.v., bei Teilwirkung Rep. 3–5 min bis 3 mg; wirkungslos → Epinephrin.',
         '**Epinephrin** 1 mg / 100 ml NaCl: **0,5 ml (5 µg) / min** bzw. Perfusor 30 ml/h.',
         'Anhaltende Bewusstseinsstörung → **Pacing**: Demand, 70/min, 25 mA, +10 mA, dann **+15 mA**; Analgesie.'] },
     { n: 'k4', typ: 'Kurzabfrage', q: 'Instabile Bradykardie: Welche Fallen musst du kennen?',
       a: ['**Capture ≠ Puls** – PEA übersehen; Monitor zählt Spikes.',
-        'Atropin bei breitem QRS / Mobitz bis 3 mg ausreizen; **< 0,5 mg** paradox; Epinephrin **1 mg unverdünnt**.',
+        'Atropin trotz Asystoliegefahr (breiter QRS / Mobitz) geben oder bis 3 mg ausreizen; **< 0,5 mg** paradox; Epinephrin **1 mg unverdünnt**.',
         'FIX-Modus; MAS als Krampfanfall behandeln (Midazolam); Kind mit HF < 60 + Hypoxie nicht reanimieren.'] },
     { n: 'k5', typ: 'Kurzabfrage', q: 'Instabile Bradykardie: Nenne die wichtigsten Zahlen.',
       a: ['Bradykardie **< 60**, instabil meist **< 40**; Ersatzrhythmus AV-Knoten 40–50, Kammer 20–40.',
         'Atropin **0,5 mg**, max. **3 mg**, nicht < **18 J.**; Epinephrin **5 µg/min** (0,5 ml von 10 µg/ml, 30 ml/h).',
-        'Pacing **70/min, 25 mA, +10, +15 mA**; Kinder: **HF < 60** + Hypoxie → CPR.'] }
+        'Pacing **70/min, 25 mA, +10, +15 mA**; Kinder: **HF < 60** + Hypoxie → CPR.'] },
+    { n: 'd1', typ: 'Theorie', q: 'Woran erkennst du im 12-Kanal-EKG einen Rechts- und einen Linksschenkelblock, und welche modifizierten Sgarbossa-Kriterien (Smith) zeigen bei LSB einen Infarkt an?',
+      a: ['Schenkelblock: **QRS ≥ 0,12 s** (inkomplett 0,10–0,11 s).',
+        '**RSB**: M-Form in **V1/V2**, tiefes S in V6. **LSB**: M-Form in **V5/V6, I, aVL**, fehlende Q-Zacken in I, V5/V6.',
+        'Sgarbossa (Smith), **ein Kriterium reicht**: (A) **konkordante ST-Hebung > 1 mm** bei positivem QRS; (B) **konkordante ST-Senkung > 1 mm in V1–V3**; (C) **diskordante ST-Hebung > 5 mm** bzw. **≥ 25 % der S-Zacke**.',
+        '**Neuer LSB + Ischämiezeichen** = STEMI-Äquivalent → BPR ACS; bi- / trifaszikulärer Block → Gefahr AV-Block III° / MAS.'],
+      lang: ['**Schenkelblöcke (RSB / LSB, Tabelle Abschnitt 3):** QRS ≥ 0,12 s (120 ms) (inkomplett 0,10–0,11 s). RSB: M-förmig in V1/V2, tiefes S in V6. LSB: M-förmig in V5/V6, I, aVL; fehlende Q in I, V5/6. Neuer LSB + Ischämie = STEMI-Äquivalent! Beidseitiger/trifaszikulärer Block → Gefahr AV-Block III° / MAS. Endstrecken-Beurteilung beim LSB mittels modifizierter Sgarbossa-Kriterien; bei ACS-Symptomen BPR ACS.',
+        'Modifizierte Sgarbossa-Kriterien nach Smith (LSB-Ischämie, mindestens 1 Kriterium positiv = OMI/STEMI-Äquivalent): (A) zum QRS-Komplex konkordante ST-Hebung > 1 mm in einer Ableitung mit positivem QRS; (B) konkordante ST-Senkung > 1 mm in V1–V3; (C) diskordante ST-Hebung > 5 mm bei negativem QRS bzw. ≥ 25 % der vorangehenden S-Zacke.'] },
+    { n: 'd2', typ: 'Theorie', q: 'Grenze einen MAS-Anfall (konvulsive Synkope) vom Grand-Mal-Anfall ab: Beginn / Prodromi, Art und Dauer der Zuckungen, Begleitzeichen und Reorientierung.',
+      a: ['**Beginn**: MAS schlagartig ohne Prodromi (evtl. kurz Schwarzwerden) – Grand-Mal evtl. Aura, Initialschrei.',
+        '**Motorik**: MAS asynchrone, flüchtige Myoklonien **< 1 min** – Grand-Mal synchron tonisch-klonisch, meist > 1 min.',
+        '**Begleitzeichen**: MAS blass-grau, **kein lateraler Zungenbiss**, selten Urinabgang – Grand-Mal lateraler Zungenbiss, Urinabgang, Zyanose.',
+        '**Reorientierung**: MAS rasch (**1–2 min**) – Grand-Mal **postiktale Phase** (> 5–30 min verwirrt / somnolent).',
+        'Beweis im **EKG**: AV-Block, Pause oder Asystolie.'],
+      lang: ['**Abgrenzung konvulsive Synkope (MAS-Anfall) vs. Grand-Mal-Krampfanfall (BPR Kurzzeitige Bewusstlosigkeit 2025):**',
+'1. Prodromi: MAS meist fehlend (schlagartiger Beginn) oder kurze vegetative Zeichen (Schwarzwerden vor Augen); Epilepsie u. U. Aura, Initialschrei.',
+'2. Motorik/Zuckungen: MAS asynchrone, flüchtige Myoklonien < 1 Minute; Grand-Mal synchrone tonisch-klonische Krämpfe meist > 1 min.',
+        '3. Begleitzeichen: MAS kein lateraler Zungenbiss (höchstens Sturz auf Kinn), selten Urinabgang, blasse/graue Hautfarbe; Grand-Mal oft lateraler Zungenbiss, Urinabgang, Zyanose.',
+        '4. Re-Orientierung: MAS sofortige/rasche Erholung binnen 1–2 Minuten; Grand-Mal verzögerte postiktale Phase (> 5–30 min Verwirrtheit/Somnolenz).'] },
+    { n: 'd3', typ: 'Warum-Frage', q: 'Warum soll das externe Pacing im Demand-Modus laufen, wozu brauchst du dafür das 3-/4-Pol-EKG, und welche Gefahr bringt fehlerhaftes Sensing?',
+      a: ['**Demand**: stimuliert nur, wenn die Eigenaktion ausbleibt – erkennt R-Zacken über das **3-/4-Pol-EKG** (Sensing).',
+        '**Fix-Modus** (asynchron) stimuliert starr → Impuls kann in die **vulnerable Phase** (T-Welle) fallen → **R-auf-T, Kammerflimmern**.',
+        '**Oversensing** (T-Wellen / Artefakte als R erkannt): Schrittmacher **pausiert** → Bradykardie / Asystolie.',
+        '**Undersensing** (Elektrode lose, R nicht erkannt): Stimulation in Eigenaktionen hinein → vulnerable Phase.',
+        'Daher Elektroden sauber kleben und immer **Puls tasten** (Capture ≠ Auswurf).'],
+      lang: ['Ein sichtbarer Schrittmacher-Spike mit nachfolgendem breitem QRS-Komplex belegt lediglich die elektrische Depolarisation des Myokards, nicht aber eine hämodynamisch wirksame Kontraktion (elektromechanische Entkopplung / PEA möglich). Deshalb muss immer simultan der zentrale oder periphere Puls getastet werden. Zudem erfordert der Demand-Modus ein sauber geklebtes 3-/4-Pol-EKG: Löst sich eine Elektrode oder werden T-Wellen fälschlich als R-Zacken erkannt, pausiert der Schrittmacher gefährlich (Under-/Oversensing) oder stimuliert in die vulnerable Phase.'] },
+    { n: 'd4', typ: 'Theorie', q: 'Nenne vier weiterführende Maßnahmen bei instabiler Bradykardie, die dem Notarzt vorbehalten bleiben – über Atropin, Epinephrin-Boli und Pacing hinaus.',
+      a: ['**Analgosedierung / Narkose** zur Pacing-Toleranz beim wachen Patienten.',
+        '**Katecholamin-Perfusoren** über die SAA hinaus (z. B. **Noradrenalin, Dobutamin**).',
+        '**Transvenöser Schrittmacher** und **Lyse**; ebenso Antidote (z. B. bei Betablocker- / Ca-Antagonisten-Intoxikation).',
+        'Selbst (SAA, bei Lebensgefahr auch § 2a): Basismaßnahmen, 12-Kanal-EKG, O₂, i.v.-Zugang, Atropin, Epinephrin (5-µg-Boli / 30 ml/h), Pacing bei Bewusstlosigkeit, Analgesie nach BPR Schmerzen.'],
+      lang: ['**Notarztindikationen:** Jede instabile Bradykardie (Schock, Synkope, Myokardischämie, akute Herzinsuffizienz), Asystoliegefahr (Mobitz II, AV-Block III°, Pausen > 3 s), Zustand nach MAS-Anfall sowie Analgosedierung bei Pacing am wachen Patienten.',
+        '**§ 2a NotSanG vs. NA:** Eigenverantwortlich durch den NotSan (bei Nichtverfügbarkeit des NA und akuter Lebensgefahr): Basismaßnahmen, 12-Kanal-EKG, O₂, i.v.-Zugang, Atropin 0,5 mg i.v., Epinephrin titriert (1 mg/100 ml = 5 µg/min), externe Schrittmacheranlage bei Bewusstlosigkeit/Instabilität sowie Analgesie nach BPR Schmerz. Dem NA vorbehalten: erweiterte Sedierung/Narkose zur Pacing-Toleranz beim wachen Patienten, differenzierte Katecholaminperfusoren (z. B. Noradrenalin/Dobutamin), transvenöser Schrittmacher oder Lyse.'] },
+    { n: 'd5', typ: 'Theorie', q: 'Grenze Sinusbradykardie, SA-Block II° Typ 1 und Typ 2, Sinusarrest und AV-Block I° im EKG ab. Wann braucht welches Bild eine Therapie?',
+      a: ['**Sinusbradykardie**: regelmäßig, P vor jedem schmalen QRS, PQ normal – oft physiologisch; nur bei Instabilität behandeln (Atropin gut wirksam).',
+        '**SA-Block II° Typ 1**: PP-Intervall verkürzt sich, bis eine P-Welle ausfällt; **Typ 2**: plötzlicher Ausfall von P + QRS, Pause = Vielfaches des PP.',
+        '**SA-Block III° / Sinusarrest**: keine P-Wellen, AV- oder Kammerersatzrhythmus; Teil des **Sick-Sinus-Syndroms** (Brady-Tachy) – fällt der Ersatz aus: Asystolie.',
+        '**AV-Block I°**: PQ konstant **> 0,20 s**, jede P übergeleitet – keine Akuttherapie, Medikation prüfen.',
+        'SA-Block I° ist im Oberflächen-EKG **nicht sichtbar**.'],
+      lang: ['**Sinusbradykardie:** Regelmäßig, HF < 60/min, normale P-Welle vor jedem schmalen QRS, PQ normal (0,12–0,20 s). Oft physiologisch (Sportler/Schlaf); pathologisch bei Hypoxie, Hypothermie, RCA-Ischämie, Betablockern. Nur bei Instabilität therapieren! Kausale Ursache beheben; Atropin 0,5 mg i.v. gut wirksam.',
+        '**SA-Block I°–III° & Sinusarrest:** I°: Im Oberflächen-EKG nicht sichtbar. II° Typ 1 (Wenckebach): PP-Intervall verkürzt sich bis Ausfall einer P-Welle. II° Typ 2 (Mobitz): Plötzlicher Ausfall von P+QRS (PP-Pause = Vielfaches). III° / Sinusarrest: Keine P-Wellen, AV-/Kammerersatzrhythmus. Teil des Sick-Sinus-Syndroms (auch Bradykardie-Tachykardie-Syndrom). Bei Ausfall des Ersatzrhythmus Asystolie. Asymptomatisch: Monitoring. Bei Grad III°/Instabilität: Atropin (oft wirksam bei AV-Ersatz) / Epinephrin / Schrittmacherbereitschaft.',
+        '**AV-Block I°:** Konstant verlängerte PQ-Zeit > 0,20 s (> 200 ms); auf jede P-Welle folgt ein QRS-Komplex. Meist Zufallsbefund ohne Krankheitswert (Vagotonie, Medikamente). Keine Akuttherapie; Ursache/Medikation prüfen.'] },
+    { n: 'd6', typ: 'Theorie', q: 'Was passiert beim Karotissinus-Syndrom, wodurch wird es ausgelöst, was tust du – und warum tastest du den Karotispuls bei älteren KHK-Patienten nur einseitig?',
+      a: ['**Hypersensitive Barorezeptoren** am Karotissinus (Höhe C4) → vagaler Reflex → **Sinusarrest / SA-Block III°, Pausen > 3 s** (selten AV-Block).',
+        'Auslöser: **Kopfdrehen, Rasieren, enger Kragen** → Synkope, Sturzgefahr.',
+        'Maßnahmen: Auslöser beseitigen, **Flachlagerung**, Monitoring.',
+        'Beidseitiges Tasten: **zerebrale Ischämie** und reflektorischer **Sinusstillstand / AV-Block bis Asystolie** → immer **einseitig**.'],
+      lang: ['**Karotissinus-Syndrom (Tabelle Abschnitt 3):** Hypersensitive Barorezeptoren (A. carotis interna, C4) → vagaler Reflex: Sinusarrest, SA-Block III°, Pausen > 3 s (selten AV-Block). Synkope bei Kopfdrehen, Rasieren oder engem Kragen; Sturzgefahr. Auslöser beseitigen, Flachlagerung, Monitoring. Carotispuls bei Älteren stets nur einseitig tasten!',
+        '**Karotispulspalpation:** Bei älteren Patienten (v. a. mit KHK) darf der Karotispuls zwingend nur einseitig getastet werden. Bei beidseitiger Kompression droht neben einer zerebralen Ischämie über eine Reizung der Barorezeptoren am Karotissinus (Höhe C4) ein reflektorischer Sinusknotenstillstand oder höhergradiger AV-Block bis zur Asystolie (Karotissinus-Syndrom).'] },
+    { n: 'e1', typ: 'Fallfrage', fall: 'e1', q: 'Befunde das 12-Kanal-EKG von Herrn W. Welche Arbeitsdiagnose stellst du, und wie hängen die ST-Hebungen in II, III, aVF mit der Leitungsstörung zusammen?',
+      a: ['**AV-Block III°**: P-Wellen 85/min ohne Bezug zu **breiten QRS (150 ms) 32/min** → ventrikulärer (infra-hisärer) Ersatzrhythmus.',
+        '**Akuter Hinterwand-STEMI**: ST-Hebung 0,25 mV in **II, III, aVF**.',
+        'Die **RCA** versorgt meist Hinterwand **und AV-Knoten** → Verschluss → Ischämie der Leitungsbahn → kompletter Block.',
+        'Instabil (Schock RR 78/48, Rekap 4 s; Z. n. Synkope; Ischämie) + **Asystoliegefahr** (III° mit breitem QRS) → kardiogener Schock nach **MAS-Anfall**, verstärkt durch Bisoprolol.'],
+      lang: ['**EKG-Befund:** (1) AV-Block III° (kompletter AV-Block) mit vollständiger AV-Dissoziation (Vorhoffrequenz 85/min, Kammerersatzrhythmus 32/min mit breiten QRS-Komplexen 150 ms = infra-hisärer/ventrikulärer Ersatzrhythmus). (2) Akuter Hinterwand-STEMI (ST-Streckenhebungen 0,25 mV in II, III, aVF; häufig RCA-Verschluss mit Ischämie des AV-Knotens).',
+'**Instabilitätskriterien (BPR 2025):** Alle vier Kriterien sind berührt – führend Schock (RR 78/48 mmHg, Rekap 4 s, Kaltschweißigkeit), Z. n. Synkope / Bewusstseinsstörung (GCS 14) sowie Myokardischämie (Druckgefühl + STEMI).',
+'**Asystolie-Risikozeichen (BPR 2025):** Es liegt ein AV-Block III° mit breitem QRS-Komplex vor (akute Asystoliegefahr!).',
+        '**Arbeitsdiagnose:** Instabile Bradykardie (AV-Block III° mit breitem Ersatzrhythmus) im kardiogenen Schock mit Z. n. MAS-Anfall bei akutem Hinterwand-STEMI (verstärkt durch Bisoprolol-Dauermedikation).',
+        '**Pathophysiologie:** Die rechte Koronararterie (RCA) versorgt bei den meisten Menschen sowohl die Hinterwand des linken Ventrikels (II, III, aVF) als auch den AV-Knoten. Ein akuter Verschluss der RCA führt zur Ischämie der Erregungsleitungsbahnen und löst den kompletten AV-Block aus. Durch die fehlende AV-Überleitung und die niedrige Kammerfrequenz von 32/min bricht das HZV (SV × HF) ein → kardiogener Schock.'] },
+    { n: 'e2', typ: 'Fallfrage', fall: 'e1', q: 'Warum überspringst du bei Herrn W. Atropin, wie dosierst du Epinephrin, und was gibst du wegen der ST-Hebungen – was ist kontraindiziert?',
+      a: ['**Asystoliegefahr** + infra-hisärer Block → Atropin wirkungslos → BPR: **direkt Epinephrin**, Pads kleben.',
+        '**1 mg in 100 ml NaCl 0,9 %** (10 µg/ml): **0,5 ml (5 µg) jede Minute** i.v. bis HF-Anstieg oder Perfusor **30 ml/h**.',
+        'STEMI (BPR ACS): nach KI-Prüfung **ASS 250 mg i.v.** + **Heparin 5.000 I.E. i.v.**',
+        '**Keine Nitrate** (RRsys < 100, mögliche **RV-Beteiligung** → **V3R / V4R** schreiben), **kein Betablocker**.'],
+      lang: ['**Frequenzsteigerung (BPR Instabile Bradykardie 2025):** Da eine akute Asystoliegefahr (AV-Block III° mit breitem QRS) besteht und Atropin bei infra-hisären Blöcken wirkungslos ist, wird Atropin übersprungen und direkt auf Epinephrin gewechselt: 1 mg Epinephrin in 100 ml NaCl 0,9 % (= 10 µg/ml); davon 0,5 ml (= 5 µg) jede Minute i.v. (oder Perfusor 30 ml/h) bis zum adäquaten HF-Anstieg.',
+'**Begleitender Hinterwand-STEMI:** Nach Ausschluss absoluter KI (keine aktive innere Blutung, kein Aortensyndrom, keine Antikoagulation) sind nach BPR ACS ASS 250 mg langsam i.v. und Heparin 5.000 I.E. i.v. indiziert. CAVE: Keine Nitrate (Hypotonie RR 78/48 mmHg < 100 mmHg und möglicher RV-Infarkt → rechtsventrikuläre Ableitungen V3R/V4R schreiben!); kein Metoprolol!'] },
+    { n: 'e3', typ: 'Fallfrage', fall: 'e3', q: 'Wie prüfst du bei Herrn W. den Pacing-Erfolg, und welches Opioid gibst du nach BPR Schmerzen (analog ACS) bei NRS 8 und RR 105/65 – worauf achtest du?',
+      a: ['Erfolg: **Puls tasten synchron zu jedem Capture** (1 : 1), RR-Anstieg, Rekap, Vigilanz (GCS 14).',
+        'NRS 8 ≥ 6 → Analgesie nach **BPR Schmerzen** indiziert.',
+        '**Morphin 2 mg** langsam i.v. alle 3–4 min, max. 10 mg (KI: Sopor / Koma, Atemdepression) – RR-Abfall möglich.',
+        'Bei grenzwertigem RR eher **Fentanyl 50 µg** alle 3–4 min, max. 2 µg/kgKG.',
+        'Engmaschig **RR, AF, SpO₂** überwachen; Notarzt für weitere Analgosedierung.'],
+      lang: ['**Erfolgskontrolle:** Unmittelbar nach Capture-Nachweis im EKG (70/min) manuelle Palpation des Karotis-/Radialispulses (1:1-Übereinstimmung von elektrischem Spike/QRS und mechanischer Pulswelle!), Kontrolle von RR (Anstieg auf 105/65 mmHg), Rekap-Zeit und Vigilanz (GCS 14). Analgesie (BPR Schmerz / SAA Morphin bzw. Fentanyl): Bei NRS 8/10 ist eine Titration indiziert. Bei vorausgegangenem kardiogenem Schock und aktuell grenzwertigem RR 105/65 mmHg ist besondere Vorsicht geboten: Morphin (2 mg langsam i.v. alle 3–4 min, max. 10 mg; KI: Sopor/Koma, Atemdepression, Hypotonie beachten – ggf. wegen Kreislaufinstabilität besser Fentanyl 50 µg langsam i.v. alle 3–4 min, max. 2 µg/kgKG durch NotSan/NA) unter engmaschiger RR- und Atemüberwachung.'] }
   ]
 });
 
 
 ;// ---- data/krankheitsbilder/tachy.js ----
-/* Krankheitsbild: Instabile Tachykardien – Block 3.
- * Quelle: Sources/Themenbloecke/A2_Kardio_Instabile_Tachykardien.pdf (Hauptteil + Fragen & Antworten; früher Sources/Krankheitsbilder, Inhalt gleich),
+/* Krankheitsbild: Instabile Tachykardien – Block 3, erweitert um „Spezifische tachykarde Rhythmusbilder & Sonderformen“ (Schritt 39.3b, 1.151.0).
+ * Quellen: Sources/Themenbloecke/A2_Kardio_Instabile_Tachykardien.pdf (Hauptteil + Fragen & Antworten; früher Sources/Krankheitsbilder, Inhalt gleich)
+ * und A2_Kardio_Tachykarde_Rhythmusbilder_Sonderformen.pdf (Drive-Eingang 19.12.2026; voll-Abschnitte „Rhythmusbilder & Sonderformen …“, Karten d1–d6, e1–e2),
  * geprüft gegen SAA/BPR 2025 (BPR Instabile Tachykardie S. 139–140, BPR Postreanimationstherapie S. 93–94, SAA Manuelle Defibrillation S. 33,
  * Kardioversion S. 34, Amiodaron S. 44, Lidocain S. 59, Metoprolol S. 60, Sauerstoff S. 68). Format: data/krankheitsbilder/_index.js */
 window.ET_KB.push({
   id: 'tachy', gebiet: 'kardio', name: 'Instabile Tachykardien', kurz: 'HF > 100 mit Instabilität – VT-Regel, Valsalva, Kardioversion 150 J SYNC',
-  src: ['Kompendium Themenbloecke: A2_Kardio_Instabile_Tachykardien (Hauptteil + Fragen & Antworten)', 'SAA/BPR 2025: BPR Instabile Tachykardie S. 139–140, BPR Postreanimationstherapie S. 93–94, SAA Manuelle Defibrillation S. 33, Kardioversion S. 34, Amiodaron S. 44, Lidocain S. 59, Metoprolol S. 60, Sauerstoff S. 68'],
-  pdf: ['A2_Kardio_Instabile_Tachykardien.pdf'],
+  src: ['Kompendium Themenbloecke: A2_Kardio_Instabile_Tachykardien (Hauptteil + Fragen & Antworten)', 'Kompendium Themenbloecke: A2_Kardio_Tachykarde_Rhythmusbilder_Sonderformen (Hauptteil + Fragen & Antworten)', 'SAA/BPR 2025: BPR Instabile Tachykardie S. 139–140, BPR Reanimation Kinder PLS S. 87–88, BPR Postreanimationstherapie S. 93–94, SAA Manuelle Defibrillation S. 33, Kardioversion S. 34, Amiodaron S. 44, Lidocain S. 59, Metoprolol S. 60, Sauerstoff S. 68'],
+  pdf: ['A2_Kardio_Instabile_Tachykardien.pdf', 'A2_Kardio_Tachykarde_Rhythmusbilder_Sonderformen.pdf'],
   faelle: ['tachy'],
-  zahlen: [['Tachykardie', '> 100/min – instabil meist > 150/min'], ['Breitkomplex', 'QRS > 120 ms = VT bis zum Beweis des Gegenteils'], ['Kardioversion (SAA)', '150 J SYNC – nur instabil + bewusstlos, max. 3 Schocks'], ['Valsalva (REVERT)', 'nur stabil + regelmäßig schmal'], ['Medikamente', 'mit Puls nur NA; NotSan Amiodaron / Lidocain nur in der CPR']],
+  zahlen: [['Tachykardie', '> 100/min – instabil meist > 150/min'], ['Breitkomplex', 'QRS > 120 ms = VT bis zum Beweis des Gegenteils'], ['Kardioversion (SAA)', '150 J SYNC – nur instabil + bewusstlos, max. 3 Schocks'], ['Valsalva (REVERT)', 'nur stabil + regelmäßig schmal'], ['Medikamente', 'mit Puls nur NA; NotSan Amiodaron / Lidocain nur in der CPR'], ['Metoprolol (SAA)', 'nur STEMI / OMI + VHF > 100 oder VES: 2 + 2 + 1 mg i.v.']],
   saa: ['Sauerstoff: Das Kompendium nennt „bedarfsgerecht bei SpO₂ < 90 %, Dyspnoe oder Schock“. SAA Sauerstoff: **Ziel-SpO₂ 92–96 %** (mit Hyperkapnierisiko 88–92 %); nach ROSC 94–98 % (BPR Post-ROSC).',
-    'Amiodaron: Das Kompendium schreibt „KI Jod-Allergie entfällt bei CPR“. Die SAA Amiodaron nennt **bekannte Jod-Allergie** ohne Ausnahme als KI (Indikation ist ohnehin nur die Reanimation) – dann die gleichwertige Alternative **Lidocain** (100 mg nach dem 3., 50 mg nach dem 5. Schock).'],
+    'Amiodaron: Das Kompendium schreibt „KI Jod-Allergie entfällt bei CPR“. Die SAA Amiodaron nennt **bekannte Jod-Allergie** ohne Ausnahme als KI (Indikation ist ohnehin nur die Reanimation) – dann die gleichwertige Alternative **Lidocain** (100 mg nach dem 3., 50 mg nach dem 5. Schock).',
+    'Metoprolol (Rhythmusbilder-Kompendium): Es nennt als KI „Hypotonie RR < 120 mmHg bzw. < 90 mmHg“ und „Asthma bronchiale“. Die **SAA Metoprolol** nennt **RRsys < 120 mmHg**, HF < 60, AV-Block II°/III°, akute Herzinsuffizienz, Verapamil-Vormedikation, **Hyperkaliämie-Zeichen im EKG (BRASH)** und Allergie; **Asthma bronchiale ist nur Vorsicht**, keine KI.',
+    'Recht: Das Rhythmusbilder-Kompendium nennt die Vorab-Delegation „§ 4 Abs. 2 Nr. 1c NotSanG“ – richtig ist **§ 4 Abs. 2 Nr. 2c** (eigenständige Durchführung heilkundlicher Maßnahmen nach Vorgabe des ÄLRD).'],
   info: {
     def: [
       'Tachykardie: ventrikuläre HF **> 100/min** (instabil meist **> 150/min**).',
       '**Schmal** (QRS < 120 ms): Sinustachykardie, VHF / TAA, Vorhofflattern, AVNRT, AVRT bei WPW. **Breit** (≥ 120 ms): VT, Torsade de pointes, SVT mit Schenkelblock.',
       '**BPR-Regel**: jede **regelmäßige Breitkomplextachykardie (QRS > 120 ms)** ist bis zum Beweis des Gegenteils eine **VT**.',
       'Ursachen: KHK / ACS (**Narben-Reentry**), Herzinsuffizienz, Myokarditis, Kardiomyopathie, WPW, Long-QT; reversibel: **Hyperkaliämie, Hypokaliämie / -magnesiämie, Hypovolämie, Hypoglykämie**, Hyperthyreose, LAE, Strom, Drogen / Medikamente.',
-      'Hohe HF verkürzt fast nur die **Diastole** → Vorlast und SV sinken, HZV fällt; gleichzeitig **MVO₂ maximal** bei kollabierender Koronarperfusion → Ischämie, Schock, Lungenödem, **Kammerflimmern**.'
+      'Hohe HF verkürzt fast nur die **Diastole** → Vorlast und SV sinken, HZV fällt; gleichzeitig **MVO₂ maximal** bei kollabierender Koronarperfusion → Ischämie, Schock, Lungenödem, **Kammerflimmern**.',
+      'Sonderformen: **Vorhofflattern** (~300/min, Sägezahn II / III / aVF, 2:1 → 150/min), **AVNRT** (On/Off, P im QRS / Kerbe in T), **WPW** (Delta-Welle, kurze PQ), **Torsade** (spindelförmig bei Long-QT), VES-Warnzeichen (polytop, Salven ≥ 4, R-auf-T).'
     ],
     anamnese: [
       'S: **plötzlicher Beginn / On-Off**, Palpitationen, Schwindel, Synkope, Dyspnoe, Thoraxschmerz (OPQRST).',
@@ -14348,14 +14529,16 @@ window.ET_KB.push({
       'Stabil: Palpitationen, Unruhe, warme Haut, normoton. Instabil: schwacher / fehlender Radialispuls, Hypotonie, kaltschweißig, Rekap > 2 s, Angina, Synkope / Bewusstlosigkeit.',
       '**Puls tasten** (A. radialis / carotis) – Pulsdefizit, **pulslose VT**.',
       '**12-Kanal-EKG** vor / während / nach Intervention, auch auf **Ischämie** prüfen.',
-      'Schmal + regelmäßig: Sinus, AVNRT / AVRT, Flattern · schmal + unregelmäßig: VHF · breit + regelmäßig: **VT** (AV-Dissoziation, Capture Beats) / SVT + Schenkelblock · breit + unregelmäßig: Torsade, VHF + Schenkelblock, **WPW + VHF (> 200–250/min)**.'
+      'Schmal + regelmäßig: Sinus, AVNRT / AVRT, Flattern · schmal + unregelmäßig: VHF · breit + regelmäßig: **VT** (AV-Dissoziation, Capture Beats) / SVT + Schenkelblock · breit + unregelmäßig: Torsade, VHF + Schenkelblock, **WPW + VHF (> 200–250/min)**.',
+      '**VT-Hinweise** im EKG: AV-Dissoziation, Capture- / Fusion Beats, Konkordanz V1–V6, RS > 100 ms; Anamnese KHK / Infarktnarbe.'
     ],
     dd: [
       '**Bedarfs-Sinustachykardie** (Schmerz, Fieber, Sepsis, Hypovolämie, Hypoxie, LAE): P vor jedem QRS – **keine Kardioversion, keine Antiarrhythmika**, kausal behandeln.',
       '**Pulslose VT / VF**: kein Puls, kein Bewusstsein → **Defibrillation + CPR** nach BPR ALS.',
       '**SVT mit Schenkelblock vs. VT**: präklinisch immer **wie VT** behandeln.',
       '**WPW mit VHF**: unregelmäßig breit, > 200–250/min → **keine AV-Knoten-Blocker** (Adenosin, Verapamil, Betablocker, Digitalis); instabil: Kardioversion.',
-      '**LAE / Spannungspneu**: Dyspnoe, Schock, Sinustachykardie → BPR LAE bzw. Thoraxentlastungspunktion.'
+      '**LAE / Spannungspneu**: Dyspnoe, Schock, Sinustachykardie → BPR LAE bzw. Thoraxentlastungspunktion.',
+      '**Vorhofflattern 2:1 vs. AVNRT**: beide regelmäßig schmal ~150/min – Sägezahnwellen in II / III / aVF sprechen für Flattern.'
     ],
     therapie: [
       'Basis: stabil / Lungenödem Oberkörper hoch, Schock **flach**, bewusstlos Seitenlage; beruhigen; O₂ bedarfsgerecht (**Ziel 92–96 %**); **Pads früh kleben**; i.v.-Zugang; reversible Ursachen.',
@@ -14364,7 +14547,8 @@ window.ET_KB.push({
       'Kardioversion-KI: **fehlende Bewusstlosigkeit** (wach → Notarzt, Kurznarkose) und **Sinustachykardie**.',
       '**Medikamentöse Therapie mit Puls = Notarzt** (z. B. Amiodaron 300 mg in G5 %, Adenosin, Magnesium bei Torsade, Metoprolol).',
       'Pulslos → **BPR ALS**: asynchrone Defibrillation (Herstellerenergie), CPR; nach dem 3. Schock **Epinephrin 1 mg** + **Amiodaron 300 mg** (oder Lidocain 100 mg), nach dem 5. Amiodaron 150 / Lidocain 50 mg.',
-      'Re-Evaluation nach jeder Intervention: Rhythmus, Pulse, NIBP, SpO₂, AF, GCS, **Post-Konversions-12-Kanal-EKG** (Ischämie, WPW, QT).'
+      'Re-Evaluation nach jeder Intervention: Rhythmus, Pulse, NIBP, SpO₂, AF, GCS, **Post-Konversions-12-Kanal-EKG** (Ischämie, WPW, QT).',
+      '**Metoprolol** (NotSan, SAA) nur bei **STEMI / OMI** mit tachykardem VHF > 100/min oder multiplen VES: **2 mg i.v.**, Rep. 2 + 1 mg (max. **5 mg**); KI u. a. **RRsys < 120**, HF < 60, AV-Block II°/III°, akute Herzinsuffizienz, Verapamil, < 18 J.; nicht zeitgleich mit Nitro.'
     ],
     redflags: [
       '**SYNC vergessen** → Schock in die T-Welle (R-auf-T) → Kammerflimmern.',
@@ -14374,7 +14558,8 @@ window.ET_KB.push({
       '**Wacher Patient**: eigenständige Kardioversion kontraindiziert → Notarzt.',
       'Kinder: Grenzwerte (Säugling > 170, Schulkind > 135), meist extrakardial; Kardioversion „extrem unwahrscheinlich“ (SAA).',
       'Schwangere ab 20. SSW Linksseitenlage 15–30°; vitale Kardioversion wie bei Nicht-Schwangeren.',
-      'Notarzt bei **jeder instabilen Tachykardie**, anhaltender VT und wachem instabilem Patienten.'
+      'Notarzt bei **jeder instabilen Tachykardie**, anhaltender VT und wachem instabilem Patienten.',
+      '**Torsade de pointes**: Amiodaron verlängert die QT-Zeit und verschlimmert sie – Mittel der Wahl **Magnesium 2 g i.v.** (Notarzt).'
     ],
     transport: [
       'Bewusstlos: **Konversion vor Ort** („Stabilize and Go“); refraktär / Begleit-STEMI: zügig unter Defibrillationsbereitschaft (Load and Go).',
@@ -14383,27 +14568,27 @@ window.ET_KB.push({
     ]
   },
   voll: [
-    { h: '1. Krankheitsbild, Erläuterungen & Pathophysiologie', t: [
+    { h: 'Instabile Tachykardien · 1. Krankheitsbild, Erläuterungen & Pathophysiologie', t: [
       '**Definition & Einteilung:** Eine Tachykardie besteht beim Erwachsenen ab einer ventrikulären Herzfrequenz von > 100/min (hämodynamisch instabil meist > 150/min). Nach der Breite des QRS-Komplexes werden Schmalkomplextachykardien (QRS < 120 ms: Sinustachykardie, Vorhofflimmern mit Tachyarrhythmia absoluta, Vorhofflattern, AVNRT, AVRT bei WPW-Syndrom) und Breitkomplextachykardien (QRS ≥ 120 ms: ventrikuläre Tachykardie [VT], Torsade de pointes, SVT mit Schenkelblock) unterschieden. Verbindliche Regel nach SAA/BPR 2025: Jede regelmäßige Breitkomplextachykardie (QRS > 120 ms) gilt präklinisch bis zum Beweis des Gegenteils als ventrikuläre Tachykardie (VT).',
       '**Ätiologie:** Kardiale Ursachen sind KHK, akutes Koronarsyndrom (Narben-Reentry), Herzinsuffizienz, Myokarditis, Kardiomyopathie sowie akzessorische Leitungsbahnen (WPW-Syndrom) oder Ionenkanalerkrankungen (Long-QT-Syndrom). Reversible extrakardiale Auslöser umfassen Elektrolytentgleisungen (Hyperkaliämie, Hypokaliämie / Hypomagnesiämie), Hypovolämie, Hypoglykämie, Hyperthyreose, Lungenarterienembolie, Stromunfälle sowie Drogen und Medikamente.',
       '**Pathophysiologie:** Die extreme Frequenzsteigerung verkürzt fast ausschließlich die Diastolendauer. Dadurch bricht die diastolische Ventrikelfüllung (Vorlast / Preload) ein, das Schlagvolumen sinkt und das Herzzeitvolumen (HZV) fällt kritisch ab. Gleichzeitig steigt der myokardiale Sauerstoffverbrauch (MVO₂) maximal an, während die primär diastolische Koronarperfusion kollabiert. Es drohen akute Myokardischämie, Laktatazidose, kardiogener Schock, Lungenödem und Degeneration in Kammerflimmern. Zerebrale Minderperfusion führt zu Schwindel, Vigilanzabfall und Morgagni-Adams-Stokes-Anfällen (MAS).'
     ] },
-    { h: '2. Anamnese (SAMPLER / OPQRST) & relevante Schemata', t: [
+    { h: 'Instabile Tachykardien · 2. Anamnese (SAMPLER / OPQRST) & relevante Schemata', t: [
       '**SAMPLER & OPQRST:** Symptome (plötzlicher Beginn / On-Off-Phänomen, Palpitationen, Schwindel, Synkope, Dyspnoe, Thoraxschmerz via OPQRST); Allergien (insbesondere Jod-Allergie bei Amiodaron); Medikamente (Antiarrhythmika, Betablocker, Kalziumantagonisten, Digitalis, Schilddrüsenhormone, QT-verlängernde Psychopharmaka / Makrolide, Stimulanzien); Patientengeschichte (KHK, Myokardinfarkt, Herzinsuffizienz, WPW- / Long-QT-Syndrom, Dialyse, Schrittmacher / ICD); Letzte Mahlzeit (Nüchternheit für notärztliche Kurznarkose, Flüssigkeitsverluste); Ereignis (Belastung, Stress, Fieber, Stromunfall); Risikofaktoren (kardiovaskulär, plötzlicher Herztod in der Familie).',
       '**Schemata & Instabilitätskriterien (BPR Instabile Tachykardie 2025):** Beurteilung im <c>ABCDE-Schema mit Fokus auf die 5 Instabilitätszeichen: (1) Schock (RRsyst < 90 mmHg, kaltschweißig, Rekap > 2 s), (2) Bewusstseinsstörung, (3) Synkope, (4) Myokardischämie (Angina pectoris, ST-Veränderungen) und (5) schwere Herzinsuffizienz (manifestes Lungenödem und / oder deutliche Halsvenenstauung). EKG-Strukturierung nach der 7-Schritt-Methode (Frequenz, QRS-Breite, Regelmäßigkeit, P-Welle, PQ, ST-Strecke).'
     ] },
-    { h: '3. Symptome & klinische / apparative Diagnostik', t: [
+    { h: 'Instabile Tachykardien · 3. Symptome & klinische / apparative Diagnostik', t: [
       '**Klinik:** Bei stabiler Tachykardie stehen Palpitationen, Unruhe und Angst bei warmer Haut und Normotension im Vordergrund. Bei instabiler Tachykardie zeigen sich ein schwacher / fehlender Radialispuls (peripheres Pulsdefizit), Hypotonie, blasse kaltschweißige Haut, Rekap-Zeit > 2 s, gestaute Halsvenen, feuchte Rasselgeräusche, Angina pectoris sowie Schwindel, Synkope (MAS-Anfall) oder Bewusstlosigkeit.',
       '**Diagnostik (BPR 2025):** Kontinuierliches Monitoring (EKG, SpO₂, AF, NIBP), Blutzucker, Körperkerntemperatur und zwingende manuelle Pulspalpation (A. radialis / A. carotis) zum Ausschluss eines Pulsdefizits bzw. einer pulslosen VT. 12-Kanal-EKG sobald möglich (auch zur Ischämiediagnostik): Schmal & regelmäßig = Sinustachykardie, AVNRT / AVRT, Vorhofflattern; Schmal & unregelmäßig = Vorhofflimmern (TAA); Breit & regelmäßig = monomorphe VT (AV-Dissoziation, Capture Beats) oder SVT mit Schenkelblock; Breit & unregelmäßig = Torsade de pointes (spindelförmige Amplituden), VHF mit Schenkelblock oder WPW mit VHF (> 200–250/min).'
     ] },
-    { h: '4. Differentialdiagnostik & präklinische Abgrenzung', t: [
+    { h: 'Instabile Tachykardien · 4. Differentialdiagnostik & präklinische Abgrenzung', t: [
       '• **Bedarfs-Sinustachykardie:** Regelmäßiger schmaler QRS mit P-Welle; Schmerz, Fieber, Sepsis, Hypovolämie · Abgrenzung: Kompensationsmechanismus: Kardioversion und Antiarrhythmika sind absolut kontraindiziert! Kausale Therapie.',
       '• **Pulslose VT (pVT) / VF:** Breite Komplexe oder chaotisches Undulieren ohne tastbaren Puls und Bewusstsein · Abgrenzung: Kreislaufstillstand: Sofortige asynchrone manuelle Defibrillation und CPR nach BPR ALS.',
       '• **SVT mit Schenkelblock vs. VT:** Regelmäßige Breitkomplextachykardie (QRS ≥ 120 ms) · Abgrenzung: Präklinisch bis zum Beweis des Gegenteils immer wie eine ventrikuläre Tachykardie (VT) behandeln.',
       '• **WPW mit Vorhofflimmern:** Unregelmäßige Breitkomplextachykardie mit Extremfrequenz (> 200–250/min) · Abgrenzung: AV-Knoten-Blocker (Adenosin, Verapamil, Betablocker) streng verboten! Bei Instabilität Kardioversion.',
       '• **LAE / Spannungspneumothorax:** Akute Dyspnoe, Schock, Sinustachykardie; S₁-Q₃-Typ bzw. einseitig fehlendes AG · Abgrenzung: Obstruktiver Schock: Behandlung nach BPR Lungenarterienembolie bzw. SAA Thoraxentlastungspunktion.'
     ] },
-    { h: '5. Therapie, Medikamente & Re-Evaluation (Vorrang SAA/BPR 2025)', t: [
+    { h: 'Instabile Tachykardien · 5. Therapie, Medikamente & Re-Evaluation (Vorrang SAA/BPR 2025)', t: [
       '**Basismaßnahmen:** Oberkörperhochlagerung bei Stabilität oder Lungenödem; Flachlagerung im Schock; stabile Seitenlage bei Bewusstlosigkeit. Beruhigung zur Sympathikolyse. Bedarfsgerechte O₂-Gabe (SAA Sauerstoff) bei Hypoxie (SpO₂ < 90 %), Dyspnoe oder Schock [SAA Sauerstoff: Ziel-SpO₂ 92–96 %]. Defibrillationspads frühzeitig kleben (Reanimationsbereitschaft), i.v.-Zugang legen und reversible Ursachen beheben.',
       '**Modifiziertes Valsalva-Manöver (REVERT-Technik, BPR 2025):** Nur bei stabilem Zustand und regelmäßiger Schmalkomplextachykardie (KI: Instabilität, Schock, ACS, Aortendissektion, Glaukom). Halbsitzend 15 s mit ca. 40 mmHg in eine 20-ml-Spritze pusten (Kolben bewegen), danach sofort flach hinlegen und Beine für 15 s passiv um 45° anheben, anschließend 45 s aufrecht sitzen.',
       '**Elektrische Notfallkardioversion (SAA Kardioversion 2025):** Indikation NotSan: Kardiale Tachykardie mit hämodynamischer Instabilität UND Bewusstlosigkeit (wacher Patient = absolute KI, benötigt NA-Kurznarkose!). Pads kleben (rechts-pektoral-apikal oder a.p.; ≥ 10 cm Abstand zu Schrittmacher / ICD). SYNC-Modus aktivieren und R-Zacken-Markierung prüfen! Energie Erwachsene: 150 Joule synchronisiert (max. 3 Schocks). (Nachrangiger Lehrbuchhinweis: Ältere Lehrbücher nennen teils 70–120 J bei Schmalkomplex bzw. 120–150 J bei Breitkomplex; verbindlich nach SAA 2025 sind 150 J.)',
@@ -14415,7 +14600,7 @@ window.ET_KB.push({
       '**Re-Evaluation:** Nach jeder Intervention sofortige Kontrolle von Rhythmus, peripheren und zentralen Pulsen, NIBP, SpO₂, AF und GCS sowie Ableitung eines Post-Konversions-12-Kanal-EKGs (Ischämie, WPW, QT-Zeit).',
       '(Im PDF: Abb. 1 – farbcodierter Behandlungsalgorithmus Instabile Tachykardie nach SAA/BPR 2025.)'
     ] },
-    { h: '6. Besondere Patientengruppen, Recht & Red Flags', t: [
+    { h: 'Instabile Tachykardien · 6. Besondere Patientengruppen, Recht & Red Flags', t: [
       '**Besondere Patientengruppen:** Kinder: Altersgrenzwerte beachten (Säugling > 170/min, Schulkind > 135/min); meist extrakardiale Auslöser (Fieber, Schmerz, Volumenmangel). Kardioversionsindikation bei Kindern laut SAA 2025 extrem unwahrscheinlich (leitliniengemäß durch NA 1–2 J/kgKG). Schwangere: Ab 20. SSW zwingend 15–30° Linksseitenlage (Vena-cava-Kompressionssyndrom); Tokolyse mit Beta-2-Mimetika bei Tachykardie kontraindiziert; vitale Kardioversion wie bei Nicht-Schwangeren. Schrittmacher / ICD-Träger: Mindestens 10 cm Abstand zum Aggregat, anterior-posteriore Pad-Position bevorzugt.',
       '**NA-Nachforderung & § 2a NotSanG:** Zwingende NA-Indikation bei jeder instabilen Tachykardie, anhaltender VT sowie wachen instabilen Patienten (Kurznarkose / Antiarrhythmika). Eigenverantwortlich durch NotSan nach SAA/BPR 2025: Basismaßnahmen, 12-Kanal-EKG, i.v.-Zugang, modifiziertes Valsalva-Manöver (stabil) sowie synchronisierte Kardioversion mit 150 J bei Bewusstlosigkeit.',
       '**Red Flags & typische Prüfungsfallen:**',
@@ -14424,7 +14609,7 @@ window.ET_KB.push({
       '• **WPW mit Vorhofflimmern:** Bei unregelmäßiger Breitkomplextachykardie > 200/min sind AV-Knoten-Blocker (Adenosin, Verapamil, Betablocker) verboten (Kammerflimmern droht).',
       '• **Wacher Patient:** Fehlende Bewusstlosigkeit ist nach SAA 2025 eine absolute Kontraindikation für die eigenverantwortliche Kardioversion durch den NotSan.'
     ] },
-    { h: '7. Transportziel, Taktik & Muster-Übergabe (ISBAR)', t: [
+    { h: 'Instabile Tachykardien · 7. Transportziel, Taktik & Muster-Übergabe (ISBAR)', t: [
       '**Taktik & Zielklinik:** Bei Bewusstlosigkeit sofortige Konversion vor Ort (Stabilize and Go), bei therapierefraktärer Instabilität oder Begleit-STEMI zügiger Transport unter Defibrillationsbereitschaft (Load and Go). Zielklinik ist ein Maximalversorger mit Kardiologie, Intensivstation und 24h-Herzkatheterlabor (PCI).',
       '**Muster-Übergabe nach ISBAR:**',
       '• **I:** NotSan [Name], RTW [Funkrufname], Übergabe Frau N., 62 Jahre.',
@@ -14433,11 +14618,92 @@ window.ET_KB.push({
       '• **A:** Initial Breitkomplextachykardie HF 195/min, RR 50 mmHg systolisch, GCS 3; nach 1× synchronisierter Kardioversion mit 150 J Konversion in Sinusrhythmus (HF 78/min), aktuell RR 115/75 mmHg, GCS 14, Post-Konversions-EKG ohne ST-Hebung.',
       '• **R:** Direkte Übernahme auf die kardiologische Intensivstation zur Rhythmusüberwachung und Ischämieabklärung.',
       '**Quellen des Kompendiums:** SAA/BPR 2025 (BPR Instabile Tachykardie S. 139–140, BPR Basismaßnahmen / Instabilitäten S. 73–76, BPR Reanimation ALS S. 85–86, SAA Kardioversion S. 34, SAA Manuelle Defibrillation S. 33, SAA Amiodaron S. 44, SAA Lidocain S. 59, SAA Metoprolol S. 60, SAA Sauerstoff S. 68, SAA i.v.-Zugang S. 21); Krankheitsbilder.pdf Block 3 Abschnitt 2 (S. 9); Notfallsanitäter – Retten Kap. 24.9, 24.20, 26, 35; Notfallsanitäter Heute Kap. 17.4.8–17.4.9, 20.3, 23.5.2, 27.2.9, 34, Musteralgorithmen; Prüfungswissen Kap. 3.1.6, 10.2, 11.3.2.'
+    ] },
+    { h: 'Rhythmusbilder & Sonderformen · 1. Krankheitsbild, Erläuterungen & Pathophysiologie', t: [
+      '**Definition & Grundprinzip:** Eine Tachykardie liegt beim Erwachsenen bei einer Kammerfrequenz > 100/min vor (hämodynamisch instabil meist > 150/min; bei Kindern ca. 7 J. > 135/min, Säuglingen > 170/min). Präklinisch wird nach Entstehungsort (supraventrikulär vs. ventrikulär), QRS-Breite (schmal < 120 ms vs. breit ≥ 120 ms) sowie Rhythmik (regelmäßig vs. unregelmäßig) differenziert. Nach BPR Instabile Tachykardie 2025 gilt jede regelmäßige Breitkomplextachykardie (QRS > 120 ms) bis zum Beweis des Gegenteils als ventrikuläre Tachykardie (VT).',
+      '• **Elektrophysiologie & Auslösemechanismen:** Tachykardien entstehen entweder durch ektope Schrittmacherzentren (gesteigerte Automatie/getriggerte Aktivität bei Ischämie, Elektrolytstörungen, Katecholaminen) oder durch kreisende Erregungen (Reentry-Mechanismus) mit unterschiedlichem Leitungs- und Refraktärverhalten (z. B. Dual-Pathway im AV-Knoten bei AVNRT, akzessorische Leitungsbahn beim WPW-Syndrom oder Narbenreentry nach Myokardinfarkt). Typisch für Reentry-Tachykardien ist das plötzliche Einsetzen und Enden (On/Off-Phänomen).',
+      '• **Hämodynamische Pathophysiologie:** Eine extreme Frequenzsteigerung verkürzt fast ausschließlich die Diastolendauer. Da sowohl die ventrikuläre Füllung (Preload) als auch rund 80 % der Koronarperfusion diastolisch erfolgen, brechen Schlagvolumen (SV) und Herzzeitvolumen (HZV = SV × HF) zusammen. Gleichzeitig steigt der myokardiale Sauerstoffbedarf (MVO2) maximal an → akute Myokardischämie, Laktatanhäufung, kardiogener Schock und Degeneration in Kammerflimmern.',
+      '• Bedarfs- vs. primäre Tachykardie: Bei Hypovolämie, Sepsis, Schmerz, Fieber, Hypoxie oder LAE ist die Sinustachykardie ein physiologischer Kompensationsmechanismus (HZV-Erhalt). Eine antiarrhythmische Senkung würde hier zum Kreislaufkollaps führen.'
+    ] },
+    { h: 'Rhythmusbilder & Sonderformen · 2. Anamnese & Schemata', t: [
+      'Die Erfassung erfolgt strukturiert nach <c>ABCDE (mit sofortiger Beurteilung von Bewusstsein, Atmung und Puls zur Abgrenzung eines Kreislaufstillstands) sowie SAMPLER / OPQRST.',
+      '• **SAMPLER-Schwerpunkte:** S (Palpitationen, plötzlicher Beginn/Ende, Thoraxschmerz, Dyspnoe, Schwindel, Synkope); A (Allergien, v. a. Jod bei Amiodaron-Bedarf); M (Betablocker, Verapamil, Digitalis, Amiodaron, Schilddrüsenhormone, QT-verlängernde Psychopharmaka/Antibiotika, Antikoagulanzien bei VHF); P (KHK, Z. n. Infarkt/Herz-OP, Herzinsuffizienz, bekanntes VHF/WPW/Long-QT, Dialyse/Hyperkaliämie, Hyperthyreose); L/E (Koffein, Alkohol, Drogen, Stromunfall, körperliche Belastung).',
+      '• **Schemata & Kriterien:** 7-Schritt-EKG-Schnellinterpretation (QRS vorhanden? Frequenz? Schmal/breit? Rhythmisch/arrhythmisch? P-Welle? PQ-Verhältnis? ST-Strecke?); 5 Instabilitätszeichen nach SAA/BPR 2025 (Schock RRsyst < 90 mmHg, Bewusstseinsstörung, Synkope, Myokardischämie, schwere Herzinsuffizienz mit Lungenödem/Halsvenenstauung).'
+    ] },
+    { h: 'Rhythmusbilder & Sonderformen · 3. Symptome & Diagnostik', t: [
+      '**Leitsymptome:** Subjektives Herzrasen/Herzstolpern (Palpitationen), ab HF > 130–150/min zunehmende Dyspnoe, Angina pectoris, Schwindel, Kaltschweißigkeit, Blässe, Zyanose, Vigilanzminderung bis hin zur Synkope (z. B. Adams-Stokes-Anfall) oder Pulslosigkeit.',
+      '• Apparative Pflichtdiagnostik (BPR 2025): Kontinuierliches Monitoring (EKG, AF, SpO₂, NIBP, BZ, Temp.) und 12-Kanal-EKG sobald möglich (vor, ggf. während und nach Intervention; gezielte Suche nach Ischämiezeichen/STEMI). Zwingend manuelle Pulspalpation (A. radialis / A. carotis) zum Ausschluss eines peripheren Pulsdefizits (v. a. bei VHF) und zur Unterscheidung von VT mit Puls vs. pulsloser VT.',
+      '**Rhythmusbilder (Rhythmusbild: QRS & Rhythmik · EKG-Charakteristika & Besonderheiten):**',
+      '• **Sinustachykardie:** Schmal (< 120 ms), regelmäßig · HF > 100/min (bis ca. 220 - Alter), normale P-Welle vor jedem QRS; Ursache: Bedarf (Schock, Fieber, Schmerz).',
+      '• **SVT / AVNRT / AVRT:** Schmal (< 120 ms), regelmäßig · HF 150–250/min, plötzliches On/Off; bei AVNRT oft retrogrades P nach QRS (Kerbe in T-Welle).',
+      '• **Vorhofflattern (VHFla):** Schmal, meist regelmäßig · Vorhoffrequenz ~300/min, sägezahnartige Flatterwellen (II, III, aVF) ohne isoelektrische Linie; Überleitung z. B. 2:1 (HF 150/min).',
+      '• **Vorhofflimmern (VHF):** Schmal (breit bei SB), absolut arrhythmisch · Vorhofflimmern 350–600/min, fehlende P-Wellen, unregelmäßige RR-Abstände (Tachyarrhythmia absoluta); Thrombengefahr im linken Vorhof!',
+      '• **WPW-Syndrom:** Ruhe: Delta-Welle; + VHF: breit, unregelmäßig · Akzessorische Bahn (Kent-Bündel) umgeht AV-Knoten → verkürzte PQ-Zeit. Bei VHF Frequenzen > 200–250/min → Flimmergefahr!',
+      '• **Ventrikuläre Tachykardie (VT):** Breit (≥ 120 ms), meist regelmäßig · HF 150–250/min; AV-Dissoziation, Capture/Fusion Beats, RS > 100 ms, Konkordanz V1–V6. Monomorph vs. polymorph; > 30 s = anhaltend.',
+      '• **Torsade de pointes (TdP) & Long-QT:** Breit, spindelförmig (polymorph) · Typische Spitzenumkehr mit an- und abschwellender QRS-Amplitude auf Basis eines verlängerten QT-Intervalls (LQTS: angeboren, Meds, Elektrolyte).',
+      '• **VES & Kammerflattern/-flimmern:** Breit, ohne P-Welle · VES mit kompensatorischer Pause. Warnzeichen: polytop, Salven (≥ 4 VES), R-auf-T-Phänomen. VF (> 320/min) = Kreislaufstillstand.'
+    ] },
+    { h: 'Rhythmusbilder & Sonderformen · 4. Differentialdiagnostik (Mimics & Abgrenzung)', t: [
+      '**Klinische Frage / Abgrenzung: Unterscheidungsmerkmale & Konsequenz**',
+      '• **Bedarfstachykardie vs. primäre SVT:** Sinustachykardie steigt/fällt langsam mit Ursache (Fieber, Hypovolämie, Schmerz, LAE, Anämie); normale P-Welle. SVT beginnt/endet abrupt (On/Off). Konsequenz: Bei Bedarfstachykardie kausale Therapie, niemals Kardioversion/Antiarrhythmika!',
+      '• **VT vs. SVT mit Schenkelblock:** Beide zeigen breite QRS (≥ 120 ms). Pro VT sprechen KHK-Anamnese, AV-Dissoziation, Capture Beats und Konkordanz in V1–V6. Regel (BPR 2025): Jede Breitkomplextachykardie gilt präklinisch als VT! [BPR-Wortlaut: „regelmäßige Breitkomplextachykardie (QRS > 120 ms)“]',
+      '• **WPW + VHF vs. polymorphe VT:** Beide zeigen schnelle, unregelmäßige Breitkomplextachykardie (> 200/min). Bei WPW+VHF sind AV-Blocker fatal; bei instabilem Zustand rettet in beiden Fällen die synchronisierte Kardioversion (bei Pulslosigkeit Defibrillation).',
+      '• **VHFla (2:1) vs. AVNRT:** Beide regelmäßig, schmal, HF ~150/min. Bei VHFla sägezahnartige Wellen in II/III/aVF; Adenosin (NA) demaskiert Flatterwellen kurzzeitig, terminiert aber nur AVNRT.'
+    ] },
+    { h: 'Rhythmusbilder & Sonderformen · 5. Therapie, Medikamente & Re-Evaluation (Vorrang SAA/BPR 2025)', t: [
+      '**Basismaßnahmen (BPR Instabile Tachykardie 2025):** Lagerung je nach Kreislauf (Oberkörper erhöht bei Stabilität, Flachlagerung bei Schock/Hypotonie), Beruhigung, i.v.-Zugang, Defibrillationsbereitschaft (Pads frühzeitig kleben). Bedarfsgerechte O₂-Gabe nur bei Hypoxie (SpO₂ < 90 %) [SAA Sauerstoff: Ziel-SpO₂ 92–96 %, mit Hyperkapnierisiko 88–92 %; bei ACS BPR ACS 94–96 %]. Nicht-invasive Vagusstimulation (stabiler Patient, regelmäßige Schmalkomplextachykardie): Modifiziertes Valsalva-Manöver (REVERT Trial: halbsitzend 15 s mit ca. 40 mmHg in 20-ml-Spritze pusten, sofort flach hinlegen und Beine 15 s passiv anheben).',
+      '**Invasive Elektrotherapie (SAA Kardioversion 2025):** Bei instabiler Tachykardie UND Bewusstlosigkeit führt der NotSan die synchronisierte Kardioversion durch (SYNC-Taste aktivieren, R-Zacken-Marker prüfen! Startenergie Erw. 150 J biphasisch, max. 3 Schocks). Bei wachem instabilem Patient erfolgt vorab eine Kurznarkose durch den Notarzt!',
+      '**Medikamente (Wirkstoff / Maßnahme: Indikation (SAA/BPR 2025) · Absolute KI (NotSan / Fachinfo) · Dosierung & Applikation · Wichtigste UAW):**',
+      '• **Elektrische Kardioversion (SAA):** Kardial bedingte instabile Tachykardie + Bewusstlosigkeit · Fehlende Bewusstlosigkeit (Narkose nötig), Sinustachykardie · SYNC-Modus! Erw.: 150 J biphasisch (max. 3 Schocks) · R-auf-T-Kammerflimmern bei fehlendem SYNC; Verbrennung.',
+      '• **Metoprolol (SAA):** Nur STEMI/OMI mit tachykardem VHF (> 100/min) oder multiplen VES (≥ 1–2/15 s) · Hypotonie (RR < 120 mmHg in Kompendium), Bradykardie, AV-Block II°/III°, Schock, akute Herzinsuff., Asthma, Verapamil, < 18 J. [SAA Metoprolol: Asthma bronchiale ist nur Vorsicht, keine KI; zusätzlich KI Hyperkaliämie-Zeichen im EKG (BRASH) und Allergie] · 2 mg langsam i.v., Rep. 2 mg & 1 mg i.v. (Max. 5 mg); nicht zeitgleich mit GTN! · Hypotonie, Bradykardie, AV-Block, Bronchospasmus.',
+      '• **Amiodaron (SAA / NA):** NotSan: refraktäres VF/pVT ab 3. Schock. NA: stabile/refraktäre VT · Jodallergie, Sinusbradykardie, AV-Block II°/III°, Long-QT / TdP, < 3 J. (Benzylalkohol). Entfällt bei CPR! [SAA Amiodaron: KI Überempfindlichkeit und bekannte Jod-Allergie ohne Ausnahme für die CPR – dann Lidocain] · CPR: 300 mg i.v. n. 3. Schock, 150 mg n. 5. Schock. NA bei VT: 300 mg in G5% über 20 min · Hypotonie, Bradykardie, QT-Verlängerung → TdP.',
+      '• **Adenosin (NA-Maßnahme):** Stabile regelmäßige SVT (AVNRT) nach erfolglosem Valsalva · AV-Block II°/III°, Sick-Sinus, VHF/VHFla, WPW mit VHF, Asthma/COPD, Long-QT · NA: 6 mg schnell i.v. Bolus (+ NaCl-Flush), Rep. 12 mg, 12 mg · Transiente Asystolie (< 10 s), Flush, Brustenge, Bronchospasmus.',
+      '• **Magnesium (NA-Maßnahme):** Torsade-de-pointes-Tachykardie (TdP) bei Long-QT · Schwere Bradykardie, AV-Block, Myasthenia gravis · NA: 2 g i.v. als Kurzinfusion über 5–10 min · Blutdruckabfall, Wärmegefühl, Atemdepression bei Überdosierung.',
+      '**Nachrangiger Lehrbuchhinweis:** Ältere Lehrbücher nennen teils eine routinemäßige O₂-Gabe (6–8 l/min) oder Ajmalin/Verapamil durch den NotSan; nach BPR Instabile Tachykardie 2025 erfolgt O₂ streng bedarfsgerecht (SpO₂ < 90 %) und jede spezifische medikamentöse Tachykardietherapie (außer Metoprolol bei STEMI/OMI) bleibt dem Notarzt vorbehalten. Re-Evaluation: Nach jeder Intervention sofort <c>ABCDE, zentrale/periphere Pulskontrolle, NIBP und 12-Kanal-EKG wiederholen.'
+    ] },
+    { h: 'Rhythmusbilder & Sonderformen · 6. Behandlungsablauf als Flussdiagramm (BPR Instabile Tachykardie 2025)', t: [
+      '• Tachykardie (Puls erhalten) → Basismaßnahmen, bedarfsgerechte O₂-Gabe, i.v.-Zugang, 12-Kanal-EKG sobald möglich; reversible Ursachen prüfen und ggf. beseitigen (z. B. Hyperkaliämie, Hypovolämie, Hypoglykämie).',
+      '• Instabilitätszeichen? (Schock, Bewusstseinsstörung, Synkope, Myokardischämie, schwere Herzinsuffizienz) – NEIN → regelmäßige Re-Evaluation; stabil + regelmäßig schmal: modifiziertes Valsalva-Manöver.',
+      '• JA → Bewusstlosigkeit? – NEIN → weitere spezifische (medikamentöse) Therapie durch NA (Pads kleben, Kardioversion nur unter Narkose durch NA).',
+      '• JA → Kardioversion (SAA Kardioversion: SYNC, 150 J, max. 3 Schocks) → Re-Evaluation → Transport.',
+      '(Im PDF: Abb. 1 – farbcodierter Behandlungsablauf nach SAA/BPR 2025: Dunkelblau Start/Ziel, Blau Basisprozess, Orange Entscheidung/Warnung, Grün stabile Therapie, Rot Lebensgefahr/Kardioversion/NA.)'
+    ] },
+    { h: 'Rhythmusbilder & Sonderformen · 7. Besondere Patientengruppen, NA-Nachforderung & Red Flags', t: [
+      '• **Besondere Patientengruppen:** Kinder/Säuglinge: Physiologisch höhere Frequenzen (Tachykardie ab > 135/min bzw. > 170/min); sehr häufig Bedarfs-Sinustachykardien bei Fieber/Dehydratation/Schmerz; bei anhaltender SVT frühzeitige Pädiatrie-Anbindung. Schwangere: Erhöhte Ruhe-HF; bei Medikamentengabe/Kardioversion strenge Nutzen-Risiko-Abwägung durch NA und Linksseitenlagerung ab 20. SSW (Vena-cava-Kompressionssyndrom). Geriatrie/Multimorbide: Geringere Frequenztoleranz (schnellere Ischämie/Dekompensation bei KHK), häufig vorbestehendes VHF/Schenkelblöcke (Vor-EKG suchen!), Elektrolytstörungen unter Diuretika und QT-Verlängerung durch Polypharmazie.',
+      '• NA-Nachforderung & Recht (§ 2a NotSanG / SAA/BPR 2025): Zwingende NA-Indikation bei allen instabilen Tachykardien, anhaltender VT, TdP, WPW mit VHF sowie bei wachen instabilen Patienten (Narkose zur Kardioversion). Eigenverantwortlich durch NotSan nach SAA/BPR 2025: Modifiziertes Valsalva-Manöver (stabil, regelmäßig, schmal), synchronisierte Kardioversion bei Bewusstlosigkeit + Instabilität, Metoprolol bei STEMI/OMI mit tachykardem VHF/multiplen VES, Defibrillation + Amiodaron/Lidocain bei pVT/VF.',
+      '**Red Flags & Prüfungsfallen (Schockgefahr & Fehltherapie)**',
+      '1. SYNC-Katastrophe: Unsynchronisierte Defibrillation bei VT mit erhaltenem Puls trifft die T-Welle (vulnerable Phase, R-auf-T) und löst Kammerflimmern aus! Stets SYNC-Marker prüfen.',
+      '2. WPW + VHF: AV-Knoten-Blocker (Adenosin, Verapamil, Betablocker, Digitalis) lenken alle Impulse ungebremst über das Kent-Bündel → sofortiges Kammerflimmern!',
+      '3. Torsade de pointes: Amiodaron verlängert die QT-Zeit weiter und verschlimmert TdP – Therapie der Wahl ist Magnesium 2 g i.v. (NA)!',
+      '4. Stromunfall: Erst Spannungsfreiheit durch Fachpersonal abwarten; 12-Kanal-EKG obligat wegen verzögerter Rhythmusstörungen.'
+    ] },
+    { h: 'Rhythmusbilder & Sonderformen · 8. Transportziel, Taktik & Übergabe (ISBAR)', t: [
+      '**Taktik & Zielklinik:** Bei Instabilität vor Ort sofortige Stabilisierung (Kardioversion bei Bewusstlosigkeit bzw. NA-Analgosedierung), danach zügiger Transport in Reanimationsbereitschaft (Pads belassen!). Zielklinik: Klinik mit kardiologischer Fachabteilung, Intensivstation (ICU/IMC) und 24/7-Herzkatheterlabor (PCI) bei Ischämieverdacht.',
+      '**Muster-Übergabe nach ISBAR**',
+      '**I:** NotSan [Name], Übergabe Herr K., 66 J. — S: Instabile monomorphe VT mit Schock und initialer Bewusstlosigkeit.',
+      '**B:** Bekannte KHK (Z. n. Vorderwandinfarkt), vor 15 min zu Hause kollabiert. — A: Initial HF 190/min Breitkomplextachykardie, RR 65/40 mmHg, GCS 3. Nach synchronisierter Kardioversion (150 J biphasisch) Konversion in Sinusrhythmus (HF 82/min), aktuell RR 115/70 mmHg, GCS 14, 12-Kanal-EKG ohne neue ST-Hebung. — R: Übernahme auf Intensivstation/Kardiologie zur Rhythmusüberwachung und Ischämieabklärung.'
+    ] },
+    { h: 'Rhythmusbilder & Sonderformen · 9. Fachlicher Prüfungs-Check, Auflösung & Quellen', t: [
+      '**Staatsexamens-Verständnisfragen**',
+      '1. Pathophysiologie & Elektrotherapie: Warum führt eine versehentlich unsynchronisierte Defibrillation bei einer ventrikulären Tachykardie mit erhaltenem Puls häufig zum unmittelbaren Kammerflimmern, und warum darf eine Bedarfs-Sinustachykardie bei Hypovolämie weder kardiovertiert noch mit Betablockern gebremst werden?',
+      '2. Pharmakologie & Erregungsleitung: Aus welchem elektrophysiologischen Grund sind AV-Knoten-Blocker (wie Adenosin oder Verapamil) bei einem WPW-Syndrom mit Vorhofflimmern absolut kontraindiziert, und weshalb verschlimmert Amiodaron eine Torsade-de-pointes-Tachykardie?',
+      '**Auflösung des Prüfungs-Checks (Fragen-PDF):**',
+      '1. R-auf-T-Phänomen bei unsynchronisierter Defibrillation einer VT mit Puls: Wird der Stromstoß un-synchronisiert abgegeben, trifft er potenziell die vulnerable Repolarisationsphase (T-Welle). Da zu diesem Zeitpunkt ein Teil der Myokardzellen bereits wieder erregbar, ein anderer Teil noch refraktär ist, zerbricht die geordnete Erregung in chaotische Mikro-Reentry-Kreise (R-auf-T-Phänomen) → sofortige Induktion von Kammerflimmern.',
+      '2. Vorlastproblematik: Schmalkomplextachykardie vs. Bedarfs-Sinustachykardie bei Hypovolämie: Bei der primären Schmalkomplextachykardie (z. B. AVNRT) ist das intravasale Volumen normal, aber die extrem verkürzte Diastole verhindert eine ausreichende ventrikuläre Füllung (frequenzbedingtes Füllungsdefizit) – die Terminierung der Tachykardie stellt die Füllungszeit und das SV sofort wieder her. Bei der Bedarfs-Sinustachykardie im Volumenmangelschock ist dagegen das zirkulierende Blutvolumen (die reale Vorlast) vermindert; die Tachykardie hält über HZV = SV × HF das Überleben aufrecht. Eine Frequenzsenkung wäre hier fatal – Therapie ist die Volumensubstitution (VEL).',
+      '**Verwendete Quellen:**',
+      '1. SAA/BPR 2025 (6-Länder-AG, Stand 30.04.2025): BPR Instabile Tachykardie (S. 139–140), SAA Kardioversion (S. 34), SAA Amiodaron (S. 44), SAA Lidocain (S. 59), SAA Metoprolol (S. 60), BPR Basismaßnahmen & Instabilitäten (S. 73–76), BPR Reanimation Erwachsene ALS (S. 85–86), BPR Stromunfall (S. 159–160).',
+      '2. 00_Gesamt_Krankheitsbilder.pdf: Block 3 – Instabile Tachykardien (S. 19–21).',
+      '3. Buch_der_Weisen.pdf: Block 1 – Elektrophysiologie & Tachykardien (S. 1–3).',
+      '4. Notfallsanitäter – Retten Kap. 6.PDF: Kap. 24.9 Herzrhythmusstörungen (S. 625–638, 644–646).',
+      '5. Notfallsanitäter Heute Kap. F / G / H: Kap. 17.4.8 (S. 363–369), Kap. 20.3 (S. 489–490), Kap. 23.5.2 (S. 553–556), Kap. 27.2.9 (S. 667–671), Muster-Algorithmen (S. 1381–1384).',
+      '6. Prüfungswissen Notfallsanitäter (Elsevier): Kap. 3.1.6 Tachykarde Herzrhythmusstörungen (S. 65–70) & Kap. 11.3.2 Kardioversion (S. 291).'
     ] }
   ],
   faelle_kurz: {
     c1: 'Herr M., 64 J., sitzt blass und kaltschweißig im Sessel: Herz rast **seit 20 min plötzlich**, starker **Brustdruck NRS 7**. KHK mit **Hinterwandinfarkt vor 3 Jahren**, Hypertonie; ASS, **Bisoprolol**, Ramipril, Atorvastatin; keine Allergien, **kein SM / ICD**, letzte Mahlzeit vor 2 h. AF 24, **SpO₂ 91 %**, Lunge frei; Radialispuls sehr schwach und extrem schnell, Rekap 3,5 s, **RR 78/45**; **GCS 13** (verwirrt); BZ 118, 36,6 °C. **12-Kanal-EKG: regelmäßige Breitkomplextachykardie, QRS 160 ms, HF 190/min.** Kein NEF alarmiert.',
-    c6: 'Verlauf bei Herrn M.: beim Legen des Zugangs wird er **tief bewusstlos (GCS 3)**, Atmung erhalten, **Karotispuls schwach tastbar**, Monitor unverändert regelmäßige Breitkomplextachykardie 195/min. Nach der ersten elektrischen Intervention persistiert sie; dann **kein Karotispuls mehr, Atmung sistiert**. Nach leitliniengerechter Versorgung **ROSC** mit Sinusrhythmus 82/min, RR 115/70, SpO₂ 96 %.'
+    c6: 'Verlauf bei Herrn M.: beim Legen des Zugangs wird er **tief bewusstlos (GCS 3)**, Atmung erhalten, **Karotispuls schwach tastbar**, Monitor unverändert regelmäßige Breitkomplextachykardie 195/min. Nach der ersten elektrischen Intervention persistiert sie; dann **kein Karotispuls mehr, Atmung sistiert**. Nach leitliniengerechter Versorgung **ROSC** mit Sinusrhythmus 82/min, RR 115/70, SpO₂ 96 %.',
+    e1: 'Herr P., 63 J.: vor 25 min beim Zeitunglesen **schlagartig Herzrasen**, Schwindel, retrosternaler Druck (NRS 6). KHK, **Z. n. NSTEMI vor 2 Jahren (LAD-Stent)**, Hypertonie; ASS, Ramipril, Atorvastatin (kein Betablocker); keine Allergien. Blass, kaltschweißig, spricht in kurzen Sätzen; AF 24, **SpO₂ 93 %**, Lunge frei, keine Halsvenenstauung; Radialis kaum tastbar, regelmäßig ~184/min, **RR 82/50**, Rekap 3,5 s; **GCS 15**; BZ 118, **36,6 °C**, kein Infekt, kein Blutverlust. EKG: **regelmäßige Breitkomplextachykardie 184/min, QRS 150 ms, AV-Dissoziation**.',
+    e2: 'Verlauf bei Herrn P.: beim Legen des Zugangs **bewusstlos (GCS 3)**, Atmung erhalten (schnarchend), **Karotispuls schwach**, Breitkomplextachykardie 195/min, NIBP nicht messbar. Nach **einer synchronisierten Kardioversion mit 150 J**: Sinusrhythmus 76/min, GCS 14, RR 115/70, SpO₂ 95 %.'
   },
   karten: [
     { n: 'a1', typ: 'Warum-Frage', q: 'Warum ist eine HF > 150/min gefährlich – was passiert mit Diastole, Vorlast, HZV und Koronarperfusion, und welche Komplikation droht?',
@@ -14604,7 +14870,66 @@ window.ET_KB.push({
     { n: 'k5', typ: 'Kurzabfrage', q: 'Instabile Tachykardie: Nenne die wichtigsten Zahlen.',
       a: ['Tachykardie **> 100**, instabil meist **> 150**; Breitkomplex **≥ 120 ms**; WPW + VHF **> 200–250/min**.',
         'Kardioversion **150 J**, max. **3** Schocks; Pads **≥ 10 cm** vom SM / ICD.',
-        'CPR: Amiodaron **300 / 150 mg** bzw. Lidocain **100 / 50 mg** nach dem 3. / 5. Schock; Valsalva **15 s / 15 s / 45 s**.'] }
+        'CPR: Amiodaron **300 / 150 mg** bzw. Lidocain **100 / 50 mg** nach dem 3. / 5. Schock; Valsalva **15 s / 15 s / 45 s**.'] },
+    { n: 'd1', typ: 'Theorie', q: 'Ordne tachykarde EKG-Bilder nach QRS-Breite und Rhythmik in vier Gruppen. Welche Regel gilt nach BPR für die regelmäßige Breitkomplextachykardie, und welche EKG-Zeichen sprechen für eine VT?',
+      a: ['**Schmal + regelmäßig**: Sinustachykardie, **AVNRT** (On/Off, P im QRS verborgen), AVRT, **Vorhofflattern 2:1** (~150/min, Sägezahn II / III / aVF).',
+        '**Schmal + unregelmäßig**: **Vorhofflimmern** (keine P, absolute Arrhythmie), Flattern mit wechselnder Überleitung.',
+        '**Breit + regelmäßig**: **VT** oder SVT mit Schenkelblock / Aberration. **Breit + unregelmäßig**: polymorphe VT / Torsade, **WPW + VHF**, VHF mit Schenkelblock.',
+        'BPR: **regelmäßige Breitkomplextachykardie (QRS > 120 ms)** = **VT bis zum Beweis des Gegenteils**.',
+        'Pro VT: **AV-Dissoziation**, **Capture- / Fusion Beats**, **Konkordanz V1–V6**, RS > 100 ms, KHK / Infarktnarbe.'],
+      lang: ['• Schmalkomplex (QRS < 120 ms), regelmäßig: Sinustachykardie (normale P-Welle vor jedem QRS), AV-Knoten-Reentry-Tachykardie (AVNRT; abruptes On/Off, P-Wellen meist im QRS verborgen), AVRT (bei WPW) sowie Vorhofflattern mit regelmäßiger Überleitung (z. B. 2:1 bei ~150/min, Sägezahnwellen in II, III, aVF).',
+'• Schmalkomplex (QRS < 120 ms), unregelmäßig: Vorhofflimmern (VHF) mit Tachyarrhythmia absoluta (fehlende P-Wellen, Flimmerlinie, völlig unregelmäßige RR-Abstände) oder Vorhofflattern mit wechselnder Überleitung.',
+'• Breitkomplex (QRS ≥ 120 ms), regelmäßig: Ventrikuläre Tachykardie (VT) oder SVT mit Schenkelblock / Aberration.',
+'• Breitkomplex (QRS ≥ 120 ms), unregelmäßig: Polymorphe VT (z. B. Torsade de pointes), Vorhofflimmern bei WPW-Syndrom (Leitung über Kent-Bündel) oder VHF mit vorbestehendem Schenkelblock.',
+'• Kammertachykardie-Regel (SAA/BPR 2025): Jede Breitkomplextachykardie gilt präklinisch bis zum Beweis des Gegenteils als ventrikuläre Tachykardie (VT)! [BPR-Wortlaut: „regelmäßige Breitkomplextachykardie (QRS > 120 ms)“]',
+'• **VT-Hinweise im EKG:** AV-Dissoziation (unabhängige P-Wellen), Capture Beats (normale Überleitung dazwischen) / Fusion Beats, positive oder negative Konkordanz in V1–V6, RS-Intervall > 100 ms sowie bekannte KHK/Infarktnarbe.'] },
+    { n: 'd2', typ: 'Theorie', q: 'Welche Indikation für den NotSan nennt die SAA Metoprolol (6-Länder-SAA 2025)? Nenne auch Dosierung beim Erwachsenen, Maximaldosis und Kontraindikationen.',
+      a: ['Nur bei **STEMI / OMI** mit **nicht schmerzbedingtem tachykardem VHF > 100/min** oder **multiplen VES** (≥ 1–2 / 15 s).',
+        '**2 mg i.v.**, Repetition **2 mg und 1 mg i.v.** → max. **5 mg**.',
+        'KI: **RRsys < 120 mmHg**, **HF < 60**, **AV-Block II° / III°**, akute Herzinsuffizienz / Lungenstauung, Verapamil-Vormedikation, Hyperkaliämie-Zeichen im EKG (BRASH), Allergie; **< 18 J.**',
+        'Vorsicht: Asthma bronchiale; **nicht zeitgleich mit Glyceroltrinitrat** (beide senken den RR).'],
+      lang: ['• 1. Metoprolol (SAA Metoprolol 2025): Ausschließlich bei STEMI/OMI mit nicht schmerzbedingtem tachykardem Vorhofflimmern (> 100/min) oder multiplen VES (Richtwert: mind. 1–2/15 s). Dosierung: 2 mg langsam i.v., Repetition 2 mg i.v. und 1 mg i.v. (Max. 5 mg). Keine zeitgleiche Gabe mit Glyceroltrinitrat!',
+'**Absolute KI:** Hypotonie (RR < 120 mmHg im Kompendium bzw. < 90 mmHg), Bradykardie, AV-Block II°/III°, kardiogener Schock, akute Herzinsuffizienz, Asthma bronchiale, Verapamil-Therapie, Alter < 18 Jahre. [SAA Metoprolol: KI RRsys < 120 mmHg (nicht < 90), HF < 60, AV-Block II°/III°, akute Herzinsuffizienz, Verapamil-Vormedikation, Hyperkaliämie-Zeichen im EKG (BRASH), Allergie; < 18 J. keine Anwendung; Asthma bronchiale nur Vorsicht]'] },
+    { n: 'd3', typ: 'Theorie', q: 'Wie dosierst du nach BPR PLS bei pulsloser VT / VF im Kindesalter Defibrillation, Amiodaron und Lidocain – und welche Altersgrenze gilt für Amiodaron?',
+      a: ['Defibrillation **4 J/kgKG** biphasisch; refraktär (> 6 Schocks) schrittweise bis **max. 8 J/kgKG**.',
+        '**Amiodaron 5 mg/kgKG** i.v. / i.o. nach dem 3. Schock (max. 300 mg), Repetition nach dem 5. (max. 150 mg); **nicht < 3 J.** (Benzylalkohol).',
+        '**Lidocain 1 mg/kgKG** nach dem 3., **0,5 mg/kgKG** nach dem 5. Schock (keine Altersgrenze).'],
+      lang: ['• **Pädiatrie:** Altersabhängige Tachykardie-Schwellen: Säuglinge (~6 Mon.) > 170/min, Kinder (~7 J.) > 135/min (häufig sekundär durch Fieber, Hypovolämie, Schmerz, Angst oder angeborene Herzfehler). Bei pulsloser VT/VF (BPR Reanimation Kinder – PLS 2025): manuelle Defibrillation mit 4 J/kgKG biphasisch (bei > 6 Schocks schrittweise bis max. 8 J/kgKG). Amiodaron: 5 mg/kgKG (max. 300 mg) nach 3. und 5. Schock [SAA Amiodaron: Repetition nach dem 5. Schock max. 150 mg], aber Altersgrenze < 3 Jahre (Benzylalkoholgehalt)! Lidocain: 1 mg/kgKG nach 3. Schock, 0,5 mg/kgKG nach 5. Schock (keine Altersbegrenzung).'] },
+    { n: 'd4', typ: 'Theorie', q: 'Nenne vier typische Gefahren bei älteren, multimorbiden Patienten mit Vorhofflimmern – aus Dauermedikation, Elektrolyten, Gerinnung und Thrombenbildung.',
+      a: ['Dauermedikation **Betablocker, Digitalis, Diuretika** → **Hypokaliämie / -magnesiämie** (→ Torsade) oder **Digitalis-Intoxikation**.',
+        '**Thromboembolie** aus dem linken Vorhof: Schlaganfall, LAE, akuter Extremitätenverschluss.',
+        '**Blutungsrisiko** unter Antikoagulation (DOAK / VKA).',
+        'Geringere Frequenztoleranz (KHK) → rasche Ischämie / Dekompensation; **Vor-EKG** suchen, QT-Verlängerung durch Polypharmazie.'],
+      lang: ['• **Geriatrie & Multimorbide:** Häufig vorbestehende Dauermedikation (Betablocker, Digitalis, Diuretika) mit hohem Risiko für Elektrolytentgleisungen (Hypokaliämie/-magnesiämie → TdP) oder Digitalis-Intoxikation. Bei Vorhofflimmern droht neben der Tachyarrhythmia absoluta das Thromboembolierisiko (Apoplex, LAE, akuter arterieller Verschluss) sowie eine erhöhte Blutungsneigung durch Antikoagulanzien (DOAK/VKA).',
+        '**Geriatrie / Multimorbide (Wissensteil, Abschnitt 7):** Geringere Frequenztoleranz (schnellere Ischämie/Dekompensation bei KHK), häufig vorbestehendes VHF/Schenkelblöcke (Vor-EKG suchen!), Elektrolytstörungen unter Diuretika und QT-Verlängerung durch Polypharmazie.'] },
+    { n: 'd5', typ: 'Theorie', q: 'Wacher, instabiler Patient mit Breitkomplextachykardie 190/min: Darfst du nach SAA kardiovertieren, was tust du bis zum Notarzt, und wer trägt welche Verantwortung bei Vorab-Delegation bzw. § 2a?',
+      a: ['**Nein** – SAA Kardioversion: **fehlende Bewusstlosigkeit = KI** → Notarzt (Analgosedierung / Narkose, Antiarrhythmika).',
+        'Bis dahin: Lagerung, O₂ bedarfsgerecht, 12-Kanal-EKG, i.v.-Zugang, **Pads kleben** (sofort bereit bei Bewusstlosigkeit / Pulslosigkeit).',
+        '**Vorab-Delegation** (SAA, **§ 4 Abs. 2 Nr. 2c**): ÄLRD trägt die **Anordnungs-**, NotSan die **Durchführungsverantwortung**.',
+        '**§ 2a** (erlernt, beherrscht, Lebensgefahr, NA nicht rechtzeitig da): NotSan trägt **Indikations- und Durchführungsverantwortung**.'],
+      lang: ['• **Keine Kardioversion beim wachen Patienten:** Gemäß SAA Kardioversion (2025) ist fehlende Bewusstlosigkeit eine absolute Kontraindikation für die Kardioversion durch den NotSan. Eine schmerzhafte Schockabgabe ohne Kurznarkose verstößt gegen die Vorgaben; beim wachen instabilen Patienten ist zwingend der Notarzt zur Analgosedierung/Narkose bzw. spezifischen Antiarrhythmikatherapie nachzufordern.',
+'• Maßnahmen bis NA-Eintreffen (§ 2a / BPR): Lagerung, bedarfsgerechte O₂-Gabe, 12-Kanal-EKG, i.v.-Zugang, Aufkleben der Defi-Pads (sofortige Bereitschaft bei Dekompensation zu Bewusstlosigkeit oder Pulslosigkeit).',
+'• **Verantwortungsabgrenzung:** Bei der Vorab-Delegation (§ 4 Abs. 2 Nr. 1c NotSanG [richtig: § 4 Abs. 2 Nr. 2c NotSanG]) über SAA trägt der ÄLRD die Anordnungsverantwortung und der NotSan die Durchführungsverantwortung. Handelt der NotSan ohne ärztlichen Auftrag nach § 2a NotSanG (4 kumulative Voraussetzungen: erlernt, sicher beherrscht, erforderlich zur Abwehr von Lebensgefahr/wesentlichen Folgeschäden, NA nicht rechtzeitig verfügbar), trägt der NotSan Indikations- UND Durchführungsverantwortung selbst.'] },
+    { n: 'd6', typ: 'Theorie', q: 'Eine regelmäßige Schmalkomplextachykardie hat 150/min. Wie unterscheidest du Vorhofflattern mit 2:1-Überleitung von einer AVNRT?',
+      a: ['Beide **regelmäßig, schmal, ~150/min**.',
+        '**Vorhofflattern**: Vorhoffrequenz **~300/min**, **Sägezahnwellen** ohne isoelektrische Linie in **II, III, aVF**.',
+        '**AVNRT**: plötzlicher Beginn und Ende (**On/Off**), 150–250/min, P meist im QRS verborgen oder retrograd (Kerbe in T).',
+        'Adenosin (**Notarzt**) demaskiert Flatterwellen kurz, terminiert aber nur die AVNRT.'],
+      lang: ['**VHFla (2:1) vs. AVNRT (Abschnitt 4):** Beide regelmäßig, schmal, HF ~150/min. Bei VHFla sägezahnartige Wellen in II/III/aVF; Adenosin (NA) demaskiert Flatterwellen kurzzeitig, terminiert aber nur AVNRT.',
+        '**SVT / AVNRT / AVRT (Abschnitt 3):** Schmal (< 120 ms), regelmäßig; HF 150–250/min, plötzliches On/Off; bei AVNRT oft retrogrades P nach QRS (Kerbe in T-Welle).',
+        '**Vorhofflattern (Abschnitt 3):** Schmal, meist regelmäßig; Vorhoffrequenz ~300/min, sägezahnartige Flatterwellen (II, III, aVF) ohne isoelektrische Linie; Überleitung z. B. 2:1 (HF 150/min).'] },
+    { n: 'e1', typ: 'Fallfrage', fall: 'e1', q: 'Welche Angaben aus SAMPLER / OPQRST sprechen bei Herrn P. gegen eine Bedarfstachykardie und gegen ein erworbenes Long-QT-Risiko?',
+      a: ['**Schlagartiger Beginn in Ruhe** – kein schleichender Anstieg.',
+        '**Kein Fieber, kein Infekt, kein Blutverlust / Trauma** (36,6 °C).',
+        '**KHK mit Z. n. NSTEMI / LAD-Stent** = Infarktnarbe als Substrat für eine Reentry-VT.',
+        'Keine **QT-verlängernden** Medikamente (Psychopharmaka, Makrolide), kein Betablocker → kein Hinweis auf erworbenes Long-QT.'],
+      lang: ['**Gegen eine kompensatorische Bedarfstachykardie sprechen:** (1) O/T: schlagartiger Beginn in Ruhe (kein schleichender Anstieg), (2) E/R: kein Fieber (36,6 °C), kein Infekt, kein Trauma/Blutverlust, (3) P: schwere kardiale Vorschädigung (KHK, Z. n. NSTEMI/LAD-Stent = strukturelle Myokardnarbe als klassisches Substrat für Reentry-VT!). M: Keine QT-verlängernden Psychopharmaka/Makrolide (spricht gegen erworbenes Long-QT), kein Betablocker.'] },
+    { n: 'e2', typ: 'Fallfrage', fall: 'e2', q: 'Was tust du bei Herrn P. direkt nach der Konversion – und was, wenn (a) drei synchronisierte Schocks erfolglos geblieben wären oder (b) der Karotispuls verschwunden wäre?',
+      a: ['Sofort **<c>ABCDE** + **Puls tasten**, **12-Kanal-EKG** im Sinusrhythmus (Ischämie / STEMI?), Monitoring, Pads belassen.',
+        '(a) Nach **3 erfolglosen Schocks**: Notarzt – **Amiodaron 300 mg in G5 % über 20 min** und weitere Kardioversionen.',
+        '(b) **Pulslos** → **BPR ALS**: CPR 30 : 2, **unsynchronisierte Defibrillation**, nach dem 3. Schock **Epinephrin 1 mg + Amiodaron 300 mg**.'],
+      lang: ['• **Nach Konversion:** Sofortige erneute <c>ABCDE-Kontrolle und manuelle Pulspalpation (Karotis/Radialis), 12-Kanal-EKG im Sinusrhythmus (Ischämie-/STEMI-Ausschluss nach Konversion!), engmaschiges Monitoring (NIBP, SpO₂, EKG-Dokumentation).',
+'• **Eskalationspfad (a) Erfolglose Kardioversion:** Nach max. 3 erfolglosen Schocks Übergabe/Fortführung mit dem Notarzt (Amiodaron 300 mg i.v. in 100 ml G5% über 20 min durch NA + weitere Kardioversionen). (b) Pulslosigkeit: Sofortiger Wechsel in den BPR Reanimation Erwachsene – ALS (30:2 HDM, unsynchronisierte Defibrillation bei pVT/VF, Adrenalin 1 mg + Amiodaron 300 mg nach 3. Schock).'] }
   ]
 });
 
