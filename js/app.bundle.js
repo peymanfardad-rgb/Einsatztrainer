@@ -15522,6 +15522,1045 @@ window.ET_KB.push({
 });
 
 
+;// ---- data/krankheitsbilder/endokarditis.js ----
+/* Krankheitsbild: Endokarditis (Block 1 Entzündliche Herzerkrankungen).
+ * Quelle: Sources/Themenbloecke/A2_Kardio_Endokarditis.pdf (Drive-Eingang „Block_XX_Endokarditis_Wissen“, 15.12.2026; Hauptteil + Teil A/B/C).
+ * Ältere Fassung „Block_01_Endokarditis_Wissen“ + „…_Fragen_und_Antworten“ nicht eingepflegt (Plan 19.12.2026: neuere Block_XX-Fassung).
+ * Karten: Teil A (A1–A6) → b1–b6, Teil B Fallfragen (B1–B10, Herr K.) → c1–c10, Kurzabfragen k1–k5.
+ * Geprüft gegen SAA/BPR 2025 (BPR Sepsis S. 157–158, BPR Kardiales Lungenödem S. 143–144, BPR Schlaganfall S. 155–156,
+ * SAA ASS S. 43, Furosemid S. 52, Glyceroltrinitrat S. 55, Morphin S. 62, Paracetamol S. 65, Sauerstoff S. 68, VEL S. 71, CPAP).
+ * Format: data/krankheitsbilder/_index.js */
+window.ET_KB.push({
+  id: 'endokarditis', gebiet: 'kardio', name: 'Endokarditis', kurz: 'Entzündliche Herzerkrankung: Sepsis, Klappendestruktion, septische Embolien – Lyse-KI',
+  src: ['Kompendium Themenbloecke: A2_Kardio_Endokarditis (Hauptteil + Fragen & Antworten)', 'SAA/BPR 2025: BPR Sepsis S. 157–158, BPR Kardiales Lungenödem S. 143–144, BPR Schlaganfall S. 155–156, SAA ASS S. 43, Furosemid S. 52, Glyceroltrinitrat S. 55, Morphin S. 62, Paracetamol S. 65, Sauerstoff S. 68, VEL S. 71'],
+  pdf: ['A2_Kardio_Endokarditis.pdf'],
+  faelle: [],
+  zahlen: [['Haupterreger perakut', 'Staphylokokken (~70 %)'], ['Subakut (Endocarditis lenta)', 'α-hämolysierende Streptokokken'], ['2 Hauptkomplikationen', 'Sepsis & Embolie (Apoplex, LAE, Nieren-/Milzinfarkt)'], ['Pflicht-Anamnese', '≥ 6 Wochen: Infekte, Zahn-OP, Katheter'], ['Prognose', '70 % Überleben bei rechtzeitiger Antibiose / OP']],
+  saa: [
+    'Morphin: Das Kompendium nennt „starke Schmerzen / Dyspnoestress (NRS ≥ 6)“. SAA Morphin: Indikation nur **starke Schmerzen NRS ≥ 6** – Atemnot allein ist keine NotSan-Indikation.',
+    'Paracetamol: Im Flussdiagramm steht „bei Schmerz/Fieber ggf. Paracetamol 1 g i.v.“. SAA Paracetamol: beim Erwachsenen nur **Schmerzen NRS ≥ 3**; Fiebersenkung nur beim Kind nach Fieberkrampf (so auch Lösung B6 des Kompendiums).',
+    'Sauerstoff: Das Kompendium schreibt „keine Routinegabe bei SpO₂ ≥ 90 %“. SAA Sauerstoff / BPR Sepsis: Ziel-SpO₂ **92–96 %** (mit Hyperkapnierisiko 88–92 %) – O₂ also schon unter 92 %.',
+    'Septische LAE im Flussdiagramm: „O₂ 10–15 l/min“. BPR Lungenarterienembolie: **bedarfsgerechte** O₂-Gabe nach SAA Sauerstoff; hochdosiert nur bei schwerer Atemnot / kritisch krank ohne Pulsoximetrie.',
+    'Glyceroltrinitrat: Im Flussdiagramm „RR > 100“. SAA Glyceroltrinitrat: Kontraindikation ab **RRsys < 100 mmHg** (Vorsicht ≤ 120 mmHg); außerdem KI bei schweren stenosierenden Klappenfehlern – bei Endokarditis-Vitien besonders prüfen.'
+  ],
+  info: {
+    def: [
+      'Entzündung der Herzinnenhaut (**Endokard**), vor allem der **Herzklappen** (Mitral- und Aortenklappe); bei Besiedlung von Schrittmacher-/ICD-Sonden: **Sondenendokarditis**.',
+      '**Infektiös** (meist bakteriell): **Staphylokokken ~70 %** → akut / perakut; **α-hämolysierende Streptokokken** → subakut (**Endocarditis lenta**).',
+      '**Abakteriell:** immunologisch (rheumatisches Fieber nach Streptokokken-Infekt / Scharlach, Lupus), Malignom; kann sekundär superinfiziert werden.',
+      'Auf vorgeschädigtem Endokard (Vitium, Klappenersatz, Z. n. Infarkt) entstehen **Vegetationen** → Klappenzerstörung (akute Insuffizienz → Lungenödem, kardiogener Schock), Überleitungsstörungen.',
+      'Abgelöste Vegetationen → **septische Embolien** (Schlaganfall, septische LAE, Nieren-/Milzinfarkt, arterieller Verschluss) und **Sepsis**.',
+      'Eintrittspforten: Zahnextraktion, Harnwege, Abszesse, **unsteril gelegte i.v.-/i.o.-Zugänge**, ZVK, i.v.-Drogenkonsum.'
+    ],
+    anamnese: [
+      'SAMPLER **mindestens 6 Wochen** rückblickend (subakute Verläufe!).',
+      'E: **Zahneingriff**, Infekte (Atemwege, Harnwege), Scharlach, Krankenhaus / Katheter in den letzten 6 Wochen.',
+      'P: Klappenfehler, **künstliche Herzklappe**, Schrittmacher/ICD, Herz-OP, i.v.-Drogen, Dialyse.',
+      'M: Immunsuppressiva, Antikoagulanzien (Klappenersatz), abgebrochene Antibiose; **Betablocker** maskieren die Tachykardie.',
+      'Bei Infektverdacht **qSOFA** (RRsys ≤ 100, AF ≥ 22, GCS < 15; ≥ 2 Pkt.) und **NEWS2** (≥ 5 oder 3 Pkt. in einer Kategorie) – BPR Sepsis.'
+    ],
+    symptome: [
+      'Leistungsknick, **Fieber**, Schüttelfrost, Nachtschweiß, Gewichtsverlust, Anämie – oft nach „überstandenem“ Infekt. **Fehlendes Fieber schließt nichts aus.**',
+      '**Neues oder wechselndes Herzgeräusch**, Tachykardie, Dyspnoe bis Lungenödem, septischer / kardiogener Schock.',
+      'Haut (unter E gezielt suchen): **Janeway-Läsionen** (schmerzlose Flecken an Hand-/Fußsohlen), **Osler-Knötchen** (schmerzhafte Knötchen an den Fingerbeeren), **Splitterblutungen** unter den Nägeln.',
+      'Embolie-Zeichen: Hemiparese / Aphasie, akute Dyspnoe / Thoraxschmerz, Flanken-/Bauchschmerz, 6 P an einer Extremität.',
+      '12-Kanal-EKG: subakut oft **normal**; akut unspezifische ST-/T-Veränderungen, LSB, **AV-Block** (Abszess, Myokardbeteiligung).'
+    ],
+    dd: [
+      '**ACS:** retrosternaler Vernichtungsschmerz ohne 6-Wochen-Infektanamnese, ohne Fieber und Hautzeichen.',
+      '**Peri-/Myokarditis:** atem-/lageabhängiger Schmerz, Perikardreiben, diffuse muldenförmige ST-Hebungen (Perikarditis).',
+      '**Sepsis anderer Fokus:** Pneumonie (einseitiger Auskultationsbefund, Sputum), Harnwegsinfekt (Flankenklopfschmerz, Dysurie) – bei Endokarditis oft kein Lokalbefund, aber Herzgeräusch + Embolien.',
+      '**Primärer Schlaganfall / LAE:** bei jungen oder fiebernden Pat. ohne Risikofaktoren mit Herzgeräusch an eine **kardioembolische Ursache** denken.'
+    ],
+    therapie: [
+      'Kein eigener BPR: **leitsymptomorientiert** nach BPR Basismaßnahmen, Sepsis, Schock, Kardiales Lungenödem, ACS, Schmerzen. Antibiose / Klappen-OP nur in der Klinik.',
+      'O₂ bedarfsgerecht: Ziel-SpO₂ **92–96 %** (BPR Sepsis), 94–96 % bei ACS, **94–98 %** nach Schlaganfall, 88–92 % mit Hyperkapnierisiko.',
+      'i.v.-Zugang **streng aseptisch** (Desinfektion + Einwirkzeit).',
+      'Sepsis / Schock: **VEL** 500–1.000 ml, Ziel-**MAP ≥ 65 mmHg**; bei Lungenstauung nur kleine Boli (z. B. 250 ml) mit Auskultation.',
+      'Lungenödem: Oberkörper hoch (wenn RRsys ≥ 100), **CPAP** (FiO₂ 1,0, PEEP 5–10 mbar), **Glyceroltrinitrat** 0,4 mg s.l. (nur RRsys ≥ 100, nicht bei Klappenstenose), **Furosemid 20 mg** i.v.',
+      'Schmerz NRS ≥ 3: Paracetamol 1 g i.v. (> 50 kg); NRS ≥ 6: Morphin 2 mg-weise, max. 10 mg. **Kein ASS als Fiebersenker** (SAA ASS nur ACS). **Kein Antibiotikum** für NotSan.',
+      'Septische Hirnembolie: BPR Schlaganfall – **kein ASS, kein Heparin**, keine RR-Senkung unter 220/120 mmHg.'
+    ],
+    redflags: [
+      'Infektiöse Endokarditis = **absolute Lyse-Kontraindikation** (Blutung aus entzündeten Klappen / mykotischen Aneurysmen) – bei Übergabe betonen!',
+      '**Nitrat** bei akuter Klappenstenose oder Rechtsherzbeteiligung → Vorlastkollaps.',
+      '**Unhygienische Zugänge** sind eine direkte Ursache rechtsseitiger Endokarditiden.',
+      'NA-Indikation: **septischer / kardiogener Schock**, akutes Lungenödem, AV-Block II° Mobitz / III°, fokal-neurologisches Defizit, V. a. Klappendestruktion.',
+      'Ältere Pat.: oft **ohne Fieber**, Leitsymptom Delir / Sturz; Schwangere ab 20. SSW Linksseitenlage.'
+    ],
+    transport: [
+      '**Load-and-Go** bei Sepsis, Schock, Lungenödem oder Embolie (Antibiose binnen 1 h; jede Stunde Verzögerung kostet 7–8 % Überleben).',
+      'Ziel: Maximal-/Schwerpunktversorgung mit **Kardiologie, Intensivstation, 24/7-TEE**, ggf. Herzchirurgie; bei Hirnembolie **Stroke Unit mit Thrombektomie**.',
+      'Übergabe ISBAR mit Verdacht Endokarditis, 6-Wochen-Anamnese, Hautzeichen, qSOFA/NEWS2 und **Hinweis Lyse-KI**.'
+    ]
+  },
+  voll: [
+    { h: '1. Krankheitsbild, Erläuterungen & Pathophysiologie', t: [
+      '**Definition:** Die Endokarditis ist eine Entzündung der Herzinnenhaut (Endokard), von der vorwiegend die Herzklappen (besonders Mitral- und Aortenklappe wegen hoher mechanischer Belastung) sowie das angrenzende Gewebe betroffen sind. Meist liegt eine bakterielle Infektion zugrunde; bei Besiedlung von Schrittmachersonden spricht man von einer Sondenendokarditis.',
+      '**Einteilung & Ätiologie:** Man unterscheidet die infektiöse Endokarditis (meist Bakterien: Staphylokokken ca. 70 % mit häufig perakutem Verlauf, α-hämolysierende Streptokokken bei subakutem Verlauf = Endocarditis lenta, Enterokokken, gramnegative Erreger; selten Viren oder Pilze) von der abakteriellen Endokarditis (immunologisch vermittelte Entzündungsreaktion als Spätfolge des rheumatischen Fiebers nach unzureichend behandeltem Streptokokken-Infekt wie Scharlach, bei Lupus erythematodes, Sepsis oder Malignomen mit Hyperviskosität). Eintrittspforten sind entfernte Infektionsherde (Zahnfleisch/Zahnextraktion, Harnwege, Abszesse) sowie iatrogene Zugänge (unhygienisch gelegte i.v.-, i.o.-Zugänge oder ZVKs).',
+      '**Tiefgehende Pathophysiologie:** Begünstigend wirkt eine Vorschädigung des Endokards (z. B. nach Infarkt, Klappenersatz, angeborenen/erworbenen Vitien). An diesen Läsionen bildet sich ein Netz aus Fibrin und Thrombozyten, das Wirbelbildungen hervorruft und eingeschwemmten Bakterien als Haftgrundlage dient. Insbesondere bei geschwächter Abwehr vermehren sich die Erreger lokal und bilden große Bakterienkolonien (Vegetationen). Kraterförmige Ulzerationen können zur Zerstörung der Herzklappe (akute Klappeninsuffizienz mit Volumenüberlastung oder narbige Klappenstenose mit Druckbelastung) und des angrenzenden Myokards führen (akute Herzinsuffizienz, Überleitungsstörungen). Durch den Blutstrom lösen sich Teile der Vegetationen ab und verursachen septische Mikro- und Makroembolien (Hirninfarkt, septische LAE, Nieren-/Milzinfarkt, peripherer Gefäßverschluss) sowie eine fulminante Sepsis.'
+    ] },
+    { h: '2. Anamnese & Schemata', t: [
+      '**SAMPLER-Anamnese (Zeitraum mind. 6 Wochen rückblickend wegen subakuter Verläufe!):**',
+      '• **S (Symptome):** Leistungsknick, Fieber, Schüttelfrost, Nachtschweiß, Gewichtsverlust, Dyspnoe, Thoraxschmerz oder plötzliche neurologische/embolische Ausfälle.',
+      '• **A (Allergien):** Bekannte Medikamentenunverträglichkeiten (insbesondere gegen Analgetika oder Antibiotika für die Klinikübergabe).',
+      '• **M (Medikation):** Immunsuppressiva, Antikoagulanzien (bei Klappenersatz!), kürzliche oder abgebrochene Antibiotikatherapie.',
+      '• **P (Patientengeschichte):** Vorschädigung der Herzklappen, künstlicher Herzklappenersatz, Schrittmacher/ICD, Z. n. Infarkt/Herz-OP, i.v.-Drogenkonsum, Dialyse.',
+      '• **L (Letzte Nahrungsaufnahme):** Nüchternheit relevant für mögliche notfallmäßige Herzklappen-OP oder TEE in der Klinik.',
+      '• **E (Ereignisse):** Zahnärztliche Eingriffe (Extraktion), Infekte der oberen Atemwege/Harnwege, Scharlach oder stationäre Aufenthalte/Katheteranlagen in den letzten 6 Wochen.',
+      '• **R (Risikofaktoren):** Immunsuppression, Diabetes mellitus, maligne Erkrankungen, höheres Lebensalter (> 60 J.), fehlende Asepsis bei Gefäßzugängen.',
+      '**OPQRST & Relevante Schemata/Scores (SAA/BPR 2025):** OPQRST bei begleitendem Thorax-, Flanken- (Nieren-/Milzinfarkt) oder Extremitätenschmerz. Zwingende Anwendung des <c>ABCDE-Schemas (Instabilitätskriterien nach BPR Basismaßnahmen) sowie bei Infekt-/Sepsisverdacht des qSOFA-Scores (RRsyst ≤ 100 mmHg, AF ≥ 22/min, GCS < 15; je 1 Punkt; ab ≥ 2 Pkt. hohes Risiko) und des NEWS2-Scores (Trigger ab ≥ 5 Pkt. oder 3 Pkt. in einer Einzelkategorie).'
+    ] },
+    { h: '3. Symptome & Diagnostik', t: [
+      '(Im PDF: Tabelle Bereich · Typische Befunde & Leitsymptome · Präklinische Diagnostik & Bewertung.)',
+      '• **Allgemein & Infektion:** Schlechter Allgemeinzustand nach scheinbar überstandenem Infekt; plötzlich oder subakut auftretendes Fieber, Schüttelfrost, Nachtschweiß, Gewichtsverlust, Anämie. · Temperaturmessung obligat (Cave: fehlendes Fieber schließt Sepsis/Endokarditis nicht aus!); qSOFA- und NEWS2-Screening durchführen.',
+      '• **Kardial & Hämodynamik:** Neu aufgetretene oder wechselnde Herzgeräusche (Klappeninsuffizienz/-stenose), Tachykardie, Dyspnoe bis Lungenödem, Bewusstseinstrübung, septischer/kardiogener Schock. · Auskultation (Herzgeräusche, pulmonale Rasselgeräusche), RR an beiden Armen, Rekap-Zeit (> 2 s), SpO₂, AF. 12-Kanal-EKG: subakut oft normal; akut unspezifische ST-/T-Veränderungen, Infarktzeichen, LSB oder AV-Block (bei Abszess/Myokardbeteiligung).',
+      '• **Hautbefunde (Spezifisch!):** Janeway-Läsionen (1–4 mm große, schmerzlose erythematöse/hämorrhagische Makulae an Hand-/Fußsohlen), Osler-Knötchen/-Splits (kleine, feste, dunkle, schmerzhafte Knötchen an Akren), Splitterblutungen unter Finger-/Zehennägeln. · Gezielte Inspektion von Händen, Füßen und Nagelbetten unter E (Exposure)! Wichtiger klinischer Hinweis auf bakterielle Genese.',
+      '• **Septische Embolien:** Hemiparese/Aphasie (Schlaganfall), akute Dyspnoe/Thoraxschmerz (septische LAE), Flanken-/Abdominalschmerz (Nieren-/Milzinfarkt), 6 P (arterieller Verschluss). · BE-FAST-Screening, BZ-Messung, abdominelle/Flanken-Palpation, DMS-Status aller Extremitäten.'
+    ] },
+    { h: '4. Differentialdiagnostik (Mimics & präklinische Abgrenzung)', t: [
+      '(Im PDF: Tabelle Differenzialdiagnose · Gemeinsamkeiten mit Endokarditis · Sichere präklinische Abgrenzung.)',
+      '• **Akutes Koronarsyndrom (ACS):** Thoraxschmerz, Dyspnoe, Schock, ST-/T-Veränderungen oder LSB im 12-Kanal-EKG. · Beim ACS meist akuter retrosternaler Vernichtungsschmerz ohne 6-Wochen-Infektanamnese, ohne Fieber und ohne Osler-/Janeway-Hautzeichen.',
+      '• **Peri-/Myokarditis:** Fieber, Leistungsknick, vorangegangener Infekt, EKG-Veränderungen, Herzinsuffizienz. · Perikarditis: atem-/lageabhängiger Schmerz, Perikardreiben, diffuse muldenförmige ST-Hebungen. Endokarditis: Herzklappengeräusche, Hautembolien, septische Makroembolien.',
+      '• **Sepsis anderen Fokus (z. B. Pneumonie, HWI):** Fieber, Schüttelfrost, Tachykardie, Hypotonie, qSOFA ≥ 2 / NEWS2 ≥ 5. · Pneumonie zeigt asymmetrischen pulmonalen Auskultationsbefund/eitriges Sputum; HWI zeigt Flankenklopfschmerz/Dysurie. Bei Endokarditis oft fehlender Lokalbefund, aber Herzgeräusch + Embolien.',
+      '• **Primärer Schlaganfall / LAE:** Akute Hemiparese/Aphasie (BE-FAST+) bzw. akute Dyspnoe und Zyanose. · Bei jungem oder fieberndem Patienten ohne klassische KHK-/TVT-Risikofaktoren plus Herzgeräusch an kardioembolische Ursache (Endokarditis) denken!'
+    ] },
+    { h: '5. Therapie, Medikamente & Re-Evaluation (Vorrang SAA/BPR 2025)', t: [
+      '**Grundsatz (SAA/BPR 2025):** Für die Endokarditis existiert kein isolierter BPR; die präklinische Versorgung erfolgt strikt leitsymptomorientiert nach den verbindlichen Pfaden BPR Basismaßnahmen, BPR Sepsis, BPR Schock, BPR Kardiales Lungenödem, BPR Nichttraumatischer Brustschmerz / ACS sowie BPR Schmerzen. Eine kausale Erregertherapie (mind. 4-wöchige gezielte Antibiose nach Blutkultur/Antibiogramm, ggf. Klappenersatz) ist nur innerklinisch möglich.',
+      '• **Basismaßnahmen:** Oberkörperhochlagerung (30–60° bzw. Herzbett bei Lungenödem und RR ≥ 100 mmHg), Flachlagerung bei septischem/kardiogenem Schock. Körperliche Schonung, Reizabschirmung, kontinuierliches Monitoring (12-Kanal-EKG, SpO₂, NIBP, AF, Temp.).',
+      '• **Sauerstofftherapie (SAA Sauerstoff):** Keine Routinegabe bei SpO₂ ≥ 90 %. Bei Sepsis/Dyspnoe bedarfsgerecht titrieren: Ziel-SpO₂ 92–96 % (BPR Sepsis) bzw. 94–96 % (BPR ACS); bei COPD strikt 88–92 %.',
+      '• Invasive Maßnahmen (SAA 2025): Peripherer i.v.-Zugang unter strenger Asepsis (Hautdesinfektion + Einwirkzeit beachten, um keine weitere Keimverschleppung zu verursachen!). Bei Lungenödem frühzeitig CPAP/NIV (FiO₂ 1,0; PEEP 5–10 mbar).',
+      '**Vorrangregel SAA/BPR 2025 vs. Lehrbuch (Prüfungs-Kollision!):**',
+      '• **Fiebersenkung mit ASS:** Das Lehrbuch Retten nennt bei V. a. Endokarditis ASS zur Fiebersenkung nach ACS-Pfad. Nach verbindlichem SAA Acetylsalicylsäure 2025 ist ASS ausschließlich bei ACS / Myokardinfarkt (250 mg i.v.) freigegeben, nicht als Antipyretikum! Zur Schmerztherapie ab NRS ≥ 3 steht nach BPR Schmerzen Paracetamol oder Ibuprofen zur Verfügung.',
+      '• **Präklinische Antibiotikagabe:** Während Notfallsanitäter Heute bei septischem Schock bereits präklinisch Antibiotika (z. B. Unacid 3 g i.v.) diskutiert und Retten auf die Klinik verweist, enthalten die SAA/BPR 2025 kein Antibiotikum für NotSan. Fokus: rascher Transport & SBAR-Voranmeldung innerhalb der Golden Hour!',
+      '(Im PDF: Tabelle Wirkstoff (SAA 2025) · Indikation im Kontext · Absolute Kontraindikationen (NotSan) · Dosierung & Applikation · Wichtigste UAW.)',
+      '• **Vollelektrolytlösung (VEL):** Septischer Schock / Hypotonie (BPR Sepsis / Schock) · KI: Hypervolämie, kardiale Dekompensation mit Lungenödem, Anurie. · 500–1.000 ml i.v. (Ziel-MAP ≥ 65 mmHg); bei kardialer Stauung nur vorsichtiger Testbolus. · UAW: Lungenödem bei Überwässerung, Dilution.',
+      '• **Paracetamol:** Schmerzen (NRS ≥ 3) ohne ACS-Verdacht (BPR Schmerzen) · KI: Überempfindlichkeit, schwere Leberfunktionsstörung, G6PD-Mangel. · > 50 kg: 1.000 mg i.v. als Kurzinfusion über 15 min (einmalig, keine Rep.). · UAW: Hypotonie, Leberwerterhöhung, Allergie.',
+      '• **Morphin:** Starke Schmerzen / Dyspnoestress (NRS ≥ 6) [SAA: Indikation nur Schmerzen NRS ≥ 6] · KI: Überempfindlichkeit, Sopor/Koma, Atemdepression, Kinder < 21 kgKG (~6 J.). · 2 mg langsam i.v. alle 3–4 min titriert; Maximaldosis 10 mg. · UAW: Atemdepression, Hypotonie, Bradykardie, Übelkeit.',
+      '• **Glyceroltrinitrat (bei Lungenödem):** Kardiales Lungenödem durch akute Klappeninsuffizienz · KI: Schock, RR_syst < 100 mmHg, PDE-5-Hemmer, stenosierende Klappenfehler (Aortenstenose!), HOCM. · 0,4 mg (1 Hub) s.l. nach i.v.-Zugang; Rep. nach 5 min (Vorsicht bei Endokarditis-Vitien!). · UAW: Massiver RR-Abfall, Kollaps, Reflextachykardie.',
+      '• **Furosemid (bei Lungenödem):** Kardiales Lungenödem (BPR Lungenödem) · KI: Hypovolämie, Dehydratation, Anurie, Leberkoma, schwere Hypokaliämie/-natriämie, < 12 J. · 20 mg langsam i.v.; einmalige Repetition nach 15 min möglich. · UAW: Hypotonie, Elektrolytverlust, Ototoxizität.',
+      '**Re-Evaluation & Verlaufsbeobachtung:** Engmaschige Kontrolle von NIBP, HF, SpO₂, AF, Rekap-Zeit und Vigilanz (GCS) alle 5 Minuten sowie nach jeder Medikamenten-/Volumengabe. Bei Volumengabe unter Endokarditis-Verdacht zwingend Auskultation der Lunge (frühes Erkennen einer akuten Klappeninsuffizienz-Dekompensation!). Erfolgskriterien: MAP ≥ 65 mmHg, SpO₂ im Zielkorridor, Abnahme der Dyspnoe/NRS ≤ 3, keine neuen neurologischen Defizite.'
+    ] },
+    { h: '6. Behandlungsablauf als Flussdiagramm (SAA/BPR 2025)', t: [
+      '(Im PDF: Flussdiagramm; Blau = Start/Prozess/Ziel, Orange = Entscheidung, Grün = SAA/BPR-Therapie, Rot = Red Flag / KI.) Die Schritte:',
+      '• **START:** V. a. Endokarditis / unklares Fieber & AZ-Reduktion → <c>ABCDE & BPR Basismaßnahmen: Monitoring (RR bds., SpO₂, AF, Temp., 12-Kanal-EKG), SAMPLER (6 Wo.).',
+      '• **qSOFA ≥ 2 / NEWS2 ≥ 5 oder septischer Schock?** JA → Anschluss-BPR Sepsis / Schock: Ziel-SpO₂ 92–96 %, i.v.-Zugang, SAA VEL (Ziel-MAP ≥ 65 mmHg), NA-Ruf, SBAR-Voranmeldung.',
+      '• NEIN → **Akute Herzinsuffizienz, Lungenödem oder ACS-Bild?** JA → Anschluss-BPR Lungenödem / ACS: Herzbett, CPAP (PEEP 5–10 mbar), GTN 0,4 mg s.l. (RR > 100) [SAA: KI erst RRsys < 100 mmHg], Furosemid 20 mg i.v. Warnung: Keine Lyse bei infektiöser Endokarditis!',
+      '• NEIN → **Septische Embolie? (BE-FAST+, 6 P, LAE-Zeichen)** JA → Anschluss-BPR Embolie-Pfad: Stroke: BPR Schlaganfall (KEIN ASS/Heparin!); Art. Verschluss: Tieflagerung, SAA Heparin 5.000 I.E.; LAE: O₂ 10–15 l/min [SAA/BPR LAE: bedarfsgerecht], Wells ≥ 5 & sPESI ≥ 1 prüfen.',
+      '• NEIN → **Symptomatische Therapie (SAA/BPR 2025):** Schonende Lagerung, bedarfsgerechte O₂-Gabe, steriler i.v.-Zugang, bei Schmerz/Fieber ggf. Paracetamol 1 g i.v. (BPR Schmerzen) [SAA: beim Erwachsenen nur bei Schmerzen NRS ≥ 3]; engmaschige Re-Evaluation.',
+      '• **RED FLAG / NA-INDIKATION:** Schock, Lungenödem, fokal-neurolog. Defizit, AV-Block II°/III° oder V. a. Klappendestruktion → sofort NA!',
+      '• **ZIEL:** Zügiger Transport (Kardiologie / Intensiv / Stroke Unit) & ISBAR-Übergabe.'
+    ] },
+    { h: '7. Besondere Patientengruppen, NA-Nachforderung & Red Flags', t: [
+      '• **Geriatrische & multimorbide Patienten:** Häufig atypische Präsentation ohne klassisches Fieber (Immunseneszenz); Leitsymptom oft akutes Delir, Verwirrtheit, Sturz oder unspezifische Verschlechterung des Allgemeinzustands. Betablocker in der Dauermedikation maskieren eine kompensatorische Tachykardie!',
+      '• **Kinder & Jugendliche:** Besonderes Risiko bei angeborenen Herzfehlern (S. 650 Retten) oder nach unbehandelten Streptokokken-Infekten (rheumatisches Fieber). Beurteilung mittels Pädiatrischem Beurteilungsdreieck (PBD); niederschwellige NA-Nachforderung.',
+      '• **Schwangere:** Ab der 20. SSW Gefahr des Vena-cava-Kompressionssyndroms → konsequente Linksseitenlage (15–30°). Strenge Nutzen-Risiko-Abwägung bzw. absolute KI vieler Medikamente beachten.',
+      '• NA-Nachforderung & § 2a NotSanG: Zwingende NA-Indikation bei septischem/kardiogenem Schock, akutem Lungenödem, höhergradigem AV-Block (II° Mobitz / III°), akutem neurologischem Defizit (Embolie) oder V. a. akute Klappendestruktion. Eigenverantwortlich nach § 2a NotSanG / SAA/BPR 2025 bis NA-Eintreffen: <c>ABCDE, 12-Kanal-EKG, O₂-Titration, steriler i.v.-Zugang, VEL bei Sepsis/Schock bzw. CPAP/GTN/Furosemid bei Lungenödem.',
+      '**RED FLAGS & TYPISCHE PRÜFUNGSFEHLER (TÖDLICHE FALLSTRICKE!):**',
+      '1. Absolute Lyse-Kontraindikation: Eine infektiöse Endokarditis ist eine absolute Kontraindikation für eine Fibrinolyse (Gefahr tödlicher zerebraler/systemischer Blutungen aus mykotischen Aneurysmen und entzündeten Klappen)!',
+      '2. Keine unkritische Vorlastsenkung: Bei akuter Klappenstenose oder Rechtsherzbeteiligung führt Glyceroltrinitrat zum Vorlastkollaps!',
+      '3. Iatrogene Infektion: Unhygienisches Arbeiten bei i.v.-Zugängen im Rettungsdienst ist eine direkte Ursache für rechtsseitige Endokarditiden!'
+    ] },
+    { h: '8. Transportziel, Taktik & Übergabe (ISBAR)', t: [
+      '**Einsatztaktik & Zielklinik:** Bei Sepsis, Schock, Lungenödem oder Embolie gilt Load-and-Go mit rascher Stabilisierung der Vitalfunktionen vor Ort (bei Sepsis sinkt das Überleben pro Stunde Verzögerung der Antibiose um 7–8 %!). Zielklinik ist ein Krankenhaus der Maximalversorgung /Schwerpunktversorgung mit Kardiologie, Intensivstation, 24/7-Echokardiografie (TEE) und ggf. Herzchirurgie (bei zerebraler Embolie primär Stroke Unit).',
+      '**Muster-Übergabe (ISBAR):**',
+      '**I:** NotSan [Name], RTW 1/83-1, wir übergeben Herrn M., 54 Jahre.',
+      '**S:** Dringender Verdacht auf akute infektiöse Endokarditis mit beginnender Sepsis (qSOFA 2 Pkt., NEWS2 7 Pkt.).',
+      '**B:** Vor 4 Wochen Zahnextraktion; Z. n. biologischem Aortenklappenersatz. Seit 3 Tagen Fieber, Schüttelfrost und akute Dyspnoe. Keine Antikoagulation.',
+      '**A:** RR 92/55 mmHg, HF 118/min, AF 24/min, Temp. 39,2 °C, SpO₂ 91 % unter 4 l O₂, GCS 14. Neues Systolikum auskultierbar, Janeway-Läsionen an den Handflächen.',
+      '**R:** Steriler i.v.-Zugang gelegt, 500 ml VEL gestartet. Wir empfehlen direkte Schockraum-/ITS-Übernahme zur Blutkulturabnahme, TEE und kalkulierten Antibiose.'
+    ] },
+    { h: '9. Verwendete Quellen', t: [
+      '• SAA/BPR 2025 (6-Länder-Arbeitsgruppe der ÄLRD, Stand: 30.04.2025): BPR Basismaßnahmen & <c>ABCDE (S. 73–76); BPR Nichttraumatischer Brustschmerz (S. 102–103); BPR Schmerzen (S. 104–105); BPR Schock (S. 106–107); BPR ACS (S. 116–117); BPR Kardiales Lungenödem (S. 143–144); BPR Sepsis (S. 157–158); SAA i.v.-Zugang (S. 21); SAA Acetylsalicylsäure (S. 43); SAA Furosemid (S. 52); SAA Glyceroltrinitrat (S. 55); SAA Morphin (S. 62); SAA Paracetamol (S. 65); SAA Sauerstoff (S. 68); SAA VEL (S. 71).',
+      '• Notfallmedizinische Schemata & Scores – Gesamtübersicht (SAA/BPR 2025): qSOFA-Score (S. 6–7), NEWS2-Score (S. 4–5), BE-FAST & Kollisionsregeln (S. 2, 10–11).',
+      '• Notfallsanitäter – Retten (Kap. 6, Thieme): Kap. 24.12 Endokarditis (S. 651–653), Kap. 24.6 Herzinsuffizienz (S. 607–612), Kap. 36 Geriatrische Notfälle (Tab. 36.3).',
+      '• Notfallsanitäter Heute (Kap. G, Elsevier): Kap. 27.2.2 Entzündliche Herzerkrankungen – Endokarditis (S. 647–648), Tab. 27.6 Lyse-Kontraindikationen (S. 661).',
+      '• **Prüfungswissen Notfallsanitäter (Elsevier):** Kap. 3.1.9 Embolien kardialer Genese, Kap. 3.1.13 Schockformen.'
+    ] }
+  ],
+  faelle_kurz: {
+    c1: 'Herr K., 66 J., seit 3 Wochen abgeschlagen, Nachtschweiß; bekannte **Mitralinsuffizienz**, vor 4 Wochen **Zahnextraktion** ohne Antibiose. Seit 2 h Ruhedyspnoe. AF 26, SpO₂ 86 % (Raumluft), feuchte RG basal, **neues Systolikum**, RR 94/58, HF 118, Rekap 3,5 s, GCS 14, 38,9 °C. Flecken an Hand-/Fußsohlen, schmerzhafte Knötchen an den Fingerbeeren. **Nach 8 min:** Mundwinkel rechts hängt, Armschwäche rechts, Aphasie; RR 145/85.'
+  },
+  karten: [
+    { n: 'b1', typ: 'Theorie', q: 'Wie entsteht eine infektiöse Endokarditis, wie grenzt du sie von der abakteriellen Form ab, und welche zwei Erregergruppen mit welchem Verlauf sind die wichtigsten?',
+      a: ['Vorgeschädigtes Endokard → Fibrin-/Thrombozytennetz → Erreger siedeln sich an → **Vegetationen**.',
+        'Folgen: **Klappenzerstörung** (akute Insuffizienz → Lungenödem, Schock), **septische Embolien**, Sepsis.',
+        '**Abakteriell:** immunologisch (rheumatisches Fieber, Lupus) oder Malignom – ohne direkte Erregerbesiedlung, kann superinfiziert werden.',
+        '**Staphylokokken (~70 %):** akut / perakut. **α-häm. Streptokokken:** subakut (Endocarditis lenta), oft nur milde Zeichen.'],
+      lang: [
+        '**Infektiöse Endokarditis:** Begünstigend wirkt eine Vorschädigung des Endokards (z. B. nach Infarkt, Klappenersatz oder chronischem Vitium). An diesen Läsionen lagern sich Fibrin und Thrombozyten an; eingeschwemmte Erreger besiedeln das Netz und bilden bakterielle Kolonien (Vegetationen). Durch ulzerative Prozesse können die betroffenen Herzklappen (vorrangig Mitral- und Aortenklappe) zerstört werden, was zu akuten Klappeninsuffizienzen mit hämodynamischer Dekompensation (Lungenödem, kardiogener Schock) führt. Zudem können sich Vegetationsteile durch den Blutstrom ablösen und septische Embolien (z. B. Schlaganfall, Nieren-, Milz- oder Lungeninfarkt) sowie eine fulminante Sepsis auslösen.',
+        '**Abgrenzung abakterielle Endokarditis:** Sie entsteht ohne direkte Erregerbesiedlung meist immunologisch durch Immunkomplexablagerungen (z. B. Spätfolge des rheumatischen Fiebers nach Streptokokkeninfekt oder Lupus erythematodes) oder Hyperkoagulabilität bei Malignomen; sekundär kann sie bakteriell superinfiziert werden.',
+        '**Erregergruppen:** (1) Staphylokokken (~70 %): häufig akuter bis perakuter (fulminanter) Verlauf. (2) Streptokokken (v. a. alpha-hämolysierende): häufig subakuter, schleichender Verlauf (Endocarditis lenta).',
+        '**Prüfer-Fallstrick:** Nicht jede Endokarditis verläuft hochfieberhaft – die subakute Endocarditis lenta zeigt oft nur milde, schleichende Symptome (Gewichtsverlust, Anämie).'
+      ] },
+    { n: 'b2', typ: 'Theorie', q: 'Endokarditis mit Fieber: Nenne die qSOFA-Kriterien des BPR Sepsis mit Grenzwerten und die 3-Punkte-Regel des NEWS2.',
+      a: ['qSOFA je 1 Pkt.: **RRsys ≤ 100 mmHg**, **AF ≥ 22/min**, **GCS < 15** (schon GCS 14!) – positiv ab **≥ 2** bei Infektverdacht.',
+        'NEWS2: **3 Punkte in einer Kategorie** lösen unabhängig von der Summe den BPR Sepsis aus (Trigger sonst ≥ 5).',
+        'qSOFA < 2 schließt eine Sepsis **nicht** aus → NEWS2 parallel.'],
+      lang: [
+        '**qSOFA-Parameter (je 1 Punkt, positiv ab ≥ 2 Punkten bei Infektionsverdacht):**',
+        '• Systolischer Blutdruck ≤ 100 mmHg (Flowchart-Vorderseite: < 100 mmHg)',
+        '• Atemfrequenz ≥ 22/min (Flowchart-Vorderseite: > 22/min)',
+        '• **Akute Vigilanzminderung:** GCS < 15 (bereits ab GCS 14! Kollisionsregel: Ältere Lehrbücher nennen teils erst GCS ≤ 13 – verbindlich nach SAA/BPR 2025 ist strikt GCS < 15).',
+        '**NEWS2-Sonderregel:** Erreicht eine einzelne Kategorie des NEWS2 den Maximalausschlag von 3 Punkten (z. B. Temp. ≤ 35,0 °C, HF ≥ 131/min, AF ≥ 25/min oder akute Bewusstseinsveränderung ACVPU), besteht unabhängig vom Gesamtsummenwert mindestens ein moderates Sepsis-Risiko (Trigger BPR Sepsis).',
+        '**Kollisionsregel HF:** 91–110/min = 1 Punkt nach SAA/BPR 2025.',
+        '**Weichenstellung Dehydratation:** Vor Einleitung des BPR Sepsis prüft der Algorithmus explizit: „Dehydratation als Ursache unwahrscheinlich?“ Spricht die Gesamtkonstellation für eine reine Exsikkose ohne Infektfokus, erfolgt der Wechsel in den BPR Dehydratation.',
+        '**Prüfer-Fallstrick:** Ein qSOFA < 2 schließt eine Sepsis wegen geringer Sensitivität niemals aus! Deshalb fordert der BPR Sepsis das parallele NEWS2-Screening.'
+      ] },
+    { n: 'b3', typ: 'Theorie', q: 'Warum wird eine Endokarditis im Rettungsdienst oft verkannt? Nenne 4 kardiopulmonale Differenzialdiagnosen und was das EKG zeigt.',
+      a: ['Sehr variable Symptome, Erregernachweis (Blutkultur, TEE) präklinisch unmöglich; oft stehen **Komplikationen** (Lungenödem, Schlaganfall) im Vordergrund.',
+        'DD: **ACS**, **Pneumonie**, **LAE**, **Perimyokarditis** (weitere: Pleuraerguss, akutes Abdomen, andere Schockformen).',
+        'EKG subakut meist **normal**; akut unspezifische ST-/T-Veränderungen, selten **AV-Block**, **LSB** oder Infarktzeichen.',
+        'Normales EKG schließt eine Endokarditis **nicht** aus.'],
+      lang: [
+        '**Verkennung im Rettungsdienst:** Die Symptomatik ist extrem variabel; ein Erregernachweis (Blutkultur, TEE) ist präklinisch unmöglich. Oft stehen unspezifischer schlechter Allgemeinzustand nach einem Infekt oder sekundäre Komplikationen (Lungenödem, Schlaganfall) im Vordergrund.',
+        '**4 relevante Differentialdiagnosen:** (1) Akutes Koronarsyndrom (ACS / Myokardinfarkt), (2) Pneumonie, (3)',
+        'Lungenarterienembolie (LAE), (4) Perimyokarditis (weitere: Pleuraerguss, akutes Abdomen, andere Schockformen).',
+        '**12-Kanal-EKG-Befunde:** Im subakuten Verlauf ist das 12-Kanal-EKG meist unauffällig/normal. Bei akuten und perakuten Verläufen können unspezifische ST-Strecken- und T-Wellen-Veränderungen (T-Negativierung), seltener ein AV-Block, ein Linksschenkelblock (LSB) oder Infarktzeichen auftreten.',
+        '**Prüfer-Fallstrick:** Ein unauffälliges 12-Kanal-EKG schließt eine Endokarditis (insbesondere die subakute Verlaufsform) keinesfalls aus.'
+      ] },
+    { n: 'b4', typ: 'Warum-Frage', q: 'Begründe, warum eine infektiöse Endokarditis eine absolute Lyse-Kontraindikation ist, und ordne nach SAA ASS als Fiebersenker, Antibiotika und Nitro bei Klappeninsuffizienz vs. -stenose ein.',
+      a: ['**Lyse:** lebensbedrohliche Blutungen aus ulzerierten Klappen und septischen (zerebralen) Mikroaneurysmen.',
+        '**ASS** nur bei ACS (250 mg i.v. / 200 mg p.o.) – **nicht** als Antipyretikum.',
+        '**Kein Antibiotikum** im SAA/BPR für NotSan → schneller Transport, Antibiose in der Klinik binnen 1 h.',
+        '**Nitro:** akute Insuffizienz mit Lungenödem und RRsys ≥ 100 → Vorlastsenkung hilft; **schwere stenosierende Klappenfehler = KI** (Abfall von Vorlast und HZV).'],
+      lang: [
+        '**Absolute Lyse-Kontraindikation:** Gemäß Leitlinien (ESC/DGK) ist eine infektiöse Endokarditis eine absolute Kontraindikation für jede Fibrinolyse, da an den ulzerierten Klappenläsionen und septischen Mikroaneurysmen (insbesondere zerebral) lebensbedrohliche Blutungen drohen.',
+        '**Kollisionsregeln SAA/BPR 2025:** (1) ASS als Antipyretikum: Ältere Lehrbücher nennen ASS zur Fiebersenkung; nach SAA ASS 2025 ist ASS ausschließlich für das ACS (250 mg i.v. / 200 mg p.o.) freigegeben, nicht als Antipyretikum. (2) Präklinische Antibiose: Lehrbücher erwähnen teils präklinische Antibiotika (z. B. Unacid); laut BPR Sepsis 2025 gibt es in Deutschland derzeit keine Empfehlung zur Vorhaltung auf Rettungsmitteln – entscheidend ist der rasche Transport zur Blutkulturabnahme und Antibiose binnen 1 Stunde.',
+        '**Glyceroltrinitrat bei Klappenvitien:** Bei akuter Klappeninsuffizienz mit Lungenödem (und RRsyst ≥ 100 mmHg) senkt Nitro die Vorlast und entlastet den Lungenkreislauf. Bei schweren stenosierenden Herzklappenfehlern (z. B. Aorten-/Mitralstenose) ist Glyceroltrinitrat nach SAA 2025 absolut kontraindiziert (kritischer Abfall von Vorlast und Herzzeitvolumen).',
+        '**Prüfer-Fallstrick:** Bei septischer Hirnembolie (Schlaganfall-Symptomatik) ist auch im Rahmen der prähospitalen Schlaganfallversorgung die Information über eine mögliche Endokarditis entscheidend, um eine Lyse in der Klinik zu verhindern.'
+      ] },
+    { n: 'b5', typ: 'Theorie', q: 'Welche iatrogene Gefahr birgt der venöse Zugang, was ist eine Sondenendokarditis, und worauf achtest du bei alten oder immunsupprimierten Patienten?',
+      a: ['Unhygienische Punktion schleppt Keime in die Vene → direkt ins **rechte Herz** → rechtsseitige Endokarditis.',
+        '**Sondenendokarditis:** Erreger / Vegetationen auf Schrittmacher- oder ICD-Sonden.',
+        'Alte / Immunsupprimierte: oft **ohne Fieber**, Delir oder Sturz als Leitsymptom; **Betablocker** maskieren die Tachykardie.',
+        'Herz-/Niereninsuffizienz → wenig Spielraum für Volumen.'],
+      lang: [
+        '**Iatrogene Gefährdung:** Unhygienisches Arbeiten bei der Anlage eines peripheren i.v.-Zugangs (oder ZVK/i.o.-Zugangs) kann Bakterien in die venöse Strombahn einschleppen. Diese gelangen mit dem Blutstrom direkt in das rechte Herz und begünstigen eine rechtsseitige Endokarditis.',
+        '**Sondenendokarditis:** Besiedlung von in das Herz eingebrachtem Fremdmaterial (z. B. Herzschrittmacher- oder ICD-Sonden) mit Erregern/Vegetationen.',
+        '**Geriatrie & Immunsuppression:** Ältere oder immunsupprimierte Patienten entwickeln häufig atypische, fieberfreie Verläufe (fehlendes Fieber schließt eine Sepsis nicht aus!). Eine Vormedikation mit Betablockern kann die kompensatorische Tachykardie maskieren; Multimorbidität und vorbestehende Herz-/Niereninsuffizienz verengen das therapeutische Fenster für die Volumengabe.',
+        '**Prüfer-Fallstrick:** Fieberfreiheit bei einem geriatrischen Patienten mit neu aufgetretener Verwirrtheit (GCS < 15) und Tachypnoe darf niemals zum Ausschluss einer Sepsis/Endokarditis führen.'
+      ] },
+    { n: 'b6', typ: 'Theorie', q: 'Nenne die 4 Voraussetzungen nach § 2a NotSanG und grenze bei Endokarditis eigenverantwortliche Maßnahmen von zwingender NA-Nachforderung ab.',
+      a: ['§ 2a: in der Ausbildung **erlernt**, **sicher beherrscht**, **erforderlich** gegen Lebensgefahr / wesentliche Folgeschäden, **kein Notarzt** rechtzeitig verfügbar.',
+        'Eigenverantwortlich: Basismaßnahmen, 12-Kanal-EKG, O₂, i.v.-Zugang, VEL bei Sepsis, CPAP / Nitro / Furosemid bei Lungenödem (nach KI-Prüfung).',
+        'Zwingend NA: **septischer / kardiogener Schock** (Katecholamine), Lungenödem mit Erschöpfung, höhergradiger AV-Block, **fokal-neurologisches Defizit**.',
+        'Fehlt eine Voraussetzung → Übernahmeverschulden.'],
+      lang: [
+        '**4 kumulative Voraussetzungen nach § 2a NotSanG:** (1) Maßnahme in der Ausbildung erlernt, (2) sicher beherrscht, (3) erforderlich zur Abwendung von Lebensgefahr oder wesentlicher Folgeschäden, (4) kein Notarzt rechtzeitig vor Ort verfügbar.',
+        '**Abgrenzung:** Eigenverantwortlich (NotSan): Basismaßnahmen, 12-Kanal-EKG, O₂-Gabe, i.v.-Zugang, angepasste VEL-Gabe bei Sepsis, CPAP/Glyceroltrinitrat/Furosemid bei stabilem/hypertonem Lungenödem (nach Ausschluss der KI).',
+        '**Zwingende NA-Nachforderung:** Septischer oder kardiogener Schock (Bedarf an Katecholaminen/Noradrenalin), akutes Lungenödem mit respiratorischer Erschöpfung (Intubations-/RSI-Bereitschaft), höhergradige AV-Blockierungen/Arrhythmien oder akutes fokal-neurologisches Defizit (septische Hirnembolie).',
+        '**Prüfer-Fallstrick:** Fehlt eine der 4 Voraussetzungen (z. B. fehlende Beherrschung), liegt ein Übernahmeverschulden vor.'
+      ] },
+    { n: 'c1', typ: 'Fallfrage', fall: 'c1', q: 'Bewerte die Erstbefunde von Herrn K. nach <c>ABCDE – welche Probleme sind akut lebensbedrohlich?',
+      a: ['**B:** AF 26, SpO₂ 86 %, feuchte RG beidseits (beginnendes Lungenödem).',
+        '**C:** RR 94/58, HF 118, Rekap 3,5 s, Marmorierung, **neues Systolikum**.',
+        '**D:** GCS 14 (desorientiert), BZ normal.',
+        '**E:** Fieber 38,9 °C, Hautläsionen an Händen und Füßen.'],
+      lang: [
+        '**<c>:** Keine kritische äußere Blutung. A: Atemweg frei, Patient spricht noch in kurzen Sätzen. B (kritisch): Tachypnoe (AF 26/min), schwere Hypoxämie (SpO₂ 86 % RL), feuchte Rasselgeräusche beidseits (beginnendes kardiales Lungenödem). C (kritisch): Arterielle Hypotonie (RR 94/58 mmHg, MAP ~70 mmHg), Tachykardie (HF 118/min), verlängerte Rekap-Zeit (3,5 s), Kniemarmorierung (Mikrozirkulationsstörung), neu aufgetretenes Systolikum. D (kritisch): Akute Vigilanzminderung (GCS 14, zeitlich desorientiert), BZ 118 mg/dl unauffällig. E: Fieber (38,9 °C), charakteristische Hautläsionen an Händen und Füßen.'
+      ] },
+    { n: 'c2', typ: 'Fallfrage', fall: 'c1', q: 'Welche Hinweise lenken bei Herrn K. auf eine Endokarditis, und wie heißen die Hautbefunde an Handflächen/Fußsohlen und Fingerbeeren?',
+      a: ['Vorgeschädigte Klappe (**Mitralinsuffizienz**), **Zahnextraktion vor 4 Wochen** ohne Antibiose (im 6-Wochen-Fenster).',
+        '3 Wochen Abgeschlagenheit und Nachtschweiß, **neues lautes Systolikum**.',
+        'Schmerzlose Flecken an Hand-/Fußsohlen = **Janeway-Läsionen**.',
+        'Schmerzhafte dunkle Knötchen an den Fingerbeeren = **Osler-Knötchen**.'],
+      lang: [
+        '**Anamnese:** (1) Vorschädigung durch bekannte Mitralklappeninsuffizienz (Prädilektionsstelle), (2) komplizierte Zahnextraktion vor 4 Wochen ohne Antibiotikaschutz (typische Eintrittspforte innerhalb des 6-Wochen-Anamneseintervalls!), (3) 3 Wochen Abgeschlagenheit und Nachtschweiß, (4) neu aufgetretenes lautes Systolikum (Verdacht auf akute Klappendestruktion/Mitralinsuffizienz).',
+        '**Hautbefunde:** Die schmerzlosen erythematös-hämorrhagischen Flecken an Handflächen und Fußsohlen sind Janeway-Läsionen. Die schmerzhaften, dunklen Knötchen an den Fingerbeeren sind Osler-Knötchen (Osler-Splits).'
+      ] },
+    { n: 'c3', typ: 'Fallfrage', fall: 'c1', q: 'Berechne qSOFA und NEWS2 für Herrn K. (Raumluft) – welche Konsequenz hat das?',
+      a: ['qSOFA: AF 26 + RRsys 94 + GCS 14 = **3 Punkte**.',
+        'NEWS2: AF 3 + SpO₂ 3 + Temp 1 + RR 2 + HF 2 + Bewusstsein 3 = **14 Punkte** (≥ 7 = hohes Risiko, dreimal 3 Punkte).',
+        'Infektverdacht, Dehydratation unwahrscheinlich → **BPR Sepsis**.'],
+      lang: [
+        'qSOFA-Score: AF 26/min (≥ 22/min → 1 Pkt.) + RRsyst 94 mmHg (≤ 100 mmHg → 1 Pkt.) + GCS 14 (< 15 → 1 Pkt.) = 3 Punkte (positiv ab ≥ 2 Pkt.).',
+        '**NEWS2-Score (unter Raumluft):**',
+        '• AF 26/min (≥ 25): 3 Pkt. | SpO₂ 86 % (≤ 91 %): 3 Pkt. | Raumluft: 0 Pkt.',
+        '• Temp. 38,9 °C (38,1–39,0): 1 Pkt. | RRsyst 94 mmHg (91–100): 2 Pkt. | HF 118/min (111–130): 2 Pkt. | Bewusstsein (GCS 14 / C): 3 Pkt.',
+        '• **Gesamtsumme:** 14 Punkte (≥ 7 Punkte = hohes Risiko; zudem dreifacher 3-Punkte-Einzelausschlag).',
+        '**Konsequenz:** Bei Infektionsverdacht und unwahrscheinlicher reiner Dehydratation wird sofort der BPR Sepsis getriggert.'
+      ] },
+    { n: 'c4', typ: 'Fallfrage', fall: 'c1', q: 'Wie lautet deine Arbeitsdiagnose für Herrn K., und wie grenzt du Pneumonie und ACS ab?',
+      a: ['V. a. **akute bakterielle Endokarditis** mit **Sepsis** und beginnender **Linksherzdekompensation**.',
+        'Gegen Pneumonie: **neues Systolikum**, Zahn-OP-Anamnese, Osler/Janeway.',
+        'Gegen ACS: kein Vernichtungsschmerz, keine STEMI-Kriterien; ST-Senkungen V4–V6 durch Tachykardie / Hypoxie erklärbar.'],
+      lang: [
+        '**Arbeitsdiagnose:** Verdacht auf akute bakterielle Endokarditis (nach Zahnextraktion bei vorgeschädigter Mitralklappe) mit Sepsis (qSOFA 3, NEWS2 14) und beginnender akuter Linksherzdekompensation /Lungenstauung.',
+        '**Abgrenzung Pneumonie:** Zwar liegen Fieber, Dyspnoe und Rasselgeräusche vor, jedoch sprechen das neue Herzgeräusch (Systolikum), die Zahn-OP-Anamnese sowie Osler-Knötchen/Janeway-Läsionen eindeutig für eine Endokarditis.',
+        '**Abgrenzung ACS:** Kein typischer retrosternaler Vernichtungsschmerz, keine STEMI-Kriterien im 12-Kanal-EKG; unspezifische ST-Senkungen in V4–V6 sind durch Tachykardie, Hypoxie und Myokardbeteiligung erklärbar.'
+      ] },
+    { n: 'c5', typ: 'Fallfrage', fall: 'c1', q: 'Wie lagerst du Herrn K. und welche Sauerstofftherapie mit welchem Ziel wählst du?',
+      a: ['**Moderat ca. 30°** Oberkörper hoch – keine steile Herzbettlagerung mit hängenden Beinen bei RR 94/58.',
+        'O₂ bedarfsgerecht (Maske / Nasenbrille), Ziel-SpO₂ **92–96 %** (BPR Sepsis).'],
+      lang: [
+        '**Lagerung:** Moderate Oberkörperhochlagerung (ca. 30°) zur Atemerleichterung und Entlastung des Lungenkreislaufs. Wichtig: Keine steile Herzbettlagerung mit tief hängenden Beinen erzwingen, da bei RR 94/58 mmHg sonst ein kritischer Blutdruckabfall droht; ggf. Kompromisslagerung nach Kreislaufreaktion.',
+        '**Sauerstofftherapie:** Bedarfsgerechte O₂-Gabe (initial z. B. über Maske oder Nasenbrille je nach Sättigungsanstieg) mit dem verbindlichen Ziel-SpO₂ 92–96 % nach BPR Sepsis.'
+      ] },
+    { n: 'c6', typ: 'Fallfrage', fall: 'c1', q: 'Prüfe für Herrn K. vor dem Twist: Glyceroltrinitrat, Furosemid, Paracetamol, VEL.',
+      a: ['**Nitro: kontraindiziert** (RRsys 94 < 100 mmHg).',
+        '**Furosemid: zurückhalten** (Hypotonie, septisches Kapillarleck).',
+        '**Paracetamol: nicht indiziert** – keine Schmerzen, Fiebersenkung beim Erwachsenen ist keine SAA-Indikation.',
+        '**VEL: vorsichtig titriert** (z. B. 250-ml-Boli, Ziel-MAP ≥ 65) mit Auskultation der Lunge.'],
+      lang: ['Eine strukturierte Prüfung der vier Wirkstoffe anhand der SAA/BPR 2025 ergibt folgendes Bild:',
+        '• **Glyceroltrinitrat – KONTRAINDIZIERT:** RRsyst 94 mmHg (< 100 mmHg = absolute KI laut SAA!). Gefahr des Kreislaufkollapses.',
+        '• **Furosemid – ZURÜCKHALTEN / KI:** Hypotonie (Nutzen-Risiko) und relative Hypovolämie durch septisches Kapillarleck; verstärkt RR-Abfall.',
+        '• **Paracetamol – NICHT INDIZIERT:** SAA Paracetamol gilt für Schmerzen (NRS ≥ 3) oder Fieberkrampf beim Kind – nicht zur reinen Fiebersenkung beim Erwachsenen.',
+        '• **VEL (balanciert) – VORSICHTIG TITRIERT:** BPR Sepsis: Ziel-MAP ≥ 65 mmHg; wegen feuchter Rasselgeräusche (Lungenstauung) nur kleine Boli (z. B. 250 ml) unter Auskultationskontrolle!'] },
+    { n: 'c7', typ: 'Fallfrage', fall: 'c1', q: 'Nach 8 Minuten: Hemiparese rechts und Aphasie. Wie erklärst du das, was tust du, und was ist jetzt streng verboten?',
+      a: ['**Septische Hirnembolie:** Vegetation von der Mitralklappe in den großen Kreislauf.',
+        '**BE-FAST**, Uhrzeit Symptombeginn, O₂-Ziel **94–98 %**, 30° Oberkörper hoch, Zugang am **nicht gelähmten** Arm.',
+        'Verboten: **ASS und Heparin**, **Urapidil** (RR 145/85 weit unter 220/120), **Lyse** in der Klinik (Endokarditis = absolute KI) – bei Übergabe betonen.'],
+      lang: [
+        '**Pathophysiologie:** Ablösung eines Vegetationsteils von der infizierten Mitralklappe in den großen Kreislauf mit septischer Hirnembolie (ischämischer Schlaganfall im linken Stromgebiet).',
+        '**Schema & Maßnahmen:** Sofortige Anwendung des BE-FAST-Schemas, Dokumentation der genauen Uhrzeit (Last seen normal / Symptombeginn), Anpassung der O₂-Therapie auf Ziel-SpO₂ 94–98 % (BPR Schlaganfall), 30°-Oberkörperhochlagerung, i.v.-Zugang am nicht gelähmten linken Arm.',
+        '**Streng verboten:** (1) ASS und Heparin (Gefahr der intrazerebralen Einblutung!), (2) Blutdrucksenkung mit Urapidil (RR 145/85 mmHg liegt weit unter 220/120 mmHg – Erfordernishochdruck für Penumbra!), (3) Fibrinolyse in der Klinik (infektiöse Endokarditis = absolute Lyse-KI!).',
+        '**Prüfer-Fallstrick:** Bei neu aufgetretenem Schlaganfall unter Endokarditis-Verdacht muss die Verdachtsdiagnose Endokarditis bei Übergabe zwingend hervorgehoben werden (Lyse-Verbot, ggf. mechanische Thrombektomie).'
+      ] },
+    { n: 'c8', typ: 'Fallfrage', fall: 'c1', q: 'Was kontrollierst du bei Herrn K. bis zur Übergabe, und wie oft?',
+      a: ['Alle **2–5 min**: EKG (Rhythmus, AV-Block?), SpO₂ (94–98 %), NIBP (MAP ≥ 65, nicht > 220/120).',
+        'AF und **Lungenauskultation** unter VEL (mehr Rasselgeräusche?).',
+        'GCS, Pupillen, Motorik (neurologische Verschlechterung?).'],
+      lang: [
+        '**Engmaschige Re-Evaluation alle 2–5 Minuten:** Kontinuierliches EKG-Monitoring (Rhythmus, AV-Block?), Pulsoxymetrie (Ziel 94–98 % nach Twist), NIBP (kein Abfall unter MAP 65 mmHg, kein Anstieg > 220/120 mmHg), Atemfrequenz und pulmonale Auskultation (Zunahme der Rasselgeräusche unter VEL?), sowie engmaschige Kontrolle von GCS und Pupillen/Motorik (Neuro-Verschlechterung?).'
+      ] },
+    { n: 'c9', typ: 'Fallfrage', fall: 'c1', q: 'Welche Einsatztaktik wählst du bei Herrn K., und warum muss der Notarzt mitfahren?',
+      a: ['**Load-and-Go** nach Monitoring, O₂ und Zugang: Sepsis (Antibiose binnen 1 h) und Hirnembolie (Thrombektomie-Fenster) sind zeitkritisch.',
+        'NA: drohender **septischer / kardiogener Schock** (Noradrenalin), respiratorische Insuffizienz, schweres **fokal-neurologisches Defizit** (Aspirationsgefahr).'],
+      lang: [
+        '**Taktik:** Zügiges Load-and-Go nach Anlage von Monitoring, O₂-Gabe und i.v.-Zugang, da sowohl die Sepsis (Antibiose binnen 1 Stunde!) als auch die akute Hirnembolie (Zeitfenster für mechanische Thrombektomie!) hochgradig zeitkritisch sind.',
+        '**NA-Indikation:** (1) Drohender septischer/kardiogener Schock (Vorbereitung Noradrenalin-Perfusor), (2) akute respiratorische Insuffizienz bei Lungenstauung, (3) akutes schweres fokal-neurologisches Defizit (Vigilanzabfall/Aspirationsgefahr).'
+      ] },
+    { n: 'c10', typ: 'Fallfrage', fall: 'c1', q: 'Welche Zielklinik braucht Herr K., und wie lautet deine Übergabe nach ISBAR?',
+      a: ['Maximalversorger mit **Stroke Unit + Neuroradiologie (Thrombektomie)**, Kardiologie / Herzchirurgie, Intensivstation.',
+        'ISBAR: V. a. Endokarditis mit Sepsis, Lungenstauung und **septischer Hirnembolie** (Zeit!), Anamnese + Hautzeichen, qSOFA 3 / NEWS2 14.',
+        'Empfehlung: CT / Thrombektomie-Prüfung, **Lyse-KI** nennen, Blutkulturen + Antibiose.'],
+      lang: [
+        '**Zielklinik:** Haus der Maximalversorgung mit Stroke Unit inkl. Neuroradiologie (mechanische Thrombektomie!), Kardiologie/Herzchirurgie und Intensivstation (mit 24/7-Labor/Blutkulturen).',
+        '**ISBAR-Übergabe:**',
+        '**I:** NotSan [Name], RTW 1/83-1 mit Notarzt, wir übergeben Herrn K., 66 Jahre.',
+        '**S:** V. a. akute bakterielle Endokarditis mit Sepsis, Lungenstauung und frischer septischer Hirnembolie rechts (Symptombeginn vor 12 min).',
+        '**B:** Bekannte Mitralinsuffizienz, Zahnextraktion vor 4 Wochen, seit 3 Wochen Abgeschlagenheit; Janeway-Läsionen, Osler-Knötchen, neues Systolikum; qSOFA 3, NEWS2 14.',
+        '**A/R:** Aktuell RR 145/85 mmHg, HF 118/min, SpO₂ 93 % unter 4 l O₂, GCS 14, Hemiparese rechts + Aphasie; i.v.-Zugang links, vorsichtig VEL. Empfehlung: Sofortige CT-Diagnostik/Thrombektomie-Prüfung (Lyse-KI!) sowie Blutkulturen und kalkulierte Antibiose.'
+      ] },
+    { n: 'k1', typ: 'Kurzabfrage', q: 'Endokarditis: Nenne die drei typischen Hautzeichen und wo du sie suchst.',
+      a: ['**Janeway-Läsionen:** schmerzlose, kleine rot-hämorrhagische Flecken an Hand- und Fußsohlen.',
+        '**Osler-Knötchen:** kleine, **schmerzhafte**, dunkle Knötchen an Fingerbeeren / Akren.',
+        '**Splitterblutungen** unter Finger- und Zehennägeln.',
+        'Gezielt unter **E (Exposure)** suchen.'] },
+    { n: 'k2', typ: 'Kurzabfrage', q: 'Endokarditis: Welche Komplikationen drohen, und woran erkennst du sie präklinisch?',
+      a: ['**Klappenzerstörung** → neues Herzgeräusch, Lungenödem, kardiogener Schock.',
+        '**Sepsis** → qSOFA / NEWS2, septischer Schock.',
+        '**Septische Embolien:** Schlaganfall (BE-FAST), septische LAE, Nieren-/Milzinfarkt (Flanken-/Bauchschmerz), arterieller Verschluss (6 P).',
+        '**Überleitungsstörungen** (AV-Block, LSB) bei Abszess / Myokardbeteiligung.'] },
+    { n: 'k3', typ: 'Kurzabfrage', q: 'Endokarditis: Welche Medikamente darfst du beim Erwachsenen nach SAA einsetzen – und welche nicht?',
+      a: ['Sepsis / Schock: **VEL** 500–1.000 ml (Ziel-MAP ≥ 65), bei Stauung kleine Boli.',
+        'Lungenödem: **CPAP**, **Nitro 0,4 mg s.l.** (RRsys ≥ 100, keine Klappenstenose), **Furosemid 20 mg**.',
+        'Schmerz: **Paracetamol 1 g i.v.** (> 50 kg, NRS ≥ 3), **Morphin i.v.** 2 mg-weise bis 10 mg (NRS ≥ 6).',
+        '**Nicht:** ASS als Fiebersenker, Antibiotika (nicht im SAA), ASS / Heparin bei septischer Hirnembolie.'] },
+    { n: 'k4', typ: 'Kurzabfrage', q: 'Endokarditis: Nenne die Red Flags und die Notarzt-Indikationen.',
+      a: ['**Absolute Lyse-KI** – bei jeder Übergabe nennen (v. a. bei Schlaganfall).',
+        'Nitro bei Klappenstenose / Rechtsherzbeteiligung → Vorlastkollaps.',
+        'NA: **septischer / kardiogener Schock**, akutes Lungenödem, **AV-Block II° Mobitz / III°**, fokal-neurologisches Defizit, V. a. Klappendestruktion.',
+        'Ältere ohne Fieber: Delir / Sturz als einziges Zeichen.'] },
+    { n: 'k5', typ: 'Kurzabfrage', q: 'Endokarditis mit Sepsis-Verdacht beim Erwachsenen: Welche Ziel-SpO₂ gilt nach SAA Sauerstoff (allgemein, mit Hyperkapnierisiko), welche nach BPR Schlaganfall bei septischer Hirnembolie, und welcher Ziel-MAP nach BPR Sepsis?',
+      a: ['Sepsis allgemein **92–96 %** (BPR Sepsis / SAA Sauerstoff).',
+        'Mit Hyperkapnierisiko (COPD) **88–92 %**.',
+        'Bei septischer Hirnembolie mit Schlaganfallzeichen **94–98 %** (BPR Schlaganfall).',
+        'Ziel-MAP **≥ 65 mmHg** (VEL 500–1.000 ml, bei Stauung kleine Boli).'] }
+  ]
+});
+
+
+;// ---- data/krankheitsbilder/myokarditis.js ----
+/* Krankheitsbild: Myokarditis & Perimyokarditis (Block 2 Entzündliche Herzerkrankungen).
+ * Quelle: Sources/Themenbloecke/A2_Kardio_Myokarditis.pdf (Drive-Eingang „Block_XX_Myokarditis_Wissen“, 15.12.2026; Hauptteil + Teil A/B/C).
+ * Karten: Teil A (Fragen 1–6) → b1–b6, Teil B Fallfragen (Fragen 7–16, 29-jähriger Fußballer) → c1–c10, Kurzabfragen k1–k5.
+ * Geprüft gegen SAA/BPR 2025 (BPR ACS S. 116–117, BPR Instabile Bradykardie / Tachykardie S. 137–140, BPR Kardiales Lungenödem S. 143–144,
+ * BPR Sepsis S. 157–158; SAA Kardioversion S. 34, Schrittmacher S. 35, ASS S. 43, Atropin S. 45, Epinephrin S. 49, Furosemid S. 52,
+ * Glyceroltrinitrat S. 55, Heparin S. 56, Metoprolol S. 60, Morphin S. 62, Paracetamol S. 65, Sauerstoff S. 68, Urapidil S. 70, VEL S. 71).
+ * Format: data/krankheitsbilder/_index.js */
+window.ET_KB.push({
+  id: 'myokarditis', gebiet: 'kardio', name: 'Myokarditis & Perimyokarditis', kurz: 'Nach Infekt: Belastungsverbot, Arrhythmien, ST-Hebungen wie STEMI behandeln, kardiogener Schock',
+  src: ['Kompendium Themenbloecke: A2_Kardio_Myokarditis (Hauptteil + Fragen & Antworten)', 'SAA/BPR 2025: BPR ACS S. 116–117, BPR Instabile Bradykardie / Tachykardie S. 137–140, BPR Kardiales Lungenödem S. 143–144, BPR Sepsis S. 157–158, SAA Kardioversion S. 34, Schrittmacher S. 35, ASS S. 43, Atropin S. 45, Epinephrin S. 49, Furosemid S. 52, Glyceroltrinitrat S. 55, Heparin S. 56, Metoprolol S. 60, Morphin S. 62, Paracetamol S. 65, Sauerstoff S. 68, VEL S. 71'],
+  pdf: ['A2_Kardio_Myokarditis.pdf'],
+  faelle: [],
+  zahlen: [['Häufigster Erreger', 'Coxsackie A/B (meist viral nach Atemwegs-/GI-Infekt)'], ['Prognose-Regel', '1/3 Heilung – 1/3 Persistenz – 1/3 Progress & plötzlicher Herztod'], ['12-Kanal-EKG', '< 10 min bei Thoraxschmerz / Arrhythmie'], ['VEL-Testbolus', '125–250 ml im kardiogenen Schock (keine Schocklage!)']],
+  saa: [
+    'Sauerstoff: Das Kompendium nennt „keine Routinegabe bei SpO₂ ≥ 90 %“ und Ziel 94–96 %. SAA Sauerstoff: allgemein Ziel-SpO₂ **92–96 %** (O₂ also schon unter 92 %); **94–96 % gilt nach BPR ACS** bei ACS-Verdacht / ST-Hebung; mit Hyperkapnierisiko 88–92 %.',
+    'Morphin: Das Kompendium nennt „starke Schmerzen / Dyspnoestress (NRS ≥ 6)“ und „Sopor/Koma (GCS < 14)“. SAA Morphin: Indikation nur **Schmerzen NRS ≥ 6**; KI Sopor / Koma, Somnolenz nur Vorsicht.',
+    'Rechtsgrundlage: Das Kompendium nennt die Vorab-Delegation „§ 4 Abs. 2 Nr. 1c/2c NotSanG“. Nr. 1c ist das eigenverantwortliche Durchführen der Erstversorgung (Ausbildungsziel, Bezug zu § 2a); die **Vorab-Delegation durch den ÄLRD (SAA) ist Nr. 2c**.',
+    'Furosemid: Lösung zu Frage 3 nennt Hypotonie als absolute KI. SAA Furosemid: Hypotonie ist **Vorsicht (Nutzen-Risiko-Abwägung)**; absolute KI sind Hypovolämie / Dehydratation, Anurie, Leberkoma, schwere Hypokaliämie / Hyponatriämie, Stillzeit.'
+  ],
+  info: {
+    def: [
+      '**Entzündung des Herzmuskels**, fokal oder diffus; mit Perikard = **Perimyokarditis**, mit Endokard = Endomyokarditis, alle drei Schichten = Pankarditis.',
+      'Meist **viral**, Tage bis Wochen nach Atemwegs- oder Magen-Darm-Infekt: **Coxsackie A/B**, Adeno-, Herpes-, Influenza-, Zytomegalieviren; selten bakteriell (septische Kardiomyopathie), toxisch, autoimmun.',
+      'Virusvermehrung + Immunreaktion → **Myozytennekrose** → Narbengewebe: **Pumpversagen** (bis kardiogener Schock) und **elektrische Instabilität** (AV-Blöcke, Schenkelblöcke, VT / Kammerflimmern).',
+      '**Drittelregel:** 1/3 Besserung, 1/3 bleibende Einschränkung, 1/3 rasche Verschlechterung bis zum **plötzlichen Herztod**.'
+    ],
+    anamnese: [
+      'P: **Infekt vor Tagen bis Wochen** (Atemwege, Magen-Darm), zu früh wieder Sport.',
+      'S: Abgeschlagenheit, Leistungsknick, **Palpitationen**, Dyspnoe, Thoraxschmerz; L/E: unter **Belastung** (hohes Arrhythmie-Risiko).',
+      'OPQRST: subakut nach Infekt; bei Perimyokarditis **atem- und lageabhängig** (besser vornübergebeugt, schlechter im Liegen / beim Husten).',
+      'Vor Medikamenten fragen: Allergien, **PDE-5-Hemmer**, Blutung / OP < 4 Wochen, Betablocker.',
+      '<c>ABCDE mit Fokus B (Stauung) und C (Rhythmus, Perfusion); bei Fieber **qSOFA / NEWS2**; bei Arrhythmie die **4 Instabilitätskriterien**.'
+    ],
+    symptome: [
+      'Müdigkeit, Nachtschweiß, Leistungsschwäche, Thoraxschmerz, **Herzstolpern**, Tachykardie, 3. Herzton, Dyspnoe.',
+      'Fulminant: **akute Herzinsuffizienz** bis Lungenödem und kardiogener Schock, maligne Rhythmusstörungen, Synkope.',
+      'Perimyokarditis: Fieber, Gliederschmerzen, **atemabhängiger Schmerz**, ggf. Perikardreiben.',
+      '12-Kanal-EKG (< 10 min): unspezifische ST-Senkungen / T-Abflachung in fast allen Ableitungen, **AV-Block I°–III°**, Schenkelblock, **VES bis VT / VF**; Perimyokarditis: **diffuse muldenförmige ST-Hebungen ohne reziproke Senkungen**.',
+      'RR an **beiden Armen**, SpO₂, AF, Rekap, BZ, Temperatur, Lunge und Herz auskultieren. Sichere Diagnose erst in der Klinik (Kardio-MRT, Biopsie).'
+    ],
+    dd: [
+      '**ACS / STEMI:** regionale ST-Hebungen mit reziproken Senkungen – präklinisch **nicht sicher ausschließbar** → BPR ACS.',
+      '**Perikarditis / Tamponade:** atem-/lageabhängiger Schmerz, Perikardreiben, Beck-Trias, leise Herztöne, Pulsus paradoxus.',
+      '**LAE:** perakute Dyspnoe, freie Lunge, gestaute Halsvenen, Rechtsherzbelastung im EKG.',
+      '**Aortensyndrom:** reißender, wandernder Schmerz, **RR-Differenz > 20 mmHg** – vor ASS / Heparin ausschließen.',
+      '**Pneumonie / Sepsis:** Fieber, Husten, einseitige RG, qSOFA ≥ 2 – bei Pumpversagen an septische Myokarditis denken.'
+    ],
+    therapie: [
+      'Kein eigener BPR: leitsymptomorientiert (Brustschmerz, ACS, Lungenödem, Brady-/Tachykardie, Schock, Schmerzen).',
+      '**Striktes Geh- und Belastungsverbot**, Defibrillationsbereitschaft (Pads früh kleben), Monitoring, i.v.-Zugang.',
+      'Lagerung: stabil 30–60° (Herzbett); **kardiogener Schock: keine Schocklage**, 15–30° bzw. flach; VEL nur **Testbolus 125–250 ml** mit Auskultation.',
+      'O₂ nach SAA (Ziel 92–96 %, bei ACS-Verdacht **94–96 %**); Lungenödem: CPAP, Nitro 0,4 mg (RRsys ≥ 100), Furosemid 20 mg.',
+      'ST-Hebung / V. a. ACS: **ASS 250 mg i.v. + Heparin 5.000 I.E.** (nach Ausschluss Aortensyndrom), PCI-Klinik.',
+      'Schmerz: Paracetamol 1 g (NRS ≥ 3, ohne ACS), Morphin 2 mg-weise bis 10 mg (NRS ≥ 6). **Metoprolol** bei Hypotonie / Stauung kontraindiziert.',
+      'Instabile Tachykardie: **SYNC-Kardioversion 150 J**; instabile Bradykardie: **Atropin 0,5 mg** (max. 3 mg) → Epinephrin → **Pacing** (Demand 70/min, +15 mA). Amiodaron nur Notarzt.'
+    ],
+    redflags: [
+      '**ST-Hebungs-Falle:** Perimyokarditis ähnelt dem STEMI – bis zum Beweis des Gegenteils wie STEMI behandeln.',
+      '**Belastungsverbot:** nie laufen lassen – Katecholaminanstieg kann Kammerflimmern auslösen.',
+      '**Kardiogener Schock:** keine Schocklage, kein Volumenschwall (max. 125–250 ml Testbolus).',
+      '**Atropin-Falle:** bei AV-Block III° mit breitem Ersatzrhythmus wirkungslos → früh Epinephrin und Pacing.',
+      'NA: Instabilität (RRsys < 90, Schock), Lungenödem, instabile Arrhythmien, Synkope, ST-Hebungen. Junge Sportler mit Synkope / Brustschmerz nach Infekt = hochverdächtig.'
+    ],
+    transport: [
+      'Zügig, **erschütterungsarm, ohne Eigenbewegung** (Load-and-Treat); bei Instabilität mit Notarzt.',
+      'Ziel: Maximal-/Schwerpunktversorgung mit **Kardiologie und Intensivstation**; bei ST-Hebung **24/7-Herzkatheter** (PCI / Chest Pain Unit) mit Voranmeldung und EKG-Telemetrie.',
+      'Übergabe ISBAR: Infekt-Anamnese, EKG-Befund, Rhythmusereignisse, gegebene Medikamente / Kardioversion.'
+    ]
+  },
+  voll: [
+    { h: '1. Krankheitsbild, Erläuterungen & Pathophysiologie', t: [
+      '**Definition:** Die Myokarditis ist eine meist akut verlaufende Entzündung des Herzmuskels (Myokard), die begrenzt (fokal) oder diffus das gesamte Myokard betreffen kann und häufig auch angrenzende Strukturen wie Interstitium und Gefäße erfasst. Sind Myokard und Herzbeutel (Perikard) gleichzeitig entzündet, spricht man von einer Perimyokarditis; bei Beteiligung von Endokard und Myokard von einer Endomyokarditis und bei Entzündung aller drei Herzwandschichten von einer Pankarditis.',
+      '**Ätiologie:** In den meisten Fällen liegt eine virale Infektion zugrunde, häufig Tage bis Wochen nach einem grippalen Infekt der oberen Atemwege oder einem gastrointestinalen Infekt. Häufigste Erreger sind Coxsackie-Viren Typ A (sowie Typ B), Adeno-, Herpes-, Influenza- und Zytomegalieviren. Deutlich seltener sind Bakterien (z. B. im Rahmen einer Sepsis als akute septische Myokarditis bzw. septische Kardiomyopathie durch Endotoxine, TNF-alpha, NO und IL-1-beta), Protozoen, Parasiten oder Pilze sowie nicht-infektiöse Ursachen (Autoimmun-/immunologische Erkrankungen wie rheumatoide Arthritis oder Vaskulitiden, Chemotherapien, Intoxikationen z. B. mit Schwermetallen).',
+      '**Tiefgehende Pathophysiologie & Prognose:** Durch intrazelluläre Virusvermehrung verändert sich die Struktur der Kardiomyozyten, was eine Aktivierung des Immunsystems und eine lokale Entzündungsreaktion auslöst. Dies führt zur Funktionsstörung bis hin zum Untergang der Myozyten (Nekrose). Das nekrotische Herzmuskelgewebe wird phagozytiert und durch kollagenes Bindegewebe (Narbengewebe) ersetzt. Folgen sind eine direkte Verminderung der kontraktilen Pumpfunktion (systolische und diastolische Herzinsuffizienz bis zum kardiogenen Schock) sowie elektrische Instabilität durch Störung der Erregungsbildung und -leitung (AV-Blöcke, Schenkelblöcke, Mikro-Reentry mit ventrikulären Arrhythmien bis zum plötzlichen Herztod). Prognose (Drittelregel): Bei rund einem Drittel bessert sich die linksventrikuläre Funktion wieder, bei einem Drittel bleibt sie eingeschränkt und bei einem Drittel verschlechtert sie sich rasch bis hin zum plötzlichen Herztod.'
+    ] },
+    { h: '2. Anamnese & Schemata', t: [
+      '• **SAMPLER-Anamnese:** S: Abgeschlagenheit, Leistungsknick, Palpitationen, Dyspnoe, Thoraxschmerz. A: Allergien gegen Analgetika, ASS, Heparin. M: Dauermedikation (Betablocker, Antikoagulanzien, Immunsuppressiva, Chemotherapeutika, PDE-5-Hemmer). P: Vorangegangener Atemwegs- oder Magen-Darm-Infekt in den letzten Tagen bis Wochen; bekannte Herzerkrankungen oder Autoimmunerkrankungen. L/E: Aufgetreten unter körperlicher Belastung/Sport (hohes Risiko für Arrhythmien!) oder in Ruhe.',
+      '• **OPQRST-Schema (bei Thoraxschmerz):** O: Eher subakut/schleichend nach Infekt oder akut bei Perimyokarditis-Beteiligung. P: Bei Perimyokarditis oft atem- und lageabhängig (Besserung beim Vornüberbeugen, Verstärkung im Liegen/Husten). Q/R/S/T: Stechend bis drückend retrosternal, ggf. Ausstrahlung in linke Schulter/Hals; Abgrenzung zum Vernichtungsschmerz bei ACS/Aortensyndrom.',
+      '• Verbindliche Schemata & Scores (SAA/BPR 2025): Erstbeurteilung nach <c>ABCDE (Fokus auf B-Problem/Lungenstauung und C-Problem/Rhythmus & Perfusion). Bei Fieber/Infektverdacht obligates Sepsis-Screening mittels qSOFA (RRsyst <= 100 mmHg, AF >= 22/min, GCS < 15; positiv ab >= 2 Pkt.) und NEWS2 (Trigger ab >= 5 Pkt. bzw. 3 Pkt. in einer Einzelkategorie). Bei Arrhythmien Prüfung der 4 Instabilitätskriterien (Schock, Synkope, Myokardischämie, akute Herzinsuffizienz).'
+    ] },
+    { h: '3. Symptome & Diagnostik', t: [
+      '**Klinisches Bild (Leit- und Begleitsymptome):** Leichte Verläufe sind oft asymptomatisch oder unspezifisch (für den Rettungsdienst stehen fulminante Verläufe mit Herzinsuffizienz oder Arrhythmien im Vordergrund). Typisch sind ausgeprägte Müdigkeit, Nachtschweiß und Leistungsschwäche, Thoraxschmerzen, Palpitationen (Herzklopfen/-stolpern), Tachykardie, ein auskultierbarer 3. Herzton, Dyspnoe sowie klinische Zeichen einer akuten Links- oder Globalherzinsuffizienz bis hin zum kardialen Lungenödem und kardiogenen Schock. Bei Beteiligung des Perikards (Perimyokarditis) treten Fieber, Gliederschmerzen, atemabhängige Schmerzen und ggf. ein Perikardreiben auf.',
+      '**Apparative & klinische Diagnostik:** Pflicht ist ein 12-Kanal-EKG (< 10 min) bei Thoraxschmerz, Dyspnoe, Synkope oder Palpitationen. EKG-Befunde bei Myokarditis sind nicht einheitlich: Häufig zeigen sich unspezifische Erregungsrückbildungsstörungen wie ST-Strecken-Senkungen sowie T-Wellen-Abflachungen oder -Negativierungen in nahezu allen Ableitungen (meist gering ausgeprägt < 0,25 mV), zudem AV-Blockierungen (I°–III°), Schenkelblöcke (z. B. inkompletter RSB), polymorphe VES bis hin zu VT/Kammerflimmern. Bei Perimyokarditis können diffuse, muldenförmige ST-Hebungen auftreten. Ergänzend: NIBP an beiden Armen (Ausschluss Aortendissektion), SpO₂, AF, Rekap-Zeit, BZ, Temperatur, Auskultation von Lunge (feuchte Rasselgeräusche?) und Herz. Hinweis: Die sichere Diagnose erfolgt erst klinisch mittels Virusantikörpernachweis, Kardio-MRT und Myokardbiopsie.'
+    ] },
+    { h: '4. Differentialdiagnostik (Mimics & präklinische Abgrenzung)', t: [
+      '(Im PDF: Tabelle Krankheitsbild (Mimic) · Typische Unterscheidungsmerkmale · Präklinische Abgrenzung / Konsequenz.)',
+      '• **Akutes Koronarsyndrom (STEMI / NSTE-ACS):** Retrosternaler Druck-/Vernichtungsschmerz, vegetative Symptomatik; regionale ST-Hebungen mit reziproken Senkungen. · Bei ST-Hebungen ist ein STEMI präklinisch NICHT sicher auszuschließen → Behandlung nach BPR ACS!',
+      '• **Perikarditis / Perikardtamponade:** Stechender, atem- und lageabhängiger Schmerz (Besserung im Sitzen/Vornüberbeugen), Perikardreiben bzw. Beck-Trias. · Präklinisch oft Mischbild (Perimyokarditis); bei Erguss leise Herztöne, Niedervoltage, Pulsus paradoxus.',
+      '• **Lungenarterienembolie (LAE):** Perakute Dyspnoe, pleuritischer Schmerz, Zyanose, gestaute Halsvenen, TVT-Risiko (Wells/sPESI). · Auskultatorisch freie Lunge trotz schwerster Atemnot; EKG mit Rechtsherzbelastung (S1Q3-Typ, T-Neg. V1–V3).',
+      '• **Akutes Aortensyndrom:** Schlagartiger, reißender, wandernder Schmerz zwischen den Schulterblättern; Schock. · RR-/Pulsdifferenz > 20 mmHg zwischen den Armen! Vor ASS/Heparin zwingend ausschließen.',
+      '• **Pneumonie / Sepsis:** Fieber, Husten, eitriger Auswurf, einseitige feuchte RG oder Fokus mit qSOFA ≥ 2 / NEWS2 ≥ 5. · Fokussierte Auskultation; bei Sepsis mit Pumpversagen an septische Myokarditis denken.'
+    ] },
+    { h: '5. Therapie, Medikamente & Re-Evaluation (Vorrang SAA/BPR 2025)', t: [
+      '**Grundprinzip:** In den SAA/BPR 2025 existiert kein eigener BPR Myokarditis. Die präklinische Versorgung erfolgt streng leitsymptomorientiert nach BPR Nichttraumatischer Brustschmerz, BPR Akutes Koronarsyndrom (bei ST-Hebung/ACS-Verdacht), BPR Kardiales Lungenödem, BPR Instabile Bradykardie/Tachykardie, BPR Schock und BPR Schmerzen.',
+      '• **Basismaßnahmen:** Absolute körperliche Schonung (striktes Geh- und Belastungsverbot!) zur Vermeidung maligner Arrhythmien. Lagerung: Oberkörper 30–60° (Herzbett) bei stabilem Kreislauf/Lungenstauung; Flachlagerung (bzw. 15–30° OK) bei kardiogenem Schock (keine Schocklage!).',
+      '**Sauerstoff nach SAA Sauerstoff:** keine Routinegabe bei SpO₂ >= 90 %; bei Dyspnoe/Hypoxie/Herzinsuffizienz Ziel-SpO₂ 94–96 % (bei COPD 88–92 %). Kontinuierliches Monitoring inkl. Defibrillationsbereitschaft.',
+      '• **Invasive & apparative Maßnahmen:** Peripherer i.v.-Zugang nach SAA; bei Lungenödem frühzeitig CPAP/NIV (Start: FiO2 1,0, PEEP 5 mbar, Steigerung auf 5–10 mbar; Abbruch bei RR < 90 mmHg oder Bewusstseinstrübung). Bei instabiler Tachykardie mit Bewusstlosigkeit: synchronisierte Kardioversion (150 J biphasisch, SYNC-Marker prüfen!). Bei instabiler Bradykardie ohne Atropin-Effekt: externes Pacing (Demand, 70/min, Capture + 15 mA Sicherheitsüberschuss).',
+      '(Im PDF: Tabelle Wirkstoff (SAA 2025) · Indikation · Absolute KI (NotSan) · Dosierung & Applikation · Wichtigste UAW.)',
+      '• **Acetylsalicylsäure (ASS):** Nur bei V. a. ACS / ST-Hebung (STEMI nicht ausschl.) · KI: Überempfindlichkeit, aktive Blutung, Trauma, V. a. Aortensyndrom, 3. Trimenon, < 18 J. · 250 mg langsam i.v. (oder 200 mg p.o.); keine Repetition · UAW: Blutung, Bronchospasmus, GI-Beschwerden.',
+      '• **Heparin (UFH):** Nur bei V. a. ACS / ST-Hebung · KI: HIT, aktive Blutung, OP/Trauma < 4 Wo., ICB/Apoplex, Aortensyndrom, schwerste Hypertonie · 5.000 I.E. i.v. Bolus (keine Repetition) · UAW: Blutungsgefahr, Allergie, HIT.',
+      '• **Paracetamol:** Leichte/mäßige Schmerzen (NRS ≥ 3) ohne ACS · KI: Überempfindlichkeit, schwere Leberinsuffizienz, G6PD-Mangel · > 50 kg: 1.000 mg i.v. (Kurzinfusion 15 min); 15–50 kg: 15 mg/kg · UAW: Lebertoxizität, Allergie, Hypotonie.',
+      '• **Morphin:** Starke Schmerzen / Dyspnoestress (NRS ≥ 6) [SAA: Indikation nur Schmerzen NRS ≥ 6] · KI: Sopor/Koma (GCS < 14), Atemdepression, < 21 kgKG · 2 mg langsam i.v. alle 3–4 min (max. 10 mg) · UAW: Atemdepression, Hypotonie, Übelkeit.',
+      '• **Glyceroltrinitrat:** Kardiales Lungenödem / AP bei RR ≥ 100 mmHg · KI: RRsyst < 100 mmHg, Schock, RV-Infarkt, PDE-5-Hemmer, Klappenstenose, HOCM, < 12 J. · 0,4 mg (1 Hub) s.l. nach i.v.-Zugang; Wdh. nach 5 min · UAW: Blutdruckabfall, Kollaps, Reflextachykardie.',
+      '• **Furosemid:** Kardiales Lungenödem (Überwässerung) · KI: Hypovolämie, Anurie, Leberkoma, schwere Hypokaliämie/-natriämie, Stillzeit, < 12 J. · 20 mg langsam i.v.; 1x Wdh. nach 15 min möglich · UAW: Hypotonie, Hypokaliämie, Ototoxizität.',
+      '• **Atropin / Epinephrin:** Instabile Bradykardie (HF < 60/min + Instabilität) · KI Atropin: Engwinkelglaukom, < 18 J. (unwirksam bei AV-Block III° breit!) · Atropin 0,5 mg i.v. (max. 3 mg); sonst Epinephrin 5 µg/min i.v. · UAW: Tachyarrhythmie, Myokardischämie.',
+      '• **Vollelektrolytlösung (VEL):** Vorsichtig im kardiogenen Schock / Sepsis · KI: Lungenödem, Hypervolämie, Anurie · Kardiogener Schock: max. 125–250 ml Testbolus! Sepsis: 500–1.000 ml · UAW: Lungenödem, Hyperhydratation.',
+      '**Nachrangiger Lehrbuchhinweis:** Ältere Lehrbücher nennen teils 150–500 mg ASS, 40 mg Furosemid oder Morphin ab NRS > 4. Für das Staatsexamen gelten verbindlich die SAA/BPR-2025-Werte (250 mg ASS, 20 mg Furosemid, Morphin ab NRS >= 6). Außerklinische Antiarrhythmika bei tachykarden Störungen (z. B. Amiodaron 300 mg in G5%) bleiben außerhalb der Reanimation dem Notarzt vorbehalten.',
+      '**Re-Evaluation & Verlaufsbeobachtung:** Engmaschige Kontrolle von NIBP, HF, Herzrhythmus, SpO₂ und Atemfrequenz alle 5 Minuten. Nach Morphin zwingende Kontrolle von AF und Kapnometrie (Atemdepression). Bei Beschwerdeänderung sofortiges Verlaufs-12-Kanal-EKG. Unter VEL-Testbolus im kardiogenen Schock Auskultation auf zunehmende Lungenstauung.'
+    ] },
+    { h: '6. Behandlungsablauf als Flussdiagramm (SAA/BPR 2025)', t: [
+      '(Im PDF: Flussdiagramm; Blau = Prozess/Start, Orange = Entscheidung, Grün = SAA-Therapie, Rot = Lebensgefahr/KI/NA.) Die Schritte:',
+      '• **V. a. Myokarditis / Perimyokarditis:** Symptomatik nach Infekt, Thoraxschmerz, Dyspnoe, HRST → <c>ABCDE & BPR Basismaßnahmen: strikte körperliche Schonung (Gehverbot!), Monitoring, Temp., 12-Kanal-EKG (< 10 min), SAMPLER (Infekt vor Tagen/Wochen?).',
+      '• **Vitalbedrohliche Instabilität? (HKS, Schock, Synkope, Lungenödem, instabile HRST?)** JA → SOFORT NOTARZTRUF! Anschluss-BPR je Leitsymptom: BPR ALS / BPR Schock, BPR Instabile Brady-/Tachykardie, BPR Kardiales Lungenödem. CAVE kardiogener Schock: KEINE Schocklage! OK 15–30° (RR < 80: flach), max. 125–250 ml VEL-Testbolus, Reanimationsbereitschaft!',
+      '• NEIN / stabil → **ST-Hebungen im 12-Kanal-EKG oder V. a. ACS / OMI? (Präklinisch STEMI nicht ausschl.)** JA → BPR Akutes Koronarsyndrom: Telemetrie + PCI-Voranmeldung, SAA ASS 250 mg i.v., SAA Heparin 5.000 I.E. i.v. (nach Ausschluss Aortensyndrom).',
+      '• **Fieber: Infekt/Fieber + qSOFA ≥ 2 oder NEWS2 ≥ 5?** → BPR Sepsis einleiten! Ziel-SpO₂ 92–96 %, VEL auf MAP ≥ 65 mmHg (Cave Stauung).',
+      '• NEIN → **Symptomatische Therapie (SAA/BPR 2025):** Lagerung OK 30–60° (Herzbett) | O₂ nur bei SpO₂ < 90 % / Dyspnoe (Ziel 94–96 %) [SAA: Ziel allgemein 92–96 %, 94–96 % bei ACS] | peripherer i.v.-Zugang | Schmerz (NRS ≥ 3): Paracetamol 1.000 mg i.v. | starke Schmerzen (NRS ≥ 6): Morphin 2 mg titriert i.v. (max. 10 mg) | bei Lungenstauung (RR ≥ 100): CPAP (PEEP 5–10), GTN 0,4 mg s.l., Furosemid 20 mg i.v.',
+      '• **Verlaufsverschlechterung, Brady-/Tachykardie oder respiratorische Erschöpfung?** JA → SAA Elektrotherapie / NA: Bradykardie: Atropin 0,5 mg / Epinephrin / Pacing (Demand 70); Tachykardie + Koma: SYNC-Kardioversion 150 J; Atemweg: NIV / BPR A-Problem.',
+      '• NEIN → **Re-Evaluation (alle 5 min) & zügiger Transport:** Kontrolle NIBP, HF, 12-Kanal-EKG, SpO₂, AF, Kapnometrie, NRS; Zielklinik Kardiologie mit Intensivstation (bei ST-Hebung: PCI/HKL); strukturierte Voranmeldung & Übergabe nach ISBAR.'
+    ] },
+    { h: '7. Besondere Patientengruppen, NA-Nachforderung & Red Flags', t: [
+      '• **Kinder & Jugendliche:** Kardiale Notfälle sind selten, aber oft akut lebensbedrohlich. Eine Bradykardie (< 60/min) ist bei Kindern meist hypoxisch bedingt (CPR-Pflicht bei Hypoxie/Ischämie!). Junge Sportler mit Synkope oder Thoraxschmerz nach Infekt sind hochgradig verdächtig auf eine Myokarditis (Gefahr des plötzlichen Herztods). Altersgrenzen der SAA-Medikamente (z. B. ASS/Atropin < 18 J., GTN/Furosemid < 12 J., Morphin < 21 kgKG) strikt beachten.',
+      '• **Schwangere:** Ab der 20. SSW in Rückenlage Gefahr des Vena-cava-Kompressionssyndroms -> zwingende Linksseitenlage (15–30°)! Strenge Nutzen-Risiko-Abwägung bei Medikamenten; gute Oxygenierung der Mutter schützt das ungeborene Kind.',
+      '• **Geriatrie & Multimorbide:** Häufig atypische Präsentation ohne klassischen Thoraxschmerz (stattdessen Verwirrtheit, Delir, Sturz, Schwäche). Eine Dauermedikation mit Betablockern maskiert die kompensatorische Tachykardie im Schock, sodass die Hypotonie schlagartig eintritt. Bestehende Herzinsuffizienz oder COPD überdecken oft die Symptome.',
+      '• Notarztindikation & § 2a NotSanG: Zwingende NA-Nachforderung bei hämodynamischer Instabilität (RRsyst < 90 mmHg, Schock), Lungenödem, instabilen Arrhythmien, Synkope oder ST-Hebungen im EKG. Eigenverantwortliche Maßnahmen bis zum Eintreffen nach § 2a NotSanG / SAA 2025: 12-Kanal-EKG inkl. Telemetrie, O₂ nach Zielkorridor, i.v.-Zugang, Schmerztherapie (Paracetamol/Morphin), Notfallkardioversion bei Bewusstlosigkeit, Atropin/Epinephrin/Pacing bei instabiler Bradykardie sowie ASS/Heparin bei V. a. ACS.',
+      '**RED FLAGS & TYPISCHE STAATSEXAMENS-FALLSTRICKE**',
+      '1. ST-Hebungs-Falle: Eine Perimyokarditis kann ST-Hebungen im EKG verursachen, die einem STEMI ähneln. Präklinisch ist ein Infarkt nicht sicher auszuschließen -> Therapie bis zum Beweis des Gegenteils wie STEMI!',
+      '2. Belastungsverbot: Patienten mit V. a. Myokarditis niemals laufen lassen (akute Kammerflimmer-Gefahr unter Katecholaminanstieg)!',
+      '3. Schocklage & Volumen: Bei kardiogenem Schock ist die Schocklage kontraindiziert; maximal 125–250 ml VEL als Testbolus unter Auskultationskontrolle!',
+      '4. Atropin-Falle: Bei einem myokarditisbedingten AV-Block III° mit breitem Ersatzrhythmus wirkt Atropin meist nicht -> frühzeitig Epinephrin und externes Pacing einleiten.'
+    ] },
+    { h: '8. Transportziel, Taktik & Übergabe (ISBAR)', t: [
+      '**Einsatztaktik & Zielklinik:** Bei hämodynamischer Instabilität, Lungenödem oder malignen Arrhythmien gilt ein zügiger, erschütterungsarmer Transport (Load-and-Treat) ohne Eigenbewegung des Patienten. Zielklinik ist ein Krankenhaus der Maximal- oder Schwerpunktversorgung mit kardiologischer Fachabteilung, Intensivstation und bei ST-Hebungen direkter 24/7-Herzkatheter-Bereitschaft (PCI / Chest Pain Unit).',
+      '**MUSTER-ÜBERGABE NACH ISBAR**',
+      '**I (Identify):** NotSan Müller, RTW 2/83-1, Übergabe von Herrn S., 29 Jahre.',
+      '**S (Situation):** V. a. akute Perimyokarditis mit beginnender Linksherzdekompensation und gehäuften polymorphen VES; Notarzt begleitet.',
+      '**B (Background):** Vor 10 Tagen fieberhafter Atemwegsinfekt; heute beim Joggen Schwindel, Dyspnoe und stechender Thoraxschmerz (NRS 6). Keine Vorerkrankungen.',
+      '**A (Assessment):** Initial RR 95/60 mmHg, HF 118/min, SpO₂ 89 % (Raumluft), basal feuchte RG; 12-Kanal-EKG mit diffusen ST-Hebungen ohne reziproke Senkungen. Nach Herzbettlagerung, 4 l O₂ (SpO₂ 95 %) und 4 mg Morphin i.v. aktuell NRS 2, RR 105/65 mmHg.',
+      '**R (Recommendation):** Wir empfehlen sofortige Übernahme in den Überwachungs-/Schockbereich zur Echokardiographie, Troponin-/Entzündungsdiagnostik und ggf. Koronarangiographie.'
+    ] },
+    { h: '9. Verwendete Quellen', t: [
+      '• SAA/BPR 2025 (6-Länder-AG der ÄLRD, Stand 30.04.2025): BPR Basismaßnahmen & <c>ABCDE (S. 73–76), BPR Nichttraumatischer Brustschmerz (S. 102–103), BPR Schmerzen (S. 104–105), BPR Schock (S. 106–107), BPR Akutes Koronarsyndrom (S. 116–117), BPR Instabile Bradykardie (S. 137–138), BPR Instabile Tachykardie (S. 139–140), BPR Kardiales Lungenödem (S. 143–144), BPR Sepsis (S. 157–158); SAA Kardioversion (S. 34), Externe Schrittmacheranlage (S. 35), ASS (S. 43), Atropin (S. 45), Epinephrin (S. 49), Furosemid (S. 52), Glyceroltrinitrat (S. 55), Heparin (S. 56), Morphin (S. 62), Paracetamol (S. 65), Sauerstoff (S. 68), VEL (S. 71).',
+      '• Schemata_Scores_Gesamtuebersicht_SAA-BPR-2025_NLM.pdf: qSOFA-Score, NEWS2-Score und Kollisionsregeln.',
+      '• Notfallsanitäter – Retten Kap. 6 (Thieme): Kap. 24.13 Myokarditis und Perikarditis (S. 653–655), Kap. 24.6 Herzinsuffizienz (S. 607–612), Kap. 27.4.2 Kardiogener Schock (S. 720), Kap. 36 Geriatrische Notfälle.',
+      '• Notfallsanitäter Heute Kap. G & F (Elsevier): Kap. 27.2.2 Entzündliche Herzerkrankungen – Myokarditis (S. 647–648), Kap. 32.4 Kardiogener Schock (S. 824), Kap. 41 Sepsis/Septische Kardiomyopathie (S. 1007).',
+      '• Prüfungswissen Notfallsanitäter (Elsevier) & Buch der Weisen (SAA/BPR 2025): Kardiogener Schock, Rhythmusstörungen und Prüfungs-Fallstricke.'
+    ] }
+  ],
+  faelle_kurz: {
+    c1: 'Mann, 29 J., 78 kg, Fußballer: vor 45 min beim Auslaufen retrosternaler Druck-/Stechschmerz (NRS 7), **schlechter beim Einatmen und Liegen, besser vornübergebeugt**, Luftnot, Herzstolpern. **Vor 16 Tagen fieberhafter Infekt**, seit 3 Tagen wieder volles Training. AF 24, SpO₂ 89 %, feinblasige RG basal; HF 122 mit gehäuften VES, RR 92/58 re / 90/56 li, Rekap 3 s; GCS 15, 37,9 °C. EKG: **diffuse muldenförmige ST-Hebungen ohne reziproke Senkungen**. **Nach 8 min im RTW:** bewusstlos, VT 185/min, Karotispuls schwach tastbar.'
+  },
+  karten: [
+    { n: 'b1', typ: 'Theorie', q: 'Erkläre Ätiologie und zweistufigen Pathomechanismus der viralen Myokarditis bis zu Pumpversagen und Rhythmusinstabilität. Wie lautet die Drittelregel, und welche Verhaltensmaßnahme ist die wichtigste?',
+      a: ['Meist **viral** (Coxsackie A/B, Adeno-, Herpes-, Influenza-, CMV), Tage bis Wochen nach Infekt.',
+        '(1) Virusvermehrung verändert die Kardiomyozyten; (2) Immunreaktion → **Nekrose** → kollagene **Narbe**.',
+        'Folgen: **Pumpinsuffizienz** bis kardiogener Schock + **Reentry-Arrhythmien**, AV-Blöcke, Kammerflimmern.',
+        'Drittelregel: 1/3 besser, 1/3 gleich, 1/3 rasch schlechter bis plötzlicher Herztod.',
+        'Wichtigste Maßnahme: **striktes Belastungs- / Gehverbot**.'],
+      lang: [
+        '**Ätiologie:** Überwiegend viral ausgelöst (v. a. Coxsackie-Viren Typ A und B, Adeno-, Herpes-, Influenza- und Zytomegalieviren), häufig Tage bis Wochen nach einem Atemwegs- oder Gastrointestinalinfekt. Seltener bakteriell, toxisch oder immunologisch.',
+        '**Zweistufiger Pathomechanismus:** (1) Durch intrazelluläre Virusvermehrung verändert sich die Struktur der Kardiomyozyten. (2) Das aktivierte Immunsystem löst eine Entzündungsreaktion mit Myozytennekrose aus; nekrotisches Gewebe wird phagozytiert und durch kollagenes Narbengewebe ersetzt. Dies führt einerseits zum Verlust kontraktiler Masse (systolische/diastolische Pumpinsuffizienz bis kardiogener Schock), andererseits zu elektrischer Instabilität mit Reentry-Tachykardien, AV-Blockierungen und Kammerflimmern.',
+        '**Drittelregel (Prognose LV-Funktion):** Bei ca. 1/3 der Patienten bessert sich die LV-Funktion, bei 1/3 bleibt sie unverändert (chronische Herzinsuffizienz) und bei 1/3 verschlechtert sie sich rasch bis hin zum plötzlichen Herztod.',
+        '**Wichtigste Basismaßnahme:** Striktes körperliches Belastungsverbot / Gehverbot (Katecholaminanstieg kann unmittelbar Kammerflimmern triggern).',
+        '**Prüfer-Fallstrick:** Oft wird nur die Entzündung genannt, aber die Narbenbildung durch Kollagenersatz als Ursache späterer Reentry-Arrhythmien vergessen.'
+      ] },
+    { n: 'b2', typ: 'Theorie', q: 'Welche EKG-Veränderungen zeigen Myokarditis und Perimyokarditis, wie unterscheiden sie sich vom STEMI – und warum behandelst du ST-Hebungen trotzdem nach BPR ACS?',
+      a: ['Myokarditis: unspezifische **ST-Senkungen / T-Abflachung** in fast allen Ableitungen, AV-Blöcke, Schenkelblöcke, VES.',
+        'Perimyokarditis: **diffuse, muldenförmige ST-Hebungen** ohne Koronarzuordnung und **ohne reziproke Senkungen**.',
+        'STEMI präklinisch weder per EKG noch ohne Troponin sicher ausschließbar → **jeder Thoraxschmerz mit ST-Hebung = STEMI**, bis das Gegenteil bewiesen ist.'],
+      lang: [
+        '**Isolierte Myokarditis:** Uneinheitliche, unspezifische Erregungsrückbildungsstörungen – v. a. geringe ST-Streckensenkungen sowie T-Wellen-Abflachungen oder -Negativierungen (< 0,25 mV in nahezu allen Ableitungen), zudem AV-Blöcke (I°–III°), Schenkelblöcke oder VES.',
+        '**Perimyokarditis:** Durch Mitbeteiligung des äußeren Myokards treten häufig ST-Strecken-Hebungen aus aufsteigender S-Zacke (oft muldenförmig/konkav) über nahezu alle Ableitungen hinweg auf – ohne Koronararterien-Zuordnung und ohne reziproke ST-Senkungen.',
+        '**Präklinische Konsequenz (BPR ACS):** Ein STEMI kann präklinisch weder sicher durch das EKG noch ohne Labordiagnostik (Troponin, CK-MB) ausgeschlossen werden. Daher gilt verbindlich: Jeder Thoraxschmerz mit ST-Hebung wird bis zum Beweis des Gegenteils wie ein STEMI nach BPR ACS behandelt (12-Kanal-EKG < 10 min, Telemetrie, Notarztruf, PCI-Klinik).',
+        '**Prüfer-Fallstrick:** Vermeiden Sie die Aussage, man könne einen STEMI anhand „muldenförmiger Hebungen“ präklinisch sicher ausschließen – das ist lebensgefährlich!'
+      ] },
+    { n: 'b3', typ: 'Theorie', q: 'Nenne die SAA-Dosierungen von ASS, Heparin, Furosemid und Paracetamol mit je zwei absoluten Kontraindikationen.',
+      a: ['**ASS:** 250 mg i.v. (oder 200 mg p.o.), keine Repetition – KI aktive Blutung, V. a. Aortensyndrom (auch 3. Trimenon, < 18 J.).',
+        '**Heparin:** 5.000 I.E. i.v., keine Repetition – KI HIT, OP / Trauma < 4 Wochen (auch ICB, Aortensyndrom).',
+        '**Furosemid:** 20 mg langsam i.v., 1× Wdh. nach 15 min – KI Hypovolämie, Anurie (auch < 12 J.).',
+        '**Paracetamol:** > 50 kg 1.000 mg als Kurzinfusion (NRS ≥ 3) – KI schwere Leberinsuffizienz, G6PD-Mangel.',
+        'Alte Lehrbuchwerte (ASS 500 mg, Furosemid 40 mg, Morphin ab NRS 4) gelten nicht.'],
+      lang: [
+        '• Acetylsalicylsäure (ASS, SAA S. 43): 250 mg langsam i.v. (oder 200 mg p.o.), keine Repetition. Abs. KI: aktive innere Blutung, Trauma mit Blutungsgefahr, V. a. Aortensyndrom, Überempfindlichkeit, 3. Trimenon, < 18 Jahre. (Kollision: Alt-Lehrbuch 300–500 mg).',
+        '• Heparin (SAA S. 56): 5.000 I.E. i.v. als Einmalbolus, keine Repetition. Abs. KI: aktive schwere Blutung, bekannte HIT, OP/Trauma/ZNS- oder Augen-OP < 4 Wochen, V. a. Aortensyndrom, akute ICB/SAB/Apoplex, schwere Leber-/Niereninsuffizienz, schwere Hypertonie (Cave: Vor-Antikoagulation ist beim ACS keine KI!).',
+        '• Furosemid (SAA S. 52): 20 mg langsam i.v. bei kardialem Lungenödem (1x Wdh. nach 15 min möglich). Abs. KI: Hypovolämie/Dehydratation, Anurie, Hypotonie (RRsyst < 90–100 mmHg), Leberkoma, schwere Hypokaliämie/Hyponatriämie, < 12 Jahre. (Kollision: Alt-Lehrbuch 40 mg).',
+        '• Paracetamol (SAA S. 65): Ab NRS ≥ 3 (ohne ACS) bei > 50 kgKG 1.000 mg i.v. als Kurzinfusion über 15 min. Abs. KI: Überempfindlichkeit, schwere Leberinsuffizienz, G6PD-Mangel.',
+        '**Prüfer-Fallstrick:** Alte Lehrbuchdosierungen (ASS 500 mg, Furosemid 40 mg, Morphin schon ab NRS 4) führen im Examen zu Punktabzug – strikt SAA 2025 nennen!'
+      ] },
+    { n: 'b4', typ: 'Theorie', q: 'Wie lagerst du bei fulminanter Myokarditis im kardiogenen Schock, wie viel Volumen gibst du – und was ist beim hypovolämischen / septischen Schock anders?',
+      a: ['15–30° Oberkörper hoch (bei RR-Abfall flach) – **keine Schocklage** (Rückstrom überlastet das Linksherz).',
+        'Volumen restriktiv: nur ohne Stauungszeichen **Testbolus max. 125–250 ml VEL** mit Auskultation; bei Lungenödem keine VEL.',
+        'Hypovolämisch / septisch: flache Halsvenen, freie Lunge → **500–1.000 ml VEL** (Sepsis Ziel-MAP ≥ 65 mmHg).'],
+      lang: [
+        '**Lagerung:** Bei erhaltenem Bewusstsein und stabilem/grenzwertigem Druck 15–30° Oberkörperhochlagerung (bei RR-Abfall Flachlagerung). Eine klassische Schocklage (Beine hoch) ist kontraindiziert, da der erhöhte venöse Rückstrom das insuffiziente Linksherz akut überlastet und das Lungenödem aggraviert.',
+        '**Volumenmanagement (SAA VEL / BPR Schock):** Strikte Flüssigkeitsrestriktion! Nur bei fehlenden Stauungszeichen bzw. Rechtsherzbeteiligung vorsichtiger Testbolus von maximal 125–250 ml VEL i.v. unter engmaschiger Auskultation; bei Lungenödem ist VEL kontraindiziert.',
+        '**Abgrenzung:** Beim hypovolämischen und septischen Schock besteht ein absoluter/relativer Volumenmangel mit eingefallenen/flachen Halsvenen und freier Lunge → rasche Volumengabe von 500–1.000 ml VEL i.v. (bei Sepsis Ziel-MAP ≥ 65 mmHg).',
+        '**Prüfer-Fallstrick:** Reflexartige 500–1.000 ml VEL im kardiogenen Schock dekompensieren das Lungenödem tödlich.'
+      ] },
+    { n: 'b5', typ: 'Theorie', q: 'Welche Fallstricke hat die (Peri-)Myokarditis bei Säuglingen / Kleinkindern, Schwangeren und geriatrischen Patienten unter Betablocker?',
+      a: ['**Kleinkinder:** kaum Brustschmerz – Trinkschwäche, Blässe, Lethargie, Tachypnoe, Tachykardie; Bradykardie < 60 bei Hypoxie → CPR. ASS < 18 J. und Morphin < 21 kg nicht.',
+        '**Schwangere:** peripartale Kardiomyopathie als DD; ab 20. SSW Linksseitenlage; **Urapidil** in der Schwangerschaft und **ASS im 3. Trimenon** kontraindiziert.',
+        '**Geriatrie:** atypisch (Dyspnoe, Delir, Sturz); **Betablocker maskieren die Tachykardie**; Niereninsuffizienz → Hyperkaliämie.'],
+      lang: [
+        '• **(a) Säuglinge/Kleinkinder:** Thoraxschmerz wird selten geäußert; Leitsymptome sind unspezifische Trinkschwäche, Blässe, Lethargie, Tachypnoe und ausgeprägte Tachykardie. Dekompensation droht rasant (bei Hypoxie/Ischämie-Bradykardie < 60/min im PLS sofort CPR!). ASS ist < 18 J. und Morphin < 21 kgKG kontraindiziert.',
+        '• **(b) Schwangere:** Peripartale Myokarditis/Kardiomyopathie als wichtige DD zu Präeklampsie/LAE. Vena-cava-Kompressionssyndrom ab ca. 20. SSW vermeiden (Linksseitenlagerung 15–30°). Urapidil ist in der Schwangerschaft absolut kontraindiziert (SAA 2025); ASS ist im 3. Trimenon absolut kontraindiziert.',
+        '• **(c) Geriatrie/Multimorbidität:** Atypische/stille Verläufe (Dyspnoe, Delir, Sturz statt Brustschmerz). Betablocker maskieren eine kompensatorische Tachykardie; vorbestehende Niereninsuffizienz erhöht das Risiko für Hyperkaliämie (AV-Blöcke/Asystolie).',
+        '**Prüfer-Fallstrick:** Bei Schwangeren unbedingt die absoluten SAA-2025-Kontraindikationen von Urapidil (gesamte Schwangerschaft) und ASS (3. Trimenon) benennen.'
+      ] },
+    { n: 'b6', typ: 'Theorie', q: 'Wann forderst du bei V. a. Myokarditis zwingend den Notarzt nach, und worin unterscheiden sich § 2a NotSanG und die Vorab-Delegation nach § 4 Abs. 2 Nr. 2c NotSanG (SAA)?',
+      a: ['NA: **V. a. ACS / ST-Hebung**, RRsys < 90–100 / kardiogener Schock, Lungenödem, instabile Brady-/Tachykardie, Synkope, therapierefraktärer Schmerz.',
+        '**§ 2a:** eigenverantwortlich ohne ärztlichen Auftrag – 4 Voraussetzungen (erlernt, beherrscht, erforderlich, kein NA); NotSan trägt Indikations- **und** Durchführungsverantwortung.',
+        '**§ 4 Abs. 2 Nr. 2c (SAA):** Delegation durch den ÄLRD – ÄLRD trägt Anordnungs-, NotSan die Durchführungsverantwortung (Indikation vor Ort, KI-Prüfung, 6-R-Regel).'],
+      lang: [
+        '**Notarztindikation:** Zwingend bei jedem V. a. ACS/STEMI (ST-Hebung im EKG), hämodynamischer Instabilität (RRsyst < 90–100 mmHg, kardiogener Schock), schwerer Dyspnoe/Lungenödem, instabilen Brady-/Tachykardien, Synkope oder therapierefraktärem Schmerz. § 2a NotSanG (Eigenverantwortliche Heilkunde): Originäre Bundeskompetenz ohne ärztlichen Auftrag. 4 kumulative Voraussetzungen: (1) in Ausbildung erlernt, (2) sicher beherrscht, (3) erforderlich zur Abwendung von Lebensgefahr oder wesentlichen Folgeschäden, (4) kein Notarzt verfügbar. Der NotSan trägt Indikations- und Durchführungsverantwortung. § 4 Abs. 2 Nr. 1c/2c NotSanG (Vorab-Delegation / SAA): Ärztlich verantwortete Delegation durch den ÄLRD. Der ÄLRD trägt die Anordnungsverantwortung (Algorithmus, Auswahl, Schulung), der NotSan die Durchführungsverantwortung (Indikation vor Ort, KI-Prüfung, 6-R-Regel).',
+        '**Prüfer-Fallstrick:** Verwechseln Sie Anordnungs- und Durchführungsverantwortung nicht: Bei § 2a trägt der NotSan beide Verantwortungen selbst.'
+      ] },
+    { n: 'c1', typ: 'Fallfrage', fall: 'c1', q: 'Wie lautet dein Ersteindruck beim Fußballer, welche B- und C-Probleme führen, und was sagst du ihm sofort zur Mobilität?',
+      a: ['Ersteindruck: **akut kritisch** (blass, kaltschweißig, Brustschmerz, Dyspnoe).',
+        '**B:** AF 24, SpO₂ 89 %, feinblasige RG basal (beginnende Stauung).',
+        '**C:** HF 122 mit multiplen VES, RR 92/58, Rekap 3 s, kühle Peripherie.',
+        '**Striktes Geh- und Bewegungsverbot** – Belastung kann Kammerflimmern auslösen.'],
+      lang: [
+        '**Ersteindruck:** Akut kritischer Patient (Blässe, Kaltschweißigkeit, Brustschmerz, Dyspnoe).',
+        '**Führende Probleme:** B-Problem (Tachypnoe AF 24/min, Hypoxie SpO₂ 89 %, feinblasige Rasselgeräusche basal als Hinweis auf beginnende Lungenstauung) und C-Problem (Tachykardie 122/min mit multiplen VES, grenzwertige Hypotonie RR 92/58 mmHg, verlängerte Rekap-Zeit 3 s, kühle Peripherie).',
+        '**Sofortmaßnahme Mobilität:** Striktes Bewegungs- und Gehverbot (nicht selbst aufstehen oder zum RTW laufen lassen!). Jede körperliche Belastung steigert den myokardialen Sauerstoffverbrauch und kann durch endogene Katecholamine sofort Kammerflimmern auslösen.',
+        '**Prüfer-Fallstrick:** Keine voreilige Entlastung als „junger Sportler“ – die Kombination aus SpO₂ 89 %, Rekap 3 s und VES ist hochkritisch.'
+      ] },
+    { n: 'c2', typ: 'Fallfrage', fall: 'c1', q: 'Welche Angaben weisen beim Fußballer auf eine entzündliche Herzerkrankung, und was musst du vor Antikoagulation / Analgesie aktiv erfragen?',
+      a: ['Junges Alter, **Infekt vor 16 Tagen** mit zu frühem Training, **atem-/lageabhängiger Schmerz** (besser vornübergebeugt), Palpitationen.',
+        'Vor Medikamenten: Allergien (ASS / Morphin), **PDE-5-Hemmer** (48 h), Blutungsneigung / Ulkus / OP < 4 Wochen, NRS (≥ 6 für Morphin).'],
+      lang: [
+        '**Richtungsweisende Hinweise:** Junges Alter (29 J.), vor 16 Tagen fieberhafter Atemwegsinfekt mit zu frühem Trainingsbeginn ohne Ausheilung, atem- und lageabhängiger Schmerz (Verstärkung bei Inspiration/Flachliegen, Besserung beim Vornüberbeugen) sowie Palpitationen.',
+        '**Zwingende Nachfragen vor Medikation:** Allergien (ASS/Morphin), PDE-5-Hemmer in den letzten 48 h (hier verneint), Blutungsneigung/GI-Ulzera/frische OPs (< 4 Wochen) vor ASS/Heparin sowie genaue Schmerzskala (NRS ≥ 6 für Morphin).',
+        '**Prüfer-Fallstrick:** Auch wenn die Vormedikation verneint wird, muss vor jeder möglichen Nitrat- oder Antikoagulationsgabe aktiv danach gefragt werden.'
+      ] },
+    { n: 'c3', typ: 'Fallfrage', fall: 'c1', q: 'Berechne den qSOFA des Fußballers, beurteile sein EKG, und warum misst du den Blutdruck an beiden Armen?',
+      a: ['qSOFA: RRsys 92 (1) + AF 24 (1) + GCS 15 (0) = **2 Punkte** – Schwelle erreicht, aber das kardiale Bild führt.',
+        'EKG: Sinustachykardie, multiple VES, **diffuse muldenförmige ST-Hebungen ohne reziproke Senkungen** – typisch Perimyokarditis, aber STEMI nicht ausschließbar.',
+        'RR beidseits (BPR Brustschmerz): **Differenz > 20 mmHg** = Hinweis Aortensyndrom; hier nur 2 mmHg.'],
+      lang: [
+        'qSOFA-Score: RRsyst 92 mmHg (≤ 100 → 1 Pkt.) + AF 24/min (≥ 22 → 1 Pkt.) + GCS 15 (nicht < 15 → 0 Pkt.) = 2 Punkte (Schwellenwert ≥ 2 erfüllt!). Dies weist auf eine kritische Organdysfunktion hin; Sepsis/Endokarditis bleiben DD, jedoch führt hier das akute kardiale Pump-/Rhythmusbild.',
+        '**12-Kanal-EKG:** Sinustachykardie mit multiplen VES und diffusen, muldenförmigen ST-Hebungen (I, II, aVL, V2–V6) ohne reziproke Senkungen – typisch für eine Perimyokarditis, aber präklinisch nicht sicher von einem ausgedehnten STEMI abgrenzbar. Beidseitige NIBP-Messung (92/58 vs. 90/56 mmHg): Nach BPR Nichttraumatischer Brustschmerz obligat zum Ausschluss einer Blutdruckdifferenz > 20 mmHg als Hinweis auf ein akutes Aortensyndrom (hier unauffällig, Differenz nur 2 mmHg).',
+        '**Prüfer-Fallstrick:** qSOFA zählt RR ≤ 100 mmHg und AF ≥ 22/min jeweils als 1 Punkt – bereits 2 Punkte ohne Vigilanzminderung triggern das Sepsis-Warnsignal!'
+      ] },
+    { n: 'c4', typ: 'Fallfrage', fall: 'c1', q: 'Wie lautet deine Arbeitsdiagnose beim Fußballer, und wie grenzt du drei Differenzialdiagnosen ab?',
+      a: ['V. a. **akute Perimyokarditis** mit beginnender Linksherzinsuffizienz – wegen ST-Hebung **wie STEMI** behandeln.',
+        '**STEMI:** nicht sicher abgrenzbar; Atem-/Lageabhängigkeit und Infekt sprechen für Perimyokarditis.',
+        '**LAE:** dagegen basale RG und keine TVT-/Immobilisationsanamnese.',
+        '**Aortensyndrom:** keine RR-Differenz, langsamer Beginn nach Infekt.'],
+      lang: [
+        '**Arbeitsdiagnose:** V. a. akute Perimyokarditis mit beginnender Linksherzinsuffizienz (präklinisch wegen ST-Hebungen Behandlung analog V. a. ACS / STEMI bis zum klinischen Ausschluss).',
+        '**3 Differentialdiagnosen (BPR Nichttraumatischer Brustschmerz):**',
+        '1. Akutes Koronarsyndrom (STEMI): Retrosternaler Druckschmerz; hier nicht sicher abgrenzbar, aber atem-/lageabhängiger Charakter und Infektanamnese sprechen eher für Perimyokarditis.',
+        '2. Lungenarterienembolie (LAE): Perakute Dyspnoe, atemabhängiger Schmerz; dagegen sprechen die basal feinblasigen Rasselgeräusche (bei LAE Lunge meist frei) und fehlende TVT-/Immobilisationsanamnese.',
+        '3. Akutes Aortensyndrom: Reißender Schmerz mit Ausstrahlung zwischen Schulterblätter; dagegen sprechen fehlende RR-Differenz (> 20 mmHg) und langsam einsetzende Klinik nach Infekt.',
+        '**Prüfer-Fallstrick:** Niemals eine einzelne Arbeitsdiagnose als „gesichert“ werten – Perimyokarditis und STEMI sind präklinisch Zwillingsdiagnosen.'
+      ] },
+    { n: 'c5', typ: 'Fallfrage', fall: 'c1', q: 'Welche Basismaßnahmen, welche Lagerung und welche O₂-Therapie wählst du beim Fußballer (SpO₂ 89 %, RR 92/58)?',
+      a: ['Ruhige Betreuung, Monitoring, **Defi-Pads früh kleben** (multiple VES), sicherer i.v.-Zugang.',
+        'Lagerung: vorsichtig **15–30°** Oberkörper hoch – keine Schocklage, bei RR-Abfall flach.',
+        'O₂ titriert (z. B. 4–6 l/min) auf **94–96 %** (BPR ACS) – keine 15 l/min ohne Titration.'],
+      lang: [
+        '**Basismaßnahmen:** Ruhige Betreuung („Talk down“), engmaschiges Basismonitoring inkl. Defibrillationsbereitschaft (Fast-Patch-Pads frühzeitig kleben wegen multipler VES!), sicherer periphervenöser Zugang (i.v.) und Abnahme einer venösen Blutprobe (falls lokal vorgesehen).',
+        '**Lagerung:** Bei RR 92/58 mmHg vorsichtige 15–30°-Oberkörperhochlagerung (atemerleichternd bei beginnender Lungenstauung; keine Schocklage wegen kardialer Stauung; bei weiterem RR-Abfall Flachlagerung).',
+        '**Sauerstofftherapie (SAA Sauerstoff / BPR ACS):** Bei SpO₂ 89 % (< 90 %) und Dyspnoe/Stauungszeichen titrierende O₂-Gabe (z. B. 4–6 l/min über Brille oder Maske) auf einen Ziel-SpO₂ von 94–96 %.',
+        '**Prüfer-Fallstrick:** Keine prophylaktischen 15 l/min ohne Titration nach Erreichen von 94–96 % (Hyperoxie vermeiden).'
+      ] },
+    { n: 'c6', typ: 'Fallfrage', fall: 'c1', q: 'Entscheide beim Fußballer über ASS, Heparin, Morphin, Glyceroltrinitrat und Metoprolol.',
+      a: ['**ASS 250 mg i.v.** – indiziert (BPR ACS), Aortensyndrom ausgeschlossen.',
+        '**Heparin 5.000 I.E. i.v.** – indiziert.',
+        '**Morphin** 2 mg-weise bis max. 10 mg (NRS 7) – vorsichtig wegen RR 92/58.',
+        '**Nitro: kontraindiziert** (RRsys 92 < 100). **Metoprolol: kontraindiziert** (RRsys < 120, Stauungszeichen).'],
+      lang: [
+        '• **ASS (INDIZIERT nach BPR ACS):** 250 mg langsam i.v. (Aortensyndrom durch NIBP-Vergleich ausgeschlossen, keine Blutung, ≥ 18 J.).',
+        '• **Heparin (INDIZIERT nach BPR ACS):** 5.000 I.E. i.v. als Einmalbolus (keine OP/Trauma < 4 Wo., keine Blutung/HIT/Aortensyndrom).',
+        '• Morphin (INDIZIERT bei NRS 7 ≥ 6): 2 mg fraktioniert langsam i.v. alle 3–4 min bis max. 10 mg (Ziel NRS ≤ 3; engmaschige RR- und AF-/Kapnometrie-Kontrolle wegen Hypotonie- und Atemdepressionsgefahr!).',
+        '• Glyceroltrinitrat (KONTRAINDIZIERT!): RRsyst beträgt 92 mmHg (< 100 mmHg absolut kontraindiziert nach SAA GTN → akuter Vorlastkollaps!).',
+        '• Metoprolol (KONTRAINDIZIERT!): RRsyst beträgt 92 mmHg (< 120 mmHg absolut kontraindiziert nach SAA Metoprolol) sowie Zeichen akuter Herzinsuffizienz (feinblasige RG).',
+        '**Prüfer-Fallstrick:** Morphin bei RR 92/58 mmHg nur äußerst vorsichtig in 2-mg-Schritten unter engmaschiger RR-Kontrolle titrieren; Nitrat und Betablocker sind tabu!'
+      ] },
+    { n: 'c7', typ: 'Fallfrage', fall: 'c1', q: 'Nach 8 min: bewusstlos, VT 185/min, Karotispuls schwach tastbar. Welcher BPR, welche Maßnahme mit welcher Einstellung – und warum keine HDM und kein Amiodaron?',
+      a: ['**BPR Instabile Tachykardie** + SAA Kardioversion: pulserhaltende Breitkomplextachykardie mit Schock und Bewusstlosigkeit.',
+        'Sofort **synchronisierte Kardioversion 150 J**: SYNC-Taste, Marker auf jedem QRS prüfen; bis max. 3 Schocks.',
+        '**Keine HDM:** Puls tastbar (kein Stillstand) – aber Reanimationsbereitschaft.',
+        '**Kein Amiodaron** durch NotSan bei Tachykardie – Notarzt (ggf. 300 mg in G5 % vorbereiten).'],
+      lang: [
+        '**Aktiver BPR:** BPR Instabile Tachykardie (SAA/BPR 2025 S. 139–140) i. V. m. SAA Kardioversion (S. 34). Es liegt eine pulserhaltende Breitkomplextachykardie mit zwei Instabilitätszeichen vor (Schock/RR nicht messbar + Bewusstlosigkeit GCS 3).',
+        '**Eigenverantwortliche Maßnahme:** Sofortige elektrische Notfallkardioversion über aufgeklebte Defi-Pads: SYNC-Taste drücken und visuell prüfen, dass jeder QRS-Komplex mit einem Sync-Marker versehen ist! Startenergie Erwachsene: 150 Joule synchronisiert (bei Fortbestehen Steigerung/Repetition bis max. 3 Schocks).',
+        '**Abgrenzungen:** (1) Keine sofortige HDM, da ein zentraler Karotispuls tastbar ist (kein Kreislaufstillstand; ständige Reanimationsbereitschaft bei Pulsverlust!). (2) Kein Amiodaron durch NotSan allein – gemäß BPR 2025 bleibt die medikamentöse Antiarrhythmika-Therapie bei Tachykardie dem Notarzt vorbehalten (NotSan bereitet ggf. 300 mg Amiodaron in G5 % vor).',
+        '**Prüfer-Fallstrick:** Das Vergessen der SYNC-Taste löst bei Schockabgabe in die vulnerable T-Welle (R-auf-T-Phänomen) sofortiges Kammerflimmern aus!'
+      ] },
+    { n: 'c8', typ: 'Fallfrage', fall: 'c1', q: 'Nach erfolgreicher Kardioversion (HF 94, RR 105/65, GCS 14): Was kontrollierst du wie oft, und was muss wiederholt werden?',
+      a: ['Re-Evaluation nach <c>ABCDE mindestens **alle 5 min** (EKG / SpO₂ kontinuierlich, NIBP alle 3–5 min).',
+        'Sofort ein **neues 12-Kanal-EKG** ableiten und ausdrucken (ST-Hebungen, Rhythmus) – nicht nur den Monitorstreifen.',
+        'Zugang prüfen, **AF / Kapnometrie** nach Morphin.'],
+      lang: [
+        '**Nach Konversion in den Sinusrhythmus (HF 94/min, RR 105/65 mmHg, GCS 14):**',
+        '• **Vitalparameter & Intervall:** Engmaschige Re-Evaluation nach <c>ABCDE (HF, NIBP, SpO₂, AF, Rekap-Zeit, GCS) mindestens alle 5 Minuten (bzw. kontinuierliches EKG-/SpO₂-Monitoring und NIBP alle 3–5 min).',
+        '• **Pflichtdiagnostik:** Unverzügliches Post-Interventions-12-Kanal-EKG ableiten und ausdrucken (Kontrolle der ST-Hebungen und Ausschluss erneuter Ischämie-/Rhythmusdynamik), zudem Prüfung des i.v.-Zugangs sowie Kapnometrie/AF nach Morphin.',
+        '**Prüfer-Fallstrick:** Nach jeder elektrischen Intervention ist ein vollständiges 12-Kanal-EKG Pflicht, nicht nur ein 3-/4-Kanal-Monitorstreifen.'
+      ] },
+    { n: 'c9', typ: 'Fallfrage', fall: 'c1', q: 'Bewerte Einsatztaktik und Notarztindikation beim Fußballer – vor und während des Twists.',
+      a: ['NA schon **initial zwingend**: ST-Hebung (V. a. STEMI), Stauung (SpO₂ 89 %), multiple VES; im Twist akute Lebensgefahr.',
+        'Initial **Stay-and-Stabilize im RTW** (Monitoring, Pads, Zugang, O₂, Telemetrie) mit striktem Gehverbot.',
+        'Nach Kardioversion zügiger, schonender Transport mit Sonderrechten, NA-Begleitung / Rendezvous.'],
+      lang: [
+        '**Notarztindikation:** Bereits initial zwingend gegeben durch ST-Hebungen (V. a. STEMI), beginnende Lungenstauung (SpO₂ 89 %) und multiple VES; durch den Twist (instabile VT mit Bewusstlosigkeit) besteht akute Lebensgefahr mit dringender Notarztpflicht (inkl. ggf. weiterer Antiarrhythmika/Katecholamine oder Atemwegssicherung).',
+        '**Einsatztaktik:** Initial zügiges Stay-and-Stabilize im geschützten RTW (Monitoring, Pads, Zugang, O₂, EKG-Telemetrie) und striktes Gehverbot; nach erfolgreicher Kardioversion zügiger, schonender Transport mit Sonder- und Wegerechten (Rendezvous mit NEF oder Begleitung durch NA).',
+        '**Prüfer-Fallstrick:** Ein Patient mit ST-Hebungen und multiplen VES darf niemals ungesichert durch ein Gebäude geführt werden.'
+      ] },
+    { n: 'c10', typ: 'Fallfrage', fall: 'c1', q: 'Welche Zielklinik wählst du für den Fußballer, und wie lautet deine ISBAR-Übergabe?',
+      a: ['Kardiologisches Zentrum mit **24/7-Herzkatheterlabor** (PCI / Chest Pain Unit) und Intensivstation; Voranmeldung + EKG-Telemetrie.',
+        'ISBAR: V. a. Perimyokarditis / DD STEMI, instabile VT → **SYNC-Kardioversion 150 J**; Infekt vor 16 Tagen, diffuse ST-Hebungen; aktuelle Werte; ASS, Heparin, Morphin gegeben.'],
+      lang: [
+        '**Zielklinik:** Überregionales kardiologisches Zentrum mit 24/7-Herzkatheterlabor (PCI / Chest Pain Unit) und internistischer Intensivstation unter direkter telefonischer Voranmeldung und telemetrischer EKG-Übermittlung.',
+        '**Muster-Übergabe (ISBAR):**',
+        '• **I:** NotSan [Name], RTW 1/83-1, wir übergeben Herrn M., 29 Jahre.',
+        '• **S:** V. a. akute Perimyokarditis / DD STEMI, im Verlauf instabile monomorphe VT (HF 185/min, GCS 3), erfolgreich synchronisiert kardiovertiert mit 150 J.',
+        '• **B:** Vor 16 Tagen fieberhafter Atemwegsinfekt, heute beim Sport Brustschmerz (NRS 7) und Dyspnoe; initial diffuse ST-Hebungen in I, II, aVL, V2–V6 und feinblasige RG basal.',
+        '• **A:** Aktuell stabiler Sinusrhythmus HF 94/min, RR 105/65 mmHg, SpO₂ 95 % unter 4 l O₂, GCS 14.',
+        '• **R:** Therapie bisher: 250 mg ASS i.v., 5.000 I.E. Heparin i.v., 2 mg Morphin i.v., 1x SYNC-Kardioversion 150 J. Wir empfehlen direkte Übernahme in den Schockraum / das Herzkatheterlabor zur Abklärung.'
+      ] },
+    { n: 'k1', typ: 'Kurzabfrage', q: 'Myokarditis: Woran denkst du bei welchem Patienten? Nenne Leitsymptome und Anamnese.',
+      a: ['Junger Pat. / **Sportler**, **Infekt vor Tagen bis Wochen**, zu früh wieder belastet.',
+        'Leistungsknick, Brustschmerz, **Palpitationen / VES**, Dyspnoe, Synkope.',
+        'Perimyokarditis: atem-/lageabhängiger Schmerz, Fieber, Perikardreiben.',
+        'Fulminant: Lungenödem, kardiogener Schock, VT / VF.'] },
+    { n: 'k2', typ: 'Kurzabfrage', q: 'Myokarditis: Welche Differenzialdiagnosen grenzt du ab, und womit?',
+      a: ['**STEMI:** regionale Hebung + reziproke Senkung – präklinisch nicht ausschließbar → BPR ACS.',
+        '**Perikardtamponade:** Beck-Trias, leise Herztöne, Pulsus paradoxus.',
+        '**LAE:** freie Lunge, gestaute Halsvenen. **Aortensyndrom:** RR-Differenz > 20 mmHg.',
+        '**Sepsis / Pneumonie:** Fokus, qSOFA / NEWS2.'] },
+    { n: 'k3', typ: 'Kurzabfrage', q: 'Myokarditis: Wie behandelst du einen Erwachsenen nach SAA/BPR 2025 (mit Dosierungen)?',
+      a: ['**Gehverbot**, Pads, Monitoring, Zugang; O₂ Ziel 92–96 % (ACS-Verdacht 94–96 %).',
+        'ST-Hebung: **ASS 250 mg i.v. + Heparin 5.000 I.E.**; Schmerz: Paracetamol 1 g i.v. / Morphin i.v. 2 mg-weise bis 10 mg.',
+        'Lungenödem: CPAP, Nitro 0,4 mg (RRsys ≥ 100), **Furosemid 20 mg**.',
+        'Kardiogener Schock: keine Schocklage, **VEL-Testbolus 125–250 ml**. Instabile VT: **SYNC 150 J**; Bradykardie: Atropin 0,5 mg i.v. (max. 3 mg) → Epinephrin i.v. → Pacing.'] },
+    { n: 'k4', typ: 'Kurzabfrage', q: 'Myokarditis beim Erwachsenen: Welche Prüfungsfallstricke gibt es bei ST-Hebung, Mobilisation, kardiogenem Schock und Bradykardie mit AV-Block III°?',
+      a: ['**ST-Hebungs-Falle:** wie STEMI behandeln.',
+        '**Belastungsverbot:** nie laufen lassen.',
+        '**Schocklage / Volumen:** im kardiogenen Schock keine Schocklage, max. 125–250 ml VEL.',
+        '**Atropin-Falle:** AV-Block III° mit breitem Ersatzrhythmus → früh Epinephrin i.v. + Pacing.'] },
+    { n: 'k5', typ: 'Kurzabfrage', q: 'Myokarditis beim Erwachsenen: Wie viel VEL gibst du laut Kompendium im kardiogenen Schock höchstens als Testbolus, mit welcher Energie kardiovertierst du nach SAA Kardioversion eine instabile VT, und welchen Modus, welche Frequenz und welchen mA-Aufschlag wählst du nach SAA Schrittmacher?',
+      a: ['VEL-Testbolus **max. 125–250 ml** (nur ohne Stauungszeichen, danach auskultieren).',
+        'SYNC-Kardioversion **150 J** (bis 3 Schocks).',
+        'Pacing **Demand, 70/min**, Start 25 mA, in 10-mA-Schritten bis Capture, dann **+ 15 mA**.'] }
+  ]
+});
+
+
+;// ---- data/krankheitsbilder/perikarditis.js ----
+/* Krankheitsbild: Perikarditis & Perikardtamponade (Block 3 Entzündliche Herzerkrankungen).
+ * Quelle: Sources/Themenbloecke/A2_Kardio_Perikarditis_Perikardtamponade.pdf (Drive-Eingang „Block_XX_Perikarditis_Tamponade_Wissen“, 15.12.2026; Hauptteil + Teil A/B/C).
+ * Karten: Teil A (A1–A6) → b1–b6, Teil B Fallfragen (B1–B10, 52-jähriger Patient mit Twist Tamponade) → c1–c10, Kurzabfragen k1–k5.
+ * Geprüft gegen SAA/BPR 2025 (BPR Nichttraumatischer Brustschmerz S. 102–103, BPR Schmerzen S. 104–105, BPR Schock S. 106–107, BPR ACS S. 116–117,
+ * BPR Polytrauma S. 153–154; SAA ASS S. 43, Glyceroltrinitrat S. 55, Heparin S. 56, Morphin S. 62, Paracetamol S. 65, Sauerstoff S. 68, VEL S. 71).
+ * Format: data/krankheitsbilder/_index.js */
+window.ET_KB.push({
+  id: 'perikarditis', gebiet: 'kardio', name: 'Perikarditis & Perikardtamponade', kurz: 'Atem-/lageabhängiger Schmerz, Reibegeräusch – Tamponade: Beck-Trias, Pulsus paradoxus, kein Nitro',
+  src: ['Kompendium Themenbloecke: A2_Kardio_Perikarditis_Perikardtamponade (Hauptteil + Fragen & Antworten)', 'SAA/BPR 2025: BPR Nichttraumatischer Brustschmerz S. 102–103, BPR Schmerzen S. 104–105, BPR Schock S. 106–107, BPR ACS S. 116–117, BPR Polytrauma S. 153–154, SAA ASS S. 43, Glyceroltrinitrat S. 55, Heparin S. 56, Morphin S. 62, Paracetamol S. 65, Sauerstoff S. 68, VEL S. 71'],
+  pdf: ['A2_Kardio_Perikarditis_Perikardtamponade.pdf'],
+  faelle: [],
+  zahlen: [['Akute Tamponade-Schwelle', '~150 ml Erguss / 75–200 ml Blut (chronisch > 300 ml)'], ['Kardinalsymptome', 'Beck-Trias: Hypotonie + Halsvenenstau + leise Herztöne'], ['Pulsus paradoxus', '> 10 mmHg inspiratorischer RRsys-Abfall'], ['Niedervoltage', 'R < 0,5 mV in den Extremitätenableitungen'], ['Trauma-Relevanz', '~10 % der TCA – reversible Ursache (4H/HITS)']],
+  saa: [
+    'Rechtsgrundlage: Das Kompendium nennt die Vorab-Delegation „§ 4 Abs. 2 Nr. 1c/2c NotSanG“. Nr. 1c ist das eigenverantwortliche Durchführen der Erstversorgung (Ausbildungsziel, Bezug zu § 2a); die **Vorab-Delegation durch den ÄLRD (SAA) ist Nr. 2c**.',
+    'Sauerstoff: Das Kompendium nennt O₂ „bei Hypoxie (SpO₂ < 90 %)/Dyspnoe, Ziel 94–96 %“. SAA Sauerstoff: Ziel-SpO₂ allgemein **92–96 %** (O₂ also schon unter 92 %); 94–96 % gilt nach **BPR ACS**. Hochdosiert 15 l/min ohne Zielwert nur bei **schwerer Atemnot** / kritisch Kranken ohne Pulsoximetrie – im obstruktiven Schock mit SpO₂ 88 % passt das.',
+    'Morphin: Das Kompendium nennt „Schock/Hypotonie (RR < 90), GCS < 14“ als absolute KI. SAA Morphin: KI sind **Sopor / Koma und Atemdepression**; Blutdruckabfall ist eine UAW – im Schock trotzdem nicht geben (Nutzen-Risiko-Abwägung, so auch Lösung B7).'
+  ],
+  info: {
+    def: [
+      '**Perikarditis:** Entzündung des Herzbeutels; mit äußeren Myokardschichten = **Perimyokarditis** (präklinisch nicht trennbar).',
+      'Ursachen: **30–50 % viral** (Coxsackie), bakteriell (Streptokokken, Tbc), autoimmun, **urämisch** (Dialyse), **Dressler-Syndrom** (Tage bis Wochen nach Infarkt / Herz-OP).',
+      '**Sicca (trocken):** Fibrin → schmerzhaftes Reiben. **Exsudativ (feucht):** Erguss trennt die Blätter → **Schmerz und Reiben lassen nach**.',
+      '**Perikardtamponade:** Erguss oder Blut im starren Herzbeutel – akut schon **~150 ml** (Trauma 75–200 ml), chronisch erst > 300 ml → RV wird komprimiert, Füllung bricht ein → **obstruktiver Schock bis PEA**.',
+      '**Panzerherz** (konstriktive Perikarditis): vernarbtes, verkalktes Perikard schnürt das Herz ein → Einflussstauung.'
+    ],
+    anamnese: [
+      'P: **Infekt** vor Tagen / Wochen, **Infarkt / Herz-OP** (Dressler), Dialyse, Malignom / Bestrahlung, Thoraxtrauma.',
+      'M: **Antikoagulanzien** (Blutung ins Perikard!), NSAR, Immunsuppressiva; vor Nitro **PDE-5-Hemmer** erfragen.',
+      'OPQRST: P entscheidend – **schlechter im Liegen, beim Einatmen und Husten, besser im Sitzen / Vornüberbeugen**; Ausstrahlung linke Schulter, Hals, Oberbauch.',
+      '**Nachlassender Schmerz** kann Erguss / Tamponade bedeuten, nicht Besserung.',
+      'Schemata: <c>ABCDE (C-Problem obstruktiver Schock), **Beck-Trias**, **Pulsus paradoxus**, **Kußmaul-Zeichen**, 4H/HITS; bei Fieber qSOFA / NEWS2.'
+    ],
+    symptome: [
+      'Trocken: atem-/lageabhängiger retrosternaler Schmerz, Fieber, Gliederschmerzen, **systolisches Reibegeräusch**.',
+      'Exsudativ: Schmerz und Reiben verschwinden, **Herztöne werden leise**, Rechtsherzstauung.',
+      'Tamponade: **Beck-Trias** (Hypotonie, prall gestaute Halsvenen, leise Herztöne), Tachykardie, Dyspnoe, Zyanose, Kaltschweißigkeit, Rekap > 2 s; **Lunge frei, Klopfschall sonor**.',
+      '**Pulsus paradoxus** > 10 mmHg, **Kußmaul-Zeichen** (Halsvenen füllen sich beim Einatmen stärker).',
+      'EKG: Perimyokarditis **diffuse muldenförmige ST-Hebungen** ohne reziproke Senkungen; Erguss: **Niedervoltage** (< 0,5 mV), **elektrischer Alternans** (Swinging Heart).'
+    ],
+    dd: [
+      '**STEMI:** koronar zugeordnete Hebungen + reziproke Senkungen, Schmerz nicht atem-/lageabhängig – präklinisch **nicht ausschließbar** → wie STEMI behandeln.',
+      '**Spannungspneumothorax:** einseitig fehlendes Atemgeräusch, **hypersonor**, ggf. Trachealdeviation.',
+      '**LAE:** freie Lunge, persistierende Zyanose, S1Q3 / T-Neg. V1–V3, TVT, Wells / sPESI.',
+      '**Hämatothorax:** einseitig abgeschwächt, **gedämpfter** Klopfschall, **flache** Halsvenen.',
+      '**Aortensyndrom:** reißender Schmerz, RR-Differenz > 20 mmHg – Typ A kann selbst eine Tamponade auslösen. **RV-Infarkt:** Hebung II, III, aVF + V3R–V6R.'
+    ],
+    therapie: [
+      'Kein eigener BPR: leitsymptomorientiert (Brustschmerz, ACS bei ST-Hebung, Schmerzen, Schock, Polytrauma / ALS).',
+      'Stabile Perikarditis: Oberkörper hoch / **vornübergebeugt**, Ruhe, 12-Kanal-EKG, Defi-Bereitschaft; Schmerz: **Paracetamol 1 g** (NRS ≥ 3), **Morphin** 2 mg-weise bis 10 mg (NRS ≥ 6, nicht im Schock).',
+      'ST-Hebung: **wie STEMI** – ASS 250 mg + Heparin 5.000 I.E. nach KI-Prüfung (bei Erguss-/Hämoperikardverdacht Rücksprache: Blutungsrisiko).',
+      'Tamponade: **flach (keine Schocklage)**, O₂ hochdosiert bei Schock / schwerer Atemnot, 2 großlumige Zugänge, **VEL 250–500 ml** (RV-Vorlast stützen; Trauma zurückhaltend, permissive Hypotonie 80–90 mmHg).',
+      '**Kein Glyceroltrinitrat** bei Tamponade / Einflussstauung (Vorlastkollaps); kein Morphin im Schock.',
+      'Kausal nur Notarzt / Klinik: **sonografisch gesteuerte Perikardiozentese**; Trauma / TCA: **Clamshell-Thorakotomie** (Blut gerinnt, blinde Punktion obsolet).'
+    ],
+    redflags: [
+      '**Nitro-Falle:** Glyceroltrinitrat bei Tamponade → sofortiger Kreislaufstillstand.',
+      '**Schmerzabnahme-Falle:** Schmerz weg + Reiben weg = oft **Erguss / Tamponade**, nicht Besserung.',
+      '**Blinde Punktion** ohne Sonografie obsolet (RV-Perforation, Koagel verstopfen die Kanüle).',
+      'NA zwingend: V. a. Tamponade, obstruktiver Schock, ST-Hebung, instabile Arrhythmie, TCA.',
+      'Schwangere ab 20. SSW: **Linksseitenlage 15–30°** statt flacher Rückenlage; Betablocker maskieren die Tachykardie; DOAK / VKA → Hämoperikard.'
+    ],
+    transport: [
+      'Tamponade: striktes **Load-and-Go** (Rendezvous mit NEF), sofern vor Ort keine POCUS-gezielte Entlastung durch den Notarzt.',
+      'Nicht-traumatisch: **Kardiologie mit Intensivstation, 24/7-Echo und Herzkatheter**; Trauma / TCA: **Traumazentrum mit Thoraxchirurgie**.',
+      'Übergabe ISBAR (Trauma ATMIST): Beck-Trias, Pulsus paradoxus, EKG (Niedervoltage), Therapie – **„kein Nitro gegeben“**.'
+    ]
+  },
+  voll: [
+    { h: '1. Krankheitsbild, Erläuterungen & Pathophysiologie', t: [
+      '**Definitionen:** Die Perikarditis ist eine Entzündung des Herzbeutels (parietales und viszerales Blatt). Sind gleichzeitig äußere Herzmuskelschichten betroffen, liegt eine Perimyokarditis vor (präklinisch nicht sicher trennbar). Bei der Perikardtamponade (Herzbeuteltamponade) sammelt sich Flüssigkeit (Erguss oder Blut als Hämoperikard) im Herzbeutel an, wodurch die mechanische Herzaktion und diastolische Füllung lebensbedrohlich behindert werden.',
+      '• **Ätiologie der Perikarditis:** In 30–50 % viral (z. B. Coxsackie-Viren), seltener bakteriell (Streptokokken, Tuberkulose), autoimmun, urämisch bei Niereninsuffizienz oder postinfarktisch/postoperativ als Dressler-Syndrom (Antikörperbildung gegen Zellbestandteile Tage bis Wochen nach Myokardinfarkt oder Herz-OP).',
+      '• Trockene vs. exsudative Form: Die Pericarditis sicca (trocken) führt zu Fibrinablagerungen und schmerzhafter mechanischer Reibung. Die Pericarditis exsudativa (feucht) bildet einen serösen, hämorrhagischen, purulenten oder chylösen Erguss; durch die Flüssigkeitsseparierung der Blätter nimmt der Schmerz meist ab.',
+      '• **Panzerherz (konstriktive Perikarditis):** Nicht-seröse Ergüsse vernarben und verkalken häufig. Das geschrumpfte, starre Perikard schnürt das Herz ein, erhöht die Vorhof-/Ventrikeldrücke, senkt die diastolische Füllung und führt zur Einflussstauung sowie langfristig zur Myokardatrophie.',
+      '• **Pathophysiologie der Perikardtamponade:** Da der Herzbeutel kaum dehnbar ist, genügen bei rascher Entstehung bereits ca. 150 ml Erguss bzw. traumatisch 75–200 ml Blut (chronisch erst > 300 ml bis 2.000 ml), um den intraperikardialen Druck kritisch zu steigern. Der rechte Ventrikel wird komprimiert, die diastolische Füllung bricht ein, das Herz schlägt „leer“. Folgen: obere Einflussstauung, kompensatorische Tachykardie und Vasokonstriktion, RR-Abfall und obstruktiver Schock bis zur PEA.'
+    ] },
+    { h: '2. Anamnese (SAMPLER / OPQRST) & Schemata', t: [
+      '(Im PDF: Tabelle Schema / Element · Gezielte Befragung & typische Befunde bei Perikarditis / Tamponade.)',
+      '• **SAMPLER:** S: Stechender retrosternaler Schmerz oder dumpfes Druckgefühl, Dyspnoe, Schwindel, Synkope. A: Analgetika-/ASS-/Heparinallergie. M: Antikoagulanzien (Blutungsrisiko ins Perikard!), NSAR, Immunsuppressiva. P: Kürzlicher Atemwegsinfekt, Myokardinfarkt/Herz-OP vor Tagen/Wochen (Dressler), Niereninsuffizienz/Dialyse (Urämie), Malignom/Thoraxbestrahlung, Thoraxtrauma/Drainage. L/E/R: Beginn nach Belastung, Trauma oder Infekt.',
+      '• **OPQRST:** O: Subakut (Entzündung) vs. perakut (Trauma/Ruptur). P (entscheidend!): Schmerzverstärkung im Liegen, bei tiefer Inspiration und beim Husten; Linderung im Aufrechtsitzen/Vornüberbeugen. Bei Ergusszunahme Schmerzabnahme! Q: Stechend (sicca) bis dumpf drückend (Tamponade). R: Retrosternal mit Ausstrahlung in linke Schulter, Hals oder Oberbauch. S/T: Variabel bis NRS 8–10.',
+      '• **Schemata & Scores:** <c>ABCDE: Führendes C-Problem (obstruktiver Schock) + B-Problem (Dyspnoe). Beck-Trias: Hypotonie, gestaute Halsvenen, leise Herztöne. Pulsus paradoxus: Inspiratorischer RRsyst-Abfall > 10 mmHg. Kußmaul-Zeichen: Paradox zunehmende Halsvenenfüllung bei Inspiration. 4H/HITS: Herzbeuteltamponade als reversible Ursache beim HKS/TCA. Bei Infekt/Fieber: qSOFA (≥ 2) / NEWS2 (≥ 5).'
+    ] },
+    { h: '3. Symptome & klinisch-apparative Diagnostik', t: [
+      '• **Leit- & Begleitsymptome:** Trockene Perikarditis: atem-/lageabhängiger retrosternaler Schmerz, Fieber, Gliederschmerzen, systolisches perikardiales Reibegeräusch. Exsudative Perikarditis: nachlassender Schmerz, Verschwinden des Reibens, leiser werdende Herztöne, Rechtsherzstauung. Tamponade: Beck-Trias, Tachykardie, Dyspnoe/Tachypnoe, Zyanose, Kaltschweißigkeit, Rekap-Zeit > 2 s, Oberbauchschmerz.',
+      '• **Klinische Diagnostik:** Auskultation von Herz (Reibegeräusch vs. gedämpfte Herztöne) und Lunge (beidseits vesikulär/frei!), Klopfschall (sonor), Halsveneninspektion (prall gestaut, Kußmaul-Zeichen), inspiratorische Blutdruckmessung (Pulsus paradoxus > 10 mmHg), NIBP an beiden Armen, Temperatur.',
+      '• 12-Kanal-EKG (< 10 min): Perimyokarditis: diffuse, muldenförmige ST-Hebungen aus aufsteigender S-Zacke über nahezu allen Ableitungen (nicht auf ein Koronargebiet begrenzt, keine reziproken Senkungen), T-Negativierungen. Perikarderguss/Tamponade: Niedervoltage (R-Zacken < 0,5 mV in Extremitätenableitungen), elektrischer Alternans (wechselnde R-Zacken-Größen durch „Swinging Heart“) und Sinustachykardie.',
+      '• **Präklinische Bildgebung:** Notfallsonografie (POCUS / E-FAST / Focused Cardiac Ultrasound) durch Notarzt zur sicheren Erguss- bzw. Tamponadendiagnostik (sofern vorgehalten).'
+    ] },
+    { h: '4. Differentialdiagnostik (Mimics & präklinische Abgrenzung)', t: [
+      '(Im PDF: Tabelle Krankheitsbild · Gemeinsamkeiten · Präklinische Abgrenzung zu Perikarditis / Tamponade.)',
+      '• **STEMI / ACS:** Retrosternaler Schmerz, ST-Hebungen, Schock. · Koronargebiet-bezogene ST-Hebungen + reziproke Senkungen; Schmerz nicht atem-/lageabhängig. Cave: Präklinisch bei ST-Hebung nicht sicher ausschließbar → wie STEMI behandeln!',
+      '• **Spannungspneu:** Obstruktiver Schock, Halsvenenstauung, Dyspnoe. · Einseitig fehlendes Atemgeräusch + hypersonorer Klopfschall, ggf. Tracheadeviation (bei Tamponade: Lunge bds. vesikulär, Klopfschall sonor).',
+      '• **Lungenarterienembolie (LAE):** Obstruktiver Schock, Halsvenenstau, freie Lunge. · Perakute Dyspnoe, persistierende Zyanose, SI QIII-Typ / T-Neg. V1–V3, TVT-Zeichen, Wells-Score ≥ 5 / sPESI ≥ 1.',
+      '• **Hämatothorax:** Trauma, Dyspnoe, Schock. · Einseitig abgeschwächtes/fehlendes AG, hyposonorer (dumpfer) Klopfschall, flache/kollabierte Halsvenen (hämorrhagischer Schock).',
+      '• **Akutes Aortensyndrom:** Vernichtender Thoraxschmerz, Schock. · Zerreißender/wandernder Schmerz zwischen Schulterblättern, RR-Differenz > 20 mmHg / Pulsdefizit (Typ-A-Ruptur kann selbst Tamponade auslösen!).'
+    ] },
+    { h: '5. Therapie, Medikamente & Re-Evaluation (Vorrang SAA/BPR 2025)', t: [
+      'Es existiert kein eigener BPR Perikarditis/Tamponade; die Versorgung erfolgt leitsymptomorientiert nach BPR Basismaßnahmen, BPR Nichttraumatischer Brustschmerz, BPR ACS (bei ST-Hebung), BPR Schmerzen, BPR Schock sowie BPR Polytrauma / ALS (4H/HITS).',
+      '• **Basismaßnahmen & Lagerung:** Bei stabiler Perikarditis Oberkörperhochlagerung (vornübergebeugt oft lindernd). Im obstruktiven Schock Flachlagerung (bei Dyspnoe 15–30° OK hoch); Schocklagerung kontraindiziert! Sauerstoff bei Hypoxie (SpO₂ < 90 %)/Dyspnoe (Ziel 94–96 % bzw. hochdosiert 10–15 l/min im Schock). Absolute Ruhe, Wärmeerhalt, 12-Kanal-EKG, Defi-Bereitschaft.',
+      '• **Invasive & kausale Maßnahmen:** 1–2 großlumige i.v.-Zugänge. Bei Tamponade vorsichtiger Volumenbolus (250–500 ml VEL) zur Erhöhung des rechtsventrikulären Füllungsdrucks (bei Seite 3 unkontrollierter Traumablutung zurückhaltend!). Kausale Entlastung durch Notarzt: sonografisch gesteuerte Perikardiozentese (nicht-traumatisch; blinde Punktion wegen RV-Verletzungsgefahr obsolet!) bzw. Clamshell-Thorakotomie bei traumatischem Hämoperikard/TCA (da Blut im Perikard gerinnt!).',
+      '• **Re-Evaluation:** Kontinuierliches Monitoring (NIBP, HF, SpO₂, EKG, Rekap-Zeit, Vigilanz) alle 5 Minuten; bei Morphin engmaschige AF-/Kapnometrie-Kontrolle.',
+      '(Im PDF: Tabelle Wirkstoff (SAA 2025) · Indikation · Absolute KI (NotSan) · Dosierung & Applikation · Wichtigste UAW.)',
+      '• **Vollelektrolytlösung (VEL):** Drohende Tamponade / Schock (RV-Vorlast stützen) · KI: Kardiales Lungenödem, Hypervolämie, Anurie · Erw.: 250–500 ml (bis 1.000 ml) i.v. unter engmaschiger Kontrolle · UAW: Hyperhydratation, Gerinnungsverdünnung.',
+      '• **Paracetamol:** Perikarditisschmerz (NRS ≥ 3) ohne ACS · KI: Schwere Leberinsuffizienz, G6PD-Mangel · > 50 kg: 1.000 mg i.v. als Kurzinfusion über 15 min · UAW: Hypotonie (schnelle Inf.), Leberschaden.',
+      '• **Morphin:** Starke Schmerzen (NRS ≥ 6) ohne Schock · KI: Schock/Hypotonie (RR < 90), GCS < 14, Atemdepression, < 21 kgKG [SAA: KI Sopor/Koma, Atemdepression; Hypotonie = UAW] · 2 mg langsam i.v. alle 3–4 min (Max. 10 mg) · UAW: Atemdepression, RR-Abfall, Übelkeit.',
+      '• **ASS + Heparin:** NUR bei V. a. ACS / ST-Hebung (Ausschluss nicht mögl.) · KI: Aktive Blutung, Aortensyndrom, Trauma/OP < 4 Wo., Hämoperikard-V. a. · ASS 250 mg i.v. + Heparin 5.000 I.E. i.v. (Einmalgabe) · UAW: Blutungsverstärkung (tödlich bei Hämoperikard!).',
+      '• **Glyceroltrinitrat – BEI TAMPONADE KONTRAINDIZIERT!** · KI: Schock, RR < 100 mmHg, Tamponade/Einflussstau, PDE-5-Hemmer · Keine Gabe bei Tamponade! (Sonst 0,4 mg s.l. nach i.v.-Zugang) · UAW: Akuter Vorlastverlust → Kreislaufkollaps!'
+    ] },
+    { h: '6. Behandlungsablauf als Flussdiagramm (SAA/BPR 2025)', t: [
+      '(Im PDF: Flussdiagramm; Dunkelblau = Start/Prozess, Orange = Entscheidung, Grün = Maßnahme/SAA, Rot = Red Flag/KI.) Die Schritte:',
+      '• **START: V. a. Perikarditis / Tamponade** (Thoraxschmerz, Dyspnoe, Infekt/Trauma) → <c>ABCDE & BPR Basismaßnahmen: Monitoring, SpO₂, NIBP bds., 12-Kanal-EKG < 10 min, Auskultation (Reibegeräusch / leise Herztöne / Lunge).',
+      '• **Obstruktiver Schock / Beck-Trias? (RR < 90, Halsvenenstau, leise Herztöne, Pulsus paradoxus > 10 mmHg)** JA (Tamponade) → SOFORT NA-RUF & BPR Schock: Flachlagerung (KEINE Schocklage!), O₂ hochdosiert (10–15 l/min), 2x i.v.-Zugang; SAA VEL & KI-Check: vorsichtig VEL 250–500 ml (RV-Vorlast stützen); ABSOLUT KI: Glyceroltrinitrat!',
+      '• **Trauma / TCA oder POCUS?** POCUS: NA-Punktion; Trauma: Clamshell / Load & Go → LOAD-AND-GO: Schockraum / Kardiologie, Voranmeldung (ISBAR/ATMIST), Echo/OP.',
+      '• NEIN (stabil) → **12-Kanal-EKG: ST-Hebung?** (Perimyokarditis vs. STEMI präklinisch nicht sicher trennbar!) JA → Anschluss-BPR ACS (bis Ausschluss): Telemetrie, O₂ nur bei SpO₂ < 90 % / Dyspnoe [SAA: Ziel 92–96 %, bei ACS 94–96 %], ASS 250 mg i.v. + Heparin 5.000 I.E. (KI prüfen!).',
+      '• NEIN / Analgesie → **BPR Schmerzen & Re-Evaluation:** OK-Hochlagerung, Paracetamol 1 g (NRS ≥ 3), Morphin 2 mg titriert (NRS ≥ 6); Kontrolle alle 5 min. Transport: Kardiologie / PCI-Klinik. Bei Verschlechterung → sofort zurück zu Tamponade.'
+    ] },
+    { h: '7. Besondere Patientengruppen, NA-Nachforderung & Red Flags', t: [
+      '• **Kinder:** Selten (meist viral oder postoperativ nach Korrektur angeborener Herzfehler). Lange Kompensation durch Tachykardie, danach abrupter Blutdruckabfall. Jede Bradykardie < 60/min gilt als hypoxisch/ischämisch und erfordert sofortige Beatmung/CPR (PLS).',
+      '• **Schwangere:** Ab der 20. SSW komprimiert der Uterus in Rückenlage die V. cava inferior. Bei Perikardtamponade zwingend 15–30° Linksseitenlage (statt flacher Rückenlage!), da sonst der doppelte Vorlastverlust zum sofortigen Kreislaufkollaps führt.',
+      '• **Geriatrie & Multimorbide:** Häufiger urämische Perikarditis (Dialyse), Dressler-Syndrom nach Infarkt oder Hämoperikard unter DOAK/VKA. Vormedikation mit Betablockern maskiert die kompensatorische Tachykardie im obstruktiven Schock!',
+      '• NA-Nachforderung & Recht (§ 2a NotSanG / SAA 2025): Zwingende NA-Indikation bei V. a. Perikardtamponade, obstruktivem Schock, ST-Hebung, instabilen Arrhythmien und TCA.',
+      '**Eigenverantwortliche NotSan-Maßnahmen (§ 2a):** <c>ABCDE, 12-Kanal-EKG, O₂, i.v.-Zugang, VEL-Vorlaststütze, Analgesie (Paracetamol/Morphin), ggf. ACS-Medikation bei unklarer ST-Hebung. POCUS, Perikardiozentese und Clamshell-Thorakotomie sind ärztliche Maßnahmen.',
+      '**RED FLAGS & PRÜFUNGSFALLEN:** (1) Nitro-Falle: Glyceroltrinitrat bei Perikardtamponade oder Rechtsherzkompression führt durch Vorlastsenkung zum sofortigen Herzstillstand! (2)',
+      '**Schmerzabnahme-Falle:** Nachlassender Perikarditisschmerz bei Verschwinden des Reibegeräuschs bedeutet oft nicht Besserung, sondern Entwicklung eines Ergusses/Tamponade! (3) Blinde Punktion: Ohne Sonografie obsolet (RV-Perforation); beim traumatischen Hämoperikard gerinnt das Blut und verstopft Kanülen (Clamshell/Load-and-Go!).'
+    ] },
+    { h: '8. Transportziel, Taktik & Übergabe (ISBAR / ATMIST)', t: [
+      '**Taktik & Zielklinik:** Bei Perikardtamponade striktes Load-and-Go (sofern vor Ort keine POCUS-gezielte Entlastung durch NA erfolgt). Zielklinik bei nicht-traumatischer Peri(myo)karditis/Tamponade: Kardiologie mit Intensivstation, 24/7-Echokardiografie und Herzkatheterlabor. Bei traumatischem Hämoperikard/TCA: Überregionales Traumazentrum (Schockraum mit Thoraxchirurgie).',
+      '**Muster-Übergabe (ISBAR):** I: NotSan [Name], Übergabe Herr K., 64 J. | S: V. a. nicht-traumatische Perikardtamponade im obstruktiven Schock. B: Z. n. Atemwegsinfekt vor 2 Wochen, gestern stechender Thoraxschmerz, seit 1 h zunehmend Dyspnoe und Schwindel. A: Beck-Trias (RR 82/54 mmHg, gestaute Halsvenen, gedämpfte Herztöne), HF 118/min, Pulsus paradoxus 14 mmHg, SpO₂ 89 %, Lunge bds. frei, EKG: Niedervoltage. Therapie: Flachlagerung, 15 l O₂, 2x i.v.-Zugang, 500 ml VEL (kein Nitro!). | R: Sofortige Übernahme in den Schockraum / Intensiv zur Notfall-Echokardiografie und Perikardiozentese.'
+    ] },
+    { h: '9. Verwendete Quellen', t: [
+      '• SAA/BPR 2025 (6-Länder-AG der ÄLRD, Stand 30.04.2025): BPR Basismaßnahmen & <c>ABCDE (S. 73–76), BPR Nichttraumatischer Brustschmerz (S. 102–103), BPR Schmerzen (S. 104–105), BPR Schock (S. 106–107), BPR ACS (S. 116–117), BPR Polytrauma (S. 153–154), BPR ALS/PLS (S. 85–88); SAA ASS (S. 43), Fentanyl (S. 51), Glyceroltrinitrat (S. 55), Heparin (S. 56), Morphin (S. 62), Paracetamol (S. 65), Sauerstoff (S. 68), VEL (S. 71).',
+      '• Schemata_Scores_Gesamtuebersicht_SAA-BPR-2025_NLM.pdf & 00_Gesamt_Krankheitsbilder.pdf: qSOFA, NEWS2, 4H/HITS, Schockformen und Kollisionsregeln.',
+      '• Notfallsanitäter – Retten Kap. 6 (Thieme): Kap. 24.13 Myokarditis und Perikarditis (S. 653–655), Kap. 24.14 Perikardtamponade (S. 656–657), Kap. 27.4.2 Obstruktiver Schock (S. 720–721), Kap. 30.8.4/30.12 Perikardtamponade & TCA (S. 857, 913), Kap. 36 Geriatrische Notfälle.',
+      '• Notfallsanitäter Heute Kap. G & F (Elsevier): Kap. 27.2.2 Perikarditis, Perimyokarditis & Dressler-Syndrom (S. 647–649), Kap. 31.5.4/31.12.3 Traumatische Perikardtamponade & Clamshell-Thorakotomie (S. 801), Kap. 32.4 Obstruktiver Schock (S. 824).'
+    ] }
+  ],
+  faelle_kurz: {
+    c1: 'Mann, 52 J., 82 kg, sitzt **vornübergebeugt**: seit Nachmittag stechender retrosternaler Schmerz (NRS 7), **schlechter beim Einatmen, Husten und Liegen, besser vornübergebeugt**; **grippaler Infekt vor 10 Tagen**. AF 20, Lunge frei, SpO₂ 95 %, HF 104, RR 126/78 re / 124/76 li, 38,1 °C, **kratzendes Reibegeräusch**. EKG: diffuse muldenförmige ST-Hebungen ohne reziproke Senkungen. **Nach 8 min:** Schmerz lässt nach, aber Luftnot, Schwindel; Halsvenen prall gestaut, Reiben weg, Herztöne leise, Lunge frei; AF 26, SpO₂ 88 %, HF 128, **Niedervoltage**, RR 82/56, inspiratorischer RR-Abfall 16 mmHg.'
+  },
+  karten: [
+    { n: 'b1', typ: 'Theorie', q: 'Erkläre, warum akut schon ~150 ml Erguss (bzw. 75–200 ml Blut) einen obstruktiven Schock auslösen, chronisch aber erst > 300 ml – und wie daraus ein Panzerherz entstehen kann.',
+      a: ['Das Perikard ist **kaum dehnbar**: akut steigt der Druck steil an → **RV und Vorhöfe** werden in der Diastole komprimiert → Füllung und Schlagvolumen brechen ein → obstruktiver Schock bis PEA.',
+        'Chronisch dehnt sich der Herzbeutel langsam → erst > 300 ml (bis 2.000 ml) kritisch.',
+        '**Panzerherz:** nicht-seröse Ergüsse vernarben und verkalken → starres Perikard → hohe Füllungsdrücke, wenig Füllung, Einflussstauung.'],
+      lang: [
+        '1. Akute vs. chronische Ergussdynamik: Der Herzbeutel (Perikard) besteht aus einem straffen, nur geringfügig dehnbaren Bindegewebe. Entsteht ein Erguss (serös, hämorrhagisch, purulent oder chylös) innerhalb kurzer Zeit, kann sich das Perikard nicht anpassen. Bereits ab ca. 150 ml (beim traumatischen Hämoperikard laut Notfallsanitäter Heute bereits ab 75–100 ml bzw. laut Retten ab ca. 200 ml) steigt der intraperikardiale Druck steil an. Dieser komprimiert zunächst den dünnwandigen rechten Ventrikel und die Vorhöfe während der Diastole. Die diastolische Füllung bricht ein, das Schlagvolumen (SV) sinkt drastisch und es entsteht ein obstruktiver Schock bis zur pulslosen elektrischen Aktivität (PEA). Entwickelt sich der Erguss hingegen chronisch über Tage bis Wochen, dehnt sich der Herzbeutel langsam auf, sodass erst Volumina von > 300 ml (bis zu vielen 100 ml oder 2.000 ml) hämodynamisch kritisch werden.',
+        '2. Entstehung des Panzerherzens (konstriktive Perikarditis): Während Fibrinablagerungen und seröse Ergüsse folgenlos abheilen können, führen nicht-seröse (z. B. purulente, hämorrhagische) Ergüsse oft zu Granulationsgewebe, Vernarbung und Kalkeinlagerungen. Das starre, geschrumpfte Perikard umklammert das Herz wie ein Panzer, erhöht die Füllungsdrücke in Vorhöfen und Ventrikeln, senkt die diastolische Füllung und verursacht eine chronische obere/untere Einflussstauung sowie langfristig eine Myokardatrophie.',
+        '**Prüfer-Fallstrick:** Verwechseln Sie die akute Ergussmenge (~150 ml bzw. 75–200 ml Blut) nicht mit chronischen Ergüssen (> 300 ml).'
+      ] },
+    { n: 'b2', typ: 'Theorie', q: 'Welche EKG-Zeichen zeigen Perimyokarditis und Tamponade (mit Schwellenwert der Niedervoltage), was ist ein elektrischer Alternans – und welche Regel gilt bei ST-Hebung?',
+      a: ['Perimyokarditis: **diffuse muldenförmige ST-Hebungen** aus aufsteigender S-Zacke, nicht koronar zugeordnet, **ohne reziproke Senkungen**.',
+        'Tamponade: **Niedervoltage** (R < 0,5 mV in den Extremitätenableitungen) und **elektrischer Alternans** (wechselnde R-Amplituden durch das pendelnde Herz).',
+        'Regel: **jeder Thoraxschmerz mit ST-Hebung = STEMI**, bis das Gegenteil bewiesen ist (BPR ACS, PCI-Klinik).'],
+      lang: [
+        '1. Perimyokarditis-EKG: Durch Mitbeteiligung der äußeren Myokardschichten entstehen typischerweise diffuse, muldenförmige ST-Strecken-Hebungen aus einer aufsteigenden S-Zacke über nahezu allen Ableitungen (nicht auf ein koronares Versorgungsgebiet begrenzt), begleitet von T-Wellen-Abflachung/-Negativierung und ohne reziproke ST-Senkungen.',
+        '2. Perikardtamponade-EKG: Typisch (aber nicht immer vorhanden!) ist eine Niedervoltage (R-Zacken-Amplitude < 0,5 mV in den Extremitätenableitungen) durch die elektrische Dämpfung des Ergusses sowie ein elektrischer Alternans (wechselnde R-Zacken-Amplituden und Lagetypen durch das im Erguss pendelnde Herz = Swinging Heart).',
+        '3. Verbindliche Handlungs- und Kollisionsregel: Ein STEMI lässt sich präklinisch im 12-Kanal-EKG nicht sicher gegen eine Perimyokarditis abgrenzen. Deshalb gilt nach BPR ACS und Fachlehrbüchern zwingend: Jeder Thoraxschmerz mit ST-Hebungen muss präklinisch bis zum Beweis des Gegenteils wie ein STEMI (BPR ACS) behandelt werden (inklusive Telemetrie und Transport in eine PCI-Klinik).',
+        '**Prüfer-Fallstrick:** Niemals ST-Hebungen allein wegen jungem Alter oder vorangegangenem Infekt als ‚sichere Perikarditis‘ abtun und ein ACS übersehen!'
+      ] },
+    { n: 'b3', typ: 'Theorie', q: 'Wie grenzt du die Perikardtamponade präklinisch von Spannungspneumothorax, fulminanter LAE und Aortensyndrom / RV-Infarkt ab?',
+      a: ['**Tamponade:** Lunge **frei**, Klopfschall sonor, **leise Herztöne**, gestaute Halsvenen, Pulsus paradoxus, Niedervoltage.',
+        '**Spannungspneu:** einseitig **kein Atemgeräusch, hypersonor**, Trachealdeviation → Entlastungspunktion.',
+        '**LAE:** freie Lunge bei schwerster Dyspnoe, Zyanose, S1Q3 / T-Neg. V1–V3.',
+        '**Aortensyndrom:** RR-Differenz > 20 mmHg (ASS / Heparin KI); **RV-Infarkt:** Hebung II, III, aVF + V3R–V6R (Nitrat KI).'],
+      lang: [
+        'Die präklinische Abgrenzung der Perikardtamponade von ihren wichtigsten Mimics stützt sich auf Auskultation, Perkussion, Halsvenen und Zusatzbefunde (vgl. Gegenüberstellung):',
+        '(Im PDF: Gegenüberstellung Krankheitsbild · Auskultation & Klopfschall · Halsvenen & Leitbefunde · EKG / BPR-Abgrenzung.)',
+        '• **Perikardtamponade:** Lunge beidseits frei (vesikulär), Klopfschall sonor; Herztöne leise/gedämpft · Prall gestaute Halsvenen, Beck-Trias, Pulsus paradoxus (> 10 mmHg), Kußmaul-Zeichen · Niedervoltage (< 0,5 mV), elektr. Alternans; BPR Schock / Nichttraum. Brustschmerz.',
+        '• **Spannungspneumothorax:** Einseitig aufgehobenes Atemgeräusch, hypersonorer Klopfschall · Prall gestaute Halsvenen (außer bei Hypovolämie!), Trachealdeviation, Hautemphysem · Sofortige Thoraxentlastungspunktion (Monaldi 2. ICR MCL) nach SAA.',
+        '• **Fulminante LAE:** Lunge auskultatorisch frei bei schwerster Dyspnoe; Klopfschall sonor · Gestaute Halsvenen, perakute Dyspnoe, pleuritischer Schmerz, persistierende Zyanose · S1Q3-Typ (McGinn-White), T-Neg. V1–V3, RSB; BPR LAE (Wells ≥ 5 & sPESI ≥ 1 → Heparin).',
+        '• **Aortensyndrom / RV-Infarkt:** Lunge frei (ggf. Diastolikum über Erb bei Typ A); Klopfschall sonor · AAS: RR-Differenz > 20 mmHg, Pulsdefizit; RV-Infarkt: gestaute Halsvenen bei Hypotonie · AAS: ASS/Heparin absolut KI! RV-Infarkt: Hebungen II, III, aVF + V3R–V6R; Nitrate KI!'
+      ] },
+    { n: 'b4', typ: 'Warum-Frage', q: 'Warum ist Glyceroltrinitrat bei Perikardtamponade absolut kontraindiziert? Nenne Indikation, Dosis und KI von Paracetamol und die Rolle der VEL bei nicht-traumatischer Tamponade vs. Hämoperikard.',
+      a: ['Das Herz braucht bei Tamponade einen **hohen Füllungsdruck**; Nitro → venöses Pooling → **Vorlast bricht zusammen** → Kollaps / Stillstand (außerdem KI bei RRsys < 100 und Schock).',
+        '**Paracetamol:** NRS ≥ 3 ohne ACS, > 50 kg **1.000 mg** (15–50 kg 15 mg/kg) als Kurzinfusion, keine Repetition; KI Überempfindlichkeit, schwere Leberfunktionsstörung, G6PD-Mangel.',
+        '**VEL nicht-traumatisch:** vorsichtig 250–500 ml stützt den RV-Füllungsdruck. **Hämoperikard mit Blutung:** zurückhaltend, permissive Hypotonie 80–90 mmHg.'],
+      lang: [
+        '1. Absolutes Nitratverbot (Glyceroltrinitrat): Bei einer Perikardtamponade ist die ventrikuläre Füllung durch den äußeren Druck massiv behindert; das Herz ist strikt auf einen hohen venösen Füllungsdruck (Vorlast) angewiesen. Glyceroltrinitrat führt über NO-Freisetzung zum venösen Pooling (Vorlastsenkung) und bricht den letzten Füllungsdruck zusammen → akuter Kreislaufkollaps/Stillstand! Zudem besteht bei Hypotonie (RRsyst < 100 mmHg) und Schock eine absolute Kontraindikation nach SAA Glyceroltrinitrat.',
+        '2. Paracetamol (SAA 2025): Indiziert bei Schmerzen NRS ≥ 3 (ohne ACS). Dosierung (> 50 kgKG): 1.000 mg i.v. (15–50 kgKG: 15 mg/kgKG) als einmalige Kurzinfusion über 15 Minuten (keine Repetition).',
+        '**Absolute KI für NotSan:** Überempfindlichkeit, schwere Leberfunktionsstörung, bekannter G6PD-Mangel.',
+        '3. Differenzierte VEL-Gabe: Bei drohender nicht-traumatischer Tamponade kann eine vorsichtige Gabe von VEL (250–500 ml i.v. unter engmaschiger Kontrolle) den rechtsventrikulären Füllungsdruck erhöhen und gegen den Perikarddruck stabilisieren. Beim traumatischen Hämoperikard mit unkontrollierter Blutung droht durch unkritische Volumengabe jedoch eine Dilutionskoagulopathie und Blutungszunahme (daher zurückhaltend bzw. permissive Hypotonie RRsyst 80–90 mmHg).',
+        '**Prüfer-Fallstrick:** Bei ST-Hebungen und NRS ≥ 6 greift im Zweifel der BPR ACS mit Morphin (2 mg i.v. titriert, max. 10 mg), sofern kein Schock/keine Hypotonie vorliegt.'
+      ] },
+    { n: 'b5', typ: 'Theorie', q: 'Welche Besonderheit gilt bei Perikarditis / Tamponade für Schwangere ab 20. SSW, Urämie, geriatrische Pat. unter Betablocker / Antikoagulanzien und das Dressler-Syndrom?',
+      a: ['**Schwangere:** V.-cava-Kompression + Tamponade = doppelter Vorlastverlust → **15–30° Linksseitenlage** (nie flach auf dem Rücken).',
+        '**Urämie:** urämische Perikarditis; keine NSAR, Dialysemöglichkeit der Zielklinik.',
+        '**Geriatrie:** **Betablocker** verhindern die Warn-Tachykardie; **DOAK / VKA** → rasches Hämoperikard.',
+        '**Dressler:** autoimmune Perikarditis Tage bis Wochen nach Infarkt / Herz-OP – Verwechslung mit **Re-Infarkt**.'],
+      lang: [
+        '1. Schwangere (ab 20. SSW): Der gravide Uterus komprimiert in Rückenlage die V. cava inferior (Vena-cava-Kompressionssyndrom) und senkt die Vorlast zusätzlich zur Tamponade dramatisch. Zwingende 15–30°-Linksseitenlage (oder manuelle Uterusverlagerung) sowie Normotension als Kreislaufziel.',
+        '2. Niereninsuffizienz (Urämie): Toxische Stoffwechselprodukte lösen eine urämische Perikarditis aus.',
+        '**Cave:** Nephrotoxische NSAR (z. B. Ibuprofen) und kolloidale Lösungen sind bei Niereninsuffizienz kontraindiziert; Dialysefähigkeit der Zielklinik beachten.',
+        '3. Geriatrie / Dauermedikation: Unter Betablockern bleibt die kompensatorische Tachykardie bei beginnender Tamponade aus (späte Dekompensation); unter Antikoagulanzien (DOAK/VKA) droht ein rasch progredientes Hämoperikard.',
+        '4. Dressler-Syndrom: Autoimmunvermittelte Perikarditis Tage bis Wochen nach Myokardinfarkt oder Herz-OP durch Antikörperbildung gegen freigesetzte Myokardzellbestandteile. Wichtige Verwechslungsgefahr mit einem Re-Infarkt!',
+        '**Prüfer-Fallstrick:** Bei Schwangeren im obstruktiven Schock niemals flache Rückenlage ohne Linksverlagerung des Uterus anwenden!'
+      ] },
+    { n: 'b6', typ: 'Theorie', q: 'Welche Rolle spielt die Tamponade beim traumatischen Kreislaufstillstand, warum ist die blinde Punktion obsolet, was ist Therapie der Wahl – und was darfst du als NotSan?',
+      a: ['Ursache von **~10 % der TCA** (v. a. penetrierende Verletzungen der „Cardiac Box“).',
+        'Blinde Punktion obsolet: Blut **gerinnt** (Koagel verstopfen die Kanüle), hohe **RV-Verletzungsgefahr**.',
+        'Therapie der Wahl bei TCA < 10 min: notärztliche **Clamshell-Thorakotomie**.',
+        'NotSan (§ 2a / SAA): <c>ABCDE, 12-Kanal-EKG, O₂, Zugänge, vorsichtige VEL, Analgesie, Vorbereitung von POCUS / Punktion / ALS – Perikardiozentese und Thorakotomie sind ärztlich.'],
+      lang: [
+        '1. Traumatisches Hämoperikard (10 % der TCA): Eine Perikardtamponade ist Ursache von ca. 10 % aller traumatischen Kreislaufstillstände (oft penetrierende Verletzungen der ‚Cardiac Box‘, seltener stumpfes Thoraxtrauma). Eine blinde Nadelpunktion ist obsolet, weil (a) das Blut im Herzbeutel rasch gerinnt und Koagel die Kanüle verstopfen, und (b) die Gefahr einer Verletzung des rechten Ventrikels ohne Sonografie extrem hoch ist. Therapie der Wahl bei TCA < 10 min ist die notärztliche Clamshell-Thorakotomie (offene Perikarderöffnung und Koagelausräumung).',
+        '2. Kompetenzabgrenzung (§ 2a NotSanG / SAA/BPR 2025): Perikardiozentese und Clamshell-Thorakotomie sind rein notärztliche Maßnahmen. Bis zum Eintreffen des Notarztes führt der Notfallsanitäter eigenverantwortlich (bei Vorliegen der 4 kumulativen Voraussetzungen des § 2a NotSanG bzw. via Vorab-Delegation § 4 Abs. 2 Nr. 1c/2c): <c>ABCDE-Sicherung, 12-Kanal-EKG, hochdosierte O₂-Gabe, i.v.-Zugänge, vorsichtige VEL-Gabe, Analgesie (BPR Schmerzen) sowie die Vorbereitung von POCUS/Punktion bzw. ALS/TCA-Reanimation durch.',
+        '**Prüfer-Fallstrick:** Im Staatsexamen immer die 4 kumulativen Voraussetzungen des § 2a NotSanG nennen: (1) in Ausbildung erlernt, (2) sicher beherrscht, (3) zur Abwendung von Lebensgefahr/wesentlichen Folgeschäden erforderlich, (4) Notarzt noch nicht verfügbar.'
+      ] },
+    { n: 'c1', typ: 'Fallfrage', fall: 'c1', q: 'Bewerte den 52-Jährigen beim Erstkontakt nach <c>ABCDE: kritisch oder potenziell kritisch, und was ist das führende Problem?',
+      a: ['**Potenziell kritisch:** Infekt + Brustschmerz NRS 7 + HF 104 + Fieber.',
+        'A frei, B AF 20, Lunge frei, SpO₂ 95 % (kompensiert).',
+        '**C führend:** Tachykardie, perikardiales Reiben, retrosternaler Schmerz, noch normoton.',
+        'D GCS 15, BZ 108; E 38,1 °C, kein Trauma.'],
+      lang: [
+        '**Einstufung:** Initial potenziell kritischer Patient (Infekt + retrosternaler Schmerz NRS 7 + Tachykardie 104/min + Temperatur 38,1 °C → Risiko für Perimyokarditis/ACS/Ergussentwicklung).',
+        '**<c>ABCDE-Befund:** <c> Keine kritische Blutung; A frei; B AF 20/min, Lunge bds. frei, SpO₂ 95 % (noch kompensiert); C führendes Problem (Tachykardie 104/min, perikardiales Reibegeräusch, retrosternaler Schmerz, noch normotens); D GCS 15, BZ 108 mg/dl; E Fieber 38,1 °C, kein Trauma.'
+      ] },
+    { n: 'c2', typ: 'Fallfrage', fall: 'c1', q: 'Welche zwei Zusatzfragen musst du beim 52-Jährigen vor weiteren Medikamenten klären?',
+      a: ['**Antikoagulanzien / Blutungsanamnese:** vor ASS / Heparin und wegen Hämoperikard-Risiko.',
+        '**Herz-OP, Koronareingriff, Bestrahlung, Dialyse** in den letzten Wochen: Dressler, iatrogene Tamponade, urämische Perikarditis.',
+        'Vor jeder Nitrat-Erwägung: **PDE-5-Hemmer**.'],
+      lang: [
+        '1. Gerinnungsaktive Medikamente / Antikoagulation & Blutungsanamnese: Zwingend vor eventueller ASS-/Heparin-Gabe (falls Behandlung nach BPR ACS erfolgt) und zur Einschätzung des Hämoperikard-Risikos.',
+        '2. Herz-OPs, Koronareingriffe, Bestrahlungen oder Dialysepflichtigkeit in den letzten Wochen: Abklärung von Dressler-Syndrom, iatrogener Tamponade oder urämischer Perikarditis (zudem bei Frauen Schwangerschaftsausschluss).',
+        '**Prüfer-Fallstrick:** Die Frage nach PDE-5-Hemmern (< 24–48 h) wurde bereits dokumentiert – im Prüfungsgespräch immer aktiv erwähnen, dass sie vor jeder Nitrat-Erwägung Pflicht ist.'
+      ] },
+    { n: 'c3', typ: 'Fallfrage', fall: 'c1', q: 'Warum sind beim 52-Jährigen RR an beiden Armen, 12-Kanal-EKG < 10 min und Auskultation von Herz und Lunge so wichtig – und wie hoch ist sein qSOFA?',
+      a: ['RR beidseits: **Differenz > 20 mmHg** → Aortensyndrom (hier 126 vs. 124 – unauffällig).',
+        '12-Kanal-EKG: ST-Hebungen (Perimyokarditis vs. STEMI) und Niedervoltage erkennen.',
+        'Auskultation: Reiben bzw. dessen Verschwinden, leise Herztöne; freie Lunge gegen Lungenödem.',
+        'qSOFA: RR 126 (0) + AF 20 (0) + GCS 15 (0) = **0** – aber Verlauf beobachten (NEWS2).'],
+      lang: [
+        '1. Beidseitige NIBP-Messung: Pflicht im BPR Nichttraumatischer Brustschmerz (Ausschluss Blutdruckdifferenz > 20 mmHg → Akutes Aortensyndrom; hier 126 vs. 124 mmHg unauffällig).',
+        '2. 12-Kanal-EKG < 10 min: Unverzichtbar zur Erfassung von ST-Hebungen (Perimyokarditis vs. STEMI) und Niedervoltage.',
+        '3. Auskultation Herz & Lunge: Nachweis des systolischen Reibegeräuschs bzw. dessen Verschwinden + leise Herztöne bei Erguss; freie Lunge grenzt vom kardialen Lungenödem ab.',
+        '4. Sepsis-Screening (qSOFA aus Initialwerten): Bei Infektverdacht (Temp. 38,1 °C): RRsyst 126 mmHg (> 100 = 0 Pkt.), AF 20/min (< 22 = 0 Pkt.), GCS 15 (0 Pkt.) → qSOFA = 0 Punkte (initial kein Sepsis-Trigger).',
+        '**Prüfer-Fallstrick:** Auch wenn qSOFA = 0 ist, muss bei Fieber/Tachykardie der Verlauf (z. B. mittels NEWS2) beobachtet werden.'
+      ] },
+    { n: 'c4', typ: 'Fallfrage', fall: 'c1', q: 'Welche Arbeitsdiagnose stellst du beim Erstbefund – und warum darfst du ACS und LAE nicht vorschnell ausschließen?',
+      a: ['**Akute Perimyokarditis** (viral nach Infekt): atem-/lageabhängiger Schmerz, Reiben, Fieber, diffuse muldenförmige ST-Hebungen.',
+        '**STEMI** präklinisch nicht sicher abgrenzbar (erst Troponin / Echo / HKL).',
+        '**LAE** macht ebenfalls atemabhängigen Schmerz, Tachykardie und freie Lunge.',
+        'Keine diagnostische Nitro-Gabe zur Unterscheidung.'],
+      lang: [
+        '**Arbeitsdiagnose:** Akute Perimyokarditis (wahrscheinlich viral nach grippalem Infekt vor 10 Tagen; typischer atem-/liegeabhängiger Schmerz mit Besserung beim Vornüberbeugen, Reibegeräusch, Fieber, diffuse muldenförmige ST-Hebungen). Warum ACS und LAE nicht vorschnell ausschließen?',
+        '• **ACS / STEMI:** Präklinisch ist die sichere Abgrenzung von Perimyokarditis und Myokardinfarkt trotz typischer Klinik und diffuser Hebungen nicht möglich (erst Klinik via Troponin/Echo/HKL).',
+        '• **LAE:** Verursacht ebenfalls atemabhängigen Thoraxschmerz, Tachykardie und freie Lunge (Wells-Score hier allerdings niedrig).',
+        '**Prüfer-Fallstrick:** Keine diagnostische Nitro-Gabe zur ‚Unterscheidung‘ zwischen Perikarditis und Angina pectoris!'
+      ] },
+    { n: 'c5', typ: 'Fallfrage', fall: 'c1', q: 'Wie lagerst du den 52-Jährigen beim Erstkontakt, und braucht er bei SpO₂ 95 % Sauerstoff?',
+      a: ['Kreislaufstabil: Oberkörper **30–60°** hoch bzw. **leicht vorgebeugt sitzen** – nicht flach hinlegen; kein Gehen.',
+        '**Kein O₂** bei SpO₂ 95 % ohne Dyspnoe (BPR ACS Ziel 94–96 %).',
+        'Erst im Twist (SpO₂ 88 %, Dyspnoe, Schock) hochdosiert O₂.'],
+      lang: [
+        '**Lagerung:** Bei kreislaufstabilem Patienten (RR 126/78 mmHg) schmerzerleichternde Oberkörperhochlagerung (30–60°) bzw. leicht vorgebeugte Sitzposition (Patient nicht flach hinlegen, da dies Schmerzen verstärkt!) und strikte körperliche Schonung (kein Gehen).',
+        '**Oxygenierung (SAA Sauerstoff / BPR ACS):** Bei SpO₂ 95 % ohne Dyspnoe ist keine Routine-O₂-Gabe indiziert (Grenzwert im BPR ACS: erst bei SpO₂ < 90 % oder Dyspnoe/Herzinsuffizienz; Ziel-SpO₂ 94–96 %).',
+        '**Prüfer-Fallstrick:** Erst im Twist (SpO₂ 88 % + Dyspnoe + Schock) wird hochdosiert Sauerstoff gegeben!'
+      ] },
+    { n: 'c6', typ: 'Fallfrage', fall: 'c1', q: 'NRS 7 und diffuse ST-Hebungen: Wie entscheidest du beim 52-Jährigen über ASS, Heparin, Morphin, Paracetamol und Glyceroltrinitrat?',
+      a: ['ST-Hebung → **wie STEMI**: Telemetrie, PCI-Klinik, **Morphin** 2 mg-weise bis 10 mg (Ziel NRS ≤ 3).',
+        '**ASS 250 mg i.v. + Heparin 5.000 I.E.** nach Ausschluss Aortensyndrom / Blutung – bei Erguss-Verdacht Rücksprache (Blutung ins Perikard).',
+        'Ohne ACS-Verdacht: **Paracetamol 1.000 mg** (NRS ≥ 3), bei NRS ≥ 6 plus Morphin.',
+        '**Nitro:** nicht routinemäßig, bei Erguss-Verdacht kontraindiziert.'],
+      lang: [
+        '**Kollisionsregelung im BPR Nichttraumatischer Brustschmerz:**',
+        '1. Bei Verdacht auf Perimyokarditis mit ST-Hebungen gilt die Sicherheitsregel ‚Behandlung wie STEMI bis zum Beweis des Gegenteils‘: Telemetrie an PCI-Klinik, i.v.-Zugang. Bei NRS 7/10 ist Morphin (2 mg langsam i.v. alle 3–4 min, max. 10 mg; Ziel NRS ≤ 3) indiziert (KI ausgeschlossen: GCS 15, keine Atemdepression, RR > 100 mmHg, > 21 kgKG). Nach BPR ACS zudem ASS 250 mg i.v. + Heparin 5.000 I.E. i.v. (nach sicherem Ausschluss Aortensyndrom/Blutung – Cave: bei starkem Verdacht auf Perikarderguss/Hämoperikard Rücksprache mit (Tele-)Notarzt wegen Blutungsrisiko in den Herzbeutel!).',
+        '2. Ohne ACS-Verdacht (BPR Schmerzen): Bei NRS ≥ 3 zunächst Paracetamol 1.000 mg i.v. als Kurzinfusion über 15 min (antipyretisch + analgetisch; keine KI), bei NRS ≥ 6 ergänzt durch Morphin 2 mg i.v. titriert.',
+        '3. Glyceroltrinitrat: Auch initial nicht routinemäßig beim ACS und bei Perikarditis/Ergussverdacht extrem zurückhaltend bzw. kontraindiziert.',
+        '**Prüfer-Fallstrick:** Fehlende ärztliche Rücksprache / fehlende Begründung bei ASS/Heparin trotz Perikarditis-Verdacht: Lehrbücher fordern bei ST-Hebung STEMI-Therapie, während bei Erguss/Tamponade Antikoagulation gefährlich ist – im Examen beide Perspektiven sauber abwägen!'
+      ] },
+    { n: 'c7', typ: 'Fallfrage', fall: 'c1', q: 'Nach 8 min: Schmerz weg, Reiben weg, Herztöne leise, Halsvenen gestaut, RR 82/56, Pulsus paradoxus 16 mmHg, Niedervoltage. Was ist passiert, und was tust du sofort?',
+      a: ['**Akute Perikardtamponade** mit obstruktivem Schock (Beck-Trias, Pulsus paradoxus, Niedervoltage).',
+        '**Flach lagern** (keine Schocklage), **O₂ 10–15 l/min** über Reservoirmaske.',
+        '2. großlumiger Zugang, **VEL 250–500 ml** unter RR- und Auskultationskontrolle.',
+        '**Verboten:** Nitro, weiteres Morphin, erneut ASS / Heparin. Sofort Notarzt.'],
+      lang: [
+        '**Diagnose im Twist:** Übergang der exsudativen Perikarditis in eine akute Perikardtamponade mit obstruktivem Schock! Beweisend sind das plötzliche Nachlassen des Reibeschmerzes, das Verschwinden des Reibegeräuschs, die komplette Beck-Trias (Hypotonie 82/56 mmHg, prall gestaute Halsvenen, leise/gedämpfte Herztöne), der Pulsus paradoxus (inspiratorischer RR-Abfall 16 mmHg > 10 mmHg) sowie die Niedervoltage (< 0,5 mV) im EKG.',
+        '**Sofortmaßnahmen:**',
+        '• **Lagerung:** Sofortige Flachlagerung (keine Schocklage bei obstruktivem Schock/Herzbeutelkompression; bei leichter Dyspnoe minimaler OK-Winkel tolerierbar, solange RR es zulässt).',
+        '• **Sauerstoff:** Sofort hochdosierte O₂-Gabe (10–15 l/min über Maske mit Reservoir bei SpO₂ 88 % und Schock).',
+        '• **Volumen (SAA VEL):** 2. großlumigen i.v.-Zugang etablieren, vorsichtige Gabe von 250–500 ml VEL i.v. unter engmaschiger RR- und Auskultationskontrolle (Erhöhung des rechtsventrikulären Füllungsdrucks gegen den Perikarddruck).',
+        '• **STRIKTE VERBOTE:** Kein Glyceroltrinitrat (tödlicher Vorlastkollaps!), kein Morphin bei RR 82/56 mmHg (Vasodilatation!), keine erneute ASS/Heparin-Gabe (Hämoperikard-Risiko!).',
+        '**Prüfer-Fallstrick:** Im Schock bei Tamponade darf Morphin wegen Vasodilatation/Hypotonie nicht weiter appliziert werden – stattdessen Flachlage, O₂, VEL und sofortiger Notarztruf.'
+      ] },
+    { n: 'c8', typ: 'Fallfrage', fall: 'c1', q: 'Was kontrollierst du nach den Akutmaßnahmen wie oft, woran erkennst du Erfolg, und welche Komplikation droht?',
+      a: ['EKG, SpO₂, Puls kontinuierlich; **NIBP alle 2–5 min** und nach jedem VEL-Bolus; Rekap, GCS, Halsvenen.',
+        'Erfolg: RRsys ≥ 90–100, SpO₂ > 92–94 %, bessere Vigilanz, weniger Tachykardie.',
+        'Drohend: **PEA** – ALS-Bereitschaft; bei Stillstand 4H/HITS → Tamponade.'],
+      lang: [
+        '• **Kontrollintervall:** Kontinuierliches EKG-, SpO₂- und Puls-Monitoring; NIBP-Messung engmaschig alle 2–5 Minuten (bzw. nach jedem VEL-Bolus), Rekap-Zeit, Vigilanz (GCS) und Halsvenenfüllung prüfen.',
+        '• **Erfolgskriterien:** RRsyst-Anstieg ≥ 90–100 mmHg, Besserung von SpO₂ (> 92–94 %) und Vigilanz, Abnahme von Tachykardie/Zyanose.',
+        '• **Drohende Komplikation:** Rasche Progression in eine pulslose elektrische Aktivität (PEA) als Endpunkt des obstruktiven Schocks (permanente Defibrillations- und ALS-Bereitschaft; bei Stillstand ‚4 H & HITS‘ → Herzbeuteltamponade!).'
+      ] },
+    { n: 'c9', typ: 'Fallfrage', fall: 'c1', q: 'Warum musst du den Notarzt nachfordern, und entscheidest du dich für Load-and-Go oder Stay-and-Play?',
+      a: ['NA **zwingend**: obstruktiver Schock, Katecholamine / Narkose, POCUS und **Perikardiozentese** (ärztlich).',
+        '**Load-and-Go** (Load-go-and-treat) mit Sonderrechten im Rendezvous: Entlastung im RTW ohne NA nicht möglich, Stillstand in 5–10 min möglich.',
+        'Keine blinde Punktion – rasch in die Klinik.'],
+      lang: [
+        '**Notarzt-Nachforderung:** Absolut zwingend (Nachforderung sofort bei Erstkontakt bzw. allerspätestens beim Twist mit höchster Dringlichkeit/Rendezvous). Begründung: Manifester obstruktiver Schock, Bedarf an Katecholaminen/Narkose und ggf. präklinischer POCUS-Sonografie sowie ultraschallgezielter Perikardiozentese (rein notärztliche Maßnahme).',
+        '**Taktik:** Klares Load-and-Go (bzw. Load-go-and-treat)! Da eine kausale Entlastung des Herzbeutels im RTW ohne POCUS/NA nicht möglich ist und sich innerhalb von 5–10 Minuten ein Kreislaufstillstand entwickeln kann, darf am Einsatzort keine Zeit verloren werden. Transport unter Sonder- und Wegerechten im Rendezvous mit dem NEF.',
+        '**Prüfer-Fallstrick:** Eine blinde Perikardpunktion ohne Sonografie ist auch für den Notarzt wegen des extremen Risikos einer RV-Verletzung zu vermeiden – daher rascher Kliniktransport!'
+      ] },
+    { n: 'c10', typ: 'Fallfrage', fall: 'c1', q: 'Welche Zielklinik wählst du für den 52-Jährigen, und wie lautet deine ISBAR-Übergabe?',
+      a: ['Maximalversorger / kardiologisches Zentrum mit **Schockraum, 24/7-Echo, Herzkatheter, Intensivstation** (ideal Herzchirurgie); Voranmeldung.',
+        'ISBAR: akute Tamponade im obstruktiven Schock nach Perimyokarditis; Infekt, Reiben, ST-Hebungen, Umschlag vor 10 min; Beck-Trias, Pulsus paradoxus 16 mmHg, Niedervoltage; 2 Zugänge, 500 ml VEL – Empfehlung Echo + Perikardiozentese.'],
+      lang: [
+        '**Zielklinik:** Haus der Maximalversorgung / Kardiologisches Zentrum mit Schockraum, 24/7-Echokardiografie, Herzkatheterlabor (CPU) und kardiologischer Intensivstation (ideal: Herzchirurgie). Obligate telefonische Voranmeldung.',
+        '**Muster-Übergabe nach ISBAR:**',
+        '• **I (Identify):** NotSan [Name], RTW 1/83-1, wir übergeben Herrn M., 52 Jahre, mit NEF-Begleitung.',
+        '• **S (Situation):** Akute Perikardtamponade im obstruktiven Schock nach Perimyokarditis.',
+        '• **B (Background):** Vor 10 Tagen Virusinfekt; initial stechende, atemabhängige Brustschmerzen mit Reibegeräusch und diffusen ST-Hebungen; vor 10 Minuten akuter Umschlag mit Schmerzabnahme und Kreislaufeinbruch.',
+        '• **A (Assessment):** Beck-Trias positiv (RR 82/56 mmHg, gestaute Halsvenen, leise Herztöne), Pulsus paradoxus 16 mmHg, HF 128/min mit Niedervoltage (< 0,5 mV), SpO₂ unter 15 l O₂ auf 93 % stabilisiert.',
+        '• **R (Recommendation):** 2x i.v.-Zugänge, 500 ml VEL i.v. laufend; wir empfehlen sofortige Schockraumübernahme zur Notfall-Echokardiografie und Perikardiozentese.'
+      ] },
+    { n: 'k1', typ: 'Kurzabfrage', q: 'Perikarditis: Wie unterscheidet sich der Schmerz vom ACS, und welche Befunde stützen den Verdacht?',
+      a: ['**Stechend, atem- und lageabhängig:** schlechter im Liegen / beim Einatmen / Husten, **besser vornübergebeugt**.',
+        'Infekt vor Tagen / Wochen, Fieber, **Perikardreiben**.',
+        'EKG: **diffuse muldenförmige ST-Hebungen ohne reziproke Senkungen** – trotzdem wie STEMI behandeln.'] },
+    { n: 'k2', typ: 'Kurzabfrage', q: 'Perikardtamponade: Nenne die klinischen Zeichen und EKG-Befunde.',
+      a: ['**Beck-Trias:** Hypotonie, gestaute Halsvenen, leise Herztöne.',
+        '**Pulsus paradoxus > 10 mmHg**, **Kußmaul-Zeichen**, Tachykardie, Dyspnoe, Zyanose; **Lunge frei, Klopfschall sonor**.',
+        'EKG: **Niedervoltage < 0,5 mV**, **elektrischer Alternans**, Sinustachykardie.',
+        'Warnzeichen: Schmerz und Reiben verschwinden plötzlich.'] },
+    { n: 'k3', typ: 'Kurzabfrage', q: 'Perikardtamponade: Was tust du als NotSan – und was ist verboten?',
+      a: ['**Flach** (keine Schocklage; Schwangere Linksseitenlage), O₂ hochdosiert bei Schock / schwerer Atemnot.',
+        '2 großlumige Zugänge, **VEL 250–500 ml** (Trauma zurückhaltend).',
+        'Sofort **Notarzt**, Load-and-Go, Voranmeldung (Echo, Perikardiozentese / Clamshell).',
+        '**Verboten:** Glyceroltrinitrat, Morphin im Schock, ASS / Heparin bei Hämoperikard-Verdacht.'] },
+    { n: 'k4', typ: 'Kurzabfrage', q: 'Perikarditis / Tamponade: Welche Prüfungsfallen gibt es bei Nitro-Gabe, bei nachlassendem Schmerz und bei der Perikardpunktion – und wann forderst du zwingend den Notarzt?',
+      a: ['**Nitro-Falle:** Glyceroltrinitrat bei Tamponade / Rechtsherzkompression → Vorlastkollaps, Stillstand.',
+        '**Schmerzabnahme-Falle:** Schmerz und Reiben verschwinden = oft **Erguss / Tamponade**, nicht Besserung.',
+        '**Blinde Punktion:** ohne Sonografie obsolet (RV-Perforation; beim Hämoperikard gerinnt das Blut) → Clamshell / Load-and-Go.',
+        'NA zwingend: V. a. **Tamponade**, obstruktiver Schock, **ST-Hebung**, instabile Arrhythmie, **TCA**.'] },
+    { n: 'k5', typ: 'Kurzabfrage', q: 'Perikardtamponade: Ab welcher Ergussmenge droht sie akut bzw. chronisch, ab welchem inspiratorischen RRsys-Abfall liegt ein Pulsus paradoxus vor, und welche R-Amplitude in den Extremitätenableitungen gilt als Niedervoltage?',
+      a: ['Akut schon ab **~150 ml** Erguss (traumatisch **75–200 ml** Blut), chronisch erst **> 300 ml** (bis 2.000 ml).',
+        'Pulsus paradoxus: inspiratorischer RRsys-Abfall **> 10 mmHg**.',
+        'Niedervoltage: R-Zacken **< 0,5 mV** in den Extremitätenableitungen.'] }
+  ]
+});
+
+
 ;// ---- data/krankheitsbilder/icb.js ----
 /* Krankheitsbild: Intrazerebrale Blutung (ICB) & Hirndruckmanagement (Gebiet Neuro).
  * Quelle: Sources/Themenbloecke/A2_Neuro_ICB_Hirndruckmanagement.pdf (Hauptteil + Fragen & Antworten, eingepflegt 09.12.2026, Fahrplan Schritt 35.2),
@@ -28914,6 +29953,8 @@ window.ET = window.ET || {};
       $('#whub').hidden = !!q;
       if (q && !IDX) IDX = wissenIndex();   // erst beim ersten Tippen aufbauen
       hits = q && srch ? srch.searchHits(IDX, q) : [];
+      { const top = [], rest = [], per = {};   // Schritt 39: eine Trefferart höchstens 6 der 12 Plätze (sonst verdrängen lange Krankheitsbild-Volltexte Leitbefunde und Lernseiten)
+        hits.forEach(e => ((per[e.type] = (per[e.type] || 0) + 1) <= MAX / 2 && top.length < MAX ? top : rest).push(e)); hits = top.concat(rest); }
       $('#whits').innerHTML = !q ? '' : hits.length
         ? ET.hubRows(hits.slice(0, MAX).map(e => [e.href, e.icon, e.name, e.type + (e.sub ? ' · ' + e.sub : '')])) + (hits.length > MAX ? `<p class="note">${hits.length - MAX} weitere Treffer – genauer suchen.</p>` : '')
         : `<p class="empty">Nichts gefunden zu „${esc(q)}“. Weniger Wörter versuchen.</p>`;

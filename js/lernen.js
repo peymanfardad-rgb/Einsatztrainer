@@ -143,6 +143,8 @@ window.ET = window.ET || {};
       $('#whub').hidden = !!q;
       if (q && !IDX) IDX = wissenIndex();   // erst beim ersten Tippen aufbauen
       hits = q && srch ? srch.searchHits(IDX, q) : [];
+      { const top = [], rest = [], per = {};   // Schritt 39: eine Trefferart höchstens 6 der 12 Plätze (sonst verdrängen lange Krankheitsbild-Volltexte Leitbefunde und Lernseiten)
+        hits.forEach(e => ((per[e.type] = (per[e.type] || 0) + 1) <= MAX / 2 && top.length < MAX ? top : rest).push(e)); hits = top.concat(rest); }
       $('#whits').innerHTML = !q ? '' : hits.length
         ? ET.hubRows(hits.slice(0, MAX).map(e => [e.href, e.icon, e.name, e.type + (e.sub ? ' · ' + e.sub : '')])) + (hits.length > MAX ? `<p class="note">${hits.length - MAX} weitere Treffer – genauer suchen.</p>` : '')
         : `<p class="empty">Nichts gefunden zu „${esc(q)}“. Weniger Wörter versuchen.</p>`;
