@@ -66,7 +66,8 @@
       score: [
         { l: 'HWS manuell stabilisiert', any: ['hws', 'stiffneck'], pts: 1, by: 4, why: 'Mechanismus Radfahrer gegen Pkw: HWS-Trauma bis zum Ausschluss annehmen (BPR Polytrauma).' },
         { l: 'Kreislauf beurteilt (Rekapillarisierung, Puls)', all: ['haut', 'puls'], pts: 2, by: 6, why: 'Beim Kind sind Tachykardie und verlängerte Rekapillarisierung die frühen Schockzeichen – der Blutdruck fällt erst spät.' },
-        { l: 'Bodycheck: Prellmarke im Oberbauch gefunden', any: ['bodycheck'], pts: 2, by: 8, why: 'Lenkerende im Bauch: kleine Prellmarke, große innere Verletzung (Milz, Leber, Pankreas).' },
+        { l: 'Abdomen untersucht (IAPPF: Palpation)', any: ['ab_pa'], pts: 1, by: 10, why: 'Abwehrspannung links oben + Schulterschmerz links (Kehr-Zeichen) = V.a. Milzverletzung: Load and go, Traumazentrum mit Kinderchirurgie.' },
+        { l: 'Prellmarke im Oberbauch gefunden (Inspektion / Bodycheck)', any: ['ab_i', 'bodycheck'], pts: 2, by: 8, why: 'Lenkerende im Bauch: kleine Prellmarke, große innere Verletzung (Milz, Leber, Pankreas).' },
         { l: 'Monitoring (EKG, SpO₂, RR)', all: ['monitor', 'spo2', 'rr'], pts: 1, by: 10, why: '' },
         { l: 'Zugang i.v. oder i.o.', any: ['iv', 'io'], pts: 1, by: 14, why: 'Gelingt beim Kind im Schock kein schneller i.v.-Zugang, früh i.o.' },
         { l: 'VEL gewichtsbezogen', any: ['vel'], pts: 2, by: 16, why: 'SAA VEL: ≤ 12 Jahre 10 ml/kg i.v. (hier 240 ml), Repetition nach Kreislauf. Prüfungswissen nennt 20 ml/kg – es gilt die SAA.' },

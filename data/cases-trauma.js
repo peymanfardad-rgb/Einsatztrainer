@@ -228,6 +228,7 @@
         { l: 'Thoraxentlastungspunktion', any: ['entlastung'], pts: 3, by: 6, why: 'SAA Thoraxentlastung: 2. ICR MCL oder 4. ICR vordere Axillarlinie, Kanüle > 8 cm, Oberrand der Rippe.' },
         { l: 'Sauerstoff / Beatmung', any: ['o2', 'beutel'], pts: 1, by: 6, why: '' },
         { l: 'Notarzt / RTH nachgefordert', any: ['nachalarm', 'na'], pts: 1, by: 5, why: 'Allein mit einem kritischen Polytrauma: früh Notarzt anfordern.' },
+        { l: 'C: Abdomen als Blutungsquelle erkannt', any: ['ab_pa', 'bodycheck'], pts: 1, by: 12, why: 'Prellmarke und Abwehrspannung im rechten Oberbauch (Leber) + Schock: Load and go, Schockraum mit Chirurgie.' },
         { l: 'Beckenschlinge', any: ['beckenschlinge'], pts: 2, by: 12, why: 'Prellmarke am Becken + Schock: früh Beckenschlinge (BPR kritische Blutung).' },
         { l: 'Zugang (i.o. bei zentralisierten Venen)', any: ['io', 'iv'], pts: 1, by: 12, why: 'Humerus proximal: hohe Flussrate.' },
         { l: 'VEL + Tranexamsäure', all: ['vel', 'txa'], pts: 2, by: 18, why: 'Mit SHT keine permissive Hypotonie – Ziel Normotonie.' },

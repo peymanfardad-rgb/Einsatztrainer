@@ -186,7 +186,8 @@
         { t: 9, text: 'Herr L. trübt ein, der Radialispuls ist nicht mehr tastbar.', unless: ['entlastung'], err: 'Spannungspneumothorax mit Schock nicht entlastet: drohender Kreislaufstillstand (PEA).' }
       ],
       score: [
-        { l: 'Thorax auskultiert', any: ['auskult'], pts: 2, by: 3, why: 'Einseitig aufgehobenes Atemgeräusch, hypersonorer Klopfschall.' },
+        { l: 'Thorax auskultiert', any: ['auskult'], pts: 2, by: 3, why: 'Einseitig aufgehobenes Atemgeräusch.' },
+        { l: 'Thorax perkutiert (hypersonor rechts)', any: ['th_pe'], pts: 1, by: 4, why: 'Fehlendes Atemgeräusch + hypersonorer Klopfschall auf derselben Seite = Pneumothorax; mit gestauten Halsvenen und Schock = Spannungspneumothorax. Dumpfer Klopfschall spräche für einen Hämatothorax.' },
         { l: 'Thoraxentlastungspunktion', any: ['entlastung'], pts: 4, by: 6, why: 'Spannungspneumothorax mit Schock: sofortige Entlastung, 2. ICR MCL oder 4./5. ICR vordere Axillarlinie, Kanüle > 8 cm.' },
         { l: 'Sauerstoff hochdosiert', any: ['o2'], pts: 2, by: 3, why: '' },
         { l: 'HWS-Stabilisierung', any: ['hws'], pts: 1, why: 'Hochrasanztrauma.' },
@@ -382,6 +383,7 @@
       score: [
         { l: 'HWS sofort stabilisiert', any: ['hws'], pts: 3, by: 2, why: '' },
         { l: 'Neurologie geprüft', any: ['neuro'], pts: 2, why: 'Motorik, Sensibilität, Höhe des Ausfalls.' },
+        { l: 'Bauchatmung erkannt (Thorax-Inspektion)', any: ['th_i', 'auskult'], pts: 1, why: 'Reine Zwerchfellatmung: Die Interkostalmuskulatur ist ausgefallen – Läsion in Höhe der unteren HWS, Gefahr der Erschöpfung.' },
         { l: 'Achsengerechte Immobilisation', any: ['vakuum'], pts: 2, why: '' },
         { l: 'Wärmeerhalt', any: ['waerme', 'kleidung'], pts: 2, why: 'Gestörte Temperaturregulation unterhalb der Läsion.' },
         { l: 'Sauerstoff', any: ['o2'], pts: 1, why: 'Atemmuskulatur teilweise ausgefallen.' },
@@ -818,6 +820,7 @@
       score: [
         { l: 'Mutterpass', any: ['geb_anam'], pts: 2, why: 'Hinweis auf Placenta praevia.' },
         { l: 'Keine vaginale Untersuchung', none: ['vaginal'], pts: 3, why: 'Gefahr der massiven Blutung aus der Plazenta.' },
+        { l: 'Bauch getastet (IAPPF: Palpation)', any: ['ab_pa', 'bodycheck'], pts: 1, why: 'Weicher, schmerzloser Uterus + hellrote Blutung = Placenta praevia; harter, schmerzhafter Uterus + dunkle Blutung = vorzeitige Plazentalösung.' },
         { l: 'Linksseitenlage', any: ['linksseite', 'seitenlage'], pts: 3, why: '' },
         { l: 'Zugang + VEL', all: ['iv', 'vel'], pts: 2, why: '' },
         { l: 'Keine Tranexamsäure', none: ['txa'], pts: 1, why: 'Schwangerschaft = Kontraindikation (SAA).' },
@@ -869,6 +872,7 @@
       score: [
         { l: 'Schwangerschaft erfragt', any: ['sampler'], pts: 3, why: 'Jede gebärfähige Patientin mit Unterbauchschmerz und Kollaps: EUG, bis das Gegenteil bewiesen ist.' },
         { l: 'Schmerzanamnese (Kehr-Zeichen)', any: ['opqrst'], pts: 1, why: 'Schulterschmerz durch Zwerchfellreizung.' },
+        { l: 'Abdomen untersucht (IAPPF: Palpation)', any: ['ab_pa', 'bodycheck'], pts: 2, why: 'Druckschmerz und Abwehrspannung im linken Unterbauch + Kollaps: Blut im Bauchraum – rupturierte EUG, bis das Gegenteil bewiesen ist.' },
         { l: 'Schocklage', any: ['schocklage'], pts: 1, why: '' },
         { l: 'Zugang + VEL', all: ['iv', 'vel'], alt: [['iv', 'druckinf']], pts: 2, why: 'Permissive Hypotonie RRsys 80–90 mmHg.' },
         { l: 'Analgesie', any: ['esketamin', 'morphin'], pts: 1, why: '' },
@@ -916,7 +920,8 @@
       },
       score: [
         { l: 'Schmerzanamnese', any: ['opqrst'], pts: 2, why: 'Viszeraler Kolikschmerz: krampfartig, schlecht lokalisierbar, vegetativ.' },
-        { l: 'Abdomen untersucht', any: ['bodycheck'], pts: 2, why: 'Abwehrspannung? Peritonismus? Ileus?' },
+        { l: 'Abdomen untersucht (IAPPF: Palpation)', any: ['ab_pa', 'bodycheck'], pts: 2, why: 'Druckschmerz rechter Oberbauch, Murphy-Zeichen positiv, keine Abwehrspannung: Gallenkolik ohne Peritonitis.' },
+        { l: 'Peritonismus ausgeschlossen (Erschütterung, Psoas)', any: ['ab_f'], pts: 1, why: 'Kein Erschütterungsschmerz, Psoas negativ: kein Hinweis auf Cholezystitis mit Peritonitis oder Appendizitis.' },
         { l: '12-Kanal-EKG', any: ['ekg12'], pts: 2, why: 'Bei jedem unklaren Oberbauchschmerz Hinterwandinfarkt ausschließen.' },
         { l: 'Entlastungslagerung', any: ['knierolle'], pts: 1, why: '' },
         { l: 'Analgesie (keine Analgesiekarenz)', any: ['nalbuphin', 'morphin', 'fentanyl', 'esketamin'], pts: 2, by: 12, why: 'Analgesie entspannt die Bauchdecke und verschleiert die Diagnose nicht.' },
