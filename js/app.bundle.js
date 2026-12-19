@@ -21887,15 +21887,15 @@ window.ET_KV.push(
   function measuredRate(key, hf) { const r = R[key]; return hf || r.hf; }
 
   // ---------- Papier-SVG ----------
-  // 25 mm/s, 10 mm/mV. Einheiten im SVG = mm.
+  // Rhythmusstreifen 25 mm/s, 12-Kanal 50 mm/s (Standard Deutschland), jeweils 10 mm/mV. Einheiten im SVG = mm.
   let gid = 0;
   function gridDefs(id) {
     return `<defs><pattern id="gs${id}" width="1" height="1" patternUnits="userSpaceOnUse"><path d="M1 0H0V1" fill="none" stroke="var(--grid-fine)" stroke-width=".08"/></pattern>
     <pattern id="gb${id}" width="5" height="5" patternUnits="userSpaceOnUse"><rect width="5" height="5" fill="url(#gs${id})"/><path d="M5 0H0V5" fill="none" stroke="var(--grid-bold)" stroke-width=".18"/></pattern></defs>`;
   }
-  function pathFor(fn, t0, dur, x0, y0, step = 0.004) {
+  function pathFor(fn, t0, dur, x0, y0, step = 0.004, mmps = 25) {
     let d = '';
-    for (let t = 0; t <= dur; t += step) { const x = x0 + t * 25, y = y0 - fn(t0 + t) * 10; d += (d ? 'L' : 'M') + x.toFixed(2) + ' ' + y.toFixed(2); }
+    for (let t = 0; t <= dur; t += step) { const x = x0 + t * mmps, y = y0 - fn(t0 + t) * 10; d += (d ? 'L' : 'M') + x.toFixed(2) + ' ' + y.toFixed(2); }
     return d;
   }
   function stripSVG(key, opts = {}) {
@@ -21915,7 +21915,6 @@ window.ET_KV.push(
     V1: { p: .08, q: 0, r: .22, s: -1.0, t: .05 }, V2: { p: .08, q: 0, r: .4, s: -1.25, t: .4 }, V3: { p: .08, q: 0, r: .8, s: -.8, t: .45 },
     V4: { p: .1, q: -.05, r: 1.3, s: -.4, t: .45 }, V5: { p: .1, q: -.08, r: 1.2, s: -.2, t: .35 }, V6: { p: .1, q: -.08, r: .9, s: -.1, t: .3 }
   };
-  const ORDER = [['I', 'aVR', 'V1', 'V4'], ['II', 'aVL', 'V2', 'V5'], ['III', 'aVF', 'V3', 'V6']];
   const INFARCT = {
     normal: { name: 'Kein Infarktbild', st: {} },
     inferior: { name: 'Hinterwand (inferior)', st: { II: .25, III: .32, aVF: .28, I: -.12, aVL: -.18, V2: -.05 } },
@@ -21928,23 +21927,26 @@ window.ET_KV.push(
   // Rhythmus mit Kammerkomplexen? (Kammerflimmern, Asystolie usw. → kein 12-Kanal, nur Rhythmusstreifen)
   const canTwelve = (k) => !!R[k] && R[k].gen(0, 4, R[k].hf || 60).some(b => !b.pOnly);
   // 12-Kanal-Bild: type = Infarkt-/ST-Muster (INFARCT), rh = Rhythmus (R, Standard Sinus) – z.B. VT, AV-Block III° oder Vorhofflimmern
+  // 50 mm/s im deutschen Format: links Extremitäten (I–aVF), rechts Brustwand (V1–V6), je 2,5 s; darunter 5 s Ableitung II.
+  // Gleiche Breite wie früher das 4×3-Format bei 25 mm/s (250 mm) – Komplexe doppelt so breit, Blatt höher.
+  const MMPS12 = 50, COLS12 = [['I', 'II', 'III', 'aVR', 'aVL', 'aVF'], ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']];
   function twelveSVG(type = 'normal', hf = 72, rh) {
     const id = ++gid, inf = INFARCT[type] || INFARCT.normal;
-    const colW = 62.5, rowH = 32, W = colW * 4, H = rowH * 3 + 34;
+    const seg = 2.5, colW = seg * MMPS12, rowH = 30, W = colW * 2, top = 6 * rowH, H = top + 34;
     const rd = canTwelve(rh) && rh !== 'stemi' ? R[rh] : R.sinus, bg = rd.bg || (() => 0);
     const beats = rd.gen(-0.5, 12, hf || rd.hf);
     let paths = '', labels = '';
-    ORDER.forEach((row, ri) => row.forEach((ld, ci) => {
+    COLS12.forEach((col, ci) => col.forEach((ld, ri) => {
       const lp = { ...LEADS[ld], st: inf.st[ld] || 0 };
-      const t0 = ci * 2.5;
       const fn = (t) => { let v = bg(t); for (const b of beats) { const x = t - b.t; if (x > -0.45 && x < 0.6) v += beatV(x, b, lp); } return v; };
-      paths += `<path d="${pathFor(fn, t0, 2.5, ci * colW, ri * rowH + 18)}" fill="none" stroke="var(--trace)" stroke-width=".3"/>`;
-      labels += `<text x="${ci * colW + 1.5}" y="${ri * rowH + 6}" font-size="3.2" font-weight="600" fill="var(--ink)">${ld}</text>`;
+      paths += `<path d="${pathFor(fn, ci * seg, seg, ci * colW, ri * rowH + 17, 0.004, MMPS12)}" fill="none" stroke="var(--trace)" stroke-width=".3"/>`;
+      labels += `<text x="${ci * colW + 1.5}" y="${ri * rowH + 5}" font-size="3.2" font-weight="600" fill="var(--ink)">${ld}</text>`;
     }));
     const rfn = (t) => { let v = bg(t); for (const b of beats) { const x = t - b.t; if (x > -0.45 && x < 0.6) v += beatV(x, b, LEADS.II); } return v; };
-    paths += `<path d="${pathFor(rfn, 0, 10, 0, 3 * rowH + 22)}" fill="none" stroke="var(--trace)" stroke-width=".3"/>`;
-    labels += `<text x="1.5" y="${3 * rowH + 8}" font-size="3.2" font-weight="600" fill="var(--ink)">II</text>`;
-    return `<svg class="paper twelve" viewBox="0 0 ${W} ${H}" role="img" aria-label="12-Kanal-EKG">${gridDefs(id)}
+    paths += `<path d="${pathFor(rfn, 0, 2 * seg, 0, top + 20, 0.004, MMPS12)}" fill="none" stroke="var(--trace)" stroke-width=".3"/>`;
+    labels += `<text x="1.5" y="${top + 6}" font-size="3.2" font-weight="600" fill="var(--ink)">II</text>`;
+    labels += `<text x="${W - 1.5}" y="${H - 2}" font-size="2.6" text-anchor="end" fill="var(--muted)">50 mm/s · 10 mm/mV</text>`;
+    return `<svg class="paper twelve" viewBox="0 0 ${W} ${H}" role="img" aria-label="12-Kanal-EKG, 50 mm/s">${gridDefs(id)}
       <rect width="${W}" height="${H}" fill="var(--paper)"/><rect width="${W}" height="${H}" fill="url(#gb${id})"/>${paths}${labels}</svg>`;
   }
 
@@ -26739,6 +26741,7 @@ window.ET = window.ET || {};
     <nav class="chips lexnav">${(EKG.GROUPS || []).map((g, i) => `<button type="button" class="chip" data-lx="lx${i}">${esc(g[0])}</button>`).join('')}<button type="button" class="chip" data-lx="lx12">12-Kanal</button><button type="button" class="chip" data-lx="lxbef">Befundung</button><button type="button" class="chip" data-lx="lxdx">EKG-Diagnosen</button></nav>
     ${(EKG.GROUPS || []).map((g, i) => `<h2 class="lexh" id="lx${i}">${esc(g[0])}</h2><div class="lex">${g[1].filter(k => I[k] && k !== 'stemi').map(k => `<section class="panel"><h3>${esc(R[k].name)} ${I[k].shock ? '<span class="tag bad">schockbar</span>' : ''}</h3><div class="strip zoomable" tabindex="0">${EKG.stripSVG(k)}</div>${crit(k)}</section>`).join('')}</div>`).join('')}
     <h2 class="lexh" id="lx12">12-Kanal-EKG: Infarkte und Differenzialdiagnose</h2>
+    <p class="note"><b>Merke:</b> Das 12-Kanal-EKG läuft hier mit <b>50 mm/s</b> (Standard in Deutschland): 1 mm = 0,02 s, HF = 600 / große Kästchen zwischen zwei R-Zacken. Monitor- und Rhythmusstreifen laufen mit 25 mm/s: 1 mm = 0,04 s, HF = 300 / große Kästchen. Erst die Geschwindigkeit ablesen, dann messen.</p>
     <div class="lex">
     ${Object.entries(EKG.INFARCT).filter(([k]) => k !== 'normal').map(([k, v]) => `<section class="panel"><h3>${k === 'perikard' ? '' : 'STEMI: '}${esc(v.name)}</h3><div class="strip zoomable" tabindex="0">${EKG.twelveSVG(k)}</div><p class="note">${esc(stemiText(k))}</p></section>`).join('')}</div>
     <h2 class="lexh" id="lxbef">EKG systematisch befunden</h2>
@@ -26752,7 +26755,7 @@ window.ET = window.ET || {};
   const crit = (k) => { const i = EKG.INFO[k]; return `<dl class="facts"><dt>Frequenz</dt><dd>${esc(i.f)}</dd><dt>Rhythmus</dt><dd>${esc(i.r)}</dd><dt>P-Wellen</dt><dd>${esc(i.p)}</dd><dt>PQ</dt><dd>${esc(i.pq)}</dd><dt>QRS</dt><dd>${esc(i.qrs)}</dd><dt>Merke</dt><dd class="hl">${esc(i.merke)}</dd></dl>`; };
   const EKG_BEFUND = [
     'Rhythmus: Sinusrhythmus? Vor jedem QRS eine P-Welle, nach jeder P-Welle ein QRS? RR-Abstände regelmäßig?',
-    'Frequenz: 300 / Anzahl der großen Kästchen zwischen zwei R-Zacken (bei 25 mm/s). Normal 60–100/min.',
+    'Frequenz: bei 25 mm/s (Monitor-/Rhythmusstreifen) 300 / Anzahl der großen Kästchen zwischen zwei R-Zacken, bei 50 mm/s (12-Kanal-EKG in Deutschland) 600 / Anzahl der großen Kästchen. Normal 60–100/min.',
     'Lagetyp: größtes R in I → Linkstyp, in II → Indifferenztyp, in III → Rechtstyp. QRS in II negativ → überdrehter Linkstyp, aVR positiv → überdrehter Rechtstyp.',
     'Zeiten: PQ 0,12–0,20 s, QRS < 0,12 s, QT frequenzabhängig (Normbereich 90–110 % des Sollwerts).',
     'Erregungsausbreitung: R-Progression in V1–V6, R/S-Umschlag meist V3/V4, pathologische Q-Zacken?',

@@ -26,6 +26,7 @@ window.ET = window.ET || {};
     <nav class="chips lexnav">${(EKG.GROUPS || []).map((g, i) => `<button type="button" class="chip" data-lx="lx${i}">${esc(g[0])}</button>`).join('')}<button type="button" class="chip" data-lx="lx12">12-Kanal</button><button type="button" class="chip" data-lx="lxbef">Befundung</button><button type="button" class="chip" data-lx="lxdx">EKG-Diagnosen</button></nav>
     ${(EKG.GROUPS || []).map((g, i) => `<h2 class="lexh" id="lx${i}">${esc(g[0])}</h2><div class="lex">${g[1].filter(k => I[k] && k !== 'stemi').map(k => `<section class="panel"><h3>${esc(R[k].name)} ${I[k].shock ? '<span class="tag bad">schockbar</span>' : ''}</h3><div class="strip zoomable" tabindex="0">${EKG.stripSVG(k)}</div>${crit(k)}</section>`).join('')}</div>`).join('')}
     <h2 class="lexh" id="lx12">12-Kanal-EKG: Infarkte und Differenzialdiagnose</h2>
+    <p class="note"><b>Merke:</b> Das 12-Kanal-EKG läuft hier mit <b>50 mm/s</b> (Standard in Deutschland): 1 mm = 0,02 s, HF = 600 / große Kästchen zwischen zwei R-Zacken. Monitor- und Rhythmusstreifen laufen mit 25 mm/s: 1 mm = 0,04 s, HF = 300 / große Kästchen. Erst die Geschwindigkeit ablesen, dann messen.</p>
     <div class="lex">
     ${Object.entries(EKG.INFARCT).filter(([k]) => k !== 'normal').map(([k, v]) => `<section class="panel"><h3>${k === 'perikard' ? '' : 'STEMI: '}${esc(v.name)}</h3><div class="strip zoomable" tabindex="0">${EKG.twelveSVG(k)}</div><p class="note">${esc(stemiText(k))}</p></section>`).join('')}</div>
     <h2 class="lexh" id="lxbef">EKG systematisch befunden</h2>
@@ -39,7 +40,7 @@ window.ET = window.ET || {};
   const crit = (k) => { const i = EKG.INFO[k]; return `<dl class="facts"><dt>Frequenz</dt><dd>${esc(i.f)}</dd><dt>Rhythmus</dt><dd>${esc(i.r)}</dd><dt>P-Wellen</dt><dd>${esc(i.p)}</dd><dt>PQ</dt><dd>${esc(i.pq)}</dd><dt>QRS</dt><dd>${esc(i.qrs)}</dd><dt>Merke</dt><dd class="hl">${esc(i.merke)}</dd></dl>`; };
   const EKG_BEFUND = [
     'Rhythmus: Sinusrhythmus? Vor jedem QRS eine P-Welle, nach jeder P-Welle ein QRS? RR-Abstände regelmäßig?',
-    'Frequenz: 300 / Anzahl der großen Kästchen zwischen zwei R-Zacken (bei 25 mm/s). Normal 60–100/min.',
+    'Frequenz: bei 25 mm/s (Monitor-/Rhythmusstreifen) 300 / Anzahl der großen Kästchen zwischen zwei R-Zacken, bei 50 mm/s (12-Kanal-EKG in Deutschland) 600 / Anzahl der großen Kästchen. Normal 60–100/min.',
     'Lagetyp: größtes R in I → Linkstyp, in II → Indifferenztyp, in III → Rechtstyp. QRS in II negativ → überdrehter Linkstyp, aVR positiv → überdrehter Rechtstyp.',
     'Zeiten: PQ 0,12–0,20 s, QRS < 0,12 s, QT frequenzabhängig (Normbereich 90–110 % des Sollwerts).',
     'Erregungsausbreitung: R-Progression in V1–V6, R/S-Umschlag meist V3/V4, pathologische Q-Zacken?',
