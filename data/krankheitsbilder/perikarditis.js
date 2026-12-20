@@ -8,7 +8,7 @@ window.ET_KB.push({
   id: 'perikarditis', gebiet: 'kardio', name: 'Perikarditis & Perikardtamponade', kurz: 'Atem-/lageabhängiger Schmerz, Reibegeräusch – Tamponade: Beck-Trias, Pulsus paradoxus, kein Nitro',
   src: ['Kompendium Themenbloecke: A2_Kardio_Perikarditis_Perikardtamponade (Hauptteil + Fragen & Antworten)', 'SAA/BPR 2025: BPR Nichttraumatischer Brustschmerz S. 102–103, BPR Schmerzen S. 104–105, BPR Schock S. 106–107, BPR ACS S. 116–117, BPR Polytrauma S. 153–154, SAA ASS S. 43, Glyceroltrinitrat S. 55, Heparin S. 56, Morphin S. 62, Paracetamol S. 65, Sauerstoff S. 68, VEL S. 71'],
   pdf: ['A2_Kardio_Perikarditis_Perikardtamponade.pdf'],
-  faelle: [],
+  faelle: ['tamponade'],
   zahlen: [['Akute Tamponade-Schwelle', '~150 ml Erguss / 75–200 ml Blut (chronisch > 300 ml)'], ['Kardinalsymptome', 'Beck-Trias: Hypotonie + Halsvenenstau + leise Herztöne'], ['Pulsus paradoxus', '> 10 mmHg inspiratorischer RRsys-Abfall'], ['Niedervoltage', 'R < 0,5 mV in den Extremitätenableitungen'], ['Trauma-Relevanz', '~10 % der TCA – reversible Ursache (4H/HITS)']],
   saa: [
     'Rechtsgrundlage: Das Kompendium nennt die Vorab-Delegation „§ 4 Abs. 2 Nr. 1c/2c NotSanG“. Nr. 1c ist das eigenverantwortliche Durchführen der Erstversorgung (Ausbildungsziel, Bezug zu § 2a); die **Vorab-Delegation durch den ÄLRD (SAA) ist Nr. 2c**.',

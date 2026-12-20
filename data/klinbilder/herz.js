@@ -190,5 +190,26 @@ window.ET_KV.push(
         falsch: [['Tiefe Beinvenenthrombose', 'Die Wade ist nicht geschwollen, der Fuß kalt und pulslos – das ist arteriell.'], ['Erysipel', 'Kein Fieber, keine Rötung oder Überwärmung.'], ['Ischialgie', 'Kein Pulsverlust bei der Ischialgie.']],
         warum: ['Kälte, Marmorierung, Pulsverlust bei pAVK = thrombotischer Verschluss', 'Motorikverlust = fortgeschrittene Ischämie, zeitkritisch'] }
     ]
+  },
+  {
+    id: 'tamponade', name: 'Perikardtamponade', bereich: 1, kurz: 'Beck-Trias: Hypotonie, Halsvenen gestaut, leise Herztöne',
+    leit: ['Beck-Trias: Hypotonie, prall gestaute Halsvenen, leise Herztöne', 'Pulsus paradoxus (inspiratorischer RR-Abfall > 10 mmHg), Kußmaul-Zeichen', 'Lunge frei, Klopfschall sonor, Atemgeräusch seitengleich', 'EKG: Niedervoltage, elektrischer Alternans; nach Perikarditis oft vorher diffuse ST-Hebungen'],
+    dd: ['Spannungspneumothorax (einseitig kein Atemgeräusch, hypersonor)', 'Lungenarterienembolie', 'Rechtsherzinfarkt (ST-Hebung II, III, aVF, V4R)', 'Kardiogener Schock (Lungenstauung)'],
+    red: ['Kein Nitro, kein Furosemid, keine Herzbettlagerung (Vorlastkollaps)', 'PEA droht – an die Tamponade (HITS) denken', 'Entlastung nur ärztlich: sonografisch gesteuerte Punktion'],
+    faelle: ['tamponade'], src: 'Krankheitsbild „Perikarditis & Perikardtamponade“ (Kompendium) · BPR Schock 2025',
+    v: [
+      { n: 'v1', typ: 'typisch',
+        txt: '52 J., männlich, vor 10 Tagen grippaler Infekt, gestern stechender, atemabhängiger Brustschmerz. Heute ist der Schmerz fast weg, aber er hat Luftnot und Schwindel. RR 88/64 mmHg (beim Einatmen 16 mmHg tiefer), HF 126/min, Halsvenen prall gestaut, Herztöne leise, Lunge frei. EKG: kleine Ausschläge, wechselnde QRS-Höhe.',
+        falsch: [['Spannungspneumothorax', 'Atemgeräusch seitengleich und Klopfschall sonor – kein Pneumothorax.'], ['Kardiales Lungenödem', 'Die Lunge ist frei; beim Linksherzversagen hörst du feuchte Rasselgeräusche.'], ['Akute Perikarditis ohne Komplikation', 'Der Schmerz ist zwar weg, aber Hypotonie, Stauung und Pulsus paradoxus zeigen den Erguss mit Kreislaufwirkung.']],
+        warum: ['Beck-Trias: Hypotonie, Halsvenenstauung, leise Herztöne', 'Schmerz und Reiben verschwinden, wenn sich Flüssigkeit zwischen den Perikardblättern sammelt', 'Niedervoltage + elektrischer Alternans = großer Erguss'] },
+      { n: 'v2', typ: 'atypisch',
+        txt: '68 J., weiblich, Dialysepatientin, seit zwei Tagen zunehmend schwach und kurzatmig, kein Brustschmerz, kein Fieber. RR 92/70 mmHg, beim Einatmen kaum Puls tastbar, HF 118/min, Halsvenen gestaut, Lunge frei, Herztöne sehr leise. EKG: Sinustachykardie mit sehr kleinen Ausschlägen.',
+        falsch: [['Hyperkaliämie', 'Dann eher bradykarde Rhythmusstörungen und hohe T-Wellen – nicht Niedervoltage mit gestauten Halsvenen und Pulsus paradoxus.'], ['Kardiales Lungenödem bei Überwässerung', 'Die Lunge ist frei – keine Rasselgeräusche.'], ['Hypovolämie nach Dialyse', 'Halsvenen wären leer, nicht gestaut.']],
+        warum: ['Urämische Perikarditis bei Dialyse: Erguss oft ohne Schmerz', 'Pulsus paradoxus, Stauung, leise Herztöne und freie Lunge verraten die Füllungsbehinderung'] },
+      { n: 'v3', typ: 'DD', richtig: 'Spannungspneumothorax',
+        txt: '34 J., männlich, Messerstich links lateral am Thorax. Zunehmende Luftnot, RR 84/52 mmHg, HF 132/min, Halsvenen gestaut. Atemgeräusch links aufgehoben, Klopfschall links hypersonor, Trachea leicht nach rechts verschoben.',
+        falsch: [['Perikardtamponade', 'Gestaute Halsvenen und Hypotonie passen, aber das einseitig fehlende Atemgeräusch mit hypersonorem Klopfschall zeigt den Pneumothorax.'], ['Hämatothorax', 'Klopfschall wäre gedämpft und die Halsvenen durch den Blutverlust eher flach.'], ['Lungenkontusion', 'Erklärt weder aufgehobenes Atemgeräusch noch hypersonoren Klopfschall.']],
+        warum: ['Obstruktiver Schock: Tamponade und Spannungspneu haben beide gestaute Halsvenen', 'Unterscheidung über Atemgeräusch und Klopfschall: Tamponade seitengleich / sonor, Spannungspneu einseitig aufgehoben / hypersonor'] }
+    ]
   }
 );

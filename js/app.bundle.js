@@ -3787,6 +3787,99 @@ window.ET_CASES = [
         vorgehen: ['Atemweg (Esmarch / Wendl, Seitenlage auf die gesunde Seite), O₂ Ziel 94–98 %', 'BZ, BE-FAST, GCS, Pupillen engmaschig', 'Oberkörper 30°, Kopf gerade; Zugang am gesunden Arm', 'Urapidil bei RR > 220/120, Ziel 180–200', 'Einklemmung: Beutel-Masken-Beatmung (Normoventilation), Narkose durch NA', 'Voranmeldung Neurochirurgie / CT inkl. Antikoagulans'],
         cave: ['Kein ASS, Heparin oder Nitro.', 'Nicht hyperventilieren, RR nicht zu tief senken.']
       }
+    },
+    // ===================================================================== Perikardtamponade (Schritt 39.4)
+    {
+      id: 'tamponade', title: 'Erst Schmerz, jetzt Luftnot', cat: 'Kardiologie', level: 3, kg: 82,
+      alarm: 'RTW 2/83-1: Wohnung, männlich, 52 Jahre, Atemnot und Schwindel, seit gestern Brustschmerzen.',
+      scene: 'Herr S. sitzt vornübergebeugt auf der Sofakante, blass und verschwitzt, und atmet schnell. Seine Frau: „Gestern hatte er starke Schmerzen in der Brust, die sind jetzt fast weg – aber seit einer halben Stunde kriegt er kaum Luft, und ihm wird schwarz vor Augen.“',
+      start: { hf: 126, rrs: 88, rrd: 64, spo2: 89, af: 26, bz: 108, temp: 38.1, gcs: 15, nrs: 3, etco2: 31 },
+      rhythm: 'tachy', ekg12: 'perikard',
+      drift: [
+        { k: 'rrs', d: -1.4, lim: -20, until: [] },
+        { k: 'hf', d: 1, lim: 14, until: [] },
+        { k: 'spo2', d: -0.4, lim: -6, until: ['o2'] },
+        { k: 'gcs', d: -0.1, lim: -2, until: ['vel'] }
+      ],
+      res: {
+        lage: 'Einsatzstelle sicher. Wohnung im Erdgeschoss, die Trage passt bis ins Wohnzimmer. Die Ehefrau ist anwesend.',
+        ersteindruck: 'Kritisch: blass-grau, kaltschweißig, Tachypnoe, spricht nur in kurzen Sätzen.',
+        atemweg: 'Atemweg frei, Herr S. spricht in kurzen Sätzen.',
+        haut: 'Blass-grau, kaltschweißig, Lippen leicht zyanotisch. Rekapillarisierung 3 s. Halsvenen prall gestaut – auch im Sitzen.',
+        puls: 'Radialispuls schnell und flach; beim Einatmen wird er deutlich schwächer und ist kaum noch tastbar (Pulsus paradoxus).',
+        rr_beide: 'RR rechts und links gleich, beim Einatmen fällt der systolische Wert um etwa 16 mmHg. Pulse an Armen und Leisten seitengleich – kein Hinweis auf eine Aortendissektion.',
+        monitor: 'Monitor-EKG: Sinustachykardie {hf}/min mit auffallend kleinen Kammerkomplexen; die Höhe der QRS-Komplexe wechselt von Schlag zu Schlag (elektrischer Alternans).',
+        ekg12: 'Das 12-Kanal-EKG ist geschrieben. Befunde es selbst (siehe Bild). Zusätzlich fällt auf: alle Ausschläge sind klein (Niedervoltage, < 0,5 mV in den Extremitätenableitungen), PQ-Strecken gesenkt.',
+        ekg_rechts: 'V2R–V4R ohne ST-Hebung – kein Hinweis auf einen Rechtsherzinfarkt.',
+        telemetrie: 'EKG an die Klinik übertragen. Kardiologe: „Diffuse Hebungen ohne Spiegelbild und Niedervoltage – bringt ihn mit Verdacht auf Perikarderguss in den Schockraum, das Echo steht bereit.“',
+        sampler: 'S: Luftnot seit 30 min, Schwindel; Brustschmerz seit gestern, jetzt fast weg. A: keine bekannt. M: seit gestern Ibuprofen 400 mg vom Hausarzt; keine Blutverdünner, keine Potenzmittel. P: vor 10 Tagen grippaler Infekt, sonst gesund; keine Herz-OP, keine Dialyse, kein Unfall. L: Frühstück um 8 Uhr. E: Der Hausarzt hat gestern eine „Herzbeutelentzündung“ festgestellt. R: Nichtraucher.',
+        opqrst: 'O: Schmerz seit gestern Nachmittag, Luftnot seit 30 min. P: Schmerz schlimmer beim Einatmen, Husten und Hinlegen, besser vornübergebeugt. Q: stechend. R: etwas in die linke Schulter. S: gestern NRS 7, jetzt 3. T: Schmerz nimmt ab, Luftnot nimmt zu.',
+        nrs: 'Schmerz NRS {nrs} von 10 – „der Schmerz ist fast weg, aber ich kriege keine Luft“.',
+        bz: 'Blutzucker {bz} mg/dl.',
+        temp: 'Temperatur {temp} °C.',
+        pupillen: 'Pupillen isokor, Lichtreaktion prompt.',
+        neuro: 'Keine Lähmungen, Sprache klar, Herr S. ist orientiert, aber zunehmend unruhig.',
+        bodycheck: 'Kein Hinweis auf ein Trauma, keine Beinschwellung, keine Ödeme.',
+        o2: { t: 'Sauerstoff 15 l/min über Reservoirmaske. Die Sättigung steigt etwas.', fx: { spo2: 5 } },
+        o2nasal: { t: 'Sauerstoff 2 l/min über Nasenbrille. Kaum Wirkung.', fx: { spo2: 1 }, warn: 'Schock mit SpO₂ < 90 % und Atemnot: hochdosiert über Reservoirmaske (SAA Sauerstoff).' },
+        flach: { t: 'Herr S. liegt flach, Kopf auf einem Kissen. Er toleriert es, der Kreislauf hält sich.' },
+        ohl_leicht: 'Oberkörper leicht erhöht (15–30°) – so verträgt Herr S. die Luftnot besser.',
+        ohl: { t: 'Oberkörper weit aufgerichtet. Der Blutdruck fällt etwas.', fx: { rrs: -4 }, warn: 'Im obstruktiven Schock nicht stark aufrichten – flach oder Oberkörper nur leicht erhöht.' },
+        herzbett: { t: 'Beine tief. Der Blutdruck fällt weiter, Herr S. wird schwindeliger.', fx: { rrs: -10, hf: 6 }, err: 'Herzbettlagerung senkt die Vorlast – bei der Tamponade braucht der rechte Ventrikel jeden Milliliter Füllung.' },
+        schocklage: { t: 'Beine hoch, Oberkörper flach. Die Atemnot nimmt zu.', fx: { spo2: -2, af: 3 }, warn: 'Keine Schocklage: Sie entlastet den gefüllten Herzbeutel nicht und verstärkt die Atemnot – flach lagern.' },
+        iv: 'Großlumiger Zugang (14 G) am Unterarm.',
+        iv2: 'Zweiter großlumiger Zugang liegt.',
+        vel: { t: 'VEL 500 ml zügig unter RR-Kontrolle. Der Blutdruck steigt etwas, die Halsvenen bleiben prall, die Lunge bleibt frei.', fx: { rrs: 9, hf: -5 } },
+        druckinf: { t: 'VEL als Druckinfusion.', fx: { rrs: 9, hf: -5 }, warn: 'Kompendium: VEL 250–500 ml unter RR- und Auskultationskontrolle, nicht unkontrolliert.' },
+        nitro: { t: 'Nitrospray gegeben. Herr S. sackt zusammen, der Blutdruck ist kaum noch messbar.', fx: { rrs: -30, hf: 12, gcs: -5 }, err: 'Glyceroltrinitrat bei Tamponade / Einflussstauung: Vorlastkollaps bis zum Kreislaufstillstand (SAA: KI Schock, RRsys < 100 mmHg).' },
+        morphin: { t: 'Morphin 2 mg i.v. Der Blutdruck fällt weiter.', fx: { rrs: -8, af: -3 }, err: 'Kein Morphin: NRS 3 (SAA-Indikation erst NRS ≥ 6) und Schock – Atemnot ist hier ein Kreislaufproblem.' },
+        furosemid: { t: 'Furosemid aufgezogen.', err: 'Gestaute Halsvenen ohne Lungenödem: Furosemid senkt die Vorlast weiter und verschlimmert den obstruktiven Schock.' },
+        ass: { t: 'ASS 250 mg i.v. gegeben.', err: 'Kein ACS-Bild (diffuse Hebungen ohne Spiegelbild, Erguss): ASS / Heparin erhöhen das Risiko einer Einblutung in den Herzbeutel.' },
+        heparin: { t: 'Heparin 5.000 I.E. i.v. gegeben.', err: 'Bei Erguss / Tamponade kein Heparin: Gefahr der Einblutung ins Perikard (Hämoperikard).' },
+        urapidil: { t: 'Urapidil aufgezogen.', err: 'Der Patient ist hypoton – keine Blutdrucksenkung.' },
+        entlastung: { t: 'Du brichst ab.', err: 'Kein Spannungspneumothorax: Atemgeräusch beidseits, Klopfschall sonor. Die Tamponade entlastet nur der Arzt (sonografisch gesteuerte Perikardiozentese).' },
+        pads: 'Klebeelektroden sitzen, Defibrillator bereit – bei Dekompensation droht eine PEA.',
+        katecho_vorb: 'Noradrenalin-Perfusor für den Notarzt vorbereitet.',
+        immobil: 'Herr S. darf nicht laufen – ihr lagert ihn auf der Trage.',
+        beruhigen: 'Du erklärst ruhig, was ihr macht. Die Ehefrau sucht den Arztbrief vom Hausarzt heraus.',
+        na: 'Leitstelle: NEF alarmiert, Eintreffen in ca. 9 Minuten – Rendezvous möglich.',
+        voranmeldung: 'Kardiologisches Zentrum (Schockraum, Echo, Herzkatheter, Herzchirurgie) vorangemeldet: V.a. Perikardtamponade im obstruktiven Schock nach Perimyokarditis, Echo und Perikardiozentese erbeten.'
+      },
+      events: [
+        { t: 3, text: 'Herr S.: „Mir wird ganz komisch.“ Er wird unruhiger und hält sich am Sofa fest.' },
+        { t: 8, unless: ['vel'], text: 'Der Puls wird noch flacher, Herr S. antwortet nur noch verlangsamt.' },
+        { after: 'na', d: 8, text: 'Der Notarzt bestätigt im Ultraschall einen großen Perikarderguss mit kollabierendem rechtem Vorhof – Load-and-Go in die Kardiologie, Punktion dort.' }
+      ],
+      score: [
+        { l: 'Halsvenen und Haut beurteilt', any: ['haut', 'th_i'], pts: 2, by: 5, why: 'Prall gestaute Halsvenen + Hypotonie + kalte Haut: obstruktiver Schock.' },
+        { l: 'Thorax auskultiert (Herz + Lunge)', any: ['th_a', 'auskult'], pts: 2, by: 6, why: 'Leise Herztöne (Beck-Trias), Lunge frei und seitengleich – kein Lungenödem, kein Spannungspneumothorax.' },
+        { l: 'Puls / Pulsus paradoxus', any: ['puls', 'rr_beide'], pts: 1, by: 6, why: 'Inspiratorischer RR-Abfall > 10 mmHg (Pulsus paradoxus) spricht für die Tamponade.' },
+        { l: '12-Kanal-EKG', any: ['ekg12'], pts: 2, by: 10, why: 'Diffuse muldenförmige ST-Hebungen ohne Spiegelbild (Perimyokarditis), Niedervoltage und elektrischer Alternans (Erguss).' },
+        { l: 'O₂ hochdosiert', any: ['o2'], pts: 2, by: 6, why: 'Schock mit SpO₂ 89 % und Atemnot: 15 l/min über Reservoirmaske.' },
+        { l: 'Lagerung flach bzw. Oberkörper leicht erhöht', any: ['flach', 'ohl_leicht'], pts: 1, why: 'Keine Vorlastsenkung durch Herzbettlagerung, keine Schocklage.' },
+        { l: 'Keine Vorlastsenker / Analgetika im Schock', none: ['nitro', 'furosemid', 'herzbett', 'morphin'], pts: 2, why: 'Nitro, Furosemid, Herzbettlage und Morphin senken die Vorlast bzw. den Blutdruck – Kreislaufstillstand droht.' },
+        { l: 'Zugang + VEL', all: ['iv', 'vel'], pts: 2, by: 12, why: 'VEL 250–500 ml stützt die Füllung des rechten Ventrikels – unter RR- und Auskultationskontrolle.' },
+        { l: 'Kein ASS / Heparin', none: ['ass', 'heparin'], pts: 1, why: 'Erguss / Tamponade: Einblutungsgefahr ins Perikard.' },
+        { l: 'Notarzt nachgefordert', any: ['na'], pts: 2, by: 4, why: 'Obstruktiver Schock: Ultraschall, Katecholamine und Perikardiozentese sind ärztlich.' },
+        { l: 'Voranmeldung', any: ['voranmeldung'], pts: 1, why: 'Schockraum mit Echo und Punktionsbereitschaft – Zeitgewinn.' }
+      ],
+      dx: { opts: ['Perikardtamponade bei Perimyokarditis (obstruktiver Schock)', 'Spannungspneumothorax', 'Lungenarterienembolie', 'Rechtsherzinfarkt (inferiorer STEMI)', 'Kardiogener Schock bei Myokarditis'], ok: 0, pts: 3 },
+      target: 'pci', targetPts: 2,
+      teach: [
+        'Schmerz weg + Luftnot + Schwindel bei bekannter Perikarditis ist keine Besserung: Der Erguss trennt die Perikardblätter (Reiben weg) und füllt den Herzbeutel – Tamponade.',
+        'Beck-Trias: Hypotonie, prall gestaute Halsvenen, leise Herztöne; dazu Pulsus paradoxus (> 10 mmHg), Kußmaul-Zeichen, freie Lunge mit sonorem Klopfschall.',
+        'EKG: Perimyokarditis mit diffusen, muldenförmigen ST-Hebungen ohne reziproke Senkungen; der Erguss zeigt sich als Niedervoltage und elektrischer Alternans.',
+        'Kein eigener BPR: leitsymptomorientiert (BPR Schock, Nichttraumatischer Brustschmerz). Flach lagern, O₂ hochdosiert (SAA Sauerstoff), 2 großlumige Zugänge, VEL 250–500 ml.',
+        'Verboten: Glyceroltrinitrat (Vorlastkollaps; SAA-KI Schock / RRsys < 100), Furosemid, Herzbettlagerung, Morphin im Schock; ASS / Heparin erhöhen die Einblutungsgefahr.',
+        'Die Entlastung (sonografisch gesteuerte Perikardiozentese) ist ärztlich – Notarzt früh, Load-and-Go in ein Zentrum mit Echo, Herzkatheter und Herzchirurgie. Bei PEA an die Tamponade (HITS) denken.',
+        'Kompendium Perikarditis/Perikardtamponade: Ziel-SpO₂ 94–96 % stammt aus dem BPR ACS; die SAA Sauerstoff nennt allgemein 92–96 %, im Schock mit Atemnot zunächst hochdosiert.'
+      ],
+      bpr: {
+        t: 'Perikardtamponade bei Perimyokarditis (obstruktiver Schock)', src: TB('A2_Kardio_Perikarditis_Perikardtamponade'), s: '106–107',
+        zeichen: ['Schmerz rückläufig, Luftnot und Schwindel zunehmend nach Perikarditis', 'Beck-Trias: RR 88/64, gestaute Halsvenen, leise Herztöne', 'Pulsus paradoxus 16 mmHg, Lunge frei, Klopfschall sonor', 'EKG: diffuse ST-Hebungen, Niedervoltage, elektrischer Alternans'],
+        vorgehen: ['Flach lagern (keine Herzbettlage, keine Schocklage), O₂ 15 l/min', '12-Kanal-EKG, RR beidseits, Pads kleben', '2 großlumige Zugänge, VEL 250–500 ml unter Kontrolle', 'Notarzt nachfordern, Katecholamin-Perfusor vorbereiten', 'Load-and-Go, Voranmeldung Zentrum mit Echo / Herzchirurgie'],
+        cave: ['Kein Nitro, kein Furosemid, kein Morphin im Schock.', 'Kein ASS / Heparin bei Erguss.', 'Keine Thoraxentlastungspunktion ohne Spannungspneumothorax.']
+      }
     }
   ];
   NEW.forEach(c => window.ET_CASES.push(c));
@@ -4319,6 +4412,7 @@ window.ET_CASE_EXTRA = {
   // ---------------- Herz & Kreislauf
   stemi: { krit: 'kritisch', lag: { ok: ['ohl', 'ohl_leicht', 'herzbett'], bad: { schocklage: 'ACS ohne Schock: Beine hoch erhöht die Vorlast – Oberkörper leicht hoch.' } }, meds: ['Ramipril', 'Atorvastatin'] },
   rechtsherz: { krit: 'kritisch', lag: { ok: ['flach', 'ohl_leicht', 'schocklage'], bad: { herzbett: 'Rechtsherzinfarkt ist vorlastabhängig: Beine tief senkt die Vorlast.' } }, meds: ['Ramipril', 'Metformin'] },
+  tamponade: { krit: 'kritisch', lag: { ok: ['flach', 'ohl_leicht'], bad: { herzbett: 'Tamponade: Beine tief senkt die Vorlast – der rechte Ventrikel braucht jede Füllung.', schocklage: 'Tamponade mit Luftnot: Beine hoch entlastet den Herzbeutel nicht und verstärkt die Atemnot.' } }, meds: ['Ibuprofen'] },
   kardiogen: { krit: 'kritisch', lag: { ok: ['ohl_leicht', 'ohl'], bad: { herzbett: 'Kardiogener Schock: keine Vorlastsenkung (Beine tief).', schocklage: 'Lungenstauung: Beine hoch verstärkt die Atemnot.' } }, meds: ['ASS', 'Simvastatin'] },
   lungenoedem: { krit: 'kritisch', lag: { ok: ['herzbett', 'ohl'], bad: { schocklage: 'Lungenödem: Beine hoch erhöht die Vorlast.', flach: 'Lungenödem: Flachlagerung verstärkt die Atemnot.' } }, meds: ['Torasemid', 'Ramipril', 'Bisoprolol'] },
   brady: { krit: 'kritisch', lag: { ok: ['flach', 'schocklage'], bad: {} }, meds: ['Bisoprolol', 'Ramipril', 'Spironolacton', 'Kalium (Brausetablette)'] },
@@ -4422,6 +4516,7 @@ window.ET_CASE_FLWHY = {
   strom: 'Wach, A, B, C stabil, nur Schmerz in der Hand und Herzklopfen → nicht kritisch. Trotzdem EKG: Rhythmusstörungen können später auftreten.',
   verbrennung: 'E-Problem: großflächige Verbrennung und Unterkühlung durch zu langes Kühlen.',
   rechtsherz: 'C-Problem: blass, kaltschweißig, HF 58, starke Schmerzen.',
+  tamponade: 'B- und C-Problem: Atemnot mit SpO₂ 89 %, RR 88/64, kaltschweißig, gestaute Halsvenen.',
   kardiogen: 'B- und C-Problem: Atemnot mit SpO₂ 86 % und RR 82/54.',
   spannungspneu: 'B- und C-Problem: SpO₂ 82 %, AF 34, RR 78/50.',
   sht: 'A- und D-Problem: bewusstlos (GCS 7), schnarchende Atmung, AF 9.',
@@ -4462,7 +4557,7 @@ window.ET_CASE_FLWHY = {
  * Nur Abweichungen vom Normalbefund (data/actions.js, th_i … ab_f) stehen hier. Fehlt th.a, gilt der alte Auskultationstext des Falls (res.auskult);
  * fehlt f bei GCS < 9, zeigt die App „nicht prüfbar“ (js/faelle.js). Ein Eintrag (auch {}) heißt: Fall geprüft.
  * Befunde passen zur Diagnose und zum Falltext (SAA/BPR 2025, TF2-Kompendium IPPAF/IAPPF, Krankheitsbild-Seiten der App).
- * Stand 19.12.2026: alle 60 Fälle geprüft (Schritt 38.1: 1–30, 38.2: 31–60). Neue Fälle: Eintrag hier ergänzen (Selbsttest prüft das). */
+ * Stand 20.12.2026: alle 61 Fälle geprüft (39.4: tamponade) (Schritt 38.1: 1–30, 38.2: 31–60). Neue Fälle: Eintrag hier ergänzen (Selbsttest prüft das). */
 window.ET_CASE_IPPAF = {
   stemi: {
     th: { pa: 'Thorax stabil, kein Druckschmerz – der Brustschmerz lässt sich durch Druck nicht auslösen.', f: 'Schmerz unverändert bei Kompression, tiefer Einatmung und Husten: nicht atem- oder bewegungsabhängig (spricht gegen eine muskuloskelettale Ursache).' }
@@ -4667,6 +4762,10 @@ window.ET_CASE_IPPAF = {
   unterschenkel: {
     th: { f: 'Kein Kompressionsschmerz angegeben – aber die schmerzhafte Unterschenkelfraktur lenkt ab: Schmerzangaben am Rumpf sind nicht verlässlich.' },
     ab: { f: 'Kein Erschütterungsschmerz angegeben – ablenkende Verletzung: Angaben nicht verlässlich.' }
+  },
+  tamponade: {
+    th: { i: 'Tachypnoe, Thorax symmetrisch, keine Prellmarken. Halsvenen prall gestaut, beim Einatmen füllen sie sich noch stärker (Kußmaul-Zeichen).', pa: 'Thorax stabil, kein Hautemphysem; Herzspitzenstoß kaum tastbar.', pe: 'Klopfschall beidseits sonor.', a: 'Vesikuläres Atemgeräusch beidseits, keine Rasselgeräusche. Herztöne sehr leise; das Reibegeräusch, das der Hausarzt gestern gehört hat, ist nicht mehr zu hören.', f: 'Kein Kompressions- oder Klopfschmerz; tiefes Einatmen schmerzt kaum noch.' },
+    ab: { i: 'Abdomen nicht gebläht, keine Prellmarken.' }
   }
 };
 
@@ -12422,7 +12521,7 @@ window.ET_LERN.karten.push(
  * sw.js speichert alle für offline. Neue Quizdatei: id hier eintragen UND './data/fallquiz/<id>.js' in FILES (sw.js).
  * Aufbau und Quellenregel (SAA/BPR 2025 vor allem anderen): .claude/skills/fallquiz/SKILL.md */
 window.ET_FALLQUIZ = {
-  ids: ['stemi', 'stroke2', 'asthma', 'rechtsherz', 'kardiogen', 'lae2', 'aorta', 'arterie', 'hypertensiv', 'brady', 'tachy', 'lungenoedem', 'lae', 'fremdkoerper', 'aproblem', 'tracheo', 'copd', 'hypervent', 'sab', 'krampf', 'stroke', 'hypo', 'hyperglyk', 'dka2', 'dehydratation', 'sepsis', 'sepsis2', 'co', 'alkylphosphat', 'opioid', 'anaphylaxie', 'kolik', 'eklampsie', 'venacava', 'atonie', 'praevia', 'eug', 'nabelschnur', 'geburt', 'geburt2', 'epiglottitis', 'fieberkrampf', 'krupp', 'verbrennung_kind', 'spannungspneu', 'sht', 'becken', 'wirbelsaeule', 'trauma', 'hypothermie', 'strom', 'verbrennung', 'pflegeheim', 'icb', 'lenker', 'kindopioid', 'beifahrerin', 'reiter', 'leiter', 'unterschenkel'],
+  ids: ['tamponade', 'stemi', 'stroke2', 'asthma', 'rechtsherz', 'kardiogen', 'lae2', 'aorta', 'arterie', 'hypertensiv', 'brady', 'tachy', 'lungenoedem', 'lae', 'fremdkoerper', 'aproblem', 'tracheo', 'copd', 'hypervent', 'sab', 'krampf', 'stroke', 'hypo', 'hyperglyk', 'dka2', 'dehydratation', 'sepsis', 'sepsis2', 'co', 'alkylphosphat', 'opioid', 'anaphylaxie', 'kolik', 'eklampsie', 'venacava', 'atonie', 'praevia', 'eug', 'nabelschnur', 'geburt', 'geburt2', 'epiglottitis', 'fieberkrampf', 'krupp', 'verbrennung_kind', 'spannungspneu', 'sht', 'becken', 'wirbelsaeule', 'trauma', 'hypothermie', 'strom', 'verbrennung', 'pflegeheim', 'icb', 'lenker', 'kindopioid', 'beifahrerin', 'reiter', 'leiter', 'unterschenkel'],
   data: {},
   add(id, quiz) { this.data[id] = quiz; }
 };
@@ -16785,7 +16884,7 @@ window.ET_KB.push({
   id: 'perikarditis', gebiet: 'kardio', name: 'Perikarditis & Perikardtamponade', kurz: 'Atem-/lageabhängiger Schmerz, Reibegeräusch – Tamponade: Beck-Trias, Pulsus paradoxus, kein Nitro',
   src: ['Kompendium Themenbloecke: A2_Kardio_Perikarditis_Perikardtamponade (Hauptteil + Fragen & Antworten)', 'SAA/BPR 2025: BPR Nichttraumatischer Brustschmerz S. 102–103, BPR Schmerzen S. 104–105, BPR Schock S. 106–107, BPR ACS S. 116–117, BPR Polytrauma S. 153–154, SAA ASS S. 43, Glyceroltrinitrat S. 55, Heparin S. 56, Morphin S. 62, Paracetamol S. 65, Sauerstoff S. 68, VEL S. 71'],
   pdf: ['A2_Kardio_Perikarditis_Perikardtamponade.pdf'],
-  faelle: [],
+  faelle: ['tamponade'],
   zahlen: [['Akute Tamponade-Schwelle', '~150 ml Erguss / 75–200 ml Blut (chronisch > 300 ml)'], ['Kardinalsymptome', 'Beck-Trias: Hypotonie + Halsvenenstau + leise Herztöne'], ['Pulsus paradoxus', '> 10 mmHg inspiratorischer RRsys-Abfall'], ['Niedervoltage', 'R < 0,5 mV in den Extremitätenableitungen'], ['Trauma-Relevanz', '~10 % der TCA – reversible Ursache (4H/HITS)']],
   saa: [
     'Rechtsgrundlage: Das Kompendium nennt die Vorab-Delegation „§ 4 Abs. 2 Nr. 1c/2c NotSanG“. Nr. 1c ist das eigenverantwortliche Durchführen der Erstversorgung (Ausbildungsziel, Bezug zu § 2a); die **Vorab-Delegation durch den ÄLRD (SAA) ist Nr. 2c**.',
@@ -24940,6 +25039,27 @@ window.ET_KV.push(
         txt: '58 J., männlich, Raucher, pAVK bekannt. Seit zwei Stunden Schmerzen in der linken Wade, der Fuß ist marmoriert und kalt, die Zehen kann er kaum bewegen. Fußpulse links fehlen, die Wade ist nicht geschwollen, kein Fieber.',
         falsch: [['Tiefe Beinvenenthrombose', 'Die Wade ist nicht geschwollen, der Fuß kalt und pulslos – das ist arteriell.'], ['Erysipel', 'Kein Fieber, keine Rötung oder Überwärmung.'], ['Ischialgie', 'Kein Pulsverlust bei der Ischialgie.']],
         warum: ['Kälte, Marmorierung, Pulsverlust bei pAVK = thrombotischer Verschluss', 'Motorikverlust = fortgeschrittene Ischämie, zeitkritisch'] }
+    ]
+  },
+  {
+    id: 'tamponade', name: 'Perikardtamponade', bereich: 1, kurz: 'Beck-Trias: Hypotonie, Halsvenen gestaut, leise Herztöne',
+    leit: ['Beck-Trias: Hypotonie, prall gestaute Halsvenen, leise Herztöne', 'Pulsus paradoxus (inspiratorischer RR-Abfall > 10 mmHg), Kußmaul-Zeichen', 'Lunge frei, Klopfschall sonor, Atemgeräusch seitengleich', 'EKG: Niedervoltage, elektrischer Alternans; nach Perikarditis oft vorher diffuse ST-Hebungen'],
+    dd: ['Spannungspneumothorax (einseitig kein Atemgeräusch, hypersonor)', 'Lungenarterienembolie', 'Rechtsherzinfarkt (ST-Hebung II, III, aVF, V4R)', 'Kardiogener Schock (Lungenstauung)'],
+    red: ['Kein Nitro, kein Furosemid, keine Herzbettlagerung (Vorlastkollaps)', 'PEA droht – an die Tamponade (HITS) denken', 'Entlastung nur ärztlich: sonografisch gesteuerte Punktion'],
+    faelle: ['tamponade'], src: 'Krankheitsbild „Perikarditis & Perikardtamponade“ (Kompendium) · BPR Schock 2025',
+    v: [
+      { n: 'v1', typ: 'typisch',
+        txt: '52 J., männlich, vor 10 Tagen grippaler Infekt, gestern stechender, atemabhängiger Brustschmerz. Heute ist der Schmerz fast weg, aber er hat Luftnot und Schwindel. RR 88/64 mmHg (beim Einatmen 16 mmHg tiefer), HF 126/min, Halsvenen prall gestaut, Herztöne leise, Lunge frei. EKG: kleine Ausschläge, wechselnde QRS-Höhe.',
+        falsch: [['Spannungspneumothorax', 'Atemgeräusch seitengleich und Klopfschall sonor – kein Pneumothorax.'], ['Kardiales Lungenödem', 'Die Lunge ist frei; beim Linksherzversagen hörst du feuchte Rasselgeräusche.'], ['Akute Perikarditis ohne Komplikation', 'Der Schmerz ist zwar weg, aber Hypotonie, Stauung und Pulsus paradoxus zeigen den Erguss mit Kreislaufwirkung.']],
+        warum: ['Beck-Trias: Hypotonie, Halsvenenstauung, leise Herztöne', 'Schmerz und Reiben verschwinden, wenn sich Flüssigkeit zwischen den Perikardblättern sammelt', 'Niedervoltage + elektrischer Alternans = großer Erguss'] },
+      { n: 'v2', typ: 'atypisch',
+        txt: '68 J., weiblich, Dialysepatientin, seit zwei Tagen zunehmend schwach und kurzatmig, kein Brustschmerz, kein Fieber. RR 92/70 mmHg, beim Einatmen kaum Puls tastbar, HF 118/min, Halsvenen gestaut, Lunge frei, Herztöne sehr leise. EKG: Sinustachykardie mit sehr kleinen Ausschlägen.',
+        falsch: [['Hyperkaliämie', 'Dann eher bradykarde Rhythmusstörungen und hohe T-Wellen – nicht Niedervoltage mit gestauten Halsvenen und Pulsus paradoxus.'], ['Kardiales Lungenödem bei Überwässerung', 'Die Lunge ist frei – keine Rasselgeräusche.'], ['Hypovolämie nach Dialyse', 'Halsvenen wären leer, nicht gestaut.']],
+        warum: ['Urämische Perikarditis bei Dialyse: Erguss oft ohne Schmerz', 'Pulsus paradoxus, Stauung, leise Herztöne und freie Lunge verraten die Füllungsbehinderung'] },
+      { n: 'v3', typ: 'DD', richtig: 'Spannungspneumothorax',
+        txt: '34 J., männlich, Messerstich links lateral am Thorax. Zunehmende Luftnot, RR 84/52 mmHg, HF 132/min, Halsvenen gestaut. Atemgeräusch links aufgehoben, Klopfschall links hypersonor, Trachea leicht nach rechts verschoben.',
+        falsch: [['Perikardtamponade', 'Gestaute Halsvenen und Hypotonie passen, aber das einseitig fehlende Atemgeräusch mit hypersonorem Klopfschall zeigt den Pneumothorax.'], ['Hämatothorax', 'Klopfschall wäre gedämpft und die Halsvenen durch den Blutverlust eher flach.'], ['Lungenkontusion', 'Erklärt weder aufgehobenes Atemgeräusch noch hypersonoren Klopfschall.']],
+        warum: ['Obstruktiver Schock: Tamponade und Spannungspneu haben beide gestaute Halsvenen', 'Unterscheidung über Atemgeräusch und Klopfschall: Tamponade seitengleich / sonor, Spannungspneu einseitig aufgehoben / hypersonor'] }
     ]
   }
 );

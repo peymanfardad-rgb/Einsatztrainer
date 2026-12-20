@@ -14,6 +14,7 @@ window.ET_CASE_EXTRA = {
   // ---------------- Herz & Kreislauf
   stemi: { krit: 'kritisch', lag: { ok: ['ohl', 'ohl_leicht', 'herzbett'], bad: { schocklage: 'ACS ohne Schock: Beine hoch erhöht die Vorlast – Oberkörper leicht hoch.' } }, meds: ['Ramipril', 'Atorvastatin'] },
   rechtsherz: { krit: 'kritisch', lag: { ok: ['flach', 'ohl_leicht', 'schocklage'], bad: { herzbett: 'Rechtsherzinfarkt ist vorlastabhängig: Beine tief senkt die Vorlast.' } }, meds: ['Ramipril', 'Metformin'] },
+  tamponade: { krit: 'kritisch', lag: { ok: ['flach', 'ohl_leicht'], bad: { herzbett: 'Tamponade: Beine tief senkt die Vorlast – der rechte Ventrikel braucht jede Füllung.', schocklage: 'Tamponade mit Luftnot: Beine hoch entlastet den Herzbeutel nicht und verstärkt die Atemnot.' } }, meds: ['Ibuprofen'] },
   kardiogen: { krit: 'kritisch', lag: { ok: ['ohl_leicht', 'ohl'], bad: { herzbett: 'Kardiogener Schock: keine Vorlastsenkung (Beine tief).', schocklage: 'Lungenstauung: Beine hoch verstärkt die Atemnot.' } }, meds: ['ASS', 'Simvastatin'] },
   lungenoedem: { krit: 'kritisch', lag: { ok: ['herzbett', 'ohl'], bad: { schocklage: 'Lungenödem: Beine hoch erhöht die Vorlast.', flach: 'Lungenödem: Flachlagerung verstärkt die Atemnot.' } }, meds: ['Torasemid', 'Ramipril', 'Bisoprolol'] },
   brady: { krit: 'kritisch', lag: { ok: ['flach', 'schocklage'], bad: {} }, meds: ['Bisoprolol', 'Ramipril', 'Spironolacton', 'Kalium (Brausetablette)'] },
@@ -117,6 +118,7 @@ window.ET_CASE_FLWHY = {
   strom: 'Wach, A, B, C stabil, nur Schmerz in der Hand und Herzklopfen → nicht kritisch. Trotzdem EKG: Rhythmusstörungen können später auftreten.',
   verbrennung: 'E-Problem: großflächige Verbrennung und Unterkühlung durch zu langes Kühlen.',
   rechtsherz: 'C-Problem: blass, kaltschweißig, HF 58, starke Schmerzen.',
+  tamponade: 'B- und C-Problem: Atemnot mit SpO₂ 89 %, RR 88/64, kaltschweißig, gestaute Halsvenen.',
   kardiogen: 'B- und C-Problem: Atemnot mit SpO₂ 86 % und RR 82/54.',
   spannungspneu: 'B- und C-Problem: SpO₂ 82 %, AF 34, RR 78/50.',
   sht: 'A- und D-Problem: bewusstlos (GCS 7), schnarchende Atmung, AF 9.',
