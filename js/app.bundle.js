@@ -7649,7 +7649,7 @@ window.ET_LERN = {
     { id: 'tf9', n: 9, name: 'Pharmakologie, Analgesie & invasive Maßnahmen', subs: [
       ['tf9-allg', 'Allgemeine Pharmakologie'], ['tf9-analg', 'Analgesie & Analgosedierung'], ['tf9-saa', 'SAA-Medikamente'], ['tf9-inv', 'Invasive Maßnahmen & Zugänge'], ['tf9-gerin', 'Gerinnung, Antikoagulanzien & Dauermedikation']] },
     { id: 'tf10', n: 10, name: 'Einsatztaktik, Organisation, Kommunikation, Hygiene & Recht', subs: [
-      ['tf10-recht', 'Kommunikation, CRM & Recht'], ['tf10-hyg', 'Hygiene & Infektionsschutz'], ['tf10-org', 'Einsatzorganisation, MANV & Gefahrenabwehr'], ['tf10-psych', 'Belastung, Psychohygiene & Einsatznachsorge']] }
+      ['tf10-recht', 'Kommunikation, CRM & Recht'], ['tf10-hyg', 'Hygiene & Infektionsschutz'], ['tf10-org', 'Einsatzorganisation, MANV & Gefahrenabwehr'], ['tf10-psych', 'Belastung, Psychohygiene & Einsatznachsorge'], ['tf10-engl', 'Medizinisches Fachenglisch']] }
   ],
   fragen: []
 };
@@ -11954,6 +11954,69 @@ window.ET_LERN.themen.push(
     ],
     links: [['med', 'midazolam'], ['fall', 'hypo']],
     quellen: ['Themenabschnitt 3.9: CISM, SbE & Einsatznachsorge (PSNV-E) – Block 1, Antwort-Block, Inhaltsverzeichnis', 'SAA/BPR 2025: keine eigene SAA / kein BPR; Abgrenzung SAA Midazolam']
+  },
+  {
+    sub: 'tf10-engl', stand: '20.12.2026',
+    kurz: 'Die NotSan-APrV verlangt, mit Grundkenntnissen der **englischen Fachsprache** fachbezogen zu kommunizieren. Hier stehen die Begriffe für Berufe und Kliniken, die **Wortanalyse** (Präfix – Wortstamm – Suffix), die englische **Gesprächsführung** (Begrüßung, SAMPLER, OPQRST, Untersuchung, Einwilligung) und der Umgang mit Sprachbarrieren. Medikamentendosen gibt es hier keine – aber ohne sichere Abfrage von **Allergien und Medikamenten** ist keine SAA-Gabe sicher.',
+    abschnitte: [
+      { t: 'Berufe und Systeme', tab: [['Deutsch', 'Englisch', 'Merke'],
+        ['Notfallsanitäter', '**Paramedic**', 'nicht „EMT“ – der Paramedic arbeitet erweitert (EKG, Medikamente, Atemweg), in UK meist Bachelor'],
+        ['Rettungssanitäter', '**EMT** (Emergency Medical Technician)', 'Basismaßnahmen, AED'],
+        ['Notaufnahme', '**ED** (Emergency Department), UK: **A & E** (Accident and Emergency)', ''],
+        ['Notfallmedizin / Rettungsmedizin', 'Emergency Medicine / Rescue Medicine', 'Emergency Medicine ist im angloamerikanischen Raum ein klinisches Fach; die Präklinik machen dort v. a. Paramedics'],
+        ['Krankenversicherung', '**health / medical / sickness insurance**', 'bei Touristen Versicherung und Pass (Rechnungsadresse) dokumentieren']
+      ], q: 'Themenabschnitt 3.9 (Medizinisches Fachenglisch), Kap. 1 und 3' },
+      { t: 'Wörter zerlegen (Präfix – Wortstamm – Suffix)', tab: [['Teil', 'Bedeutung', 'Beispiel'],
+        ['brady- / tachy-', 'langsam / schnell', 'bradycardia, tachycardia'],
+        ['hyper- / hypo-', 'über / unter', 'hypertension, hypothermia (Unterkühlung)'],
+        ['dys- / an-', 'erschwert / ohne', 'dyspnea (Atemnot), anuria'],
+        ['hemi- / -plegia / -paresis', 'halb / Lähmung / Schwäche', 'hemiplegia, hemiparesis'],
+        ['-genic', 'ausgehend von', 'cardiogenic shock'],
+        ['-staxis / -emesis / -ectomy', 'Tropfen / Erbrechen / Entfernung', 'epistaxis (Nasenbluten), hematemesis, appendectomy'],
+        ['Kurzformen', 'Silbe ergänzen', 'meds = medications, V-fib = ventricular fibrillation (Kammerflimmern), ET tube = endotracheal tube']
+      ], q: 'Themenabschnitt 3.9 (Medizinisches Fachenglisch), Kap. 1.2; Antwort-Block Frage 1.1' },
+      { t: 'Gespräch in 4 Phasen', p: [
+        '**1. Greeting & chief complaint:** „Good morning, Sir / Madam. What’s your name? I’m a paramedic, this is my colleague … We have been called to help you. Can you tell me why you called the ambulance?“',
+        '**2. Anamnese** nach SAMPLER und OPQRST (Tabelle unten), dazu Untersuchung: „I am going to take your blood pressure.“ – „My colleague is measuring your blood sugar.“ – „We will take an ECG.“ – „Please breathe deeply.“',
+        '**3. Suspected diagnosis:** Verdacht in einfachen Worten erklären, z. B. „We strongly suspect a heart attack.“',
+        '**4. Approval & transport:** Einwilligung einholen (BPR Aufklärung gilt auch auf Englisch), Maßnahmen ankündigen („I will disinfect the skin.“), Transport erklären: „We are taking you to the emergency department. We use the siren as a precaution – don’t worry.“'
+      ], q: 'Themenabschnitt 3.9 (Medizinisches Fachenglisch), Kap. 2–3; SAA/BPR 2025: BPR Aufklärung' },
+      { t: 'SAMPLER und OPQRST auf Englisch', tab: [['Buchstabe', 'Bedeutung', 'Beispielfrage'],
+        ['S', 'Signs and symptoms', 'How are you feeling? Do you have trouble breathing?'],
+        ['A', 'Allergies', 'Are you allergic to any medication or to plasters?'],
+        ['M', 'Medication', 'What medication do you take? Do you have a list?'],
+        ['P', 'Past medical history', 'Do you have any medical conditions? Any surgeries?'],
+        ['L', 'Last meal / oral intake', 'When did you last eat or drink?'],
+        ['E', 'Events', 'What were you doing when it started?'],
+        ['R', 'Risk factors', 'Do you smoke? Do you drink alcohol?'],
+        ['O', 'Onset', 'Did the pain start suddenly or slowly?'],
+        ['P', 'Provocation / palliation', 'What makes the pain better or worse?'],
+        ['Q', 'Quality', 'Can you describe the pain – dull, burning, stabbing?'],
+        ['R', 'Region / radiation', 'Where exactly does it hurt? Does the pain spread anywhere?'],
+        ['S', 'Severity', 'How bad is the pain on a scale from 0 to 10?'],
+        ['T', 'Time', 'How has the pain changed over time?']
+      ], q: 'Themenabschnitt 3.9 (Medizinisches Fachenglisch), Kap. 2.2' },
+      { t: 'Sprachbarrieren', p: [
+        'Langsam, ruhig und deutlich sprechen, einfache Wörter, **geschlossene Fragen**, Gesten; Körperkontakt vorher ankündigen.',
+        'Keine **„Stummelsprache“** („Du Schmerz?“) und kein Fachjargon gegenüber Laien – das schafft ein Machtgefälle und verhindert eine echte Einwilligung.',
+        'Gezielt nach **Allergien, Gerinnungshemmern und PDE-5-Hemmern** fragen – ein Missverständnis hier kann bei der Medikamentengabe lebensgefährlich sein.',
+        'Plan B, wenn weder Deutsch noch Englisch geht: Bildwörterbuch mit Piktogrammen, Übersetzungs-App, Angehörige als Übersetzer. Verständnis immer rückversichern (Closed Loop).'
+      ], q: 'Themenabschnitt 3.9 (Medizinisches Fachenglisch), Kap. 4–5' }
+    ],
+    merke: [
+      'Notfallsanitäter = paramedic, Rettungssanitäter ≈ EMT.',
+      'Unbekannte Fachwörter zerlegen: Präfix – Wortstamm – Suffix.',
+      'Vor jeder Medikamentengabe auch auf Englisch nach Allergien und Medikamenten fragen.',
+      'Einwilligung (approval) braucht eine verständliche Aufklärung – auch bei Fremdsprachigen.'
+    ],
+    fallen: [
+      'Den Notfallsanitäter als „EMT“ übersetzen.',
+      'Stummelsprache oder Fachjargon statt einfacher, ganzer Sätze.',
+      'Offene, lange Fragen stellen, wenn der Patient wenig Englisch versteht.',
+      'Bei Touristen Versicherung und Pass nicht dokumentieren.'
+    ],
+    links: [['sz', 'englisch']],
+    quellen: ['Themenabschnitt 3.9: Medizinisches Fachenglisch – Block 1, Antwort-Block, Inhaltsverzeichnis', 'SAA/BPR 2025: BPR Aufklärung (keine Dosierungen in diesem Thema)']
   }
 );
 
@@ -12010,7 +12073,14 @@ window.ET_LERN.fragen.push(
   ['tf10-psych', 'Wann und wie lange findet ein Defusing statt?', ['etwa 3–8 Stunden nach dem Einsatz, 20–45 Minuten', 'frühestens nach 24 Stunden, 1–4 Stunden', 'noch an der Einsatzstelle, 5 Minuten', 'nach 4 Wochen, mehrere Tage'], [0], 'Frühestens nach 24 h und 1–4 h dauert das Debriefing.', 'Themenabschnitt 3.9, Kap. 3'],
   ['tf10-psych', 'Welche Regeln gelten für ein SbE-Debriefing?', ['freiwillig', 'vertraulich, keine Aufzeichnungen', 'nur selbst am Einsatz Beteiligte', 'Teilnahme für alle verpflichtend'], [0, 1, 2], 'Schwer Belastete werden nicht in die Gruppe gedrängt; das Debriefing ist keine Psychotherapie.', 'Themenabschnitt 3.9, Kap. 3'],
   ['tf10-psych', 'An wen richtet sich die PSNV-B?', ['an Betroffene, Angehörige, Hinterbliebene und Zeugen', 'nur an Einsatzkräfte', 'nur an Notärzte', 'an die Leitstelle'], [0], 'PSNV-B: Kriseninterventionsteam / Notfallseelsorge; PSNV-E: Nachsorge für Einsatzkräfte (Peers, Einsatznachsorgeteams).', 'Themenabschnitt 3.9, Kap. 4'],
-  ['tf10-psych', 'Ein Passant ist nach einem Unfall verwirrt, zittert und weint. Was tust du zuerst?', ['körperliche Ursachen ausschließen (<c>ABCDE, BZ)', 'sofort Midazolam zur Beruhigung', 'ihn allein lassen, bis er sich beruhigt', 'direkt PTBS diagnostizieren'], [0], 'Hypoglykämie, Hypoxie, SHT oder Intoxikation können eine psychische Reaktion vortäuschen. Die SAA sehen keine Sedierung bei isolierter psychischer Erregung vor.', 'Themenabschnitt 3.9, Kap. 5']
+  ['tf10-psych', 'Ein Passant ist nach einem Unfall verwirrt, zittert und weint. Was tust du zuerst?', ['körperliche Ursachen ausschließen (<c>ABCDE, BZ)', 'sofort Midazolam zur Beruhigung', 'ihn allein lassen, bis er sich beruhigt', 'direkt PTBS diagnostizieren'], [0], 'Hypoglykämie, Hypoxie, SHT oder Intoxikation können eine psychische Reaktion vortäuschen. Die SAA sehen keine Sedierung bei isolierter psychischer Erregung vor.', 'Themenabschnitt 3.9, Kap. 5'],
+  // ---------- tf10-engl (Schritt 39.6, 20.12.2026) ----------
+  ['tf10-engl', 'Wie stellst du dich einem englischsprachigen Patienten als Notfallsanitäter vor?', ['„I’m a paramedic.“', '„I’m an EMT.“', '„I’m an emergency physician.“', '„I’m a nurse.“'], [0], 'EMT entspricht eher dem Rettungssanitäter; „emergency physician“ wäre ein Arzt.', 'Themenabschnitt 3.9 Fachenglisch, Kap. 1'],
+  ['tf10-engl', 'Was bedeutet „epistaxis“?', ['Nasenbluten', 'Bluterbrechen', 'Atemnot', 'Unterkühlung'], [0], 'epi- (auf) + -staxis (Tropfen). Bluterbrechen = hematemesis, Atemnot = dyspnea, Unterkühlung = hypothermia.', 'Themenabschnitt 3.9 Fachenglisch, Antwort-Block Frage 1.1'],
+  ['tf10-engl', 'Ein Tourist klagt über Brustschmerz. Mit welcher englischen Frage klärst du das „R“ in OPQRST (region / radiation)?', ['„Does the pain spread anywhere?“', '„When did you last eat?“', '„Do you smoke?“', '„What makes the pain better?“'], [0], '„Do you smoke?“ gehört zu den Risk factors in SAMPLER, „What makes the pain better?“ zu Provocation / palliation.', 'Themenabschnitt 3.9 Fachenglisch, Kap. 2.2'],
+  ['tf10-engl', 'Welche englischen Begriffe stehen für „Krankenversicherung“?', ['health insurance', 'medical insurance', 'sickness insurance', 'car insurance'], [0, 1, 2], 'Bei ausländischen Patienten Versicherung und Pass (Rechnungsadresse) dokumentieren.', 'Themenabschnitt 3.9 Fachenglisch, Kap. 3'],
+  ['tf10-engl', 'Der Patient spricht nur wenig Englisch. Wie fragst du am besten?', ['kurze, geschlossene Fragen, langsam und deutlich', 'Bildwörterbuch oder Übersetzungs-App dazunehmen', 'Verständnis rückversichern', 'Stummelsprache („You pain?“)'], [0, 1, 2], 'Stummelsprache und Fachjargon erzeugen ein Machtgefälle und Missverständnisse.', 'Themenabschnitt 3.9 Fachenglisch, Kap. 4'],
+  ['tf10-engl', 'Warum fragst du einen englischsprachigen Patienten mit Brustschmerz gezielt nach Mitteln gegen Erektionsstörungen („medication for erectile dysfunction“)?', ['PDE-5-Hemmer sind eine Kontraindikation für Glyceroltrinitrat (Nitro)', 'sie klärt die Allergien', 'sie ersetzt das 12-Kanal-EKG', 'sie ist nur für die Abrechnung wichtig'], [0], 'SAA Glyceroltrinitrat: KI bei Einnahme von PDE-5-Hemmern. Allergien und Medikamente immer vor einer SAA-Gabe abfragen.', 'Themenabschnitt 3.9 Fachenglisch, Kap. 3; SAA/BPR 2025 (SAA Glyceroltrinitrat)']
 );
 
 window.ET_LERN.karten.push(
@@ -12052,7 +12122,13 @@ window.ET_LERN.karten.push(
   ['tf10-psych', 'Vergleiche Demobilization, Defusing und Debriefing (Zeitpunkt, Dauer).', ['Demobilization: direkt nach großen Lagen, max. 30 min', 'Defusing: 3–8 h nach dem Einsatz, 20–45 min, 3 Phasen', 'Debriefing: frühestens nach 24 h, 1–4 h, 7 Phasen'], 'Themenabschnitt 3.9, Kap. 3'],
   ['tf10-psych', 'Nenne die 7 Phasen eines SbE-Debriefings.', ['Einführung', 'Fakten', 'Gedanken', 'Gefühle', 'Reaktionen', 'Informationen', 'Abschluss'], 'Themenabschnitt 3.9, Kap. 3'],
   ['tf10-psych', 'Wie läuft die kurze Team-Nachbesprechung (Routine-Debriefing nach AHA / ERC) direkt nach einem kritischen Einsatz ab?', ['direkt nach dem Einsatz, ca. 4 min, ganzes Team', 'Sammeln – Analysieren – Zusammenfassen', 'geschlossener Raum, gleiches Mitspracherecht, Ich-Botschaften', 'keine Schuldzuweisungen'], 'Themenabschnitt 3.9, Kap. 3'],
-  ['tf10-psych', 'Was unterscheidet PSNV-E und PSNV-B?', ['PSNV-E: Einsatzkräfte – Peers, Einsatznachsorgeteams', 'PSNV-B: Betroffene, Angehörige, Zeugen – Kriseninterventionsteam, Notfallseelsorge', 'PSNV-B wird über die Leitstelle alarmiert'], 'Themenabschnitt 3.9, Kap. 4']
+  ['tf10-psych', 'Was unterscheidet PSNV-E und PSNV-B?', ['PSNV-E: Einsatzkräfte – Peers, Einsatznachsorgeteams', 'PSNV-B: Betroffene, Angehörige, Zeugen – Kriseninterventionsteam, Notfallseelsorge', 'PSNV-B wird über die Leitstelle alarmiert'], 'Themenabschnitt 3.9, Kap. 4'],
+  // ---------- tf10-engl (Schritt 39.6, 20.12.2026) ----------
+  ['tf10-engl', 'Wie begrüßt du einen englischsprachigen Patienten und fragst nach dem Anlass?', ['„Good morning, Sir / Madam. What’s your name?“', '„I’m a paramedic, this is my colleague …“', '„We have been called to help you.“', '„Can you tell me why you called the ambulance?“'], 'Themenabschnitt 3.9 Fachenglisch, Kap. 2.1'],
+  ['tf10-engl', 'Stelle je eine englische Frage zu O, P, Q, R, S und T des OPQRST-Schemas.', ['O: Did the pain start suddenly?', 'P: What makes it better or worse?', 'Q: Is it dull, burning or stabbing?', 'R: Where does it hurt, does it spread?', 'S: How bad is it from 0 to 10?', 'T: How has it changed over time?'], 'Themenabschnitt 3.9 Fachenglisch, Kap. 2.2'],
+  ['tf10-engl', 'Wie kündigst du Blutdruck, Blutzucker und EKG auf Englisch an?', ['„I am going to take your blood pressure.“', '„My colleague is measuring your blood sugar.“', '„We will take an ECG.“'], 'Themenabschnitt 3.9 Fachenglisch, Kap. 2.3'],
+  ['tf10-engl', 'Was bedeuten Paramedic, EMT und A & E?', ['Paramedic ≈ Notfallsanitäter (erweiterte Maßnahmen)', 'EMT ≈ Rettungssanitäter', 'A & E (UK) / ED (USA) = Notaufnahme'], 'Themenabschnitt 3.9 Fachenglisch, Kap. 1.1'],
+  ['tf10-engl', 'Was bedeuten „hypothermia“ und „cardiogenic“, wenn du die Wörter in ihre Teile zerlegst?', ['hypo- (unter) + therm- (Wärme) + -ia (Zustand) = Unterkühlung', 'cardio- (Herz) + -genic (ausgehend von) = vom Herzen ausgehend, z. B. cardiogenic shock'], 'Themenabschnitt 3.9 Fachenglisch, Antwort-Block Frage 1.1']
 );
 
 
