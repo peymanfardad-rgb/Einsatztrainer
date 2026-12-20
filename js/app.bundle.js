@@ -12700,32 +12700,38 @@ window.ET_KB.push({
 
 
 ;// ---- data/krankheitsbilder/lungenoedem.js ----
-/* Krankheitsbild: Kardiales Lungenödem – Block 1.
- * Quelle: Sources/Themenbloecke/A2_Kardio_Kardiales_Lungenoedem.pdf (Hauptteil + Fragen & Antworten; früher Sources/Krankheitsbilder, Inhalt gleich),
+/* Krankheitsbild: Kardiales Lungenödem – Block 1, erweitert um „Herzinsuffizienz – Grundlagen & Linksherzinsuffizienz“ (Schritt 39.3c, 1.152.0).
+ * Quellen: Sources/Themenbloecke/A2_Kardio_Kardiales_Lungenoedem.pdf (Hauptteil + Fragen & Antworten; früher Sources/Krankheitsbilder, Inhalt gleich)
+ * und A2_Kardio_Herzinsuffizienz_Linksherz_Fragen.pdf (Drive-Eingang 19.12.2026; voll-Abschnitte „Herzinsuffizienz-Grundlagen …“, Karten d1–d6, e1–e2),
  * geprüft gegen SAA/BPR 2025 (BPR Kardiales Lungenödem S. 143–144, BPR Hypertensiver Notfall S. 131–132, SAA Furosemid S. 52,
  * Glyceroltrinitrat S. 55, Urapidil S. 70, VEL S. 71, Morphin S. 62, CPAP/NIV S. 28). Format: data/krankheitsbilder/_index.js */
 window.ET_KB.push({
-  id: 'lungenoedem', gebiet: 'kardio', name: 'Kardiales Lungenödem', kurz: 'akutes Linksherzversagen mit Flüssigkeit in den Alveolen',
-  src: ['Kompendium Themenbloecke: A2_Kardio_Kardiales_Lungenoedem (Hauptteil + Fragen & Antworten)', 'SAA/BPR 2025: BPR Kardiales Lungenödem S. 143–144, BPR Hypertensiver Notfall S. 131–132, SAA Furosemid S. 52, Glyceroltrinitrat S. 55, Urapidil S. 70, VEL S. 71, CPAP/NIV S. 28'],
-  pdf: ['A2_Kardio_Kardiales_Lungenoedem.pdf'],
+  id: 'lungenoedem', gebiet: 'kardio', name: 'Kardiales Lungenödem', kurz: 'akutes Linksherzversagen mit Flüssigkeit in den Alveolen; Grundlagen Herzinsuffizienz (NYHA, HFrEF / HFpEF, CHAMP)',
+  src: ['Kompendium Themenbloecke: A2_Kardio_Kardiales_Lungenoedem (Hauptteil + Fragen & Antworten)', 'Kompendium Themenbloecke: A2_Kardio_Herzinsuffizienz_Linksherz_Fragen (Hauptteil + Fragen & Antworten)', 'SAA/BPR 2025: BPR Kardiales Lungenödem S. 143–144, BPR Hypertensiver Notfall S. 131–132, SAA Furosemid S. 52, Glyceroltrinitrat S. 55, Urapidil S. 70, VEL S. 71, CPAP/NIV S. 28'],
+  pdf: ['A2_Kardio_Kardiales_Lungenoedem.pdf', 'A2_Kardio_Herzinsuffizienz_Linksherz_Fragen.pdf'],
   faelle: ['lungenoedem'],
   zahlen: [['CPAP-Start (BPR)', 'FiO₂ 1,0 · PEEP 5 · PS 0 mbar'], ['PEEP-Steigerung', '5–10 mbar, dann PS 5 (8–12) mbar'], ['Furosemid', '20 mg langsam i.v., 1× Rep. nach 15 min'], ['Glyceroltrinitrat', '0,4 mg s.l. – KI RRsys < 100 mmHg'], ['Vollelektrolytlösung', 'kontraindiziert']],
   saa: ['Urapidil: Das Kompendium gibt Urapidil beim „hypertensiven Lungenödem“ (im Fallbeispiel bei RR 215 mmHg). BPR: hypertensiver Notfall erst ab **RRsys > 220 mmHg** mit Organsymptomen; der BPR Kardiales Lungenödem selbst sieht O₂, Glyceroltrinitrat, Furosemid und CPAP / NIV vor – Urapidil nur über den BPR Hypertensiver Notfall (RRsys > 220 mmHg; dessen Flowchart leitet bei V.a. Lungenödem allerdings in den BPR Kardiales Lungenödem, die Erläuterung nennt dann Ziel RRsys < 180 mmHg, max. 20 % Senkung → mit dem NA abstimmen). Im Fallbeispiel (215 mmHg) daher **kein Urapidil durch den NotSan**.',
     'Morphin: Das Kompendium nennt Morphin bei „Dyspnoestress (NRS ≥ 6)“. SAA Morphin: Indikation nur **starke Schmerzen NRS ≥ 6**; im BPR Kardiales Lungenödem kommt Morphin nicht vor.',
-    'Furosemid bei Hypotonie: Das Kompendium nennt Furosemid bei RRsys < 100 mmHg „streng kontraindiziert“. SAA Furosemid: Hypotonie ist **Anwendung nur nach Nutzen-Risiko-Abwägung** (keine absolute KI); absolute KI ist RRsys < 100 mmHg nur für Glyceroltrinitrat.'],
+    'Furosemid bei Hypotonie: Das Kompendium nennt Furosemid bei RRsys < 100 mmHg „streng kontraindiziert“. SAA Furosemid: Hypotonie ist **Anwendung nur nach Nutzen-Risiko-Abwägung** (keine absolute KI); absolute KI ist RRsys < 100 mmHg nur für Glyceroltrinitrat.',
+    'Sauerstoff (Kompendium Linksherz): Es nennt im Therapieteil „Ziel-SpO₂ 94–96 %“. **SAA Sauerstoff**: **92–96 %**, mit Hyperkapnierisiko (COPD) **88–92 %**; 94–96 % gilt nach BPR ACS nur beim ACS. Seine eigene Musterlösung A2 nennt richtig 92–96 %.',
+    'PDE-5-Hemmer (Kompendium Linksherz): „< 24–48 h“ bzw. „< 48 h“. Die **SAA Glyceroltrinitrat** nennt nur die **„gleichzeitige Einnahme“** als KI; die Zeitfenster (Sildenafil ca. 24 h, Tadalafil 48 h und länger) sind Lehrbuchwerte.',
+    'Recht (Kompendium Linksherz): Es zählt O₂, CPAP / NIV, GTN, Furosemid und Urapidil zu den Maßnahmen „nach § 2a“. Diese gibt der NotSan nach **SAA / BPR im Rahmen der Vorab-Delegation (§ 4 Abs. 2 Nr. 2c NotSanG)**; § 2a gilt nur für Maßnahmen ohne SAA. CPAP: RRsys < 90 mmHg ist in der SAA CPAP/NIV eine **Kontraindikation**, das Abbruchkriterium heißt „zunehmende Kreislaufdepression“.'],
   info: {
     def: [
       'Akute Flüssigkeitsansammlung erst im Lungeninterstitium, dann in den Alveolen durch **akutes Linksherzversagen** → schwere Gasaustauschstörung.',
       'Ursachen (BPR): chronische Herzinsuffizienz, akute Herzinsuffizienz (z.B. ACS), Arrhythmien, **hypertensive Entgleisung**; außerdem akute Klappenvitien, Volumenüberlastung.',
       'Pathophysiologie: LVEDP ↑ → Rückstau in Lungenvenen / -kapillaren → hydrostatischer Druck > kolloidosmotischer Druck (ca. 25–30 mmHg) → interstitielles, dann alveoläres Ödem.',
-      'Folgen: Schaum, Alveolarkollaps, Compliance ↓, Rechts-Links-Shunt → Hypoxämie, bei Erschöpfung Hyperkapnie mit respiratorischer Azidose.'
+      'Folgen: Schaum, Alveolarkollaps, Compliance ↓, Rechts-Links-Shunt → Hypoxämie, bei Erschöpfung Hyperkapnie mit respiratorischer Azidose.',
+      'Herzinsuffizienz-Einteilung: **HF-rEF** (EF < 40 %), **HF-mrEF** (40–49 %), **HF-pEF** (≥ 50 %); Ursachen der akuten Form nach **CHAMP**: ACS, Hypertensiver Notfall, Arrhythmie, Mechanik, LAE (Pulmonalembolie).'
     ],
     anamnese: [
       'S: perakute Atemnot (Orthopnoe), Erstickungsangst, Hustenreiz, Brodeln, schaumiges, evtl. blutig tingiertes Sputum.',
       'M: Diuretika, ACE-Hemmer, Betablocker, Digitalis – Non-Compliance? **PDE-5-Hemmer** (Nitrat-KI!).',
       'P: Herzinsuffizienz, KHK, Hypertonie, Klappenvitien, Niereninsuffizienz / **Dialyse**.',
       'Typisch: Beginn **nachts im Liegen**, Besserung nur aufrecht sitzend mit hängenden Beinen.',
-      'Schemata: <c>ABCDE mit führendem B-Problem; Killip III (Lungenödem) / IV (kardiogener Schock).'
+      'Schemata: <c>ABCDE mit führendem B-Problem; Killip III (Lungenödem) / IV (kardiogener Schock).',
+      '**NYHA** I keine Einschränkung · II Beschwerden bei normaler Belastung · III bei geringer Belastung · **IV in Ruhe**; 4-Felder-Profil warm / kalt × trocken / feucht.'
     ],
     symptome: [
       'Leitsymptom Atemnot (BPR), Tachypnoe > 25–30/min, Atemhilfsmuskulatur, **Rasselgeräusche – evtl. auf Distanz hörbar**, Zyanose, Kaltschweißigkeit.',
@@ -12756,7 +12762,8 @@ window.ET_KB.push({
       '**Volumengabe** verschlechtert das Lungenödem.',
       'Dialysepatient mit Anurie: Furosemid kontraindiziert und wirkungslos → CPAP, ggf. Nitrat, rasch zur Dialyse; Shuntarm schonen.',
       'Kinder: Furosemid, Nitrat, Urapidil < 12 J. nicht freigegeben; Schwangere: Urapidil kontraindiziert.',
-      'Notarzt bei respiratorischer Insuffizienz oder hämodynamischer Instabilität.'
+      'Notarzt bei respiratorischer Insuffizienz oder hämodynamischer Instabilität.',
+      'Geriatrie: **Betablocker maskieren die Tachykardie**, auslösendes ACS oft stumm (nur Dyspnoe / Verwirrtheit).'
     ],
     transport: [
       '„**Stay and stabilize**“: erst CPAP und Vorlastsenkung, dann schonender Transport (Tragestuhl / Tragetuch, nicht laufen).',
@@ -12765,12 +12772,12 @@ window.ET_KB.push({
     ]
   },
   voll: [
-    { h: '1. Krankheitsbild, Erläuterungen & Pathophysiologie', t: [
+    { h: 'Kardiales Lungenödem · 1. Krankheitsbild, Erläuterungen & Pathophysiologie', t: [
       '**Definition:** Das kardiale Lungenödem ist eine akute, lebensbedrohliche Flüssigkeitsansammlung im pulmonalen Interstitium (interstitielles Lungenödem) und nachfolgend in den Alveolen (alveoläres Lungenödem) infolge eines akuten Linksherzversagens mit hochgradiger Gasaustauschstörung.',
       '**Ätiologie:** Auslöser sind ein akutes Pumpversagen durch myokardiale Ischämie (ACS), eine hypertensive Entgleisung (hypertensives Lungenödem), die akute Dekompensation einer chronischen Herzinsuffizienz, Tachy- oder Bradyarrhythmien, akute Klappenvitien (z. B. akute Mitralklappeninsuffizienz) sowie eine Volumenüberlastung bei vorbestehender Herzinsuffizienz.',
       '**Pathophysiologie:** Bricht die linksventrikuläre Auswurfleistung akut ein (systolisches oder diastolisches Pumpversagen), steigt der linksventrikuläre enddiastolische Druck (LVEDP) stark an. Bei ausreichender Rechtsherzfunktion staut sich das Blut retrograd über den linken Vorhof in die Lungenvenen und das pulmonalkapillare Strombett zurück, wodurch der hydrostatische Kapillardruck ansteigt. Übersteigt dieser den kolloidosmotischen Druck des Plasmas (ca. 25–30 mmHg), tritt Ultrafiltrat ins Lungeninterstitium (interstitielles Lungenödem) und bei weiterem Druckanstieg in die Alveolen über (alveoläres Lungenödem). Schaumbildung und Flüssigkeitsspiegel verlängern die Diffusionsstrecke und führen zu Alveolarkollaps, abnehmender Lungen-Compliance, einem Ventilations-Perfusions-Mismatch sowie einem massiven intrapulmonalen Rechts-Links-Shunt. Es folgen schwere Hypoxämie und – bei Erschöpfung der Atempumpe – Hyperkapnie mit respiratorischer Azidose.'
     ] },
-    { h: '2. Anamnese & Schemata', t: [
+    { h: 'Kardiales Lungenödem · 2. Anamnese & Schemata', t: [
       '**SAMPLER-Anamnese (spezifische Schwerpunkte):**',
       '• **S (Symptome):** Perakute Atemnot (Orthopnoe), Erstickungsangst, Hustenreiz, brodelnde Rasselgeräusche, schaumiges, teils blutig tingiertes Sputum.',
       '• **A (Allergien):** Unverträglichkeiten gegen Furosemid, Sulfonamide oder Nitrate.',
@@ -12779,18 +12786,18 @@ window.ET_KB.push({
       '• **L / E / R:** Letzte Flüssigkeitsaufnahme / Dialyse; Beginn oft nachts aus dem Schlaf heraus im Liegen; kardiovaskuläre Risikofaktoren und Infekte als Auslöser.',
       '**OPQRST & Schemata:** O: Perakut oder rasch progredient. P: Besserung nur im aufrechten Sitz mit herabhängenden Beinen; Verschlechterung im Liegen. Q: Erstickungsgefühl, Beklemmung. R: Thorakal, bei Ischämie retrosternal. S: Maximale Atemnot und Todesangst. T: Minuten bis Stunden. Schemata: <c>ABCDE mit führendem B-Problem (Hypoxie, Tachypnoe) und C-Problem (Hypertonie vs. Schock); Killip-Stadium III (Lungenödem) bzw. IV (kardiogener Schock); klinische Einteilung „warm / feucht“ vs. „kalt / feucht“.'
     ] },
-    { h: '3. Symptome & Diagnostik', t: [
+    { h: 'Kardiales Lungenödem · 3. Symptome & Diagnostik', t: [
       '**Leitsymptome:** Hochgradige Dyspnoe bis hin zur schwersten Orthopnoe, Tachypnoe (AF > 25–30/min), Einsatz der Atemhilfsmuskulatur, brodelnde Atmung (teils Distanzrasseln), Zyanose und Kaltschweißigkeit.',
       '**Begleitsymptome:** Unruhe bis Todesangst, Tachykardie, gestaute Halsvenen, periphere Ödeme sowie Husten mit schaumigem, teils fleischfarbenem bzw. blutig tingiertem Sputum.',
       '**Diagnostik:** Auskultation (Pflicht): Beidseits feuchte, fein- bis grobblasige Rasselgeräusche (basal beginnend, nach kranial aufsteigend); im interstitiellen Frühstadium evtl. exspiratorisches Giemen („Asthma cardiale“). 12-Kanal-EKG (Pflicht): Nachweis / Ausschluss von ACS (STEMI / NSTE-ACS), TAA oder Überleitungsstörungen. Vitalparameter: SpO₂ meist < 90 %, RR häufig stark erhöht (> 180 mmHg bei hypertensivem Pumpversagen; Cave: Hypotonie < 100 mmHg als Schockhinweis), Rekap-Zeit, BZ, Temperatur.'
     ] },
-    { h: '4. Differenzialdiagnostik (Mimics & präklinische Abgrenzung)', t: [
+    { h: 'Kardiales Lungenödem · 4. Differenzialdiagnostik (Mimics & präklinische Abgrenzung)', t: [
       '• **Exazerbierte COPD / Asthma:** trockene Rasselgeräusche (Giemen, Brummen), verlängertes Exspirium, Infekt- / Allergieanamnese. Abgrenzung: Auskultation: spastische Stenosegeräusche statt grobblasigem Brodeln; keine Vorlastsenker indiziert.',
       '• **Pneumonie:** Fieber, schleichender Beginn, eitrig-gelber Auswurf, lokalisierter Entzündungsherd. Abgrenzung: Temperaturmessung (Fieber); Auskultationsbefund meist einseitig / asymmetrisch; Kreislauf oft stabil.',
       '• **Toxisches Lungenödem:** Inhalation von Brandrauch oder Reizgasen (z. B. Chlor), Aspiration; teils bis zu 48 h Latenz. Abgrenzung: Expositionsanamnese; EKG unauffällig; Vorlastsenker unwirksam.',
       '• **Lungenarterienembolie (LAE):** perakute Dyspnoe, atemabhängiger Schmerz, persistierende Zyanose trotz O₂. Abgrenzung: auskultatorisch freie Lunge bei schwerer Atemnot; Rechtsherzzeichen im EKG (SI-QIII, RSB); Wells / sPESI.'
     ] },
-    { h: '5. Therapie, Medikamente & Re-Evaluation (Vorrang SAA/BPR 2025)', t: [
+    { h: 'Kardiales Lungenödem · 5. Therapie, Medikamente & Re-Evaluation (Vorrang SAA/BPR 2025)', t: [
       '**Basismaßnahmen & invasive Maßnahmen:** Herzbettlagerung (Oberkörper aufrecht, Beine tief) zur Vorlastsenkung bei erhaltenem Bewusstsein und RRsyst ≥ 100 mmHg; ruhige Führung und hochdosierte Sauerstoffgabe. Frühe CPAP-Therapie (SAA CPAP / NIV): Start mit FiO₂ 1,0, PEEP 5 mbar, PS 0 mbar; Steigerung PEEP auf 5–10 mbar, bei Erschöpfung / Hyperkapnie PS 5–12 mbar zuschalten (AZV 6–8 ml/kgKG, etCO₂ 35–45 mmHg). Abbruchkriterien: Bewusstseinstrübung, RRsyst < 90 mmHg, Erbrechen / Aspiration, Intoleranz. Anlage eines peripheren i.v.-Zugangs; Vollelektrolytlösung (VEL) ist beim Lungenödem kontraindiziert!',
       '(Im PDF: Abbildung 1 – präklinischer Behandlungsablauf beim kardialen Lungenödem gemäß BPR & SAA 2025.)',
       '**Medikamente (Indikation · absolute Kontraindikationen NotSan · Dosierung · wichtigste UAW):**',
@@ -12801,7 +12808,7 @@ window.ET_KB.push({
       '**Nachrangiger Lehrbuchhinweis & Re-Evaluation:** Ältere Lehrbücher nennen teils 40 mg Furosemid i.v., 1–3 Hübe Nitrospray oder einen unblutigen Aderlass. Verbindlich nach SAA/BPR 2025 sind initial 20 mg Furosemid langsam i.v. und 0,4 mg (1 Hub) Glyceroltrinitrat s.l.',
       '**Re-Evaluation:** NIBP, HF, Rhythmus und SpO₂ alle 2–3 min prüfen; Auskultation auf Rückgang der feuchten Rasselgeräusche; unter CPAP / NIV Maskensitz, Tidalvolumen, AF, kontinuierliches etCO₂ und mögliche Magenüberblähung überwachen.'
     ] },
-    { h: '6. Besondere Patientengruppen, NA-Nachforderung & Red Flags', t: [
+    { h: 'Kardiales Lungenödem · 6. Besondere Patientengruppen, NA-Nachforderung & Red Flags', t: [
       '**Besondere Patientengruppen:** Bei Dialysepatienten (Anurie) ist Furosemid diuretisch unwirksam und bei Anurie laut SAA kontraindiziert – hier stehen CPAP / NIV, vorsichtige Nitratgabe bei Hypertonie und die rasche Notfalldialyse im Vordergrund. Bei Kindern sind Furosemid, Glyceroltrinitrat und Urapidil unter 12 Jahren (Morphin unter 21 kgKG) nicht freigegeben; bei Schwangeren ist Urapidil absolut kontraindiziert.',
       '**NA-Nachforderung & Recht (§ 2a NotSanG):** Zwingende Notarztindikation bei jedem kardialen Lungenödem mit akuter respiratorischer Insuffizienz oder hämodynamischer Instabilität. Eigenverantwortlich bis zum Eintreffen: Herzbettlagerung, 12-Kanal-EKG, Sauerstoffgabe, CPAP / NIV-Anlage, i.v.-Zugang sowie Gabe von Glyceroltrinitrat, Furosemid und ggf. Urapidil zur Abwendung des Erstickungstodes.',
       '**Red Flags & Prüfungsfallstricke:**',
@@ -12809,7 +12816,7 @@ window.ET_KB.push({
       '• **Respiratorische Erschöpfung & CO₂-Narkose:** Vigilanzabfall oder starker etCO₂-Anstieg unter CPAP erfordert Abbruch, BPR Atemwegsmanagement und Vorbereitung der Notarzt-Intubation.',
       '• **Volumengabe:** Unkritische VEL-Infusion verschlechtert das Lungenödem massiv und ist laut SAA VEL kontraindiziert.'
     ] },
-    { h: '7. Transportziel, Taktik & Übergabe (ISBAR)', t: [
+    { h: 'Kardiales Lungenödem · 7. Transportziel, Taktik & Übergabe (ISBAR)', t: [
       '**Einsatztaktik & Transportziel:** Es gilt „Stay and Stabilize“ – zunächst alveoläre Rekrutierung unter CPAP und Vorlastsenkung erzielen, bevor der Transport beginnt. Zielklinik: Krankenhaus mit internistischer Intensivstation und 24/7-Herzkatheterbereitschaft.',
       '**Muster-Übergabe nach ISBAR:**',
       '• **I:** NotSan Schmidt, RTW 2/83-1, Übergabe Herr M., 74 Jahre.',
@@ -12818,10 +12825,59 @@ window.ET_KB.push({
       '• **A:** Initial RR 230/120 mmHg, HF 125/min TAA, SpO₂ 78 %, diffus brodelnde RG. Nach Herzbett, CPAP (PEEP 7 mbar, FiO₂ 1,0), 1 Hub Glyceroltrinitrat s.l. und 20 mg Furosemid i.v. aktuell RR 165/95 mmHg, SpO₂ 93 %.',
       '• **R:** Fortführung der CPAP-Therapie und Aufnahme auf die internistische Intensivstation empfohlen.',
       '**Quellen des Kompendiums:** SAA/BPR 2025 (BPR Kardiales Lungenödem S. 143–144, BPR Hypertensiver Notfall S. 131–132, BPR Dyspnoe S. 96–97, BPR Atemwegsmanagement S. 80–81; SAA CPAP / NIV S. 27–28, Furosemid S. 52, Glyceroltrinitrat S. 55, Urapidil S. 70, Morphin S. 62, Sauerstoff S. 68, VEL S. 71, i.v.-Zugang S. 20–21); Krankheitsbilder.pdf Block 1; Notfallsanitäter – Retten Kap. 23.9.4 und 24.6; Notfallsanitäter Heute Kap. 19.2.4, 19.6.3, 27.2.1, 27.2.6; Prüfungswissen Kap. 3.1.2 / 3.1.3 und 11.5.2; Prüfungstrainer Fallbeispiel 2.6.'
+    ] },
+    { h: 'Herzinsuffizienz-Grundlagen (Kompendium Linksherz) · 1. Definition, Einteilung, CHAMP & Pathophysiologie', t: [
+      '**Definition:** Die Herzinsuffizienz ist ein klinisches Syndrom, bei dem das Herz aufgrund einer strukturellen und/oder funktionellen Störung nicht mehr in der Lage ist, das vom Organismus benötigte Herzzeitvolumen (HZV) zu fördern bzw. dies nur unter erhöhten intrakardialen Drücken gelingt. Sie ist keine eigenständige Erkrankung, sondern stets Komplikation einer akuten oder chronischen Herzerkrankung.',
+      '• **Zeitlicher Verlauf:** Akute Herzinsuffizienz (Entwicklung binnen Minuten bis wenigen Tagen, de novo oder als akute Dekompensation) vs. chronische Herzinsuffizienz (über Monate bis Jahre, kompensiert vs. dekompensiert bei Ruhesymptomatik).',
+      '• **Betroffener Ventrikel:** Linksherz-, Rechtsherz- oder Globalinsuffizienz (biventrikuläre Insuffizienz).',
+      '• **Hämodynamische Folgen:** Vorwärtsversagen (Minderperfusion der Organe durch vermindertes HZV) vs. Rückwärtsversagen (Blutrückstau vor dem betroffenen Ventrikel).',
+      '• **Funktionseinschränkung:** Systolische Dysfunktion (reduzierte Kontraktilität: HF-rEF mit EF < 40 %, HF-mrEF mit EF 40–49 %) vs. diastolische Dysfunktion (gestörte ventrikuläre Relaxation/Füllung bei erhaltener Pumpfunktion: HF-pEF mit EF ≥ 50 %).',
+      '**Ätiologie der akuten Linksherzinsuffizienz (Akronym CHAMP):**',
+      '• **C – Akutes Koronarsyndrom (ACS):** Myokardischämie/-infarkt (häufigste Ursache; KHK ca. 60 %).',
+      '• **H – Hypertensiver Notfall:** Akute Nachlasterhöhung durch kritischen RR-Anstieg (chronische Hypertonie ca. 20 %).',
+      '• **A – Arrhythmien:** Hämodynamisch relevante Tachy- oder Bradyarrhythmien.',
+      '• **M – Akute mechanische Ursachen:** Akute Klappenvitien (Mitral-/Aortenklappe), Myokardruptur, Thoraxtrauma, Aortendissektion.',
+      '• **P – Pulmonalarterienembolie (LAE):** Primär akute Rechtsherzinsuffizienz mit sekundärem Linksherz-Vorwärtsversagen.',
+      'Tiefgehende Pathophysiologie (Kardiales Lungenödem & Circulus vitiosus): Durch systolisches/diastolisches Pumpversagen sinken Schlagvolumen und HZV (Vorwärtsversagen). Gleichzeitig steigt der linksventrikuläre enddiastolische Druck (LVEDP) massiv an und staut sich über den linken Vorhof in die Pulmonalvenen zurück (Rückwärtsversagen). Übersteigt der hydrostatische Druck in den Lungenkapillaren den kolloidosmotischen Druck (~25–30 mmHg; teils ab > 18–25 mmHg), tritt Ultrafiltrat ins Interstitium (Asthma cardiale) und anschließend in die Alveolen über. Es entstehen Surfactant-Verlust, Alveolarkollaps, Ventilations-Perfusions-Mismatch, intrapulmonaler Rechts-Links-Shunt, schwere Hypoxämie und – bei Erschöpfung der Atempumpe – Hyperkapnie. Chronisch führen Frank-Starling-Mechanismus, Sympathikus, RAAS und ADH über Myokardhypertrophie, Remodeling, Beta-Rezeptor-Downregulation und Wasserretention in die Dekompensation.'
+    ] },
+    { h: 'Herzinsuffizienz-Grundlagen (Kompendium Linksherz) · 2. NYHA, Killip & 4-Felder-Profil', t: [
+      '**NYHA-Stadium: Klinische Beschreibung (Belastbarkeit & Symptomatik)**',
+      '• **NYHA I:** Keine Einschränkung der körperlichen Aktivität; normale Belastung ohne Symptome.',
+      '• **NYHA II:** Leichte Einschränkung; in Ruhe beschwerdefrei, Dyspnoe/Müdigkeit bei normaler Belastung.',
+      '• **NYHA III:** Deutliche Einschränkung; in Ruhe frei, Beschwerden bereits bei geringer Belastung.',
+      '• **NYHA IV:** Schwere Einschränkung; Beschwerden bereits in Ruhe (Dekompensation), Zunahme bei jeder Aktivität.',
+      '**Weitere relevante Scores:**',
+      '• **Killip (bei AMI):** I keine Insuffizienz, II basale RG / 3. Herzton, III Lungenödem, IV kardiogener Schock.',
+      '• **4-Felder-Profil:** warm/kalt (Perfusion) vs. trocken/feucht (Stauung).',
+      '• **NEWS2 / qSOFA:** Bei Infektverdacht als Dekompensationstrigger (Sepsis-Screening).',
+      '• **<c>ABCDE:** Führendes B-Problem (Hypoxie) und C-Problem (Hyper- vs. Hypotonie).'
+    ] },
+    { h: 'Herzinsuffizienz-Grundlagen (Kompendium Linksherz) · 3. Therapie-Hinweise & besondere Patientengruppen', t: [
+      '• **Basismaßnahmen:** Herzbettlagerung (Oberkörper 30–60° hoch, Beine tief) bei Bewusstsein & RRsyst ≥ 100 mmHg (bei Schock: 15–30° OK-Hochlage). Beruhigung („Talk down“). SAA Sauerstoff: Initial 15 l/min über Reservoirmaske, dann titriert: Ziel-SpO₂ 94–96 % [SAA Sauerstoff: 92–96 %; 94–96 % gilt nach BPR ACS nur beim ACS] (bei Hyperkapnierisiko/COPD: 88–92 %). Peripherer i.v.-Zugang (VEL nur zum Offenhalten!).',
+      '• CPAP/NIV (SAA 2025): Indikation bei schwerer respiratorischer Insuffizienz. Start: FiO₂ 1,0, PEEP 5 mbar, PS 0 mbar; PEEP bei Bedarf auf 5–10 mbar steigern, bei Erschöpfung/Hyperkapnie PS 5–12 mbar zuschalten. Maske zunächst vorhalten, dann fixieren.',
+      '• **Re-Evaluation:** Vitalparameter (NIBP, HF, SpO₂, AF, etCO₂) alle 2–3 min bzw. nach jeder Medikamentengabe (Urapidil: 5 min); Auskultation auf Rückgang der Rasselgeräusche; Vigilanzkontrolle unter CPAP/Morphin.',
+      '**Geriatrie & Multimorbide:** Betablocker/Schrittmacher maskieren eine kompensatorische Tachykardie. Auslösendes ACS verläuft oft stumm (nur Dyspnoe/Verwirrtheit).',
+      '**Dialyse / Niereninsuffizienz:** Furosemid mangels Restdiurese kaum diuretisch wirksam → Fokus auf CPAP/NIV, vorsichtige Nitrate bei Hypertonie, rasche Notfalldialyse. Shuntarm strikt schonen!',
+      '**Schwangere:** Urapidil ist in der Schwangerschaft absolut kontraindiziert! Ab 20. SSW Linksseitenlage (15–30°) gegen Vena-cava-Kompressionssyndrom.',
+      '**Kinder:** Ursache meist angeborene Herzfehler, Myokarditis oder HRST (Säugling: Trinkschwäche, Tachy-/Dyspnoe). GTN, Furosemid & Urapidil < 12 J. nicht freigegeben.',
+      '**NA-Indikation, § 2a NotSanG & Red Flags:** Zwingende NA-Nachforderung bei jedem akuten Lungenödem mit respiratorischer Insuffizienz, RRsyst < 100 mmHg, Schock, ACS/STEMI oder drohender Intubation.',
+      '**Eigenverantwortliche Maßnahmen (§ 2a) [richtig: O₂, CPAP/NIV, GTN, Furosemid nach SAA = Vorab-Delegation, § 4 Abs. 2 Nr. 2c NotSanG; Urapidil nur nach BPR Hypertensiver Notfall ab RRsys > 220 mmHg]:** Herzbett, O₂, CPAP/NIV, i.v.-Zugang, 12-Kanal-EKG sowie GTN, Furosemid und ggf. Urapidil. Red Flags (CANT!): (1) Keine Nitrate/kein Furosemid bei RR < 100 mmHg (Vorlastkollaps); (2) Rechtsherzinfarkt (II, III, aVF → V3R–V6R! [BPR ACS: V2R–V4R]) vor Nitro ausschließen; (3) Keine Überinfusion; (4) Asthma cardiale nicht als Asthma fehltherapieren; (5) Bei Vigilanzabfall + etCO₂-Anstieg CPAP abbrechen und RSI vorbereiten.'
+    ] },
+    { h: 'Herzinsuffizienz-Grundlagen (Kompendium Linksherz) · 4. Fallvariante Herr W. (TAA, COPD) & Quellen', t: [
+      '**EINSATZSZENARIO:** „Nächtliche Luftnot mit Tücke“ (Herr W., 76 Jahre)',
+      '**Meldebild:** „Akute Atemnot, Patient ringt nach Luft“ | 03:15 Uhr, 2. OG ohne Aufzug. NEF ist mit alarmiert (Anfahrt ca. 14 min).',
+      '**Vorfindesituation:** Sie treffen auf Herrn W., 76 Jahre, der auf der Bettkante sitzt, sich mit beiden Armen abstützt und nach Luft ringt. Er spricht nur noch in Ein-Wort-Sätzen, wirkt hochgradig verängstigt und ist kaltschweißig. Auf dem Nachttisch steht eine angebrochene Packung Tadalafil 20 mg.',
+      '**SAMPLER/OPQRST:** S: Vor ca. 45 min aus dem Schlaf mit Erstickungsgefühl aufgewacht (Orthopnoe), schaumig-weißlicher Auswurf. A: Keine bekannt. M: Bisoprolol 5 mg, Ramipril 5 mg, Torasemid 10 mg, Tiotropium-Inhalator; auf Nachfrage bestätigt der Patient die Einnahme einer Tablette Tadalafil vor ca. 18 Stunden. P: KHK (Z. n. NSTEMI vor 3 Jahren), arterielle Hypertonie, chronische Herzinsuffizienz (vorbekannt NYHA III), COPD (GOLD II). L: Abendessen um 19:00 Uhr. E/R: Seit 3 Tagen leichter Infekt.',
+      '**Initiale Messwerte & Befunde:** Atemweg frei, AF 32/min, SpO₂ 79 % (Raumluft), Auskultation: beidseits basal bis ins Mittelfeld aufsteigende grobblasige feuchte Rasselgeräusche. HF 118/min (unregelmäßig, peripher schwach tastbar), RR 215/115 mmHg (rechts = links), Rekap-Zeit 3 s, Temp. 37,4 °C, BZ 138 mg/dl, GCS 15. 12-Kanal-EKG: Tachyarrhythmia absoluta bei Vorhofflimmern, keine ST-Streckenhebungen.',
+      '**Dynamische Verlaufskomplikation (Twist nach 10 min):** Nach Ihren ersten Maßnahmen sinkt der RR auf 175/95 mmHg und die SpO₂ steigt kurzzeitig auf 90 %. Während Sie den Transport vorbereiten, wird Herr W. plötzlich unruhig, greift nach der Beatmungsmaske und trübt rasch ein (GCS fällt auf 11). Die Atemfrequenz fällt auf 9/min ab, und in der Kapnometrie steigt das etCO₂ steil auf 58 mmHg an.',
+      '**Verwendete Quellen des Kompendiums:**',
+      '• SAA/BPR 2025 (6-Länder-AG der ÄLRD, Stand 30.04.2025): BPR Kardiales Lungenödem (S. 143–144), BPR Dyspnoe (S. 96–97), BPR Hypertensiver Notfall (S. 131–132), BPR ACS (S. 116–117), BPR Basismaßnahmen (S. 73–76), BPR Schmerzen (S. 104–105), BPR Atemwegsmanagement (S. 80–81); SAA CPAP/NIV (S. 28), SAA i.v.-Zugang (S. 21), SAA Furosemid (S. 52), SAA Glyceroltrinitrat (S. 55), SAA Urapidil (S. 70), SAA Morphin (S. 62), SAA Sauerstoff (S. 68), SAA VEL (S. 71).',
+      '• **Lehrbücher & Kompendien:** Notfallsanitäter Heute (Kap. 19.6.3, 27.2.1, 27.2.6), Notfallsanitäter – Retten (Kap. 23.9.4, 24.6, 36), Prüfungswissen Notfallsanitäter (Kap. 3.1.2, 3.1.3), Krankheitsbilder.pdf & Buch_der_Weisen.pdf (Block 1), Schemata_Scores_Gesamtuebersicht_SAA-BPR-2025_NLM.pdf.'
     ] }
   ],
   faelle_kurz: {
-    c1: 'Herr W., 76 J., 02:15 Uhr, seit 45 min schlagartige Atemnot aus dem Schlaf; NEF 12 min entfernt. 2-Wort-Sätze, AF 32/min, SpO₂ 79 %, Orthopnoe, Brodeln auf Distanz, grobblasige RG bis in die Oberfelder; **RR 215/115 mmHg** seitengleich, HF 118 Sinustachykardie ohne ST-Hebung, kaltschweißig; GCS 15, Todesangst; Knöchelödeme. Hypertonie, KHK (Stent), chronische Linksherzinsuffizienz; Ramipril, Bisoprolol, Torasemid, ASS; **Sildenafil vor ca. 12 h**.'
+    c1: 'Herr W., 76 J., 02:15 Uhr, seit 45 min schlagartige Atemnot aus dem Schlaf; NEF 12 min entfernt. 2-Wort-Sätze, AF 32/min, SpO₂ 79 %, Orthopnoe, Brodeln auf Distanz, grobblasige RG bis in die Oberfelder; **RR 215/115 mmHg** seitengleich, HF 118 Sinustachykardie ohne ST-Hebung, kaltschweißig; GCS 15, Todesangst; Knöchelödeme. Hypertonie, KHK (Stent), chronische Linksherzinsuffizienz; Ramipril, Bisoprolol, Torasemid, ASS; **Sildenafil vor ca. 12 h**.',
+    e1: 'Variante Herr W., 76 J., 03:15 Uhr, 2. OG ohne Aufzug, NEF 14 min: seit 45 min Erstickungsgefühl aus dem Schlaf, schaumig-weißlicher Auswurf, Ein-Wort-Sätze, kaltschweißig. Bisoprolol, Ramipril, Torasemid, Tiotropium; **Tadalafil vor ca. 18 h**; KHK (Z. n. NSTEMI), Hypertonie, Herzinsuffizienz **NYHA III**, **COPD GOLD II**; seit 3 Tagen leichter Infekt. AF 32, **SpO₂ 79 %**, grobblasige RG bds. bis ins Mittelfeld; HF 118 unregelmäßig, **RR 215/115** seitengleich, Rekap 3 s; GCS 15, BZ 138 mg/dl, 37,4 °C. EKG: **Tachyarrhythmia absoluta**, keine ST-Hebung.'
   },
   karten: [
     { n: 'a1', typ: 'Warum-Frage', q: 'Über welche zwei kardiozirkulatorischen Mechanismen entlastet CPAP mit PEEP den dekompensierten linken Ventrikel – zusätzlich zur alveolären Rekrutierung?',
@@ -12935,25 +12991,85 @@ window.ET_KB.push({
       a: ['CPAP-Start **FiO₂ 1,0 / PEEP 5 / PS 0 mbar**; PEEP bis 10 mbar; PS 5, ggf. 8–12 mbar.',
         'Tidalvolumen **6–8 ml/kg** Idealgewicht, etCO₂ **35–45 mmHg**.',
         'Furosemid **20 mg**, Repetition nach **15 min**; Nitrat **0,4 mg**, Repetition nach **5 min**, KI RRsys **< 100**.',
-        'Hypertensive Entgleisung > 220 mmHg: Ziel RRsys **< 180 mmHg**, max. **20 %** Senkung.'] }
+        'Hypertensive Entgleisung > 220 mmHg: Ziel RRsys **< 180 mmHg**, max. **20 %** Senkung.'] },
+    { n: 'd1', typ: 'Warum-Frage', q: 'Grenze Vorwärts- und Rückwärtsversagen bei akuter Linksherzinsuffizienz ab. Warum führen Frank-Starling, Sympathikus und RAAS langfristig in einen Circulus vitiosus?',
+      a: ['**Vorwärtsversagen**: SV / HZV ↓ → RR ↓, Minderperfusion von Gehirn, Niere, Koronarien (bis kardiogener Schock).',
+        '**Rückwärtsversagen**: LVEDP ↑ → Rückstau über linken Vorhof in Lungenvenen / -kapillaren → Lungenödem.',
+        'Sympathikus, RAAS, ADH: Vasokonstriktion → **Nachlast ↑**, Wasserretention → **Vorlast ↑**.',
+        'Hypertrophie, **Remodeling**, Beta-Rezeptor-Downregulation → Ventrikel dilatiert und **dekompensiert**.'],
+      lang: ['• **Vorwärtsversagen:** Durch reduzierte Kontraktilität (systolisch) oder gestörte Relaxation (diastolisch) sinken Schlagvolumen (SV) und Herzzeitvolumen (HZV). Es resultieren ein Abfall des arteriellen Drucks und eine Minderperfusion von Gehirn, Nieren und Koronarien (bis hin zum kardiogenen Schock).',
+'• **Rückwärtsversagen:** Das Blut staut sich vor dem linken Ventrikel über den linken Vorhof in die Lungenvenen und das pulmonalkapilläre Strombett zurück (LVEDP-Anstieg).',
+'• **Circulus vitiosus:** Chronisch aktivierte Kompensationsmechanismen (Frank-Starling, Sympathikus, RAAS, ADH) steigern über Vasokonstriktion die Nachlast und über Wasserretention die Vorlast. Myokardhypertrophie und kardiales Remodeling versteifen das Myokard, die Zahl kardialer Beta-Rezeptoren sinkt (nachlassende Herzwirkung bei erhaltener Gefäßkonstriktion), bis der Ventrikel dilatiert und dekompensiert.'] },
+    { n: 'd2', typ: 'Theorie', q: 'Ordne HF-rEF, HF-mrEF und HF-pEF nach Ejektionsfraktion ein und beschreibe die vier NYHA-Stadien.',
+      a: ['**HF-rEF**: EF **< 40 %** (systolisch); **HF-mrEF**: EF **40–49 %**; **HF-pEF**: EF **≥ 50 %** (diastolisch, Füllungsstörung).',
+        '**NYHA I**: keine Einschränkung; **II**: Beschwerden bei normaler Belastung.',
+        '**NYHA III**: Beschwerden schon bei geringer Belastung, in Ruhe frei; **IV**: Beschwerden in Ruhe.'],
+      lang: ['• **Ejektionsfraktion (EF):** HF-rEF (stark reduziert, EF < 40 %, systolisch), HF-mrEF (mittelgradig reduziert, EF 40–49 %, systolisch), HF-pEF (erhaltene Pumpfunktion, EF ≥ 50 %, diastolisch).',
+'• **NYHA-Stadien:** I (keine Einschränkung, symptomfrei), II (leichte Einschränkung bei normaler Belastung, in Ruhe frei), III (deutliche Einschränkung bereits bei geringer Belastung, in Ruhe frei), IV (Beschwerden bereits in Ruhe, Zunahme bei jeder Aktivität).'] },
+    { n: 'd3', typ: 'Theorie', q: 'Wofür steht das Akronym CHAMP bei der akuten Herzinsuffizienz, und was beschreibt das 4-Felder-Profil?',
+      a: ['**C** – akutes Koronarsyndrom (häufigste Ursache), **H** – hypertensiver Notfall, **A** – Arrhythmien.',
+        '**M** – akute mechanische Ursache (Klappenvitium, Myokardruptur, Aortendissektion), **P** – Pulmonalarterienembolie.',
+        '**4-Felder-Profil**: Perfusion **warm / kalt** × Stauung **trocken / feucht** – hypertensives Lungenödem = „warm und feucht“, kardiogener Schock = „kalt und feucht“.'],
+      lang: ['**Ätiologie der akuten Linksherzinsuffizienz (Akronym CHAMP):**',
+'• **C – Akutes Koronarsyndrom (ACS):** Myokardischämie/-infarkt (häufigste Ursache; KHK ca. 60 %).',
+'• **H – Hypertensiver Notfall:** Akute Nachlasterhöhung durch kritischen RR-Anstieg (chronische Hypertonie ca. 20 %).',
+'• **A – Arrhythmien:** Hämodynamisch relevante Tachy- oder Bradyarrhythmien.',
+'• **M – Akute mechanische Ursachen:** Akute Klappenvitien (Mitral-/Aortenklappe), Myokardruptur, Thoraxtrauma, Aortendissektion.',
+'• **P – Pulmonalarterienembolie (LAE):** Primär akute Rechtsherzinsuffizienz mit sekundärem Linksherz-Vorwärtsversagen.',
+'• **CHAMP (Ursachen akute Herzinsuffizienz):** C = Akutes Koronarsyndrom (ACS), H = Hypertensiver Notfall, A = Arrhythmien, M = akute mechanische Ursache (z. B. Klappenvitium, Myokardruptur, Aortendissektion), P = Pulmonalarterienembolie (LAE).'] },
+    { n: 'd4', typ: 'Warum-Frage', q: 'Warum kann Salbutamol bei einem älteren Patienten mit akuter Ruhedyspnoe und exspiratorischem Giemen gefährlich sein, und woran erkennst du ein kardiales Lungenödem?',
+      a: ['**Asthma cardiale**: im interstitiellen Stadium Schleimhautschwellung der Bronchiolen → **Giemen**.',
+        'Beta-2-Mimetika steigern **HF und O₂-Verbrauch** → Ischämie / Tachyarrhythmie.',
+        'Für Lungenödem sprechen: **Orthopnoe**, basal aufsteigende **feuchte RG** / Brodeln, schaumiges Sputum, KHK / Hypertonie, pathologisches EKG.'],
+      lang: ['• **Asthma-cardiale-Falle:** Im interstitiellen Stadium des Lungenödems führt die Schleimhautschwellung der Bronchiolen zu exspiratorischem Giemen. Eine Fehltherapie als COPD/Asthma mit β₂-Sympathomimetika (Salbutamol) steigert Herzfrequenz und myokardialen O₂-Verbrauch und kann eine lebensbedrohliche Ischämie/Tachyarrhythmie auslösen.',
+'• **Abgrenzung:** Kardiales Lungenödem: Orthopnoe, beidseits basal aufsteigende feuchte Rasselgeräusche/Brodeln, schaumig-blutiges Sputum, KHK/Hypertonie-Anamnese, EKG oft pathologisch (ACS/TAA). Exazerbierte COPD: Trockene Nebengeräusche (Giemen/Brummen), verlängertes Exspirium, Infekt/Raucheranamnese, keine feuchten Rasselgeräusche. LAE: Perakute Dyspnoe bei auskultatorisch freier Lunge („stille Lunge bei schwerer Atemnot“), gestaute Halsvenen, atemabhängiger Schmerz, EKG mit SIQIII/RSB. Spannungspneumothorax: Einseitig aufgehobenes Atemgeräusch, hypersonorer Klopfschall, gestaute Halsvenen, obstruktiver Schock.'] },
+    { n: 'd5', typ: 'Warum-Frage', q: 'Wie wirkt Glyceroltrinitrat, und warum muss Furosemid langsam injiziert werden?',
+      a: ['GTN = **NO-Donator** → Guanylylcyclase → **cGMP ↑** → Relaxation glatter Gefäßmuskulatur.',
+        'Führend **venöses Pooling** (Vorlast ↓), dazu Koronardilatation und leichte Nachlastsenkung.',
+        'Furosemid zu schnell: **Hörstörungen / Ototoxizität** und abrupter RR-Abfall; nicht mit anderen Medikamenten mischen.'],
+      lang: ['• **Glyceroltrinitrat-Mechanismus:** NO-Donator → Aktivierung der Guanylylcyclase → cGMP-Anstieg → Relaxation der glatten Gefäßmuskulatur. Führend venöses Pooling (Vorlastsenkung) sowie Koronardilatation und leichte Nachlastsenkung.',
+'• **Furosemid & Hypotonie:** Zu schnelle i.v.-Injektion begünstigt reversible Hörstörungen/Ototoxizität und abrupte Blutdruckabfälle; zudem bestehen pH-Inkompatibilitäten (nicht mit anderen Substanzen mischen). Bei RRsyst < 100 mmHg sind Nitrate und Furosemid kontraindiziert [SAA Furosemid: Hypotonie nur Nutzen-Risiko-Abwägung, absolute KI nur für Glyceroltrinitrat], da eine weitere Vorlast- und Volumensenkung zum irreversiblen Kreislaufkollaps (kardiogener Schock) führt.'] },
+    { n: 'd6', typ: 'Theorie', q: 'Akute Linksherzinsuffizienz: Welches Warnzeichen fehlt bei Älteren unter Betablockern, wie zeigt sich ein auslösendes ACS – und welche Ursachen und SAA-Altersgrenzen gelten bei Kindern unter 12 Jahren?',
+      a: ['Betablocker **maskieren die kompensatorische Tachykardie** → Dekompensation oft abrupt.',
+        'Auslösendes **ACS verläuft oft stumm** (nur Dyspnoe, Verwirrtheit, Leistungsknick).',
+        'Kinder: meist **angeborene Herzfehler** oder **Myokarditis**; Säugling: Trinkschwäche, Tachy- / Dyspnoe, Gedeihstörung.',
+        '**GTN, Furosemid und Urapidil < 12 J.** für NotSan nicht freigegeben → Notarzt.'],
+      lang: ['• **(b) Geriatrie unter Betablockern:** Betablocker maskieren die kompensatorische Tachykardie – eine Dekompensation tritt oft abrupt ohne Vorwarnung ein. Ein auslösendes ACS verläuft häufig stumm (nur Dyspnoe, Verwirrtheit oder Leistungsknick statt Thoraxschmerz).',
+'• (d) Kinder < 12 Jahre: Ursache meist angeborene Herzfehler (z. B. VSD, Aortenisthmusstenose) oder Myokarditis; Säuglinge zeigen Trinkschwäche, Tachy-/Dyspnoe und Gedeihstörungen. Glyceroltrinitrat, Furosemid und Urapidil sind für NotSan bei Patienten < 12 Jahre nicht freigegeben.'] },
+    { n: 'e1', typ: 'Fallfrage', fall: 'e1', q: 'Welche zwei Angaben aus der Anamnese von Herrn W. ändern deine Sauerstoff- und Medikamententherapie, und wie?',
+      a: ['**Tadalafil vor 18 h** (PDE-5-Hemmer, lange Wirkdauer) → **Glyceroltrinitrat kontraindiziert**.',
+        '**COPD (GOLD II)** → Hyperkapnierisiko: initial hochdosiert, nach Stabilisierung SpO₂ **88–92 %** (SAA Sauerstoff).'],
+      lang: ['1. Einnahme von Tadalafil (PDE-5-Hemmer) vor 18 Stunden: Tadalafil hat eine lange Wirkdauer; laut SAA Glyceroltrinitrat 2025 (und Lehrbuch-48h-Regel) ist die Gabe von Glyceroltrinitrat absolut kontraindiziert (Gefahr eines unbeherrschbaren NO-vermittelten Blutdruckabfalls/Kreislaufkollapses).',
+'2. Vorbekannte COPD (GOLD II): Begründet ein Hyperkapnierisiko nach SAA Sauerstoff 2025 – nach initialer Hochdosisgabe im akuten Notfall muss die Sättigung im stabilisierten Verlauf auf den Zielkorridor von 88–92 % titriert werden (Schutz vor CO₂-Narkose).'] },
+    { n: 'e2', typ: 'Fallfrage', fall: 'e1', q: 'Bewerte das EKG von Herrn W. und ordne ihn – mit dem Blutdruck als Perfusionsmaß – in das 4-Felder-Profil sowie die NYHA-Klassifikation (vorher und jetzt) ein.',
+      a: ['**Tachyarrhythmia absoluta** bei Vorhofflimmern (118/min), keine ST-Hebung – Tachykardie verkürzt die Diastole → Füllung ↓ (CHAMP „A“; Infekt als Trigger).',
+        '4-Felder-Profil: **„warm und feucht“** (perfundiert, aber pulmonal gestaut, RR 215/115) – Kaltschweißigkeit hier Folge des Sympathikus, kein Schock.',
+        'NYHA: vorbestehend **III**, im Akutereignis **IV**.'],
+      lang: ['• 12-Kanal-EKG: Tachyarrhythmia absoluta (TAA) bei Vorhofflimmern (HF 118/min) ohne ST-Streckenhebungen. Pathophysiologisch verkürzt die Tachykardie die Diastole, mindert die ventrikuläre Füllung und triggert/aggraviert das Pumpversagen (A-Kriterium von CHAMP; zudem Infekt vor 3 Tagen als Trigger).',
+'• Hämodynamisches 4-Felder-Profil: „Warm und feucht“ (vaskulärer/hypertensiver Typ: periphere Perfusion noch nicht im Schock, aber ausgeprägte pulmonale Stauung bei RR 215/115 mmHg).',
+'• **NYHA-Klassifikation:** Vorbestehend NYHA III (deutliche Belastungseinschränkung), im akuten Dekompensationsereignis funktionell NYHA IV (schwerste Ruhedyspnoe/Orthopnoe).'] }
   ]
 });
 
 
 ;// ---- data/krankheitsbilder/hypertensiv.js ----
-/* Krankheitsbild: Hypertensiver Notfall – Block 1.
- * Quelle: Sources/Themenbloecke/A2_Kardio_Hypertensiver_Notfall.pdf (Hauptteil + Fragen & Antworten; früher Sources/Krankheitsbilder, Inhalt gleich),
+/* Krankheitsbild: Hypertensiver Notfall – Block 1, erweitert um das Kompendium „Hypertensive Krise & Hypertensiver Notfall“ (Schritt 39.3c, 1.152.0).
+ * Quellen: Sources/Themenbloecke/A2_Kardio_Hypertensiver_Notfall.pdf (Hauptteil + Fragen & Antworten; früher Sources/Krankheitsbilder, Inhalt gleich)
+ * und A2_Kardio_Hypertensive_Krise.pdf (Drive-Eingang 19.12.2026; voll-Abschnitte „Hypertensive Krise (Kompendium 2) …“, Karten d1–d6, e1–e3),
  * geprüft gegen SAA/BPR 2025 (BPR Hypertensiver Notfall S. 131–132, BPR Schlaganfall S. 155–156, BPR Akutes Aortensyndrom S. 114–115,
  * SAA Urapidil S. 70, Glyceroltrinitrat S. 55, Sauerstoff S. 68). Format: data/krankheitsbilder/_index.js */
 window.ET_KB.push({
   id: 'hypertensiv', gebiet: 'kardio', name: 'Hypertensiver Notfall', kurz: 'RRsys > 220 mmHg mit akuter Organschädigung',
-  src: ['Kompendium Themenbloecke: A2_Kardio_Hypertensiver_Notfall (Hauptteil + Fragen & Antworten)', 'SAA/BPR 2025: BPR Hypertensiver Notfall S. 131–132, BPR Schlaganfall S. 155–156, BPR Akutes Aortensyndrom S. 114–115, SAA Urapidil S. 70, Glyceroltrinitrat S. 55, Sauerstoff S. 68'],
-  pdf: ['A2_Kardio_Hypertensiver_Notfall.pdf'],
+  src: ['Kompendium Themenbloecke: A2_Kardio_Hypertensiver_Notfall (Hauptteil + Fragen & Antworten)', 'Kompendium Themenbloecke: A2_Kardio_Hypertensive_Krise (Hauptteil + Fragen & Antworten)', 'SAA/BPR 2025: BPR Hypertensiver Notfall S. 131–132, BPR Schlaganfall S. 155–156, BPR Akutes Aortensyndrom S. 114–115, SAA Urapidil S. 70, Glyceroltrinitrat S. 55, Sauerstoff S. 68'],
+  pdf: ['A2_Kardio_Hypertensiver_Notfall.pdf', 'A2_Kardio_Hypertensive_Krise.pdf'],
   faelle: ['hypertensiv'],
   zahlen: [['Schwelle (BPR)', 'RRsys > 220 mmHg + Organsymptome'], ['Regelsenkung', 'max. 20 % des Ausgangswertes'], ['Urapidil', '5 mg langsam i.v., Rep. nach 5 min, max. 25 mg'], ['RR-Kontrolle', 'alle 5 min, initial an beiden Armen']],
   saa: ['Zwei Zielwerte in der SAA beim Aortensyndrom: BPR Akutes Aortensyndrom (S. 115) und SAA Urapidil (S. 70) nennen **RRsys 100–120 mmHg**, der BPR Hypertensiver Notfall (S. 132, Ausnahmen) nennt **RRsys < 140 mmHg**. Die App lehrt 100–120 (spezifischer BPR) – im Examen 100–120 nennen, < 140 als Obergrenze kennen.',
     'Schwellenwert: Das Kompendium definiert den hypertensiven Notfall mit „> 220 mmHg systolisch **und/oder > 120 mmHg diastolisch**“. BPR Hypertensiver Notfall: **RRsys > 220 mmHg** mit klinischen Symptomen; die Grenze RRdiast > 120 mmHg nennt nur der BPR Schlaganfall.',
-    'Sauerstoff: Das Kompendium schreibt „Sauerstoffgabe nur bei SpO₂ < 90 %“. BPR: **bedarfsgerechte** Sauerstoffgabe nach SAA Sauerstoff – Ziel-SpO₂ 92–96 % (mit Hyperkapnierisiko 88–92 %).'],
+    'Sauerstoff: Das Kompendium schreibt „Sauerstoffgabe nur bei SpO₂ < 90 %“. BPR: **bedarfsgerechte** Sauerstoffgabe nach SAA Sauerstoff – Ziel-SpO₂ 92–96 % (mit Hyperkapnierisiko 88–92 %).',
+    'Recht (Kompendium „Hypertensive Krise“): Es nennt Sitzlagerung, Monitoring, Zugang und Urapidil „eigenverantwortlich nach § 2a NotSanG“. Urapidil gibt der NotSan nach der **SAA Urapidil** im Rahmen der **Vorab-Delegation (§ 4 Abs. 2 Nr. 2c NotSanG)**; § 2a gilt nur für Maßnahmen, die keine SAA abdeckt.',
+    'Blutdrucksturz mit neuem neurologischem Defizit (Fall Herr K.): Das Kompendium empfiehlt Flachlagerung (ggf. 15° Beine hoch) und 500 ml VEL. **BPR Schlaganfall**: **30°-Oberkörper-Hochlagerung**, **500 ml VEL nur bei RRsys < 120 mmHg** (Cave Herzinsuffizienz). Bei RR 155/85 also keine Volumengabe nach BPR – Urapidil stoppen, BPR Schlaganfall anwenden, weitere Kreislaufmaßnahmen entscheidet der Notarzt.',
+    'Nitrat und PDE-5-Hemmer: Das Kompendium nennt Zeitfenster „24–72 h“ bzw. „< 24–48 h“. Die **SAA Glyceroltrinitrat** nennt nur die **„gleichzeitige Einnahme“** als Kontraindikation; die Zeitfenster (Sildenafil ca. 24 h, Tadalafil 48 h und länger) sind Lehrbuchwerte.'],
   info: {
     def: [
       'Hypertensiver Notfall (BPR): kritischer Blutdruckanstieg **über 220 mmHg systolisch** und klinische Symptome durch **Organschäden** mit akuter vitaler Gefährdung.',
@@ -12977,7 +13093,8 @@ window.ET_KB.push({
       'Hypertensive Krise: hoher RR ohne akute Organdysfunktion → keine Akutsenkung.',
       'Schlaganfall / ICB: BE-FAST positiv – **Erfordernishochdruck**: Senkung erst ab > 220 / > 120 mmHg, Ziel **180–200 mmHg**.',
       'Akutes Aortensyndrom: reißender Rücken- / Brustschmerz, RR-Differenz > 20 mmHg – Urapidil ab RRsys > 140, Ziel **100–120 mmHg**.',
-      'Phäochromozytom: anfallsartige Krisen mit Kopfschmerz, Schwitzen, Tachykardie – keine Betablocker-Monotherapie.'
+      'Phäochromozytom: anfallsartige Krisen mit Kopfschmerz, Schwitzen, Tachykardie – keine Betablocker-Monotherapie.',
+      'Bei Hypertonie + **Bradykardie** + Bewusstseinsstörung / pathologischer Atmung: bis zum Beweis des Gegenteils **Hirndruck (Cushing-Reflex)** – kein primärer hypertensiver Notfall.'
     ],
     therapie: [
       'Basis: aufrecht sitzen lassen, Ruhe, Reizabschirmung; RR beidseits; 12-Kanal-EKG; **bedarfsgerecht O₂**; i.v.-Zugang.',
@@ -12986,29 +13103,33 @@ window.ET_KB.push({
       '**Urapidil 5 mg langsam i.v.**, ggf. Repetition nach 5 min, max. 25 mg; KI: Überempfindlichkeit, nicht korrigierte Aortenisthmusstenose, **Schwangerschaft**, < 12 J.',
       'Senkung **max. 20 %** des Ausgangswertes; Ausnahmen: Lungenödem / ACS Ziel **< 180**, Aortensyndrom **100–120**, Schlaganfall nicht unter **180**.',
       'Glyceroltrinitrat nur bei führender **kardialer** Symptomatik (Lungenödem, ACS) – nicht beim isolierten hypertensiven Notfall.',
-      'RR und HF alle 5 min; bei neuem neurologischem Defizit / GCS-Abfall Senkung stoppen.'
+      'RR und HF alle 5 min; bei neuem neurologischem Defizit / GCS-Abfall Senkung stoppen.',
+      'Urapidil wirkt **dual**: peripher **α1-Blockade** (Nachlast ↓) + zentral **5-HT1A-Stimulation** (Sympathikus ↓) → kaum Reflextachykardie.'
     ],
     redflags: [
       '**Schlaganfall-Falle**: Erfordernishochdruck – nicht unter 180 mmHg senken.',
       '**Nitrat-Fehlindikation** ohne kardiale Symptomatik (Hirndruck, Reflextachykardie).',
       '**Schwangerschaft / Präeklampsie**: Urapidil kontraindiziert → Linksseitenlage, Reizabschirmung, O₂ bei Bedarf, NA (Magnesium).',
       'Phäochromozytom: keine Betablocker-Monotherapie.',
-      'Notarzt bei Organschäden: Enzephalopathie, ICB, Lungenödem, ACS, Aortensyndrom, Präeklampsie.'
+      'Notarzt bei Organschäden: Enzephalopathie, ICB, Lungenödem, ACS, Aortensyndrom, Präeklampsie.',
+      '**Zu starke Senkung** (> 20 %, Repetition vor Wirkeintritt): neue Parese / GCS-Abfall → Urapidil **sofort stoppen**, BPR Schlaganfall (30° Oberkörper hoch; VEL 500 ml nur bei RRsys < 120 mmHg), Load-and-Go Stroke Unit.',
+      '**Geriatrie**: Autoregulation nach rechts verschoben (Ischämie schon bei zu rascher Senkung); Betablocker maskieren Tachykardie, Antikoagulanzien erhöhen das ICB-Risiko.'
     ],
     transport: [
       'Stabilisieren vor Ort, **schonender Transport** ohne abrupte Fahrmanöver.',
       'Ziel nach führendem Organschaden: Stroke Unit / Neurologie, Kardiologie / Intensiv oder Maximalversorger mit Herz- und Gefäßchirurgie (Aortensyndrom).',
-      'Übergabe nach ISBAR – Beispiel im vollständigen Text.'
+      'Übergabe nach ISBAR – Beispiel im vollständigen Text.',
+      'Beschwerdefreie hypertensive Krise und **Transportverweigerung**: nur bei voller Einwilligungsfähigkeit (GCS 15) – Aufklärung, zeitnah Hausarzt, Dokumentation mit Zeugen.'
     ]
   },
   voll: [
-    { h: '1. Krankheitsbild, Erläuterungen & Pathophysiologie', t: [
+    { h: 'Hypertensiver Notfall · 1. Krankheitsbild, Erläuterungen & Pathophysiologie', t: [
       '**Definition & Abgrenzung:** Der hypertensive Notfall ist definiert als ein kritischer Blutdruckanstieg auf Werte > 220 mmHg systolisch und / oder > 120 mmHg diastolisch [SAA/BPR: RRsyst > 220 mmHg; diastolische Grenze nur im BPR Schlaganfall] mit akuten klinischen Symptomen einer lebensbedrohlichen Organdysfunktion an Gehirn, Herz, Gefäßen oder Nieren. Bei der hypertensiven Krise (hypertensive Dringlichkeit) liegen stark erhöhte Werte ohne akute Organschäden vor; sie erfordert präklinisch keine invasive Akutsenkung.',
       '**Nachrangiger Lehrbuchhinweis:** Ältere Lehrbücher und Musteralgorithmen nennen teils Grenzwerte ab > 180/120 mmHg oder > 200/115 mmHg. Im Staatsexamen gilt verbindlich der BPR-Schwellenwert > 220 mmHg systolisch / > 120 mmHg diastolisch nach SAA/BPR 2025.',
       '**Ätiologie:** Auslöser sind meist eine exazerbierte essenzielle Hypertonie (ca. 90 %) oder das plötzliche Absetzen von Antihypertensiva. Weitere Ursachen sind sekundäre Hypertonieformen (Nierenarterienstenose, Phäochromozytom, Hyperthyreose), akuter Stress, Schmerzen, Alkoholentzug, Sympathomimetika (Kokain, Amphetamine) sowie hypertensive Schwangerschaftserkrankungen (Präeklampsie / Eklampsie).',
       '**Pathophysiologie:** Der extreme Anstieg des peripheren Gefäßwiderstands überwindet die zerebrale Autoregulation (Bayliss-Effekt). Bei Perfusionsdrücken über 160–180 mmHg bzw. > 200 mmHg systolisch bricht die myogene Vasokonstriktion zusammen; die resultierende Hyperperfusion schädigt die Blut-Hirn-Schranke und führt zu einem vasogenen Hirnödem (hypertensive Enzephalopathie), Mikroblutungen oder Gefäßrupturen (ICB / SAB). Kardial steigert die massive Nachlast den myokardialen Sauerstoffbedarf bis hin zu ACS oder hypertensivem Lungenödem. Vaskulär begünstigen Scherkräfte Intimaeinrisse (akutes Aortensyndrom).'
     ] },
-    { h: '2. Anamnese & Schemata', t: [
+    { h: 'Hypertensiver Notfall · 2. Anamnese & Schemata', t: [
       '**SAMPLER-Anamnese (spezifische Schwerpunkte):**',
       '• **S (Symptome):** Hämmernde okzipitale Kopfschmerzen, Schwindel, Übelkeit, Sehstörungen (Flimmern, Skotome), Hörstörungen, Angina pectoris, Dyspnoe, Epistaxis, Verwirrtheit, Paresen oder Krampfanfälle.',
       '• **A (Allergien):** Unverträglichkeiten gegen Antihypertensiva (insbesondere Urapidil) oder Nitrate.',
@@ -13016,18 +13137,18 @@ window.ET_KB.push({
       '• **P / L / E / R:** Bekannte Hypertonie, KHK, Apoplex, Aortenaneurysma, Niereninsuffizienz, Schwangerschaft; letzte Medikamenteneinnahme; akute Trigger (Streit, Schmerz, Entzug); kardiovaskuläre Risikofaktoren.',
       '**OPQRST & relevante Schemata:** O: Rascher Anstieg. P: Keine Besserung in Ruhe. Q: Hämmernd / pulsierend oder reißend. R: Okzipital, retrosternal oder zwischen die Schulterblätter (Aortendissektion). S / T: Hoher Leidensdruck, anhaltend. Schemata: <c>ABCDE (Fokus C / D), BE-FAST zum Schlaganfall-Screening, Cushing-Trias (Hypertonie, Bradykardie, pathologische Atmung bei Hirndruck) sowie GCS.'
     ] },
-    { h: '3. Symptome & Diagnostik', t: [
+    { h: 'Hypertensiver Notfall · 3. Symptome & Diagnostik', t: [
       '• **Leitsymptome nach Organsystem:** Zerebral (Enzephalopathie, Somnolenz, Verwirrtheit, Paresen, Aphasie, Krampfanfall), kardial (Angina pectoris, Dyspnoe, Lungenödem, Arrhythmien), vaskulär (reißender Rückenschmerz, unstillbare Epistaxis) und ophthalmologisch (Sehstörungen).',
       '• **Beidseitige Blutdruckmessung (Pflicht):** Initial zwingend an beiden Armen messen (Ausschluss Seitendifferenz > 20 mmHg als Hinweis auf Aortendissektion); Therapie orientiert sich am höheren Wert. NIBP-Kontrolle alle 5 Minuten.',
       '• **12-Kanal-EKG & Klinik:** Obligates 12-Kanal-EKG (Ischämie, Linksherzhypertrophie, Arrhythmien), pulmonale Auskultation (Stauungszeichen?), GCS, Pupillenstatus (Anisokorie?), BE-FAST, Blutzucker und Temperatur.'
     ] },
-    { h: '4. Differenzialdiagnostik (Mimics & Abgrenzung)', t: [
+    { h: 'Hypertensiver Notfall · 4. Differenzialdiagnostik (Mimics & Abgrenzung)', t: [
       '• **Hypertensive Krise:** RR > 180/120 bzw. > 220 mmHg ohne akute Organdysfunktion. Abgrenzung: Patient ohne akute ZNS- / kardiale Schäden; keine invasive Akutsenkung.',
       '• **Schlaganfall / ICB:** Erfordernishochdruck zur Sicherung der Penumbra; ggf. Cushing-Reflex. Abgrenzung: BE-FAST positiv; Toleranz bis 220/120 mmHg; Senkung nicht unter 180 mmHg.',
       '• **Akutes Aortensyndrom:** schlagartiger Zerreißungsschmerz (Schulterblätter / Rücken), Schock. Abgrenzung: RR- / Pulsdifferenz > 20 mmHg; Ziel-RRsyst 100–120 mmHg (ab > 140 mmHg).',
       '• **Phäochromozytom:** paroxysmale Krisen mit Kopfschmerz, Schwitzen und exzessiver Tachykardie. Abgrenzung: oft jüngere Patienten; Cave: keine Betablocker-Monotherapie.'
     ] },
-    { h: '5. Therapie, Medikamente & Re-Evaluation (SAA/BPR 2025)', t: [
+    { h: 'Hypertensiver Notfall · 5. Therapie, Medikamente & Re-Evaluation (SAA/BPR 2025)', t: [
       '**Basismaßnahmen & Zielwerte:** Aufrechte, bequeme Sitzlagerung (hydrostatische RR-Senkung um ca. 10–15 mmHg), Ruhe und Reizabschirmung. Verordnete orale Dauermedikation kann nach BPR vorgezogen werden. Sauerstoffgabe nur bei SpO₂ < 90 % [SAA/BPR: bedarfsgerecht nach SAA Sauerstoff, Ziel-SpO₂ 92–96 %]. Peripherer i.v.-Zugang nach SAA. Regel: Maximale Senkung um 20 % des Ausgangswertes; Ausnahmen: Lungenödem / ACS (Ziel < 180 mmHg), Aortensyndrom (ab > 140 mmHg auf 100–120 mmHg), Schlaganfall (erst ab > 220/120 mmHg auf 180–200 mmHg).',
       '(Im PDF: Abbildung 1 – Behandlungsablauf beim hypertensiven Notfall nach BPR.)',
       '**Medikamente (Indikation · absolute Kontraindikationen · Dosierung · wichtigste UAW):**',
@@ -13036,7 +13157,7 @@ window.ET_KB.push({
       '**Nachrangiger Lehrbuchhinweis:** Ältere Lehrbücher nennen teils 10 mg Urapidil i.v. (NA bis 50 mg), Nitrendipin 5 mg p.o., Clonidin (NA) oder Senkungen bis 25 %. Verbindlich nach SAA/BPR 2025 sind 5 mg Urapidil langsam i.v. (Max. 25 mg) und maximal 20 % Senkung; Nitrendipin / Clonidin entfallen.',
       '**Re-Evaluation & Verlaufsbeobachtung:** Blutdruck und Herzfrequenz alle 5 Minuten kontrollieren (Wirkeintritt Urapidil: 2–5 Min. abwarten). Fortlaufende neurologische Kontrolle (GCS, Pupillen, Motorik): Bei neuem Defizit oder GCS-Abfall Senkung sofort abbrechen.'
     ] },
-    { h: '6. Besondere Patientengruppen, NA-Nachforderung & Red Flags', t: [
+    { h: 'Hypertensiver Notfall · 6. Besondere Patientengruppen, NA-Nachforderung & Red Flags', t: [
       '• **Schwangere (Präeklampsie / Eklampsie):** Hypertonie ab 20. SSW + Kopfschmerz, Augenflimmern, Ödeme oder Oberbauchschmerz. Urapidil ist laut SAA 2025 in der Schwangerschaft absolut kontraindiziert! Linksseitenlage, Reizabschirmung, O₂-Gabe und sofortige NA-Nachforderung (u. a. Magnesiumsulfat).',
       '• **Kinder & Multimorbide:** Urapidil und Glyceroltrinitrat sind unter 12 Jahren kontraindiziert. Bei Leber- / Niereninsuffizienz, Klappenstenosen oder Herzinsuffizienz strenge Nutzen-Risiko-Abwägung und vorsichtige Titration.',
       '• **NA-Nachforderung & Recht (§ 2a NotSanG):** Notarzt zwingend bei Organschäden (Enzephalopathie, ICB, Lungenödem, ACS, Aortensyndrom, Präeklampsie). Bis zum Eintreffen führt der NotSan Lagerung, RR beidseits, 12-Kanal-EKG, i.v.-Zugang und fraktionierte Urapidil-Gabe (max. 20 % Senkung) eigenverantwortlich durch.',
@@ -13045,7 +13166,7 @@ window.ET_KB.push({
       '• **Nitrat-Fehlindikation:** Kein Glyceroltrinitrat beim isolierten hypertensiven Notfall ohne kardiale Symptomatik (Hirndruckanstieg, Reflextachykardie).',
       '• **Phäochromozytom-Falle:** Keine Betablocker-Monotherapie (ungebremste Alpha-Stimulation verschärft Krise).'
     ] },
-    { h: '7. Transportziel, Taktik & Übergabe (ISBAR)', t: [
+    { h: 'Hypertensiver Notfall · 7. Transportziel, Taktik & Übergabe (ISBAR)', t: [
       '**Einsatztaktik & Transportziel:** Kontrollierte Stabilisierung vor Ort und schonender Transport ohne abrupte Fahrmanöver. Zielklinik nach führender Organschädigung: Stroke Unit / Neurologie (ZNS-Defizit), CPU / Kardiologie / Intensivstation (kardial) oder Maximalversorger mit Herz- und Gefäßchirurgie (V. a. Aortensyndrom).',
       '**Muster-Übergabe (ISBAR):**',
       '• **I:** NotSan Wagner, RTW 3/83-2, Übergabe Frau E., 59 Jahre.',
@@ -13054,10 +13175,47 @@ window.ET_KB.push({
       '• **A:** Initial RR 250/130 mmHg bds. seitengleich, HF 98/min, SpO₂ 97 %, GCS 14, BE-FAST negativ. Nach Sitzlagerung und 10 mg Urapidil i.v. aktuell RR 200/105 mmHg (Senkung 20 %), Sehstörungen rückläufig.',
       '• **R:** Übernahme zur zerebralen Bildgebung (CCT) und stationären Blutdruckeinstellung empfohlen.',
       '**Quellen des Kompendiums:** SAA/BPR 2025 (BPR Hypertensiver Notfall S. 131–132, BPR Schlaganfall S. 155–156, BPR Akutes Aortensyndrom S. 114–115, BPR Kardiales Lungenödem S. 143–144, BPR ACS S. 116–117; SAA Urapidil S. 70, Glyceroltrinitrat S. 55, Sauerstoff S. 68, i.v.-Zugang S. 21); Krankheitsbilder.pdf Block 1; Notfallmedizinische Schemata & Scores – Gesamtübersicht; Notfallsanitäter – Retten Kap. 24.10; Notfallsanitäter Heute Kap. 27.2.7, 34.3.5; Prüfungswissen Kap. 3.1.4; Prüfungstrainer Fallbeispiel 3.2.'
+    ] },
+    { h: 'Hypertensive Krise (Kompendium 2) · 1. Ätiologie & Pathophysiologie', t: [
+      '**Ätiologie:** In ca. 90 % liegt eine exazerbierte primäre (essenzielle) Hypertonie vor, häufig getriggert durch plötzliches Absetzen von Antihypertensiva (Rebound-Effekt), psychischen/physischen Stress, Schmerzen, Alkoholentzug oder Sympathomimetika (Kokain, Amphetamine). Sekundäre Ursachen (~10 %) sind Nierenarterienstenose, Nierenparenchymerkrankungen, Phäochromozytom, Hyperthyreose oder Schwangerschaft (Präeklampsie/Eklampsie).',
+      '**Tiefgehende Pathophysiologie:** Der extreme Anstieg des peripheren Gefäßwiderstands (SVR) überwindet die physiologischen Autoregulationsgrenzen:',
+      '• **Zerebral (Hypertensive Enzephalopathie / ICB):** Physiologisch hält der Bayliss-Effekt (myogene Autoregulation) die Hirndurchblutung über einen MAP von 60–150 mmHg konstant. Bei Perfusionsdrücken > 160–180 mmHg (bzw. RRsyst > 200 mmHg) bricht diese Vasokonstriktion zusammen. Die resultierende Hyperperfusion/Hyperämie erhöht die Gefäßpermeabilität, schädigt die Blut-Hirn-Schranke und führt zum vasogenen Hirnödem sowie zu Gefäßrupturen (ICB/SAB) oder Plaquerupturen (ischämischer Insult).',
+      '• **Kardial:** Die massiv erhöhte linksventrikuläre Nachlast steigert Wandspannung und myokardialen Sauerstoffverbrauch (MVO2) und verschlechtert die Mikrozirkulation → akutes Koronarsyndrom (ACS) bis hin zum akuten Linksherzversagen mit hypertensivem Lungenödem.',
+      '• **Vaskulär & Ophthalmologisch:** Intravasale Scherkräfte und Blutverwirbelungen schädigen das Endothel → Intimaeinriss (akutes Aortensyndrom). Am Auge drohen Netzhautblutungen und Papillenödem (Erblindungsgefahr).'
+    ] },
+    { h: 'Hypertensive Krise (Kompendium 2) · 2. Besondere Patientengruppen, NA-Nachforderung & Recht', t: [
+      '• **Schwangere (Präeklampsie / Eklampsie):** Ab 20. SSW mit Hypertonie (≥ 160/110 mmHg), Kopfschmerzen, Augenflimmern, Ödemen, rechtem Oberbauchschmerz (HELLP!). Linksseitenlage (15–30°), Reizabschirmung, O₂. Kollisionsregel SAA 2025: Laut SAA Urapidil ist eine Schwangerschaft eine absolute Kontraindikation für NotSan (einzelne Kompendien/Lehrbücher nennen Urapidil durch NA bis Ziel 150–160 mmHg) → zwingende NA-Indikation (u. a. auch für Magnesiumsulfat)!',
+      '• **Geriatrische & Multimorbide Patienten:** Oft chronische Hypertonie mit nach rechts verschobener Autoregulationskurve → besonders hohes Risiko für zerebrale/renale Ischämie bei zu rascher Senkung. Betablocker in der Vormedikation können eine Reflextachykardie maskieren.',
+      '• Kinder (< 12 Jahre): Urapidil und Glyceroltrinitrat sind laut SAA 2025 unter 12 Jahren kontraindiziert → Notarzt nachfordern.',
+      '• NA-Nachforderung & Recht (§ 2a NotSanG): Zwingend NA bei jedem hypertensiven Notfall mit Organschäden (Enzephalopathie, Lungenödem, ACS, V. a. Aortendissektion, Eklampsie).',
+      '**Eigenverantwortliche Maßnahmen nach § 2a NotSanG / SAA 2025 [richtig: SAA-Maßnahmen wie Urapidil nach Vorab-Delegation, § 4 Abs. 2 Nr. 2c NotSanG; § 2a nur für Maßnahmen ohne SAA]:** Sitzlagerung, Monitoring, 12-Kanal-EKG, i.v.-Zugang und fraktionierte Urapidil-Gabe (5 mg i.v., max. 25 mg) zur Abwehr irreversibler Endorganschäden.'
+    ] },
+    { h: 'Hypertensive Krise (Kompendium 2) · 3. Fallbeispiel Herr K. (Einsatz-Szenario & Twist)', t: [
+      '**Einsatz-Szenario: Herr K., 64 Jahre**',
+      '**Meldebild:** „Unklare Kreislaufprobleme, starke Kopfschmerzen“ – RTW allein alarmiert (kein NEF initial).',
+      '**Vorfindesituation:** Sie treffen im Wohnzimmer auf den 64-jährigen Herrn K., der unruhig auf dem Sofa sitzt, einen hochroten Kopf hat und über hämmernde okzipitale Kopfschmerzen, Übelkeit, Augenflimmern (Skotome) sowie eine leichte Verwirrtheit seit ca. 45 Minuten klagt.',
+      '**SAMPLER / OPQRST:** S: Kopfschmerz (NRS 7/10), Skotome, Übelkeit, kein Thoraxschmerz, keine Dyspnoe, kein Rückenschmerz zwischen den Schulterblättern. A: Keine bekannt. M: Ramipril 5 mg, Amlodipin 5 mg, Bisoprolol 5 mg (alle drei seit 4 Tagen eigenmächtig abgesetzt wegen subjektiven Schwindels); zudem Einnahme von Sildenafil vor 12 Stunden. P: Langjährige arterielle Hypertonie, KHK. L: Mittagessen vor 2 Stunden. E: Heftiger Familienstreit vor ca. 1 Stunde. R: Adipositas, Nikotinabusus.',
+      '**Initiale Vitalwerte & Befunde:** A: Atemwege frei. B: AF 18/min, Lunge bds. vesikulär belüftet ohne Rasselgeräusche, SpO₂ 97 % unter Raumluft. C: Puls 96/min regelmäßig, Rekapillarisierungszeit < 2 s, RR rechter Arm 240/130 mmHg, RR linker Arm 235/125 mmHg; 12-Kanal-EKG: Sinusrhythmus, Linksherzhypertrophie-Zeichen (Sokolow-Lyon positiv), keine ST-Streckenhebungen oder -senkungen. D: GCS 14 (desorientiert/verwirrt), Pupillen mittelweit, isokor und lichtreagibel, BE-FAST unauffällig, BZ 118 mg/dl. E: KKT 36,8 °C, keine Beinödeme, keine Epistaxis.',
+      '**Dynamische Verlaufskomplikation (Einsatz-Twist):** Nach der ersten Gabe von 5 mg Urapidil i.v. sinkt der Blutdruck nach 5 Minuten auf 215/115 mmHg. Nach einer weiteren Gabe von 5 mg Urapidil i.v. fällt der Blutdruck innerhalb von 5 Minuten unerwartet stark auf 155/85 mmHg ab. Herr K. wird plötzlich zunehmend schläfrig (GCS 11, Somnolenz) und entwickelt eine neu aufgetretene, armbetonte Hemiparese links.'
+    ] },
+    { h: 'Hypertensive Krise (Kompendium 2) · 4. Prüfungs-Check & Quellen', t: [
+      '**Fachlicher Prüfungs-Check (Verständnisfragen):**',
+      '1. Pathophysiologie & Autoregulation: Warum bricht bei einem hypertensiven Notfall die zerebrale Autoregulation (Bayliss-Effekt) zusammen und weshalb führt genau diese Störung dazu, dass eine zu rasche oder zu tiefe Blutdrucksenkung (> 20 %) unmittelbar eine zerebrale Ischämie auslösen kann?',
+      '2. Pharmakologie & Kontraindikationen: Warum ist Urapidil in den SAA/BPR 2025 das Standardmedikament gegenüber Nitrendipin oder Glyceroltrinitrat beim isolierten hypertensiven Notfall, und welchen doppelten Rezeptormechanismus nutzt Urapidil zur Vermeidung einer Reflextachykardie?',
+      '**Verwendete Quellen des Kompendiums:**',
+      '1. SAA/BPR 2025 (6-Länder-AG der ÄLRD, Stand 30.04.2025): BPR Hypertensiver Notfall (S. 131–132); SAA Urapidil (S. 70); BPR Basismaßnahmen / <c>ABCDE / SAMPLER / OPQRST (S. 72–78); BPR Schlaganfall (S. 155); BPR Akutes Aortensyndrom (S. 114–115); BPR Akutes Koronarsyndrom (S. 116–117); BPR Kardiales Lungenödem (S. 143–144); SAA Glyceroltrinitrat (S. 55); SAA Sauerstoff (S. 68).',
+      '2. 00_Gesamt_Krankheitsbilder.pdf: Block 1 – Hypertensiver Notfall (S. 5–8).',
+      '3. Buch_der_Weisen.pdf: Block 1 – Pharmakodynamik Urapidil / Glyceroltrinitrat (S. 2); Block 4 – Zerebrale Autoregulation (S. 1).',
+      '4. Prüfungswissen Notfallsanitäter (Elsevier): Kap. 3.1.4 Hypertensive Krise – hypertensiver Notfall (S. 58–60).',
+      '5. Notfallsanitäter – Retten (Thieme): Kap. 24.10 Hypertensiver Notfall (S. 647–649).',
+      '6. Notfallsanitäter Heute (Elsevier): Kap. 27.2.7 Hypertensiver Notfall und hypertensive Krise (S. 663–665).',
+      '7. Prüfungstrainer Notfallsanitäter (Elsevier): Fallbeispiel 3.2 Hypertensiver Notfall.'
     ] }
   ],
   faelle_kurz: {
-    c1: 'Herr B., 61 J., ca. 95 kg, seit 30 min nach Streit mit dem Nachbarn hämmernder Hinterkopfschmerz, Übelkeit, Augenflimmern, leicht verwirrt. AF 18, Lunge frei, SpO₂ 97 %; HF 96, **RR rechts 245/125, links 240/120 mmHg**; EKG: Sinusrhythmus, Linkshypertrophie, keine ST-Veränderungen; GCS 14, Pupillen isokor, BE-FAST unauffällig, BZ 118. Ramipril und Amlodipin **vor 4 Tagen abgesetzt**; keine PDE-5-Hemmer. Er will das Nitrospray seiner Frau. Grundversorger 10 min, Maximalversorger mit Stroke Unit 18 min.'
+    c1: 'Herr B., 61 J., ca. 95 kg, seit 30 min nach Streit mit dem Nachbarn hämmernder Hinterkopfschmerz, Übelkeit, Augenflimmern, leicht verwirrt. AF 18, Lunge frei, SpO₂ 97 %; HF 96, **RR rechts 245/125, links 240/120 mmHg**; EKG: Sinusrhythmus, Linkshypertrophie, keine ST-Veränderungen; GCS 14, Pupillen isokor, BE-FAST unauffällig, BZ 118. Ramipril und Amlodipin **vor 4 Tagen abgesetzt**; keine PDE-5-Hemmer. Er will das Nitrospray seiner Frau. Grundversorger 10 min, Maximalversorger mit Stroke Unit 18 min.',
+    e1: 'Herr K., 64 J. (RTW allein): seit 45 min hämmernder Hinterkopfschmerz (NRS 7), Augenflimmern, Übelkeit, leicht verwirrt; heftiger Familienstreit vor 1 h. Ramipril, Amlodipin und **Bisoprolol seit 4 Tagen eigenmächtig abgesetzt**, **Sildenafil vor 12 h**; Hypertonie, KHK. AF 18, Lunge frei, SpO₂ 97 %; HF 96 regelmäßig, **RR rechts 240/130, links 235/125 mmHg**; EKG: Sinusrhythmus, Linkshypertrophie, keine ST-Veränderungen; **GCS 14**, Pupillen isokor, BE-FAST unauffällig, BZ 118 mg/dl.',
+    e3: 'Verlauf bei Herrn K.: nach 5 mg Urapidil i.v. RR 215/115 mmHg; nach weiteren 5 mg fällt der RR **innerhalb von 5 min auf 155/85 mmHg**. Herr K. wird **somnolent (GCS 11)** und entwickelt eine **neue armbetonte Hemiparese links**.'
   },
   karten: [
     { n: 'a1', typ: 'Warum-Frage', q: 'Warum darf der Blutdruck beim hypertensiven Notfall mit chronischer Hypertonie nicht auf Normalwerte, sondern höchstens um 20 % gesenkt werden – welches Phänomen der Hirndurchblutung steckt dahinter?',
@@ -13171,7 +13329,76 @@ window.ET_KB.push({
     { n: 'k5', typ: 'Kurzabfrage', q: 'Hypertensiver Notfall: Nenne die wichtigsten Zahlen.',
       a: ['Schwelle **RRsys > 220 mmHg** + Organsymptome.',
         'Senkung **max. 20 %**; Lungenödem / ACS **< 180**; Schlaganfall **180–200**; Aortensyndrom **100–120** (ab > 140).',
-        'Urapidil **5 mg**, Repetition nach **5 min**, max. **25 mg**; RR-Kontrolle alle **5 min**; Seitendifferenz **> 20 mmHg** = Aortensyndrom?'] }
+        'Urapidil **5 mg**, Repetition nach **5 min**, max. **25 mg**; RR-Kontrolle alle **5 min**; Seitendifferenz **> 20 mmHg** = Aortensyndrom?'] },
+    { n: 'd1', typ: 'Warum-Frage', q: 'Warum löst Urapidil bei der Blutdrucksenkung – anders als reine Vasodilatatoren wie Nitrate – kaum eine Reflextachykardie aus?',
+      a: ['**Peripher**: Blockade postsynaptischer **α1-Rezeptoren** → arterielle und venöse Vasodilatation, Gefäßwiderstand / Nachlast ↓.',
+        '**Zentral**: Stimulation von **5-HT1A-Rezeptoren** im Hirnstamm → Sympathikotonus ↓.',
+        'Die zentrale Sympathikushemmung unterdrückt die über **Barorezeptoren** ausgelöste Reflextachykardie.',
+        'Nitrate dagegen: Reflextachykardie, Kopfschmerz, Hirndruck ↑ – beim isolierten hypertensiven Notfall nicht indiziert.'],
+      lang: ['**Dualer Wirkmechanismus von Urapidil:** Peripher blockiert Urapidil selektiv postsynaptische α1-Adrenozeptoren und senkt durch arterielle und venöse Vasodilatation den peripheren Gefäßwiderstand (Nachlast ↓). Zentral stimuliert es 5-HT1A-Rezeptoren im Hirnstamm und hemmt dadurch den Sympathikotonus – dies unterdrückt die sonst über Barorezeptoren ausgelöste Reflextachykardie.'] },
+    { n: 'd2', typ: 'Warum-Frage', q: 'Warum gefährdet eine zu starke Blutdrucksenkung bei schwerer Präeklampsie das Kind, und darf der NotSan hier nach SAA Urapidil geben?',
+      a: ['Uterine **Spiralarterien** verlieren durch den Trophoblastenumbau ihre glatte Muskulatur → **keine Autoregulation**.',
+        'Die Plazentadurchblutung hängt **druckpassiv** vom mütterlichen MAP ab → starke Senkung = **fetale Hypoxie / Azidose**.',
+        '**Urapidil: Schwangerschaft = Kontraindikation** (SAA) → medikamentöse Senkung durch den **Notarzt** (Lehrbuch-Ziel ~150–160 / 100–105 mmHg).',
+        'NotSan: **Linksseitenlage 15–30°**, Reizabschirmung, O₂ bedarfsgerecht, i.v.-Zugang, sofort NA (Magnesium).'],
+      lang: ['**Pathophysiologie Plazentaperfusion:** Uterine Spiralarterien verlieren durch Trophoblastenumwandlung ihre glatte Muskulatur und besitzen keine myogene Autoregulation. Die plazentare Durchblutung ist rein druckpassiv vom mütterlichen MAP abhängig. Eine zu starke Blutdrucksenkung führt sofort zur fetalen Hypoxie/Azidose.',
+'**Maßnahmen:** Strikte Linksseitenlage (15–30°) zur Vermeidung eines Vena-cava-Kompressionssyndroms, konsequente optische und akustische Reizabschirmung (Krampfprophylaxe), vorsichtige bedarfsgerechte O₂-Gabe, i.v.-Zugang, sofortige Notarztnachforderung (u. a. zur Magnesiumsulfat-Gabe bei Eklampsie).',
+'**Rechtliche/fachliche Bewertung Urapidil:** Laut SAA Urapidil 2025 ist die Schwangerschaft eine absolute Kontraindikation für die eigenverantwortliche Gabe durch Notfallsanitäter! Die medikamentöse RR-Senkung (Ziel in Lehrbüchern vorsichtig ~150–160/100–105 mmHg) obliegt dem Notarzt.',
+'**Prüfer-Fallstrick:** In der Prüfung klar trennen: Lehrbücher nennen Urapidil bei Präeklampsie, aber nach verbindlicher SAA 2025 ist Schwangerschaft eine harte Kontraindikation für NotSan!'] },
+    { n: 'd3', typ: 'Theorie', q: 'Ein beschwerdefreier Patient mit zufällig gemessenem RR 195/105 mmHg lehnt den Transport ab. Wie gehst du vor?',
+      a: ['**Hypertensive Krise** ohne Organschaden: keine vitale Bedrohung, **keine i.v.-Senkung**.',
+        'Ablehnung nur wirksam bei **voller Einwilligungsfähigkeit** (GCS 15, orientiert) – bei GCS < 15 rechtlich unwirksam.',
+        '**Aufklärung** über Risiken (Schlaganfall, Infarkt), **zeitnah Hausarzt**, ggf. verordnete Dauermedikation einnehmen.',
+        '**Dokumentation** auf dem Verweigerungsformular, möglichst mit Zeugen.'],
+      lang: ['Transportverweigerung bei symptomfreier hypertensiver Krise (RR 195/105 mmHg): Keine vitale Bedrohung, keine invasive Akutsenkung erforderlich. Sofern der Patient voll einwilligungsfähig ist (GCS 15, 4-fach orientiert), erfolgt eine strukturierte Aufklärung über Risiken (Schlaganfall, Infarkt), Empfehlung zur zeitnahen hausärztlichen Abklärung, ggf. Einnahme seiner verordneten oralen Dauermedikation und rechtssichere Dokumentation auf dem Verweigerungsformular (mit Zeugen).',
+'**Prüfer-Fallstrick:** Bei GCS < 15 (z. B. Verwirrtheit im Rahmen einer Enzephalopathie) ist eine Transportverweigerung rechtlich unwirksam!'] },
+    { n: 'd4', typ: 'Warum-Frage', q: 'Warum senkst du den Blutdruck beim ischämischen Schlaganfall erst ab > 220/120 mmHg und nicht unter 180 mmHg, beim akuten Aortensyndrom dagegen sofort auf 100–120 mmHg?',
+      a: ['Schlaganfall: Autoregulation im Infarktareal **gelähmt** → Durchblutung der **Penumbra** hängt passiv vom MAP ab (**Erfordernishochdruck**).',
+        'Jede unkritische Senkung zerstört die **Kollateralperfusion** → der Infarkt wächst.',
+        'Aortensyndrom: Druck und **Scherkräfte (dP/dt)** treiben die **Wühlblutung** zwischen Intima und Media voran.',
+        'Folge **Ruptur** oder **Perikardtamponade** → Senkung der Wandspannung hat Vorrang (Urapidil ab > 140, Ziel **100–120 mmHg**).'],
+      lang: ['Beim ischämischen Schlaganfall ist die Autoregulation im ischämischen Areal vollständig gelähmt – die Perfusion der noch rettbaren Randzone (Penumbra) hängt passiv-linear vom systemischen MAP ab (Erfordernishochdruck). Jede unkritische Senkung zerstört die Kollateralperfusion. Beim akuten Aortensyndrom hingegen treiben jeder Druckanstieg und hohe Scherkräfte (dP/dt) die intramurale Wühlblutung zwischen Intima und Media voran und führen unmittelbar zur tödlichen Aortenruptur oder Perikardtamponade – hier hat die maximale Senkung der Wandspannung oberste Priorität.'] },
+    { n: 'd5', typ: 'Theorie', q: 'Ein Patient hat RR 230/120 mmHg, HF 48/min, ist somnolent und atmet unregelmäßig. Woran denkst du, und warum senkst du den Blutdruck nicht unkritisch?',
+      a: ['**Cushing-Trias**: Hypertonie + **reflektorische Bradykardie** + **pathologische Atmung** (Cheyne-Stokes / Biot), ggf. Anisokorie.',
+        'Bis zum Beweis des Gegenteils **kritischer Hirndruck** (z. B. ICB) – **kein** primärer hypertensiver Notfall.',
+        'Die Hypertonie hält den **CPP = MAP − ICP** aufrecht → Senkung verschlechtert die Hirndurchblutung.',
+        'Abgrenzung **Phäochromozytom**: anfallsartig, **Tachykardie**, Schwitzen, Kopfschmerz, eher jüngere Patienten.'],
+      lang: ['**Phäochromozytom:** Seltener katecholaminproduzierender Tumor des Nebennierenmarks. Typisch sind paroxysmale Blutdruckkrisen bei oft jüngeren Patienten ohne vorbekannte Hypertonie mit klassischer Trias aus Kopfschmerz, Schwitzen und ausgeprägter Tachykardie (Patient häufig blass, seltener Flush). Warum keine Betablocker-Monotherapie? Blockiert man isoliert die β₂-Rezeptoren (die eine Vasodilatation vermitteln), überwiegt die ungebremste α1-vermittelte Vasokonstriktion durch die zirkulierenden Katecholamine – der Blutdruck steigt paradox noch weiter an.',
+'**Intrakranielle Blutung / Cushing-Reflex:** Zeichen kritischer Hirndrucksteigerung (ICP ↑). Klassische Cushing-Trias: (1) exzessive Hypertonie (Versuch, CPP = MAP − ICP aufrechtzuerhalten), (2) reflektorische Bradykardie (Barorezeptorenreiz) und (3) pathologisches Atemmuster (Cheyne-Stokes-/Biot-Atmung), ggf. Anisokorie.',
+'**Prüfer-Fallstrick:** Ein hypertoner Patient mit Bradykardie und Bewusstseinsstörung hat keinen primären hypertensiven Notfall, sondern bis zum Beweis des Gegenteils einen kritischen Hirndruck (Cushing-Reflex)!'] },
+    { n: 'd6', typ: 'Theorie', q: 'Warum sind ältere, multimorbide Patienten beim hypertensiven Notfall besonders gefährdet, und was folgt daraus für die Senkung?',
+      a: ['Chronische Hypertonie → **Autoregulationskurve nach rechts verschoben**: Ischämie von Hirn und Niere schon bei zu rascher Senkung.',
+        '**Betablocker** in der Vormedikation maskieren eine Tachykardie.',
+        '**Antikoagulanzien** erhöhen das **ICB-Risiko**.',
+        'Folge: Senkung **max. 20 %**, langsam titrieren, RR und Neuro-Check alle 5 min.'],
+      lang: ['• **Geriatrische & Multimorbide Patienten:** Oft chronische Hypertonie mit nach rechts verschobener Autoregulationskurve → besonders hohes Risiko für zerebrale/renale Ischämie bei zu rascher Senkung. Betablocker in der Vormedikation können eine Reflextachykardie maskieren.',
+'**Geriatrie:** Rechtsverschobene Autoregulationskurve (hohe Gefahr zerebraler/renaler Ischämie bei schneller Senkung) sowie Vormedikation (Betablocker maskieren Tachykardie; Antikoagulanzien erhöhen ICB-Risiko).'] },
+    { n: 'e1', typ: 'Fallfrage', fall: 'e1', q: 'Welche zwei Angaben aus der Medikamentenanamnese von Herrn K. sind für Therapie und Differenzialdiagnose entscheidend – und warum?',
+      a: ['**Absetzen** von Ramipril, Amlodipin und **Bisoprolol** vor 4 Tagen → **Rebound-Hypertonie**, häufigster Auslöser.',
+        '**Sildenafil vor 12 h** (PDE-5-Hemmer) → **Nitrat kontraindiziert** (lebensbedrohlicher RR-Abfall).',
+        'Vor jeder Nitratgabe aktiv nach PDE-5-Hemmern fragen – auch wenn Nitrat hier ohnehin nicht indiziert ist.'],
+      lang: ['1. Eigenmächtiges Absetzen der 3-fach-Antihypertensiva vor 4 Tagen (Ramipril, Amlodipin, Bisoprolol): Häufigster Trigger einer akuten hypertensiven Entgleisung (Rebound-Hypertonie, v. a. nach Betablocker-Absetzen).',
+'2. Einnahme von Sildenafil (PDE-5-Hemmer) vor 12 Stunden: Absolute Kontraindikation für Glyceroltrinitrat über mindestens 24 Stunden (bei Tadalafil bis 72 h) wegen Gefahr eines lebensbedrohlichen Blutdruckabfalls.',
+'**Prüfer-Fallstrick:** Vor jeder Nitratgabe muss aktiv nach PDE-5-Hemmern gefragt werden – auch wenn diese hier ohnehin nicht indiziert sind.'] },
+    { n: 'e2', typ: 'Fallfrage', fall: 'e1', q: 'Herr K. (RR 240/130): Welche Urapidil-Dosis gibst du nach SAA, auf welchen systolischen Wert senkst du nach der 20-%-Regel des BPR höchstens, und welche zwei Gründe sprechen gegen Glyceroltrinitrat?',
+      a: ['**Urapidil 5 mg langsam i.v.** (nach Zugang und KI-Check), Repetition nach 5 min, max. **25 mg**.',
+        '20 % von 240 = **48 mmHg** → nicht unter **192 mmHg** systolisch (Korridor 192–200).',
+        'GTN-KI 1: **keine kardiale Symptomatik** – isolierter Notfall mit ZNS-Symptomen, Hirndruck ↑.',
+        'GTN-KI 2: **Sildenafil vor 12 h** (PDE-5-Hemmer).'],
+      lang: ['**Medikament & Dosis (SAA Urapidil 2025):** Nach Anlage eines peripheren i.v.-Zugangs (und Prüfung der KI: keine Allergie, keine Aortenisthmusstenose, > 12 J., männlich) Gabe von 5 mg Urapidil langsam i.v. (Repetition nach 5 min möglich, Maximaldosis 25 mg).',
+'**Berechnung Ziel-RR (20-%-Regel):** Ausgangs-RRsyst = 240 mmHg. 20 % von 240 mmHg = 48 mmHg. Minimal zulässiger systolischer Zielwert = 240 − 48 = 192 mmHg (keine weitere Senkung darunter!).',
+'**Doppelte KI für Glyceroltrinitrat:** (1) Keine führende kardiale Symptomatik (beim isolierten hypertensiven Notfall mit ZNS-Symptomen droht Hirndruckanstieg), (2) Einnahme von Sildenafil vor 12 h (innerhalb 24 h absolut kontraindiziert).',
+'**Prüfer-Fallstrick:** Immer den konkreten Zielkorridor vor der Injektion ausrechnen (hier 192–200 mmHg systolisch)!'] },
+    { n: 'e3', typ: 'Fallfrage', fall: 'e3', q: 'Warum hat Herr K. nach 10 mg Urapidil (RR 155/85) eine Hemiparese und GCS 11 entwickelt? Welcher BPR gilt ab sofort, und welche Lagerung und Kreislaufmaßnahmen sieht er vor?',
+      a: ['RR-Sturz um **~35 %** (240 → 155): Autoregulation bei chronischer Hypertonie **nach rechts verschoben** → **CPP** fällt → iatrogene zerebrale Ischämie.',
+        'Begünstigt durch **zu schnelle Repetition** (Wirkungsüberlagerung) – Wirkung 2–5 min abwarten.',
+        '**Urapidil sofort stoppen**, keine weitere Senkung; ab jetzt **BPR Schlaganfall**: 30° Oberkörper hoch, O₂ Ziel 94–98 %, BZ; VEL 500 ml **nur bei RRsys < 120 mmHg**.',
+        'Atemweg überwachen (GCS 11, Aspirationsschutz), **Load-and-Go** zur **Stroke Unit** (Voranmeldung, Symptombeginn), NA / Rendezvous.'],
+      lang: ['**Pathophysiologie:** Der Blutdruck ist um ca. 35 % (von 240 auf 155 mmHg) gefallen. Da bei Herrn K. als chronischem Hypertoniker die zerebrale Autoregulationskurve nach rechts verschoben ist, unterschreitet der MAP nun die kritische Schwelle – der zerebrale Perfusionsdruck (CPP = MAP − ICP) bricht zusammen. Es entsteht eine akute iatrogene zerebrale Minderperfusion (ggf. Demaskierung einer vorbestehenden Stenose / ischämischer Insult mit Hemiparese links und Somnolenz).',
+'**Sofortige Gegenmaßnahmen:** (1) Sofortiger Abbruch jeder weiteren Blutdrucksenkung! (2) Flachlagerung (ggf. leichte 15°-Beinhochlagerung unter Atemwegsbeobachtung bei GCS 11) zur Anhebung des zerebralen Perfusionsdrucks [BPR Schlaganfall: 30°-Oberkörper-Hochlagerung]; (3) zügige Gabe von 500 ml balancierter VEL i.v. zur Stabilisierung des RR (analog BPR Schlaganfall bei relativer Hypotonie/Abfall) [BPR Schlaganfall: 500 ml VEL nur bei RRsys < 120 mmHg]; (4) engmaschige Atemwegs- und Vitalkontrolle (Aspirationsschutz bereithalten).',
+'**Prüfer-Fallstrick:** Niemals weiter Urapidil geben – der akute Abfall unter die 20-%-Grenze mit neuem neurologischem Defizit ist ein sofortiges Abbruchkriterium!',
+'**Nach dem Twist:** Sofortiger Wechsel auf Load-and-Go („Time is Brain“) nach Einleitung der Gegenmaßnahmen (Flachlagerung, VEL, Atemwegssicherung vorbereiten) und ggf. Rendezvous-Verfahren mit dem nachgeforderten Notarzt.',
+'**Prüfer-Fallstrick:** Bei GCS 11 und neuer Hemiparese darf keine unnötige Zeit am Einsatzort verloren werden – die klinische Bildgebung (CCT) ist zeitkritisch.'] }
   ]
 });
 
