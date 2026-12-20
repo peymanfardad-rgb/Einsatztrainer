@@ -7641,7 +7641,7 @@ window.ET_LERN = {
     { id: 'tf5', n: 5, name: 'Reanimation & Postreanimationsbehandlung', subs: [
       ['tf5-als', 'Reanimation Erwachsene (ALS)'], ['tf5-pls', 'Kinder & Neugeborene (PLS, NLS)'], ['tf5-rosc', 'Postreanimationsphase'], ['tf5-bes', 'Besondere Situationen & Ethik']] },
     { id: 'tf6', n: 6, name: 'Neurologische, metabolische, abdominelle & toxikologische Notfälle', subs: [
-      ['tf6-neuro', 'Neurologische Notfälle'], ['tf6-endo', 'Endokrinologische Notfälle'], ['tf6-abd', 'Abdominelle & urologische Notfälle'], ['tf6-tox', 'Intoxikationen & Anaphylaxie']] },
+      ['tf6-neuro', 'Neurologische Notfälle'], ['tf6-endo', 'Endokrinologische Notfälle'], ['tf6-abd', 'Abdominelle & urologische Notfälle'], ['tf6-tox', 'Intoxikationen & Anaphylaxie'], ['tf6-spez', 'Spezielle & seltene Notfälle']] },
     { id: 'tf7', n: 7, name: 'Traumatologie, Wundversorgung, thermische & Umwelteinflüsse', subs: [
       ['tf7-poly', 'Polytrauma & kritische Blutung'], ['tf7-spez', 'SHT, Frakturen & Wunden'], ['tf7-umwelt', 'Thermische, elektrische & Tauchnotfälle']] },
     { id: 'tf8', n: 8, name: 'Spezielle Patientengruppen (Pädiatrie, Geburtshilfe, Psychiatrie)', subs: [
@@ -10324,6 +10324,67 @@ window.ET_LERN.themen.push(
     ],
     links: [['fall', 'opioid'], ['fall', 'co'], ['fall', 'alkylphosphat'], ['fall', 'anaphylaxie'], ['fall', 'aproblem'], ['med', 'naloxon'], ['med', 'sauerstoff'], ['med', 'adre'], ['med', 'salbu'], ['med', 'dimetinden'], ['med', 'predni'], ['med', 'vel'], ['inv', 'cpap'], ['inv', 'im']],
     quellen: ['Themenfeld-6-Kompendium, PDF-S. 16–21', 'SAA/BPR 2025, PDF-S. 118 (Anaphylaxie), 141 (Intoxikation), 48–49, 64, 66, 68, 71']
+  },
+  {
+    sub: 'tf6-spez', stand: '20.12.2026',
+    kurz: 'Seltene, aber prüfungsrelevante Notfälle aus **Augenheilkunde, HNO, Endokrinologie, Urologie, Höhenmedizin und Infektionsschutz**. Meist gibt es keinen eigenen BPR: Du arbeitest leitsymptomorientiert nach <c>ABCDE, **BPR Schmerzen**, **BPR Schock** oder **BPR Schlaganfall** – und musst wissen, welche Maßnahme oder welches SAA-Medikament hier **schadet**.',
+    abschnitte: [
+      { t: 'Augennotfälle', p: [
+        '**Verätzung:** sofort und lange spülen (Wasser / Spüllösung, Lidspreizung, von innen nach außen); **Laugen** sind gefährlicher als Säuren (Kolliquationsnekrose, dringen tief ein). Feste Partikel (z. B. **Kalk**) vorher trocken entfernen. Augenklinik.',
+        '**Perforierende Verletzung:** Fremdkörper **nicht entfernen**, keinen Druck aufs Auge; **beide Augen** druckfrei steril abdecken (Mitbewegung), Oberkörper ca. 30° hoch. Hinweise: entrundete Pupille, Blut in der Vorderkammer. Analgesie nach BPR Schmerzen – **SAA Esketamin: Vorsicht** bei erhöhtem Augeninnendruck und perforierenden Augenverletzungen.',
+        '**Netzhautablösung (Amotio retinae):** **schmerzlos**; **Lichtblitze**, „**Rußregen**“, ein von außen vorrückender **Schatten / Vorhang** im Gesichtsfeld. Beide Augen abdecken, ruhiger, erschütterungsarmer Transport in die Augenklinik.',
+        '**Akuter Glaukomanfall:** steinharter, geröteter Bulbus, weite lichtstarre Pupille, Kopfschmerz, Erbrechen (DD Schlaganfall / Migräne). **Engwinkelglaukom ist KI** für Atropin, Ipratropiumbromid, Butylscopolamin und Dimenhydrinat (SAA).'
+      ], q: 'Themenabschnitt 3.2, Block 2; SAA/BPR 2025 (SAA Esketamin, Atropin, Ipratropiumbromid, Butylscopolamin, Dimenhydrinat)' },
+      { t: 'HNO-Notfälle', p: [
+        '**Nasenbluten:** über 80 % vorne am **Locus Kiesselbachii**. Läuft trotz Vorbeugen Blut den Rachen hinunter → **hintere Blutung** (schwer zu stillen, v. a. unter Antikoagulation). Maßnahmen: **sitzen, Kopf nach vorn**, Blut ausspucken lassen, Nasenflügel **10 min** zusammendrücken, kalter Umschlag im Nacken. Blutdrucksenkung nur nach **BPR Hypertensiver Notfall** (SAA Urapidil).',
+        '**Nasenbluten mit klarer Flüssigkeit nach Trauma** = V.a. **Schädelbasisfraktur** (Liquor): nichts in die Nase stecken, nicht schnäuzen, nur locker steril vorlegen.',
+        '**Schwindel:** **Morbus Menière** = Trias Drehschwindel, Tinnitus, einseitige Hörminderung (Endolymphhydrops); **Neuritis vestibularis** = tagelanger Drehschwindel ohne Hörminderung; **zentraler Schwindel** (Kleinhirn / Hirnstamm) = Schlaganfall. Schwindel ist im **BE-FAST** das „B“ – bei Verdacht immer Stroke Unit.',
+        '**HINTS** (ärztliche Untersuchung): normaler Kopfimpulstest, richtungswechselnder oder vertikaler Nystagmus und vertikale Schielstellung (Skew) sprechen für eine **zentrale** Ursache.',
+        '**Nachblutung nach Tonsillektomie** (typisch **Tag 5–8**): Schock und Aspiration drohen – sitzen und vorbeugen bzw. Seitenlage, **Absaugbereitschaft**, O₂, Zugänge, VEL nach BPR Schock, **Notarzt**, HNO-Klinik. Keine Rückenlage.'
+      ], q: 'Themenabschnitt 3.2, Block 3; SAA/BPR 2025 (BPR Schlaganfall, BPR Hypertensiver Notfall, BPR Schock)' },
+      { t: 'Endokrine Krisen', p: [
+        '**Addison-Krise** (Nebenniereninsuffizienz, oft ausgelöst durch Infekt / Erbrechen): **Aldosteronmangel** → Natrium- und Wasserverlust, **Hyperkaliämie**; **Kortisolmangel** → **Hypoglykämie**, Schock, der kaum auf Volumen anspricht; oft heftige Bauchschmerzen.',
+        'Präklinisch: O₂, Zugang, **VEL**, Hypoglykämie nach SAA Glucose (8–10 g = 80–100 ml Glucose 10 %), **Notfallausweis** suchen, Notarzt – das Kortison (Hydrocortison) ist ärztlich; **SAA Prednisolon** hat diese Indikation nicht.'
+      ], tab: [['', 'Thyreotoxische Krise', 'Myxödem-Koma'],
+        ['Ursache', 'entgleiste Überfunktion (M. Basedow); Auslöser Jod (Kontrastmittel, **Amiodaron**), Infekt', 'schwere Unterfunktion (Hashimoto, nach Schilddrüsen-OP); Auslöser Kälte, Infekt, Sedativa'],
+        ['Leitsymptome', 'Fieber > 39 °C, warme feuchte Haut, Unruhe / Delir, Erbrechen, Durchfall', '**Hypothermie**, Hypoventilation, Bewusstseinstrübung, teigige Schwellung'],
+        ['EKG', 'Sinustachykardie, Vorhofflimmern', 'Bradykardie, Niedervoltage, QT-Verlängerung'],
+        ['Präklinisch', 'O₂, Kühlung, VEL, Notarzt; **SAA Esketamin: KI bei unbehandelter Hyperthyreose**', 'O₂ / ggf. Beatmung, passiver Wärmeerhalt, BZ-Kontrolle, Notarzt']
+      ], q: 'Themenabschnitt 3.2, Block 4; SAA/BPR 2025 (SAA Glucose, Prednisolon, Esketamin)' },
+      { t: 'Urologische Notfälle', p: [
+        '**Hodentorsion** (Kinder / Jugendliche, plötzlicher Hodenschmerz, oft mit Erbrechen): Durchblutung abgeschnürt – **Nekrose nach 4–6 Stunden**. Hoden hochlagern und polstern, Analgesie nach BPR Schmerzen, **keine Repositionsversuche**, sofort in Urologie / Kinderchirurgie mit Voranmeldung.',
+        '**Paraphimose** („spanischer Kragen“): zurückgestreifte, zu enge Vorhaut schnürt die Eichel ab → Schwellung, Durchblutungsgefahr. Kühlen, Analgesie, keine gewaltsame Reposition, zügig in die Urologie.',
+        '**Blut am Harnröhrenausgang nach Beckentrauma** = V.a. Harnröhrenverletzung: **kein Blasenkatheter**, Becken nicht manuell prüfen, Beckenschlinge nach SAA, Traumazentrum.'
+      ], q: 'Themenabschnitt 3.2, Block 5; SAA/BPR 2025 (BPR Schmerzen, BPR Polytrauma)' },
+      { t: 'Höhenlungenödem (HAPE)', p: [
+        'Ab etwa **2.500–3.000 m**: hypoxische pulmonale Vasokonstriktion (Euler-Liljestrand) → Lungenhochdruck, Kapillarleck. Leitsymptome: Leistungsknick, Luftnot, Husten mit schaumigem, evtl. blutigem Auswurf, Rasselgeräusche, Zyanose.',
+        'Wichtigste Therapie: **Abstieg / Abtransport ohne Eigenanstrengung**, Sauerstoff; Medikamente (z. B. Nifedipin) und Überdrucksack sind ärztlich.'
+      ], q: 'Themenabschnitt 3.2, Block 7' },
+      { t: 'Infektionsschutz bei besonderen Erregern', tab: [['Erreger', 'Übertragung', 'Schutz im Einsatz'],
+        ['offene Lungentuberkulose', 'aerogen (Aerosole)', '**FFP2** für das Team, Patient mit Mund-Nasen-Schutz, Kittel, Handschuhe'],
+        ['Clostridioides difficile', 'fäkal-oral über **Sporen**', 'Kittel, Handschuhe; nach der Desinfektion **Hände waschen** (Alkohol tötet Sporen nicht), sporozide Flächendesinfektion'],
+        ['Masern', 'aerogen, hochansteckend', 'FFP2, Patient mit Mund-Nasen-Schutz; nur immunes Personal'],
+        ['Ebola / virales hämorrhagisches Fieber', 'Kontakt mit Blut / Körperflüssigkeiten', 'maximale PSA (FFP3, flüssigkeitsdichter Anzug, Visier, doppelte Handschuhe); Transport über Sonderisoliereinheit']
+      ], q: 'Themenabschnitt 3.2, Block 6' }
+    ],
+    merke: [
+      'Netzhautablösung tut nicht weh: Lichtblitze, Rußregen, Vorhang.',
+      'Perforierende Augenverletzung: Fremdkörper bleibt, beide Augen abdecken – SAA Esketamin: Vorsicht.',
+      'Engwinkelglaukom = SAA-KI für Atropin, Ipratropiumbromid, Butylscopolamin und Dimenhydrinat.',
+      'Hodentorsion: Nekrose nach 4–6 h – sofort in die Urologie.',
+      'Addison-Krise: Hypoglykämie, Hyperkaliämie, Schock – Glucose und VEL nach SAA, Kortison ärztlich.',
+      'HAPE: Abstieg ist die wichtigste Therapie.'
+    ],
+    fallen: [
+      'Schmerzlosen Sehverlust mit „Vorhang“ für harmlos halten.',
+      'Bei Schwindel kein BE-FAST machen – zentraler Schwindel ist ein Schlaganfall.',
+      'Nach Tonsillektomie flach auf den Rücken legen (Aspiration).',
+      'Bei Blut am Harnröhrenausgang einen Katheter legen wollen.',
+      'Bei C. difficile nur alkoholisch desinfizieren.',
+      'Kompendium-Angaben übernehmen, die nicht der SAA entsprechen (z. B. „Glucose max. 20 %ig“, „Prednisolon bei Addison-Krise nach SAA“).'
+    ],
+    links: [['med', 'dimenhydrinat'], ['med', 'esketamin'], ['med', 'glukose'], ['med', 'vel'], ['med', 'atropin'], ['fall', 'stroke'], ['fall', 'becken'], ['fall', 'epiglottitis']],
+    quellen: ['Themenabschnitt 3.2 Spezielle Notfallmedizin, Blöcke 2–7 und Antwort-Block', 'SAA/BPR 2025: SAA Esketamin, Dimenhydrinat, Atropin, Ipratropiumbromid, Butylscopolamin, Glucose, Prednisolon; BPR Schmerzen, Schock, Schlaganfall, Hypertensiver Notfall, Polytrauma']
   }
 );
 
@@ -10380,7 +10441,19 @@ window.ET_LERN.fragen.push(
   ['tf6-tox', 'Wie oft darfst du Epinephrin i.m. bei Anaphylaxie wiederholen?', ['alle 5 Minuten', 'nur einmal', 'alle 15 Minuten', 'gar nicht, danach nur i.v.'], [0], 'Repetition i.m. alle 5 Minuten bis zur Stabilisierung.', 'SAA/BPR 2025, PDF-S. 118'],
   ['tf6-tox', 'Ein 8-jähriges Kind (26 kg) mit Anaphylaxie Grad III. Welche Medikamente sind nach SAA richtig?', ['Epinephrin 0,3 mg i.m.', 'Prednisolon 50 mg i.v. oder 100 mg rektal', 'VEL 10 ml/kgKG', 'Dimetinden 4 mg i.v.'], [0, 1, 2], 'Dimetinden erst ab 12 Jahren.', 'SAA/BPR 2025, PDF-S. 118, 48, 66, 71'],
   ['tf6-tox', 'Warum zeigen Patienten im anaphylaktischen Schock oft eine warme, rote Haut?', ['Histamin weitet die Gefäße (distributiver Schock)', 'Kapillarleck mit relativem Volumenmangel', 'Fieber durch die Allergie', 'weil kein Schock vorliegt'], [0, 1], 'Anders als im hämorrhagischen Schock fehlt anfangs die Zentralisation.', 'TF6'],
-  ['tf6-tox', 'Warum gehört ein stabilisierter Anaphylaxie-Patient trotzdem in die Klinik?', ['biphasischer Verlauf in 5–20 % nach Stunden', 'Epinephrin wirkt nur kurz', 'Überwachung über mehrere Stunden nötig', 'nur wegen der Dokumentation'], [0, 1, 2], 'Spätreaktion ohne erneuten Allergenkontakt möglich.', 'TF6']
+  ['tf6-tox', 'Warum gehört ein stabilisierter Anaphylaxie-Patient trotzdem in die Klinik?', ['biphasischer Verlauf in 5–20 % nach Stunden', 'Epinephrin wirkt nur kurz', 'Überwachung über mehrere Stunden nötig', 'nur wegen der Dokumentation'], [0, 1, 2], 'Spätreaktion ohne erneuten Allergenkontakt möglich.', 'TF6'],
+  // ---------- tf6-spez (Schritt 39.5b, 20.12.2026) ----------
+  ['tf6-spez', 'Eine 60-Jährige sieht seit einer Stunde Lichtblitze, „Rußregen“ und einen dunklen Schatten, der von außen ins Gesichtsfeld wandert. Sie hat keine Schmerzen. Woran denkst du?', ['Netzhautablösung (Amotio retinae)', 'akuter Glaukomanfall', 'Migräne ohne Kopfschmerz', 'Bindehautentzündung'], [0], 'Der Glaukomanfall ist schmerzhaft mit hartem, rotem Auge.', 'Themenabschnitt 3.2, Block 2'],
+  ['tf6-spez', 'Was tust du bei einer perforierenden Augenverletzung mit steckendem Metallsplitter?', ['Splitter belassen', 'beide Augen druckfrei steril abdecken', 'Oberkörper etwa 30° hoch, Augenklinik', 'Splitter vorsichtig mit der Pinzette entfernen'], [0, 1, 2], 'Fremdkörper werden präklinisch nie entfernt; beide Augen abdecken verhindert Mitbewegungen.', 'Themenabschnitt 3.2, Block 2'],
+  ['tf6-spez', 'In der Kontraindikationsliste welcher SAA-Medikamente steht das Engwinkelglaukom?', ['Atropin', 'Butylscopolamin', 'Dimenhydrinat', 'Paracetamol'], [0, 1, 2], 'Auch Ipratropiumbromid. Anticholinerge Wirkung kann einen Glaukomanfall auslösen.', 'SAA/BPR 2025 (SAA Atropin, Butylscopolamin, Dimenhydrinat)'],
+  ['tf6-spez', 'Ein Mann unter Apixaban hat seit 30 min Nasenbluten; trotz Vorbeugen läuft Blut den Rachen hinunter. Woran denkst du, und wie gehst du vor?', ['V.a. hintere Blutung – schwer zu stillen', 'sitzen, Kopf nach vorn, Blut ausspucken lassen', 'trotzdem zuerst die Nasenflügel 10 min zusammendrücken (reicht hinten oft nicht)', 'Kopf in den Nacken legen'], [0, 1, 2], 'Kopf in den Nacken führt zu Verschlucken, Erbrechen und Aspiration und verschleiert den Blutverlust.', 'Themenabschnitt 3.2, Block 3'],
+  ['tf6-spez', 'Welche Trias kennzeichnet den Morbus Menière?', ['anfallsartiger Drehschwindel', 'Tinnitus', 'einseitige Hörminderung', 'Halbseitenlähmung'], [0, 1, 2], 'Ausfälle wie eine Halbseitenlähmung sprechen für einen zentralen Schwindel (Schlaganfall).', 'Themenabschnitt 3.2, Block 3'],
+  ['tf6-spez', 'Ein 28-Jähriger blutet am 7. Tag nach einer Mandel-OP schwallartig aus dem Mund, RR 85/50 mmHg. Wie lagerst du ihn, und was tust du?', ['sitzen und vorbeugen bzw. Seitenlage, Absaugbereitschaft', 'Notarzt, Zugänge, VEL nach BPR Schock', 'flache Rückenlage zur Schockbekämpfung', 'Rachen mit dem Spatel genau inspizieren'], [0, 1], 'Rückenlage führt zur Aspiration. Nachblutungen nach Tonsillektomie treten typisch am Tag 5–8 auf.', 'Themenabschnitt 3.2, Block 3'],
+  ['tf6-spez', 'Ein Patient mit bekannter Nebenniereninsuffizienz ist nach einem Magen-Darm-Infekt somnolent, BZ 44 mg/dl, RR 74/42 mmHg. Was machst du präklinisch?', ['Glucose nach SAA (Erwachsene 8–10 g = 80–100 ml Glucose 10 %)', 'VEL über einen sicheren Zugang', 'Notfallausweis suchen, Notarzt – Hydrocortison ist ärztlich', 'Prednisolon i.v. nach SAA Prednisolon'], [0, 1, 2], 'SAA Prednisolon nennt nur Anaphylaxie, Bronchialobstruktion und Pseudokrupp – die Addison-Krise gehört nicht dazu.', 'Themenabschnitt 3.2, Block 4; SAA/BPR 2025 (SAA Glucose, Prednisolon)'],
+  ['tf6-spez', 'Welche Befunde sprechen für eine thyreotoxische Krise und gegen ein Myxödem-Koma?', ['Fieber und warme, feuchte Haut', 'Tachykardie oder Vorhofflimmern', 'Unruhe bis Delir', 'Hypothermie und Bradykardie'], [0, 1, 2], 'Hypothermie, Bradykardie und Hypoventilation kennzeichnen das Myxödem-Koma.', 'Themenabschnitt 3.2, Block 4'],
+  ['tf6-spez', 'Ein 14-Jähriger hat plötzlich starke Schmerzen im linken Hoden und erbricht. Woran denkst du, und wie gehst du vor?', ['V.a. Hodentorsion – Nekrose nach 4–6 Stunden', 'sofort in Urologie / Kinderchirurgie mit Voranmeldung', 'Analgesie nach BPR Schmerzen', 'Hoden zurückdrehen, bevor du transportierst'], [0, 1, 2], 'Repositionsversuche gehören nicht in den Rettungsdienst.', 'Themenabschnitt 3.2, Block 5'],
+  ['tf6-spez', 'Ein Bergsteiger auf 3.800 m hat Luftnot, Husten mit schaumigem Auswurf und Rasselgeräusche. Was ist die wichtigste Maßnahme?', ['Abstieg bzw. Abtransport ohne Eigenanstrengung', 'Furosemid und weiter aufsteigen', 'Nitrospray und abwarten', 'körperliche Aktivität zur Akklimatisierung'], [0], 'HAPE: Abstieg und Sauerstoff; Medikamente und Überdrucksack sind ärztlich.', 'Themenabschnitt 3.2, Block 7'],
+  ['tf6-spez', 'Warum reicht bei Clostridioides difficile die alkoholische Händedesinfektion allein nicht?', ['Alkohol tötet die Sporen nicht ab', 'C. difficile wird aerogen übertragen', 'Alkohol greift die Handschuhe an', 'C. difficile ist ein Virus'], [0], 'Nach der Desinfektion Hände mit Wasser und Seife waschen; Flächen sporozid desinfizieren.', 'Themenabschnitt 3.2, Block 6']
 );
 
 window.ET_LERN.karten.push(
@@ -10430,7 +10503,15 @@ window.ET_LERN.karten.push(
   ['tf6-tox', 'Anaphylaxie – Schweregrade?', ['I: nur Haut', 'II: + Magen-Darm, Dyspnoe, RR-Abfall, Tachykardie', 'III: Stridor, Bronchospasmus, Schock', 'IV: Atem- / Kreislaufstillstand'], 'TF6'],
   ['tf6-tox', 'Epinephrin i.m. bei Anaphylaxie (SAA)?', ['ab A-, B-, C- oder D-Problem', '> 12 J.: 0,5 mg', '6–12 J.: 0,3 mg', '< 6 J.: 0,15 mg', 'M. vastus lateralis, Repetition alle 5 min'], 'SAA/BPR 2025, PDF-S. 118, 49'],
   ['tf6-tox', 'Anaphylaxie – Zusatztherapie (SAA)?', ['Stridor: Epinephrin vernebeln', 'Giemen: Salbutamol vernebeln', 'VEL: > 12 J. 500–1.000 ml, ≤ 12 J. 10 ml/kgKG', 'Dimetinden 4–8 mg i.v. (nur > 12 J.)', 'Prednisolon: > 12 J. 250 mg; 30–60 kg 100 mg; 15–30 kg 50 mg i.v. / 100 mg rektal'], 'SAA/BPR 2025, PDF-S. 118, 48, 66, 71'],
-  ['tf6-tox', 'Anaphylaxie – typische Fehler?', ['Kortison / Antihistaminikum vor Epinephrin', 'Zeit mit Venenpunktion statt i.m.-Gabe verlieren', 'Dimetinden unter 12 Jahren', 'stabilen Patienten vor Ort lassen (biphasisch!)'], 'TF6']
+  ['tf6-tox', 'Anaphylaxie – typische Fehler?', ['Kortison / Antihistaminikum vor Epinephrin', 'Zeit mit Venenpunktion statt i.m.-Gabe verlieren', 'Dimetinden unter 12 Jahren', 'stabilen Patienten vor Ort lassen (biphasisch!)'], 'TF6'],
+  // ---------- tf6-spez (Schritt 39.5b, 20.12.2026) ----------
+  ['tf6-spez', 'Wie versorgst du eine Augenverätzung?', ['sofort und lange spülen, Lid spreizen', 'feste Partikel (Kalk) vorher trocken entfernen', 'Laugen gefährlicher als Säuren (Kolliquationsnekrose)', 'Augenklinik'], 'Themenabschnitt 3.2, Block 2'],
+  ['tf6-spez', 'Wie unterscheidest du eine Netzhautablösung von einem akuten Glaukomanfall?', ['Netzhautablösung: schmerzlos, Lichtblitze, Rußregen, Schatten / Vorhang', 'Glaukomanfall: starke Schmerzen, harter roter Bulbus, weite starre Pupille, Erbrechen', 'beide: Augenklinik'], 'Themenabschnitt 3.2, Block 2'],
+  ['tf6-spez', 'Woran erkennst du eine hintere Nasenblutung, und was gilt bei klarer Flüssigkeit nach Trauma?', ['hinten: Blut läuft trotz Vorbeugen den Rachen hinunter, schwer zu stillen', 'Maßnahmen: sitzen, vorbeugen, ausspucken, 10 min komprimieren', 'klare Flüssigkeit nach Trauma: V.a. Schädelbasisfraktur', 'dann nichts in die Nase, nicht schnäuzen, locker vorlegen'], 'Themenabschnitt 3.2, Block 3'],
+  ['tf6-spez', 'Wie grenzt du Morbus Menière, Neuritis vestibularis und zentralen Schwindel ab?', ['Menière: Drehschwindel + Tinnitus + einseitige Hörminderung', 'Neuritis vestibularis: tagelanger Drehschwindel, keine Hörminderung', 'zentral: Schlaganfall im Hirnstamm / Kleinhirn, oft Doppelbilder, Sprechstörung, Ataxie', 'immer BE-FAST – Verdacht: Stroke Unit'], 'Themenabschnitt 3.2, Block 3'],
+  ['tf6-spez', 'Was passiert bei der Addison-Krise, und was machst du präklinisch?', ['Aldosteronmangel: Natrium- / Wasserverlust, Hyperkaliämie', 'Kortisolmangel: Hypoglykämie, therapieresistenter Schock', 'O₂, VEL, Glucose nach SAA (Erwachsene 8–10 g = 80–100 ml Glucose 10 %)', 'Notfallausweis, Notarzt – Kortison (Hydrocortison) ist ärztlich, kein SAA-Medikament'], 'Themenabschnitt 3.2, Block 4'],
+  ['tf6-spez', 'Was gilt bei Hodentorsion und Paraphimose?', ['Hodentorsion: Nekrose nach 4–6 h, keine Reposition, sofort Urologie', 'Paraphimose: Vorhaut schnürt die Eichel ab – kühlen, Analgesie, Urologie', 'Analgesie nach BPR Schmerzen'], 'Themenabschnitt 3.2, Block 5'],
+  ['tf6-spez', 'Welche Schutzmaßnahmen brauchst du bei offener Tuberkulose, Masern und Ebola?', ['Tbc: FFP2 für das Team, Patient mit Mund-Nasen-Schutz', 'Masern: FFP2, nur immunes Personal', 'Ebola: maximale PSA (FFP3, flüssigkeitsdichter Anzug, Visier, doppelte Handschuhe), Sonderisoliereinheit'], 'Themenabschnitt 3.2, Block 6']
 );
 
 

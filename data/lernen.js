@@ -37,7 +37,7 @@ window.ET_LERN = {
     { id: 'tf5', n: 5, name: 'Reanimation & Postreanimationsbehandlung', subs: [
       ['tf5-als', 'Reanimation Erwachsene (ALS)'], ['tf5-pls', 'Kinder & Neugeborene (PLS, NLS)'], ['tf5-rosc', 'Postreanimationsphase'], ['tf5-bes', 'Besondere Situationen & Ethik']] },
     { id: 'tf6', n: 6, name: 'Neurologische, metabolische, abdominelle & toxikologische Notfälle', subs: [
-      ['tf6-neuro', 'Neurologische Notfälle'], ['tf6-endo', 'Endokrinologische Notfälle'], ['tf6-abd', 'Abdominelle & urologische Notfälle'], ['tf6-tox', 'Intoxikationen & Anaphylaxie']] },
+      ['tf6-neuro', 'Neurologische Notfälle'], ['tf6-endo', 'Endokrinologische Notfälle'], ['tf6-abd', 'Abdominelle & urologische Notfälle'], ['tf6-tox', 'Intoxikationen & Anaphylaxie'], ['tf6-spez', 'Spezielle & seltene Notfälle']] },
     { id: 'tf7', n: 7, name: 'Traumatologie, Wundversorgung, thermische & Umwelteinflüsse', subs: [
       ['tf7-poly', 'Polytrauma & kritische Blutung'], ['tf7-spez', 'SHT, Frakturen & Wunden'], ['tf7-umwelt', 'Thermische, elektrische & Tauchnotfälle']] },
     { id: 'tf8', n: 8, name: 'Spezielle Patientengruppen (Pädiatrie, Geburtshilfe, Psychiatrie)', subs: [
