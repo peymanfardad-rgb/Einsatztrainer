@@ -4,6 +4,8 @@
  * Die Rückseite bleibt: richtige Antworten + Erklärung. Selbsttest prüft, dass jede solche Frage hier steht.
  */
 window.ET_KARTEN_FRONT = {
+  'Welche Zuordnungen von Antikoagulans und Antidot (Klinik) stimmen?':
+    'Welches Antidot gibt die Klinik bei Blutung unter Dabigatran, unter Phenprocoumon (Marcumar) und unter Apixaban?',
   'Welche Lage- und Richtungsbezeichnungen sind richtig zugeordnet?':
     'Was bedeuten „kranial“ und „distal“?',
   'Welche Aussagen treffen auf maligne Tumoren zu?':

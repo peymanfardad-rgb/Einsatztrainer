@@ -7647,7 +7647,7 @@ window.ET_LERN = {
     { id: 'tf8', n: 8, name: 'Spezielle Patientengruppen (Pädiatrie, Geburtshilfe, Psychiatrie)', subs: [
       ['tf8-kind', 'Pädiatrische Notfälle'], ['tf8-gyn', 'Gynäkologie, Schwangerschaft & Geburt'], ['tf8-psych', 'Psychiatrische Notfälle & Delir']] },
     { id: 'tf9', n: 9, name: 'Pharmakologie, Analgesie & invasive Maßnahmen', subs: [
-      ['tf9-allg', 'Allgemeine Pharmakologie'], ['tf9-analg', 'Analgesie & Analgosedierung'], ['tf9-saa', 'SAA-Medikamente'], ['tf9-inv', 'Invasive Maßnahmen & Zugänge']] },
+      ['tf9-allg', 'Allgemeine Pharmakologie'], ['tf9-analg', 'Analgesie & Analgosedierung'], ['tf9-saa', 'SAA-Medikamente'], ['tf9-inv', 'Invasive Maßnahmen & Zugänge'], ['tf9-gerin', 'Gerinnung, Antikoagulanzien & Dauermedikation']] },
     { id: 'tf10', n: 10, name: 'Einsatztaktik, Organisation, Kommunikation, Hygiene & Recht', subs: [
       ['tf10-recht', 'Kommunikation, CRM & Recht'], ['tf10-hyg', 'Hygiene & Infektionsschutz'], ['tf10-org', 'Einsatzorganisation, MANV & Gefahrenabwehr']] }
   ],
@@ -11383,6 +11383,79 @@ window.ET_LERN.themen.push(
     ],
     links: [['inv', 'standard'], ['inv', 'iv'], ['inv', 'io'], ['inv', 'im'], ['inv', 'nasal'], ['algo', 'als'], ['algo', 'pls'], ['algo', 'nls'], ['med', 'adre'], ['med', 'midazolam'], ['med', 'glucagon'], ['fall', 'anaphylaxie'], ['fall', 'krampf'], ['fall', 'hypo'], ['mega', 'kind']],
     quellen: ['SAA/BPR 2025, PDF-S. 20–22, 37–38, 86, 88, 92', 'Themenfeld-9-Kompendium, PDF-S. 19–21 und 29–30']
+  },
+  {
+    sub: 'tf9-gerin', stand: '20.12.2026',
+    kurz: 'Wie Blutstillung funktioniert (**primäre** und **sekundäre Hämostase**, **Fibrinolyse**), wo ASS, Heparin, Tranexamsäure, Vitamin-K-Antagonisten und DOAK angreifen – und welche **Dauermedikation** im Einsatz gefährlich wird (Antikoagulanzien, Antidiabetika, CYP-Interaktionen). Grundlage für die SAA-Kontraindikationen von ASS, Heparin und Tranexamsäure.',
+    abschnitte: [
+      { t: 'Thrombozyten und primäre Hämostase', p: [
+        'Thrombozyten: **kernlose** Zellfragmente aus den Megakaryozyten des Knochenmarks, Normwert **150.000–400.000/µl**, Lebensdauer etwa **5–12 Tage**, Abbau in Milz und Leber. Ohne Zellkern können sie **keine Enzyme neu bilden**.',
+        '1. **Vaskuläre Phase** (Sekunden): Vasokonstriktion, die Durchblutung im verletzten Gefäß sinkt.',
+        '2. **Adhäsion:** Das verletzte Endothel legt **Kollagen** frei; der **von-Willebrand-Faktor** verbindet Kollagen mit dem **GPIb-Rezeptor** der Thrombozyten.',
+        '3. **Aktivierung:** Formwandel mit Pseudopodien; Freisetzung von **ADP** (aus den δ-Granula, bindet an **P2Y12**), Thromboxan A2 und Serotonin – positive Rückkopplung.',
+        '4. **Aggregation:** Der Fibrinogenrezeptor **GPIIb/IIIa** wird aktiv, Fibrinogen vernetzt die Plättchen zum **weißen Thrombus** (Blutungszeit 1–3 min).'
+      ], q: 'Modul Hämostase & Notfallpharmakologie, Block 1; COX-1 in Thrombozyten (Lernzusammenfassung)' },
+      { t: 'COX-1, Thromboxan A2 und ASS', p: [
+        'Reaktionskette: Membranphospholipide → (**Phospholipase A2**) Arachidonsäure → (**COX-1**) Prostaglandin H2 → (**Thromboxansynthase**) **Thromboxan A2**.',
+        'COX-1 ist in Thrombozyten **dauerhaft vorhanden** (konstitutiv) – es wird bei einer Verletzung nicht erst gebildet.',
+        '**ASS hemmt COX-1 irreversibel** (Acetylierung) → weniger Thromboxan A2 → weniger Aggregation. Weil Thrombozyten keinen Zellkern haben, hält die Hemmung für ihre ganze Lebensdauer an (Wirkung etwa **7–10 Tage** bis zur Neubildung).'
+      ], tab: [['', 'Thromboxan A2', 'Prostacyclin (PGI2)'],
+        ['Herkunft', 'aktivierte Thrombozyten', 'intaktes Endothel'],
+        ['Thrombozyten', 'Aggregation ↑', 'Aggregation ↓'],
+        ['Gefäße', 'Vasokonstriktion', 'Vasodilatation']
+      ], q: 'COX-1 in Thrombozyten (Lernzusammenfassung), S. 1–2; SAA/BPR 2025, PDF-S. 43 (SAA ASS)' },
+      { t: 'Sekundäre Hämostase – die Gerinnungskaskade', p: [
+        '**Extrinsischer Weg** (Hauptweg in vivo, Sekunden): Gewebsfaktor (**Tissue Factor, Faktor III**) + **Faktor VIIa** + Ca²⁺ aktivieren Faktor X.',
+        '**Intrinsischer Weg** (Minuten): Kontaktaktivierung von **Faktor XII** → XI → IX; IXa + VIIIa aktivieren ebenfalls Faktor X.',
+        '**Gemeinsame Endstrecke:** **Xa + Va** (Prothrombinase) spalten Prothrombin (II) zu **Thrombin (IIa)**; Thrombin macht aus **Fibrinogen Fibrin**, **Faktor XIIIa** vernetzt es zum stabilen **roten Thrombus**.',
+        '**Vitamin-K-abhängig** (Merkzahl **„1972“**): Faktoren **X, IX, VII, II** sowie Protein C und S – Angriffspunkt der Vitamin-K-Antagonisten (Phenprocoumon / Marcumar).',
+        '**Calcium (Faktor IV)** ist für die Komplexe nötig – Citrat / EDTA im Blutröhrchen machen Blut deshalb ungerinnbar.'
+      ], q: 'Modul Hämostase & Notfallpharmakologie, Block 2' },
+      { t: 'Gegenspieler: Inhibitoren und Fibrinolyse', p: [
+        '**Antithrombin III** hemmt vor allem **Thrombin (IIa) und Faktor Xa**; **Heparin** steigert seine Wirkung etwa **1.000-fach**.',
+        '**Protein C / Protein S** (Vitamin-K-abhängig) inaktivieren die Faktoren Va und VIIIa; bei **Faktor-V-Leiden** (APC-Resistenz) ist diese Bremse gestört → Thromboserisiko.',
+        '**Fibrinolyse:** **tPA** (aus dem Endothel) macht aus Plasminogen **Plasmin**, Plasmin spaltet Fibrin – es entstehen u. a. **D-Dimere**. Fibrinolytika (Alteplase, Tenecteplase) nutzen diesen Weg – **ärztliche Maßnahme**.',
+        '**Tranexamsäure** ist ein Lysin-Analogon: Sie verhindert die Bindung von Plasminogen an Fibrin und **hemmt so die Fibrinolyse** – nach SAA nur bei Blutung nach schwerem Trauma im hämorrhagischen Schock (15 mg/kgKG, max. 1.000 mg über 15 min).'
+      ], q: 'Modul Hämostase & Notfallpharmakologie, Block 2; SAA/BPR 2025 (SAA Tranexamsäure, Heparin)' },
+      { t: 'Antikoagulanzien und Antidote – Überblick', tab: [['Wirkstoff', 'Angriffspunkt', 'Bedeutung im Einsatz'],
+        ['ASS', 'COX-1 irreversibel → Thromboxan A2 ↓', 'SAA ASS: nur ACS, 250 mg i.v., durch NotSan erst ab 18 J.; KI u. a. innere Blutung, V.a. Aortensyndrom, Blutungsneigung'],
+        ['Heparin (UFH)', 'Antithrombin III ↑ → IIa und Xa ↓', 'SAA Heparin: ACS, LAE, arterieller Verschluss, 5.000 I.E.; KI u. a. Antikoagulation im therapeutischen Bereich (Ausnahme BPR ACS)'],
+        ['Phenprocoumon (Marcumar)', 'Vitamin-K-Antagonist → II, VII, IX, X ↓', 'Marcumar-Ausweis / INR erfragen; Antidot (Klinik): PPSB + Vitamin K'],
+        ['Rivaroxaban, Apixaban, Edoxaban', 'direkte Faktor-Xa-Hemmer (DOAK)', 'Antidot (Klinik): Andexanet alfa bzw. PPSB'],
+        ['Dabigatran', 'direkter Thrombinhemmer (DOAK)', 'Antidot (Klinik): Idarucizumab'],
+        ['Tranexamsäure', 'Hemmung der Fibrinolyse', 'SAA: Trauma mit hämorrhagischem Schock']
+      ], q: 'Modul Hämostase & Notfallpharmakologie, Übersicht; Themenabschnitt 3.4, Block 5; SAA/BPR 2025 (SAA ASS, Heparin, Tranexamsäure)' },
+      { t: 'Dauermedikation mit Notfallpotenzial', p: [
+        '**Antikoagulanzien** (OAK, ASS + P2Y12-Hemmer, Triple-Therapie): schon nach Bagatelltrauma **ICB** oder schwere Blutung möglich – Wirkstoff und **letzte Einnahme** erfragen und an die Klinik weitergeben.',
+        '**Betablocker / Calciumantagonisten** verhindern den kompensatorischen Pulsanstieg bzw. die Vasokonstriktion – ein normaler Puls schließt einen Schock dann nicht aus.',
+        '**Metformin:** bei Exsikkose, Sepsis, Hypoxie oder Niereninsuffizienz **Laktatazidose** (Kußmaul-Atmung ohne Acetongeruch, Schock unabhängig vom BZ).',
+        '**Sulfonylharnstoffe** (Glibenclamid, Glimepirid): lang wirksam, **Hypoglykämie kann über 24 h und länger wiederkehren** → nach Glucose trotzdem Transport; bei Kleinkindern kann schon eine Tablette gefährlich sein.',
+        '**SGLT2-Hemmer** (-gliflozin): **euglykämische Ketoazidose** – Kußmaul-Atmung und Azidose bei nur mäßig erhöhtem BZ (< 250 mg/dl); außerdem Exsikkose durch Glukosurie.',
+        '**CYP3A4-Interaktionen:** Hemmer (Amiodaron, Makrolide, Grapefruitsaft) erhöhen Spiegel anderer Medikamente, Induktoren (Carbamazepin, Rifampicin, Johanniskraut) senken sie. **Polypharmazie** = ab 5 Dauermedikamenten.'
+      ], q: 'Themenabschnitt 3.4, Block 5–6' },
+      { t: 'Kinetik 1. und 0. Ordnung', p: [
+        '**1. Ordnung** (die meisten Notfallmedikamente): pro Zeiteinheit wird ein **konstanter Anteil** eliminiert, die Halbwertszeit bleibt gleich; nach **4–5 Halbwertszeiten** ist der Stoff weitgehend ausgeschieden.',
+        '**0. Ordnung** (z. B. **Ethanol**): Die abbauenden Enzyme sind gesättigt, pro Zeiteinheit wird nur eine **konstante Menge** abgebaut – lineare Abnahme, hohes Kumulationsrisiko.'
+      ], q: 'Themenabschnitt 3.4, Block 1' }
+    ],
+    merke: [
+      'Primäre Hämostase = Thrombozyten (weißer Thrombus), sekundäre Hämostase = Gerinnungskaskade (roter Thrombus mit Fibrin).',
+      'ASS hemmt COX-1 irreversibel – kernlose Thrombozyten bilden kein neues Enzym.',
+      'Vitamin-K-abhängig: „1972“ = Faktoren X, IX, VII, II.',
+      'Heparin wirkt über Antithrombin III (IIa und Xa), DOAK hemmen Xa oder Thrombin direkt.',
+      'Tranexamsäure hemmt die Fibrinolyse – nach SAA nur beim Trauma mit hämorrhagischem Schock.',
+      'Antidote gegen Antikoagulanzien (PPSB, Vitamin K, Idarucizumab, Andexanet alfa) gibt die Klinik – präklinisch zählt die Anamnese.'
+    ],
+    fallen: [
+      'COX-1 für ein Enzym halten, das erst bei Verletzung gebildet wird – es ist in Thrombozyten dauerhaft vorhanden.',
+      'Glauben, ASS wirke nur so lange, wie es im Blut ist – die Hemmung hält bis zur Neubildung der Thrombozyten an.',
+      'Unter Betablocker einen normalen Puls als „kein Schock“ deuten.',
+      'Euglykämische Ketoazidose übersehen, weil der BZ „nur“ 200 mg/dl beträgt.',
+      'Nach Glucose bei Sulfonylharnstoff-Hypoglykämie auf den Transport verzichten.',
+      'Die Kompendium-Angabe „Glucose max. 20 %ig“ übernehmen: Maßgeblich ist SAA Glucose (8–10 g); der RTW führt Glucose 10 % (80–100 ml).'
+    ],
+    links: [['med', 'ass'], ['med', 'heparin'], ['med', 'txa'], ['med', 'glukose'], ['med', 'glucagon'], ['fall', 'stemi'], ['fall', 'lae'], ['fall', 'icb'], ['fall', 'hypo']],
+    quellen: ['Modul Hämostase & Notfallpharmakologie (Themenabschnitt-Reihe, Blöcke 1–2)', 'COX-1 in Thrombozyten – Lernzusammenfassung', 'Themenabschnitt 3.4 Pharmakologie, Blöcke 1, 5, 6', 'SAA/BPR 2025: SAA ASS, Heparin, Tranexamsäure']
   }
 );
 
@@ -11445,7 +11518,19 @@ window.ET_LERN.fragen.push(
   ['tf9-inv', 'Welche Kanülen nennt die SAA für die i.m.-Injektion?', ['18–22 G, Länge 25–70 mm', '14 G, 50 mm', '24 G, 19 mm', '26 G, 10 mm (s.c.-Nadel)'], [0], 'SAA i.m.: 18 G / 19 G / 21 G / 22 G, 25–70 mm.', 'SAA/BPR 2025, PDF-S. 37'],
   ['tf9-inv', 'Du gibst 10 mg Midazolam (5 mg/ml) intranasal. Wie verteilst du das Volumen?', ['1 ml pro Nasenloch', '2 ml in ein Nasenloch', '0,5 ml pro Nasenloch', 'in 4 Portionen à 0,5 ml in ein Nasenloch'], [0], 'Max. 1 ml pro Nasenloch – mehr läuft in den Rachen und verliert durch den First-Pass-Effekt an Wirkung.', 'SAA/BPR 2025, PDF-S. 38, 61'],
   ['tf9-inv', 'Welche Komplikation ist beim i.o.-Zugang unter Druckinfusion besonders gefürchtet?', ['Paravasat mit Kompartmentsyndrom', 'Luftembolie über die Lunge', 'Hypoglykämie', 'Pneumothorax'], [0], 'Wade regelmäßig auf Schwellung tasten.', 'TF9'],
-  ['tf9-inv', 'Was muss nach SAA immer dokumentiert werden?', ['die durchgeführte invasive Maßnahme im Einsatzprotokoll', 'Gründe für ausbleibenden Erfolg', 'die Einwilligung (bzw. mutmaßlicher Wille)', 'nur Maßnahmen mit Komplikation'], [0, 1, 2], 'Ein schriftliches Einverständnis ist nicht erforderlich, die Dokumentation schon.', 'SAA/BPR 2025, PDF-S. 20–22']
+  ['tf9-inv', 'Was muss nach SAA immer dokumentiert werden?', ['die durchgeführte invasive Maßnahme im Einsatzprotokoll', 'Gründe für ausbleibenden Erfolg', 'die Einwilligung (bzw. mutmaßlicher Wille)', 'nur Maßnahmen mit Komplikation'], [0, 1, 2], 'Ein schriftliches Einverständnis ist nicht erforderlich, die Dokumentation schon.', 'SAA/BPR 2025, PDF-S. 20–22'],
+  // ---------- tf9-gerin (Schritt 39.5a, 20.12.2026) ----------
+  ['tf9-gerin', 'Welcher Faktor verbindet bei der Thrombozytenadhäsion das freigelegte Kollagen mit dem GPIb-Rezeptor der Thrombozyten?', ['von-Willebrand-Faktor', 'Fibrinogen', 'Thrombin', 'Antithrombin III'], [0], 'Fibrinogen verknüpft erst bei der Aggregation die Plättchen über GPIIb/IIIa.', 'Modul Hämostase, Block 1'],
+  ['tf9-gerin', 'Warum hält die Wirkung von ASS auf einen einzelnen Thrombozyten bis zu dessen Abbau an?', ['ASS hemmt COX-1 irreversibel', 'Thrombozyten haben keinen Zellkern und können kein neues COX-1 bilden', 'ASS wird in den Thrombozyten gespeichert und langsam freigesetzt', 'ASS hat eine Halbwertszeit von 10 Tagen'], [0, 1], 'Die Hemmung endet erst mit der Neubildung von Thrombozyten (etwa 7–10 Tage).', 'COX-1 in Thrombozyten'],
+  ['tf9-gerin', 'Welche Wirkungen hat Thromboxan A2?', ['Thrombozytenaggregation ↑', 'Vasokonstriktion', 'Hemmung der Aggregation', 'Vasodilatation'], [0, 1], 'Hemmung der Aggregation und Vasodilatation sind Wirkungen des Gegenspielers Prostacyclin (PGI2) aus dem Endothel.', 'COX-1 in Thrombozyten'],
+  ['tf9-gerin', 'Welche Gerinnungsfaktoren sind Vitamin-K-abhängig (Merkzahl „1972“)?', ['Faktor II', 'Faktor VII', 'Faktoren IX und X', 'Faktor VIII'], [0, 1, 2], 'Faktor VIII ist nicht Vitamin-K-abhängig. Vitamin-K-Antagonisten (Marcumar) senken II, VII, IX und X.', 'Modul Hämostase, Block 2'],
+  ['tf9-gerin', 'Wie wirkt unfraktioniertes Heparin?', ['es verstärkt Antithrombin III etwa 1.000-fach und hemmt so vor allem Thrombin und Faktor Xa', 'es hemmt COX-1 irreversibel', 'es löst bestehende Thromben auf', 'es hemmt die Vitamin-K-Epoxidreduktase'], [0], 'Heparin löst keine Thromben auf – das tun Fibrinolytika (ärztlich).', 'Modul Hämostase, Block 2'],
+  ['tf9-gerin', 'Wie wirkt Tranexamsäure?', ['sie hemmt die Fibrinolyse, indem sie die Bindung von Plasminogen an Fibrin blockiert', 'sie aktiviert die Thrombozyten', 'sie ersetzt fehlende Gerinnungsfaktoren', 'sie wirkt als Vitamin-K-Antagonist'], [0], 'SAA Tranexamsäure: Blutung nach schwerem Trauma im hämorrhagischen Schock, 15 mg/kgKG langsam i.v., max. 1.000 mg.', 'SAA/BPR 2025 (SAA Tranexamsäure)'],
+  ['tf9-gerin', 'Welche Zuordnungen von Antikoagulans und Antidot (Klinik) stimmen?', ['Dabigatran – Idarucizumab', 'Phenprocoumon – PPSB + Vitamin K', 'Apixaban – Andexanet alfa', 'Rivaroxaban – Naloxon'], [0, 1, 2], 'Die Antidote gibt die Klinik. Präklinisch wichtig: Wirkstoff und letzte Einnahme erfragen und übergeben.', 'Themenabschnitt 3.4, Block 5'],
+  ['tf9-gerin', 'Was kennzeichnet eine Eliminationskinetik 0. Ordnung?', ['pro Zeiteinheit wird eine konstante Menge abgebaut', 'typisches Beispiel ist Ethanol', 'die Halbwertszeit bleibt konstant', 'nach 4–5 Halbwertszeiten ist der Stoff sicher eliminiert'], [0, 1], 'Konstante Halbwertszeit und die 4–5-HWZ-Regel gelten für die Kinetik 1. Ordnung.', 'Themenabschnitt 3.4, Block 1'],
+  ['tf9-gerin', 'Ein Diabetiker unter Empagliflozin hat Kußmaul-Atmung, Erbrechen und einen BZ von 210 mg/dl. Woran musst du denken?', ['euglykämische Ketoazidose unter SGLT2-Hemmer', 'harmlose Hyperventilation, weil der BZ kaum erhöht ist', 'Hypoglykämie', 'Sulfonylharnstoff-Überdosierung'], [0], 'SGLT2-Hemmer können eine Ketoazidose bei nur mäßig erhöhtem BZ (< 250 mg/dl) auslösen.', 'Themenabschnitt 3.4, Block 5'],
+  ['tf9-gerin', 'Warum transportierst du einen Patienten mit Hypoglykämie unter Glibenclamid auch dann, wenn er nach Glucose wieder wach ist?', ['Sulfonylharnstoffe wirken lange – die Hypoglykämie kann über 24 h und länger wiederkehren', 'Glucose wirkt nur 5 Minuten', 'Glibenclamid erhöht den Blutdruck', 'nach Glucose ist immer ein CT nötig'], [0], 'Rebound-Hypoglykämie: stationäre Überwachung nötig.', 'Themenabschnitt 3.4, Block 5'],
+  ['tf9-gerin', 'Welche Stoffe hemmen CYP3A4 und können so die Spiegel anderer Medikamente erhöhen?', ['Amiodaron', 'Makrolid-Antibiotika (z. B. Clarithromycin)', 'Grapefruitsaft', 'Johanniskraut'], [0, 1, 2], 'Johanniskraut, Carbamazepin und Rifampicin sind Induktoren – sie senken Spiegel.', 'Themenabschnitt 3.4, Block 6']
 );
 
 window.ET_LERN.karten.push(
@@ -11492,7 +11577,16 @@ window.ET_LERN.karten.push(
   ['tf9-inv', 'i.m.-Injektion – Ort und Material?', ['mittleres Drittel lateraler Oberschenkel (ggf. Oberarm)', '18–22 G, 25–70 mm', 'Haut spannen, senkrecht, langsam injizieren'], 'SAA/BPR 2025, PDF-S. 37'],
   ['tf9-inv', 'Intranasale Gabe – Regeln?', ['KI: Nasenverletzung, Nasenbluten, viel Schleim', 'höchste Konzentration, kleinstes Volumen', 'MAD auf Luer-Lock, Hinterkopf halten, zügig sprühen', 'max. 1 ml pro Nasenloch'], 'SAA/BPR 2025, PDF-S. 38'],
   ['tf9-inv', 'Venenverweilkanülen – Durchfluss (SAA)?', ['14 G 343 ml/min', '16 G 196', '17 G 128', '18 G 96', '20 G 61', '22 G 36', '24 G 22'], 'SAA/BPR 2025, PDF-S. 21'],
-  ['tf9-inv', 'EZ-IO-Nadeln (Lehrbuch)?', ['rosa 15 mm: 3–39 kg', 'blau 25 mm: ≥ 40 kg', 'gelb 45 mm: Adipositas / Humerus'], 'TF9']
+  ['tf9-inv', 'EZ-IO-Nadeln (Lehrbuch)?', ['rosa 15 mm: 3–39 kg', 'blau 25 mm: ≥ 40 kg', 'gelb 45 mm: Adipositas / Humerus'], 'TF9'],
+  // ---------- tf9-gerin (Schritt 39.5a, 20.12.2026) ----------
+  ['tf9-gerin', 'Nenne die vier Teilschritte der primären Hämostase – von der Gefäßreaktion bis zum weißen Thrombus.', ['vaskuläre Phase: Vasokonstriktion', 'Adhäsion: von-Willebrand-Faktor verbindet Kollagen mit GPIb', 'Aktivierung: Formwandel, ADP (P2Y12), Thromboxan A2, Serotonin', 'Aggregation: GPIIb/IIIa + Fibrinogen → weißer Thrombus'], 'Modul Hämostase, Block 1'],
+  ['tf9-gerin', 'Wie entsteht Thromboxan A2 – mit welchen Enzymen?', ['Membranphospholipide → Arachidonsäure (Phospholipase A2)', 'Arachidonsäure → Prostaglandin H2 (COX-1)', 'PGH2 → Thromboxan A2 (Thromboxansynthase)'], 'COX-1 in Thrombozyten'],
+  ['tf9-gerin', 'Wie unterscheiden sich Thromboxan A2 und Prostacyclin?', ['Thromboxan A2: aus Thrombozyten, Aggregation ↑, Vasokonstriktion', 'Prostacyclin (PGI2): aus intaktem Endothel, Aggregation ↓, Vasodilatation'], 'COX-1 in Thrombozyten'],
+  ['tf9-gerin', 'Wie laufen extrinsischer, intrinsischer Weg und gemeinsame Endstrecke der Gerinnung ab?', ['extrinsisch: Tissue Factor + VIIa → X (Sekunden, Hauptweg)', 'intrinsisch: XII → XI → IX, IXa + VIIIa → X (Minuten)', 'gemeinsam: Xa + Va → Thrombin, Thrombin → Fibrin', 'XIIIa vernetzt Fibrin → roter Thrombus'], 'Modul Hämostase, Block 2'],
+  ['tf9-gerin', 'Welche körpereigenen Bremsen der Gerinnung gibt es, und wie läuft die Fibrinolyse?', ['Antithrombin III hemmt IIa und Xa (Heparin verstärkt)', 'Protein C / S inaktivieren Va und VIIIa', 'tPA: Plasminogen → Plasmin, Plasmin spaltet Fibrin (D-Dimere)', 'Tranexamsäure hemmt die Fibrinolyse'], 'Modul Hämostase, Block 2'],
+  ['tf9-gerin', 'Wo greifen ASS, Heparin, Marcumar und die DOAK an?', ['ASS: COX-1 irreversibel → Thromboxan A2 ↓', 'Heparin: Antithrombin III ↑ → IIa / Xa ↓', 'Marcumar: Vitamin-K-Antagonist → II, VII, IX, X ↓', 'DOAK: Xa direkt (Rivaroxaban, Apixaban, Edoxaban) oder Thrombin (Dabigatran)'], 'Modul Hämostase; Themenabschnitt 3.4'],
+  ['tf9-gerin', 'Welche drei Notfälle drohen durch Metformin, Sulfonylharnstoffe und SGLT2-Hemmer?', ['Metformin: Laktatazidose bei Exsikkose, Sepsis, Niereninsuffizienz', 'Sulfonylharnstoffe: lange Hypoglykämie, Rebound über 24 h und länger → Transport', 'SGLT2-Hemmer: euglykämische Ketoazidose, Exsikkose'], 'Themenabschnitt 3.4, Block 5'],
+  ['tf9-gerin', 'Warum kann ein Patient unter Betablocker im Schock sein, obwohl sein Puls normal ist?', ['Betablocker verhindern den kompensatorischen Pulsanstieg', 'Calciumantagonisten verhindern zusätzlich die Vasokonstriktion', 'deshalb auf RR, Rekap, Haut und Bewusstsein achten', 'auch Hypoglykämie-Warnzeichen (Tachykardie, Zittern) können fehlen'], 'Themenabschnitt 3.4, Block 5']
 );
 
 
@@ -11825,6 +11919,8 @@ window.ET_LERN.karten.push(
  * Die Rückseite bleibt: richtige Antworten + Erklärung. Selbsttest prüft, dass jede solche Frage hier steht.
  */
 window.ET_KARTEN_FRONT = {
+  'Welche Zuordnungen von Antikoagulans und Antidot (Klinik) stimmen?':
+    'Welches Antidot gibt die Klinik bei Blutung unter Dabigatran, unter Phenprocoumon (Marcumar) und unter Apixaban?',
   'Welche Lage- und Richtungsbezeichnungen sind richtig zugeordnet?':
     'Was bedeuten „kranial“ und „distal“?',
   'Welche Aussagen treffen auf maligne Tumoren zu?':

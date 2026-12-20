@@ -43,7 +43,7 @@ window.ET_LERN = {
     { id: 'tf8', n: 8, name: 'Spezielle Patientengruppen (Pädiatrie, Geburtshilfe, Psychiatrie)', subs: [
       ['tf8-kind', 'Pädiatrische Notfälle'], ['tf8-gyn', 'Gynäkologie, Schwangerschaft & Geburt'], ['tf8-psych', 'Psychiatrische Notfälle & Delir']] },
     { id: 'tf9', n: 9, name: 'Pharmakologie, Analgesie & invasive Maßnahmen', subs: [
-      ['tf9-allg', 'Allgemeine Pharmakologie'], ['tf9-analg', 'Analgesie & Analgosedierung'], ['tf9-saa', 'SAA-Medikamente'], ['tf9-inv', 'Invasive Maßnahmen & Zugänge']] },
+      ['tf9-allg', 'Allgemeine Pharmakologie'], ['tf9-analg', 'Analgesie & Analgosedierung'], ['tf9-saa', 'SAA-Medikamente'], ['tf9-inv', 'Invasive Maßnahmen & Zugänge'], ['tf9-gerin', 'Gerinnung, Antikoagulanzien & Dauermedikation']] },
     { id: 'tf10', n: 10, name: 'Einsatztaktik, Organisation, Kommunikation, Hygiene & Recht', subs: [
       ['tf10-recht', 'Kommunikation, CRM & Recht'], ['tf10-hyg', 'Hygiene & Infektionsschutz'], ['tf10-org', 'Einsatzorganisation, MANV & Gefahrenabwehr']] }
   ],
