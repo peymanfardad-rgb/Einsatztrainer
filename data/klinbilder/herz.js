@@ -232,5 +232,26 @@ window.ET_KV.push(
         falsch: [['Perimyokarditis', 'Junges Alter allein reicht nicht: regionale Hebungen mit Spiegelbild, kein Infekt, kein atemabhängiger Schmerz.'], ['Akute Perikarditis', 'Dann diffuse Hebungen ohne Senkungen und lageabhängiger Schmerz.'], ['Aortendissektion', 'Kein reißender, wandernder Schmerz; RR-Differenz wäre zu prüfen.']],
         warum: ['Regionale ST-Hebungen (V1–V4) mit reziproken Senkungen = Infarktmuster', 'Risikofaktoren (Rauchen, Familie) auch beim jungen Patienten ernst nehmen'] }
     ]
+  },
+  {
+    id: 'endokarditis', name: 'Infektiöse Endokarditis', bereich: 1, kurz: 'Fieber + neues Herzgeräusch + Embolien, oft Wochen nach einem Eingriff',
+    leit: ['Wochenlanger Leistungsknick, Fieber, Nachtschweiß, Gewichtsverlust – Fieber kann fehlen', 'Neues oder verändertes Herzgeräusch, Herzinsuffizienz bis Lungenödem', 'Hautzeichen: Janeway-Läsionen, Osler-Knötchen, Splitterblutungen', 'Embolien: Schlaganfall, LAE (rechtsseitig, i.v.-Drogen), Niere, Milz, Extremität; Risiko: Klappenfehler, Klappenprothese, Zahn-/Eingriff < 6 Wochen'],
+    dd: ['Sepsis anderer Ursache (Pneumonie, Urosepsis)', 'Akutes Koronarsyndrom', 'Peri-/Myokarditis', 'Primärer Schlaganfall'],
+    red: ['Absolute Lyse-Kontraindikation – bei der Übergabe nennen', 'RRsys < 100 mmHg: kein Nitro; Furosemid bei Sepsis zurückhalten', 'Septische Hirnembolie: kein ASS, kein Heparin'],
+    faelle: ['endokarditis'], src: 'Krankheitsbild „Endokarditis“ (Kompendium) · BPR Sepsis, BPR Schlaganfall 2025',
+    v: [
+      { n: 'v1', typ: 'typisch',
+        txt: '66 J., männlich, bekannte Undichtigkeit der Mitralklappe, vor 4 Wochen Zahn gezogen. Seit 3 Wochen schlapp, Nachtschweiß, heute Ruhedyspnoe. 38,9 °C, AF 26/min, SpO₂ 86 %, RR 94/58 mmHg, HF 118/min, feuchte RG basal, neues lautes Systolikum. Schmerzlose rote Flecken an den Fußsohlen, schmerzhafte Knötchen an den Fingerbeeren.',
+        falsch: [['Pneumonie mit Sepsis', 'Kein einseitiger Lungenbefund, dafür neues Herzgeräusch, Hautzeichen und Zahneingriff – das spricht für den Herzklappen-Fokus.'], ['Akutes Koronarsyndrom', 'Kein Brustschmerz, keine ST-Hebungen, dafür wochenlanges Fieber.'], ['Dekompensierte Herzinsuffizienz', 'Erklärt nicht Fieber, Nachtschweiß und die Hautzeichen.']],
+        warum: ['Klappenfehler + Zahneingriff < 6 Wochen + Fieber + neues Systolikum', 'Janeway-Läsionen (schmerzlos) und Osler-Knötchen (schmerzhaft) = embolisch-immunologische Hautzeichen', 'qSOFA 3 → BPR Sepsis'] },
+      { n: 'v2', typ: 'atypisch',
+        txt: '81 J., weiblich, Pflegeheim, künstliche Aortenklappe seit 5 Jahren. Seit einer Woche zunehmend verwirrt, heute zweimal gestürzt. 37,4 °C, HF 104/min, RR 108/66 mmHg, SpO₂ 93 %. Auskultation: lautes Herzgeräusch, laut Pflegekraft „neu“. Feine strichförmige Blutungen unter mehreren Fingernägeln.',
+        falsch: [['Delir bei Exsikkose', 'Erklärt nicht das neue Herzgeräusch und die Splitterblutungen.'], ['Harnwegsinfekt', 'Kein Hinweis auf einen Harnwegsfokus; Klappenprothese + neues Geräusch weisen aufs Herz.'], ['Sturz mit Schädel-Hirn-Trauma', 'Die Stürze sind Folge, nicht Ursache: Verwirrtheit bestand schon vorher.']],
+        warum: ['Ältere Patienten: oft kaum Fieber, Leitsymptom Delir / Sturz', 'Klappenprothese = höchstes Endokarditis-Risiko', 'Splitterblutungen + neues Geräusch'] },
+      { n: 'v3', typ: 'DD', richtig: 'Pneumonie mit Sepsis',
+        txt: '70 J., männlich, seit 3 Tagen Husten mit gelbem Auswurf, Schüttelfrost. 39,2 °C, AF 28/min, SpO₂ 88 %, RR 96/60 mmHg, HF 112/min. Rechts basal feinblasige Rasselgeräusche und Bronchialatmen, links frei. Herztöne rein, kein Geräusch. Haut ohne Auffälligkeiten.',
+        falsch: [['Infektiöse Endokarditis', 'Kein Herzgeräusch, keine Hautzeichen, kurzer Verlauf mit einseitigem Lungenbefund.'], ['Kardiales Lungenödem', 'Dann beidseitige Rasselgeräusche, eher kein hohes Fieber.'], ['Lungenarterienembolie', 'Fieber, Auswurf und einseitiger Auskultationsbefund passen nicht.']],
+        warum: ['Einseitiger Lungenbefund + Husten mit Auswurf = Fokus Lunge', 'Endokarditis: Herzgeräusch und Embolien, oft ohne Lokalbefund'] }
+    ]
   }
 );

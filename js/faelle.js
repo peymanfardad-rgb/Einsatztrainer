@@ -211,7 +211,7 @@ window.ET = window.ET || {};
       if (r.fired[i]) return;
       if (e.unless && e.unless.some(isDone)) return;
       const ok = e.after ? (isDone(e.after) && r.t >= r.done[e.after] + (e.d || 0)) : r.t >= e.t;
-      if (ok) { r.fired[i] = 1; logIt('event', 'Lage', e.text); if (e.fx) for (const k in e.fx) r.fx[k] = (r.fx[k] || 0) + e.fx[k]; if (e.rh) { r.rhEv = e.rh; r.rhEvT = r.t; } if (e.err) { r.errs.push({ t: 'Lage', w: e.err, sev: 'err' }); logIt('err', 'Fehler', e.err); } }
+      if (ok) { r.fired[i] = 1; logIt('event', 'Lage', e.text); if (e.fx) for (const k in e.fx) r.fx[k] = (r.fx[k] || 0) + e.fx[k]; if (e.rh) { r.rhEv = e.rh; r.rhEvT = r.t; } if (e.res) { r.resOv = { ...(r.resOv || {}), ...e.res }; r.resOvT = r.t; } if (e.err) { r.errs.push({ t: 'Lage', w: e.err, sev: 'err' }); logIt('err', 'Fehler', e.err); } }
     });
     if (isDone('na') && !r.fired.na && r.t >= r.done.na + 8) { r.fired.na = 1; logIt('event', 'Notarzt trifft ein', 'Kurze Übergabe, ihr arbeitet im Team weiter.'); }
   }
@@ -246,7 +246,9 @@ window.ET = window.ET || {};
   const actLabel = (a) => doseAsk() && doseMap(a.id) ? doseMap(a.id).lk : a.l;
   // anderer Applikationsweg (alias) zählt wie die Grundmaßnahme des Falls
   const aliasOf = (a) => [].concat(typeof a.alias === 'function' ? a.alias(CASE, DOSIS.casePatient(CASE)) : (a.alias || [])).filter(x => x && ACT[x]);
-  const onceDone = (a) => a.once && (isDone(a.id) || aliasOf(a).some(x => ACT[x].once && isDone(x)));
+  // Ereignis mit neuen Befunden (events[].res): einmalige Untersuchungen dürfen danach erneut erhoben werden
+  const reopened = (id) => RUN.resOv && RUN.resOv[id] != null && ((RUN.lt || {})[id] == null || RUN.lt[id] < RUN.resOvT);
+  const onceDone = (a) => a.once && !reopened(a.id) && (isDone(a.id) || aliasOf(a).some(x => ACT[x].once && isDone(x)));
   const canRun = (a) => !onceDone(a) && !(a.iv && !isDone('iv') && !isDone('io'));
 
   // dz = { d: Medikament, s: Anwendung, val: eingegebene Dosis } – fehlt dz, wird ohne Dosis gegeben
@@ -259,7 +261,7 @@ window.ET = window.ET || {};
     if (onceDone(a)) { logIt('info', actLabel(a), isDone(id) ? 'Ist bereits erledigt.' : `Ist bereits erledigt (${ACT[al.find(isDone)].l}).`); return updatePlay(); }
     if (a.iv && !isDone('iv') && !isDone('io')) { ivNext = id; logIt('warn', actLabel(a), 'Nicht möglich: Es liegt noch kein Zugang.', { iv: 1 }); return updatePlay(); }
     for (let i = 0; i < (a.min || 0); i++) tick();
-    let res = c.res && c.res[id];
+    let res = r.resOv && r.resOv[id] != null ? r.resOv[id] : c.res && c.res[id];   // events[].res: Befunde ab dem Ereignis
     // anderer Weg: Wirkung / Fehler / Hinweise aus dem Fall übernehmen, Text des eigenen Wegs
     const viaAlias = res == null && al.find(x => c.res && c.res[x] != null);
     if (viaAlias) { const ar = c.res[viaAlias]; res = { ...(typeof ar === 'string' ? {} : ar), t: typeof a.def === 'string' ? a.def : a.def.t }; }

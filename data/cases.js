@@ -19,6 +19,7 @@
  *           fx  = Wirkung auf die Vitalwerte, err = Fehler (−2 Punkte), warn = Hinweis
  *  events   Lagemeldungen: { t:5, text } (nach Minute) oder { after:'glukose', d:2, text }
  *           optional fx:{ hf:+60 } (Wertänderung) und rh:'vt' (Rhythmuswechsel, z.B. VT-Twist; rhythmAfter gilt danach erst für Maßnahmen ab diesem Zeitpunkt)
+ *           und res:{ neuro:'…', befast:'…' } (neue Befunde ab dem Ereignis; einmalige Untersuchungen lassen sich danach erneut erheben)
  *  score    Bewertung: { l:'Bezeichnung', any:['ass'], pts:2, by:10, why:'Erklärung' }
  *           by = bis Minute X für volle Punkte (danach die Hälfte)
  *  dx       Verdachtsdiagnosen: { opts:[…], ok:Index der richtigen, pts:3 }

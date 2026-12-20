@@ -279,6 +279,7 @@ window.ET_ACTIONS = [
  *           fx  = Wirkung auf die Vitalwerte, err = Fehler (−2 Punkte), warn = Hinweis
  *  events   Lagemeldungen: { t:5, text } (nach Minute) oder { after:'glukose', d:2, text }
  *           optional fx:{ hf:+60 } (Wertänderung) und rh:'vt' (Rhythmuswechsel, z.B. VT-Twist; rhythmAfter gilt danach erst für Maßnahmen ab diesem Zeitpunkt)
+ *           und res:{ neuro:'…', befast:'…' } (neue Befunde ab dem Ereignis; einmalige Untersuchungen lassen sich danach erneut erheben)
  *  score    Bewertung: { l:'Bezeichnung', any:['ass'], pts:2, by:10, why:'Erklärung' }
  *           by = bis Minute X für volle Punkte (danach die Hälfte)
  *  dx       Verdachtsdiagnosen: { opts:[…], ok:Index der richtigen, pts:3 }
@@ -3966,6 +3967,92 @@ window.ET_CASES = [
         vorgehen: ['Gehverbot, Trage, Pads kleben, Monitoring', '12-Kanal-EKG, RR beidseits, O₂ titriert (94–96 %)', 'Zugang, ASS 250 mg + Heparin 5.000 I.E. (BPR ACS)', 'Instabile VT: SYNC-Kardioversion 150 J, danach 12-Kanal-EKG', 'Notarzt, Voranmeldung Herzkatheter-Zentrum'],
         cave: ['Kein Nitro bei RRsys < 100, kein Metoprolol.', 'Keine Schocklage bei Stauung.', 'Puls tastbar: Kardioversion, keine Herzdruckmassage.']
       }
+    },
+    // ===================================================================== Endokarditis mit Sepsis und Hirnembolie (Schritt 39.4)
+    {
+      id: 'endokarditis', title: 'Seit Wochen nicht mehr fit', cat: 'Kardiologie', level: 3, kg: 84,
+      alarm: 'RTW 1/83-1: Wohnung, männlich, 66 Jahre, Atemnot und Fieber.',
+      scene: 'Ein älterer Mann sitzt schwer atmend am Küchentisch, blass und verschwitzt. Seine Frau: „Seit drei Wochen ist er nicht mehr fit, nachts nass geschwitzt. Seit zwei Stunden bekommt er keine Luft mehr.“',
+      start: { hf: 118, rrs: 94, rrd: 58, spo2: 86, af: 26, bz: 112, temp: 38.9, gcs: 14, nrs: 0, etco2: 30 },
+      rhythm: 'tachy', ekg12: 'normal',
+      evm: [4, 4, 6],   // GCS 14 = E4 V4 M6 (desorientiert)
+      drift: [
+        { k: 'spo2', d: -0.4, lim: -5, until: ['o2', 'o2nasal', 'cpap'] },
+        { k: 'rrs', d: -0.8, lim: -10, until: ['vel'] }
+      ],
+      res: {
+        lage: 'Wohnung im Erdgeschoss, Einsatzstelle sicher. Die Ehefrau öffnet.',
+        ersteindruck: 'Kritisch: Atemnot in Ruhe, blass-marmoriert, kaltschweißig, leicht verwirrt.',
+        atemweg: 'Atemweg frei, er spricht in kurzen Sätzen.',
+        haut: 'Blass, an den Knien marmoriert, kaltschweißig. Rekapillarisierung 3,5 s. Halsvenen nicht gestaut.',
+        puls: 'Radialispuls schnell, regelmäßig, schwach gefüllt.',
+        rr_beide: 'RR rechts 94/58, links 92/58 mmHg – kein relevanter Seitenunterschied.',
+        monitor: 'Monitor-EKG: Sinustachykardie {hf}/min.',
+        ekg12: 'Das 12-Kanal-EKG ist geschrieben. Befunde es selbst (siehe Bild). Dazu: leichte ST-Senkungen V4–V6, keine ST-Hebungen.',
+        sampler: 'S: Atemnot seit 2 Stunden, seit 3 Wochen schlapp, Nachtschweiß, 4 kg abgenommen. A: keine bekannt. M: Ramipril, Torasemid. P: bekannte Undichtigkeit der Mitralklappe; vor 4 Wochen Zahn gezogen, ohne Antibiotikum. L: kaum gegessen, viel Tee. E: Atemnot im Sitzen, schlimmer im Liegen. R: Klappenfehler, früher Raucher.',
+        opqrst: 'Keine Schmerzen – „nur die Luft fehlt und mir ist abwechselnd heiß und kalt“.',
+        nrs: 'Keine Schmerzen (NRS {nrs}).',
+        bz: 'Blutzucker {bz} mg/dl.',
+        temp: 'Temperatur {temp} °C.',
+        pupillen: 'Pupillen isokor, Lichtreaktion prompt.',
+        neuro: 'Motorik und Sensibilität an allen Extremitäten seitengleich, Sprache flüssig, Mundwinkel symmetrisch.',
+        befast: 'BE-FAST unauffällig: kein Schwindel, Sehen normal, Gesicht symmetrisch, Arme halten, Sprache flüssig.',
+        bodycheck: 'An Handflächen und Fußsohlen schmerzlose rötliche Flecken, an zwei Fingerbeeren kleine schmerzhafte Knötchen; unter mehreren Fingernägeln feine strichförmige Blutungen. Keine Verletzungen, keine Beinschwellung.',
+        o2: { t: 'Sauerstoff über Maske, titriert. Die Sättigung steigt.', fx: { spo2: 8 } },
+        o2nasal: { t: 'Sauerstoff über Nasenbrille. Die Sättigung steigt nur wenig.', fx: { spo2: 3 } },
+        cpap: { t: 'CPAP-Maske angelegt. Die Sättigung steigt, der Blutdruck fällt etwas.', fx: { spo2: 7, rrs: -6 }, warn: 'SAA CPAP / NIV: KI hämodynamische Instabilität / Schock (RRsys < 90). Bei RR 94/58 und drohendem septischen Schock zuerst O₂ über Maske, CPAP nur nach Abwägung mit engmaschiger RR-Kontrolle.' },
+        ohl_leicht: 'Oberkörper etwa 30° erhöht.',
+        herzbett: { t: 'Oberkörper hoch, Beine tief. Der Blutdruck fällt.', fx: { rrs: -8 }, err: 'Sepsis mit RR 94/58: keine Herzbettlagerung – Beine tief senkt die Vorlast weiter.' },
+        schocklage: { t: 'Beine hoch. Die Atemnot nimmt deutlich zu.', fx: { spo2: -4, af: 4 }, err: 'Lungenstauung mit Rasselgeräuschen: keine Schocklage.' },
+        iv: 'Zugang am Unterarm, streng aseptisch gelegt (Sprühdesinfektion, Einwirkzeit abgewartet).',
+        vel: { t: 'VEL als 250-ml-Bolus, danach Auskultation: Rasselgeräusche unverändert, der Blutdruck steigt etwas.', fx: { rrs: 10, rrd: 5, hf: -6 } },
+        druckinf: { t: 'VEL läuft im Schuss. Die Rasselgeräusche nehmen zu.', fx: { spo2: -4, rrs: 6 }, err: 'Lungenstauung: Volumen nur in kleinen Boli (z. B. 250 ml) mit Auskultation, Ziel-MAP ≥ 65 mmHg.' },
+        nitro: { t: 'Nitrospray gegeben. Der Blutdruck fällt deutlich.', fx: { rrs: -15, hf: 6 }, err: 'SAA Glyceroltrinitrat: KI bei RRsys < 100 mmHg und Schock; Vorsicht bei Klappenfehlern.' },
+        furosemid: { t: 'Furosemid 20 mg i.v. Der Blutdruck fällt.', fx: { rrs: -6 }, err: 'Sepsis mit RR 94/58: relative Hypovolämie (SAA Furosemid: KI Hypovolämie, Hypotonie nur nach Abwägung) – zurückhalten.' },
+        paracetamol: { t: 'Paracetamol vorbereitet.', err: 'SAA Paracetamol: beim Erwachsenen nur bei Schmerzen NRS ≥ 3 – Fiebersenkung ist keine Indikation, er hat keine Schmerzen.' },
+        ass: { t: 'ASS aufgezogen.', err: 'SAA ASS: nur bei ACS – kein Fiebersenker. Nach der Hirnembolie nach BPR Schlaganfall ohnehin kein ASS.' },
+        heparin: { t: 'Heparin aufgezogen.', err: 'Kein ACS – und bei septischer Hirnembolie droht eine Einblutung: kein Heparin.' },
+        urapidil: { t: 'Urapidil aufgezogen.', err: 'BPR Schlaganfall: RR-Senkung erst ab 220/120 mmHg – RR 145/85 bleibt unangetastet.' },
+        na: 'Leitstelle: NEF alarmiert, Eintreffen in ca. 8 Minuten.',
+        voranmeldung: 'Maximalversorger mit Stroke Unit / Thrombektomie, Kardiologie und Intensivstation vorangemeldet: V.a. Endokarditis mit Sepsis und Hirnembolie, Symptombeginn genannt – Lyse kontraindiziert.'
+      },
+      events: [
+        { t: 8, fx: { rrs: 51, rrd: 27, gcs: -1 }, res: {
+            neuro: 'Rechter Arm sinkt ab und ist kraftlos, rechter Mundwinkel hängt. Er findet keine Worte mehr (Aphasie).',
+            befast: 'BE-FAST positiv: Gesicht rechts hängt, rechter Arm sinkt ab, Sprache gestört (Aphasie). Beginn eben, Uhrzeit notiert.' },
+          text: 'Seine Frau ruft: „Er spricht so komisch!“ Der rechte Mundwinkel hängt, der rechte Arm fällt herunter.' },
+        { t: 14, text: 'Die Ehefrau fragt, ob er „so eine Spritze gegen den Schlaganfall“ bekommt, wie ihr Nachbar damals.' }
+      ],
+      score: [
+        { l: 'Thorax auskultiert', any: ['th_a', 'auskult'], pts: 1, by: 8, why: 'Feuchte Rasselgeräusche basal und ein neues lautes Systolikum – Leitbefund der Endokarditis.' },
+        { l: 'Haut / Bodycheck', any: ['bodycheck'], pts: 1, by: 12, why: 'Janeway-Läsionen, Osler-Knötchen, Splitterblutungen gezielt suchen.' },
+        { l: 'Sepsis erkannt (Temperatur + qSOFA)', all: ['temp', 'qsofa'], alt: [['temp', 'news2']], pts: 2, by: 10, why: 'Fieber 38,9 °C, qSOFA 3 → BPR Sepsis.' },
+        { l: 'Sauerstoff', any: ['o2', 'o2nasal', 'cpap'], pts: 2, by: 6, why: 'SpO₂ 86 %: Ziel 92–96 % (BPR Sepsis / SAA Sauerstoff).' },
+        { l: 'Zugang + VEL-Bolus', all: ['iv', 'vel'], pts: 2, by: 12, why: 'Aseptischer Zugang, VEL in kleinen Boli mit Auskultation (Ziel-MAP ≥ 65).' },
+        { l: 'Kein Nitro, kein Furosemid', none: ['nitro', 'furosemid'], pts: 2, why: 'RRsys 94 mmHg bei Sepsis: Vorlastsenkung und Diurese verschlechtern den Kreislauf.' },
+        { l: 'Kein Paracetamol als Fiebersenker', none: ['paracetamol'], pts: 1, why: 'SAA Paracetamol: Erwachsene nur bei Schmerzen NRS ≥ 3.' },
+        { l: 'BE-FAST / Neurologie geprüft', any: ['befast', 'neuro'], pts: 2, by: 14, why: 'Plötzliche Hemiparese und Aphasie: septische Hirnembolie – Uhrzeit, BE-FAST, Stroke Unit.' },
+        { l: 'Kein ASS, kein Heparin, kein Urapidil', none: ['ass', 'heparin', 'urapidil'], pts: 2, why: 'BPR Schlaganfall: keine Antikoagulation, RR-Senkung erst ab 220/120 mmHg; Endokarditis = Lyse-KI.' },
+        { l: 'Notarzt nachgefordert', any: ['na'], pts: 2, by: 6, why: 'Drohender septischer Schock, Hypoxie, später fokales Defizit.' },
+        { l: 'Voranmeldung', any: ['voranmeldung'], pts: 1, why: 'Stroke Unit mit Thrombektomie, Kardiologie, Intensivstation – Hinweis Lyse-KI.' }
+      ],
+      dx: { opts: ['Infektiöse Endokarditis mit Sepsis, Linksherzinsuffizienz und septischer Hirnembolie', 'Pneumonie mit Sepsis und zusätzlichem Schlaganfall', 'Akutes Koronarsyndrom mit kardiogenem Schock', 'Hypertensive Entgleisung mit Lungenödem', 'Urosepsis'], ok: 0, pts: 3 },
+      target: 'stroke', targetPts: 2,
+      teach: [
+        'Klappenfehler + Zahneingriff in den letzten 6 Wochen + wochenlanger Leistungsknick, Fieber, Nachtschweiß + neues Herzgeräusch: an eine infektiöse Endokarditis denken. Fehlendes Fieber schließt sie nicht aus.',
+        'Hautzeichen unter E gezielt suchen: Janeway-Läsionen (schmerzlos, Hand-/Fußsohlen), Osler-Knötchen (schmerzhaft, Fingerbeeren), Splitterblutungen unter den Nägeln.',
+        'Kein eigener BPR: leitsymptomorientiert nach BPR Sepsis (qSOFA, O₂-Ziel 92–96 %, VEL – bei Lungenstauung in 250-ml-Boli mit Auskultation, Ziel-MAP ≥ 65 mmHg), aseptischer Zugang.',
+        'RRsys < 100 mmHg: kein Nitro; Furosemid bei Sepsis zurückhalten; Paracetamol beim Erwachsenen nur bei Schmerzen NRS ≥ 3, ASS nur beim ACS – beide keine Fiebersenker nach SAA.',
+        'CPAP: SAA nennt hämodynamische Instabilität / Schock / RRsys < 90 als KI – bei drohendem septischem Schock zuerst O₂ über Maske.',
+        'Septische Hirnembolie: BPR Schlaganfall (BE-FAST, Uhrzeit, O₂-Ziel 94–98 %, kein ASS / Heparin, RR-Senkung erst ab 220/120 mmHg). Endokarditis ist eine absolute Lyse-Kontraindikation – bei der Übergabe ausdrücklich nennen; Thrombektomie bleibt möglich.',
+        'Ziel: Maximalversorger mit Stroke Unit / Thrombektomie, Kardiologie (TEE) und Intensivstation, Load-and-Go mit Notarzt.'
+      ],
+      bpr: {
+        t: 'Endokarditis mit Sepsis und septischer Hirnembolie', src: TB('A2_Kardio_Endokarditis'), s: '155–158',
+        zeichen: ['Mitralklappenfehler, Zahnextraktion vor 4 Wochen ohne Antibiotikum', '3 Wochen Leistungsknick, Nachtschweiß, Fieber 38,9 °C', 'neues Systolikum, feuchte RG basal, qSOFA 3', 'Janeway-Läsionen, Osler-Knötchen, Splitterblutungen', 'nach 8 min: Hemiparese rechts, Aphasie, RR 145/85'],
+        vorgehen: ['O₂ über Maske (Ziel 92–96 %, nach Embolie 94–98 %)', 'Oberkörper ca. 30°, aseptischer Zugang, VEL 250-ml-Boli mit Auskultation', 'qSOFA / Temperatur, Bodycheck mit Hautzeichen', 'Embolie: BE-FAST, Uhrzeit, BZ, Zugang am nicht gelähmten Arm', 'Notarzt, Voranmeldung Stroke Unit / Thrombektomie – Lyse-KI nennen'],
+        cave: ['Kein Nitro, kein Furosemid bei RRsys 94.', 'Kein Paracetamol / ASS als Fiebersenker.', 'Kein ASS, Heparin, Urapidil nach der Embolie.']
+      }
     }
   ];
   NEW.forEach(c => window.ET_CASES.push(c));
@@ -4498,6 +4585,7 @@ window.ET_CASE_EXTRA = {
   // ---------------- Herz & Kreislauf
   stemi: { krit: 'kritisch', lag: { ok: ['ohl', 'ohl_leicht', 'herzbett'], bad: { schocklage: 'ACS ohne Schock: Beine hoch erhöht die Vorlast – Oberkörper leicht hoch.' } }, meds: ['Ramipril', 'Atorvastatin'] },
   rechtsherz: { krit: 'kritisch', lag: { ok: ['flach', 'ohl_leicht', 'schocklage'], bad: { herzbett: 'Rechtsherzinfarkt ist vorlastabhängig: Beine tief senkt die Vorlast.' } }, meds: ['Ramipril', 'Metformin'] },
+  endokarditis: { krit: 'kritisch', lag: { ok: ['ohl_leicht', 'ohl'], bad: { herzbett: 'Sepsis mit RR 94/58: Beine tief senkt die Vorlast weiter.', schocklage: 'Lungenstauung: Beine hoch verstärkt die Atemnot.' } }, meds: ['Ramipril', 'Torasemid'] },
   myokarditis: { krit: 'kritisch', lag: { ok: ['ohl_leicht', 'flach'], bad: { schocklage: 'Beginnende Linksherzinsuffizienz: Beine hoch verstärkt die Stauung.' } }, meds: [] },
   tamponade: { krit: 'kritisch', lag: { ok: ['flach', 'ohl_leicht'], bad: { herzbett: 'Tamponade: Beine tief senkt die Vorlast – der rechte Ventrikel braucht jede Füllung.', schocklage: 'Tamponade mit Luftnot: Beine hoch entlastet den Herzbeutel nicht und verstärkt die Atemnot.' } }, meds: ['Ibuprofen'] },
   kardiogen: { krit: 'kritisch', lag: { ok: ['ohl_leicht', 'ohl'], bad: { herzbett: 'Kardiogener Schock: keine Vorlastsenkung (Beine tief).', schocklage: 'Lungenstauung: Beine hoch verstärkt die Atemnot.' } }, meds: ['ASS', 'Simvastatin'] },
@@ -4603,6 +4691,7 @@ window.ET_CASE_FLWHY = {
   strom: 'Wach, A, B, C stabil, nur Schmerz in der Hand und Herzklopfen → nicht kritisch. Trotzdem EKG: Rhythmusstörungen können später auftreten.',
   verbrennung: 'E-Problem: großflächige Verbrennung und Unterkühlung durch zu langes Kühlen.',
   rechtsherz: 'C-Problem: blass, kaltschweißig, HF 58, starke Schmerzen.',
+  endokarditis: 'B-, C- und D-Problem: Ruhedyspnoe mit SpO₂ 86 %, RR 94/58, marmoriert, leicht verwirrt.',
   myokarditis: 'B- und C-Problem: SpO₂ 89 %, RR 92/58, kaltschweißig, Brustschmerz NRS 7.',
   tamponade: 'B- und C-Problem: Atemnot mit SpO₂ 89 %, RR 88/64, kaltschweißig, gestaute Halsvenen.',
   kardiogen: 'B- und C-Problem: Atemnot mit SpO₂ 86 % und RR 82/54.',
@@ -4645,7 +4734,7 @@ window.ET_CASE_FLWHY = {
  * Nur Abweichungen vom Normalbefund (data/actions.js, th_i … ab_f) stehen hier. Fehlt th.a, gilt der alte Auskultationstext des Falls (res.auskult);
  * fehlt f bei GCS < 9, zeigt die App „nicht prüfbar“ (js/faelle.js). Ein Eintrag (auch {}) heißt: Fall geprüft.
  * Befunde passen zur Diagnose und zum Falltext (SAA/BPR 2025, TF2-Kompendium IPPAF/IAPPF, Krankheitsbild-Seiten der App).
- * Stand 20.12.2026: alle 62 Fälle geprüft (39.4: tamponade, myokarditis) (Schritt 38.1: 1–30, 38.2: 31–60). Neue Fälle: Eintrag hier ergänzen (Selbsttest prüft das). */
+ * Stand 20.12.2026: alle 63 Fälle geprüft (39.4: tamponade, myokarditis, endokarditis) (Schritt 38.1: 1–30, 38.2: 31–60). Neue Fälle: Eintrag hier ergänzen (Selbsttest prüft das). */
 window.ET_CASE_IPPAF = {
   stemi: {
     th: { pa: 'Thorax stabil, kein Druckschmerz – der Brustschmerz lässt sich durch Druck nicht auslösen.', f: 'Schmerz unverändert bei Kompression, tiefer Einatmung und Husten: nicht atem- oder bewegungsabhängig (spricht gegen eine muskuloskelettale Ursache).' }
@@ -4850,6 +4939,10 @@ window.ET_CASE_IPPAF = {
   unterschenkel: {
     th: { f: 'Kein Kompressionsschmerz angegeben – aber die schmerzhafte Unterschenkelfraktur lenkt ab: Schmerzangaben am Rumpf sind nicht verlässlich.' },
     ab: { f: 'Kein Erschütterungsschmerz angegeben – ablenkende Verletzung: Angaben nicht verlässlich.' }
+  },
+  endokarditis: {
+    th: { i: 'Tachypnoe, Einsatz der Atemhilfsmuskulatur, Thorax symmetrisch.', pe: 'Klopfschall beidseits sonor, basal leicht gedämpft.', a: 'Feuchte, feinblasige Rasselgeräusche beidseits basal. Über der Herzspitze ein lautes, neues Systolikum mit Fortleitung zur Achsel.', f: 'Kein Druckschmerz am Thorax.' },
+    ab: { i: 'Abdomen nicht gebläht, keine Prellmarken.' }
   },
   myokarditis: {
     th: { i: 'Tachypnoe, Thorax symmetrisch, keine Prellmarken, Halsvenen nicht gestaut.', pe: 'Klopfschall beidseits sonor.', a: 'Feinblasige Rasselgeräusche beidseits basal. Herztöne schnell, unregelmäßig durch Extraschläge, leises Reibegeräusch über dem Brustbein.', f: 'Kein Druckschmerz am Thorax; der Schmerz wird bei tiefer Einatmung stärker.' },
@@ -12613,7 +12706,7 @@ window.ET_LERN.karten.push(
  * sw.js speichert alle für offline. Neue Quizdatei: id hier eintragen UND './data/fallquiz/<id>.js' in FILES (sw.js).
  * Aufbau und Quellenregel (SAA/BPR 2025 vor allem anderen): .claude/skills/fallquiz/SKILL.md */
 window.ET_FALLQUIZ = {
-  ids: ['myokarditis', 'tamponade', 'stemi', 'stroke2', 'asthma', 'rechtsherz', 'kardiogen', 'lae2', 'aorta', 'arterie', 'hypertensiv', 'brady', 'tachy', 'lungenoedem', 'lae', 'fremdkoerper', 'aproblem', 'tracheo', 'copd', 'hypervent', 'sab', 'krampf', 'stroke', 'hypo', 'hyperglyk', 'dka2', 'dehydratation', 'sepsis', 'sepsis2', 'co', 'alkylphosphat', 'opioid', 'anaphylaxie', 'kolik', 'eklampsie', 'venacava', 'atonie', 'praevia', 'eug', 'nabelschnur', 'geburt', 'geburt2', 'epiglottitis', 'fieberkrampf', 'krupp', 'verbrennung_kind', 'spannungspneu', 'sht', 'becken', 'wirbelsaeule', 'trauma', 'hypothermie', 'strom', 'verbrennung', 'pflegeheim', 'icb', 'lenker', 'kindopioid', 'beifahrerin', 'reiter', 'leiter', 'unterschenkel'],
+  ids: ['endokarditis', 'myokarditis', 'tamponade', 'stemi', 'stroke2', 'asthma', 'rechtsherz', 'kardiogen', 'lae2', 'aorta', 'arterie', 'hypertensiv', 'brady', 'tachy', 'lungenoedem', 'lae', 'fremdkoerper', 'aproblem', 'tracheo', 'copd', 'hypervent', 'sab', 'krampf', 'stroke', 'hypo', 'hyperglyk', 'dka2', 'dehydratation', 'sepsis', 'sepsis2', 'co', 'alkylphosphat', 'opioid', 'anaphylaxie', 'kolik', 'eklampsie', 'venacava', 'atonie', 'praevia', 'eug', 'nabelschnur', 'geburt', 'geburt2', 'epiglottitis', 'fieberkrampf', 'krupp', 'verbrennung_kind', 'spannungspneu', 'sht', 'becken', 'wirbelsaeule', 'trauma', 'hypothermie', 'strom', 'verbrennung', 'pflegeheim', 'icb', 'lenker', 'kindopioid', 'beifahrerin', 'reiter', 'leiter', 'unterschenkel'],
   data: {},
   add(id, quiz) { this.data[id] = quiz; }
 };
@@ -16277,7 +16370,7 @@ window.ET_KB.push({
   id: 'endokarditis', gebiet: 'kardio', name: 'Endokarditis', kurz: 'Entzündliche Herzerkrankung: Sepsis, Klappendestruktion, septische Embolien – Lyse-KI',
   src: ['Kompendium Themenbloecke: A2_Kardio_Endokarditis (Hauptteil + Fragen & Antworten)', 'SAA/BPR 2025: BPR Sepsis S. 157–158, BPR Kardiales Lungenödem S. 143–144, BPR Schlaganfall S. 155–156, SAA ASS S. 43, Furosemid S. 52, Glyceroltrinitrat S. 55, Morphin S. 62, Paracetamol S. 65, Sauerstoff S. 68, VEL S. 71'],
   pdf: ['A2_Kardio_Endokarditis.pdf'],
-  faelle: [],
+  faelle: ['endokarditis'],
   zahlen: [['Haupterreger perakut', 'Staphylokokken (~70 %)'], ['Subakut (Endocarditis lenta)', 'α-hämolysierende Streptokokken'], ['2 Hauptkomplikationen', 'Sepsis & Embolie (Apoplex, LAE, Nieren-/Milzinfarkt)'], ['Pflicht-Anamnese', '≥ 6 Wochen: Infekte, Zahn-OP, Katheter'], ['Prognose', '70 % Überleben bei rechtzeitiger Antibiose / OP']],
   saa: [
     'Morphin: Das Kompendium nennt „starke Schmerzen / Dyspnoestress (NRS ≥ 6)“. SAA Morphin: Indikation nur **starke Schmerzen NRS ≥ 6** – Atemnot allein ist keine NotSan-Indikation.',
@@ -25174,6 +25267,27 @@ window.ET_KV.push(
         falsch: [['Perimyokarditis', 'Junges Alter allein reicht nicht: regionale Hebungen mit Spiegelbild, kein Infekt, kein atemabhängiger Schmerz.'], ['Akute Perikarditis', 'Dann diffuse Hebungen ohne Senkungen und lageabhängiger Schmerz.'], ['Aortendissektion', 'Kein reißender, wandernder Schmerz; RR-Differenz wäre zu prüfen.']],
         warum: ['Regionale ST-Hebungen (V1–V4) mit reziproken Senkungen = Infarktmuster', 'Risikofaktoren (Rauchen, Familie) auch beim jungen Patienten ernst nehmen'] }
     ]
+  },
+  {
+    id: 'endokarditis', name: 'Infektiöse Endokarditis', bereich: 1, kurz: 'Fieber + neues Herzgeräusch + Embolien, oft Wochen nach einem Eingriff',
+    leit: ['Wochenlanger Leistungsknick, Fieber, Nachtschweiß, Gewichtsverlust – Fieber kann fehlen', 'Neues oder verändertes Herzgeräusch, Herzinsuffizienz bis Lungenödem', 'Hautzeichen: Janeway-Läsionen, Osler-Knötchen, Splitterblutungen', 'Embolien: Schlaganfall, LAE (rechtsseitig, i.v.-Drogen), Niere, Milz, Extremität; Risiko: Klappenfehler, Klappenprothese, Zahn-/Eingriff < 6 Wochen'],
+    dd: ['Sepsis anderer Ursache (Pneumonie, Urosepsis)', 'Akutes Koronarsyndrom', 'Peri-/Myokarditis', 'Primärer Schlaganfall'],
+    red: ['Absolute Lyse-Kontraindikation – bei der Übergabe nennen', 'RRsys < 100 mmHg: kein Nitro; Furosemid bei Sepsis zurückhalten', 'Septische Hirnembolie: kein ASS, kein Heparin'],
+    faelle: ['endokarditis'], src: 'Krankheitsbild „Endokarditis“ (Kompendium) · BPR Sepsis, BPR Schlaganfall 2025',
+    v: [
+      { n: 'v1', typ: 'typisch',
+        txt: '66 J., männlich, bekannte Undichtigkeit der Mitralklappe, vor 4 Wochen Zahn gezogen. Seit 3 Wochen schlapp, Nachtschweiß, heute Ruhedyspnoe. 38,9 °C, AF 26/min, SpO₂ 86 %, RR 94/58 mmHg, HF 118/min, feuchte RG basal, neues lautes Systolikum. Schmerzlose rote Flecken an den Fußsohlen, schmerzhafte Knötchen an den Fingerbeeren.',
+        falsch: [['Pneumonie mit Sepsis', 'Kein einseitiger Lungenbefund, dafür neues Herzgeräusch, Hautzeichen und Zahneingriff – das spricht für den Herzklappen-Fokus.'], ['Akutes Koronarsyndrom', 'Kein Brustschmerz, keine ST-Hebungen, dafür wochenlanges Fieber.'], ['Dekompensierte Herzinsuffizienz', 'Erklärt nicht Fieber, Nachtschweiß und die Hautzeichen.']],
+        warum: ['Klappenfehler + Zahneingriff < 6 Wochen + Fieber + neues Systolikum', 'Janeway-Läsionen (schmerzlos) und Osler-Knötchen (schmerzhaft) = embolisch-immunologische Hautzeichen', 'qSOFA 3 → BPR Sepsis'] },
+      { n: 'v2', typ: 'atypisch',
+        txt: '81 J., weiblich, Pflegeheim, künstliche Aortenklappe seit 5 Jahren. Seit einer Woche zunehmend verwirrt, heute zweimal gestürzt. 37,4 °C, HF 104/min, RR 108/66 mmHg, SpO₂ 93 %. Auskultation: lautes Herzgeräusch, laut Pflegekraft „neu“. Feine strichförmige Blutungen unter mehreren Fingernägeln.',
+        falsch: [['Delir bei Exsikkose', 'Erklärt nicht das neue Herzgeräusch und die Splitterblutungen.'], ['Harnwegsinfekt', 'Kein Hinweis auf einen Harnwegsfokus; Klappenprothese + neues Geräusch weisen aufs Herz.'], ['Sturz mit Schädel-Hirn-Trauma', 'Die Stürze sind Folge, nicht Ursache: Verwirrtheit bestand schon vorher.']],
+        warum: ['Ältere Patienten: oft kaum Fieber, Leitsymptom Delir / Sturz', 'Klappenprothese = höchstes Endokarditis-Risiko', 'Splitterblutungen + neues Geräusch'] },
+      { n: 'v3', typ: 'DD', richtig: 'Pneumonie mit Sepsis',
+        txt: '70 J., männlich, seit 3 Tagen Husten mit gelbem Auswurf, Schüttelfrost. 39,2 °C, AF 28/min, SpO₂ 88 %, RR 96/60 mmHg, HF 112/min. Rechts basal feinblasige Rasselgeräusche und Bronchialatmen, links frei. Herztöne rein, kein Geräusch. Haut ohne Auffälligkeiten.',
+        falsch: [['Infektiöse Endokarditis', 'Kein Herzgeräusch, keine Hautzeichen, kurzer Verlauf mit einseitigem Lungenbefund.'], ['Kardiales Lungenödem', 'Dann beidseitige Rasselgeräusche, eher kein hohes Fieber.'], ['Lungenarterienembolie', 'Fieber, Auswurf und einseitiger Auskultationsbefund passen nicht.']],
+        warum: ['Einseitiger Lungenbefund + Husten mit Auswurf = Fokus Lunge', 'Endokarditis: Herzgeräusch und Embolien, oft ohne Lokalbefund'] }
+    ]
   }
 );
 
@@ -29421,7 +29535,7 @@ window.ET = window.ET || {};
       if (r.fired[i]) return;
       if (e.unless && e.unless.some(isDone)) return;
       const ok = e.after ? (isDone(e.after) && r.t >= r.done[e.after] + (e.d || 0)) : r.t >= e.t;
-      if (ok) { r.fired[i] = 1; logIt('event', 'Lage', e.text); if (e.fx) for (const k in e.fx) r.fx[k] = (r.fx[k] || 0) + e.fx[k]; if (e.rh) { r.rhEv = e.rh; r.rhEvT = r.t; } if (e.err) { r.errs.push({ t: 'Lage', w: e.err, sev: 'err' }); logIt('err', 'Fehler', e.err); } }
+      if (ok) { r.fired[i] = 1; logIt('event', 'Lage', e.text); if (e.fx) for (const k in e.fx) r.fx[k] = (r.fx[k] || 0) + e.fx[k]; if (e.rh) { r.rhEv = e.rh; r.rhEvT = r.t; } if (e.res) { r.resOv = { ...(r.resOv || {}), ...e.res }; r.resOvT = r.t; } if (e.err) { r.errs.push({ t: 'Lage', w: e.err, sev: 'err' }); logIt('err', 'Fehler', e.err); } }
     });
     if (isDone('na') && !r.fired.na && r.t >= r.done.na + 8) { r.fired.na = 1; logIt('event', 'Notarzt trifft ein', 'Kurze Übergabe, ihr arbeitet im Team weiter.'); }
   }
@@ -29456,7 +29570,9 @@ window.ET = window.ET || {};
   const actLabel = (a) => doseAsk() && doseMap(a.id) ? doseMap(a.id).lk : a.l;
   // anderer Applikationsweg (alias) zählt wie die Grundmaßnahme des Falls
   const aliasOf = (a) => [].concat(typeof a.alias === 'function' ? a.alias(CASE, DOSIS.casePatient(CASE)) : (a.alias || [])).filter(x => x && ACT[x]);
-  const onceDone = (a) => a.once && (isDone(a.id) || aliasOf(a).some(x => ACT[x].once && isDone(x)));
+  // Ereignis mit neuen Befunden (events[].res): einmalige Untersuchungen dürfen danach erneut erhoben werden
+  const reopened = (id) => RUN.resOv && RUN.resOv[id] != null && ((RUN.lt || {})[id] == null || RUN.lt[id] < RUN.resOvT);
+  const onceDone = (a) => a.once && !reopened(a.id) && (isDone(a.id) || aliasOf(a).some(x => ACT[x].once && isDone(x)));
   const canRun = (a) => !onceDone(a) && !(a.iv && !isDone('iv') && !isDone('io'));
 
   // dz = { d: Medikament, s: Anwendung, val: eingegebene Dosis } – fehlt dz, wird ohne Dosis gegeben
@@ -29469,7 +29585,7 @@ window.ET = window.ET || {};
     if (onceDone(a)) { logIt('info', actLabel(a), isDone(id) ? 'Ist bereits erledigt.' : `Ist bereits erledigt (${ACT[al.find(isDone)].l}).`); return updatePlay(); }
     if (a.iv && !isDone('iv') && !isDone('io')) { ivNext = id; logIt('warn', actLabel(a), 'Nicht möglich: Es liegt noch kein Zugang.', { iv: 1 }); return updatePlay(); }
     for (let i = 0; i < (a.min || 0); i++) tick();
-    let res = c.res && c.res[id];
+    let res = r.resOv && r.resOv[id] != null ? r.resOv[id] : c.res && c.res[id];   // events[].res: Befunde ab dem Ereignis
     // anderer Weg: Wirkung / Fehler / Hinweise aus dem Fall übernehmen, Text des eigenen Wegs
     const viaAlias = res == null && al.find(x => c.res && c.res[x] != null);
     if (viaAlias) { const ar = c.res[viaAlias]; res = { ...(typeof ar === 'string' ? {} : ar), t: typeof a.def === 'string' ? a.def : a.def.t }; }

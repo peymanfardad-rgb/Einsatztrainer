@@ -267,6 +267,92 @@
         vorgehen: ['Gehverbot, Trage, Pads kleben, Monitoring', '12-Kanal-EKG, RR beidseits, O₂ titriert (94–96 %)', 'Zugang, ASS 250 mg + Heparin 5.000 I.E. (BPR ACS)', 'Instabile VT: SYNC-Kardioversion 150 J, danach 12-Kanal-EKG', 'Notarzt, Voranmeldung Herzkatheter-Zentrum'],
         cave: ['Kein Nitro bei RRsys < 100, kein Metoprolol.', 'Keine Schocklage bei Stauung.', 'Puls tastbar: Kardioversion, keine Herzdruckmassage.']
       }
+    },
+    // ===================================================================== Endokarditis mit Sepsis und Hirnembolie (Schritt 39.4)
+    {
+      id: 'endokarditis', title: 'Seit Wochen nicht mehr fit', cat: 'Kardiologie', level: 3, kg: 84,
+      alarm: 'RTW 1/83-1: Wohnung, männlich, 66 Jahre, Atemnot und Fieber.',
+      scene: 'Ein älterer Mann sitzt schwer atmend am Küchentisch, blass und verschwitzt. Seine Frau: „Seit drei Wochen ist er nicht mehr fit, nachts nass geschwitzt. Seit zwei Stunden bekommt er keine Luft mehr.“',
+      start: { hf: 118, rrs: 94, rrd: 58, spo2: 86, af: 26, bz: 112, temp: 38.9, gcs: 14, nrs: 0, etco2: 30 },
+      rhythm: 'tachy', ekg12: 'normal',
+      evm: [4, 4, 6],   // GCS 14 = E4 V4 M6 (desorientiert)
+      drift: [
+        { k: 'spo2', d: -0.4, lim: -5, until: ['o2', 'o2nasal', 'cpap'] },
+        { k: 'rrs', d: -0.8, lim: -10, until: ['vel'] }
+      ],
+      res: {
+        lage: 'Wohnung im Erdgeschoss, Einsatzstelle sicher. Die Ehefrau öffnet.',
+        ersteindruck: 'Kritisch: Atemnot in Ruhe, blass-marmoriert, kaltschweißig, leicht verwirrt.',
+        atemweg: 'Atemweg frei, er spricht in kurzen Sätzen.',
+        haut: 'Blass, an den Knien marmoriert, kaltschweißig. Rekapillarisierung 3,5 s. Halsvenen nicht gestaut.',
+        puls: 'Radialispuls schnell, regelmäßig, schwach gefüllt.',
+        rr_beide: 'RR rechts 94/58, links 92/58 mmHg – kein relevanter Seitenunterschied.',
+        monitor: 'Monitor-EKG: Sinustachykardie {hf}/min.',
+        ekg12: 'Das 12-Kanal-EKG ist geschrieben. Befunde es selbst (siehe Bild). Dazu: leichte ST-Senkungen V4–V6, keine ST-Hebungen.',
+        sampler: 'S: Atemnot seit 2 Stunden, seit 3 Wochen schlapp, Nachtschweiß, 4 kg abgenommen. A: keine bekannt. M: Ramipril, Torasemid. P: bekannte Undichtigkeit der Mitralklappe; vor 4 Wochen Zahn gezogen, ohne Antibiotikum. L: kaum gegessen, viel Tee. E: Atemnot im Sitzen, schlimmer im Liegen. R: Klappenfehler, früher Raucher.',
+        opqrst: 'Keine Schmerzen – „nur die Luft fehlt und mir ist abwechselnd heiß und kalt“.',
+        nrs: 'Keine Schmerzen (NRS {nrs}).',
+        bz: 'Blutzucker {bz} mg/dl.',
+        temp: 'Temperatur {temp} °C.',
+        pupillen: 'Pupillen isokor, Lichtreaktion prompt.',
+        neuro: 'Motorik und Sensibilität an allen Extremitäten seitengleich, Sprache flüssig, Mundwinkel symmetrisch.',
+        befast: 'BE-FAST unauffällig: kein Schwindel, Sehen normal, Gesicht symmetrisch, Arme halten, Sprache flüssig.',
+        bodycheck: 'An Handflächen und Fußsohlen schmerzlose rötliche Flecken, an zwei Fingerbeeren kleine schmerzhafte Knötchen; unter mehreren Fingernägeln feine strichförmige Blutungen. Keine Verletzungen, keine Beinschwellung.',
+        o2: { t: 'Sauerstoff über Maske, titriert. Die Sättigung steigt.', fx: { spo2: 8 } },
+        o2nasal: { t: 'Sauerstoff über Nasenbrille. Die Sättigung steigt nur wenig.', fx: { spo2: 3 } },
+        cpap: { t: 'CPAP-Maske angelegt. Die Sättigung steigt, der Blutdruck fällt etwas.', fx: { spo2: 7, rrs: -6 }, warn: 'SAA CPAP / NIV: KI hämodynamische Instabilität / Schock (RRsys < 90). Bei RR 94/58 und drohendem septischen Schock zuerst O₂ über Maske, CPAP nur nach Abwägung mit engmaschiger RR-Kontrolle.' },
+        ohl_leicht: 'Oberkörper etwa 30° erhöht.',
+        herzbett: { t: 'Oberkörper hoch, Beine tief. Der Blutdruck fällt.', fx: { rrs: -8 }, err: 'Sepsis mit RR 94/58: keine Herzbettlagerung – Beine tief senkt die Vorlast weiter.' },
+        schocklage: { t: 'Beine hoch. Die Atemnot nimmt deutlich zu.', fx: { spo2: -4, af: 4 }, err: 'Lungenstauung mit Rasselgeräuschen: keine Schocklage.' },
+        iv: 'Zugang am Unterarm, streng aseptisch gelegt (Sprühdesinfektion, Einwirkzeit abgewartet).',
+        vel: { t: 'VEL als 250-ml-Bolus, danach Auskultation: Rasselgeräusche unverändert, der Blutdruck steigt etwas.', fx: { rrs: 10, rrd: 5, hf: -6 } },
+        druckinf: { t: 'VEL läuft im Schuss. Die Rasselgeräusche nehmen zu.', fx: { spo2: -4, rrs: 6 }, err: 'Lungenstauung: Volumen nur in kleinen Boli (z. B. 250 ml) mit Auskultation, Ziel-MAP ≥ 65 mmHg.' },
+        nitro: { t: 'Nitrospray gegeben. Der Blutdruck fällt deutlich.', fx: { rrs: -15, hf: 6 }, err: 'SAA Glyceroltrinitrat: KI bei RRsys < 100 mmHg und Schock; Vorsicht bei Klappenfehlern.' },
+        furosemid: { t: 'Furosemid 20 mg i.v. Der Blutdruck fällt.', fx: { rrs: -6 }, err: 'Sepsis mit RR 94/58: relative Hypovolämie (SAA Furosemid: KI Hypovolämie, Hypotonie nur nach Abwägung) – zurückhalten.' },
+        paracetamol: { t: 'Paracetamol vorbereitet.', err: 'SAA Paracetamol: beim Erwachsenen nur bei Schmerzen NRS ≥ 3 – Fiebersenkung ist keine Indikation, er hat keine Schmerzen.' },
+        ass: { t: 'ASS aufgezogen.', err: 'SAA ASS: nur bei ACS – kein Fiebersenker. Nach der Hirnembolie nach BPR Schlaganfall ohnehin kein ASS.' },
+        heparin: { t: 'Heparin aufgezogen.', err: 'Kein ACS – und bei septischer Hirnembolie droht eine Einblutung: kein Heparin.' },
+        urapidil: { t: 'Urapidil aufgezogen.', err: 'BPR Schlaganfall: RR-Senkung erst ab 220/120 mmHg – RR 145/85 bleibt unangetastet.' },
+        na: 'Leitstelle: NEF alarmiert, Eintreffen in ca. 8 Minuten.',
+        voranmeldung: 'Maximalversorger mit Stroke Unit / Thrombektomie, Kardiologie und Intensivstation vorangemeldet: V.a. Endokarditis mit Sepsis und Hirnembolie, Symptombeginn genannt – Lyse kontraindiziert.'
+      },
+      events: [
+        { t: 8, fx: { rrs: 51, rrd: 27, gcs: -1 }, res: {
+            neuro: 'Rechter Arm sinkt ab und ist kraftlos, rechter Mundwinkel hängt. Er findet keine Worte mehr (Aphasie).',
+            befast: 'BE-FAST positiv: Gesicht rechts hängt, rechter Arm sinkt ab, Sprache gestört (Aphasie). Beginn eben, Uhrzeit notiert.' },
+          text: 'Seine Frau ruft: „Er spricht so komisch!“ Der rechte Mundwinkel hängt, der rechte Arm fällt herunter.' },
+        { t: 14, text: 'Die Ehefrau fragt, ob er „so eine Spritze gegen den Schlaganfall“ bekommt, wie ihr Nachbar damals.' }
+      ],
+      score: [
+        { l: 'Thorax auskultiert', any: ['th_a', 'auskult'], pts: 1, by: 8, why: 'Feuchte Rasselgeräusche basal und ein neues lautes Systolikum – Leitbefund der Endokarditis.' },
+        { l: 'Haut / Bodycheck', any: ['bodycheck'], pts: 1, by: 12, why: 'Janeway-Läsionen, Osler-Knötchen, Splitterblutungen gezielt suchen.' },
+        { l: 'Sepsis erkannt (Temperatur + qSOFA)', all: ['temp', 'qsofa'], alt: [['temp', 'news2']], pts: 2, by: 10, why: 'Fieber 38,9 °C, qSOFA 3 → BPR Sepsis.' },
+        { l: 'Sauerstoff', any: ['o2', 'o2nasal', 'cpap'], pts: 2, by: 6, why: 'SpO₂ 86 %: Ziel 92–96 % (BPR Sepsis / SAA Sauerstoff).' },
+        { l: 'Zugang + VEL-Bolus', all: ['iv', 'vel'], pts: 2, by: 12, why: 'Aseptischer Zugang, VEL in kleinen Boli mit Auskultation (Ziel-MAP ≥ 65).' },
+        { l: 'Kein Nitro, kein Furosemid', none: ['nitro', 'furosemid'], pts: 2, why: 'RRsys 94 mmHg bei Sepsis: Vorlastsenkung und Diurese verschlechtern den Kreislauf.' },
+        { l: 'Kein Paracetamol als Fiebersenker', none: ['paracetamol'], pts: 1, why: 'SAA Paracetamol: Erwachsene nur bei Schmerzen NRS ≥ 3.' },
+        { l: 'BE-FAST / Neurologie geprüft', any: ['befast', 'neuro'], pts: 2, by: 14, why: 'Plötzliche Hemiparese und Aphasie: septische Hirnembolie – Uhrzeit, BE-FAST, Stroke Unit.' },
+        { l: 'Kein ASS, kein Heparin, kein Urapidil', none: ['ass', 'heparin', 'urapidil'], pts: 2, why: 'BPR Schlaganfall: keine Antikoagulation, RR-Senkung erst ab 220/120 mmHg; Endokarditis = Lyse-KI.' },
+        { l: 'Notarzt nachgefordert', any: ['na'], pts: 2, by: 6, why: 'Drohender septischer Schock, Hypoxie, später fokales Defizit.' },
+        { l: 'Voranmeldung', any: ['voranmeldung'], pts: 1, why: 'Stroke Unit mit Thrombektomie, Kardiologie, Intensivstation – Hinweis Lyse-KI.' }
+      ],
+      dx: { opts: ['Infektiöse Endokarditis mit Sepsis, Linksherzinsuffizienz und septischer Hirnembolie', 'Pneumonie mit Sepsis und zusätzlichem Schlaganfall', 'Akutes Koronarsyndrom mit kardiogenem Schock', 'Hypertensive Entgleisung mit Lungenödem', 'Urosepsis'], ok: 0, pts: 3 },
+      target: 'stroke', targetPts: 2,
+      teach: [
+        'Klappenfehler + Zahneingriff in den letzten 6 Wochen + wochenlanger Leistungsknick, Fieber, Nachtschweiß + neues Herzgeräusch: an eine infektiöse Endokarditis denken. Fehlendes Fieber schließt sie nicht aus.',
+        'Hautzeichen unter E gezielt suchen: Janeway-Läsionen (schmerzlos, Hand-/Fußsohlen), Osler-Knötchen (schmerzhaft, Fingerbeeren), Splitterblutungen unter den Nägeln.',
+        'Kein eigener BPR: leitsymptomorientiert nach BPR Sepsis (qSOFA, O₂-Ziel 92–96 %, VEL – bei Lungenstauung in 250-ml-Boli mit Auskultation, Ziel-MAP ≥ 65 mmHg), aseptischer Zugang.',
+        'RRsys < 100 mmHg: kein Nitro; Furosemid bei Sepsis zurückhalten; Paracetamol beim Erwachsenen nur bei Schmerzen NRS ≥ 3, ASS nur beim ACS – beide keine Fiebersenker nach SAA.',
+        'CPAP: SAA nennt hämodynamische Instabilität / Schock / RRsys < 90 als KI – bei drohendem septischem Schock zuerst O₂ über Maske.',
+        'Septische Hirnembolie: BPR Schlaganfall (BE-FAST, Uhrzeit, O₂-Ziel 94–98 %, kein ASS / Heparin, RR-Senkung erst ab 220/120 mmHg). Endokarditis ist eine absolute Lyse-Kontraindikation – bei der Übergabe ausdrücklich nennen; Thrombektomie bleibt möglich.',
+        'Ziel: Maximalversorger mit Stroke Unit / Thrombektomie, Kardiologie (TEE) und Intensivstation, Load-and-Go mit Notarzt.'
+      ],
+      bpr: {
+        t: 'Endokarditis mit Sepsis und septischer Hirnembolie', src: TB('A2_Kardio_Endokarditis'), s: '155–158',
+        zeichen: ['Mitralklappenfehler, Zahnextraktion vor 4 Wochen ohne Antibiotikum', '3 Wochen Leistungsknick, Nachtschweiß, Fieber 38,9 °C', 'neues Systolikum, feuchte RG basal, qSOFA 3', 'Janeway-Läsionen, Osler-Knötchen, Splitterblutungen', 'nach 8 min: Hemiparese rechts, Aphasie, RR 145/85'],
+        vorgehen: ['O₂ über Maske (Ziel 92–96 %, nach Embolie 94–98 %)', 'Oberkörper ca. 30°, aseptischer Zugang, VEL 250-ml-Boli mit Auskultation', 'qSOFA / Temperatur, Bodycheck mit Hautzeichen', 'Embolie: BE-FAST, Uhrzeit, BZ, Zugang am nicht gelähmten Arm', 'Notarzt, Voranmeldung Stroke Unit / Thrombektomie – Lyse-KI nennen'],
+        cave: ['Kein Nitro, kein Furosemid bei RRsys 94.', 'Kein Paracetamol / ASS als Fiebersenker.', 'Kein ASS, Heparin, Urapidil nach der Embolie.']
+      }
     }
   ];
   NEW.forEach(c => window.ET_CASES.push(c));

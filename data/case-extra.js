@@ -14,6 +14,7 @@ window.ET_CASE_EXTRA = {
   // ---------------- Herz & Kreislauf
   stemi: { krit: 'kritisch', lag: { ok: ['ohl', 'ohl_leicht', 'herzbett'], bad: { schocklage: 'ACS ohne Schock: Beine hoch erhöht die Vorlast – Oberkörper leicht hoch.' } }, meds: ['Ramipril', 'Atorvastatin'] },
   rechtsherz: { krit: 'kritisch', lag: { ok: ['flach', 'ohl_leicht', 'schocklage'], bad: { herzbett: 'Rechtsherzinfarkt ist vorlastabhängig: Beine tief senkt die Vorlast.' } }, meds: ['Ramipril', 'Metformin'] },
+  endokarditis: { krit: 'kritisch', lag: { ok: ['ohl_leicht', 'ohl'], bad: { herzbett: 'Sepsis mit RR 94/58: Beine tief senkt die Vorlast weiter.', schocklage: 'Lungenstauung: Beine hoch verstärkt die Atemnot.' } }, meds: ['Ramipril', 'Torasemid'] },
   myokarditis: { krit: 'kritisch', lag: { ok: ['ohl_leicht', 'flach'], bad: { schocklage: 'Beginnende Linksherzinsuffizienz: Beine hoch verstärkt die Stauung.' } }, meds: [] },
   tamponade: { krit: 'kritisch', lag: { ok: ['flach', 'ohl_leicht'], bad: { herzbett: 'Tamponade: Beine tief senkt die Vorlast – der rechte Ventrikel braucht jede Füllung.', schocklage: 'Tamponade mit Luftnot: Beine hoch entlastet den Herzbeutel nicht und verstärkt die Atemnot.' } }, meds: ['Ibuprofen'] },
   kardiogen: { krit: 'kritisch', lag: { ok: ['ohl_leicht', 'ohl'], bad: { herzbett: 'Kardiogener Schock: keine Vorlastsenkung (Beine tief).', schocklage: 'Lungenstauung: Beine hoch verstärkt die Atemnot.' } }, meds: ['ASS', 'Simvastatin'] },
@@ -119,6 +120,7 @@ window.ET_CASE_FLWHY = {
   strom: 'Wach, A, B, C stabil, nur Schmerz in der Hand und Herzklopfen → nicht kritisch. Trotzdem EKG: Rhythmusstörungen können später auftreten.',
   verbrennung: 'E-Problem: großflächige Verbrennung und Unterkühlung durch zu langes Kühlen.',
   rechtsherz: 'C-Problem: blass, kaltschweißig, HF 58, starke Schmerzen.',
+  endokarditis: 'B-, C- und D-Problem: Ruhedyspnoe mit SpO₂ 86 %, RR 94/58, marmoriert, leicht verwirrt.',
   myokarditis: 'B- und C-Problem: SpO₂ 89 %, RR 92/58, kaltschweißig, Brustschmerz NRS 7.',
   tamponade: 'B- und C-Problem: Atemnot mit SpO₂ 89 %, RR 88/64, kaltschweißig, gestaute Halsvenen.',
   kardiogen: 'B- und C-Problem: Atemnot mit SpO₂ 86 % und RR 82/54.',

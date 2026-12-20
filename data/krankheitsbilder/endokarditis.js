@@ -9,7 +9,7 @@ window.ET_KB.push({
   id: 'endokarditis', gebiet: 'kardio', name: 'Endokarditis', kurz: 'Entzündliche Herzerkrankung: Sepsis, Klappendestruktion, septische Embolien – Lyse-KI',
   src: ['Kompendium Themenbloecke: A2_Kardio_Endokarditis (Hauptteil + Fragen & Antworten)', 'SAA/BPR 2025: BPR Sepsis S. 157–158, BPR Kardiales Lungenödem S. 143–144, BPR Schlaganfall S. 155–156, SAA ASS S. 43, Furosemid S. 52, Glyceroltrinitrat S. 55, Morphin S. 62, Paracetamol S. 65, Sauerstoff S. 68, VEL S. 71'],
   pdf: ['A2_Kardio_Endokarditis.pdf'],
-  faelle: [],
+  faelle: ['endokarditis'],
   zahlen: [['Haupterreger perakut', 'Staphylokokken (~70 %)'], ['Subakut (Endocarditis lenta)', 'α-hämolysierende Streptokokken'], ['2 Hauptkomplikationen', 'Sepsis & Embolie (Apoplex, LAE, Nieren-/Milzinfarkt)'], ['Pflicht-Anamnese', '≥ 6 Wochen: Infekte, Zahn-OP, Katheter'], ['Prognose', '70 % Überleben bei rechtzeitiger Antibiose / OP']],
   saa: [
     'Morphin: Das Kompendium nennt „starke Schmerzen / Dyspnoestress (NRS ≥ 6)“. SAA Morphin: Indikation nur **starke Schmerzen NRS ≥ 6** – Atemnot allein ist keine NotSan-Indikation.',
