@@ -6862,6 +6862,48 @@ window.ET_SCORES = [
 })();
 
 
+;// ---- data/rtw-koeln.js ----
+/* Hinweise „RTW Köln“: was die Bestückung des Kölner RTW (Crafter ab 2023) tatsächlich an Bord hat.
+ * Entscheidung des Nutzers (20.12.2026, Option A): Die App lehrt weiter allgemein nach SAA/BPR 2025 (Prüfungsstandard);
+ * wo das Kölner Fahrzeug abweicht, zeigt die App nur einen kurzen Zusatzhinweis (Medikamentenseite, Invasive Maßnahmen).
+ * Quellen (Sources/Rettungsmittel): Medikamentenliste RTW V.2.6 (16.07.2026), Bestückung RTW V.2.2 (30.11.2026),
+ * Notfallrucksack Kreislauf & Beatmung V.1.3 (13.03.2026), Kindernotfalltasche V.1.3 (30.11.2026).
+ * Diese Hinweise sind keine SAA-Regel und erscheinen nicht auf Karteikarten.
+ */
+window.ET_RTW = {
+  name: 'RTW Köln',
+  src: 'Bestückungslisten BF Köln (Medikamentenliste RTW V.2.6, Bestückung RTW V.2.2, Notfallrucksack V.1.3, Kindernotfalltasche V.1.3)',
+  drugs: {
+    ass: 'ASS 500 mg als Granulat bzw. Kautablette (bevorzugt) und als Pulver i.v. – i.v. nur, wenn oral nicht möglich.',
+    atropin: 'Atropin 0,5 mg/ml.',
+    dimenhydrinat: 'Dimenhydrinat nur als Ampulle 62 mg / 10 ml, keine Zäpfchen.',
+    esketamin: 'Esketamin nur 50 mg / 2 ml (25 mg/ml) – in der Liste als „neue Konzentration“ markiert; keine 5-mg/ml-Ampulle an Bord.',
+    fentanyl: 'Fentanyl ist nicht auf dem RTW (Medikamentenliste RTW). Analgesie auf dem RTW: Nalbuphin, Esketamin, Paracetamol.',
+    morphin: 'Morphin ist nicht auf dem RTW (Medikamentenliste RTW). Analgesie auf dem RTW: Nalbuphin, Esketamin, Paracetamol.',
+    ibuprofen: 'Ibuprofen ist nicht auf dem RTW (Medikamentenliste RTW); für Kinder: Paracetamol-Zäpfchen 125 mg / 250 mg.',
+    glucagon: 'Nur Glucagon 1 mg i.m. (Pulver + 1 ml Lösungsmittel), kein nasales Glucagon.',
+    glukose: 'Glukose 10 % (10 g / 100 ml) und Glukose 5 % (5 g / 100 ml, nur als Trägerlösung für Amiodaron oder Magnesium).',
+    midazolam: 'Midazolam nur 5 mg/ml (Ampullen und Applikationsspritze) sowie buccale Fertigspritzen 2,5 mg / 0,5 ml – keine 1-mg/ml-Ampulle an Bord.',
+    paracetamol: 'Paracetamol 10 mg/ml i.v. sowie Zäpfchen 125 mg und 250 mg.',
+    predni: 'Prednisolon 250 mg (Pulver + 5 ml) und Prednison-Zäpfchen 100 mg.',
+    ipra: 'Ipratropiumbromid 0,25 mg/ml (Fertiginhalat).',
+    lidocain: 'Lidocain 2 % (100 mg / 5 ml).'
+  },
+  inv: {
+    ega: 'Kein i-gel an Bord: Erwachsene Larynxtubus Gr. 3 / 4 / 5 (Fach 13 und Rucksack Beatmung), Kinder Larynxmasken Gr. 1–3 in der Kindernotfalltasche („neu statt Larynxtuben“).',
+    igel: 'Auf dem RTW Köln gibt es kein i-gel – Erwachsene: Larynxtubus Gr. 3 / 4 / 5, Kinder: Larynxmasken Gr. 1–3.',
+    ltsd: 'Larynxtubus Gr. 3 / 4 / 5 mit Blockerspritze, Cuffdruckmesser, Beißblock und Magensonde CH 18 (Rucksack Beatmung, Fach 13).',
+    lmad: 'Larynxmasken Gr. 1, 1,5, 2, 2,5 und 3 in der Kindernotfalltasche.',
+    io: 'EZ-IO-Bohrer mit Nadeln rot (15 mm), blau (25 mm) und gelb (45 mm) im Rucksack Kreislauf; Ersatznadeln in Fach 9.',
+    nasal: '2 Nasalzerstäuber (MAD) im Rucksack Kreislauf und in Fach 6.',
+    tourniquet: 'Tourniquet im Rucksack (1) und in Fach 16 (2); dazu Celox Rapid (Hämostyptikum) und Israeli-Bandage im Rucksack Kreislauf.',
+    becken: 'Beckenschlinge in den Größen S, M und L (Fach 11).',
+    entlastung: 'Thoraxdekompressionsnadel und Chest Seal im Rucksack Beatmung; 2 weitere Chest Seals in Fach 15.',
+    achse: 'Schaufeltrage, Vakuummatratze, Rettungskorsett und Halskrausen (Außenfach G2) – kein Spineboard in der Liste.'
+  }
+};
+
+
 ;// ---- data/skills.js ----
 /* Skill-Trainer für die praktische Prüfung (Fahrplan Schritt 5) – Daten. Engine: js/skills.js, Route #/skills.
  * Aufbau je Skill:
@@ -10334,7 +10376,7 @@ window.ET_LERN.themen.push(
     kurz: 'Seltene, aber prüfungsrelevante Notfälle aus **Augenheilkunde, HNO, Endokrinologie, Urologie, Höhenmedizin und Infektionsschutz**. Meist gibt es keinen eigenen BPR: Du arbeitest leitsymptomorientiert nach <c>ABCDE, **BPR Schmerzen**, **BPR Schock** oder **BPR Schlaganfall** – und musst wissen, welche Maßnahme oder welches SAA-Medikament hier **schadet**.',
     abschnitte: [
       { t: 'Augennotfälle', p: [
-        '**Verätzung:** sofort und lange spülen (Wasser / Spüllösung, Lidspreizung, von innen nach außen); **Laugen** sind gefährlicher als Säuren (Kolliquationsnekrose, dringen tief ein). Feste Partikel (z. B. **Kalk**) vorher trocken entfernen. Augenklinik.',
+        '**Verätzung:** sofort und lange spülen (Wasser / Spüllösung, Lidspreizung, von innen nach außen; auf dem RTW Köln: phosphatfreie Augenspüllösung 500 ml im Wärmefach); **Laugen** sind gefährlicher als Säuren (Kolliquationsnekrose, dringen tief ein). Feste Partikel (z. B. **Kalk**) vorher trocken entfernen. Augenklinik.',
         '**Perforierende Verletzung:** Fremdkörper **nicht entfernen**, keinen Druck aufs Auge; **beide Augen** druckfrei steril abdecken (Mitbewegung), Oberkörper ca. 30° hoch. Hinweise: entrundete Pupille, Blut in der Vorderkammer. Analgesie nach BPR Schmerzen – **SAA Esketamin: Vorsicht** bei erhöhtem Augeninnendruck und perforierenden Augenverletzungen.',
         '**Netzhautablösung (Amotio retinae):** **schmerzlos**; **Lichtblitze**, „**Rußregen**“, ein von außen vorrückender **Schatten / Vorhang** im Gesichtsfeld. Beide Augen abdecken, ruhiger, erschütterungsarmer Transport in die Augenklinik.',
         '**Akuter Glaukomanfall:** steinharter, geröteter Bulbus, weite lichtstarre Pupille, Kopfschmerz, Erbrechen (DD Schlaganfall / Migräne). **Engwinkelglaukom ist KI** für Atropin, Ipratropiumbromid, Butylscopolamin und Dimenhydrinat (SAA).'
@@ -31833,6 +31875,7 @@ window.ET = window.ET || {};
     ${noCombo !== true && ET.comboHTML ? ET.comboHTML(d.id, ET.einsatzLink) + `<p class="note"><a href="#/einsatz/${d.id}">Dosis für einen Patienten berechnen (Tab Einsatz) →</a></p>` : ''}
     <section class="df df-bpr"><h3>Krankheitsbilder (BPR)</h3>${bprHTML(d.bpr)}</section>
     ${DRUG_FIELDS.filter(([k]) => !skip.includes(k) && d[k] != null && (Array.isArray(d[k]) ? d[k].length : d[k])).map(([k, l]) => `<section class="df df-${k}"><h3>${l}</h3>${listHTML(d[k])}</section>`).join('')}
+    ${(window.ET_RTW && ET_RTW.drugs[d.id]) ? `<p class="note rtwnote">🚑 <b>${esc(ET_RTW.name)}:</b> ${esc(ET_RTW.drugs[d.id])} <span class="muted">(Bestückungsliste, keine SAA-Regel)</span></p>` : ''}
     ${d.s ? `<p class="note">Quelle: ${esc(window.ET_DRUGS_SOURCE || '')}, SAA S. ${d.s}</p>` : ''}</div>`;
   const DRUG_ASK = [['bpr', 'In welchen Krankheitsbildern (BPR) wird es eingesetzt'], ['ind', 'Indikationen'], ['dosis', 'Dosierung'], ['ki', 'Keine Anwendung, wenn …'], ['vorsicht', 'Nutzen-/Risiko-Abwägung, wenn …'], ['alter', 'Altersbegrenzung'], ['uaw', 'Unerwünschte Wirkungen'], ['bes', 'Besonderheiten'], ['gruppe', 'Arzneimittelgruppe'], ['konz', 'Konzentration']];
   const DRUG_DECK = makeDeck({
@@ -32669,7 +32712,8 @@ window.ET = window.ET || {};
       ${listHTML(it.sizes.rules)}<p class="note">Quelle: ${esc(it.sizes.src)}</p></section>` : '';
     const meds = (it.routes || []).map(drugsByRoute).join('');
     const sk = ET.skillFor && ET.skillFor(it.id);   // Skill-Trainer (js/skills.js)
-    return `<div class="dfacts">${flow}${sz}${secs}
+    const rtw = window.ET_RTW && ET_RTW.inv[it.id] ? `<p class="note rtwnote">🚑 <b>${esc(ET_RTW.name)}:</b> ${esc(ET_RTW.inv[it.id])} <span class="muted">(Bestückungsliste, keine SAA-Regel)</span></p>` : '';
+    return `<div class="dfacts">${flow}${sz}${secs}${rtw}
       ${siehe.length ? `<section class="df df-combo"><h3>Siehe auch</h3><div class="cgo">${siehe.map(x => `<a class="chip cchip" href="#/invasiv/${x.id}">→ ${esc(x.name)}</a>`).join('')}</div></section>` : ''}
       ${meds ? `<section class="df df-combo"><h3>Medikamente auf diesem Weg (Tab Einsatz)</h3><div class="cgo">${meds}</div></section>` : ''}
       <p class="note">Quelle: ${esc(window.ET_INVASIV_SOURCE || '')}, SAA S. ${it.s}</p>

@@ -35,7 +35,8 @@ window.ET = window.ET || {};
       ${listHTML(it.sizes.rules)}<p class="note">Quelle: ${esc(it.sizes.src)}</p></section>` : '';
     const meds = (it.routes || []).map(drugsByRoute).join('');
     const sk = ET.skillFor && ET.skillFor(it.id);   // Skill-Trainer (js/skills.js)
-    return `<div class="dfacts">${flow}${sz}${secs}
+    const rtw = window.ET_RTW && ET_RTW.inv[it.id] ? `<p class="note rtwnote">🚑 <b>${esc(ET_RTW.name)}:</b> ${esc(ET_RTW.inv[it.id])} <span class="muted">(Bestückungsliste, keine SAA-Regel)</span></p>` : '';
+    return `<div class="dfacts">${flow}${sz}${secs}${rtw}
       ${siehe.length ? `<section class="df df-combo"><h3>Siehe auch</h3><div class="cgo">${siehe.map(x => `<a class="chip cchip" href="#/invasiv/${x.id}">→ ${esc(x.name)}</a>`).join('')}</div></section>` : ''}
       ${meds ? `<section class="df df-combo"><h3>Medikamente auf diesem Weg (Tab Einsatz)</h3><div class="cgo">${meds}</div></section>` : ''}
       <p class="note">Quelle: ${esc(window.ET_INVASIV_SOURCE || '')}, SAA S. ${it.s}</p>
