@@ -45,7 +45,7 @@ window.ET_LERN = {
     { id: 'tf9', n: 9, name: 'Pharmakologie, Analgesie & invasive Maßnahmen', subs: [
       ['tf9-allg', 'Allgemeine Pharmakologie'], ['tf9-analg', 'Analgesie & Analgosedierung'], ['tf9-saa', 'SAA-Medikamente'], ['tf9-inv', 'Invasive Maßnahmen & Zugänge'], ['tf9-gerin', 'Gerinnung, Antikoagulanzien & Dauermedikation']] },
     { id: 'tf10', n: 10, name: 'Einsatztaktik, Organisation, Kommunikation, Hygiene & Recht', subs: [
-      ['tf10-recht', 'Kommunikation, CRM & Recht'], ['tf10-hyg', 'Hygiene & Infektionsschutz'], ['tf10-org', 'Einsatzorganisation, MANV & Gefahrenabwehr']] }
+      ['tf10-recht', 'Kommunikation, CRM & Recht'], ['tf10-hyg', 'Hygiene & Infektionsschutz'], ['tf10-org', 'Einsatzorganisation, MANV & Gefahrenabwehr'], ['tf10-psych', 'Belastung, Psychohygiene & Einsatznachsorge']] }
   ],
   fragen: []
 };

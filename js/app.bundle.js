@@ -7649,7 +7649,7 @@ window.ET_LERN = {
     { id: 'tf9', n: 9, name: 'Pharmakologie, Analgesie & invasive Maßnahmen', subs: [
       ['tf9-allg', 'Allgemeine Pharmakologie'], ['tf9-analg', 'Analgesie & Analgosedierung'], ['tf9-saa', 'SAA-Medikamente'], ['tf9-inv', 'Invasive Maßnahmen & Zugänge'], ['tf9-gerin', 'Gerinnung, Antikoagulanzien & Dauermedikation']] },
     { id: 'tf10', n: 10, name: 'Einsatztaktik, Organisation, Kommunikation, Hygiene & Recht', subs: [
-      ['tf10-recht', 'Kommunikation, CRM & Recht'], ['tf10-hyg', 'Hygiene & Infektionsschutz'], ['tf10-org', 'Einsatzorganisation, MANV & Gefahrenabwehr']] }
+      ['tf10-recht', 'Kommunikation, CRM & Recht'], ['tf10-hyg', 'Hygiene & Infektionsschutz'], ['tf10-org', 'Einsatzorganisation, MANV & Gefahrenabwehr'], ['tf10-psych', 'Belastung, Psychohygiene & Einsatznachsorge']] }
   ],
   fragen: []
 };
@@ -9337,7 +9337,9 @@ window.ET_LERN.fragen.push(
   ['tf4-schock', 'Wann ist VEL kontraindiziert?', ['Kardiale Dekompensation / Lungenödem', 'Niereninsuffizienz mit Oligo-/Anurie', 'Septischer Schock', 'Verbrennung'], [0, 1], 'KI ist die Hypervolämie. Sepsis und Verbrennung sind Indikationen.', 'SAA/BPR 2025, PDF-S. 71'],
   ['tf4-schock', 'Warum sind alte Menschen besonders oft dehydriert?', ['Physiologisch vermindertes Durstgefühl', 'Dysphagie und Harninkontinenz', 'Sommerhitze', 'Weil Exsikkose im Alter selten Symptome macht'], [0, 1, 2], 'Die Diagnose wird eher aus dem Gesamtbild gestellt, einzelne Kriterien sind wenig sensitiv.', 'SAA/BPR 2025, PDF-S. 126'],
   ['tf4-schock', 'Welche sind rhythmogene Ursachen eines kardiogenen Schocks?', ['AV-Block III°', 'Ventrikuläre Tachykardie', 'Myokardinfarkt', 'Spannungspneumothorax'], [0, 1], 'Myokardinfarkt ist myogen, Spannungspneu mechanisch (obstruktiv).', 'Prüfungswissen Kap. 3, PDF-S. 124'],
-  ['tf4-schock', 'Wie lagerst du einen Patienten im kardiogenen Schock?', ['Oberkörper 15–30° erhöht', 'Schocklage mit Beinen hoch', 'Flach auf dem Rücken', 'Sitzend mit 90° und herabhängenden Beinen'], [0], 'Schocklage würde das insuffiziente Herz zusätzlich mit Volumen belasten.', 'Prüfungswissen Kap. 3, PDF-S. 72, 79']
+  ['tf4-schock', 'Wie lagerst du einen Patienten im kardiogenen Schock?', ['Oberkörper 15–30° erhöht', 'Schocklage mit Beinen hoch', 'Flach auf dem Rücken', 'Sitzend mit 90° und herabhängenden Beinen'], [0], 'Schocklage würde das insuffiziente Herz zusätzlich mit Volumen belasten.', 'Prüfungswissen Kap. 3, PDF-S. 72, 79'],
+  // ---------- tf4-ekg Ergänzung (Schritt 39.5c, Themenabschnitt 3.1) ----------
+  ['tf4-ekg', 'Welche Ableitungen sind die Standard-Brustwandableitungen nach Wilson im 12-Kanal-EKG?', ['V1–V6', 'I, II, III', 'aVR, aVL, aVF', 'die Ableitung über die Defi-Klebeelektroden'], [0], 'I–III sind die bipolaren Extremitätenableitungen nach Einthoven, aVR / aVL / aVF die unipolaren nach Goldberger. Zusatzableitungen wie V4R oder V7–V9 werden ergänzend geschrieben.', 'Themenabschnitt 3.1, Block 6']
 );
 
 window.ET_LERN.karten.push(
@@ -9451,7 +9453,9 @@ window.ET_LERN.karten.push(
 
   ['tf4-schock', 'Kardiogener Schock nach S3-Leitlinie (Notarzt/Klinik)?', ['Kausal: sofortige PCI', 'Vasopressor 1. Wahl: Noradrenalin, Ziel MAD ≥ 65 mmHg', 'Inotropikum: Dobutamin', 'Dopamin nicht verwenden, IABP nicht routinemäßig'], 'TF4'],
   ['tf4-schock', 'Abwärtsspirale im kardiogenen Schock?', ['Ausfall ≥ 40 % des linken Ventrikels → Schlagvolumen ↓', 'RR ↓ → Koronarperfusion ↓ → mehr Ischämie', 'Rückstau → Lungenödem', 'Sympathikus erhöht Nachlast und O₂-Verbrauch'], 'TF4'],
-  ['tf4-schock', 'Kardiogener Schock: Was macht der NotSan?', ['Oberkörper leicht erhöht bzw. flach bei Hypotonie – keine Beine-hoch-Lagerung', 'O₂ nach Bedarf, kleine Volumenboli nur ohne Lungenstauung', 'Kein Nitro (RRsys < 100 mmHg)', 'ASS/Heparin nach BPR ACS, Voranmeldung PCI-Zentrum mit Schockraum'], 'SAA/BPR 2025, PDF-S. 55, 117; TF4']
+  ['tf4-schock', 'Kardiogener Schock: Was macht der NotSan?', ['Oberkörper leicht erhöht bzw. flach bei Hypotonie – keine Beine-hoch-Lagerung', 'O₂ nach Bedarf, kleine Volumenboli nur ohne Lungenstauung', 'Kein Nitro (RRsys < 100 mmHg)', 'ASS/Heparin nach BPR ACS, Voranmeldung PCI-Zentrum mit Schockraum'], 'SAA/BPR 2025, PDF-S. 55, 117; TF4'],
+  // ---------- tf4-ekg Ergänzung (Schritt 39.5c, Themenabschnitt 3.1) ----------
+  ['tf4-ekg', 'Welche Ableitungen bilden das 12-Kanal-EKG, und nach wem sind sie benannt?', ['Einthoven: I, II, III (bipolare Extremitätenableitungen)', 'Goldberger: aVR, aVL, aVF (unipolare Extremitätenableitungen)', 'Wilson: V1–V6 (Brustwandableitungen)', 'Zusatz: V4R (rechts), V7–V9 (Hinterwand)'], 'Themenabschnitt 3.1, Block 6']
 );
 
 
@@ -11905,6 +11909,51 @@ window.ET_LERN.themen.push(
     ],
     links: [['inv', 'tourniquet'], ['inv', 'becken'], ['inv', 'achse'], ['score', 'nexus'], ['algo', 'blutung'], ['algo', 'schock'], ['fall', 'trauma'], ['fall', 'spannungspneu'], ['fall', 'becken'], ['fall', 'wirbelsaeule'], ['fall', 'co'], ['fall', 'strom'], ['fall', 'venacava'], ['fall', 'hypothermie'], ['fall', 'alkylphosphat']],
     quellen: ['Themenfeld-10-Kompendium, PDF-S. 16–21', 'SAA/BPR 2025, PDF-S. 29–31, 73–74, 154']
+  },
+  {
+    sub: 'tf10-psych', stand: '20.12.2026',
+    kurz: 'Belastende Einsätze gehören zum Beruf. Hier geht es um **Stress und seine Folgen** (Eustress / Disstress, akute Belastungsreaktion, PTBS, Burn-out) und um die **Einsatznachsorge** für das Team: Routine-Debriefing, Peer-Gespräch, **Demobilization, Defusing, Debriefing** (CISM / SbE) – und um den Unterschied zwischen **PSNV-E** (für Einsatzkräfte) und **PSNV-B** (für Betroffene). Die SAA/BPR 2025 enthalten dafür keinen eigenen Behandlungspfad.',
+    abschnitte: [
+      { t: 'Stress im Einsatz', p: [
+        'Stressreaktion in drei Phasen: **Alarmreaktion** (Sympathikus), **Widerstandsphase**, bei fehlender Erholung **Erschöpfung**.',
+        '**Eustress** steigert kurzfristig Leistung und Konzentration und klingt danach ab; **Disstress** ist anhaltende Überforderung ohne Erholung.',
+        'Akute Stresszeichen: Tunnelblick, Denkblockade, Entscheidungsunfähigkeit, Beschäftigung mit Nebensachen; körperlich Tachykardie, Schwitzen, Zittern, Hyperventilation.',
+        'Schutz im Einsatz: feste Routinen (**<c>ABCDE**), **10-for-10** (kurzes Team-Time-out), Speak-up, Briefing vor dem Dienst.'
+      ], q: 'Themenabschnitt 3.9 (CISM, SbE & PSNV-E), Kap. 1 und 3' },
+      { t: 'Belastungsfolgen', tab: [['', 'Zeitverlauf', 'Leitsymptome'],
+        ['Akute Belastungsreaktion (ABR)', 'beginnt sofort; bei Einsatzkräften meist nach etwa **4 Tagen** abgeklungen, höchstens 4 Wochen', 'Betäubung, Unwirklichkeitsgefühl, Desorientierung, Erstarren oder Unruhe; später Bilder, die sich aufdrängen (Intrusionen), Albträume, Schreckhaftigkeit'],
+        ['Posttraumatische Belastungsstörung (PTBS)', 'Symptome **länger als 4 Wochen**, Beginn auch verzögert (bis Monate)', 'Trias **Wiedererleben** (Intrusionen), **Vermeidung**, anhaltende **Übererregung**; Gefahr von Depression und Suizidalität – braucht professionelle Therapie'],
+        ['Burn-out', 'chronische Überforderung über lange Zeit', 'Phasenverlauf von Begeisterung über Rückzug und Abbau bis zur Verzweiflung; Gegenstück Bore-out (Unterforderung)']
+      ], q: 'Themenabschnitt 3.9 (CISM, SbE & PSNV-E), Kap. 2' },
+      { t: 'Einsatznachsorge (CISM / SbE)', tab: [['Form', 'Zeitpunkt / Dauer', 'Inhalt'],
+        ['Routine-Debriefing', 'direkt nach dem Einsatz, ca. **4 min**, ganzes Team', 'Sammeln – Analysieren – Zusammenfassen; geschlossener Raum, Ich-Botschaften, keine Schuldzuweisung'],
+        ['Peer-Gespräch', 'jederzeit, 1 : 1', 'geschulter Kollege, Schweigepflicht, keine Therapie, ggf. Weitervermittlung'],
+        ['Demobilization', 'direkt nach großen Lagen, max. **30 min**', 'Dank, Überblick, kurze Info zu Belastungsreaktionen, Pause mit Imbiss'],
+        ['Defusing', '**3–8 h** nach dem Einsatz, 20–45 min', 'Kurzgespräch in 3 Phasen: Einführung / Verschwiegenheit – Austausch – Information über normale Reaktionen'],
+        ['Debriefing (SbE)', 'frühestens **nach 24 h**, 1–4 h, 4–30 Beteiligte', '7 Phasen: Einführung – Fakten – Gedanken – Gefühle – Reaktionen – Informationen – Abschluss (rational → emotional → rational)']
+      ], q: 'Themenabschnitt 3.9 (CISM, SbE & PSNV-E), Kap. 3' },
+      { t: 'Regeln und Grenzen', p: [
+        'Nachsorge ist **freiwillig**, kostenfrei, **vertraulich** (keine Aufzeichnungen, keine Außenstehenden) und wird von geschulten Teams (**Einsatznachsorgeteam, Peers**, psychosoziale Fachkräfte) geleitet.',
+        'Sie ist **keine Psychotherapie**. Schwer Belastete nicht in ein Gruppendebriefing drängen; bei anhaltenden Symptomen (> 4 Wochen) fachliche Hilfe vermitteln.',
+        '**PSNV-E** = Nachsorge für Einsatzkräfte (Peers, Einsatznachsorgeteams). **PSNV-B** = Betreuung von Betroffenen, Angehörigen, Zeugen (**Kriseninterventionsteam**, Notfallseelsorge) – Alarmierung über die Leitstelle.',
+        'Bei Patienten mit akuter Belastungsreaktion: Sicherheit vermitteln, Gesprächsangebot, nicht allein lassen. Vorher **körperliche Ursachen** ausschließen (Hypoglykämie, Hypoxie, SHT, Intoxikation). Die SAA enthalten **keine Sedierung** für isolierte psychische Erregung.'
+      ], q: 'Themenabschnitt 3.9 (CISM, SbE & PSNV-E), Kap. 3–5' }
+    ],
+    merke: [
+      'Die akute Belastungsreaktion ist eine normale Reaktion auf ein unnormales Ereignis.',
+      'ABR klingt meist in Tagen ab – Symptome länger als 4 Wochen: an PTBS denken.',
+      'Demobilization direkt (≤ 30 min), Defusing nach 3–8 h, Debriefing frühestens nach 24 h.',
+      'PSNV-E für Einsatzkräfte, PSNV-B für Betroffene und Angehörige.',
+      'Nachsorge ist freiwillig, vertraulich und keine Therapie.'
+    ],
+    fallen: [
+      'Defusing und Debriefing verwechseln (Zeitpunkt, Dauer, Phasen).',
+      'Alle Beteiligten verpflichtend ins Gruppendebriefing schicken.',
+      'Beim aufgeregten Patienten die Hypoglykämie übersehen, weil man eine „psychische“ Reaktion vermutet.',
+      'Glauben, die SAA erlaube Midazolam zur Beruhigung bei reiner Belastungsreaktion.'
+    ],
+    links: [['med', 'midazolam'], ['fall', 'hypo']],
+    quellen: ['Themenabschnitt 3.9: CISM, SbE & Einsatznachsorge (PSNV-E) – Block 1, Antwort-Block, Inhaltsverzeichnis', 'SAA/BPR 2025: keine eigene SAA / kein BPR; Abgrenzung SAA Midazolam']
   }
 );
 
@@ -11953,7 +12002,15 @@ window.ET_LERN.fragen.push(
   ['tf10-org', 'Welche Aufgaben hat das ersteintreffende Rettungsmittel beim MANV?', ['Eigenschutz und Lageerkundung', 'Lagemeldung mit Patientenzahl, LNA / OrgL nachfordern', 'Vorsichtung mit nur lebensrettenden Sofortmaßnahmen', 'den schwersten Patienten sofort selbst in die Klinik fahren'], [0, 1, 2], 'Ohne Freigabe verlässt kein Patient die Einsatzstelle.', 'TF10'],
   ['tf10-org', 'Was darf in der nichtärztlichen Vorsichtung nicht vergeben werden?', ['SK IV (blau, ohne Überlebenschance)', 'die Todesfeststellung', 'SK I (rot)', 'SK III (grün)'], [0, 1], 'Beides bleibt dem Arzt / LNA vorbehalten.', 'TF10'],
   ['tf10-org', 'Ein LKW trägt die Tafel „X423 / 1428“. Was bedeutet das?', ['X = gefährliche Reaktion mit Wasser', '1428 ist die UN-Nummer (Natrium)', 'oben steht die Gefahrnummer (Kemler-Zahl)', 'mit viel Wasser löschen und spülen'], [0, 1, 2], 'Absperren (≥ 50 m / ≥ 100 m, gegen den Wind), Feuerwehr / Spezialkräfte.', 'TF10'],
-  ['tf10-org', 'In welcher Reihenfolge dekontaminierst du bei der Spot-Dekontamination?', ['Augen, dann Nasen-Rachen-Raum', 'dann nicht versorgte Wunden', 'zuletzt kontaminierte Haut', 'zuerst die Haut, Augen zuletzt'], [0, 1, 2], 'Kleidung vom sauberen zum kontaminierten Bereich hin aufschneiden; Wärmeerhalt.', 'TF10']
+  ['tf10-org', 'In welcher Reihenfolge dekontaminierst du bei der Spot-Dekontamination?', ['Augen, dann Nasen-Rachen-Raum', 'dann nicht versorgte Wunden', 'zuletzt kontaminierte Haut', 'zuerst die Haut, Augen zuletzt'], [0, 1, 2], 'Kleidung vom sauberen zum kontaminierten Bereich hin aufschneiden; Wärmeerhalt.', 'TF10'],
+  // ---------- tf10-psych (Schritt 39.5c, 20.12.2026) ----------
+  ['tf10-psych', 'Was unterscheidet Eustress von Disstress?', ['Eustress steigert kurzfristig die Leistung und klingt danach ab', 'Disstress ist anhaltende Überforderung ohne ausreichende Erholung', 'Eustress tritt nur in der Freizeit auf', 'Disstress ist immer eine Krankheit'], [0, 1], 'Entscheidend ist das Verhältnis von Ressourcen zu Stressoren.', 'Themenabschnitt 3.9, Kap. 1'],
+  ['tf10-psych', 'Ab wann musst du nach einem belastenden Einsatz an eine posttraumatische Belastungsstörung denken?', ['wenn Symptome länger als 4 Wochen anhalten', 'sobald jemand am Einsatzort weint', 'nach jedem Einsatz mit Toten', 'nur wenn körperliche Verletzungen vorliegen'], [0], 'Eine akute Belastungsreaktion klingt bei Einsatzkräften meist nach etwa 4 Tagen ab.', 'Themenabschnitt 3.9, Kap. 2'],
+  ['tf10-psych', 'Welche Symptomgruppen bilden die Trias der PTBS?', ['Wiedererleben (Intrusionen)', 'Vermeidung', 'anhaltende Übererregung', 'Fieber'], [0, 1, 2], 'PTBS ist krankheitswertig und braucht professionelle Therapie.', 'Themenabschnitt 3.9, Kap. 2'],
+  ['tf10-psych', 'Wann und wie lange findet ein Defusing statt?', ['etwa 3–8 Stunden nach dem Einsatz, 20–45 Minuten', 'frühestens nach 24 Stunden, 1–4 Stunden', 'noch an der Einsatzstelle, 5 Minuten', 'nach 4 Wochen, mehrere Tage'], [0], 'Frühestens nach 24 h und 1–4 h dauert das Debriefing.', 'Themenabschnitt 3.9, Kap. 3'],
+  ['tf10-psych', 'Welche Regeln gelten für ein SbE-Debriefing?', ['freiwillig', 'vertraulich, keine Aufzeichnungen', 'nur selbst am Einsatz Beteiligte', 'Teilnahme für alle verpflichtend'], [0, 1, 2], 'Schwer Belastete werden nicht in die Gruppe gedrängt; das Debriefing ist keine Psychotherapie.', 'Themenabschnitt 3.9, Kap. 3'],
+  ['tf10-psych', 'An wen richtet sich die PSNV-B?', ['an Betroffene, Angehörige, Hinterbliebene und Zeugen', 'nur an Einsatzkräfte', 'nur an Notärzte', 'an die Leitstelle'], [0], 'PSNV-B: Kriseninterventionsteam / Notfallseelsorge; PSNV-E: Nachsorge für Einsatzkräfte (Peers, Einsatznachsorgeteams).', 'Themenabschnitt 3.9, Kap. 4'],
+  ['tf10-psych', 'Ein Passant ist nach einem Unfall verwirrt, zittert und weint. Was tust du zuerst?', ['körperliche Ursachen ausschließen (<c>ABCDE, BZ)', 'sofort Midazolam zur Beruhigung', 'ihn allein lassen, bis er sich beruhigt', 'direkt PTBS diagnostizieren'], [0], 'Hypoglykämie, Hypoxie, SHT oder Intoxikation können eine psychische Reaktion vortäuschen. Die SAA sehen keine Sedierung bei isolierter psychischer Erregung vor.', 'Themenabschnitt 3.9, Kap. 5']
 );
 
 window.ET_LERN.karten.push(
@@ -11989,7 +12046,13 @@ window.ET_LERN.karten.push(
   ['tf10-org', 'MANV – erstes Rettungsmittel?', ['Eigenschutz, Lage erkunden', 'Lagemeldung: Anzahl, Gefahren, Kräfte, LNA / OrgL', 'Gehfähige sammeln, Vorsichtung, nur Sofortmaßnahmen', 'Raum ordnen, Kräfte einweisen'], 'TF10'],
   ['tf10-org', 'MANV – Raumordnung und Führung?', ['Gefahrenbereich → Patientenablage → Behandlungsplatz → Bereitstellungsraum', 'LNA: medizinisch, Transportprioritäten', 'OrgL: Organisation, Taktik', 'Abfahrt nur mit Freigabe'], 'TF10'],
   ['tf10-org', 'Warntafel und GAMS?', ['oben Kemler-Zahl, unten UN-Nummer; X = kein Wasser', 'keine Tafel ≠ kein Gefahrgut; leere Tafel = mehrere Stoffe', 'GAMS: Gefahr erkennen, Absperren (50 / 100 m), Menschenrettung, Spezialkräfte'], 'TF10'],
-  ['tf10-org', 'CBRN-Verdacht – was tun?', ['mehrere Personen mit gleichen Symptomen = CBRN annehmen', 'Abstand 50–100 m, gegen den Wind, nachalarmieren', 'Spot-Dekon: Augen → Nase / Rachen → Wunden → Haut', 'nie kontaminiert in den RTW'], 'TF10']
+  ['tf10-org', 'CBRN-Verdacht – was tun?', ['mehrere Personen mit gleichen Symptomen = CBRN annehmen', 'Abstand 50–100 m, gegen den Wind, nachalarmieren', 'Spot-Dekon: Augen → Nase / Rachen → Wunden → Haut', 'nie kontaminiert in den RTW'], 'TF10'],
+  // ---------- tf10-psych (Schritt 39.5c, 20.12.2026) ----------
+  ['tf10-psych', 'Wie unterscheidest du akute Belastungsreaktion und PTBS?', ['ABR: sofort nach dem Ereignis, klingt meist in Tagen ab (max. 4 Wochen)', 'ABR: Betäubung, Unwirklichkeit, Desorientierung, Unruhe oder Erstarren', 'PTBS: länger als 4 Wochen, auch verzögert', 'PTBS: Wiedererleben, Vermeidung, Übererregung – Therapie nötig'], 'Themenabschnitt 3.9, Kap. 2'],
+  ['tf10-psych', 'Vergleiche Demobilization, Defusing und Debriefing (Zeitpunkt, Dauer).', ['Demobilization: direkt nach großen Lagen, max. 30 min', 'Defusing: 3–8 h nach dem Einsatz, 20–45 min, 3 Phasen', 'Debriefing: frühestens nach 24 h, 1–4 h, 7 Phasen'], 'Themenabschnitt 3.9, Kap. 3'],
+  ['tf10-psych', 'Nenne die 7 Phasen eines SbE-Debriefings.', ['Einführung', 'Fakten', 'Gedanken', 'Gefühle', 'Reaktionen', 'Informationen', 'Abschluss'], 'Themenabschnitt 3.9, Kap. 3'],
+  ['tf10-psych', 'Wie läuft die kurze Team-Nachbesprechung (Routine-Debriefing nach AHA / ERC) direkt nach einem kritischen Einsatz ab?', ['direkt nach dem Einsatz, ca. 4 min, ganzes Team', 'Sammeln – Analysieren – Zusammenfassen', 'geschlossener Raum, gleiches Mitspracherecht, Ich-Botschaften', 'keine Schuldzuweisungen'], 'Themenabschnitt 3.9, Kap. 3'],
+  ['tf10-psych', 'Was unterscheidet PSNV-E und PSNV-B?', ['PSNV-E: Einsatzkräfte – Peers, Einsatznachsorgeteams', 'PSNV-B: Betroffene, Angehörige, Zeugen – Kriseninterventionsteam, Notfallseelsorge', 'PSNV-B wird über die Leitstelle alarmiert'], 'Themenabschnitt 3.9, Kap. 4']
 );
 
 

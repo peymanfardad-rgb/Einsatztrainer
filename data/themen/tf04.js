@@ -391,7 +391,9 @@ window.ET_LERN.fragen.push(
   ['tf4-schock', 'Wann ist VEL kontraindiziert?', ['Kardiale Dekompensation / Lungenödem', 'Niereninsuffizienz mit Oligo-/Anurie', 'Septischer Schock', 'Verbrennung'], [0, 1], 'KI ist die Hypervolämie. Sepsis und Verbrennung sind Indikationen.', 'SAA/BPR 2025, PDF-S. 71'],
   ['tf4-schock', 'Warum sind alte Menschen besonders oft dehydriert?', ['Physiologisch vermindertes Durstgefühl', 'Dysphagie und Harninkontinenz', 'Sommerhitze', 'Weil Exsikkose im Alter selten Symptome macht'], [0, 1, 2], 'Die Diagnose wird eher aus dem Gesamtbild gestellt, einzelne Kriterien sind wenig sensitiv.', 'SAA/BPR 2025, PDF-S. 126'],
   ['tf4-schock', 'Welche sind rhythmogene Ursachen eines kardiogenen Schocks?', ['AV-Block III°', 'Ventrikuläre Tachykardie', 'Myokardinfarkt', 'Spannungspneumothorax'], [0, 1], 'Myokardinfarkt ist myogen, Spannungspneu mechanisch (obstruktiv).', 'Prüfungswissen Kap. 3, PDF-S. 124'],
-  ['tf4-schock', 'Wie lagerst du einen Patienten im kardiogenen Schock?', ['Oberkörper 15–30° erhöht', 'Schocklage mit Beinen hoch', 'Flach auf dem Rücken', 'Sitzend mit 90° und herabhängenden Beinen'], [0], 'Schocklage würde das insuffiziente Herz zusätzlich mit Volumen belasten.', 'Prüfungswissen Kap. 3, PDF-S. 72, 79']
+  ['tf4-schock', 'Wie lagerst du einen Patienten im kardiogenen Schock?', ['Oberkörper 15–30° erhöht', 'Schocklage mit Beinen hoch', 'Flach auf dem Rücken', 'Sitzend mit 90° und herabhängenden Beinen'], [0], 'Schocklage würde das insuffiziente Herz zusätzlich mit Volumen belasten.', 'Prüfungswissen Kap. 3, PDF-S. 72, 79'],
+  // ---------- tf4-ekg Ergänzung (Schritt 39.5c, Themenabschnitt 3.1) ----------
+  ['tf4-ekg', 'Welche Ableitungen sind die Standard-Brustwandableitungen nach Wilson im 12-Kanal-EKG?', ['V1–V6', 'I, II, III', 'aVR, aVL, aVF', 'die Ableitung über die Defi-Klebeelektroden'], [0], 'I–III sind die bipolaren Extremitätenableitungen nach Einthoven, aVR / aVL / aVF die unipolaren nach Goldberger. Zusatzableitungen wie V4R oder V7–V9 werden ergänzend geschrieben.', 'Themenabschnitt 3.1, Block 6']
 );
 
 window.ET_LERN.karten.push(
@@ -505,5 +507,7 @@ window.ET_LERN.karten.push(
 
   ['tf4-schock', 'Kardiogener Schock nach S3-Leitlinie (Notarzt/Klinik)?', ['Kausal: sofortige PCI', 'Vasopressor 1. Wahl: Noradrenalin, Ziel MAD ≥ 65 mmHg', 'Inotropikum: Dobutamin', 'Dopamin nicht verwenden, IABP nicht routinemäßig'], 'TF4'],
   ['tf4-schock', 'Abwärtsspirale im kardiogenen Schock?', ['Ausfall ≥ 40 % des linken Ventrikels → Schlagvolumen ↓', 'RR ↓ → Koronarperfusion ↓ → mehr Ischämie', 'Rückstau → Lungenödem', 'Sympathikus erhöht Nachlast und O₂-Verbrauch'], 'TF4'],
-  ['tf4-schock', 'Kardiogener Schock: Was macht der NotSan?', ['Oberkörper leicht erhöht bzw. flach bei Hypotonie – keine Beine-hoch-Lagerung', 'O₂ nach Bedarf, kleine Volumenboli nur ohne Lungenstauung', 'Kein Nitro (RRsys < 100 mmHg)', 'ASS/Heparin nach BPR ACS, Voranmeldung PCI-Zentrum mit Schockraum'], 'SAA/BPR 2025, PDF-S. 55, 117; TF4']
+  ['tf4-schock', 'Kardiogener Schock: Was macht der NotSan?', ['Oberkörper leicht erhöht bzw. flach bei Hypotonie – keine Beine-hoch-Lagerung', 'O₂ nach Bedarf, kleine Volumenboli nur ohne Lungenstauung', 'Kein Nitro (RRsys < 100 mmHg)', 'ASS/Heparin nach BPR ACS, Voranmeldung PCI-Zentrum mit Schockraum'], 'SAA/BPR 2025, PDF-S. 55, 117; TF4'],
+  // ---------- tf4-ekg Ergänzung (Schritt 39.5c, Themenabschnitt 3.1) ----------
+  ['tf4-ekg', 'Welche Ableitungen bilden das 12-Kanal-EKG, und nach wem sind sie benannt?', ['Einthoven: I, II, III (bipolare Extremitätenableitungen)', 'Goldberger: aVR, aVL, aVF (unipolare Extremitätenableitungen)', 'Wilson: V1–V6 (Brustwandableitungen)', 'Zusatz: V4R (rechts), V7–V9 (Hinterwand)'], 'Themenabschnitt 3.1, Block 6']
 );
