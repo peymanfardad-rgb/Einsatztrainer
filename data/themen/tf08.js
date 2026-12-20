@@ -19,13 +19,16 @@
  * Midazolam-Repetition beim Kind (geklärt mit dem Nutzer 10.12.2026): BPR Krampfanfall Kind gibt den Rahmen (> 10 kgKG max. 1 Repetition,
  *   < 10 kgKG keine), die SAA Midazolam begrenzt je Applikationsweg weiter: buccal 3 Mon.–4 J. keine Repetition (ab 5 J. einmalig),
  *   nasal (MAD) Repetition erst > 10 kgKG. Beides gilt zusammen – kein Widerspruch.
+ * Schritt 40 (20.12.2026): Meningokokkensepsis / Waterhouse-Friderichsen (tf8-kind, Quelle Themenabschnitt 3.2) und Abort / Ovarialtorsion /
+ *   Adnexitis (tf8-gyn, Quelle Notfallsanitäter Heute Kap. 34). Nicht übernommen: TA 3.2 „VEL 30 ml/kgKG“ (SAA VEL ≤ 12 J. 10 ml/kgKG),
+ *   Lehrbuch-Medikamente Metamizol / Buscopan 20 mg / Morphin 5–10 mg (es gilt der BPR Schmerzen mit den SAA-KI Schwangerschaft).
  * Lehrbuch / Leitlinie ohne SAA-Regel (so gekennzeichnet): Normwerttabelle Kind, Tubusformeln, S2k-LL 001/033 Medikamentensicherheit,
  * Magnesiumsulfat / Oxytocin / Tokolyse (Notarzt), PsychKG-Fristen (Landesrecht), S3-DAS (RASS, CAM-ICU). */
 window.ET_LERN.quellen.TF8 = 'Themenfeld-8-Kompendium (Sources/Themenfelder)';
 
 window.ET_LERN.themen.push(
   {
-    sub: 'tf8-kind', stand: '10.12.2026',
+    sub: 'tf8-kind', stand: '20.12.2026',
     kurz: 'Kinder sind keine kleinen Erwachsenen: wenig Reserve (kleine FRK, hoher O₂-Verbrauch), **Hypoxie → Bradykardie**, Schock wird lange kompensiert und kippt dann abrupt. Dazu die obere Atemwegsobstruktion (**Pseudokrupp vs. Epiglottitis**) nach BPR und die **Medikamentensicherheit** mit den SAA-Alters- und Gewichtsgrenzen.',
     abschnitte: [
       { t: 'Physiologische Besonderheiten', p: [
@@ -74,10 +77,18 @@ window.ET_LERN.themen.push(
         ['Glucose / VEL', '0,2 g/kgKG / 10 ml/kgKG (≤ 12 J.)'],
         ['Epinephrin Reanimation / Naloxon', '0,01 mg/kgKG / 0,01 mg/kgKG alle 2 min'],
         ['Krampfanfall Kind', 'BPR-Rahmen: Benzodiazepin nasal, buccal, i.m. oder rektal; > 10 kgKG max. 1 Repetition, < 10 kgKG keine. Dazu SAA Midazolam je Weg: buccal 3 Mon.–4 J. keine Repetition (ab 5 J. einmalig), nasal (MAD) Repetition erst > 10 kgKG']
-      ], q: 'SAA/BPR 2025, PDF-S. 43–71, 147' }
+      ], q: 'SAA/BPR 2025, PDF-S. 43–71, 147' },
+      { t: 'Fieber mit Petechien: Meningokokkensepsis / Waterhouse-Friderichsen', p: [
+        'Erreger **Neisseria meningitidis** (Tröpfchen), betroffen vor allem **Kinder und Jugendliche**. Verlauf **perakut** – innerhalb von Stunden vom „Infekt“ zum Schock.',
+        'Zeichen: hohes Fieber, Kopfschmerz, Meningismus, Lichtscheu, Bewusstseinstrübung, kalte Akren / Schock – und **nicht wegdrückbare Petechien** bis flächige Einblutungen (**Glastest**: die Flecken verblassen unter Druck nicht).',
+        '**Waterhouse-Friderichsen-Syndrom:** Endotoxine → Verbrauchskoagulopathie (**DIC**) und Einblutung in **beide Nebennierenrinden** → Ausfall von Kortisol und Aldosteron → Schock, der kaum auf Katecholamine anspricht; Letalität bis 90 %.',
+        'Vorgehen: **Eigenschutz** (FFP2, Schutzbrille, Kittel, Handschuhe; Patient mit Mund-Nasen-Schutz, wenn möglich) – **BPR Sepsis** (qSOFA / NEWS2), O₂ nach SAA (92–96 %), Zugang (im Schock i.o.), **VEL nach SAA** (≤ 12 J. 10 ml/kgKG, Repetition möglich), BZ, **Notarzt**, Voranmeldung. Antibiotika gibt es präklinisch nicht → keine Zeit vor Ort verlieren.',
+        'Infektionsschutz: **Meldepflicht nach § 6 IfSG** (bei Transport meldet die Klinik, § 8). Nach ungeschütztem engem Kontakt (z. B. Absaugen, Beatmung ohne Maske) **Chemoprophylaxe so früh wie möglich** – sofort über Betriebsarzt / Gesundheitsamt klären.'
+      ], q: 'Themenabschnitt 3.2, Block 6 und Antwort-Block (Frage 6.1); SAA/BPR 2025 (BPR Sepsis, SAA VEL, SAA Sauerstoff)' }
     ],
     merke: [
       'Bradykardie beim Kind = Hypoxie, bis das Gegenteil bewiesen ist.',
+      'Fieber + nicht wegdrückbare Petechien = Meningokokkensepsis, bis das Gegenteil bewiesen ist – Eigenschutz, BPR Sepsis, Notarzt.',
       'Kinder kompensieren lange und dekompensieren plötzlich – Rekap-Zeit und Bewusstsein im Verlauf beobachten.',
       'Pseudokrupp: Ruhe, Schoß der Eltern, Prednison 100 mg rektal, Epinephrin 4 mg vernebelt.',
       'Epiglottitis: kein Spatel, sitzen lassen, Notarzt.',
@@ -89,13 +100,15 @@ window.ET_LERN.themen.push(
       'Kompendium: O₂-Ziel „≥ 95 %“ beim Pseudokrupp – der BPR nennt nur „Sauerstoff bei Zyanose“, damit gilt die SAA Sauerstoff (92–96 %).',
       'Beim stabilen Pseudokrupp einen Zugang erzwingen – Weinen verstärkt die Obstruktion.',
       'Herzfrequenz 75/min beim Säugling für „normal“ halten – das ist bereits eine Hypoxie-Bradykardie.',
-      'Beim 2-jährigen Kind mit 12 kg nach buccalem Midazolam wiederholen, „weil > 10 kg“ – SAA buccal 1–4 J.: keine Repetition; nasal (MAD) wäre sie möglich.'
+      'Beim 2-jährigen Kind mit 12 kg nach buccalem Midazolam wiederholen, „weil > 10 kg“ – SAA buccal 1–4 J.: keine Repetition; nasal (MAD) wäre sie möglich.',
+      'Fieber mit roten Flecken für einen harmlosen Infekt halten – Glastest machen.',
+      'Themenabschnitt 3.2: VEL „30 ml/kgKG“ bei Sepsis – SAA VEL: ≤ 12 J. 10 ml/kgKG (Repetition möglich), > 12 J. 500–1.000 ml; der BPR Sepsis sagt nur „angepasste Volumengabe“.'
     ],
-    links: [['algo', 'pls'], ['mega', 'kind'], ['mega', 'saeugling'], ['fall', 'krupp'], ['fall', 'epiglottitis'], ['fall', 'fieberkrampf'], ['fall', 'fremdkoerper'], ['fall', 'verbrennung_kind'], ['med', 'adre'], ['med', 'predni'], ['med', 'midazolam'], ['med', 'paracetamol'], ['med', 'ibuprofen'], ['med', 'glukose'], ['inv', 'nasal'], ['inv', 'io']],
-    quellen: ['Themenfeld-8-Kompendium, PDF-S. 4–9', 'SAA/BPR 2025, PDF-S. 43–71, 147–148, 151–152']
+    links: [['fall', 'sepsis'], ['med', 'vel'], ['algo', 'pls'], ['mega', 'kind'], ['mega', 'saeugling'], ['fall', 'krupp'], ['fall', 'epiglottitis'], ['fall', 'fieberkrampf'], ['fall', 'fremdkoerper'], ['fall', 'verbrennung_kind'], ['med', 'adre'], ['med', 'predni'], ['med', 'midazolam'], ['med', 'paracetamol'], ['med', 'ibuprofen'], ['med', 'glukose'], ['inv', 'nasal'], ['inv', 'io']],
+    quellen: ['Themenfeld-8-Kompendium, PDF-S. 4–9', 'SAA/BPR 2025, PDF-S. 43–71, 147–148, 151–152, 157–158 (Sepsis)', 'Themenabschnitt 3.2, Block 6 (Meningokokkensepsis / Waterhouse-Friderichsen)']
   },
   {
-    sub: 'tf8-gyn', stand: '10.12.2026',
+    sub: 'tf8-gyn', stand: '20.12.2026',
     kurz: 'Schwangere: **Linksseitenlage**, Blutung in der Spätschwangerschaft **nie vaginal tasten**, viele SAA-Medikamente sind in der Schwangerschaft kontraindiziert. Geburt nach **BPR Geburtsbegleitung** in 5 Schritten, Neugeborenes nach **BPR Erstversorgung / NLS**, dazu die Komplikationen (Atonie, Nabelschnurvorfall, Schulterdystokie).',
     abschnitte: [
       { t: 'Schwangerschaft – was ändert sich?', p: [
@@ -112,6 +125,14 @@ window.ET_LERN.themen.push(
         ['Placenta praevia', 'Abfall entsprechend dem Blutverlust', 'schmerzlos, Uterus weich', 'plötzliche hellrote Blutung im 3. Trimenon'],
         ['Vorzeitige Plazentalösung', 'Schock stärker als die sichtbare Blutung', 'Dauerschmerz, brettharter Uterus', 'wenig dunkle Blutung, Kind akut gefährdet']
       ], q: 'Themenfeld-8-Kompendium, PDF-S. 10' },
+      { t: 'Unterbauchschmerz und Blutung: Abort, Ovarialtorsion, Adnexitis', p: [
+        'Bei **jeder Frau im gebärfähigen Alter** mit Unterbauchschmerz oder vaginaler Blutung: **letzte Regel / mögliche Schwangerschaft** erfragen – eine **EUG** ist bis zum Beweis des Gegenteils möglich (Schock, Schulterschmerz).',
+        'Analgesie nach **BPR Schmerzen**; ist eine Schwangerschaft möglich, die SAA-KI beachten (Ibuprofen, Butylscopolamin, Esketamin, Fentanyl, Nalbuphin).'
+      ], tab: [['Bild', 'Erkennen', 'Gefahr', 'Maßnahmen'],
+        ['**Abort (Fehlgeburt)**: bis zur 24. SSW; Frühabort bis Ende der 12. SSW', 'vaginale Blutung, oft wie eine verstärkte Regelblutung, evtl. Blutkoagel / Gewebe; Spätabort (ab ca. 16. SSW) **geburtsähnlich** mit Wehen', 'meist wenig Blutverlust; verbleibende Gewebereste → Entzündung, Nachblutung', 'sterile Vorlage, **Fritsch-Lagerung**, Kreislauf überwachen (Schock → BPR Schock), **immer gynäkologische Klinik**'],
+        ['**Ovarialtorsion** (Stieldrehung des Eierstocks)', 'plötzlicher **einseitiger, krampfartiger** Unterbauchschmerz, oft nach Drehbewegung (Sport, Tanzen), Zyste bekannt; keine Blutung, meist kreislaufstabil', 'venöse Stauung → Ischämie, **Nekrose des Eierstocks**; rechts **DD Appendizitis**', 'Knierolle, Analgesie nach BPR Schmerzen, zügig in die Gynäkologie'],
+        ['**Adnexitis / PID** (aufsteigende Infektion, meist Chlamydien)', 'über Tage zunehmende, oft **beidseitige** dumpfe Unterbauchschmerzen, **Fieber**, Ausfluss / Schmierblutung', 'Peritonitis, **Sepsis**', 'qSOFA / NEWS2 → ggf. **BPR Sepsis**; Analgesie nach BPR Schmerzen, Gynäkologie']
+      ], q: 'Notfallsanitäter Heute, Kap. 34 (Adnexitis, Stieldrehung, Fehlgeburt); Themenfeld-8-Kompendium, PDF-S. 10; SAA/BPR 2025 (BPR Schmerzen, Sepsis)' },
       { t: 'Maßnahmen bei Schwangerschaftsnotfällen', p: [
         'Blutung in der Spätschwangerschaft: **kein vaginales Tasten**, keine Tamponade; Fritsch-Lagerung (Vorlage vor die Vulva, Beine überkreuzt), Schocktherapie mit VEL, Notarzt, rascher Transport',
         'Präeklampsie / Eklampsie: Reizabschirmung, O₂ nach Bedarf, Linksseitenlage, Notarzt; **Urapidil ist in der Schwangerschaft SAA-KI**; Magnesiumsulfat ist Notarzt-Medikament',
@@ -146,9 +167,11 @@ window.ET_LERN.themen.push(
       'Blutung in der Spätschwangerschaft: nicht tasten, nicht tamponieren.',
       'Urapidil, TXA, Esketamin, Fentanyl, Nalbuphin: SAA-KI Schwangerschaft.',
       'Neugeborenes: abtrocknen, warm, stimulieren – Beatmung mit Raumluft, Kompression 3 : 1 erst bei HF < 60.',
-      'Atonie: Kind anlegen, Blase leer, Uterus halten und anreiben.'
+      'Atonie: Kind anlegen, Blase leer, Uterus halten und anreiben.',
+      'Unterbauchschmerz bei einer Frau im gebärfähigen Alter: immer nach der letzten Regel fragen – EUG?'
     ],
     fallen: [
+      'Ovarialtorsion als „Blinddarm“ abtun und die Gynäkologie nicht einplanen – der Eierstock ist zeitkritisch.',
       'Kompendium: „1 g TXA bei PPH“ als Rettungsdienst-Maßnahme – SAA Tranexamsäure: Indikation nur Trauma, KI Schwangerschaft; postpartal entscheidet der Notarzt.',
       'Neugeborenes initial mit 100 % O₂ beatmen – BPR NLS: Raumluft; FiO₂ 1,0 erst bei Thoraxkompressionen.',
       'NLS mit 15 : 2 oder ohne die 5 initialen Beatmungen.',
@@ -156,7 +179,7 @@ window.ET_LERN.themen.push(
       'Kompendium: Abnabelklemmen „3 cm Abstand“ – BPR Erstversorgung: 5 cm Abstand, 15–20 cm vom Nabel.'
     ],
     links: [['algo', 'neugeborene'], ['algo', 'nls'], ['score', 'apgar'], ['fall', 'geburt'], ['fall', 'geburt2'], ['fall', 'atonie'], ['fall', 'nabelschnur'], ['fall', 'eklampsie'], ['fall', 'venacava'], ['fall', 'praevia'], ['fall', 'eug'], ['med', 'urapidil'], ['med', 'txa'], ['med', 'midazolam'], ['med', 'vel'], ['med', 'adre']],
-    quellen: ['Themenfeld-8-Kompendium, PDF-S. 10–14', 'SAA/BPR 2025, PDF-S. 89–92, 127–128']
+    quellen: ['Themenfeld-8-Kompendium, PDF-S. 10–14', 'SAA/BPR 2025, PDF-S. 89–92, 127–128', 'Notfallsanitäter Heute, Kap. 34 (Adnexitis, Stieldrehung, Fehlgeburt)']
   },
   {
     sub: 'tf8-psych', stand: '10.12.2026',
@@ -238,6 +261,10 @@ window.ET_LERN.fragen.push(
   ['tf8-kind', 'Ein 4-jähriges Kind (16 kgKG) hat eine Unterarmfraktur mit NRS 8. Was darf der NotSan nach SAA geben?', ['Esketamin nasal 1 mg/kgKG = 16 mg', 'Ibuprofen 150 mg p.o. bzw. Paracetamol nach Gewicht', 'Morphin 0,05 mg/kgKG i.v.', 'Fentanyl 2 µg/kgKG nasal'], [0, 1], 'Opioide: keine Anwendung < 21 kgKG. Esketamin ab 10 kgKG möglich.', 'SAA/BPR 2025, PDF-S. 50, 57, 62'],
   ['tf8-kind', 'Welche Repetitionsregel nennt der BPR Krampfanfall Kind für das Benzodiazepin?', ['> 10 kgKG maximal 1 Repetition', '< 10 kgKG keine Repetition', 'beliebig wiederholen bis der Anfall endet', 'erst nach 20 min wiederholen'], [0, 1], 'Innerhalb dieses Rahmens gilt die SAA Midazolam je Weg: buccal erst ab 5 Jahren eine Repetition, nasal (MAD) erst > 10 kgKG.', 'SAA/BPR 2025, PDF-S. 147'],
   ['tf8-kind', 'Ben (2 Jahre, 12 kgKG) krampft seit 6 Minuten. Welche Aussagen zur Midazolam-Repetition stimmen?', ['nach 5 mg buccal ist keine Repetition erlaubt (SAA: 1–4 Jahre)', 'nach 5 mg nasal (MAD) ist eine Repetition möglich (> 10 kgKG)', 'der Applikationsweg entscheidet über die Repetition mit', 'buccal ist ab 10 kgKG immer eine Repetition erlaubt'], [0, 1, 2], 'BPR Krampfanfall Kind: > 10 kgKG max. 1 Repetition – die SAA Midazolam begrenzt je Weg weiter. Soll die Repetition offen bleiben, nasal geben.', 'SAA/BPR 2025, PDF-S. 61, 147'],
+  // ---------- tf8-kind Ergänzung (Schritt 40, 20.12.2026) ----------
+  ['tf8-kind', 'Ein 16-Jähriger (65 kg) hat seit dem Morgen hohes Fieber, Kopfschmerz und Lichtscheu. Jetzt: AF 26/min, RR 88/52 mmHg, HF 134/min, GCS 14, nicht wegdrückbare Flecken an den Beinen. Was ist richtig?', ['V.a. Meningokokkensepsis (Waterhouse-Friderichsen)', 'qSOFA 3 Punkte → Vorgehen nach BPR Sepsis', 'Eigenschutz mit FFP2-Maske, Schutzbrille, Kittel und Handschuhen', 'erst beim Hausarzt nachfragen, ob ein Infekt bekannt ist'], [0, 1, 2], 'Dazu O₂, Zugänge, VEL nach SAA, Notarzt, Voranmeldung – Antibiotika gibt es erst in der Klinik.', 'Themenabschnitt 3.2, Antwort-Block (Frage 6.1); SAA/BPR 2025, PDF-S. 157–158'],
+  ['tf8-kind', 'Was passiert beim Waterhouse-Friderichsen-Syndrom?', ['Verbrauchskoagulopathie (DIC) mit Haut- und Organblutungen', 'Einblutung in beide Nebennierenrinden mit Ausfall von Kortisol und Aldosteron', 'Schock, der kaum auf Katecholamine anspricht', 'Hypertonie durch einen Kortisolüberschuss'], [0, 1, 2], 'Perakute Meningokokkensepsis, Letalität bis 90 % – jede Minute zählt.', 'Themenabschnitt 3.2, Block 6'],
+  ['tf8-kind', 'Du hast einen Patienten mit V.a. Meningokokkensepsis ohne Maske abgesaugt und ihn in die Klinik gebracht. Was gilt jetzt?', ['Chemoprophylaxe für dich so früh wie möglich klären (Betriebsarzt / Gesundheitsamt)', 'die Meldung nach § 6 IfSG übernimmt die aufnehmende Klinik (§ 8 IfSG)', 'Meningokokken werden nicht von Mensch zu Mensch übertragen', 'erst bei eigenen Symptomen handeln'], [0, 1], 'Übertragung durch Tröpfchen; ein getragener Mund-Nasen-Schutz schützt meist zuverlässig.', 'Themenabschnitt 3.2, Block 6 (IfSG §§ 6, 8)'],
 
   // ---------- tf8-gyn ----------
   ['tf8-gyn', 'Welche SAA-Medikamente sind in der Schwangerschaft kontraindiziert?', ['Urapidil', 'Tranexamsäure', 'Esketamin', 'Paracetamol'], [0, 1, 2], 'Paracetamol steht bei Schwangerschaft nur unter „Vorsicht“. Ebenfalls KI: Fentanyl, Nalbuphin, Ibuprofen, Butylscopolamin, Dimetinden.', 'SAA/BPR 2025, PDF-S. 43–71'],
@@ -252,6 +279,10 @@ window.ET_LERN.fragen.push(
   ['tf8-gyn', 'Welche präduktale SpO₂ ist 5 Minuten nach der Geburt akzeptabel?', ['85 %', '60 %', '95 %', '100 %'], [0], '2 min 60 %, 3 min 70 %, 4 min 80 %, 5 min 85 %, 10 min 90 % – Messung an der rechten Hand.', 'SAA/BPR 2025, PDF-S. 89'],
   ['tf8-gyn', 'Was sind die 4 T der postpartalen Blutung?', ['Tonus', 'Trauma', 'Tissue (Plazentareste) und Thrombin', 'Temperatur'], [0, 1, 2], 'Tonus (Atonie) ist die häufigste Ursache.', 'TF8'],
   ['tf8-gyn', 'Darf der NotSan bei postpartaler Blutung nach SAA Tranexamsäure geben?', ['nein – SAA-Indikation ist nur das Trauma; Entscheidung des Notarztes', 'ja, immer 1 g', 'ja, aber nur vor der Geburt des Kindes', 'ja, 15 mg/kgKG ohne Höchstdosis'], [0], 'Das Kompendium nennt „1 g TXA bei PPH“ – das ist keine NotSan-Maßnahme nach SAA.', 'SAA/BPR 2025, PDF-S. 69'],
+  // ---------- tf8-gyn Ergänzung (Schritt 40, 20.12.2026) ----------
+  ['tf8-gyn', 'Eine 24-Jährige hat beim Tanzen plötzlich starke, krampfartige Schmerzen im rechten Unterbauch bekommen. Bekannt ist eine Eierstockzyste; keine Blutung, RR 125/80 mmHg. Welche Verdachtsdiagnosen musst du bedenken?', ['Ovarialtorsion (Stieldrehung)', 'Appendizitis', 'Extrauteringravidität', 'Placenta praevia'], [0, 1, 2], 'Immer nach der letzten Regel fragen – eine EUG ist bis zum Beweis des Gegenteils möglich. Eine Placenta praevia blutet in der Spätschwangerschaft.', 'Notfallsanitäter Heute, Kap. 34; Themenfeld-8-Kompendium, PDF-S. 10'],
+  ['tf8-gyn', 'Eine Frau in der 9. SSW hat eine Blutung wie eine starke Regelblutung mit Blutkoageln; RR 118/76 mmHg, HF 88/min. Was tust du?', ['sterile Vorlage und Fritsch-Lagerung', 'Kreislauf überwachen', 'Transport in eine gynäkologische Klinik', 'vaginal tasten, ob der Muttermund offen ist'], [0, 1, 2], 'Verbleibende Gewebereste können zu Entzündung oder Nachblutung führen. Schockzeichen → BPR Schock.', 'Notfallsanitäter Heute, Kap. 34'],
+  ['tf8-gyn', 'Eine 27-Jährige hat seit drei Tagen zunehmende Schmerzen im ganzen Unterbauch, 39,0 °C Fieber und Ausfluss. AF 24/min, RR 96/60 mmHg, wach und orientiert. Was ist richtig?', ['V.a. Adnexitis / PID – aufsteigende Infektion', 'qSOFA 2 Punkte (AF ≥ 22/min, RRsys ≤ 100 mmHg)', 'Vorgehen nach BPR Sepsis', 'harmlos – Vorstellung beim Hausarzt reicht'], [0, 1, 2], 'Auch bei GCS 15 sind es 2 Punkte. Schwangerschaft trotzdem erfragen (EUG?).', 'Notfallsanitäter Heute, Kap. 34; SAA/BPR 2025, PDF-S. 157–158'],
 
   // ---------- tf8-psych ----------
   ['tf8-psych', 'Was unterscheidet eine Psychose von einer Neurose?', ['bei der Psychose ist der Realitätsbezug gestört', 'Wahn und Halluzinationen sprechen für eine Psychose', 'bei der Neurose bleibt der Realitätsbezug erhalten', 'Neurosen sind immer organisch'], [0, 1, 2], 'Beispiele: Schizophrenie (Psychose), Angststörung (Neurose).', 'TF8'],
@@ -278,6 +309,9 @@ window.ET_LERN.karten.push(
   ['tf8-kind', 'SAA-Grenzen beim Kind – die wichtigsten?', ['< 21 kgKG: kein Morphin, Fentanyl, Nalbuphin', '< 10 kgKG: kein Esketamin, keine Midazolam-Analgosedierung', '< 3 J.: kein Amiodaron', '< 4 J.: kein Salbutamol; < 6 J.: kein Ipratropium'], 'SAA/BPR 2025, PDF-S. 43–71'],
   ['tf8-kind', 'Kinderdosen ohne Rechenfehler?', ['Glucose 0,2 g/kgKG', 'VEL 10 ml/kgKG', 'Epinephrin CPR 0,01 mg/kgKG', 'Naloxon 0,01 mg/kgKG alle 2 min'], 'SAA/BPR 2025, PDF-S. 49, 54, 64, 71'],
   ['tf8-kind', 'Krampfanfall Kind – Repetition?', ['BPR-Rahmen: > 10 kgKG max. 1 Repetition, < 10 kgKG keine', 'SAA Midazolam buccal: 3 Mon.–4 J. keine Repetition, ab 5 J. einmal', 'SAA Midazolam nasal (MAD): Repetition erst > 10 kgKG', 'der Weg entscheidet mit – beides prüfen'], 'SAA/BPR 2025, PDF-S. 61, 147'],
+  // ---------- tf8-kind Ergänzung (Schritt 40, 20.12.2026) ----------
+  ['tf8-kind', 'Wie gehst du bei Fieber mit nicht wegdrückbaren Petechien vor?', ['V.a. Meningokokkensepsis – perakut, oft Kinder / Jugendliche', 'Eigenschutz: FFP2, Schutzbrille, Kittel, Handschuhe; Patient mit Mund-Nasen-Schutz', 'BPR Sepsis: O₂ 92–96 %, Zugang (im Schock i.o.), VEL nach SAA (≤ 12 J. **10 ml/kgKG**)', 'Notarzt, Voranmeldung, keine Zeit verlieren (Antibiose erst in der Klinik)'], 'Themenabschnitt 3.2, Block 6; SAA/BPR 2025, PDF-S. 157–158, 71'],
+  ['tf8-kind', 'Was ist das Waterhouse-Friderichsen-Syndrom?', ['perakute Verlaufsform der Meningokokkensepsis', 'Endotoxine → DIC: flächige Haut- und Organblutungen', 'Einblutung in beide Nebennierenrinden → Kortisol- und Aldosteronausfall', 'katecholaminrefraktärer Schock, Letalität bis **90 %**'], 'Themenabschnitt 3.2, Block 6'],
 
   // ---------- tf8-gyn ----------
   ['tf8-gyn', 'SAA-KI Schwangerschaft – welche Medikamente?', ['Urapidil, Tranexamsäure', 'Esketamin, Fentanyl, Nalbuphin', 'Ibuprofen, Butylscopolamin, Dimetinden', 'Midazolam zur Analgosedierung; ASS im letzten Trimenon'], 'SAA/BPR 2025, PDF-S. 43–71'],
@@ -289,6 +323,11 @@ window.ET_LERN.karten.push(
   ['tf8-gyn', 'Präduktale SpO₂-Ziele nach Geburt?', ['2 min 60 %', '3 min 70 %', '4 min 80 %', '5 min 85 %', '10 min 90 %'], 'SAA/BPR 2025, PDF-S. 89'],
   ['tf8-gyn', 'Postpartale Blutung / Atonie – Maßnahmen?', ['4 T: Tonus, Trauma, Tissue, Thrombin', 'Kind anlegen, Blase entleeren', 'Uterus halten und anreiben, VEL', 'Notarzt: Oxytocin; TXA ärztlich'], 'SAA/BPR 2025, PDF-S. 128'],
   ['tf8-gyn', 'Nabelschnurvorfall und Schulterdystokie?', ['Vorfall: Becken hoch, vorangehenden Teil hochhalten, Schnur feucht-warm, Eiltransport', 'Dystokie: McRoberts + suprasymphysärer Druck', 'nie am Kopf ziehen, kein Fundusdruck'], 'TF8'],
+  // ---------- tf8-gyn Ergänzung (Schritt 40, 20.12.2026) ----------
+  ['tf8-gyn', 'Unterbauchschmerz bei einer Frau im gebärfähigen Alter: welche lebensbedrohliche Ursache musst du immer bedenken, und was fragst du deshalb?', ['**EUG** – bis zum Beweis des Gegenteils möglich (Schock, Schulterschmerz)', 'deshalb: letzte Regel, mögliche Schwangerschaft, Mutterpass erfragen', 'weitere DD: Ovarialtorsion, Adnexitis / PID, Appendizitis, Nierenkolik', 'Analgesie: SAA-KI Schwangerschaft beachten'], 'Themenfeld-8-Kompendium, PDF-S. 10; Themenfeld-6-Kompendium'],
+  ['tf8-gyn', 'Wie versorgst du eine Patientin mit Fehlgeburt (Abort)?', ['Leitsymptom: Blutung wie eine verstärkte Regel, evtl. Koagel / Gewebe; Spätabort (ab ca. 16. SSW) geburtsähnlich', 'sterile Vorlage, Fritsch-Lagerung, Kreislauf überwachen', 'Schockzeichen → BPR Schock', 'immer gynäkologische Klinik (Gewebereste → Entzündung, Nachblutung)'], 'Notfallsanitäter Heute, Kap. 34'],
+  ['tf8-gyn', 'Woran erkennst du eine Ovarialtorsion (Stieldrehung)?', ['plötzlicher **einseitiger, krampfartiger** Unterbauchschmerz', 'oft nach Drehbewegung (Sport, Tanzen), Zyste bekannt', 'keine Blutung, meist kreislaufstabil', 'rechts: DD Appendizitis – und immer an eine EUG denken'], 'Notfallsanitäter Heute, Kap. 34; Themenfeld-8-Kompendium, PDF-S. 10'],
+  ['tf8-gyn', 'Welche Zeichen sprechen für eine Adnexitis / PID?', ['aufsteigende Infektion (meist Chlamydien), Beginn über Tage', 'oft beidseitige, dumpfe Unterbauchschmerzen', 'Fieber, Ausfluss / Schmierblutung', 'Gefahr: Peritonitis, Sepsis → qSOFA / NEWS2'], 'Notfallsanitäter Heute, Kap. 34'],
 
   // ---------- tf8-psych ----------
   ['tf8-psych', 'Psychiatrischer Notfall – erste Schritte?', ['Eigenschutz: Abstand, Fluchtweg, Waffen?, Polizei', '<c>ABCDE + BZ, SpO₂, Temperatur, EKG', 'Fremdanamnese', 'Talk down'], 'TF8'],

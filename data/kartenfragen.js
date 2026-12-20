@@ -205,5 +205,16 @@ window.ET_KARTEN_FRONT = {
   'Welche Aussagen zur angeborenen Abwehr stimmen?':
     'Angeborene Abwehr: Wann wirkt sie und welche Zellen und Systeme gehören dazu?',
   'Welche Aussage zur Kontamination stimmt?':
-    'Was bedeutet Kontamination?'
+    'Was bedeutet Kontamination?',
+  // ---- Schritt 40 (20.12.2026): TF6 tox / spez, TF8 kind / gyn
+  'Eine 19-Jährige (60 kg) hat vor 3 Stunden 20 Tabletten Paracetamol 500 mg oral eingenommen. Ihr ist nur leicht übel. Was ist richtig?':
+    'Eine 19-Jährige (60 kg) hat vor 3 Stunden 10 g Paracetamol oral eingenommen und hat kaum Beschwerden. Warum muss sie trotzdem in die Klinik, und was nimmst du mit?',
+  'Welche Aussagen zu synthetischen Cannabinoiden („Spice“) stimmen?':
+    'Warum sind synthetische Cannabinoide („Spice“) gefährlicher als Cannabis, und welche Symptome machen sie?',
+  'Ein 72-Jähriger mit Vorhofflimmern sieht seit 20 Minuten auf dem rechten Auge plötzlich nichts mehr. Keine Schmerzen, keine Lichtblitze, RR 178/96 mmHg. Was ist richtig?':
+    'Ein 72-Jähriger mit Vorhofflimmern ist seit 20 Minuten auf dem rechten Auge schmerzlos erblindet, RR 178/96 mmHg. Welchen Verdacht hast du, und wie gehst du mit Diagnostik und Blutdruck vor?',
+  'Ein 16-Jähriger (65 kg) hat seit dem Morgen hohes Fieber, Kopfschmerz und Lichtscheu. Jetzt: AF 26/min, RR 88/52 mmHg, HF 134/min, GCS 14, nicht wegdrückbare Flecken an den Beinen. Was ist richtig?':
+    'Ein 16-Jähriger hat hohes Fieber, Lichtscheu, AF 26/min, RR 88/52 mmHg, HF 134/min, GCS 14 und nicht wegdrückbare Flecken an den Beinen. Welchen Verdacht hast du, wie viele qSOFA-Punkte hat er, und wie schützt du dich?',
+  'Eine 27-Jährige hat seit drei Tagen zunehmende Schmerzen im ganzen Unterbauch, 39,0 °C Fieber und Ausfluss. AF 24/min, RR 96/60 mmHg, wach und orientiert. Was ist richtig?':
+    'Eine 27-Jährige hat seit drei Tagen Unterbauchschmerzen, 39,0 °C Fieber, Ausfluss, AF 24/min und RR 96/60 mmHg (wach, orientiert). Welchen Verdacht hast du, wie viele qSOFA-Punkte hat sie, und nach welchem BPR gehst du vor?'
 };

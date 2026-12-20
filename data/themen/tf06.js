@@ -212,7 +212,7 @@ window.ET_LERN.themen.push(
 
   // ======================= 6.4 Intoxikationen & Anaphylaxie =======================
   {
-    sub: 'tf6-tox', stand: '06.12.2026',
+    sub: 'tf6-tox', stand: '20.12.2026',
     kurz: 'Erst **Eigenschutz**, dann ABCDE. Toxidrome geben die Richtung, die meisten Vergiftungen werden **symptomatisch** behandelt. Spezifisch handelt der NotSan bei Opioiden (**Naloxon**), Rauchgas / CO (**FiO₂ 1,0**) und Anaphylaxie (**Epinephrin i.m.**).',
     abschnitte: [
       { t: 'BPR Intoxikation', p: [
@@ -241,6 +241,17 @@ window.ET_LERN.themen.push(
         'Therapie: Rettung durch Feuerwehr, **15 l/min über Reservoirmaske (FiO₂ 1,0)** unabhängig von der SpO₂; schwere Fälle (Bewusstlosigkeit, Schwangere) ggf. Druckkammer.',
         'Alkylphosphate: Kontaktgift → **Eigenschutz**, Kleidung entfernen, Haut spülen; keine Mund-zu-Mund-Beatmung. Hochdosiertes Atropin und Obidoxim sind **notärztlich**.'
       ], q: 'SAA/BPR 2025, PDF-S. 68 (Sauerstoff), 141; Themenfeld-6-Kompendium, PDF-S. 16–18' },
+      { t: 'Paracetamol, GHB und Cannabis', tab: [['Substanz', 'Leitzeichen', 'Gefahr', 'Präklinisch'],
+        ['**Paracetamol** (Suizidversuch, Dosierfehler beim Kind)', 'anfangs kaum: Übelkeit, Erbrechen (< 24 h), dann **beschwerdearme Latenz** (24–48 h)', 'toxisch ab **≥ 150 mg/kgKG in 24 h** (Erwachsene ca. 7,5 g): Abbauprodukt NAPQI → **Leberzellnekrose**; nach > 48 h Leberversagen (Ikterus, Hypoglykämie, Gerinnungsstörung, Enzephalopathie)', 'symptomatisch, BZ; **Einnahmezeit und Menge** erfragen, Packungen asservieren, **immer Klinik** – auch wenn es dem Patienten gut geht. Antidot **Acetylcystein** nur klinisch, am wirksamsten innerhalb von ca. **10 h**'],
+        ['**GHB** („Liquid Ecstasy“, K.-o.-Tropfen)', 'Euphorie, Enthemmung, dann Somnolenz bis **Koma**, Bradykardie, Erbrechen, **Erinnerungslücke**', 'ab ca. 3 g **Atemdepression**, Aspiration; Alkohol verstärkt die Wirkung', 'Atemweg sichern, Seitenlage bzw. Beatmung, Monitoring; **kein Antidot** (Naloxon wirkt nicht); bei V.a. K.-o.-Tropfen Getränkereste und Hinweise sichern, Klinik informieren'],
+        ['**Cannabis** / **synthetische Cannabinoide** („Spice“)', 'Cannabis: Tachykardie, Angst / Panik, Übelkeit, Halluzinationen; synthetische Cannabinoide zusätzlich Agitation, Erbrechen, **Krampfanfälle**', 'Cannabis geraucht selten schwer; synthetische Cannabinoide wirken um ein Vielfaches stärker als THC → häufig schwere Verläufe', 'Reizabschirmung, **Talk down**, symptomatisch, 12-Kanal-EKG; Krampfanfall nach BPR Krampfanfall (SAA Midazolam)']
+      ], q: 'Notfallsanitäter Heute, Kap. 40 (Toxikologische Notfälle); SAA/BPR 2025, PDF-S. 141' },
+      { t: 'Serotonin-Syndrom', p: [
+        'Ursache: **Serotonin-Überschuss**, meist durch Kombination serotonerger Mittel – **SSRI / SSNRI** (z. B. Citalopram, Venlafaxin) mit **MAO-Hemmern**, Parkinsonmitteln (Selegilin, Rasagilin) oder Opioiden. Die SAA Fentanyl nennt **serotonerge Wirkungen** als UAW.',
+        'Trias: **vegetativ** (Fieber, Tachykardie, Schwitzen, Durchfall) – **psychisch** (Agitiertheit, Verwirrtheit) – **neuromuskulär** (Tremor, **Hyperreflexie, Klonus**). Schwerer Verlauf: Hyperthermie, Rhabdomyolyse, DIC.',
+        'Abgrenzen: **malignes neuroleptisches Syndrom** (Neuroleptika, **Rigor** statt Klonus, CK-Anstieg), **anticholinerges** Toxidrom (trockene, heiße Haut), sympathomimetisches Toxidrom (Kokain, Amphetamine), Sepsis.',
+        'Präklinisch: Medikamentenplan sichern, **Temperatur** messen, **kühlen**, VEL, 12-Kanal-EKG, Notarzt. Benzodiazepine gegen die Agitation sind ärztlich – die **SAA Midazolam** hat keine Indikation für Erregungszustände (nur Krampfanfall und Analgosedierung).'
+      ], q: 'Themenabschnitt 3.4, Block 6; SAA/BPR 2025 (SAA Fentanyl, Midazolam)' },
       { t: 'Anaphylaxie: Schweregrade', tab: [['Grad', 'Zeichen'],
         ['I', 'nur Haut: Juckreiz, Flush, Urtikaria, Angioödem'],
         ['II', 'zusätzlich Übelkeit / Krämpfe, Heiserkeit, Dyspnoe, Tachykardie, RR-Abfall'],
@@ -268,9 +279,13 @@ window.ET_LERN.themen.push(
       'Opioid: Beatmen geht vor Naloxon; Naloxon **titrieren**, nicht wachspritzen.',
       'CO: SpO₂ glaubt man nicht – 15 l/min über Reservoirmaske.',
       'Anaphylaxie ab A-, B-, C- oder D-Problem: **Epinephrin i.m.**, alle 5 min wiederholbar.',
-      'Dimetinden erst ab 12 Jahren; Prednisolon beim Kind nach Gewicht (50 / 100 mg) oder 100 mg rektal.'
+      'Dimetinden erst ab 12 Jahren; Prednisolon beim Kind nach Gewicht (50 / 100 mg) oder 100 mg rektal.',
+      'Paracetamol-Überdosis: Wer sich gut fühlt, ist nicht außer Gefahr – Leberversagen kommt nach 2 Tagen.',
+      'Serotonin-Syndrom: Fieber + Agitation + Klonus nach neuem Antidepressivum oder Medikamentenkombination.'
     ],
     fallen: [
+      'Nach Paracetamol-Überdosis den beschwerdefreien Patienten zu Hause lassen – das Antidot wirkt nur früh.',
+      'Beim komatösen GHB-Patienten auf Naloxon hoffen – GHB ist kein Opioid; Atemweg und Beatmung entscheiden.',
       'Naloxon 0,4 mg unverdünnt als Bolus – Entzug, Erbrechen, Aspiration, Lungenödem.',
       'Bei CO „SpO₂ 99 %, alles gut“ – das Pulsoxymeter misst CO-Hb mit.',
       'Kortison oder Dimetinden vor Epinephrin – tödliche Verzögerung.',
@@ -278,8 +293,8 @@ window.ET_LERN.themen.push(
       'Kompendium: VEL Kind 20 ml/kgKG – die SAA VEL nennt 10 ml/kgKG (Repetition möglich).',
       'Kompendium: „Transportverweigerung nach Naloxon unzulässig“ – ein einwilligungsfähiger Patient darf ablehnen; dann aufklären, Notarzt, dokumentieren.'
     ],
-    links: [['fall', 'opioid'], ['fall', 'co'], ['fall', 'alkylphosphat'], ['fall', 'anaphylaxie'], ['fall', 'aproblem'], ['med', 'naloxon'], ['med', 'sauerstoff'], ['med', 'adre'], ['med', 'salbu'], ['med', 'dimetinden'], ['med', 'predni'], ['med', 'vel'], ['inv', 'cpap'], ['inv', 'im']],
-    quellen: ['Themenfeld-6-Kompendium, PDF-S. 16–21', 'SAA/BPR 2025, PDF-S. 118 (Anaphylaxie), 141 (Intoxikation), 48–49, 64, 66, 68, 71']
+    links: [['fall', 'opioid'], ['fall', 'co'], ['fall', 'alkylphosphat'], ['fall', 'anaphylaxie'], ['fall', 'aproblem'], ['med', 'naloxon'], ['med', 'sauerstoff'], ['med', 'adre'], ['med', 'salbu'], ['med', 'dimetinden'], ['med', 'predni'], ['med', 'vel'], ['med', 'paracetamol'], ['med', 'midazolam'], ['med', 'fentanyl'], ['inv', 'cpap'], ['inv', 'im']],
+    quellen: ['Themenfeld-6-Kompendium, PDF-S. 16–21', 'SAA/BPR 2025, PDF-S. 118 (Anaphylaxie), 141 (Intoxikation), 48–49, 64, 66, 68, 71', 'Notfallsanitäter Heute, Kap. 40 (Paracetamol, GHB, Cannabinoide)', 'Themenabschnitt 3.4, Block 6 (Serotonin-Syndrom)']
   },
   {
     sub: 'tf6-spez', stand: '20.12.2026',
@@ -289,14 +304,17 @@ window.ET_LERN.themen.push(
         '**Verätzung:** sofort und lange spülen (Wasser / Spüllösung, Lidspreizung, von innen nach außen; auf dem RTW Köln: phosphatfreie Augenspüllösung 500 ml im Wärmefach); **Laugen** sind gefährlicher als Säuren (Kolliquationsnekrose, dringen tief ein). Feste Partikel (z. B. **Kalk**) vorher trocken entfernen. Augenklinik.',
         '**Perforierende Verletzung:** Fremdkörper **nicht entfernen**, keinen Druck aufs Auge; **beide Augen** druckfrei steril abdecken (Mitbewegung), Oberkörper ca. 30° hoch. Hinweise: entrundete Pupille, Blut in der Vorderkammer. Analgesie nach BPR Schmerzen – **SAA Esketamin: Vorsicht** bei erhöhtem Augeninnendruck und perforierenden Augenverletzungen.',
         '**Netzhautablösung (Amotio retinae):** **schmerzlos**; **Lichtblitze**, „**Rußregen**“, ein von außen vorrückender **Schatten / Vorhang** im Gesichtsfeld. Beide Augen abdecken, ruhiger, erschütterungsarmer Transport in die Augenklinik.',
-        '**Akuter Glaukomanfall:** steinharter, geröteter Bulbus, weite lichtstarre Pupille, Kopfschmerz, Erbrechen (DD Schlaganfall / Migräne). **Engwinkelglaukom ist KI** für Atropin, Ipratropiumbromid, Butylscopolamin und Dimenhydrinat (SAA).'
-      ], q: 'Themenabschnitt 3.2, Block 2; SAA/BPR 2025 (SAA Esketamin, Atropin, Ipratropiumbromid, Butylscopolamin, Dimenhydrinat)' },
+        '**Akuter Glaukomanfall:** steinharter, geröteter Bulbus, weite lichtstarre Pupille, Kopfschmerz, Erbrechen (DD Schlaganfall / Migräne). **Engwinkelglaukom ist KI** für Atropin, Ipratropiumbromid, Butylscopolamin und Dimenhydrinat (SAA).',
+        '**Zentralarterienverschluss (ZAV):** **schlagartige, schmerzlose** einseitige Erblindung (Embolus in der A. centralis retinae), oft nach Vorboten (**Amaurosis fugax** = flüchtige Erblindung). Die Netzhaut stirbt rasch ab – das ist ein **Schlaganfall des Auges**: BE-FAST, BZ, 12-Kanal-EKG, Vorgehen nach **BPR Schlaganfall** (RR erst > 220/120 mmHg senken, kein ASS / Heparin), Voranmeldung.',
+        '**Verblitzung** (UV-Strahlung: Schweißen ohne Schutz, Schneeblindheit): nach **3–12 Stunden Latenz** an **beiden Augen** Lichtscheu, Lidkrampf, Tränenfluss, Fremdkörpergefühl. Lichtschutz, feucht-kühlende Kompressen, Analgesie nach BPR Schmerzen, Augenarzt.'
+      ], q: 'Themenabschnitt 3.2, Block 2; SAA/BPR 2025 (SAA Esketamin, Atropin, Ipratropiumbromid, Butylscopolamin, Dimenhydrinat; BPR Schlaganfall)' },
       { t: 'HNO-Notfälle', p: [
         '**Nasenbluten:** über 80 % vorne am **Locus Kiesselbachii**. Läuft trotz Vorbeugen Blut den Rachen hinunter → **hintere Blutung** (schwer zu stillen, v. a. unter Antikoagulation). Maßnahmen: **sitzen, Kopf nach vorn**, Blut ausspucken lassen, Nasenflügel **10 min** zusammendrücken, kalter Umschlag im Nacken. Blutdrucksenkung nur nach **BPR Hypertensiver Notfall** (SAA Urapidil).',
         '**Nasenbluten mit klarer Flüssigkeit nach Trauma** = V.a. **Schädelbasisfraktur** (Liquor): nichts in die Nase stecken, nicht schnäuzen, nur locker steril vorlegen.',
         '**Schwindel:** **Morbus Menière** = Trias Drehschwindel, Tinnitus, einseitige Hörminderung (Endolymphhydrops); **Neuritis vestibularis** = tagelanger Drehschwindel ohne Hörminderung; **zentraler Schwindel** (Kleinhirn / Hirnstamm) = Schlaganfall. Schwindel ist im **BE-FAST** das „B“ – bei Verdacht immer Stroke Unit.',
         '**HINTS** (ärztliche Untersuchung): normaler Kopfimpulstest, richtungswechselnder oder vertikaler Nystagmus und vertikale Schielstellung (Skew) sprechen für eine **zentrale** Ursache.',
-        '**Nachblutung nach Tonsillektomie** (typisch **Tag 5–8**): Schock und Aspiration drohen – sitzen und vorbeugen bzw. Seitenlage, **Absaugbereitschaft**, O₂, Zugänge, VEL nach BPR Schock, **Notarzt**, HNO-Klinik. Keine Rückenlage.'
+        '**Nachblutung nach Tonsillektomie** (typisch **Tag 5–8**): Schock und Aspiration drohen – sitzen und vorbeugen bzw. Seitenlage, **Absaugbereitschaft**, O₂, Zugänge, VEL nach BPR Schock, **Notarzt**, HNO-Klinik. Keine Rückenlage.',
+        '**Hörsturz:** plötzliche, meist **einseitige Hörminderung** ohne erkennbare Ursache, oft mit Tinnitus und Druckgefühl (Durchblutungsstörung des Innenohrs). Abgrenzen: **Knalltrauma** (Schuss: Innenohr, Tinnitus), **Explosionstrauma** (zusätzlich Trommelfellriss), ototoxische Medikamente (z. B. Furosemid). Kommen Schwindel, Doppelbilder oder Ataxie dazu → wie Schlaganfall behandeln.'
       ], q: 'Themenabschnitt 3.2, Block 3; SAA/BPR 2025 (BPR Schlaganfall, BPR Hypertensiver Notfall, BPR Schock)' },
       { t: 'Endokrine Krisen', p: [
         '**Addison-Krise** (Nebenniereninsuffizienz, oft ausgelöst durch Infekt / Erbrechen): **Aldosteronmangel** → Natrium- und Wasserverlust, **Hyperkaliämie**; **Kortisolmangel** → **Hypoglykämie**, Schock, der kaum auf Volumen anspricht; oft heftige Bauchschmerzen.',
@@ -325,6 +343,7 @@ window.ET_LERN.themen.push(
     ],
     merke: [
       'Netzhautablösung tut nicht weh: Lichtblitze, Rußregen, Vorhang.',
+      'Schlagartige, schmerzlose Erblindung eines Auges = Zentralarterienverschluss – wie Schlaganfall behandeln.',
       'Perforierende Augenverletzung: Fremdkörper bleibt, beide Augen abdecken – SAA Esketamin: Vorsicht.',
       'Engwinkelglaukom = SAA-KI für Atropin, Ipratropiumbromid, Butylscopolamin und Dimenhydrinat.',
       'Hodentorsion: Nekrose nach 4–6 h – sofort in die Urologie.',
@@ -333,6 +352,8 @@ window.ET_LERN.themen.push(
     ],
     fallen: [
       'Schmerzlosen Sehverlust mit „Vorhang“ für harmlos halten.',
+      'Beim Zentralarterienverschluss ASS geben oder den Blutdruck senken – es gilt der BPR Schlaganfall.',
+      'Beim Schweißer mit beidseitigen Augenschmerzen am Abend nach Fremdkörper suchen und die Verblitzung übersehen.',
       'Bei Schwindel kein BE-FAST machen – zentraler Schwindel ist ein Schlaganfall.',
       'Nach Tonsillektomie flach auf den Rücken legen (Aspiration).',
       'Bei Blut am Harnröhrenausgang einen Katheter legen wollen.',
@@ -398,6 +419,12 @@ window.ET_LERN.fragen.push(
   ['tf6-tox', 'Ein 8-jähriges Kind (26 kg) mit Anaphylaxie Grad III. Welche Medikamente sind nach SAA richtig?', ['Epinephrin 0,3 mg i.m.', 'Prednisolon 50 mg i.v. oder 100 mg rektal', 'VEL 10 ml/kgKG', 'Dimetinden 4 mg i.v.'], [0, 1, 2], 'Dimetinden erst ab 12 Jahren.', 'SAA/BPR 2025, PDF-S. 118, 48, 66, 71'],
   ['tf6-tox', 'Warum zeigen Patienten im anaphylaktischen Schock oft eine warme, rote Haut?', ['Histamin weitet die Gefäße (distributiver Schock)', 'Kapillarleck mit relativem Volumenmangel', 'Fieber durch die Allergie', 'weil kein Schock vorliegt'], [0, 1], 'Anders als im hämorrhagischen Schock fehlt anfangs die Zentralisation.', 'TF6'],
   ['tf6-tox', 'Warum gehört ein stabilisierter Anaphylaxie-Patient trotzdem in die Klinik?', ['biphasischer Verlauf in 5–20 % nach Stunden', 'Epinephrin wirkt nur kurz', 'Überwachung über mehrere Stunden nötig', 'nur wegen der Dokumentation'], [0, 1, 2], 'Spätreaktion ohne erneuten Allergenkontakt möglich.', 'TF6'],
+  // ---------- tf6-tox Ergänzung (Schritt 40, 20.12.2026) ----------
+  ['tf6-tox', 'Eine 19-Jährige (60 kg) hat vor 3 Stunden 20 Tabletten Paracetamol 500 mg oral eingenommen. Ihr ist nur leicht übel. Was ist richtig?', ['Transport in die Klinik – die Leberschädigung zeigt sich erst nach 1–2 Tagen', 'Einnahmezeit, Menge und Packungen mitnehmen', 'das Antidot Acetylcystein (Klinik) wirkt am besten früh, innerhalb von ca. 10 h', 'ohne stärkere Beschwerden kann sie zu Hause bleiben'], [0, 1, 2], '10 g sind über 150 mg/kgKG – toxisch. Nach einem Suizidversuch gehört außerdem die psychiatrische Abklärung dazu.', 'Notfallsanitäter Heute, Kap. 40'],
+  ['tf6-tox', 'Eine 22-Jährige liegt auf einer Party bewusstlos am Boden; Freunde berichten von „Liquid Ecstasy“ (GHB). AF 7/min, SpO₂ 86 %. Was tust du zuerst?', ['Atemweg freimachen und mit Beutel-Maske und O₂ beatmen', 'Naloxon 0,4 mg i.v. als Antidot gegen GHB', 'Midazolam gegen die zu erwartende Unruhe', 'in Seitenlage ausschlafen lassen, ohne Monitoring'], [0], 'GHB ist kein Opioid und hat kein Antidot – Atemweg und Beatmung entscheiden.', 'Notfallsanitäter Heute, Kap. 40; SAA/BPR 2025, PDF-S. 141'],
+  ['tf6-tox', 'Welche Aussagen zu synthetischen Cannabinoiden („Spice“) stimmen?', ['sie wirken um ein Vielfaches stärker als THC', 'Krampfanfälle sind möglich', 'Tachykardie und Erbrechen sind häufig', 'Miosis mit Atemdepression wie bei Opioiden ist typisch'], [0, 1, 2], 'Geraucht führt Cannabis selten zu schweren Verläufen, synthetische Cannabinoide dagegen häufig.', 'Notfallsanitäter Heute, Kap. 40'],
+  ['tf6-tox', 'Eine Patientin nimmt seit Jahren Citalopram, seit gestern zusätzlich ein neues Medikament. Jetzt: 39,2 °C, HF 128/min, BZ 110 mg/dl, Schwitzen, Unruhe, Zittern, gesteigerte Reflexe mit Klonus. Woran denkst du?', ['Serotonin-Syndrom', 'anticholinerges Toxidrom', 'malignes neuroleptisches Syndrom', 'Hypoglykämie'], [0], 'Anticholinerg: trockene, heiße Haut. MNS: Neuroleptika und Rigor statt Klonus. Der BZ ist normal.', 'Themenabschnitt 3.4, Block 6'],
+  ['tf6-tox', 'Was tust du präklinisch bei einem Serotonin-Syndrom?', ['Temperatur messen und kühlen', 'VEL, 12-Kanal-EKG, Notarzt', 'Medikamentenplan und Packungen sichern', 'Midazolam nach SAA gegen die Unruhe'], [0, 1, 2], 'Die SAA Midazolam nennt nur Krampfanfall und Analgosedierung – Benzodiazepine gegen die Agitation gibt der Notarzt.', 'Themenabschnitt 3.4, Block 6; SAA/BPR 2025 (SAA Midazolam)'],
   // ---------- tf6-spez (Schritt 39.5b, 20.12.2026) ----------
   ['tf6-spez', 'Eine 60-Jährige sieht seit einer Stunde Lichtblitze, „Rußregen“ und einen dunklen Schatten, der von außen ins Gesichtsfeld wandert. Sie hat keine Schmerzen. Woran denkst du?', ['Netzhautablösung (Amotio retinae)', 'akuter Glaukomanfall', 'Migräne ohne Kopfschmerz', 'Bindehautentzündung'], [0], 'Der Glaukomanfall ist schmerzhaft mit hartem, rotem Auge.', 'Themenabschnitt 3.2, Block 2'],
   ['tf6-spez', 'Was tust du bei einer perforierenden Augenverletzung mit steckendem Metallsplitter?', ['Splitter belassen', 'beide Augen druckfrei steril abdecken', 'Oberkörper etwa 30° hoch, Augenklinik', 'Splitter vorsichtig mit der Pinzette entfernen'], [0, 1, 2], 'Fremdkörper werden präklinisch nie entfernt; beide Augen abdecken verhindert Mitbewegungen.', 'Themenabschnitt 3.2, Block 2'],
@@ -409,7 +436,11 @@ window.ET_LERN.fragen.push(
   ['tf6-spez', 'Welche Befunde sprechen für eine thyreotoxische Krise und gegen ein Myxödem-Koma?', ['Fieber und warme, feuchte Haut', 'Tachykardie oder Vorhofflimmern', 'Unruhe bis Delir', 'Hypothermie und Bradykardie'], [0, 1, 2], 'Hypothermie, Bradykardie und Hypoventilation kennzeichnen das Myxödem-Koma.', 'Themenabschnitt 3.2, Block 4'],
   ['tf6-spez', 'Ein 14-Jähriger hat plötzlich starke Schmerzen im linken Hoden und erbricht. Woran denkst du, und wie gehst du vor?', ['V.a. Hodentorsion – Nekrose nach 4–6 Stunden', 'sofort in Urologie / Kinderchirurgie mit Voranmeldung', 'Analgesie nach BPR Schmerzen', 'Hoden zurückdrehen, bevor du transportierst'], [0, 1, 2], 'Repositionsversuche gehören nicht in den Rettungsdienst.', 'Themenabschnitt 3.2, Block 5'],
   ['tf6-spez', 'Ein Bergsteiger auf 3.800 m hat Luftnot, Husten mit schaumigem Auswurf und Rasselgeräusche. Was ist die wichtigste Maßnahme?', ['Abstieg bzw. Abtransport ohne Eigenanstrengung', 'Furosemid und weiter aufsteigen', 'Nitrospray und abwarten', 'körperliche Aktivität zur Akklimatisierung'], [0], 'HAPE: Abstieg und Sauerstoff; Medikamente und Überdrucksack sind ärztlich.', 'Themenabschnitt 3.2, Block 7'],
-  ['tf6-spez', 'Warum reicht bei Clostridioides difficile die alkoholische Händedesinfektion allein nicht?', ['Alkohol tötet die Sporen nicht ab', 'C. difficile wird aerogen übertragen', 'Alkohol greift die Handschuhe an', 'C. difficile ist ein Virus'], [0], 'Nach der Desinfektion Hände mit Wasser und Seife waschen; Flächen sporozid desinfizieren.', 'Themenabschnitt 3.2, Block 6']
+  ['tf6-spez', 'Warum reicht bei Clostridioides difficile die alkoholische Händedesinfektion allein nicht?', ['Alkohol tötet die Sporen nicht ab', 'C. difficile wird aerogen übertragen', 'Alkohol greift die Handschuhe an', 'C. difficile ist ein Virus'], [0], 'Nach der Desinfektion Hände mit Wasser und Seife waschen; Flächen sporozid desinfizieren.', 'Themenabschnitt 3.2, Block 6'],
+  // ---------- tf6-spez Ergänzung (Schritt 40, 20.12.2026) ----------
+  ['tf6-spez', 'Ein 72-Jähriger mit Vorhofflimmern sieht seit 20 Minuten auf dem rechten Auge plötzlich nichts mehr. Keine Schmerzen, keine Lichtblitze, RR 178/96 mmHg. Was ist richtig?', ['V.a. Zentralarterienverschluss – zeitkritisch wie ein Schlaganfall', 'BE-FAST, BZ und 12-Kanal-EKG', 'Blutdruck nicht senken, solange er unter 220/120 mmHg liegt', 'ASS gegen den Embolus geben'], [0, 1, 2], 'Es gilt der BPR Schlaganfall: kein ASS, kein Heparin, RR erst über 220/120 mmHg senken.', 'Themenabschnitt 3.2, Block 2; SAA/BPR 2025 (BPR Schlaganfall)'],
+  ['tf6-spez', 'Ein Schweißer hat am Abend nach der Arbeit starke Schmerzen, Tränenfluss und Lichtscheu an beiden Augen. Woran denkst du zuerst?', ['Verblitzung (UV-Schaden der Hornhaut)', 'akuter Glaukomanfall', 'Netzhautablösung', 'Zentralarterienverschluss'], [0], 'Typisch: beidseitig nach 3–12 h Latenz. Lichtschutz, feucht-kühlende Kompressen, Augenarzt.', 'Themenabschnitt 3.2, Block 2'],
+  ['tf6-spez', 'Eine 45-Jährige hört seit dem Aufwachen auf dem linken Ohr deutlich schlechter und hat ein Rauschen im Ohr. Kein Trauma, kein Schwindel, keine weiteren Ausfälle. Was ist am wahrscheinlichsten?', ['Hörsturz', 'Explosionstrauma', 'Morbus Menière', 'Schädelbasisfraktur'], [0], 'Menière: zusätzlich anfallsartiger Drehschwindel. Kommen Schwindel, Doppelbilder oder Ataxie dazu → wie Schlaganfall.', 'Themenabschnitt 3.2, Block 3']
 );
 
 window.ET_LERN.karten.push(
@@ -460,6 +491,12 @@ window.ET_LERN.karten.push(
   ['tf6-tox', 'Epinephrin i.m. bei Anaphylaxie (SAA)?', ['ab A-, B-, C- oder D-Problem', '> 12 J.: 0,5 mg', '6–12 J.: 0,3 mg', '< 6 J.: 0,15 mg', 'M. vastus lateralis, Repetition alle 5 min'], 'SAA/BPR 2025, PDF-S. 118, 49'],
   ['tf6-tox', 'Anaphylaxie – Zusatztherapie (SAA)?', ['Stridor: Epinephrin vernebeln', 'Giemen: Salbutamol vernebeln', 'VEL: > 12 J. 500–1.000 ml, ≤ 12 J. 10 ml/kgKG', 'Dimetinden 4–8 mg i.v. (nur > 12 J.)', 'Prednisolon: > 12 J. 250 mg; 30–60 kg 100 mg; 15–30 kg 50 mg i.v. / 100 mg rektal'], 'SAA/BPR 2025, PDF-S. 118, 48, 66, 71'],
   ['tf6-tox', 'Anaphylaxie – typische Fehler?', ['Kortison / Antihistaminikum vor Epinephrin', 'Zeit mit Venenpunktion statt i.m.-Gabe verlieren', 'Dimetinden unter 12 Jahren', 'stabilen Patienten vor Ort lassen (biphasisch!)'], 'TF6'],
+  // ---------- tf6-tox Ergänzung (Schritt 40, 20.12.2026) ----------
+  ['tf6-tox', 'Ab welcher oral eingenommenen Menge wird Paracetamol lebertoxisch?', ['**≥ 150 mg/kgKG** innerhalb von 24 h', 'Erwachsene ca. **7,5 g**', 'Abbauprodukt NAPQI, Glutathion erschöpft → Leberzellnekrose'], 'Notfallsanitäter Heute, Kap. 40'],
+  ['tf6-tox', 'In welchen drei Phasen verläuft eine Paracetamol-Vergiftung?', ['< 24 h: Übelkeit, Erbrechen', '24–48 h: beschwerdearme Latenz (Leberwerte steigen)', '> 48 h: Leberversagen – Ikterus, Hypoglykämie, Gerinnungsstörung, Enzephalopathie', '→ immer Klinik; Antidot Acetylcystein wirkt am besten früh (ca. 10 h)'], 'Notfallsanitäter Heute, Kap. 40'],
+  ['tf6-tox', 'Wie versorgst du eine GHB-Vergiftung („Liquid Ecstasy“)?', ['Atemweg sichern, Seitenlage bzw. Beatmung', 'Monitoring: Atemdepression, Bradykardie, Erbrechen / Aspiration', '**kein Antidot** – Naloxon wirkt nicht', 'V.a. K.-o.-Tropfen: Getränkereste und Hinweise sichern, Klinik informieren'], 'Notfallsanitäter Heute, Kap. 40'],
+  ['tf6-tox', 'Welche Symptom-Trias kennzeichnet das Serotonin-Syndrom?', ['vegetativ: Fieber, Tachykardie, Schwitzen, Durchfall', 'psychisch: Agitiertheit, Verwirrtheit', 'neuromuskulär: Tremor, **Hyperreflexie, Klonus**', 'Auslöser: SSRI / SSNRI + MAO-Hemmer, Opioide (SAA Fentanyl: serotonerge UAW)'], 'Themenabschnitt 3.4, Block 6; SAA/BPR 2025 (SAA Fentanyl)'],
+  ['tf6-tox', 'Wie grenzt du das Serotonin-Syndrom vom malignen neuroleptischen Syndrom ab?', ['Serotonin-Syndrom: Antidepressiva-Kombination (SSRI, MAO-Hemmer), **Klonus / Hyperreflexie**, Durchfall', 'MNS: Neuroleptika (z. B. Haloperidol), **Rigor** (Muskelsteife), CK-Anstieg', 'beide: Fieber, Tachykardie, Bewusstseinsstörung → kühlen, VEL, Notarzt'], 'Themenabschnitt 3.4, Block 6'],
   // ---------- tf6-spez (Schritt 39.5b, 20.12.2026) ----------
   ['tf6-spez', 'Wie versorgst du eine Augenverätzung?', ['sofort und lange spülen, Lid spreizen', 'feste Partikel (Kalk) vorher trocken entfernen', 'Laugen gefährlicher als Säuren (Kolliquationsnekrose)', 'Augenklinik'], 'Themenabschnitt 3.2, Block 2'],
   ['tf6-spez', 'Wie unterscheidest du eine Netzhautablösung von einem akuten Glaukomanfall?', ['Netzhautablösung: schmerzlos, Lichtblitze, Rußregen, Schatten / Vorhang', 'Glaukomanfall: starke Schmerzen, harter roter Bulbus, weite starre Pupille, Erbrechen', 'beide: Augenklinik'], 'Themenabschnitt 3.2, Block 2'],
@@ -467,5 +504,9 @@ window.ET_LERN.karten.push(
   ['tf6-spez', 'Wie grenzt du Morbus Menière, Neuritis vestibularis und zentralen Schwindel ab?', ['Menière: Drehschwindel + Tinnitus + einseitige Hörminderung', 'Neuritis vestibularis: tagelanger Drehschwindel, keine Hörminderung', 'zentral: Schlaganfall im Hirnstamm / Kleinhirn, oft Doppelbilder, Sprechstörung, Ataxie', 'immer BE-FAST – Verdacht: Stroke Unit'], 'Themenabschnitt 3.2, Block 3'],
   ['tf6-spez', 'Was passiert bei der Addison-Krise, und was machst du präklinisch?', ['Aldosteronmangel: Natrium- / Wasserverlust, Hyperkaliämie', 'Kortisolmangel: Hypoglykämie, therapieresistenter Schock', 'O₂, VEL, Glucose nach SAA (Erwachsene 8–10 g = 80–100 ml Glucose 10 %)', 'Notfallausweis, Notarzt – Kortison (Hydrocortison) ist ärztlich, kein SAA-Medikament'], 'Themenabschnitt 3.2, Block 4'],
   ['tf6-spez', 'Was gilt bei Hodentorsion und Paraphimose?', ['Hodentorsion: Nekrose nach 4–6 h, keine Reposition, sofort Urologie', 'Paraphimose: Vorhaut schnürt die Eichel ab – kühlen, Analgesie, Urologie', 'Analgesie nach BPR Schmerzen'], 'Themenabschnitt 3.2, Block 5'],
-  ['tf6-spez', 'Welche Schutzmaßnahmen brauchst du bei offener Tuberkulose, Masern und Ebola?', ['Tbc: FFP2 für das Team, Patient mit Mund-Nasen-Schutz', 'Masern: FFP2, nur immunes Personal', 'Ebola: maximale PSA (FFP3, flüssigkeitsdichter Anzug, Visier, doppelte Handschuhe), Sonderisoliereinheit'], 'Themenabschnitt 3.2, Block 6']
+  ['tf6-spez', 'Welche Schutzmaßnahmen brauchst du bei offener Tuberkulose, Masern und Ebola?', ['Tbc: FFP2 für das Team, Patient mit Mund-Nasen-Schutz', 'Masern: FFP2, nur immunes Personal', 'Ebola: maximale PSA (FFP3, flüssigkeitsdichter Anzug, Visier, doppelte Handschuhe), Sonderisoliereinheit'], 'Themenabschnitt 3.2, Block 6'],
+  // ---------- tf6-spez Ergänzung (Schritt 40, 20.12.2026) ----------
+  ['tf6-spez', 'Zentralarterienverschluss: nach welchem BPR versorgst du ihn, und was heißt das konkret?', ['Zeichen: schlagartige, schmerzlose einseitige Erblindung, oft nach Amaurosis fugax', '= Schlaganfall des Auges: BE-FAST, BZ, 12-Kanal-EKG', 'BPR Schlaganfall: RR erst über **220/120 mmHg** senken, kein ASS / Heparin', 'Voranmeldung, zügiger Transport'], 'Themenabschnitt 3.2, Block 2; SAA/BPR 2025 (BPR Schlaganfall)'],
+  ['tf6-spez', 'Wie versorgst du eine Verblitzung?', ['typisch: nach **3–12 h** beidseitig Lichtscheu, Lidkrampf, Tränenfluss (UV: Schweißen, Schnee)', 'Lichtschutz, feucht-kühlende Kompressen', 'Analgesie nach BPR Schmerzen', 'Augenarzt'], 'Themenabschnitt 3.2, Block 2'],
+  ['tf6-spez', 'Hörsturz: wann musst du an einen Schlaganfall denken?', ['Hörsturz allein: plötzliche einseitige Hörminderung, oft Tinnitus und Druckgefühl', 'zusätzlich Schwindel, Doppelbilder, Ataxie oder Sprechstörung → zentrale Ursache möglich', 'dann BE-FAST und Vorgehen nach BPR Schlaganfall'], 'Themenabschnitt 3.2, Block 3']
 );

@@ -142,5 +142,6 @@ window.ET_KARTEN_GLEICH = [
   ['kq1calz4l', 'ktkmg4nu'],                 // infarktbedingter kardiogener Schock: Revaskularisation
   ['kb-lae-k3', 'ks-spesi-0'],               // sPESI-Kriterien
   ['kt1scxlrs', 'kc-v-lungenoedem'],         // kardiales Lungenödem: Therapie / Vorgehen
-  ['kt1hkhzs2', 'kc-v-verbrennung']          // BPR Thermische Verletzungen
+  ['kt1hkhzs2', 'kc-v-verbrennung'],         // BPR Thermische Verletzungen
+  ['ktzzhrac', 'kqyiwwbw']                   // Waterhouse-Friderichsen-Syndrom (Schritt 40)
 ];
