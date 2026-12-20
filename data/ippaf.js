@@ -3,7 +3,7 @@
  * Nur Abweichungen vom Normalbefund (data/actions.js, th_i … ab_f) stehen hier. Fehlt th.a, gilt der alte Auskultationstext des Falls (res.auskult);
  * fehlt f bei GCS < 9, zeigt die App „nicht prüfbar“ (js/faelle.js). Ein Eintrag (auch {}) heißt: Fall geprüft.
  * Befunde passen zur Diagnose und zum Falltext (SAA/BPR 2025, TF2-Kompendium IPPAF/IAPPF, Krankheitsbild-Seiten der App).
- * Stand 20.12.2026: alle 61 Fälle geprüft (39.4: tamponade) (Schritt 38.1: 1–30, 38.2: 31–60). Neue Fälle: Eintrag hier ergänzen (Selbsttest prüft das). */
+ * Stand 20.12.2026: alle 62 Fälle geprüft (39.4: tamponade, myokarditis) (Schritt 38.1: 1–30, 38.2: 31–60). Neue Fälle: Eintrag hier ergänzen (Selbsttest prüft das). */
 window.ET_CASE_IPPAF = {
   stemi: {
     th: { pa: 'Thorax stabil, kein Druckschmerz – der Brustschmerz lässt sich durch Druck nicht auslösen.', f: 'Schmerz unverändert bei Kompression, tiefer Einatmung und Husten: nicht atem- oder bewegungsabhängig (spricht gegen eine muskuloskelettale Ursache).' }
@@ -208,6 +208,10 @@ window.ET_CASE_IPPAF = {
   unterschenkel: {
     th: { f: 'Kein Kompressionsschmerz angegeben – aber die schmerzhafte Unterschenkelfraktur lenkt ab: Schmerzangaben am Rumpf sind nicht verlässlich.' },
     ab: { f: 'Kein Erschütterungsschmerz angegeben – ablenkende Verletzung: Angaben nicht verlässlich.' }
+  },
+  myokarditis: {
+    th: { i: 'Tachypnoe, Thorax symmetrisch, keine Prellmarken, Halsvenen nicht gestaut.', pe: 'Klopfschall beidseits sonor.', a: 'Feinblasige Rasselgeräusche beidseits basal. Herztöne schnell, unregelmäßig durch Extraschläge, leises Reibegeräusch über dem Brustbein.', f: 'Kein Druckschmerz am Thorax; der Schmerz wird bei tiefer Einatmung stärker.' },
+    ab: { i: 'Abdomen nicht gebläht, keine Prellmarken.' }
   },
   tamponade: {
     th: { i: 'Tachypnoe, Thorax symmetrisch, keine Prellmarken. Halsvenen prall gestaut, beim Einatmen füllen sie sich noch stärker (Kußmaul-Zeichen).', pa: 'Thorax stabil, kein Hautemphysem; Herzspitzenstoß kaum tastbar.', pe: 'Klopfschall beidseits sonor.', a: 'Vesikuläres Atemgeräusch beidseits, keine Rasselgeräusche. Herztöne sehr leise; das Reibegeräusch, das der Hausarzt gestern gehört hat, ist nicht mehr zu hören.', f: 'Kein Kompressions- oder Klopfschmerz; tiefes Einatmen schmerzt kaum noch.' },

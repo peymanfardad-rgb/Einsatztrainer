@@ -211,7 +211,7 @@ window.ET = window.ET || {};
       if (r.fired[i]) return;
       if (e.unless && e.unless.some(isDone)) return;
       const ok = e.after ? (isDone(e.after) && r.t >= r.done[e.after] + (e.d || 0)) : r.t >= e.t;
-      if (ok) { r.fired[i] = 1; logIt('event', 'Lage', e.text); if (e.err) { r.errs.push({ t: 'Lage', w: e.err, sev: 'err' }); logIt('err', 'Fehler', e.err); } }
+      if (ok) { r.fired[i] = 1; logIt('event', 'Lage', e.text); if (e.fx) for (const k in e.fx) r.fx[k] = (r.fx[k] || 0) + e.fx[k]; if (e.rh) { r.rhEv = e.rh; r.rhEvT = r.t; } if (e.err) { r.errs.push({ t: 'Lage', w: e.err, sev: 'err' }); logIt('err', 'Fehler', e.err); } }
     });
     if (isDone('na') && !r.fired.na && r.t >= r.done.na + 8) { r.fired.na = 1; logIt('event', 'Notarzt trifft ein', 'Kurze Übergabe, ihr arbeitet im Team weiter.'); }
   }
@@ -307,6 +307,7 @@ window.ET = window.ET || {};
       if (id === 'glukose_oral' && r.v.gcs < 13) res = { ...res, err: 'Keine orale Gabe bei Bewusstseinsstörung: Aspirationsgefahr.' };
       if (id === 'glukose' && r.v.bz > 120 && !(c.res && c.res.glukose)) res = { ...res, err: 'Glucose ohne nachgewiesene Hypoglykämie.' };
       if (id === 'midazolam_analgo' && !isDone('esketamin') && !isDone('esketamin_nasal') && !res.warn) res = { ...res, warn: 'SAA: Midazolam zur Analgosedierung nur in Kombination mit Esketamin.' };
+      if (id === 'kardioversion' && ['sinus', 'tachy', 'brady'].includes(monitorRhythm())) res = { t: 'Du brichst ab: Am Monitor ist kein Rhythmus für eine Kardioversion.', err: 'SAA Kardioversion: nur bei kardial bedingter instabiler Tachykardie (z. B. VT) mit Bewusstlosigkeit – nicht bei Sinusrhythmus / Sinustachykardie.' };
       if (id === 'metoprolol' && (r.v.rrs < 120 || r.v.hf < 60)) res = { ...res, err: `SAA Metoprolol: keine Anwendung bei RRsys < 120 mmHg oder HF < 60/min (aktuell ${Math.round(r.v.rrs)} mmHg, ${Math.round(r.v.hf)}/min).` };
       if (c.lag && c.lag.bad && c.lag.bad[id]) res = { ...res, err: 'Falsche Lagerung: ' + c.lag.bad[id] };   // data/case-extra.js
       // Schritt 38: Abdomen nach IAPPF – Palpation / Perkussion vor der Auskultation = Hinweis (kein Punktabzug), einmal je Durchgang
@@ -315,6 +316,7 @@ window.ET = window.ET || {};
     ++r.n; (r.own = r.own || {})[id] = 1;
     [id, ...al].forEach(x => {
       if (!r.done[x] && r.done[x] !== 0) r.done[x] = r.t;
+      (r.lt = r.lt || {})[x] = r.t;   // letzter Zeitpunkt (Rhythmuswechsel nach Ereignis, Schritt 39.4)
       (r.seq[x] = r.seq[x] || []).push(r.n);
       r.cnt[x] = (r.cnt[x] || 0) + 1;
     });
@@ -747,8 +749,8 @@ window.ET = window.ET || {};
   });
 
   function monitorRhythm() {
-    const r = RUN; let base = CASE.rhythm || 'sinus';
-    (CASE.rhythmAfter || []).forEach(x => { if (isDone(x.after)) base = x.r; });
+    const r = RUN; let base = r.rhEv || CASE.rhythm || 'sinus';   // r.rhEv: Rhythmuswechsel durch ein Ereignis (events[].rh)
+    (CASE.rhythmAfter || []).forEach(x => { if (isDone(x.after) && (r.rhEvT == null || (r.lt || {})[x.after] >= r.rhEvT)) base = x.r; });
     if (['sinus', 'tachy', 'brady'].includes(base)) return r.v.hf > 100 ? 'tachy' : r.v.hf < 60 ? 'brady' : 'sinus';
     return base;
   }

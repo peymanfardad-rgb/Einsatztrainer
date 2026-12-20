@@ -9,7 +9,7 @@ window.ET_KB.push({
   id: 'myokarditis', gebiet: 'kardio', name: 'Myokarditis & Perimyokarditis', kurz: 'Nach Infekt: Belastungsverbot, Arrhythmien, ST-Hebungen wie STEMI behandeln, kardiogener Schock',
   src: ['Kompendium Themenbloecke: A2_Kardio_Myokarditis (Hauptteil + Fragen & Antworten)', 'SAA/BPR 2025: BPR ACS S. 116–117, BPR Instabile Bradykardie / Tachykardie S. 137–140, BPR Kardiales Lungenödem S. 143–144, BPR Sepsis S. 157–158, SAA Kardioversion S. 34, Schrittmacher S. 35, ASS S. 43, Atropin S. 45, Epinephrin S. 49, Furosemid S. 52, Glyceroltrinitrat S. 55, Heparin S. 56, Metoprolol S. 60, Morphin S. 62, Paracetamol S. 65, Sauerstoff S. 68, VEL S. 71'],
   pdf: ['A2_Kardio_Myokarditis.pdf'],
-  faelle: [],
+  faelle: ['myokarditis'],
   zahlen: [['Häufigster Erreger', 'Coxsackie A/B (meist viral nach Atemwegs-/GI-Infekt)'], ['Prognose-Regel', '1/3 Heilung – 1/3 Persistenz – 1/3 Progress & plötzlicher Herztod'], ['12-Kanal-EKG', '< 10 min bei Thoraxschmerz / Arrhythmie'], ['VEL-Testbolus', '125–250 ml im kardiogenen Schock (keine Schocklage!)']],
   saa: [
     'Sauerstoff: Das Kompendium nennt „keine Routinegabe bei SpO₂ ≥ 90 %“ und Ziel 94–96 %. SAA Sauerstoff: allgemein Ziel-SpO₂ **92–96 %** (O₂ also schon unter 92 %); **94–96 % gilt nach BPR ACS** bei ACS-Verdacht / ST-Hebung; mit Hyperkapnierisiko 88–92 %.',

@@ -211,5 +211,26 @@ window.ET_KV.push(
         falsch: [['Perikardtamponade', 'Gestaute Halsvenen und Hypotonie passen, aber das einseitig fehlende Atemgeräusch mit hypersonorem Klopfschall zeigt den Pneumothorax.'], ['Hämatothorax', 'Klopfschall wäre gedämpft und die Halsvenen durch den Blutverlust eher flach.'], ['Lungenkontusion', 'Erklärt weder aufgehobenes Atemgeräusch noch hypersonoren Klopfschall.']],
         warum: ['Obstruktiver Schock: Tamponade und Spannungspneu haben beide gestaute Halsvenen', 'Unterscheidung über Atemgeräusch und Klopfschall: Tamponade seitengleich / sonor, Spannungspneu einseitig aufgehoben / hypersonor'] }
     ]
+  },
+  {
+    id: 'myokarditis', name: 'Myokarditis / Perimyokarditis', bereich: 1, kurz: 'Junger Patient nach Infekt: Brustschmerz, Herzstolpern, Herzinsuffizienz',
+    leit: ['Infekt vor 1–3 Wochen, oft zu frühe Belastung (Sport)', 'Brustschmerz, bei Perikardbeteiligung atem- und lageabhängig; Herzstolpern, Luftnot, Leistungsknick', 'Rhythmusstörungen: VES bis VT / VF, AV-Blockierungen', 'EKG: diffuse muldenförmige ST-Hebungen ohne Spiegelbild oder unspezifische ST-/T-Veränderungen; ggf. Zeichen der Herzinsuffizienz'],
+    dd: ['ACS / STEMI (regionale Hebungen mit Spiegelbild)', 'Perikardtamponade (Beck-Trias, freie Lunge)', 'Lungenarterienembolie', 'Hypertrophe Kardiomyopathie (Synkope unter Belastung)'],
+    red: ['Striktes Geh- und Belastungsverbot – Kammerflimmern droht', 'STEMI präklinisch nicht sicher ausschließbar → wie STEMI nach BPR ACS', 'Instabile VT mit Puls: synchronisierte Kardioversion 150 J'],
+    faelle: ['myokarditis'], src: 'Krankheitsbild „Myokarditis & Perimyokarditis“ (Kompendium) · BPR ACS, BPR Instabile Tachykardie 2025',
+    v: [
+      { n: 'v1', typ: 'typisch',
+        txt: '29 J., männlich, Fußballer, vor 16 Tagen fieberhafter Infekt, seit 3 Tagen wieder Training. Beim Auslaufen Druck und Stechen in der Brust, schlimmer beim Einatmen und Hinlegen, dazu Herzstolpern und Luftnot. HF 122/min mit gehäuften Extrasystolen, RR 92/58 mmHg, SpO₂ 89 %, basal feinblasige Rasselgeräusche, 37,9 °C. EKG: muldenförmige ST-Hebungen in fast allen Ableitungen, keine Senkungen.',
+        falsch: [['Vorderwand-STEMI', 'Hebungen in fast allen Ableitungen ohne Spiegelbild, Atemabhängigkeit und Infekt sprechen dagegen – präklinisch trotzdem wie STEMI behandeln.'], ['Perikardtamponade', 'Keine gestauten Halsvenen, Lunge nicht frei – hier führt die Pumpschwäche des Herzmuskels.'], ['Lungenarterienembolie', 'Keine Immobilisation oder TVT, basale Rasselgeräusche passen zur Linksherzschwäche.']],
+        warum: ['Junger Sportler nach Infekt + zu frühe Belastung = klassische Konstellation', 'Herzstolpern (VES) und Stauungszeichen zeigen die Beteiligung des Herzmuskels', 'Atem-/lageabhängiger Schmerz und diffuse Hebungen = Perikardbeteiligung'] },
+      { n: 'v2', typ: 'atypisch',
+        txt: '41 J., weiblich, vor zwei Wochen Magen-Darm-Infekt. Seit einigen Tagen müde, nachts verschwitzt, beim Treppensteigen Luftnot, heute kurz bewusstlos beim Aufstehen. Kein Brustschmerz. HF 46/min, RR 98/60 mmHg, SpO₂ 94 %. EKG: P-Wellen und QRS-Komplexe ohne festen Bezug, breite Ersatzkomplexe.',
+        falsch: [['Vasovagale Synkope', 'Erklärt nicht den AV-Block III° mit breiten Ersatzkomplexen und den Leistungsknick seit Tagen.'], ['Hyperkaliämie bei Exsikkose', 'Möglich nach Durchfall, aber ohne hohe T-Wellen; der Infekt mit nachfolgender Herzschwäche passt besser.'], ['Hinterwandinfarkt', 'Kein Brustschmerz, keine regionalen ST-Hebungen.']],
+        warum: ['Myokarditis kann ohne Schmerz verlaufen: Leistungsknick, Nachtschweiß, Luftnot', 'Entzündung des Reizleitungssystems → AV-Block bis III°, Synkope', 'AV-Block III° mit breitem Ersatzrhythmus = Asystoliegefahr: nach BPR Bradykardie kein Atropin, direkt Epinephrin / Pacing'] },
+      { n: 'v3', typ: 'DD', richtig: 'Vorderwand-STEMI',
+        txt: '33 J., männlich, Raucher, Vater mit 45 J. Herzinfarkt. Seit 40 min drückender Brustschmerz mit Ausstrahlung in den linken Arm, nicht atemabhängig, kein Infekt. HF 98/min, RR 132/84 mmHg. EKG: ST-Hebungen in V1–V4 mit ST-Senkungen in II, III, aVF.',
+        falsch: [['Perimyokarditis', 'Junges Alter allein reicht nicht: regionale Hebungen mit Spiegelbild, kein Infekt, kein atemabhängiger Schmerz.'], ['Akute Perikarditis', 'Dann diffuse Hebungen ohne Senkungen und lageabhängiger Schmerz.'], ['Aortendissektion', 'Kein reißender, wandernder Schmerz; RR-Differenz wäre zu prüfen.']],
+        warum: ['Regionale ST-Hebungen (V1–V4) mit reziproken Senkungen = Infarktmuster', 'Risikofaktoren (Rauchen, Familie) auch beim jungen Patienten ernst nehmen'] }
+    ]
   }
 );

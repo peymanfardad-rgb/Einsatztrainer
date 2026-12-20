@@ -182,6 +182,91 @@
         vorgehen: ['Flach lagern (keine Herzbettlage, keine Schocklage), O₂ 15 l/min', '12-Kanal-EKG, RR beidseits, Pads kleben', '2 großlumige Zugänge, VEL 250–500 ml unter Kontrolle', 'Notarzt nachfordern, Katecholamin-Perfusor vorbereiten', 'Load-and-Go, Voranmeldung Zentrum mit Echo / Herzchirurgie'],
         cave: ['Kein Nitro, kein Furosemid, kein Morphin im Schock.', 'Kein ASS / Heparin bei Erguss.', 'Keine Thoraxentlastungspunktion ohne Spannungspneumothorax.']
       }
+    },
+    // ===================================================================== Perimyokarditis mit VT (Schritt 39.4)
+    {
+      id: 'myokarditis', title: 'Nach dem Training', cat: 'Kardiologie', level: 3, kg: 78,
+      alarm: 'RTW 1/83-2: Sportplatz, männlich, 29 Jahre, Brustschmerzen und Luftnot nach dem Fußballtraining.',
+      scene: 'Am Spielfeldrand sitzt ein junger Fußballer vornübergebeugt auf der Bank, blass und verschwitzt, und hält sich die Brust. Der Trainer: „Beim Auslaufen hat er plötzlich angehalten. Er will gleich zu Fuß zum Auto gehen.“',
+      start: { hf: 122, rrs: 92, rrd: 58, spo2: 89, af: 24, bz: 102, temp: 37.9, gcs: 15, nrs: 7, etco2: 33 },
+      rhythm: 'tachy', ekg12: 'perikard', rhythmAfter: [{ after: 'kardioversion', r: 'sinus' }],
+      drift: [
+        { k: 'spo2', d: -0.3, lim: -4, until: ['o2nasal', 'o2'] },
+        { k: 'rrs', d: -0.6, lim: -6, until: ['kardioversion'] }
+      ],
+      res: {
+        lage: 'Sportplatz, Einsatzstelle sicher. Der RTW kann bis an den Spielfeldrand fahren. Trainer und Mitspieler sind da.',
+        ersteindruck: 'Kritisch: blass, kaltschweißig, Brustschmerz und Luftnot, spricht in kurzen Sätzen.',
+        atemweg: 'Atemweg frei, er spricht in kurzen Sätzen.',
+        haut: 'Blass, kaltschweißig, kühle Hände. Rekapillarisierung 3 s. Halsvenen nicht gestaut.',
+        puls: 'Radialispuls schnell, unregelmäßig durch Extraschläge, mäßig gefüllt.',
+        rr_beide: 'RR rechts 92/58, links 90/56 mmHg – kein relevanter Seitenunterschied, Pulse seitengleich.',
+        monitor: 'Monitor-EKG: Sinustachykardie {hf}/min mit gehäuften ventrikulären Extrasystolen, teils als Paare.',
+        ekg12: 'Das 12-Kanal-EKG ist geschrieben. Befunde es selbst (siehe Bild). Dazu: gehäufte VES.',
+        ekg_rechts: 'V2R–V4R ohne zusätzliche Hebungen.',
+        telemetrie: 'EKG an die Klinik übertragen. Kardiologe: „Diffuse Hebungen ohne Spiegelbild, eher Perimyokarditis – aber wir können keinen Infarkt ausschließen. Bringt ihn direkt zu uns, Herzkatheter ist bereit.“',
+        sampler: 'S: Brustschmerz, Luftnot, Herzstolpern seit 45 min. A: keine bekannt. M: keine Dauermedikation, keine Potenzmittel, keine Blutverdünner. P: vor 16 Tagen fieberhafter Infekt mit Halsschmerzen, seit 3 Tagen wieder volles Training; keine Blutungen, keine OP. L: Mittagessen vor 4 Stunden. E: beim Auslaufen plötzlich Druck und Stechen in der Brust. R: keine, Nichtraucher.',
+        opqrst: 'O: vor 45 min beim Auslaufen. P: schlimmer beim Einatmen und Hinlegen, besser vornübergebeugt. Q: Druck und Stechen. R: keine Ausstrahlung. S: NRS 7. T: seitdem anhaltend.',
+        nrs: 'Schmerz NRS {nrs} von 10.',
+        bz: 'Blutzucker {bz} mg/dl.',
+        temp: 'Temperatur {temp} °C.',
+        pupillen: 'Pupillen isokor, Lichtreaktion prompt.',
+        neuro: 'Keine neurologischen Ausfälle.',
+        bodycheck: 'Keine Verletzungen, keine Beinschwellung.',
+        immobil: 'Du verbietest ihm zu laufen – er kommt auf der Trage in den RTW, der Trainer trägt die Tasche.',
+        o2nasal: { t: 'Sauerstoff 4 l/min über Nasenbrille, titriert. Die Sättigung steigt.', fx: { spo2: 5 } },
+        o2: { t: 'Sauerstoff über Maske. Die Sättigung steigt.', fx: { spo2: 6 } },
+        ohl_leicht: 'Oberkörper leicht erhöht (15–30°) auf der Trage.',
+        herzbett: { t: 'Oberkörper hoch, Beine tief. Der Blutdruck fällt etwas.', fx: { rrs: -6 }, warn: 'RR 92/58 mit Stauungszeichen: Oberkörper nur leicht erhöht (15–30°), keine stärkere Vorlastsenkung.' },
+        schocklage: { t: 'Beine hoch. Die Luftnot nimmt zu.', fx: { spo2: -3, af: 3 }, err: 'Beginnende Linksherzinsuffizienz (feinblasige RG): keine Schocklage.' },
+        pads: 'Klebeelektroden sitzen, Defibrillator im Monitorbetrieb – bereit für Kardioversion oder Defibrillation.',
+        iv: 'Venöser Zugang am Unterarm.',
+        vel: { t: 'VEL läuft langsam.', warn: 'Beginnende Stauung: Volumen höchstens als Testbolus 125–250 ml mit Auskultation.' },
+        ass: 'ASS 250 mg i.v. (BPR ACS: ST-Hebung, Aortensyndrom ausgeschlossen).',
+        heparin: 'Heparin 5.000 I.E. i.v. (BPR ACS).',
+        morphin: { t: 'Morphin 2 mg i.v. Der Schmerz lässt etwas nach.', fx: { nrs: -2, rrs: -3 }, warn: 'RR 92/58: Morphin nur in kleinen Schritten, Blutdruck und Atmung eng kontrollieren.' },
+        nitro: { t: 'Nitrospray gegeben. Der Blutdruck fällt deutlich.', fx: { rrs: -18, hf: 8 }, err: 'SAA Glyceroltrinitrat: keine Anwendung bei RRsys < 100 mmHg.' },
+        metoprolol: { t: 'Metoprolol aufgezogen.', err: 'SAA Metoprolol: keine Anwendung bei RRsys < 120 mmHg und akuter Herzinsuffizienz (Stauung).' },
+        kardioversion: { t: 'Synchronisierte Kardioversion 150 J (SYNC-Marker auf jedem QRS). Nach dem Schock: Sinusrhythmus um 95/min, er öffnet die Augen.', fx: { hf: -91, rrs: 35, rrd: 20, gcs: 11, spo2: 4 } },
+        amiodaron: { t: 'Amiodaron aufgezogen.', err: 'Amiodaron gibt der NotSan laut SAA nur in der Reanimation – bei der VT mit Puls entscheidet der Notarzt.' },
+        kompression: { t: 'Du beginnst mit der Herzdruckmassage.', err: 'Karotispuls tastbar: kein Kreislaufstillstand – synchronisierte Kardioversion statt Herzdruckmassage.' },
+        na: 'Leitstelle: NEF alarmiert, Eintreffen in ca. 10 Minuten.',
+        voranmeldung: 'Kardiologisches Zentrum mit 24/7-Herzkatheter und Intensivstation vorangemeldet: V.a. Perimyokarditis, DD STEMI, ggf. Zustand nach VT / Kardioversion.'
+      },
+      events: [
+        { t: 4, text: 'Er sagt: „Mir geht’s schon besser, ich kann selbst gehen.“' },
+        { t: 8, rh: 'vt', fx: { hf: 63, rrs: -22, rrd: -14, gcs: -12, spo2: -4 }, text: 'Im RTW verdreht er plötzlich die Augen und reagiert nicht mehr. Monitor: regelmäßige Breitkomplextachykardie um 185/min. Karotispuls schwach tastbar, Atmung vorhanden.' },
+        { after: 'kardioversion', d: 1, text: 'Er ist wieder wach: „Was war los?“' }
+      ],
+      score: [
+        { l: 'Gehverbot / Transport auf der Trage', any: ['immobil'], pts: 2, by: 5, why: 'Belastung bei Myokarditis kann Kammerflimmern auslösen – nie laufen lassen.' },
+        { l: 'Defi-Pads früh geklebt', any: ['pads'], pts: 2, by: 8, why: 'Gehäufte VES bei V.a. Myokarditis: Rhythmusereignis jederzeit möglich.' },
+        { l: 'Thorax auskultiert', any: ['th_a', 'auskult'], pts: 1, by: 8, why: 'Feinblasige Rasselgeräusche basal: beginnende Linksherzinsuffizienz.' },
+        { l: '12-Kanal-EKG', any: ['ekg12'], pts: 2, by: 8, why: 'Diffuse muldenförmige ST-Hebungen ohne Spiegelbild – Perimyokarditis, aber STEMI präklinisch nicht ausschließbar.' },
+        { l: 'Sauerstoff titriert', any: ['o2nasal', 'o2'], pts: 1, by: 8, why: 'SpO₂ 89 %: O₂ nach BPR ACS auf 94–96 % titrieren.' },
+        { l: 'Notarzt nachgefordert', any: ['na'], pts: 2, by: 5, why: 'ST-Hebung, Stauung, Hypotonie, gehäufte VES.' },
+        { l: 'Zugang + ASS + Heparin', all: ['iv', 'ass', 'heparin'], pts: 2, why: 'ST-Hebung: wie STEMI nach BPR ACS behandeln (Aortensyndrom vorher ausgeschlossen).' },
+        { l: 'Kein Nitro, kein Metoprolol', none: ['nitro', 'metoprolol'], pts: 2, why: 'RRsys 92 mmHg und Stauung: beide kontraindiziert.' },
+        { l: 'Kardioversion der instabilen VT', any: ['kardioversion'], pts: 4, by: 13, why: 'VT mit Puls, bewusstlos und hypoton: synchronisierte Kardioversion 150 J (SAA Kardioversion).' },
+        { l: '12-Kanal-EKG nach der Kardioversion', after: ['ekg12', 'kardioversion'], pts: 1, why: 'Nach jeder Rhythmusintervention ein neues 12-Kanal-EKG.' },
+        { l: 'Voranmeldung', any: ['voranmeldung'], pts: 1, why: 'Herzkatheter-Zentrum mit Intensivstation, EKG telemetrisch.' }
+      ],
+      dx: { opts: ['Akute Perimyokarditis mit beginnender Herzinsuffizienz und instabiler VT', 'Vorderwand-STEMI', 'Perikardtamponade', 'Lungenarterienembolie', 'Hypertrophe Kardiomyopathie mit Belastungssynkope'], ok: 0, pts: 3 },
+      target: 'pci', targetPts: 2,
+      teach: [
+        'Junger Sportler, Infekt vor gut 2 Wochen, zu früh zurück im Training, atem- und lageabhängiger Brustschmerz, Herzstolpern: an eine Myokarditis bzw. Perimyokarditis denken.',
+        'Striktes Geh- und Belastungsverbot: Katecholamine bei Belastung können am entzündeten Myokard Kammerflimmern auslösen. Defi-Pads früh kleben.',
+        'Diffuse muldenförmige ST-Hebungen ohne reziproke Senkungen sprechen für die Perimyokarditis – präklinisch ist ein STEMI aber nicht sicher ausschließbar: nach BPR ACS behandeln (ASS 250 mg, Heparin 5.000 I.E. nach Ausschluss Aortensyndrom), PCI-Zentrum.',
+        'Sauerstoff: BPR ACS Ziel 94–96 % (SAA Sauerstoff allgemein 92–96 %). RRsys < 100 mmHg: kein Nitro; Metoprolol bei RRsys < 120 mmHg und Stauung kontraindiziert.',
+        'VT mit tastbarem Puls, bewusstlos und hypoton: BPR Instabile Tachykardie → synchronisierte Kardioversion 150 J (SAA). Keine Herzdruckmassage, solange ein Puls tastbar ist; Amiodaron bei Tachykardie nur durch den Notarzt.',
+        'Nach der Kardioversion: neues 12-Kanal-EKG, Re-Evaluation mindestens alle 5 min, Reanimationsbereitschaft, Voranmeldung im Herzkatheter-Zentrum.'
+      ],
+      bpr: {
+        t: 'Perimyokarditis mit instabiler VT', src: TB('A2_Kardio_Myokarditis'), s: '116–117, 139–140',
+        zeichen: ['Infekt vor 16 Tagen, Training zu früh wieder aufgenommen', 'atem-/lageabhängiger Brustschmerz, Herzstolpern, Luftnot', 'diffuse ST-Hebungen ohne Spiegelbild, gehäufte VES', 'nach 8 min: VT 185/min mit Puls, bewusstlos'],
+        vorgehen: ['Gehverbot, Trage, Pads kleben, Monitoring', '12-Kanal-EKG, RR beidseits, O₂ titriert (94–96 %)', 'Zugang, ASS 250 mg + Heparin 5.000 I.E. (BPR ACS)', 'Instabile VT: SYNC-Kardioversion 150 J, danach 12-Kanal-EKG', 'Notarzt, Voranmeldung Herzkatheter-Zentrum'],
+        cave: ['Kein Nitro bei RRsys < 100, kein Metoprolol.', 'Keine Schocklage bei Stauung.', 'Puls tastbar: Kardioversion, keine Herzdruckmassage.']
+      }
     }
   ];
   NEW.forEach(c => window.ET_CASES.push(c));

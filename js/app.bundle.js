@@ -278,6 +278,7 @@ window.ET_ACTIONS = [
  *           'Text'  oder  { t:'Text', fx:{ spo2:+4 }, err:'Begründung', warn:'Hinweis' }
  *           fx  = Wirkung auf die Vitalwerte, err = Fehler (−2 Punkte), warn = Hinweis
  *  events   Lagemeldungen: { t:5, text } (nach Minute) oder { after:'glukose', d:2, text }
+ *           optional fx:{ hf:+60 } (Wertänderung) und rh:'vt' (Rhythmuswechsel, z.B. VT-Twist; rhythmAfter gilt danach erst für Maßnahmen ab diesem Zeitpunkt)
  *  score    Bewertung: { l:'Bezeichnung', any:['ass'], pts:2, by:10, why:'Erklärung' }
  *           by = bis Minute X für volle Punkte (danach die Hälfte)
  *  dx       Verdachtsdiagnosen: { opts:[…], ok:Index der richtigen, pts:3 }
@@ -3880,6 +3881,91 @@ window.ET_CASES = [
         vorgehen: ['Flach lagern (keine Herzbettlage, keine Schocklage), O₂ 15 l/min', '12-Kanal-EKG, RR beidseits, Pads kleben', '2 großlumige Zugänge, VEL 250–500 ml unter Kontrolle', 'Notarzt nachfordern, Katecholamin-Perfusor vorbereiten', 'Load-and-Go, Voranmeldung Zentrum mit Echo / Herzchirurgie'],
         cave: ['Kein Nitro, kein Furosemid, kein Morphin im Schock.', 'Kein ASS / Heparin bei Erguss.', 'Keine Thoraxentlastungspunktion ohne Spannungspneumothorax.']
       }
+    },
+    // ===================================================================== Perimyokarditis mit VT (Schritt 39.4)
+    {
+      id: 'myokarditis', title: 'Nach dem Training', cat: 'Kardiologie', level: 3, kg: 78,
+      alarm: 'RTW 1/83-2: Sportplatz, männlich, 29 Jahre, Brustschmerzen und Luftnot nach dem Fußballtraining.',
+      scene: 'Am Spielfeldrand sitzt ein junger Fußballer vornübergebeugt auf der Bank, blass und verschwitzt, und hält sich die Brust. Der Trainer: „Beim Auslaufen hat er plötzlich angehalten. Er will gleich zu Fuß zum Auto gehen.“',
+      start: { hf: 122, rrs: 92, rrd: 58, spo2: 89, af: 24, bz: 102, temp: 37.9, gcs: 15, nrs: 7, etco2: 33 },
+      rhythm: 'tachy', ekg12: 'perikard', rhythmAfter: [{ after: 'kardioversion', r: 'sinus' }],
+      drift: [
+        { k: 'spo2', d: -0.3, lim: -4, until: ['o2nasal', 'o2'] },
+        { k: 'rrs', d: -0.6, lim: -6, until: ['kardioversion'] }
+      ],
+      res: {
+        lage: 'Sportplatz, Einsatzstelle sicher. Der RTW kann bis an den Spielfeldrand fahren. Trainer und Mitspieler sind da.',
+        ersteindruck: 'Kritisch: blass, kaltschweißig, Brustschmerz und Luftnot, spricht in kurzen Sätzen.',
+        atemweg: 'Atemweg frei, er spricht in kurzen Sätzen.',
+        haut: 'Blass, kaltschweißig, kühle Hände. Rekapillarisierung 3 s. Halsvenen nicht gestaut.',
+        puls: 'Radialispuls schnell, unregelmäßig durch Extraschläge, mäßig gefüllt.',
+        rr_beide: 'RR rechts 92/58, links 90/56 mmHg – kein relevanter Seitenunterschied, Pulse seitengleich.',
+        monitor: 'Monitor-EKG: Sinustachykardie {hf}/min mit gehäuften ventrikulären Extrasystolen, teils als Paare.',
+        ekg12: 'Das 12-Kanal-EKG ist geschrieben. Befunde es selbst (siehe Bild). Dazu: gehäufte VES.',
+        ekg_rechts: 'V2R–V4R ohne zusätzliche Hebungen.',
+        telemetrie: 'EKG an die Klinik übertragen. Kardiologe: „Diffuse Hebungen ohne Spiegelbild, eher Perimyokarditis – aber wir können keinen Infarkt ausschließen. Bringt ihn direkt zu uns, Herzkatheter ist bereit.“',
+        sampler: 'S: Brustschmerz, Luftnot, Herzstolpern seit 45 min. A: keine bekannt. M: keine Dauermedikation, keine Potenzmittel, keine Blutverdünner. P: vor 16 Tagen fieberhafter Infekt mit Halsschmerzen, seit 3 Tagen wieder volles Training; keine Blutungen, keine OP. L: Mittagessen vor 4 Stunden. E: beim Auslaufen plötzlich Druck und Stechen in der Brust. R: keine, Nichtraucher.',
+        opqrst: 'O: vor 45 min beim Auslaufen. P: schlimmer beim Einatmen und Hinlegen, besser vornübergebeugt. Q: Druck und Stechen. R: keine Ausstrahlung. S: NRS 7. T: seitdem anhaltend.',
+        nrs: 'Schmerz NRS {nrs} von 10.',
+        bz: 'Blutzucker {bz} mg/dl.',
+        temp: 'Temperatur {temp} °C.',
+        pupillen: 'Pupillen isokor, Lichtreaktion prompt.',
+        neuro: 'Keine neurologischen Ausfälle.',
+        bodycheck: 'Keine Verletzungen, keine Beinschwellung.',
+        immobil: 'Du verbietest ihm zu laufen – er kommt auf der Trage in den RTW, der Trainer trägt die Tasche.',
+        o2nasal: { t: 'Sauerstoff 4 l/min über Nasenbrille, titriert. Die Sättigung steigt.', fx: { spo2: 5 } },
+        o2: { t: 'Sauerstoff über Maske. Die Sättigung steigt.', fx: { spo2: 6 } },
+        ohl_leicht: 'Oberkörper leicht erhöht (15–30°) auf der Trage.',
+        herzbett: { t: 'Oberkörper hoch, Beine tief. Der Blutdruck fällt etwas.', fx: { rrs: -6 }, warn: 'RR 92/58 mit Stauungszeichen: Oberkörper nur leicht erhöht (15–30°), keine stärkere Vorlastsenkung.' },
+        schocklage: { t: 'Beine hoch. Die Luftnot nimmt zu.', fx: { spo2: -3, af: 3 }, err: 'Beginnende Linksherzinsuffizienz (feinblasige RG): keine Schocklage.' },
+        pads: 'Klebeelektroden sitzen, Defibrillator im Monitorbetrieb – bereit für Kardioversion oder Defibrillation.',
+        iv: 'Venöser Zugang am Unterarm.',
+        vel: { t: 'VEL läuft langsam.', warn: 'Beginnende Stauung: Volumen höchstens als Testbolus 125–250 ml mit Auskultation.' },
+        ass: 'ASS 250 mg i.v. (BPR ACS: ST-Hebung, Aortensyndrom ausgeschlossen).',
+        heparin: 'Heparin 5.000 I.E. i.v. (BPR ACS).',
+        morphin: { t: 'Morphin 2 mg i.v. Der Schmerz lässt etwas nach.', fx: { nrs: -2, rrs: -3 }, warn: 'RR 92/58: Morphin nur in kleinen Schritten, Blutdruck und Atmung eng kontrollieren.' },
+        nitro: { t: 'Nitrospray gegeben. Der Blutdruck fällt deutlich.', fx: { rrs: -18, hf: 8 }, err: 'SAA Glyceroltrinitrat: keine Anwendung bei RRsys < 100 mmHg.' },
+        metoprolol: { t: 'Metoprolol aufgezogen.', err: 'SAA Metoprolol: keine Anwendung bei RRsys < 120 mmHg und akuter Herzinsuffizienz (Stauung).' },
+        kardioversion: { t: 'Synchronisierte Kardioversion 150 J (SYNC-Marker auf jedem QRS). Nach dem Schock: Sinusrhythmus um 95/min, er öffnet die Augen.', fx: { hf: -91, rrs: 35, rrd: 20, gcs: 11, spo2: 4 } },
+        amiodaron: { t: 'Amiodaron aufgezogen.', err: 'Amiodaron gibt der NotSan laut SAA nur in der Reanimation – bei der VT mit Puls entscheidet der Notarzt.' },
+        kompression: { t: 'Du beginnst mit der Herzdruckmassage.', err: 'Karotispuls tastbar: kein Kreislaufstillstand – synchronisierte Kardioversion statt Herzdruckmassage.' },
+        na: 'Leitstelle: NEF alarmiert, Eintreffen in ca. 10 Minuten.',
+        voranmeldung: 'Kardiologisches Zentrum mit 24/7-Herzkatheter und Intensivstation vorangemeldet: V.a. Perimyokarditis, DD STEMI, ggf. Zustand nach VT / Kardioversion.'
+      },
+      events: [
+        { t: 4, text: 'Er sagt: „Mir geht’s schon besser, ich kann selbst gehen.“' },
+        { t: 8, rh: 'vt', fx: { hf: 63, rrs: -22, rrd: -14, gcs: -12, spo2: -4 }, text: 'Im RTW verdreht er plötzlich die Augen und reagiert nicht mehr. Monitor: regelmäßige Breitkomplextachykardie um 185/min. Karotispuls schwach tastbar, Atmung vorhanden.' },
+        { after: 'kardioversion', d: 1, text: 'Er ist wieder wach: „Was war los?“' }
+      ],
+      score: [
+        { l: 'Gehverbot / Transport auf der Trage', any: ['immobil'], pts: 2, by: 5, why: 'Belastung bei Myokarditis kann Kammerflimmern auslösen – nie laufen lassen.' },
+        { l: 'Defi-Pads früh geklebt', any: ['pads'], pts: 2, by: 8, why: 'Gehäufte VES bei V.a. Myokarditis: Rhythmusereignis jederzeit möglich.' },
+        { l: 'Thorax auskultiert', any: ['th_a', 'auskult'], pts: 1, by: 8, why: 'Feinblasige Rasselgeräusche basal: beginnende Linksherzinsuffizienz.' },
+        { l: '12-Kanal-EKG', any: ['ekg12'], pts: 2, by: 8, why: 'Diffuse muldenförmige ST-Hebungen ohne Spiegelbild – Perimyokarditis, aber STEMI präklinisch nicht ausschließbar.' },
+        { l: 'Sauerstoff titriert', any: ['o2nasal', 'o2'], pts: 1, by: 8, why: 'SpO₂ 89 %: O₂ nach BPR ACS auf 94–96 % titrieren.' },
+        { l: 'Notarzt nachgefordert', any: ['na'], pts: 2, by: 5, why: 'ST-Hebung, Stauung, Hypotonie, gehäufte VES.' },
+        { l: 'Zugang + ASS + Heparin', all: ['iv', 'ass', 'heparin'], pts: 2, why: 'ST-Hebung: wie STEMI nach BPR ACS behandeln (Aortensyndrom vorher ausgeschlossen).' },
+        { l: 'Kein Nitro, kein Metoprolol', none: ['nitro', 'metoprolol'], pts: 2, why: 'RRsys 92 mmHg und Stauung: beide kontraindiziert.' },
+        { l: 'Kardioversion der instabilen VT', any: ['kardioversion'], pts: 4, by: 13, why: 'VT mit Puls, bewusstlos und hypoton: synchronisierte Kardioversion 150 J (SAA Kardioversion).' },
+        { l: '12-Kanal-EKG nach der Kardioversion', after: ['ekg12', 'kardioversion'], pts: 1, why: 'Nach jeder Rhythmusintervention ein neues 12-Kanal-EKG.' },
+        { l: 'Voranmeldung', any: ['voranmeldung'], pts: 1, why: 'Herzkatheter-Zentrum mit Intensivstation, EKG telemetrisch.' }
+      ],
+      dx: { opts: ['Akute Perimyokarditis mit beginnender Herzinsuffizienz und instabiler VT', 'Vorderwand-STEMI', 'Perikardtamponade', 'Lungenarterienembolie', 'Hypertrophe Kardiomyopathie mit Belastungssynkope'], ok: 0, pts: 3 },
+      target: 'pci', targetPts: 2,
+      teach: [
+        'Junger Sportler, Infekt vor gut 2 Wochen, zu früh zurück im Training, atem- und lageabhängiger Brustschmerz, Herzstolpern: an eine Myokarditis bzw. Perimyokarditis denken.',
+        'Striktes Geh- und Belastungsverbot: Katecholamine bei Belastung können am entzündeten Myokard Kammerflimmern auslösen. Defi-Pads früh kleben.',
+        'Diffuse muldenförmige ST-Hebungen ohne reziproke Senkungen sprechen für die Perimyokarditis – präklinisch ist ein STEMI aber nicht sicher ausschließbar: nach BPR ACS behandeln (ASS 250 mg, Heparin 5.000 I.E. nach Ausschluss Aortensyndrom), PCI-Zentrum.',
+        'Sauerstoff: BPR ACS Ziel 94–96 % (SAA Sauerstoff allgemein 92–96 %). RRsys < 100 mmHg: kein Nitro; Metoprolol bei RRsys < 120 mmHg und Stauung kontraindiziert.',
+        'VT mit tastbarem Puls, bewusstlos und hypoton: BPR Instabile Tachykardie → synchronisierte Kardioversion 150 J (SAA). Keine Herzdruckmassage, solange ein Puls tastbar ist; Amiodaron bei Tachykardie nur durch den Notarzt.',
+        'Nach der Kardioversion: neues 12-Kanal-EKG, Re-Evaluation mindestens alle 5 min, Reanimationsbereitschaft, Voranmeldung im Herzkatheter-Zentrum.'
+      ],
+      bpr: {
+        t: 'Perimyokarditis mit instabiler VT', src: TB('A2_Kardio_Myokarditis'), s: '116–117, 139–140',
+        zeichen: ['Infekt vor 16 Tagen, Training zu früh wieder aufgenommen', 'atem-/lageabhängiger Brustschmerz, Herzstolpern, Luftnot', 'diffuse ST-Hebungen ohne Spiegelbild, gehäufte VES', 'nach 8 min: VT 185/min mit Puls, bewusstlos'],
+        vorgehen: ['Gehverbot, Trage, Pads kleben, Monitoring', '12-Kanal-EKG, RR beidseits, O₂ titriert (94–96 %)', 'Zugang, ASS 250 mg + Heparin 5.000 I.E. (BPR ACS)', 'Instabile VT: SYNC-Kardioversion 150 J, danach 12-Kanal-EKG', 'Notarzt, Voranmeldung Herzkatheter-Zentrum'],
+        cave: ['Kein Nitro bei RRsys < 100, kein Metoprolol.', 'Keine Schocklage bei Stauung.', 'Puls tastbar: Kardioversion, keine Herzdruckmassage.']
+      }
     }
   ];
   NEW.forEach(c => window.ET_CASES.push(c));
@@ -4412,6 +4498,7 @@ window.ET_CASE_EXTRA = {
   // ---------------- Herz & Kreislauf
   stemi: { krit: 'kritisch', lag: { ok: ['ohl', 'ohl_leicht', 'herzbett'], bad: { schocklage: 'ACS ohne Schock: Beine hoch erhöht die Vorlast – Oberkörper leicht hoch.' } }, meds: ['Ramipril', 'Atorvastatin'] },
   rechtsherz: { krit: 'kritisch', lag: { ok: ['flach', 'ohl_leicht', 'schocklage'], bad: { herzbett: 'Rechtsherzinfarkt ist vorlastabhängig: Beine tief senkt die Vorlast.' } }, meds: ['Ramipril', 'Metformin'] },
+  myokarditis: { krit: 'kritisch', lag: { ok: ['ohl_leicht', 'flach'], bad: { schocklage: 'Beginnende Linksherzinsuffizienz: Beine hoch verstärkt die Stauung.' } }, meds: [] },
   tamponade: { krit: 'kritisch', lag: { ok: ['flach', 'ohl_leicht'], bad: { herzbett: 'Tamponade: Beine tief senkt die Vorlast – der rechte Ventrikel braucht jede Füllung.', schocklage: 'Tamponade mit Luftnot: Beine hoch entlastet den Herzbeutel nicht und verstärkt die Atemnot.' } }, meds: ['Ibuprofen'] },
   kardiogen: { krit: 'kritisch', lag: { ok: ['ohl_leicht', 'ohl'], bad: { herzbett: 'Kardiogener Schock: keine Vorlastsenkung (Beine tief).', schocklage: 'Lungenstauung: Beine hoch verstärkt die Atemnot.' } }, meds: ['ASS', 'Simvastatin'] },
   lungenoedem: { krit: 'kritisch', lag: { ok: ['herzbett', 'ohl'], bad: { schocklage: 'Lungenödem: Beine hoch erhöht die Vorlast.', flach: 'Lungenödem: Flachlagerung verstärkt die Atemnot.' } }, meds: ['Torasemid', 'Ramipril', 'Bisoprolol'] },
@@ -4516,6 +4603,7 @@ window.ET_CASE_FLWHY = {
   strom: 'Wach, A, B, C stabil, nur Schmerz in der Hand und Herzklopfen → nicht kritisch. Trotzdem EKG: Rhythmusstörungen können später auftreten.',
   verbrennung: 'E-Problem: großflächige Verbrennung und Unterkühlung durch zu langes Kühlen.',
   rechtsherz: 'C-Problem: blass, kaltschweißig, HF 58, starke Schmerzen.',
+  myokarditis: 'B- und C-Problem: SpO₂ 89 %, RR 92/58, kaltschweißig, Brustschmerz NRS 7.',
   tamponade: 'B- und C-Problem: Atemnot mit SpO₂ 89 %, RR 88/64, kaltschweißig, gestaute Halsvenen.',
   kardiogen: 'B- und C-Problem: Atemnot mit SpO₂ 86 % und RR 82/54.',
   spannungspneu: 'B- und C-Problem: SpO₂ 82 %, AF 34, RR 78/50.',
@@ -4557,7 +4645,7 @@ window.ET_CASE_FLWHY = {
  * Nur Abweichungen vom Normalbefund (data/actions.js, th_i … ab_f) stehen hier. Fehlt th.a, gilt der alte Auskultationstext des Falls (res.auskult);
  * fehlt f bei GCS < 9, zeigt die App „nicht prüfbar“ (js/faelle.js). Ein Eintrag (auch {}) heißt: Fall geprüft.
  * Befunde passen zur Diagnose und zum Falltext (SAA/BPR 2025, TF2-Kompendium IPPAF/IAPPF, Krankheitsbild-Seiten der App).
- * Stand 20.12.2026: alle 61 Fälle geprüft (39.4: tamponade) (Schritt 38.1: 1–30, 38.2: 31–60). Neue Fälle: Eintrag hier ergänzen (Selbsttest prüft das). */
+ * Stand 20.12.2026: alle 62 Fälle geprüft (39.4: tamponade, myokarditis) (Schritt 38.1: 1–30, 38.2: 31–60). Neue Fälle: Eintrag hier ergänzen (Selbsttest prüft das). */
 window.ET_CASE_IPPAF = {
   stemi: {
     th: { pa: 'Thorax stabil, kein Druckschmerz – der Brustschmerz lässt sich durch Druck nicht auslösen.', f: 'Schmerz unverändert bei Kompression, tiefer Einatmung und Husten: nicht atem- oder bewegungsabhängig (spricht gegen eine muskuloskelettale Ursache).' }
@@ -4762,6 +4850,10 @@ window.ET_CASE_IPPAF = {
   unterschenkel: {
     th: { f: 'Kein Kompressionsschmerz angegeben – aber die schmerzhafte Unterschenkelfraktur lenkt ab: Schmerzangaben am Rumpf sind nicht verlässlich.' },
     ab: { f: 'Kein Erschütterungsschmerz angegeben – ablenkende Verletzung: Angaben nicht verlässlich.' }
+  },
+  myokarditis: {
+    th: { i: 'Tachypnoe, Thorax symmetrisch, keine Prellmarken, Halsvenen nicht gestaut.', pe: 'Klopfschall beidseits sonor.', a: 'Feinblasige Rasselgeräusche beidseits basal. Herztöne schnell, unregelmäßig durch Extraschläge, leises Reibegeräusch über dem Brustbein.', f: 'Kein Druckschmerz am Thorax; der Schmerz wird bei tiefer Einatmung stärker.' },
+    ab: { i: 'Abdomen nicht gebläht, keine Prellmarken.' }
   },
   tamponade: {
     th: { i: 'Tachypnoe, Thorax symmetrisch, keine Prellmarken. Halsvenen prall gestaut, beim Einatmen füllen sie sich noch stärker (Kußmaul-Zeichen).', pa: 'Thorax stabil, kein Hautemphysem; Herzspitzenstoß kaum tastbar.', pe: 'Klopfschall beidseits sonor.', a: 'Vesikuläres Atemgeräusch beidseits, keine Rasselgeräusche. Herztöne sehr leise; das Reibegeräusch, das der Hausarzt gestern gehört hat, ist nicht mehr zu hören.', f: 'Kein Kompressions- oder Klopfschmerz; tiefes Einatmen schmerzt kaum noch.' },
@@ -12521,7 +12613,7 @@ window.ET_LERN.karten.push(
  * sw.js speichert alle für offline. Neue Quizdatei: id hier eintragen UND './data/fallquiz/<id>.js' in FILES (sw.js).
  * Aufbau und Quellenregel (SAA/BPR 2025 vor allem anderen): .claude/skills/fallquiz/SKILL.md */
 window.ET_FALLQUIZ = {
-  ids: ['tamponade', 'stemi', 'stroke2', 'asthma', 'rechtsherz', 'kardiogen', 'lae2', 'aorta', 'arterie', 'hypertensiv', 'brady', 'tachy', 'lungenoedem', 'lae', 'fremdkoerper', 'aproblem', 'tracheo', 'copd', 'hypervent', 'sab', 'krampf', 'stroke', 'hypo', 'hyperglyk', 'dka2', 'dehydratation', 'sepsis', 'sepsis2', 'co', 'alkylphosphat', 'opioid', 'anaphylaxie', 'kolik', 'eklampsie', 'venacava', 'atonie', 'praevia', 'eug', 'nabelschnur', 'geburt', 'geburt2', 'epiglottitis', 'fieberkrampf', 'krupp', 'verbrennung_kind', 'spannungspneu', 'sht', 'becken', 'wirbelsaeule', 'trauma', 'hypothermie', 'strom', 'verbrennung', 'pflegeheim', 'icb', 'lenker', 'kindopioid', 'beifahrerin', 'reiter', 'leiter', 'unterschenkel'],
+  ids: ['myokarditis', 'tamponade', 'stemi', 'stroke2', 'asthma', 'rechtsherz', 'kardiogen', 'lae2', 'aorta', 'arterie', 'hypertensiv', 'brady', 'tachy', 'lungenoedem', 'lae', 'fremdkoerper', 'aproblem', 'tracheo', 'copd', 'hypervent', 'sab', 'krampf', 'stroke', 'hypo', 'hyperglyk', 'dka2', 'dehydratation', 'sepsis', 'sepsis2', 'co', 'alkylphosphat', 'opioid', 'anaphylaxie', 'kolik', 'eklampsie', 'venacava', 'atonie', 'praevia', 'eug', 'nabelschnur', 'geburt', 'geburt2', 'epiglottitis', 'fieberkrampf', 'krupp', 'verbrennung_kind', 'spannungspneu', 'sht', 'becken', 'wirbelsaeule', 'trauma', 'hypothermie', 'strom', 'verbrennung', 'pflegeheim', 'icb', 'lenker', 'kindopioid', 'beifahrerin', 'reiter', 'leiter', 'unterschenkel'],
   data: {},
   add(id, quiz) { this.data[id] = quiz; }
 };
@@ -16535,7 +16627,7 @@ window.ET_KB.push({
   id: 'myokarditis', gebiet: 'kardio', name: 'Myokarditis & Perimyokarditis', kurz: 'Nach Infekt: Belastungsverbot, Arrhythmien, ST-Hebungen wie STEMI behandeln, kardiogener Schock',
   src: ['Kompendium Themenbloecke: A2_Kardio_Myokarditis (Hauptteil + Fragen & Antworten)', 'SAA/BPR 2025: BPR ACS S. 116–117, BPR Instabile Bradykardie / Tachykardie S. 137–140, BPR Kardiales Lungenödem S. 143–144, BPR Sepsis S. 157–158, SAA Kardioversion S. 34, Schrittmacher S. 35, ASS S. 43, Atropin S. 45, Epinephrin S. 49, Furosemid S. 52, Glyceroltrinitrat S. 55, Heparin S. 56, Metoprolol S. 60, Morphin S. 62, Paracetamol S. 65, Sauerstoff S. 68, VEL S. 71'],
   pdf: ['A2_Kardio_Myokarditis.pdf'],
-  faelle: [],
+  faelle: ['myokarditis'],
   zahlen: [['Häufigster Erreger', 'Coxsackie A/B (meist viral nach Atemwegs-/GI-Infekt)'], ['Prognose-Regel', '1/3 Heilung – 1/3 Persistenz – 1/3 Progress & plötzlicher Herztod'], ['12-Kanal-EKG', '< 10 min bei Thoraxschmerz / Arrhythmie'], ['VEL-Testbolus', '125–250 ml im kardiogenen Schock (keine Schocklage!)']],
   saa: [
     'Sauerstoff: Das Kompendium nennt „keine Routinegabe bei SpO₂ ≥ 90 %“ und Ziel 94–96 %. SAA Sauerstoff: allgemein Ziel-SpO₂ **92–96 %** (O₂ also schon unter 92 %); **94–96 % gilt nach BPR ACS** bei ACS-Verdacht / ST-Hebung; mit Hyperkapnierisiko 88–92 %.',
@@ -25061,6 +25153,27 @@ window.ET_KV.push(
         falsch: [['Perikardtamponade', 'Gestaute Halsvenen und Hypotonie passen, aber das einseitig fehlende Atemgeräusch mit hypersonorem Klopfschall zeigt den Pneumothorax.'], ['Hämatothorax', 'Klopfschall wäre gedämpft und die Halsvenen durch den Blutverlust eher flach.'], ['Lungenkontusion', 'Erklärt weder aufgehobenes Atemgeräusch noch hypersonoren Klopfschall.']],
         warum: ['Obstruktiver Schock: Tamponade und Spannungspneu haben beide gestaute Halsvenen', 'Unterscheidung über Atemgeräusch und Klopfschall: Tamponade seitengleich / sonor, Spannungspneu einseitig aufgehoben / hypersonor'] }
     ]
+  },
+  {
+    id: 'myokarditis', name: 'Myokarditis / Perimyokarditis', bereich: 1, kurz: 'Junger Patient nach Infekt: Brustschmerz, Herzstolpern, Herzinsuffizienz',
+    leit: ['Infekt vor 1–3 Wochen, oft zu frühe Belastung (Sport)', 'Brustschmerz, bei Perikardbeteiligung atem- und lageabhängig; Herzstolpern, Luftnot, Leistungsknick', 'Rhythmusstörungen: VES bis VT / VF, AV-Blockierungen', 'EKG: diffuse muldenförmige ST-Hebungen ohne Spiegelbild oder unspezifische ST-/T-Veränderungen; ggf. Zeichen der Herzinsuffizienz'],
+    dd: ['ACS / STEMI (regionale Hebungen mit Spiegelbild)', 'Perikardtamponade (Beck-Trias, freie Lunge)', 'Lungenarterienembolie', 'Hypertrophe Kardiomyopathie (Synkope unter Belastung)'],
+    red: ['Striktes Geh- und Belastungsverbot – Kammerflimmern droht', 'STEMI präklinisch nicht sicher ausschließbar → wie STEMI nach BPR ACS', 'Instabile VT mit Puls: synchronisierte Kardioversion 150 J'],
+    faelle: ['myokarditis'], src: 'Krankheitsbild „Myokarditis & Perimyokarditis“ (Kompendium) · BPR ACS, BPR Instabile Tachykardie 2025',
+    v: [
+      { n: 'v1', typ: 'typisch',
+        txt: '29 J., männlich, Fußballer, vor 16 Tagen fieberhafter Infekt, seit 3 Tagen wieder Training. Beim Auslaufen Druck und Stechen in der Brust, schlimmer beim Einatmen und Hinlegen, dazu Herzstolpern und Luftnot. HF 122/min mit gehäuften Extrasystolen, RR 92/58 mmHg, SpO₂ 89 %, basal feinblasige Rasselgeräusche, 37,9 °C. EKG: muldenförmige ST-Hebungen in fast allen Ableitungen, keine Senkungen.',
+        falsch: [['Vorderwand-STEMI', 'Hebungen in fast allen Ableitungen ohne Spiegelbild, Atemabhängigkeit und Infekt sprechen dagegen – präklinisch trotzdem wie STEMI behandeln.'], ['Perikardtamponade', 'Keine gestauten Halsvenen, Lunge nicht frei – hier führt die Pumpschwäche des Herzmuskels.'], ['Lungenarterienembolie', 'Keine Immobilisation oder TVT, basale Rasselgeräusche passen zur Linksherzschwäche.']],
+        warum: ['Junger Sportler nach Infekt + zu frühe Belastung = klassische Konstellation', 'Herzstolpern (VES) und Stauungszeichen zeigen die Beteiligung des Herzmuskels', 'Atem-/lageabhängiger Schmerz und diffuse Hebungen = Perikardbeteiligung'] },
+      { n: 'v2', typ: 'atypisch',
+        txt: '41 J., weiblich, vor zwei Wochen Magen-Darm-Infekt. Seit einigen Tagen müde, nachts verschwitzt, beim Treppensteigen Luftnot, heute kurz bewusstlos beim Aufstehen. Kein Brustschmerz. HF 46/min, RR 98/60 mmHg, SpO₂ 94 %. EKG: P-Wellen und QRS-Komplexe ohne festen Bezug, breite Ersatzkomplexe.',
+        falsch: [['Vasovagale Synkope', 'Erklärt nicht den AV-Block III° mit breiten Ersatzkomplexen und den Leistungsknick seit Tagen.'], ['Hyperkaliämie bei Exsikkose', 'Möglich nach Durchfall, aber ohne hohe T-Wellen; der Infekt mit nachfolgender Herzschwäche passt besser.'], ['Hinterwandinfarkt', 'Kein Brustschmerz, keine regionalen ST-Hebungen.']],
+        warum: ['Myokarditis kann ohne Schmerz verlaufen: Leistungsknick, Nachtschweiß, Luftnot', 'Entzündung des Reizleitungssystems → AV-Block bis III°, Synkope', 'AV-Block III° mit breitem Ersatzrhythmus = Asystoliegefahr: nach BPR Bradykardie kein Atropin, direkt Epinephrin / Pacing'] },
+      { n: 'v3', typ: 'DD', richtig: 'Vorderwand-STEMI',
+        txt: '33 J., männlich, Raucher, Vater mit 45 J. Herzinfarkt. Seit 40 min drückender Brustschmerz mit Ausstrahlung in den linken Arm, nicht atemabhängig, kein Infekt. HF 98/min, RR 132/84 mmHg. EKG: ST-Hebungen in V1–V4 mit ST-Senkungen in II, III, aVF.',
+        falsch: [['Perimyokarditis', 'Junges Alter allein reicht nicht: regionale Hebungen mit Spiegelbild, kein Infekt, kein atemabhängiger Schmerz.'], ['Akute Perikarditis', 'Dann diffuse Hebungen ohne Senkungen und lageabhängiger Schmerz.'], ['Aortendissektion', 'Kein reißender, wandernder Schmerz; RR-Differenz wäre zu prüfen.']],
+        warum: ['Regionale ST-Hebungen (V1–V4) mit reziproken Senkungen = Infarktmuster', 'Risikofaktoren (Rauchen, Familie) auch beim jungen Patienten ernst nehmen'] }
+    ]
   }
 );
 
@@ -29308,7 +29421,7 @@ window.ET = window.ET || {};
       if (r.fired[i]) return;
       if (e.unless && e.unless.some(isDone)) return;
       const ok = e.after ? (isDone(e.after) && r.t >= r.done[e.after] + (e.d || 0)) : r.t >= e.t;
-      if (ok) { r.fired[i] = 1; logIt('event', 'Lage', e.text); if (e.err) { r.errs.push({ t: 'Lage', w: e.err, sev: 'err' }); logIt('err', 'Fehler', e.err); } }
+      if (ok) { r.fired[i] = 1; logIt('event', 'Lage', e.text); if (e.fx) for (const k in e.fx) r.fx[k] = (r.fx[k] || 0) + e.fx[k]; if (e.rh) { r.rhEv = e.rh; r.rhEvT = r.t; } if (e.err) { r.errs.push({ t: 'Lage', w: e.err, sev: 'err' }); logIt('err', 'Fehler', e.err); } }
     });
     if (isDone('na') && !r.fired.na && r.t >= r.done.na + 8) { r.fired.na = 1; logIt('event', 'Notarzt trifft ein', 'Kurze Übergabe, ihr arbeitet im Team weiter.'); }
   }
@@ -29404,6 +29517,7 @@ window.ET = window.ET || {};
       if (id === 'glukose_oral' && r.v.gcs < 13) res = { ...res, err: 'Keine orale Gabe bei Bewusstseinsstörung: Aspirationsgefahr.' };
       if (id === 'glukose' && r.v.bz > 120 && !(c.res && c.res.glukose)) res = { ...res, err: 'Glucose ohne nachgewiesene Hypoglykämie.' };
       if (id === 'midazolam_analgo' && !isDone('esketamin') && !isDone('esketamin_nasal') && !res.warn) res = { ...res, warn: 'SAA: Midazolam zur Analgosedierung nur in Kombination mit Esketamin.' };
+      if (id === 'kardioversion' && ['sinus', 'tachy', 'brady'].includes(monitorRhythm())) res = { t: 'Du brichst ab: Am Monitor ist kein Rhythmus für eine Kardioversion.', err: 'SAA Kardioversion: nur bei kardial bedingter instabiler Tachykardie (z. B. VT) mit Bewusstlosigkeit – nicht bei Sinusrhythmus / Sinustachykardie.' };
       if (id === 'metoprolol' && (r.v.rrs < 120 || r.v.hf < 60)) res = { ...res, err: `SAA Metoprolol: keine Anwendung bei RRsys < 120 mmHg oder HF < 60/min (aktuell ${Math.round(r.v.rrs)} mmHg, ${Math.round(r.v.hf)}/min).` };
       if (c.lag && c.lag.bad && c.lag.bad[id]) res = { ...res, err: 'Falsche Lagerung: ' + c.lag.bad[id] };   // data/case-extra.js
       // Schritt 38: Abdomen nach IAPPF – Palpation / Perkussion vor der Auskultation = Hinweis (kein Punktabzug), einmal je Durchgang
@@ -29412,6 +29526,7 @@ window.ET = window.ET || {};
     ++r.n; (r.own = r.own || {})[id] = 1;
     [id, ...al].forEach(x => {
       if (!r.done[x] && r.done[x] !== 0) r.done[x] = r.t;
+      (r.lt = r.lt || {})[x] = r.t;   // letzter Zeitpunkt (Rhythmuswechsel nach Ereignis, Schritt 39.4)
       (r.seq[x] = r.seq[x] || []).push(r.n);
       r.cnt[x] = (r.cnt[x] || 0) + 1;
     });
@@ -29844,8 +29959,8 @@ window.ET = window.ET || {};
   });
 
   function monitorRhythm() {
-    const r = RUN; let base = CASE.rhythm || 'sinus';
-    (CASE.rhythmAfter || []).forEach(x => { if (isDone(x.after)) base = x.r; });
+    const r = RUN; let base = r.rhEv || CASE.rhythm || 'sinus';   // r.rhEv: Rhythmuswechsel durch ein Ereignis (events[].rh)
+    (CASE.rhythmAfter || []).forEach(x => { if (isDone(x.after) && (r.rhEvT == null || (r.lt || {})[x.after] >= r.rhEvT)) base = x.r; });
     if (['sinus', 'tachy', 'brady'].includes(base)) return r.v.hf > 100 ? 'tachy' : r.v.hf < 60 ? 'brady' : 'sinus';
     return base;
   }
