@@ -33693,8 +33693,27 @@ window.ET = window.ET || {};
     return out.filter(([, ls]) => ls.length);
   };
   // Kritik 9, F14: 3-Spalten-Vergleiche bleiben auf dem Handy nebeneinander, solange die Zellen kurz sind
-  const cellLen = (tab) => Math.max(0, ...tab.slice(1).flatMap(r => r.slice(1).map(c => String(c).replace(/\*\*/g, '').length)));
-  const tblHTML = (tab) => `<div class="tblwrap"><table class="stbl${tab[0].length >= 4 || (tab[0].length === 3 && cellLen(tab) > 70) ? ' stack' : ''}"><thead><tr>${tab[0].map(h => `<th>${rt(h)}</th>`).join('')}</tr></thead><tbody>${tab.slice(1).map(r => `<tr>${r.map((c, i) => `<td data-l="${esc(String(tab[0][i] || '').replace(/\*\*/g, ''))}">${rt(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+  const cellLens = (tab) => tab.slice(1).flatMap(r => r.slice(1).map(c => String(c).replace(/\*\*/g, '').length));
+  const cellLen = (tab) => Math.max(0, ...cellLens(tab));
+  // Kritik 14, F5: kurze Vergleichsmatrizen (≥ 4 Spalten, kurze Zellen, z. B. Toxidrome, Schockklassen) werden auf dem Handy
+  // nach Merkmal gestapelt („Pupillen: Opioid … · cholinerg … · anticholinerg …“), damit man ein Merkmal über alle Bilder vergleicht.
+  // Stehen die Merkmale schon in den Zeilen (Kopf links leer oder „Merkmal“), genügt das normale Stapeln.
+  const isMatrix = (tab) => { const l = cellLens(tab); return tab[0].length >= 4 && Math.max(0, ...l) <= 70 && l.reduce((a, b) => a + b, 0) / Math.max(1, l.length) <= 35; };
+  const rowsAreAttrs = (tab) => /^(merkmal|kriterium|punkt)?$/i.test(String(tab[0][0] || '').replace(/\*\*/g, '').trim());
+  const transpose = (tab) => tab[0].map((_, j) => tab.map(r => r[j] == null ? '' : r[j]));
+  const tblCls = (tab) => (tab[0].length >= 4 || (tab[0].length === 3 && cellLen(tab) > 70)) ? ' stack' : '';
+  const tblCore = (tab, cls, span) => `<table class="stbl${cls}"><thead><tr>${tab[0].map(h => `<th>${rt(h)}</th>`).join('')}</tr></thead><tbody>${tab.slice(1).map(r => `<tr>${r.map((c, i) => `<td data-l="${esc(String(tab[0][i] || '').replace(/\*\*/g, ''))}">${span && i ? `<span>${rt(c)}</span>` : rt(c)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+  const tblHTML = (tab) => !isMatrix(tab) ? `<div class="tblwrap">${tblCore(tab, tblCls(tab))}</div>`
+    : rowsAreAttrs(tab) ? `<div class="tblwrap">${tblCore(tab, ' stack kv', true)}</div>`
+    : `<div class="tblwrap">${tblCore(tab, ' mtxw')}${tblCore(transpose(tab), ' stack kv mtxt', true)}</div>`;
+  // Kritik 14, F1: passt eine nicht gestapelte Tabelle nicht in die Breite (lange Wörter wie „Laryngotracheobronchitis“),
+  // wird sie gestapelt statt rechts abgeschnitten – gemessen nach dem Zeichnen und bei jeder Größenänderung (Drehen).
+  const fitTables = () => $$('.lab table.stbl').forEach(t => {
+    if (t.dataset.fit) { t.classList.remove('stack'); t.removeAttribute('data-fit'); }
+    if (t.classList.contains('stack') || !t.offsetParent) return;
+    if (t.scrollWidth > t.parentElement.clientWidth + 1) { t.classList.add('stack'); t.dataset.fit = '1'; }
+  });
+  let fitT; addEventListener('resize', () => { clearTimeout(fitT); fitT = setTimeout(fitTables, 150); });
 
   // optional …/ls-<abschnitt>: Treffer der Wissen-Suche springt direkt zum Abschnitt
   route(/^\/lernen\/thema\/([\w-]+)(?:\/(ls-[\w-]+))?$/, (sub, jump) => {
@@ -33713,6 +33732,7 @@ window.ET = window.ET || {};
       ${links.length ? `<section class="panel"><h2 class="sh">Passt dazu in der App</h2>${linkGroups(links).map(([g, ls]) => `<div class="lgrp"><h3 class="lgh">${g}</h3><div class="chips llinks">${ls.map(([l, h]) => `<a class="chip" href="${h}">${esc(l.replace(/^(Fall|Megacode|Score): /, ''))}</a>`).join('')}</div></div>`).join('')}</section>` : ''}
       <div class="row lsend" id="lsend"></div>
       <nav class="row lsnav" aria-label="Unterthemen">${prev ? `<a class="btn ghost" href="#/lernen/thema/${prev[0]}">← ${esc(prev[1])}</a>` : ''}${next ? `<a class="btn primary lsnext" href="#/lernen/thema/${next[0]}">Weiter: ${esc(next[1])} →</a>` : ''}</nav>`;
+    fitTables();
     // Kritik 12, F37: wer bis ans Ende der Lernseite kommt, hat sie gelesen – automatisch markiert, mit „Als ungelesen markieren“
     let undone = false;
     const drawEnd = () => { const on = seen(sub);

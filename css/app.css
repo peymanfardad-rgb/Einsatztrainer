@@ -1778,3 +1778,22 @@ html{scrollbar-gutter:stable}
 .xstep.done .xl{background:var(--good-soft);color:var(--good)}
 .xpick .xwarn{margin:0;padding:8px 10px;border-radius:8px;background:var(--warn-soft);color:var(--ink);font-size:.88rem;line-height:1.4}
 .xpick .xmore{margin:0;font-size:.88rem}
+
+/* 1.161.1 Lernseiten-Tabellen auf dem Handy (Impeccable Kritik 14: F1, F5, F7) */
+/* F1: lange Wörter („Laryngotracheobronchitis“) dürfen silbengetrennt werden; was trotzdem nicht passt, stapelt js/lernen.js (fitTables) */
+.stbl th,.stbl td{-webkit-hyphens:auto;hyphens:auto}
+/* F5: Vergleichsmatrix – breit als Tabelle, auf dem Handy nach Merkmal gestapelt (gedrehte Kopie .mtxt) */
+table.stbl.mtxt{display:none}
+@media (max-width:600px){
+  .stbl.mtxw{display:none}
+  table.stbl.mtxt{display:table}
+  /* Etikett und Wert nebeneinander, Werte untereinander bündig – so liest sich ein Merkmal wie eine kleine Vergleichsspalte */
+  .stbl.stack.kv td:not(:first-child){display:grid;grid-template-columns:minmax(4.5em,40%) 1fr;column-gap:10px;align-items:baseline;padding:3px 0}
+  .stbl.stack.kv td:not(:first-child)::before{display:block}
+  .stbl.stack.kv td:not(:first-child)+td{border-top:1px solid var(--line)}
+}
+/* F7: Inhalt-Knopf und Abschnitts-Chips der Lernseite mind. 44 px (.ljump .chip war spezifischer als die Touch-Regel) */
+@media (pointer: coarse){
+  .ljump .chip,.ljtoc>summary{min-height:44px}
+  .ljchips{gap:8px}
+}
