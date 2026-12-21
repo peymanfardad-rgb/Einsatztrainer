@@ -231,10 +231,15 @@ window.ET = window.ET || {};
   const rowsAreAttrs = (tab) => /^(merkmal|kriterium|punkt)?$/i.test(String(tab[0][0] || '').replace(/\*\*/g, '').trim());
   const transpose = (tab) => tab[0].map((_, j) => tab.map(r => r[j] == null ? '' : r[j]));
   const tblCls = (tab) => (tab[0].length >= 4 || (tab[0].length === 3 && cellLen(tab) > 70)) ? ' stack' : '';
-  const tblCore = (tab, cls, span) => `<table class="stbl${cls}"><thead><tr>${tab[0].map(h => `<th>${rt(h)}</th>`).join('')}</tr></thead><tbody>${tab.slice(1).map(r => `<tr>${r.map((c, i) => `<td data-l="${esc(String(tab[0][i] || '').replace(/\*\*/g, ''))}">${span && i ? `<span>${rt(c)}</span>` : rt(c)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+  // Kritik 14, F6: Zahl und Einheit bleiben in Tabellenzellen zusammen („38,5 °C“ bricht nicht vor „°C“).
+  const nbU = (c) => String(c == null ? '' : c).replace(/(\d) (?=(?:°C|%|mg\/dl|mmol\/l|mmHg|mg|ml|kg|µg|g|min|Min\.|h|J\.?|Jahre|Monate|Wochen|Tage)(?![A-Za-zÄÖÜäöüß]))/g, '$1\u00a0');
+  const tblCore = (tab, cls, span) => `<table class="stbl${cls}"><thead><tr>${tab[0].map(h => `<th>${rt(h)}</th>`).join('')}</tr></thead><tbody>${tab.slice(1).map(r => `<tr>${r.map((c, i) => `<td data-l="${esc(String(tab[0][i] || '').replace(/\*\*/g, ''))}">${span && i ? `<span>${rt(nbU(c))}</span>` : rt(nbU(c))}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+  // Kritik 14, F6: Etikett links neben dem Wert (kv) nur bei kurzen Etiketten; lange (Toxidrome: „anticholinerg (Atropin, …)“)
+  // stehen über dem Wert, sonst brechen sie in der schmalen Spalte auf 3–4 Zeilen um.
+  const kvCls = (t) => Math.max(0, ...t[0].slice(1).map(h => String(h).replace(/\*\*/g, '').length)) <= 30 ? ' kv' : '';
   const tblHTML = (tab) => !isMatrix(tab) ? `<div class="tblwrap">${tblCore(tab, tblCls(tab))}</div>`
-    : rowsAreAttrs(tab) ? `<div class="tblwrap">${tblCore(tab, ' stack kv', true)}</div>`
-    : `<div class="tblwrap">${tblCore(tab, ' mtxw')}${tblCore(transpose(tab), ' stack kv mtxt', true)}</div>`;
+    : rowsAreAttrs(tab) ? `<div class="tblwrap">${tblCore(tab, ' stack' + kvCls(tab), true)}</div>`
+    : `<div class="tblwrap">${tblCore(tab, ' mtxw')}${tblCore(transpose(tab), ' stack mtxt' + kvCls(transpose(tab)), true)}</div>`;
   // Kritik 14, F1: passt eine nicht gestapelte Tabelle nicht in die Breite (lange Wörter wie „Laryngotracheobronchitis“),
   // wird sie gestapelt statt rechts abgeschnitten – gemessen nach dem Zeichnen und bei jeder Größenänderung (Drehen).
   const fitTables = () => $$('.lab table.stbl').forEach(t => {
