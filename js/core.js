@@ -295,11 +295,15 @@ window.ET = window.ET || {};
   const tableHTML = (t) => `<div class="tblwrap"><table class="stbl">${t.titel ? `<caption>${esc(t.titel)}</caption>` : ''}<thead><tr>${t.kopf.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${t.zeilen.map(r => `<tr${r[0] ? ' class="trg"' : ''}>${r.map(c => `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
   const hashId = (s) => { let h = 0; for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0; return (h >>> 0).toString(36); };
   // ---------- EKG vergrößern ----------
+  // Kritik 14, F13: die Kopie im Zoom bekommt eigene ids (Raster-Muster gs/gb), sonst zeigt url(#gs40) auf das Original –
+  // ist das versteckt (zugeklappt, <template>), fehlt im Zoom das mm-Raster
+  let zoomN = 0;
+  const zoomCopy = (html) => { const k = '-z' + (++zoomN); return html.replace(/\bid="([^"]+)"/g, `id="$1${k}"`).replace(/url\(#([^)]+)\)/g, `url(#$1${k})`).replace(/href="#([^"]+)"/g, (m, i) => html.includes(`id="${i}"`) ? `href="#${i}${k}"` : m); };
   function bindZoom(root) {
     $$('.zoomable', root).forEach(el => {
       const open = () => {
         const d = document.createElement('dialog'); d.className = 'dlg zoom';
-        d.innerHTML = `<div class="zoom-bar"><b>EKG</b><span><button class="btn sm" data-z="-1">−</button><button class="btn sm" data-z="1">+</button><button class="btn sm" data-x>Schließen</button></span></div><div class="zoom-body"><div class="zoom-inner">${(el.querySelector('template.zfull') || el).innerHTML}</div></div>`;
+        d.innerHTML = `<div class="zoom-bar"><b>EKG</b><span><button class="btn sm" data-z="-1">−</button><button class="btn sm" data-z="1">+</button><button class="btn sm" data-x>Schließen</button></span></div><div class="zoom-body"><div class="zoom-inner">${zoomCopy((el.querySelector('template.zfull') || el).innerHTML)}</div></div>`;
         document.body.appendChild(d); d.showModal();
         let z = 1.5; const inner = d.querySelector('.zoom-inner'); const ap = () => inner.style.width = (z * 100) + '%'; ap();
         d.querySelectorAll('[data-z]').forEach(b => b.onclick = () => { z = Math.max(1, Math.min(4, z + (+b.dataset.z) * 0.5)); ap(); });

@@ -148,7 +148,8 @@ window.ET = window.ET || {};
         hits.forEach(e => ((per[e.type] = (per[e.type] || 0) + 1) <= MAX / 2 && top.length < MAX ? top : rest).push(e)); hits = top.concat(rest); }
       $('#whits').innerHTML = !q ? '' : hits.length
         ? ET.hubRows(hits.slice(0, MAX).map(e => [e.href, e.icon, e.name, e.type + (e.sub ? ' · ' + e.sub : '')])) + (hits.length > MAX ? `<p class="note">${hits.length - MAX} weitere Treffer – genauer suchen.</p>` : '')
-        : `<p class="empty">Nichts gefunden zu „${esc(q)}“. Weniger Wörter versuchen.</p>`;
+        : srch && srch.noneHTML ? srch.noneHTML(IDX, q, 'Weniger Wörter versuchen.', [EIDX || (EIDX = srch.searchIndex())]) : `<p class="empty">Nichts gefunden zu „${esc(q)}“. Weniger Wörter versuchen.</p>`;
+      if (srch && srch.bindSugg) srch.bindSugg($('#whits'), inp, draw);
       if (q && srch) { if (!EIDX) EIDX = srch.searchIndex(); const n = srch.searchHits(EIDX, q).length;
         $('#whits').insertAdjacentHTML('beforeend', ET.crossSearch($('#whits'), q, n, { k: 'eq', href: '#/einsatz-ordner', tab: 'Einsatz', icon: '💊', sub: 'Medikamente, Dosis, Scores, Algorithmen, Maßnahmen' })); }
     };

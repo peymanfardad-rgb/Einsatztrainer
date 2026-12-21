@@ -29402,11 +29402,15 @@ window.ET = window.ET || {};
   const tableHTML = (t) => `<div class="tblwrap"><table class="stbl">${t.titel ? `<caption>${esc(t.titel)}</caption>` : ''}<thead><tr>${t.kopf.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${t.zeilen.map(r => `<tr${r[0] ? ' class="trg"' : ''}>${r.map(c => `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
   const hashId = (s) => { let h = 0; for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0; return (h >>> 0).toString(36); };
   // ---------- EKG vergrößern ----------
+  // Kritik 14, F13: die Kopie im Zoom bekommt eigene ids (Raster-Muster gs/gb), sonst zeigt url(#gs40) auf das Original –
+  // ist das versteckt (zugeklappt, <template>), fehlt im Zoom das mm-Raster
+  let zoomN = 0;
+  const zoomCopy = (html) => { const k = '-z' + (++zoomN); return html.replace(/\bid="([^"]+)"/g, `id="$1${k}"`).replace(/url\(#([^)]+)\)/g, `url(#$1${k})`).replace(/href="#([^"]+)"/g, (m, i) => html.includes(`id="${i}"`) ? `href="#${i}${k}"` : m); };
   function bindZoom(root) {
     $$('.zoomable', root).forEach(el => {
       const open = () => {
         const d = document.createElement('dialog'); d.className = 'dlg zoom';
-        d.innerHTML = `<div class="zoom-bar"><b>EKG</b><span><button class="btn sm" data-z="-1">−</button><button class="btn sm" data-z="1">+</button><button class="btn sm" data-x>Schließen</button></span></div><div class="zoom-body"><div class="zoom-inner">${(el.querySelector('template.zfull') || el).innerHTML}</div></div>`;
+        d.innerHTML = `<div class="zoom-bar"><b>EKG</b><span><button class="btn sm" data-z="-1">−</button><button class="btn sm" data-z="1">+</button><button class="btn sm" data-x>Schließen</button></span></div><div class="zoom-body"><div class="zoom-inner">${zoomCopy((el.querySelector('template.zfull') || el).innerHTML)}</div></div>`;
         document.body.appendChild(d); d.showModal();
         let z = 1.5; const inner = d.querySelector('.zoom-inner'); const ap = () => inner.style.width = (z * 100) + '%'; ap();
         d.querySelectorAll('[data-z]').forEach(b => b.onclick = () => { z = Math.max(1, Math.min(4, z + (+b.dataset.z) * 0.5)); ap(); });
@@ -32775,6 +32779,38 @@ window.ET = window.ET || {};
       .map(e => ({ e, r: e.n.startsWith(words[0]) ? 3 : words.every(w => e.n.includes(w)) ? 2 : 1, k: words.reduce((s, w) => s + e.t.split(w).length - 1, 0) }))
       .sort((a, b) => (a.e.low ? 1 : 0) - (b.e.low ? 1 : 0) || b.r - a.r || b.k - a.k || a.e.name.localeCompare(b.e.name, 'de')).map(x => x.e);
   }
+  // Kritik 14, F11: keine Treffer → ähnliche Wörter aus den Titeln vorschlagen („morfin“ → Morphin, „adrenalni“ → Adrenalin).
+  // Abstand = Tippfehler (ersetzen, einfügen, löschen, zwei Buchstaben vertauscht); nur Vorschläge, die selbst Treffer bringen.
+  const osa = (a, b) => {
+    const m = a.length, n = b.length, d = Array.from({ length: m + 1 }, (_, i) => [i].concat(Array(n).fill(0)));
+    for (let j = 1; j <= n; j++) d[0][j] = j;
+    for (let i = 1; i <= m; i++) for (let j = 1; j <= n; j++) {
+      d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+      if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) d[i][j] = Math.min(d[i][j], d[i - 2][j - 2] + 1);
+    }
+    return d[m][n];
+  };
+  const TOK = new WeakMap();
+  const idxTokens = (IDX) => { if (!TOK.has(IDX)) { const m = new Map();
+    IDX.forEach(e => String(e.name).split(/[^\p{L}\p{N}]+/u).forEach(raw => { const t = fold(raw); if (t.length < 4) return; const x = m.get(t); if (x) x.n++; else m.set(t, { raw, n: 1 }); }));
+    TOK.set(IDX, m); } return TOK.get(IDX); };
+  function suggest(IDX, q, max = 3, more = []) {   // more: weitere Indizes nur als Wortquelle (Wissen-Suche nimmt die Einsatz-Titel dazu)
+    const orig = q.trim().split(/\s+/), words = orig.map(fold), bad = words.findIndex(w => !IDX.some(e => e.t.includes(w)));
+    if (bad < 0 || words[bad].length < 4) return [];
+    const w = words[bad], lim = w.length <= 5 ? 1 : w.length <= 8 ? 2 : 3, out = [];
+    const toks = new Map(); [IDX, ...more].forEach(I => idxTokens(I).forEach((x, t) => { const y = toks.get(t); toks.set(t, y ? { raw: y.raw, n: y.n + x.n } : x); }));
+    toks.forEach((x, t) => { if (Math.abs(t.length - w.length) > lim && !(t.length > w.length && w.length >= 5)) return;
+      const d = Math.min(osa(w, t), t.length > w.length && w.length >= 5 ? osa(w, t.slice(0, w.length)) : 99);
+      if (d <= lim) out.push({ d, n: x.n, raw: x.raw }); });
+    out.sort((a, b) => a.d - b.d || b.n - a.n || a.raw.localeCompare(b.raw, 'de'));
+    const res = [];
+    for (const o of out) { const s = orig.map((x, i) => i === bad ? o.raw : x).join(' ');
+      if (!res.some(r => fold(r) === fold(s)) && searchHits(IDX, s).length) res.push(s); if (res.length >= max) break; }
+    return res;
+  }
+  const noneHTML = (IDX, q, hint, more) => { const s = suggest(IDX, q, 3, more);
+    return `<p class="empty">Nichts gefunden zu „${esc(q)}“.${s.length ? '' : ' ' + hint}</p>` + (s.length ? `<p class="esugg"><span>Meintest du:</span> ${s.map(x => `<button type="button" class="chip" data-sq="${esc(x)}">${esc(x)}</button>`).join('')}</p>` : ''); };
+  const bindSugg = (box, inp, draw) => box.querySelectorAll('[data-sq]').forEach(b => b.onclick = () => { inp.value = b.dataset.sq; draw(); });
   route(/^\/einsatz-ordner$/, () => {
     // Tab „Einsatz“: Sofort-Suche oben, darunter die Bereiche
     const inv = (window.ET_INVASIV || []).length, IDX = searchIndex(), MAX = 12;
@@ -32806,7 +32842,8 @@ window.ET = window.ET || {};
       $('#ehits').innerHTML = !q ? '' : hits.length
         ? ET.hubRows(mainH.slice(0, MAX).map(row)) + (mainH.length > MAX ? `<p class="note">${mainH.length - MAX} weitere Treffer – genauer suchen.</p>` : '')
           + (kbH.length ? `<h2 class="sh ekbh">Krankheitsbilder</h2>${ET.hubRows(kbH.map(e => [...row(e), '', 'xk']))}` : '')
-        : `<p class="empty">Nichts gefunden zu „${esc(q)}“. Andere Schreibweise oder einen Wirkstoff / ein Symptom versuchen.</p>`;
+        : noneHTML(IDX, q, 'Andere Schreibweise oder einen Wirkstoff / ein Symptom versuchen.');
+      bindSugg($('#ehits'), inp, draw);
       if (q && ET.wissenIndex) { if (!WIDX) WIDX = ET.wissenIndex(); const n = searchHits(WIDX, q).length;
         $('#ehits').insertAdjacentHTML('beforeend', ET.crossSearch($('#ehits'), q, n, { k: 'wq', href: '#/wissen', tab: 'Wissen', icon: '🩺', sub: 'Lernseiten, Krankheitsbilder, Herangehensweise, Begriffe' })); }
     };
@@ -32820,7 +32857,7 @@ window.ET = window.ET || {};
     if (!back && window.matchMedia && matchMedia('(pointer: fine)').matches) inp.focus({ preventScroll: true });
   });
 
-  Object.assign(ET, { drugNote: dnote, einsatzSearch: { searchIndex, searchHits }, comboHTML, einsatzLink, einsatzPatient: patient, doseQuiz, EINSATZ_FOLDERS: FOLDERS, EINSATZ_AREAS: AREAS });
+  Object.assign(ET, { drugNote: dnote, einsatzSearch: { searchIndex, searchHits, suggest, noneHTML, bindSugg }, comboHTML, einsatzLink, einsatzPatient: patient, doseQuiz, EINSATZ_FOLDERS: FOLDERS, EINSATZ_AREAS: AREAS });
 })(window.ET);
 
 
@@ -33681,7 +33718,8 @@ window.ET = window.ET || {};
         hits.forEach(e => ((per[e.type] = (per[e.type] || 0) + 1) <= MAX / 2 && top.length < MAX ? top : rest).push(e)); hits = top.concat(rest); }
       $('#whits').innerHTML = !q ? '' : hits.length
         ? ET.hubRows(hits.slice(0, MAX).map(e => [e.href, e.icon, e.name, e.type + (e.sub ? ' · ' + e.sub : '')])) + (hits.length > MAX ? `<p class="note">${hits.length - MAX} weitere Treffer – genauer suchen.</p>` : '')
-        : `<p class="empty">Nichts gefunden zu „${esc(q)}“. Weniger Wörter versuchen.</p>`;
+        : srch && srch.noneHTML ? srch.noneHTML(IDX, q, 'Weniger Wörter versuchen.', [EIDX || (EIDX = srch.searchIndex())]) : `<p class="empty">Nichts gefunden zu „${esc(q)}“. Weniger Wörter versuchen.</p>`;
+      if (srch && srch.bindSugg) srch.bindSugg($('#whits'), inp, draw);
       if (q && srch) { if (!EIDX) EIDX = srch.searchIndex(); const n = srch.searchHits(EIDX, q).length;
         $('#whits').insertAdjacentHTML('beforeend', ET.crossSearch($('#whits'), q, n, { k: 'eq', href: '#/einsatz-ordner', tab: 'Einsatz', icon: '💊', sub: 'Medikamente, Dosis, Scores, Algorithmen, Maßnahmen' })); }
     };
@@ -34932,7 +34970,7 @@ window.ET_ANLEITUNG = {
           ['Prüfungsfallen & Kollisionsregeln', 'die häufigsten Verwechslungen im Examen'],
           ['Meine Begriffe', 'deine eigenen Erklärungen und Notizen zu Medikamenten']
         ] },
-        { name: 'Einsatz', href: '#/einsatz-ordner', icon: '💊', text: 'Schnell nachschlagen im Dienst. Die Suche oben findet Medikamente, Scores, Algorithmen und Maßnahmen. Jede Suche merkt sich deinen Begriff, solange die App offen ist: Treffer öffnen, zurück – Begriff und Treffer stehen noch da. Antippen markiert ihn, Tippen ersetzt ihn.', items: [
+        { name: 'Einsatz', href: '#/einsatz-ordner', icon: '💊', text: 'Schnell nachschlagen im Dienst. Die Suche oben findet Medikamente, Scores, Algorithmen und Maßnahmen; bei einem Tippfehler schlägt sie vor, was du meintest (z. B. „morfin“ → Morphin). Jede Suche merkt sich deinen Begriff, solange die App offen ist: Treffer öffnen, zurück – Begriff und Treffer stehen noch da. Antippen markiert ihn, Tippen ersetzt ihn.', items: [
           ['Medikamente & Dosisrechner', 'jede Anwendung nach SAA/BPR 2025, Dosis für Alter und Gewicht – nie über der Höchstdosis; die Kontraindikationen stehen offen über der Dosis; fehlt ein Medikament auf dem RTW Köln, steht das gleich darüber, mit Knöpfen zu den Alternativen an Bord'],
           ['Scores & Schemata', 'Schnellrechner: GCS, BE-FAST, NEXUS, qSOFA, NEWS2 und mehr; ganz oben <c>ABCDE nach Notfallart mit Normwerten'],
           ['Reanimation', 'ALS, PLS, Neugeborene, Post-ROSC'],

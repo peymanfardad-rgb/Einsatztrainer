@@ -1848,3 +1848,14 @@ table.stbl.mtxt{display:none}
 .abwg{margin:0}
 .abwlb{margin:4px 0 0;color:var(--muted);font-size:.94rem;line-height:1.45}
 .abwk{font-size:.8rem;font-weight:700}
+
+/* 1.162.2 Kritik 14 Schritt 5 (harden) */
+/* F4: lange „Siehe auch“-/Medikamenten-Chips umbrechen statt die Seite seitlich zu verschieben (vorher nur in .passend) */
+.cgo .cchip{white-space:normal;max-width:100%;height:auto;text-align:left;line-height:1.3;overflow-wrap:break-word}
+/* F9: Risiko-Häkchen in der Patientenleiste (Schwangerschaft, Hyperkapnierisiko) – ganze Zeile 44 px Ziel; nur aufgeklappt sichtbar */
+.patbar .pchk,.pchk.sm{min-height:44px}
+@media (max-width:520px){.patbar .patf .pchk{min-height:44px}}
+.patbar .pchk input,.pchk.sm input{width:20px;height:20px}
+/* F11: Vorschläge bei Tippfehlern in der Einsatz- und Wissen-Suche */
+.esugg{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:-4px 0 12px}
+.esugg .chip{min-height:44px}

@@ -465,6 +465,38 @@ window.ET = window.ET || {};
       .map(e => ({ e, r: e.n.startsWith(words[0]) ? 3 : words.every(w => e.n.includes(w)) ? 2 : 1, k: words.reduce((s, w) => s + e.t.split(w).length - 1, 0) }))
       .sort((a, b) => (a.e.low ? 1 : 0) - (b.e.low ? 1 : 0) || b.r - a.r || b.k - a.k || a.e.name.localeCompare(b.e.name, 'de')).map(x => x.e);
   }
+  // Kritik 14, F11: keine Treffer → ähnliche Wörter aus den Titeln vorschlagen („morfin“ → Morphin, „adrenalni“ → Adrenalin).
+  // Abstand = Tippfehler (ersetzen, einfügen, löschen, zwei Buchstaben vertauscht); nur Vorschläge, die selbst Treffer bringen.
+  const osa = (a, b) => {
+    const m = a.length, n = b.length, d = Array.from({ length: m + 1 }, (_, i) => [i].concat(Array(n).fill(0)));
+    for (let j = 1; j <= n; j++) d[0][j] = j;
+    for (let i = 1; i <= m; i++) for (let j = 1; j <= n; j++) {
+      d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+      if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) d[i][j] = Math.min(d[i][j], d[i - 2][j - 2] + 1);
+    }
+    return d[m][n];
+  };
+  const TOK = new WeakMap();
+  const idxTokens = (IDX) => { if (!TOK.has(IDX)) { const m = new Map();
+    IDX.forEach(e => String(e.name).split(/[^\p{L}\p{N}]+/u).forEach(raw => { const t = fold(raw); if (t.length < 4) return; const x = m.get(t); if (x) x.n++; else m.set(t, { raw, n: 1 }); }));
+    TOK.set(IDX, m); } return TOK.get(IDX); };
+  function suggest(IDX, q, max = 3, more = []) {   // more: weitere Indizes nur als Wortquelle (Wissen-Suche nimmt die Einsatz-Titel dazu)
+    const orig = q.trim().split(/\s+/), words = orig.map(fold), bad = words.findIndex(w => !IDX.some(e => e.t.includes(w)));
+    if (bad < 0 || words[bad].length < 4) return [];
+    const w = words[bad], lim = w.length <= 5 ? 1 : w.length <= 8 ? 2 : 3, out = [];
+    const toks = new Map(); [IDX, ...more].forEach(I => idxTokens(I).forEach((x, t) => { const y = toks.get(t); toks.set(t, y ? { raw: y.raw, n: y.n + x.n } : x); }));
+    toks.forEach((x, t) => { if (Math.abs(t.length - w.length) > lim && !(t.length > w.length && w.length >= 5)) return;
+      const d = Math.min(osa(w, t), t.length > w.length && w.length >= 5 ? osa(w, t.slice(0, w.length)) : 99);
+      if (d <= lim) out.push({ d, n: x.n, raw: x.raw }); });
+    out.sort((a, b) => a.d - b.d || b.n - a.n || a.raw.localeCompare(b.raw, 'de'));
+    const res = [];
+    for (const o of out) { const s = orig.map((x, i) => i === bad ? o.raw : x).join(' ');
+      if (!res.some(r => fold(r) === fold(s)) && searchHits(IDX, s).length) res.push(s); if (res.length >= max) break; }
+    return res;
+  }
+  const noneHTML = (IDX, q, hint, more) => { const s = suggest(IDX, q, 3, more);
+    return `<p class="empty">Nichts gefunden zu „${esc(q)}“.${s.length ? '' : ' ' + hint}</p>` + (s.length ? `<p class="esugg"><span>Meintest du:</span> ${s.map(x => `<button type="button" class="chip" data-sq="${esc(x)}">${esc(x)}</button>`).join('')}</p>` : ''); };
+  const bindSugg = (box, inp, draw) => box.querySelectorAll('[data-sq]').forEach(b => b.onclick = () => { inp.value = b.dataset.sq; draw(); });
   route(/^\/einsatz-ordner$/, () => {
     // Tab „Einsatz“: Sofort-Suche oben, darunter die Bereiche
     const inv = (window.ET_INVASIV || []).length, IDX = searchIndex(), MAX = 12;
@@ -496,7 +528,8 @@ window.ET = window.ET || {};
       $('#ehits').innerHTML = !q ? '' : hits.length
         ? ET.hubRows(mainH.slice(0, MAX).map(row)) + (mainH.length > MAX ? `<p class="note">${mainH.length - MAX} weitere Treffer – genauer suchen.</p>` : '')
           + (kbH.length ? `<h2 class="sh ekbh">Krankheitsbilder</h2>${ET.hubRows(kbH.map(e => [...row(e), '', 'xk']))}` : '')
-        : `<p class="empty">Nichts gefunden zu „${esc(q)}“. Andere Schreibweise oder einen Wirkstoff / ein Symptom versuchen.</p>`;
+        : noneHTML(IDX, q, 'Andere Schreibweise oder einen Wirkstoff / ein Symptom versuchen.');
+      bindSugg($('#ehits'), inp, draw);
       if (q && ET.wissenIndex) { if (!WIDX) WIDX = ET.wissenIndex(); const n = searchHits(WIDX, q).length;
         $('#ehits').insertAdjacentHTML('beforeend', ET.crossSearch($('#ehits'), q, n, { k: 'wq', href: '#/wissen', tab: 'Wissen', icon: '🩺', sub: 'Lernseiten, Krankheitsbilder, Herangehensweise, Begriffe' })); }
     };
@@ -510,5 +543,5 @@ window.ET = window.ET || {};
     if (!back && window.matchMedia && matchMedia('(pointer: fine)').matches) inp.focus({ preventScroll: true });
   });
 
-  Object.assign(ET, { drugNote: dnote, einsatzSearch: { searchIndex, searchHits }, comboHTML, einsatzLink, einsatzPatient: patient, doseQuiz, EINSATZ_FOLDERS: FOLDERS, EINSATZ_AREAS: AREAS });
+  Object.assign(ET, { drugNote: dnote, einsatzSearch: { searchIndex, searchHits, suggest, noneHTML, bindSugg }, comboHTML, einsatzLink, einsatzPatient: patient, doseQuiz, EINSATZ_FOLDERS: FOLDERS, EINSATZ_AREAS: AREAS });
 })(window.ET);
