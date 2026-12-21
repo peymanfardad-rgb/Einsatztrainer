@@ -65,6 +65,15 @@ window.ET = window.ET || {};
     return true;
   };
   window.addEventListener('pagehide', saveSearches);
+  // Kritik 14, F24: gestapelte Tabellen (td display:block, Kopf nur visuell versteckt) behalten ihre Tabellen-Semantik –
+  // explizite ARIA-Rollen an jeder .stbl (bei normaler Darstellung gleich den impliziten Rollen)
+  const tblRoles = (root) => root && root.querySelectorAll && root.querySelectorAll('table.stbl:not([role])').forEach(t => {
+    t.setAttribute('role', 'table'); t.querySelectorAll('thead,tbody').forEach(g => g.setAttribute('role', 'rowgroup'));
+    t.querySelectorAll('tr').forEach(r => r.setAttribute('role', 'row')); t.querySelectorAll('th').forEach(h => h.setAttribute('role', 'columnheader'));
+    t.querySelectorAll('td').forEach(d => d.setAttribute('role', 'cell'));
+  });
+  const tblObs = () => { tblRoles(document.body); new MutationObserver(ms => ms.forEach(m => m.addedNodes.forEach(n => { if (n.nodeType === 1) tblRoles(n.matches('table') ? n.parentNode : n); }))).observe(document.body, { childList: true, subtree: true }); };
+  if (document.body) tblObs(); else document.addEventListener('DOMContentLoaded', tblObs);
   function render() {
     saveSearches(); searches = []; searchBack = false;
     revisit = !NAV || navType === 'traverse' || navType === 'reload';   // Zurück / Vor / Neuladen → Suchbegriff wiederherstellen

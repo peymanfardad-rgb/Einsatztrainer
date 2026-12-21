@@ -1010,8 +1010,8 @@ window.ET = window.ET || {};
     const sc = $('.scene'); if (sc) sc.open = false;   // Alarm zuklappen: Monitor und Maßnahmen rücken hoch (Impeccable Kritik 4, F3)
     const ok = k === CASE.krit;
     const cap = (x) => x.charAt(0).toUpperCase() + x.slice(1);   // Kritik 7, F8: Satzanfang groß, falsche Einschätzung rot
-    const why = CASE.flWhy ? ' ' + CASE.flWhy : '';   // Kritik 13, F2: Urteil mit Begründung
-    logIt(ok ? 'info' : 'err', 'Deine Einschätzung', ok ? `${cap(FL_NAME[k])} – richtig.${why}` : `${cap(FL_NAME[k])} – falsch. Richtig wäre: ${FL_NAME[CASE.krit]}.${why}`);
+    const why = CASE.flWhy ? ' ' + CASE.flWhy : '';   // Kritik 13, F2: Urteil mit Begründung; Kritik 14, F26: derselbe Ton wie im Quiz („Nicht ganz – richtig ist“)
+    logIt(ok ? 'info' : 'err', 'Deine Einschätzung', ok ? `${cap(FL_NAME[k])} – richtig.${why}` : `${cap(FL_NAME[k])} – nicht ganz, richtig ist: ${FL_NAME[CASE.krit]}.${why}`);
     updatePlay();
   }
   function drawActs() {
@@ -1107,7 +1107,8 @@ window.ET = window.ET || {};
     const neu = r.log.slice(fresh); r.shown = r.log.length;
     const fb = $('#fbt');
     const quiet = neu.length === 1 && neu[0].kind === 'info' && matchMedia('(max-width:899px)').matches && lb;   // Handy: ein Kanal statt zwei (Impeccable Kritik 6, F10)
-    if (quiet) { lb.classList.remove('lgnew'); void lb.offsetWidth; lb.classList.add('lgnew'); const ml = $('#mlive'); if (ml) ml.textContent = `${neu[0].b ? neu[0].b + '. ' : ''}${neu[0].x}`; }
+    if (quiet) { if (fb) { clearTimeout(fb._t); fb.hidden = true; }   // Kritik 14, F15: neue Maßnahme schließt einen alten Hinweis
+      lb.classList.remove('lgnew'); void lb.offsetWidth; lb.classList.add('lgnew'); const ml = $('#mlive'); if (ml) ml.textContent = `${neu[0].b ? neu[0].b + '. ' : ''}${neu[0].x}`; }
     if (fb && neu.length && !quiet) {
       // Kritik 8, F1: Korrekturen (Fehler / Hinweise) immer ganz zeigen – höchstens 2 Einträge, Fehler und Hinweise zuerst, der Rest steht im Protokoll
       const rank = { err: 0, warn: 1, event: 2 }, keep = neu.map((l, i) => [l, i]).sort((a, b) => (rank[a[0].kind] ?? 3) - (rank[b[0].kind] ?? 3) || b[1] - a[1]).slice(0, matchMedia('(max-width:899px)').matches ? 1 : 2).sort((a, b) => a[1] - b[1]).map(x => x[0]), more = neu.length - keep.length;
@@ -1171,10 +1172,12 @@ window.ET = window.ET || {};
       ${bf.length ? `<ul class="scfind">${bf.slice(-10).map(l => `<li><span class="m">${pad2(l.m)}′</span> <b>${esc(l.b)}.</b> ${esc(l.x)}</li>`).join('')}</ul>` : '<p class="note">Noch keine Befunde erhoben (Untersuchung, Anamnese).</p>'}
     </div></details>`;
   }
+  // Kritik 14, F23: der Dialog sagt, was er ist (Diagnose + Ziel); SINNHAFT folgt in der Auswertung
   function openHandover() {
     const c = CASE, d = $('#handover');
     d.innerHTML = `<form method="dialog" class="ho">
-      <header class="hohead"><h2 tabindex="-1">Übergabe & Transport</h2><button class="dx" value="cancel" aria-label="Schließen und weiter versorgen">×</button></header>
+      <header class="hohead"><h2 tabindex="-1">Übergabe: Diagnose & Transportziel</h2><button class="dx" value="cancel" aria-label="Schließen und weiter versorgen">×</button></header>
+      <p class="note hosinn">Hier legst du Verdachtsdiagnose und Zielklinik fest. Die mündliche Übergabe nach <b>SINNHAFT</b> übst du direkt danach in der Auswertung.</p>
       ${hoBefunde()}
       <fieldset><legend>Verdachtsdiagnose</legend>${dxOrder().map(i => `<label class="opt"><input type="radio" name="dx" value="${i}" ${RUN.dx === i ? 'checked' : ''}><span>${esc(c.dx.opts[i])}</span></label>`).join('')}</fieldset>
       <fieldset class="tgset"><legend>Transportziel</legend>${tgGroups()}</fieldset>

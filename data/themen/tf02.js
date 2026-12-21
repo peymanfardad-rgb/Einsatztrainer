@@ -92,10 +92,18 @@ window.ET_LERN.themen.push(
         ['etCO₂', '35–45 mmHg', '< 25 mmHg bei normaler Atmung: Schock oder Lungenembolie; plötzlicher Anstieg unter Reanimation: ROSC'],
         ['RR', 'um 120/80 mmHg', '< 90 mmHg systolisch: Schock; > 220/120 mit Organschaden: hypertensiver Notfall'],
         ['Herzfrequenz', '60–100 /min', 'Brady-/Tachykardie: Instabilitätszeichen prüfen; Pulsdefizit z. B. bei Vorhofflimmern'],
+        ['MAD (mittlerer arterieller Druck)', '70–100 mmHg', '< 65 mmHg: Organdurchblutung (Gehirn, Niere, Herz) gefährdet; BPR Sepsis: Ziel **MAD ≥ 65 mmHg**'],
         ['Schockindex (HF/RRsys)', '0,5–0,7', '≥ 1: Volumenmangel trotz „normalem“ RR'],
         ['Blutzucker', '60–100 mg/dl nüchtern', '< 60 mg/dl Hypoglykämie (SAA Glucose)'],
         ['Temperatur', '36,0–37,5 °C', '< 35 °C Hypothermie (Gerinnung!), > 38 °C Fieber']
-      ], q: 'Themenfeld-2-Kompendium, PDF-S. 6–7; SpO₂ 94–98 % Retten Kap. 19; Temperatur Notfallsanitäter Heute Kap. 17; Sauerstoff-Ziele nach SAA (App-Daten)' },
+      ], q: 'Themenfeld-2-Kompendium, PDF-S. 6–7; SpO₂ 94–98 % Retten Kap. 19; Temperatur Notfallsanitäter Heute Kap. 17; Sauerstoff-Ziele nach SAA (App-Daten); MAD: Kompendium Vitalparameter S. 3, Ziel BPR Sepsis' },
+      { t: 'Weitere Richtwerte: MAD, Kinder-Blutdruck, Blut- und Atemzugvolumen', p: [
+        '**MAD** ≈ RRdiast + ⅓ × (RRsys − RRdiast) – die Diastole dauert länger, darum liegt der MAD näher am unteren Wert (120/80 → ca. 93 mmHg). Unter **65 mmHg** versagt die Autoregulation von Gehirn, Niere und Herz. Ziel **≥ 65 mmHg** nennt die **BPR Sepsis**; nach ROSC gibt die BPR dagegen **RRsys > 100 mmHg** vor.',
+        '**Blutdruck Kind (1–10 Jahre):** normal etwa **90 + 2 × Alter**, Hypotonie unter **70 + 2 × Alter** mmHg – z. B. 4 Jahre: normal ~98, Hypotonie unter 78 mmHg. Ein RR-Abfall ist beim Kind ein Spätzeichen; Rekap > 2 s und Tachykardie warnen früher.',
+        '**Blutvolumen:** Erwachsene ca. **70 ml/kg** (≈ 5 l), Neugeborene ca. **85 ml/kg** (3 kg ≈ 250 ml) – 80 ml Blutverlust sind beim Neugeborenen schon fast ein Drittel.',
+        '**Atemzugvolumen:** **6–8 ml/kg Idealkörpergewicht** (Erwachsene ca. 500 ml) – beim Adipösen nach Körpergröße rechnen, nicht nach dem tatsächlichen Gewicht.',
+        '**Hypertonie-Grade** (Ruhemessung): Grad 1 **140–159 / 90–99** · Grad 2 **160–179 / 100–109** · Grad 3 **≥ 180 / ≥ 110** mmHg. Präklinisch entscheidet nicht der Grad, sondern der **Organschaden**: hypertensiver Notfall = RRsys > 220 mmHg mit Symptomen (BPR); ohne Symptome keine RR-Senkung.'
+      ], q: 'Kompendium „Präklinische Vitalparameter & Richtwerte“ (Drive-Eingang 21.12.2026), S. 1–3; BPR Sepsis (MAD ≥ 65), BPR Post-ROSC (RRsys > 100), BPR hypertensiver Notfall; Kinder-Formeln wie Lernseite PBD' },
       { t: 'Kapnografie verstehen', p: [
         'etCO₂ hängt von drei Dingen ab: **Stoffwechsel** (CO₂-Produktion), **Lungendurchblutung** (Herzzeitvolumen) und **Belüftung**.',
         'Fällt etCO₂ bei gleicher Atmung ab, ist meist die **Perfusion** eingebrochen – Schock, Lungenembolie, Kreislaufstillstand.',
@@ -123,8 +131,14 @@ window.ET_LERN.themen.push(
       'Normale SpO₂ bei Rauchgas/CO-Verdacht als Entwarnung werten.',
       'Normaler Blutdruck beim Kind = kein Schock – falsch, Kinder dekompensieren spät und plötzlich.'
     ],
+    abw: [
+      { gilt: 'SAA Sauerstoff: Ziel-SpO₂ **92–96 %**, bei Hyperkapnierisiko **88–92 %**. 94–98 % nennen nur die BPR Schlaganfall und Post-ROSC für ihr Krankheitsbild.', lb: '„Ziel-SpO₂ 94–98 % (SAA 2025)“ als allgemeine Regel' },
+      { gilt: 'BPR Post-ROSC: Ziel **RRsys > 100 mmHg**. Das Ziel **MAD ≥ 65 mmHg** stammt aus der BPR Sepsis.', lb: '„Sepsis & Post-ROSC: MAP ≥ 65 mmHg“' },
+      { gilt: 'SAA Glucose: **8–10 g** = 80–100 ml **Glucose 10 %** (der RTW führt G10 % und G5 %); die BPR Schlaganfall nennt 8–12 g.', lb: '„Hypoglykämie: 8–12 g Glukose i.v., max. 20 %ig“' },
+      { gilt: 'SAA Morphin: keine Anwendung bei **Sopor oder Koma**; Somnolenz = Nutzen-Risiko-Abwägung. Eine GCS-Grenze nennt die SAA nicht.', lb: '„GCS < 14: Morphin-KI“' }
+    ],
     links: [['score', 'news2'], ['score', 'gcs'], ['inv', 'standard'], ['ekg', 'lex'], ['fall', 'co'], ['fall', 'sepsis'], ['fall', 'spannungspneu'], ['fall', 'kolik']],
-    quellen: ['Themenfeld-2-Kompendium, PDF-S. 6–8', 'SAA Sauerstoff (App-Daten)']
+    quellen: ['Themenfeld-2-Kompendium, PDF-S. 6–8', 'SAA Sauerstoff (App-Daten)', 'Kompendium „Präklinische Vitalparameter & Richtwerte“ (Sources/Schemas, Drive-Eingang 21.12.2026), S. 1–4', 'SAA/BPR 2025: BPR Sepsis, BPR Post-ROSC, BPR hypertensiver Notfall, SAA Glucose, SAA Morphin']
   },
   {
     sub: 'tf2-anam', stand: '23.11.2026',
@@ -322,6 +336,9 @@ window.ET_LERN.fragen.push(
   ['tf2-unters', 'Was zeigt ein plötzlicher etCO₂-Anstieg unter Reanimation an?', ['wahrscheinlich ROSC', 'Tubusfehllage', 'zu tiefe Kompression', 'Hyperventilation'], [0], 'Mit wiederkehrendem Kreislauf wird CO₂ wieder zur Lunge transportiert.', 'TF2'],
   ['tf2-unters', 'Wann ist die Pulsoxymetrie unzuverlässig?', ['CO-Vergiftung', 'Zentralisation im Schock', 'starke Kälte', 'normale Raumtemperatur bei warmen Fingern'], [0, 1, 2], 'CO-Hb täuscht hohe Werte vor; schlechte Durchblutung stört das Signal.', 'TF2'],
   ['tf2-unters', 'Wie berechnet man den Schockindex und ab wann ist er auffällig?', ['Herzfrequenz geteilt durch RRsys, auffällig ab 1', 'RRsys geteilt durch HF, auffällig ab 2', 'Atemfrequenz mal HF', 'RRdia geteilt durch RRsys'], [0], 'Norm 0,5–0,7; ≥ 1 spricht für Volumenmangel.', 'TF2'],
+  ['tf2-unters', 'Wie berechnest du den mittleren arteriellen Druck (MAD) näherungsweise?', ['RRdiast + ⅓ × (RRsys − RRdiast)', '(RRsys + RRdiast) ÷ 2', 'RRsys − RRdiast', 'RRsys ÷ Herzfrequenz'], [0], 'Die Diastole dauert länger als die Systole, darum liegt der MAD näher am diastolischen Wert: 120/80 → ca. 93 mmHg. RRsys − RRdiast ist die Blutdruckamplitude, RRsys ÷ HF nichts Gebräuchliches.', 'Kompendium Vitalparameter & Richtwerte, S. 3'],
+  ['tf2-unters', 'Welchen mittleren arteriellen Druck (MAD) soll die Volumengabe nach BPR Sepsis erreichen?', ['≥ 65 mmHg', '≥ 90 mmHg', '≥ 50 mmHg', '≥ 110 mmHg'], [0], 'BPR Sepsis: VEL mit Zielwert MAD ≥ 65 mmHg; reicht das nicht, erwägt der Notarzt Vasopressoren. Unter 65 mmHg bricht die Autoregulation von Gehirn, Niere und Herz zusammen.', 'SAA/BPR 2025, BPR Sepsis (Erläuterungen)'],
+  ['tf2-unters', 'Ein 4-jähriges Kind hat einen systolischen Blutdruck von 75 mmHg. Wie bewertest du den Wert?', ['Hypotonie – Grenze 70 + 2 × Alter = 78 mmHg', 'normal – Kinder haben immer niedrige Werte', 'normal – die Grenze liegt bei 60 mmHg für alle Kinder', 'leicht erhöht'], [0], 'Normal wäre etwa 90 + 2 × Alter = 98 mmHg, Hypotonie unter 70 + 2 × Alter = 78 mmHg (1–10 Jahre). Beim Kind ist der RR-Abfall ein Spätzeichen des Schocks.', 'Kompendium Vitalparameter & Richtwerte, S. 1; Lernseite PBD'],
   ['tf2-unters', 'Was kann die Rekapillarisierungszeit verlängern, ohne dass ein Schock vorliegt?', ['Kälte', 'pAVK', 'hohes Alter', 'Fieber'], [0, 1, 2], 'Die Rekap ist ein grobes Zeichen – Umgebung und Gefäßstatus beachten.', 'TF2'],
   ['tf2-unters', 'Warum ist ein Blutdruckabfall beim Kind ein Alarmzeichen?', ['Kinder kompensieren lange über Tachykardie – der Abfall kommt spät', 'Kinder haben immer niedrigen Blutdruck', 'Der Blutdruck ist bei Kindern nicht messbar', 'Weil Kinder keine Schockzeichen haben'], [0], 'Ein RR-Abfall zeigt die Dekompensation kurz vor dem Kollaps.', 'TF2'],
   ['tf2-unters', 'Der Monitor zeigt Asystolie, der Patient spricht mit dir. Was liegt vor?', ['Elektrodenproblem / Artefakt', 'Asystolie – sofort reanimieren', 'PEA', 'Kammerflimmern'], [0], '„Trust the patient, not the monitor.“', 'TF2'],
@@ -383,6 +400,8 @@ window.ET_LERN.karten.push(
   ['tf2-unters', 'Normwerte Erwachsene?', ['AF 12–20/min', 'HF 60–100/min', 'RR um 120/80 mmHg', 'etCO₂ 35–45 mmHg', 'Temperatur 36,0–37,5 °C', 'Schockindex 0,5–0,7'], 'TF2'],
   ['tf2-unters', 'Was bestimmt den etCO₂-Wert?', ['Stoffwechsel (CO₂-Produktion)', 'Lungendurchblutung (Herzzeitvolumen)', 'Belüftung', '→ Abfall bei gleicher Atmung = Perfusion gesunken'], 'TF2'],
   ['tf2-unters', 'Wann misst die Pulsoxymetrie falsch?', ['CO-Vergiftung (falsch hoch)', 'Zentralisation, Kälte', 'Bewegung', 'Methämoglobinämie'], 'TF2'],
+  ['tf2-unters', 'Richtwerte in ml/kg: Blutvolumen (Erwachsene, Neugeborene) und Atemzugvolumen (bezogen auf welches Gewicht)?', ['Blutvolumen Erwachsene ca. 70 ml/kg (Quellen 65–80; ≈ 5 l)', 'Blutvolumen Neugeborene ca. 85 ml/kg (Quellen 80–90; 3 kg ≈ 250 ml)', 'Atemzugvolumen 6–8 ml/kg Idealkörpergewicht (nach Größe, nicht Ist-Gewicht; Erwachsene ca. 500 ml)'], 'Kompendium Vitalparameter & Richtwerte, S. 1–2'],
+  ['tf2-unters', 'Hypertonie-Grade 1 bis 3 nach ESC/ESH-Leitlinie (Praxis-Ruhemessung): Grenzwerte in mmHg?', ['Grad 1: 140–159 / 90–99 mmHg', 'Grad 2: 160–179 / 100–109 mmHg', 'Grad 3: ≥ 180 / ≥ 110 mmHg', 'liegen RRsys und RRdiast in verschiedenen Graden, zählt der höhere', 'präklinisch entscheidet der Organschaden: hypertensiver Notfall = RRsys > 220 mmHg mit Symptomen (BPR)'], 'Kompendium Vitalparameter & Richtwerte, S. 3 (Einteilung nach ESC/ESH); BPR hypertensiver Notfall'],
   ['tf2-unters', 'Schockindex – Berechnung und Bedeutung?', ['HF ÷ RRsys', 'Norm 0,5–0,7', '≥ 1: Volumenmangel trotz scheinbar normalem RR', 'unzuverlässig bei Betablocker, Schwangerschaft'], 'TF2'],
   ['tf2-unters', 'Besonderheiten Kinder und Ältere im Schock?', ['Kinder: lange Tachykardie, RR-Abfall = Spätzeichen', 'Ältere: 110 mmHg kann schon zu wenig sein', 'Betablocker verhindern die Schocktachykardie'], 'TF2'],
   ['tf2-unters', 'Darmgeräusche – was bedeuten sie?', ['normales Gluckern', 'metallisch: mechanischer Ileus', 'Stille: Peritonitis / paralytischer Ileus'], 'TF2'],

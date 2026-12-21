@@ -6316,12 +6316,12 @@ window.ET_SCORES = [
     ]
   },
   {
-    id: 'fallen', name: 'Prüfungsfallen & Kollisionsregeln', kurz: 'Die häufigsten Verwechslungen im Examen', s: '10–11; ergänzt aus Kompendium Themenbloecke A1 (GCS & Kollisionsregeln) und A7 (SAA/BPR-Kollisionsregeln)',
+    id: 'fallen', name: 'Prüfungsfallen & SAA-/BPR-Unterschiede', kurz: 'Häufige Verwechslungen im Examen – und was gilt, wenn SAA und BPR sich unterscheiden', s: '10–11; ergänzt aus Kompendium Themenbloecke A1 (GCS & Kollisionsregeln) und A7 (SAA/BPR-Kollisionsregeln)',
     anwendung: [
       'Zusammenfassung der Abweichungen zwischen Lehrbüchern / Nachschlagewerken und der SAA/BPR 2025. Im Staatsexamen gilt die SAA/BPR 2025.',
       'Warum weichen SAA/BPR ab? Im Pyramidenprozess hat die 6-Länder-AG der ÄLRD die Leitlinien der Fachgesellschaften für nichtärztliches Personal unter präklinischen Bedingungen angepasst. Indikationen, Kontraindikationen, Altersgrenzen und Dosierungen können deshalb bewusst von Fachinformation und Lehrbuch abweichen.',
       'Die Kontraindikationen der SAA gelten für NotSan als absolut, solange kein NA / TNA eingebunden ist.',
-      'Kollisionsregel SAA ↔ BPR: Die SAA (z.B. SAA Sauerstoff, SAA Glucose) beschreibt den allgemeinen Fall, der BPR das Krankheitsbild. Weichen beide ab, gilt für dieses Krankheitsbild der BPR – die SAA bleibt die allgemeine Regel. Beispiele: Ziel-SpO₂ allgemein 92–96 %, BPR ACS 94–96 %, BPR Schlaganfall / Post-ROSC 94–98 %. Ausnahme Glucose beim Schlaganfall: BPR 8–12 g, SAA Glucose 8–10 g → gegeben werden 8–10 g (Schnittmenge, mit beiden konform). Die Grenzen der Medikamenten-SAA je Weg, Alter und Gewicht gelten im BPR-Rahmen weiter: BPR Krampfanfall Kind > 10 kgKG max. 1 Repetition – SAA Midazolam buccal 1–4 J. keine Repetition, nasal (MAD) erst > 10 kgKG.',
+      'Wenn SAA und BPR sich unterscheiden: Die SAA (z.B. SAA Sauerstoff, SAA Glucose) beschreibt den allgemeinen Fall, der BPR das Krankheitsbild. Weichen beide ab, gilt für dieses Krankheitsbild der BPR – die SAA bleibt die allgemeine Regel. Beispiele: Ziel-SpO₂ allgemein 92–96 %, BPR ACS 94–96 %, BPR Schlaganfall / Post-ROSC 94–98 %. Ausnahme Glucose beim Schlaganfall: BPR 8–12 g, SAA Glucose 8–10 g → gegeben werden 8–10 g (Schnittmenge, mit beiden konform). Die Grenzen der Medikamenten-SAA je Weg, Alter und Gewicht gelten im BPR-Rahmen weiter: BPR Krampfanfall Kind > 10 kgKG max. 1 Repetition – SAA Midazolam buccal 1–4 J. keine Repetition, nasal (MAD) erst > 10 kgKG.',
       'Vorab-Delegation (§ 4 Abs. 2 Nr. 2c NotSanG, Handeln nach SAA/BPR): Die Anordnungsverantwortung liegt beim ÄLRD, der NotSan trägt die Durchführungsverantwortung.',
       '§ 2a NotSanG (eigenverantwortliche Heilkunde ohne Delegation): Indikations- und Durchführungsverantwortung liegen beim NotSan. Es gelten 4 Bedingungen, die alle erfüllt sein müssen: in der Ausbildung erlernt, sicher beherrscht, nötig gegen Lebensgefahr oder wesentliche Folgeschäden, kein NA rechtzeitig verfügbar.'
     ],
@@ -8373,10 +8373,18 @@ window.ET_LERN.themen.push(
         ['etCO₂', '35–45 mmHg', '< 25 mmHg bei normaler Atmung: Schock oder Lungenembolie; plötzlicher Anstieg unter Reanimation: ROSC'],
         ['RR', 'um 120/80 mmHg', '< 90 mmHg systolisch: Schock; > 220/120 mit Organschaden: hypertensiver Notfall'],
         ['Herzfrequenz', '60–100 /min', 'Brady-/Tachykardie: Instabilitätszeichen prüfen; Pulsdefizit z. B. bei Vorhofflimmern'],
+        ['MAD (mittlerer arterieller Druck)', '70–100 mmHg', '< 65 mmHg: Organdurchblutung (Gehirn, Niere, Herz) gefährdet; BPR Sepsis: Ziel **MAD ≥ 65 mmHg**'],
         ['Schockindex (HF/RRsys)', '0,5–0,7', '≥ 1: Volumenmangel trotz „normalem“ RR'],
         ['Blutzucker', '60–100 mg/dl nüchtern', '< 60 mg/dl Hypoglykämie (SAA Glucose)'],
         ['Temperatur', '36,0–37,5 °C', '< 35 °C Hypothermie (Gerinnung!), > 38 °C Fieber']
-      ], q: 'Themenfeld-2-Kompendium, PDF-S. 6–7; SpO₂ 94–98 % Retten Kap. 19; Temperatur Notfallsanitäter Heute Kap. 17; Sauerstoff-Ziele nach SAA (App-Daten)' },
+      ], q: 'Themenfeld-2-Kompendium, PDF-S. 6–7; SpO₂ 94–98 % Retten Kap. 19; Temperatur Notfallsanitäter Heute Kap. 17; Sauerstoff-Ziele nach SAA (App-Daten); MAD: Kompendium Vitalparameter S. 3, Ziel BPR Sepsis' },
+      { t: 'Weitere Richtwerte: MAD, Kinder-Blutdruck, Blut- und Atemzugvolumen', p: [
+        '**MAD** ≈ RRdiast + ⅓ × (RRsys − RRdiast) – die Diastole dauert länger, darum liegt der MAD näher am unteren Wert (120/80 → ca. 93 mmHg). Unter **65 mmHg** versagt die Autoregulation von Gehirn, Niere und Herz. Ziel **≥ 65 mmHg** nennt die **BPR Sepsis**; nach ROSC gibt die BPR dagegen **RRsys > 100 mmHg** vor.',
+        '**Blutdruck Kind (1–10 Jahre):** normal etwa **90 + 2 × Alter**, Hypotonie unter **70 + 2 × Alter** mmHg – z. B. 4 Jahre: normal ~98, Hypotonie unter 78 mmHg. Ein RR-Abfall ist beim Kind ein Spätzeichen; Rekap > 2 s und Tachykardie warnen früher.',
+        '**Blutvolumen:** Erwachsene ca. **70 ml/kg** (≈ 5 l), Neugeborene ca. **85 ml/kg** (3 kg ≈ 250 ml) – 80 ml Blutverlust sind beim Neugeborenen schon fast ein Drittel.',
+        '**Atemzugvolumen:** **6–8 ml/kg Idealkörpergewicht** (Erwachsene ca. 500 ml) – beim Adipösen nach Körpergröße rechnen, nicht nach dem tatsächlichen Gewicht.',
+        '**Hypertonie-Grade** (Ruhemessung): Grad 1 **140–159 / 90–99** · Grad 2 **160–179 / 100–109** · Grad 3 **≥ 180 / ≥ 110** mmHg. Präklinisch entscheidet nicht der Grad, sondern der **Organschaden**: hypertensiver Notfall = RRsys > 220 mmHg mit Symptomen (BPR); ohne Symptome keine RR-Senkung.'
+      ], q: 'Kompendium „Präklinische Vitalparameter & Richtwerte“ (Drive-Eingang 21.12.2026), S. 1–3; BPR Sepsis (MAD ≥ 65), BPR Post-ROSC (RRsys > 100), BPR hypertensiver Notfall; Kinder-Formeln wie Lernseite PBD' },
       { t: 'Kapnografie verstehen', p: [
         'etCO₂ hängt von drei Dingen ab: **Stoffwechsel** (CO₂-Produktion), **Lungendurchblutung** (Herzzeitvolumen) und **Belüftung**.',
         'Fällt etCO₂ bei gleicher Atmung ab, ist meist die **Perfusion** eingebrochen – Schock, Lungenembolie, Kreislaufstillstand.',
@@ -8404,8 +8412,14 @@ window.ET_LERN.themen.push(
       'Normale SpO₂ bei Rauchgas/CO-Verdacht als Entwarnung werten.',
       'Normaler Blutdruck beim Kind = kein Schock – falsch, Kinder dekompensieren spät und plötzlich.'
     ],
+    abw: [
+      { gilt: 'SAA Sauerstoff: Ziel-SpO₂ **92–96 %**, bei Hyperkapnierisiko **88–92 %**. 94–98 % nennen nur die BPR Schlaganfall und Post-ROSC für ihr Krankheitsbild.', lb: '„Ziel-SpO₂ 94–98 % (SAA 2025)“ als allgemeine Regel' },
+      { gilt: 'BPR Post-ROSC: Ziel **RRsys > 100 mmHg**. Das Ziel **MAD ≥ 65 mmHg** stammt aus der BPR Sepsis.', lb: '„Sepsis & Post-ROSC: MAP ≥ 65 mmHg“' },
+      { gilt: 'SAA Glucose: **8–10 g** = 80–100 ml **Glucose 10 %** (der RTW führt G10 % und G5 %); die BPR Schlaganfall nennt 8–12 g.', lb: '„Hypoglykämie: 8–12 g Glukose i.v., max. 20 %ig“' },
+      { gilt: 'SAA Morphin: keine Anwendung bei **Sopor oder Koma**; Somnolenz = Nutzen-Risiko-Abwägung. Eine GCS-Grenze nennt die SAA nicht.', lb: '„GCS < 14: Morphin-KI“' }
+    ],
     links: [['score', 'news2'], ['score', 'gcs'], ['inv', 'standard'], ['ekg', 'lex'], ['fall', 'co'], ['fall', 'sepsis'], ['fall', 'spannungspneu'], ['fall', 'kolik']],
-    quellen: ['Themenfeld-2-Kompendium, PDF-S. 6–8', 'SAA Sauerstoff (App-Daten)']
+    quellen: ['Themenfeld-2-Kompendium, PDF-S. 6–8', 'SAA Sauerstoff (App-Daten)', 'Kompendium „Präklinische Vitalparameter & Richtwerte“ (Sources/Schemas, Drive-Eingang 21.12.2026), S. 1–4', 'SAA/BPR 2025: BPR Sepsis, BPR Post-ROSC, BPR hypertensiver Notfall, SAA Glucose, SAA Morphin']
   },
   {
     sub: 'tf2-anam', stand: '23.11.2026',
@@ -8603,6 +8617,9 @@ window.ET_LERN.fragen.push(
   ['tf2-unters', 'Was zeigt ein plötzlicher etCO₂-Anstieg unter Reanimation an?', ['wahrscheinlich ROSC', 'Tubusfehllage', 'zu tiefe Kompression', 'Hyperventilation'], [0], 'Mit wiederkehrendem Kreislauf wird CO₂ wieder zur Lunge transportiert.', 'TF2'],
   ['tf2-unters', 'Wann ist die Pulsoxymetrie unzuverlässig?', ['CO-Vergiftung', 'Zentralisation im Schock', 'starke Kälte', 'normale Raumtemperatur bei warmen Fingern'], [0, 1, 2], 'CO-Hb täuscht hohe Werte vor; schlechte Durchblutung stört das Signal.', 'TF2'],
   ['tf2-unters', 'Wie berechnet man den Schockindex und ab wann ist er auffällig?', ['Herzfrequenz geteilt durch RRsys, auffällig ab 1', 'RRsys geteilt durch HF, auffällig ab 2', 'Atemfrequenz mal HF', 'RRdia geteilt durch RRsys'], [0], 'Norm 0,5–0,7; ≥ 1 spricht für Volumenmangel.', 'TF2'],
+  ['tf2-unters', 'Wie berechnest du den mittleren arteriellen Druck (MAD) näherungsweise?', ['RRdiast + ⅓ × (RRsys − RRdiast)', '(RRsys + RRdiast) ÷ 2', 'RRsys − RRdiast', 'RRsys ÷ Herzfrequenz'], [0], 'Die Diastole dauert länger als die Systole, darum liegt der MAD näher am diastolischen Wert: 120/80 → ca. 93 mmHg. RRsys − RRdiast ist die Blutdruckamplitude, RRsys ÷ HF nichts Gebräuchliches.', 'Kompendium Vitalparameter & Richtwerte, S. 3'],
+  ['tf2-unters', 'Welchen mittleren arteriellen Druck (MAD) soll die Volumengabe nach BPR Sepsis erreichen?', ['≥ 65 mmHg', '≥ 90 mmHg', '≥ 50 mmHg', '≥ 110 mmHg'], [0], 'BPR Sepsis: VEL mit Zielwert MAD ≥ 65 mmHg; reicht das nicht, erwägt der Notarzt Vasopressoren. Unter 65 mmHg bricht die Autoregulation von Gehirn, Niere und Herz zusammen.', 'SAA/BPR 2025, BPR Sepsis (Erläuterungen)'],
+  ['tf2-unters', 'Ein 4-jähriges Kind hat einen systolischen Blutdruck von 75 mmHg. Wie bewertest du den Wert?', ['Hypotonie – Grenze 70 + 2 × Alter = 78 mmHg', 'normal – Kinder haben immer niedrige Werte', 'normal – die Grenze liegt bei 60 mmHg für alle Kinder', 'leicht erhöht'], [0], 'Normal wäre etwa 90 + 2 × Alter = 98 mmHg, Hypotonie unter 70 + 2 × Alter = 78 mmHg (1–10 Jahre). Beim Kind ist der RR-Abfall ein Spätzeichen des Schocks.', 'Kompendium Vitalparameter & Richtwerte, S. 1; Lernseite PBD'],
   ['tf2-unters', 'Was kann die Rekapillarisierungszeit verlängern, ohne dass ein Schock vorliegt?', ['Kälte', 'pAVK', 'hohes Alter', 'Fieber'], [0, 1, 2], 'Die Rekap ist ein grobes Zeichen – Umgebung und Gefäßstatus beachten.', 'TF2'],
   ['tf2-unters', 'Warum ist ein Blutdruckabfall beim Kind ein Alarmzeichen?', ['Kinder kompensieren lange über Tachykardie – der Abfall kommt spät', 'Kinder haben immer niedrigen Blutdruck', 'Der Blutdruck ist bei Kindern nicht messbar', 'Weil Kinder keine Schockzeichen haben'], [0], 'Ein RR-Abfall zeigt die Dekompensation kurz vor dem Kollaps.', 'TF2'],
   ['tf2-unters', 'Der Monitor zeigt Asystolie, der Patient spricht mit dir. Was liegt vor?', ['Elektrodenproblem / Artefakt', 'Asystolie – sofort reanimieren', 'PEA', 'Kammerflimmern'], [0], '„Trust the patient, not the monitor.“', 'TF2'],
@@ -8664,6 +8681,8 @@ window.ET_LERN.karten.push(
   ['tf2-unters', 'Normwerte Erwachsene?', ['AF 12–20/min', 'HF 60–100/min', 'RR um 120/80 mmHg', 'etCO₂ 35–45 mmHg', 'Temperatur 36,0–37,5 °C', 'Schockindex 0,5–0,7'], 'TF2'],
   ['tf2-unters', 'Was bestimmt den etCO₂-Wert?', ['Stoffwechsel (CO₂-Produktion)', 'Lungendurchblutung (Herzzeitvolumen)', 'Belüftung', '→ Abfall bei gleicher Atmung = Perfusion gesunken'], 'TF2'],
   ['tf2-unters', 'Wann misst die Pulsoxymetrie falsch?', ['CO-Vergiftung (falsch hoch)', 'Zentralisation, Kälte', 'Bewegung', 'Methämoglobinämie'], 'TF2'],
+  ['tf2-unters', 'Richtwerte in ml/kg: Blutvolumen (Erwachsene, Neugeborene) und Atemzugvolumen (bezogen auf welches Gewicht)?', ['Blutvolumen Erwachsene ca. 70 ml/kg (Quellen 65–80; ≈ 5 l)', 'Blutvolumen Neugeborene ca. 85 ml/kg (Quellen 80–90; 3 kg ≈ 250 ml)', 'Atemzugvolumen 6–8 ml/kg Idealkörpergewicht (nach Größe, nicht Ist-Gewicht; Erwachsene ca. 500 ml)'], 'Kompendium Vitalparameter & Richtwerte, S. 1–2'],
+  ['tf2-unters', 'Hypertonie-Grade 1 bis 3 nach ESC/ESH-Leitlinie (Praxis-Ruhemessung): Grenzwerte in mmHg?', ['Grad 1: 140–159 / 90–99 mmHg', 'Grad 2: 160–179 / 100–109 mmHg', 'Grad 3: ≥ 180 / ≥ 110 mmHg', 'liegen RRsys und RRdiast in verschiedenen Graden, zählt der höhere', 'präklinisch entscheidet der Organschaden: hypertensiver Notfall = RRsys > 220 mmHg mit Symptomen (BPR)'], 'Kompendium Vitalparameter & Richtwerte, S. 3 (Einteilung nach ESC/ESH); BPR hypertensiver Notfall'],
   ['tf2-unters', 'Schockindex – Berechnung und Bedeutung?', ['HF ÷ RRsys', 'Norm 0,5–0,7', '≥ 1: Volumenmangel trotz scheinbar normalem RR', 'unzuverlässig bei Betablocker, Schwangerschaft'], 'TF2'],
   ['tf2-unters', 'Besonderheiten Kinder und Ältere im Schock?', ['Kinder: lange Tachykardie, RR-Abfall = Spätzeichen', 'Ältere: 110 mmHg kann schon zu wenig sein', 'Betablocker verhindern die Schocktachykardie'], 'TF2'],
   ['tf2-unters', 'Darmgeräusche – was bedeuten sie?', ['normales Gluckern', 'metallisch: mechanischer Ileus', 'Stille: Peritonitis / paralytischer Ileus'], 'TF2'],
@@ -29172,6 +29191,15 @@ window.ET = window.ET || {};
     return true;
   };
   window.addEventListener('pagehide', saveSearches);
+  // Kritik 14, F24: gestapelte Tabellen (td display:block, Kopf nur visuell versteckt) behalten ihre Tabellen-Semantik –
+  // explizite ARIA-Rollen an jeder .stbl (bei normaler Darstellung gleich den impliziten Rollen)
+  const tblRoles = (root) => root && root.querySelectorAll && root.querySelectorAll('table.stbl:not([role])').forEach(t => {
+    t.setAttribute('role', 'table'); t.querySelectorAll('thead,tbody').forEach(g => g.setAttribute('role', 'rowgroup'));
+    t.querySelectorAll('tr').forEach(r => r.setAttribute('role', 'row')); t.querySelectorAll('th').forEach(h => h.setAttribute('role', 'columnheader'));
+    t.querySelectorAll('td').forEach(d => d.setAttribute('role', 'cell'));
+  });
+  const tblObs = () => { tblRoles(document.body); new MutationObserver(ms => ms.forEach(m => m.addedNodes.forEach(n => { if (n.nodeType === 1) tblRoles(n.matches('table') ? n.parentNode : n); }))).observe(document.body, { childList: true, subtree: true }); };
+  if (document.body) tblObs(); else document.addEventListener('DOMContentLoaded', tblObs);
   function render() {
     saveSearches(); searches = []; searchBack = false;
     revisit = !NAV || navType === 'traverse' || navType === 'reload';   // Zurück / Vor / Neuladen → Suchbegriff wiederherstellen
@@ -30834,8 +30862,8 @@ window.ET = window.ET || {};
     const sc = $('.scene'); if (sc) sc.open = false;   // Alarm zuklappen: Monitor und Maßnahmen rücken hoch (Impeccable Kritik 4, F3)
     const ok = k === CASE.krit;
     const cap = (x) => x.charAt(0).toUpperCase() + x.slice(1);   // Kritik 7, F8: Satzanfang groß, falsche Einschätzung rot
-    const why = CASE.flWhy ? ' ' + CASE.flWhy : '';   // Kritik 13, F2: Urteil mit Begründung
-    logIt(ok ? 'info' : 'err', 'Deine Einschätzung', ok ? `${cap(FL_NAME[k])} – richtig.${why}` : `${cap(FL_NAME[k])} – falsch. Richtig wäre: ${FL_NAME[CASE.krit]}.${why}`);
+    const why = CASE.flWhy ? ' ' + CASE.flWhy : '';   // Kritik 13, F2: Urteil mit Begründung; Kritik 14, F26: derselbe Ton wie im Quiz („Nicht ganz – richtig ist“)
+    logIt(ok ? 'info' : 'err', 'Deine Einschätzung', ok ? `${cap(FL_NAME[k])} – richtig.${why}` : `${cap(FL_NAME[k])} – nicht ganz, richtig ist: ${FL_NAME[CASE.krit]}.${why}`);
     updatePlay();
   }
   function drawActs() {
@@ -30931,7 +30959,8 @@ window.ET = window.ET || {};
     const neu = r.log.slice(fresh); r.shown = r.log.length;
     const fb = $('#fbt');
     const quiet = neu.length === 1 && neu[0].kind === 'info' && matchMedia('(max-width:899px)').matches && lb;   // Handy: ein Kanal statt zwei (Impeccable Kritik 6, F10)
-    if (quiet) { lb.classList.remove('lgnew'); void lb.offsetWidth; lb.classList.add('lgnew'); const ml = $('#mlive'); if (ml) ml.textContent = `${neu[0].b ? neu[0].b + '. ' : ''}${neu[0].x}`; }
+    if (quiet) { if (fb) { clearTimeout(fb._t); fb.hidden = true; }   // Kritik 14, F15: neue Maßnahme schließt einen alten Hinweis
+      lb.classList.remove('lgnew'); void lb.offsetWidth; lb.classList.add('lgnew'); const ml = $('#mlive'); if (ml) ml.textContent = `${neu[0].b ? neu[0].b + '. ' : ''}${neu[0].x}`; }
     if (fb && neu.length && !quiet) {
       // Kritik 8, F1: Korrekturen (Fehler / Hinweise) immer ganz zeigen – höchstens 2 Einträge, Fehler und Hinweise zuerst, der Rest steht im Protokoll
       const rank = { err: 0, warn: 1, event: 2 }, keep = neu.map((l, i) => [l, i]).sort((a, b) => (rank[a[0].kind] ?? 3) - (rank[b[0].kind] ?? 3) || b[1] - a[1]).slice(0, matchMedia('(max-width:899px)').matches ? 1 : 2).sort((a, b) => a[1] - b[1]).map(x => x[0]), more = neu.length - keep.length;
@@ -30995,10 +31024,12 @@ window.ET = window.ET || {};
       ${bf.length ? `<ul class="scfind">${bf.slice(-10).map(l => `<li><span class="m">${pad2(l.m)}′</span> <b>${esc(l.b)}.</b> ${esc(l.x)}</li>`).join('')}</ul>` : '<p class="note">Noch keine Befunde erhoben (Untersuchung, Anamnese).</p>'}
     </div></details>`;
   }
+  // Kritik 14, F23: der Dialog sagt, was er ist (Diagnose + Ziel); SINNHAFT folgt in der Auswertung
   function openHandover() {
     const c = CASE, d = $('#handover');
     d.innerHTML = `<form method="dialog" class="ho">
-      <header class="hohead"><h2 tabindex="-1">Übergabe & Transport</h2><button class="dx" value="cancel" aria-label="Schließen und weiter versorgen">×</button></header>
+      <header class="hohead"><h2 tabindex="-1">Übergabe: Diagnose & Transportziel</h2><button class="dx" value="cancel" aria-label="Schließen und weiter versorgen">×</button></header>
+      <p class="note hosinn">Hier legst du Verdachtsdiagnose und Zielklinik fest. Die mündliche Übergabe nach <b>SINNHAFT</b> übst du direkt danach in der Auswertung.</p>
       ${hoBefunde()}
       <fieldset><legend>Verdachtsdiagnose</legend>${dxOrder().map(i => `<label class="opt"><input type="radio" name="dx" value="${i}" ${RUN.dx === i ? 'checked' : ''}><span>${esc(c.dx.opts[i])}</span></label>`).join('')}</fieldset>
       <fieldset class="tgset"><legend>Transportziel</legend>${tgGroups()}</fieldset>
@@ -32023,7 +32054,7 @@ window.ET = window.ET || {};
     ${DRUG_FIELDS.filter(([k]) => !skip.includes(k) && d[k] != null && (Array.isArray(d[k]) ? d[k].length : d[k])).map(([k, l]) => `<section class="df df-${k}"><h3>${l}</h3>${listHTML(d[k])}</section>`).join('')}
     ${(window.ET_RTW && ET_RTW.drugs[d.id] && !skip.includes('rtw')) ? `<p class="note rtwnote">🚑 <b>${esc(ET_RTW.name)}:</b> ${esc(ET_RTW.drugs[d.id])}${(ET_RTW.alt || {})[d.id] ? ` ${esc(ET_RTW.alt[d.id].l)}: ${esc(ET_RTW.alt[d.id].ids.map(i => (DRUGS.find(x => x.id === i) || {}).name || i).join(', '))}.` : ''} <span class="muted">(Bestückungsliste, keine SAA-Regel)</span></p>` : ''}
     ${d.s ? `<p class="note">Quelle: ${esc(window.ET_DRUGS_SOURCE || '')}, SAA S. ${d.s}</p>` : ''}</div>`;
-  const DRUG_ASK = [['bpr', 'In welchen Krankheitsbildern (BPR) wird es eingesetzt'], ['ind', 'Indikationen'], ['dosis', 'Dosierung'], ['ki', 'Keine Anwendung, wenn …'], ['vorsicht', 'Nutzen-/Risiko-Abwägung, wenn …'], ['alter', 'Altersbegrenzung'], ['uaw', 'Unerwünschte Wirkungen'], ['bes', 'Besonderheiten'], ['gruppe', 'Arzneimittelgruppe'], ['konz', 'Konzentration']];
+  const DRUG_ASK = [['bpr', 'In welchen Krankheitsbildern (BPR) wird das Medikament eingesetzt'], ['ind', 'Indikationen'], ['dosis', 'Dosierung'], ['ki', 'Keine Anwendung, wenn …'], ['vorsicht', 'Nutzen-/Risiko-Abwägung, wenn …'], ['alter', 'Altersbegrenzung'], ['uaw', 'Unerwünschte Wirkungen'], ['bes', 'Besonderheiten'], ['gruppe', 'Arzneimittelgruppe'], ['konz', 'Konzentration']];
   const DRUG_DECK = makeDeck({
     key: 'med', base: '/medikamente', title: 'Medikamente', one: 'Medikament', many: 'Medikamente',
     items: DRUGS.slice().sort((a, b) => a.name.localeCompare(b.name, 'de')),
@@ -33704,7 +33735,7 @@ window.ET = window.ET || {};
         ['#/karten', '🃏', 'Karteikarten', 'Alle Karten der App in einem Plan, fällige zuerst', 'srs']
       ])}${ET.hubGroup('Nachschlagen', [
         ['#/ekg/lex', '📈', 'EKG: Rhythmus-Lexikon', 'Alle Rhythmen mit Kriterien und Beispiel-EKG'],
-        ['#/wissen/pruefungsfallen', '📝', 'Prüfungsfallen & Kollisionsregeln', 'Die häufigsten Verwechslungen im Examen'],
+        ['#/wissen/pruefungsfallen', '📝', 'Prüfungsfallen & SAA-/BPR-Unterschiede', 'Häufige Verwechslungen – und was gilt, wenn SAA und BPR sich unterscheiden'],
         ['#/wissen/begriffe', '🔖', `Meine Begriffe${ET.begriffe && ET.begriffe.count() ? ` (${ET.begriffe.count()})` : ''}`, 'Eigene Erklärungen: Wort markieren, dann „Notiz“ tippen']
       ])}</div>`;
     const inp = $('#wq'), MAX = 12, srch = ET.einsatzSearch;
@@ -33756,7 +33787,7 @@ window.ET = window.ET || {};
   const seen = (sub) => !!P.lernSeen[sub];
   const rt = ET.rt;   // **fett** im Lerntext
   // Kritik 14, F12: Lehrbuch-Abweichungen (abw: [{ gilt, lb }]) als eigener Block nach den Prüfungsfallen, SAA/BPR-Wert zuerst
-  const abwHTML = (abw) => `<section class="panel labw" id="ls-abw"><h2 class="sh">Abweichungen im Lehrbuch</h2><p class="abwi">Hier sagt das Lehrbuch (Themenfeld-Kompendium) etwas anderes. Es gilt jeweils die obere Zeile: SAA/BPR 2025 bzw. geltendes Recht.</p><ul class="abwl">${abw.map(x => `<li><p class="abwg">${rt(x.gilt)}</p><p class="abwlb"><span class="abwk">Lehrbuch:</span> ${rt(x.lb)}</p></li>`).join('')}</ul></section>`;
+  const abwHTML = (abw) => `<section class="panel labw" id="ls-abw"><h2 class="sh">Abweichungen im Lehrbuch</h2><p class="abwi">Hier sagt das Lehrbuch (ein Kompendium aus deinen Quellen) etwas anderes. Es gilt jeweils die obere Zeile: SAA/BPR 2025 bzw. geltendes Recht.</p><ul class="abwl">${abw.map(x => `<li><p class="abwg">${rt(x.gilt)}</p><p class="abwlb"><span class="abwk">Lehrbuch:</span> ${rt(x.lb)}</p></li>`).join('')}</ul></section>`;
   const algoHref = (a) => '#/' + (a.gruppe === 'Reanimation' ? 'reanimation' : 'leitsymptome') + '/zeige/' + a.id;
   const EKG_LINKS = { lex: ['EKG-Lexikon', '#/ekg/lex'], rhythm: ['EKG-Trainer: Rhythmus erkennen', '#/ekg/rhythm'], shock: ['EKG-Trainer: Schockbar oder nicht?', '#/ekg/shock'], stemi: ['EKG-Trainer: STEMI lokalisieren', '#/ekg/stemi'] };
   // Link-Arten in data/themen: ['med', id] ['score', id] ['algo', id] ['fall', id] ['mega', id] ['ekg', lex|rhythm|shock|stemi] ['sz', Szenario-id]
@@ -33899,12 +33930,13 @@ window.ET = window.ET || {};
     // Kritik 10, F23: Quiz zu einem Unterthema führt zurück zu dessen Lernseite (Name = deren Überschrift)
     const back = SUBS[scope] ? `<a class="btn ghost sm" href="#/lernen/thema/${scope}">← ${esc(SUBS[scope].name)}</a>`
       : ET.navTab && ET.navTab() === 'training' ? '<a class="btn ghost sm" href="#/training">← Training</a>' : '<a class="btn ghost sm" href="#/themenfelder">← Themenfelder</a>';   // Kritik 9, F3
+    // Kritik 14, F18: Thema nicht dreimal – Eyebrow nur, wenn das Quiz mehrere Unterthemen mischt (im Themenfeld ohne TF-Namen)
     const show = () => {
       if (i >= pool.length) return end();
       const x = pool[i], sel = new Set();
       app().innerHTML = `<div class="pagehead">${back}<h1>Quiz: ${esc(scopeName(scope))}</h1><p>Frage ${i + 1} von ${pool.length} · <span id="qright">${right} richtig</span></p></div>
         <div class="qprog"><i style="width:${i / pool.length * 100}%"></i></div>
-        <section class="panel quiz"><p class="eyebrow">${esc(SUBS[x.sub].tf.n + ' · ' + SUBS[x.sub].name)}</p><h2 class="qq">${esc(x.q)}</h2><p class="note">Eine oder mehrere Antworten sind richtig.</p>
+        <section class="panel quiz">${SUBS[scope] ? '' : `<p class="eyebrow">${esc((SUBS[x.sub].tf.id === scope ? '' : SUBS[x.sub].tf.n + ' · ') + SUBS[x.sub].name)}</p>`}<h2 class="qq">${esc(x.q)}</h2><p class="note">Eine oder mehrere Antworten sind richtig.</p>
           <div class="mc">${x.o.map((o, j) => `<button type="button" class="mco" data-j="${j}" aria-pressed="false"><span class="box"></span><span>${esc(o)}</span></button>`).join('')}</div>
           <div class="row"><button class="btn primary" id="chk" disabled>Prüfen</button></div><div id="fb" role="status" aria-live="polite"></div>
           <p class="hint kbdh">Tastatur: <kbd>1</kbd>–<kbd>${x.o.length}</kbd> Antwort wählen · <kbd>Enter</kbd> Prüfen / Weiter</p></section>`;
@@ -33915,7 +33947,7 @@ window.ET = window.ET || {};
         $$('.mco').forEach(b => { const j = +b.dataset.j, c = x.k.includes(j), s = sel.has(j); b.disabled = true; b.classList.add(c && s ? 'right' : c ? 'missed' : s ? 'wrong' : 'neutral'); });
         record(x.id, ok); if (ok) { right++; $('#qright').textContent = right + ' richtig'; } else { wrongs.push(x); gapAdd('q:' + x.id, { src: 'Quiz: ' + SUBS[x.sub].name, top: SUBS[x.sub].name, front: x.q, back: okList(x.o, x.k) + (x.e ? `<p>${esc(x.e)}</p>` : '') }); }
         $('#chk').hidden = true;
-        $('#fb').innerHTML = `<div class="fb ${ok ? 'ok' : 'no'}"><h3>${ok ? 'Richtig!' : 'Leider nicht ganz.'}</h3>${ok ? '' : `<p><b>Richtig ist:</b></p>${okList(x.o, x.k)}`}${x.e ? `<p>${esc(x.e)}</p>` : ''}<p class="note">Quelle: ${esc(srcShow(x.src))}${ok ? '' : ' · in die Wissenslücke aufgenommen'}</p><button class="btn primary" id="nq">${i + 1 >= pool.length ? 'Auswertung' : 'Nächste Frage'}</button></div>`;
+        $('#fb').innerHTML = `<div class="fb ${ok ? 'ok' : 'no'}"><h3>${ok ? 'Richtig!' : 'Nicht ganz – richtig ist:'}</h3>${ok ? '' : okList(x.o, x.k)}${x.e ? `<p>${esc(x.e)}</p>` : ''}<p class="note">Quelle: ${esc(srcShow(x.src))}${ok ? '' : ' · in die Wissenslücke aufgenommen'}</p><button class="btn primary" id="nq">${i + 1 >= pool.length ? 'Auswertung' : 'Nächste Frage'}</button></div>`;
         $('#nq').onclick = () => { i++; show(); }; ET.softFocus($('#nq'), $('#fb h3'));
       };
     };
@@ -34971,7 +35003,7 @@ window.ET_ANLEITUNG = {
           ['Krankheitsbilder', 'Kompendium mit Prüfungsfragen'],
           ['Herangehensweise', 'von der Einsatzstelle (Sicherheit) bis zur Übergabe; <c>ABCDE mit Normwerten: oben Patient (Erwachsene, Kind, Schwanger, Geriatrisch) und Notfall (z. B. Trauma, Neuro) antippen – die App merkt sich deine Auswahl'],
           ['EKG: Rhythmus-Lexikon', 'alle Rhythmen mit Kriterien und Beispiel-EKG'],
-          ['Prüfungsfallen & Kollisionsregeln', 'die häufigsten Verwechslungen im Examen'],
+          ['Prüfungsfallen & SAA-/BPR-Unterschiede', 'die häufigsten Verwechslungen im Examen und was gilt, wenn SAA und BPR sich unterscheiden'],
           ['Meine Begriffe', 'deine eigenen Erklärungen und Notizen zu Medikamenten']
         ] },
         { name: 'Einsatz', href: '#/einsatz-ordner', icon: '💊', text: 'Schnell nachschlagen im Dienst. Die Suche oben findet Medikamente, Scores, Algorithmen und Maßnahmen; bei einem Tippfehler schlägt sie vor, was du meintest („Meintest du: …“). Jede Suche merkt sich deinen Begriff, solange die App offen ist: Treffer öffnen, zurück – Begriff und Treffer stehen noch da. Antippen markiert ihn, Tippen ersetzt ihn.', items: [

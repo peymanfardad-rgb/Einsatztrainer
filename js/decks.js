@@ -144,7 +144,7 @@ window.ET = window.ET || {};
     ${DRUG_FIELDS.filter(([k]) => !skip.includes(k) && d[k] != null && (Array.isArray(d[k]) ? d[k].length : d[k])).map(([k, l]) => `<section class="df df-${k}"><h3>${l}</h3>${listHTML(d[k])}</section>`).join('')}
     ${(window.ET_RTW && ET_RTW.drugs[d.id] && !skip.includes('rtw')) ? `<p class="note rtwnote">🚑 <b>${esc(ET_RTW.name)}:</b> ${esc(ET_RTW.drugs[d.id])}${(ET_RTW.alt || {})[d.id] ? ` ${esc(ET_RTW.alt[d.id].l)}: ${esc(ET_RTW.alt[d.id].ids.map(i => (DRUGS.find(x => x.id === i) || {}).name || i).join(', '))}.` : ''} <span class="muted">(Bestückungsliste, keine SAA-Regel)</span></p>` : ''}
     ${d.s ? `<p class="note">Quelle: ${esc(window.ET_DRUGS_SOURCE || '')}, SAA S. ${d.s}</p>` : ''}</div>`;
-  const DRUG_ASK = [['bpr', 'In welchen Krankheitsbildern (BPR) wird es eingesetzt'], ['ind', 'Indikationen'], ['dosis', 'Dosierung'], ['ki', 'Keine Anwendung, wenn …'], ['vorsicht', 'Nutzen-/Risiko-Abwägung, wenn …'], ['alter', 'Altersbegrenzung'], ['uaw', 'Unerwünschte Wirkungen'], ['bes', 'Besonderheiten'], ['gruppe', 'Arzneimittelgruppe'], ['konz', 'Konzentration']];
+  const DRUG_ASK = [['bpr', 'In welchen Krankheitsbildern (BPR) wird das Medikament eingesetzt'], ['ind', 'Indikationen'], ['dosis', 'Dosierung'], ['ki', 'Keine Anwendung, wenn …'], ['vorsicht', 'Nutzen-/Risiko-Abwägung, wenn …'], ['alter', 'Altersbegrenzung'], ['uaw', 'Unerwünschte Wirkungen'], ['bes', 'Besonderheiten'], ['gruppe', 'Arzneimittelgruppe'], ['konz', 'Konzentration']];
   const DRUG_DECK = makeDeck({
     key: 'med', base: '/medikamente', title: 'Medikamente', one: 'Medikament', many: 'Medikamente',
     items: DRUGS.slice().sort((a, b) => a.name.localeCompare(b.name, 'de')),

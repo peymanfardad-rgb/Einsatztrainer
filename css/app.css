@@ -1863,3 +1863,28 @@ table.stbl.mtxt{display:none}
 /* 1.162.4 Kritik 14 Schritt 7 (polish) */
 /* F21: Zurück-Pfeil im Fall- und Megacode-Kopf war 39 px breit – volles 44-px-Ziel */
 .playbar > a.btn.ghost.sm:first-child{min-width:44px;padding:0 10px}
+
+/* 1.163.0 Kritik 14 Rest (P3) + Vitalparameter */
+/* F16: nach „Antwort zeigen“ steckt die Bewertung in #ansx – auch sie unten am Kartenrand, wo vorher der Knopf war */
+@media (max-width:759px){
+  .flash:has(> #ansx){display:flex;flex-direction:column;min-height:calc(100dvh - 330px)}
+  .flash>#ansx{flex:1;display:flex;flex-direction:column}
+  .flash>#ansx>.rate,.flash>#ansx>.fcact{margin-top:auto}
+}
+/* F17: die Prüfen- / Weiter-Leiste setzt direkt auf der Tab-Leiste (61 px) auf – vorher schaute die 4. Antwort durch die 19-px-Lücke darunter */
+@media (max-width:759px){
+  body:not(.playing) #app :is(.row:has(> #chk),.quiz>.row:has(#next,#done)){bottom:calc(61px + env(safe-area-inset-bottom));padding-bottom:12px}
+}
+/* F24: gestapelte Tabellen – Kopfzeile nur visuell verstecken (Screenreader nennen die Spaltenköpfe weiter, Rollen setzt core.js);
+   die sichtbaren Labels (::before) bekommen leeren Alternativtext, damit sie nicht doppelt vorgelesen werden */
+@media (max-width:600px){
+  .stbl.stack thead{display:table-header-group;position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+  .stbl.stack td:not(:first-child)::before{content:attr(data-l) / ""}
+}
+/* F27: zweizeilige „Weiter: …“ / „Zurück: …“-Knöpfe unter der Lernseite bekommen Luft */
+.lsnav .btn{height:auto;min-height:44px;padding-top:10px;padding-bottom:10px;line-height:1.3}
+/* F29: „Vollständiger Text“ im Krankheitsbild – Trennlinie statt Kasten im Kasten */
+details.kbvoll{border:0;border-top:1px solid var(--line);border-radius:0;padding:4px 0 0}
+/* F30: Lesetext auf Lernseiten bei breitem Fenster höchstens ~72 Zeichen je Zeile */
+.lab :is(ul.teach,p.note,p.abwi){max-width:72ch}
+/* F28 bewusst gelassen: der Dosis-Kasten (.dres) behält seinen Einsatzblau-Rahmen – DESIGN.md „Dosis-Blau“ */
