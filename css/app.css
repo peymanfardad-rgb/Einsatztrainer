@@ -1859,3 +1859,7 @@ table.stbl.mtxt{display:none}
 /* F11: Vorschläge bei Tippfehlern in der Einsatz- und Wissen-Suche */
 .esugg{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:-4px 0 12px}
 .esugg .chip{min-height:44px}
+
+/* 1.162.4 Kritik 14 Schritt 7 (polish) */
+/* F21: Zurück-Pfeil im Fall- und Megacode-Kopf war 39 px breit – volles 44-px-Ziel */
+.playbar > a.btn.ghost.sm:first-child{min-width:44px;padding:0 10px}
