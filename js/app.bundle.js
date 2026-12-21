@@ -6878,9 +6878,9 @@ window.ET_RTW = {
     atropin: 'Atropin 0,5 mg/ml.',
     dimenhydrinat: 'Dimenhydrinat nur als Ampulle 62 mg / 10 ml, keine Zäpfchen.',
     esketamin: 'Esketamin nur 50 mg / 2 ml (25 mg/ml) – in der Liste als „neue Konzentration“ markiert; keine 5-mg/ml-Ampulle an Bord.',
-    fentanyl: 'Fentanyl ist nicht auf dem RTW (Medikamentenliste RTW). Analgesie auf dem RTW: Nalbuphin, Esketamin, Paracetamol.',
-    morphin: 'Morphin ist nicht auf dem RTW (Medikamentenliste RTW). Analgesie auf dem RTW: Nalbuphin, Esketamin, Paracetamol.',
-    ibuprofen: 'Ibuprofen ist nicht auf dem RTW (Medikamentenliste RTW); für Kinder: Paracetamol-Zäpfchen 125 mg / 250 mg.',
+    fentanyl: 'Fentanyl ist nicht auf dem RTW (Medikamentenliste RTW).',
+    morphin: 'Morphin ist nicht auf dem RTW (Medikamentenliste RTW).',
+    ibuprofen: 'Ibuprofen ist nicht auf dem RTW (Medikamentenliste RTW). Für Kinder: Paracetamol-Zäpfchen 125 mg / 250 mg.',
     glucagon: 'Nur Glucagon 1 mg i.m. (Pulver + 1 ml Lösungsmittel), kein nasales Glucagon.',
     glukose: 'Glukose 10 % (10 g / 100 ml) und Glukose 5 % (5 g / 100 ml, nur als Trägerlösung für Amiodaron oder Magnesium).',
     midazolam: 'Midazolam nur 5 mg/ml (Ampullen und Applikationsspritze) sowie buccale Fertigspritzen 2,5 mg / 0,5 ml – keine 1-mg/ml-Ampulle an Bord.',
@@ -6888,6 +6888,12 @@ window.ET_RTW = {
     predni: 'Prednisolon 250 mg (Pulver + 5 ml) und Prednison-Zäpfchen 100 mg.',
     ipra: 'Ipratropiumbromid 0,25 mg/ml (Fertiginhalat).',
     lidocain: 'Lidocain 2 % (100 mg / 5 ml).'
+  },
+  // Kritik 14, F3: nicht an Bord → Alternativen auf dem RTW (Chips direkt unter der Dosis); l = Beschriftung vor den Chips
+  alt: {
+    fentanyl: { l: 'Analgesie auf dem RTW', ids: ['nalbuphin', 'esketamin', 'paracetamol'] },
+    morphin: { l: 'Analgesie auf dem RTW', ids: ['nalbuphin', 'esketamin', 'paracetamol'] },
+    ibuprofen: { l: 'Auf dem RTW stattdessen', ids: ['paracetamol'] }
   },
   inv: {
     ega: 'Kein i-gel an Bord: Erwachsene Larynxtubus Gr. 3 / 4 / 5 (Fach 13 und Rucksack Beatmung), Kinder Larynxmasken Gr. 1–3 in der Kindernotfalltasche („neu statt Larynxtuben“).',
@@ -30830,10 +30836,14 @@ window.ET = window.ET || {};
   }
   // Vitalwerte-Leiste + Sprungknopf: auch nach dem Ersteindruck / beim ersten Messwert neu, nicht nur bei einem Scroll (Kritik 11, F10)
   let monIn = true;
+  // Kritik 14, F14: Handy – Monitor aus dem Bild und weggescrollt → Kopf nur noch eine Zeile (← · Protokoll · Uhr), Titel nur für Screenreader
+  const slimBar = () => { const pb = document.querySelector('body.playing .playbar'); if (pb) pb.classList.toggle('slim', scrollY > 160 && pb.classList.contains('compact')); };
+  addEventListener('scroll', slimBar, { passive: true });
   function syncMini() {
     const pl = $('.play'), off = !pl || pl.classList.contains('nomon') || needFL() || RUN.finished, vis = monIn || off;
     const mv = $('#minivit'); if (mv) mv.hidden = vis;
     const pb = $('.playbar'); if (pb) pb.classList.toggle('compact', !monIn && !needFL());   // Kritik 13, F5: Titel einzeilig, „mittel“ ausgeblendet
+    slimBar();
     const j = $('#jump'); if (j) { j.dataset.to = vis ? '' : 'mon'; j.textContent = vis ? 'Maßnahmen' : 'Monitor'; }
   }
   function tile(cls, label, value, unit, alarm, sub) {
@@ -31967,7 +31977,7 @@ window.ET = window.ET || {};
     ${noCombo !== true && ET.comboHTML ? ET.comboHTML(d.id, ET.einsatzLink) + `<p class="note"><a href="#/einsatz/${d.id}">Dosis für einen Patienten berechnen (Tab Einsatz) →</a></p>` : ''}
     <section class="df df-bpr"><h3>Krankheitsbilder (BPR)</h3>${bprHTML(d.bpr)}</section>
     ${DRUG_FIELDS.filter(([k]) => !skip.includes(k) && d[k] != null && (Array.isArray(d[k]) ? d[k].length : d[k])).map(([k, l]) => `<section class="df df-${k}"><h3>${l}</h3>${listHTML(d[k])}</section>`).join('')}
-    ${(window.ET_RTW && ET_RTW.drugs[d.id]) ? `<p class="note rtwnote">🚑 <b>${esc(ET_RTW.name)}:</b> ${esc(ET_RTW.drugs[d.id])} <span class="muted">(Bestückungsliste, keine SAA-Regel)</span></p>` : ''}
+    ${(window.ET_RTW && ET_RTW.drugs[d.id] && !skip.includes('rtw')) ? `<p class="note rtwnote">🚑 <b>${esc(ET_RTW.name)}:</b> ${esc(ET_RTW.drugs[d.id])}${(ET_RTW.alt || {})[d.id] ? ` ${esc(ET_RTW.alt[d.id].l)}: ${esc(ET_RTW.alt[d.id].ids.map(i => (DRUGS.find(x => x.id === i) || {}).name || i).join(', '))}.` : ''} <span class="muted">(Bestückungsliste, keine SAA-Regel)</span></p>` : ''}
     ${d.s ? `<p class="note">Quelle: ${esc(window.ET_DRUGS_SOURCE || '')}, SAA S. ${d.s}</p>` : ''}</div>`;
   const DRUG_ASK = [['bpr', 'In welchen Krankheitsbildern (BPR) wird es eingesetzt'], ['ind', 'Indikationen'], ['dosis', 'Dosierung'], ['ki', 'Keine Anwendung, wenn …'], ['vorsicht', 'Nutzen-/Risiko-Abwägung, wenn …'], ['alter', 'Altersbegrenzung'], ['uaw', 'Unerwünschte Wirkungen'], ['bes', 'Besonderheiten'], ['gruppe', 'Arzneimittelgruppe'], ['konz', 'Konzentration']];
   const DRUG_DECK = makeDeck({
@@ -32469,15 +32479,23 @@ window.ET = window.ET || {};
   // Kritik 7, F7: Dosis der 1. Gabe schon im Anwendungs-Chip (die Kontraindikationen bleiben darunter offen und vor der Dosisbox)
   const chipDose = (d, sid) => { if (!sid || mustAsk(d, sid)) return ''; const res = X.doseFor(d.id, sid, patientFor(d.id));
     return res && !res.stop && !res.info && res.lo != null ? `<span class="cdose"> · ${esc(X.fmtDose(res))}</span>` : ''; };
+  // Kritik 14, F3: RTW-Köln-Bestückung direkt unter der Dosis statt ~3.000 px tiefer – fehlt das Medikament an Bord,
+  // warm getönt mit Chips zu den Alternativen auf dem RTW (Bestückungsliste, keine SAA-Regel)
+  // fehlt es an Bord: vor Kontraindikationen und Dosis (die Dosisbox ist bis ~700 px hoch); sonst (nur andere Konzentration/Form) direkt nach der Dosis
+  const rtwTop = (d, first) => { const R = window.ET_RTW, t = R && R.drugs[d.id]; if (!t) return '';
+    const alt = (R.alt || {})[d.id]; if (!!alt !== first) return '';
+    return `<div class="rtwtop${alt ? ' miss' : ''}"><span class="ii">${ET.ico('🚑')}</span><div><p><b>${esc(R.name)}:</b> ${esc(t)}</p>${alt ? `<div class="chips llinks rtwalt" role="group" aria-label="${esc(alt.l)}"><span>${esc(alt.l)}:</span>${alt.ids.map(i => einsatzLink({ id: i })).join('')}</div>` : ''}<p class="rtwsrc">Bestückungsliste, keine SAA-Regel</p></div></div>`; };
   function drugBody(d, p, fid, fs) {
     const sch = X.D[d.id] || [], sid = schemeOf(d, fid, fs);
     return `${sch.length > 1 ? `<div class="chips llinks dsch" role="group" aria-label="Anwendung">${sch.map(s => `<button type="button" class="chip ${s.id === sid ? 'on' : ''}" data-s="${s.id}">${esc(s.l)}${chipDose(d, s.id)}</button>`).join('')}</div>` : sch.length ? `<p class="dsch1" data-s="${sch[0].id}">${esc(sch[0].l)}${chipDose(d, sch[0].id)}</p>` : ''}
+      ${rtwTop(d, true)}
       ${kiTop(d)}
       ${kidBoxHTML(d, sid)}
       <div class="dresw" data-s="${sid || ''}">${sid ? resultOrAsk(d, sid) : ''}</div>
+      ${rtwTop(d, false)}
       ${noteHTML(d)}
       ${comboHTML(d.id, einsatzLink)}
-      ${ET.drugFacts(d, true, (d.ki || []).some(x => !x.startsWith('## ') && !/^entfällt$/i.test(x)) ? ['ki'] : [])}
+      ${ET.drugFacts(d, true, ['rtw'].concat((d.ki || []).some(x => !x.startsWith('## ') && !/^entfällt$/i.test(x)) ? ['ki'] : []))}
       ${uebenHTML(d)}`;
   }
   // „Üben“ ganz unten im Medikament (Schritt 29: Nachschlagen zuerst, Üben als zweite Tür): freies Üben aller Karten inkl. Dosis-Fragen
@@ -33188,25 +33206,26 @@ window.ET = window.ET || {};
     if (id === 'lido') return k ? `Lidocain ${s.kg} mg (1 mg/kg)` : `Lidocain ${CR.lido.length ? 50 : 100} mg`;
     return '';
   }
+  const CGRP = [['mon', 'Defi & Monitoring'], ['aw', 'Atemweg & Beatmung'], ['med', 'Zugang & Medikamente'], ['urs', 'Reversible Ursachen (4 Hs & HITS)']];
   const CACT = [
     { id: 'check', ph: 'pre', l: 'Bewusstsein & Atmung prüfen (max. 10 s)', s: 10 },
     { id: 'b5', ph: 'pre', l: '5 initiale Beatmungen (Beutel-Maske, O₂)', s: 15, pls: true },
     { id: 'hdm', ph: 'pre', l: 'Herzdruckmassage starten', s: 0 },
-    { id: 'pads', ph: 'any', l: 'Defi einschalten, Elektroden kleben', s: 20 },
-    { id: 'bmv', ph: 'cpr', l: 'Beutel-Masken-Beatmung mit O₂', s: 10 },
-    { id: 'ega', ph: 'cpr', l: 'Extraglottischen Atemweg (EGA) einlegen', s: 30 },
-    { id: 'kapno', ph: 'cpr', l: 'Kapnografie anschließen', s: 5 },
-    { id: 'feedback', ph: 'cpr', l: 'Feedback-System anbringen', s: 5 },
-    { id: 'iv', ph: 'cpr', l: 'i.v.-Zugang legen', s: 60 },
-    { id: 'io', ph: 'cpr', l: 'i.o.-Zugang legen', s: 30 },
-    { id: 'adre', ph: 'cpr', l: () => cprDose('adre') + ' i.v./i.o.', s: 5, acc: true },
-    { id: 'amio', ph: 'cpr', l: () => cprDose('amio') + ' i.v./i.o.', s: 5, acc: true },
-    { id: 'lido', ph: 'cpr', l: () => cprDose('lido') + ' i.v./i.o. (statt Amiodaron)', s: 5, acc: true },
-    { id: 'vel', ph: 'cpr', l: 'Infusion VEL', s: 5, acc: true },
-    { id: 'hits', ph: 'cpr', l: '4 Hs & HITS prüfen (Anamnese, Untersuchung)', s: 20 },
-    { id: 'entlastung', ph: 'cpr', l: 'Thoraxentlastungspunktion', s: 30 },
-    { id: 'bz', ph: 'cpr', l: 'Blutzucker messen', s: 10 },
-    { id: 'glu', ph: 'cpr', l: 'Glucose 0,2 g/kg i.v./i.o. (Glucose 10 % = 2 ml/kg)', s: 10, acc: true },
+    { id: 'pads', g: 'mon', ph: 'any', l: 'Defi einschalten, Elektroden kleben', s: 20 },
+    { id: 'bmv', g: 'aw', ph: 'cpr', l: 'Beutel-Masken-Beatmung mit O₂', s: 10 },
+    { id: 'ega', g: 'aw', ph: 'cpr', l: 'Extraglottischen Atemweg (EGA) einlegen', s: 30 },
+    { id: 'kapno', g: 'mon', ph: 'cpr', l: 'Kapnografie anschließen', s: 5 },
+    { id: 'feedback', g: 'mon', ph: 'cpr', l: 'Feedback-System anbringen', s: 5 },
+    { id: 'iv', g: 'med', ph: 'cpr', l: 'i.v.-Zugang legen', s: 60 },
+    { id: 'io', g: 'med', ph: 'cpr', l: 'i.o.-Zugang legen', s: 30 },
+    { id: 'adre', g: 'med', ph: 'cpr', l: () => cprDose('adre') + ' i.v./i.o.', s: 5, acc: true },
+    { id: 'amio', g: 'med', ph: 'cpr', l: () => cprDose('amio') + ' i.v./i.o.', s: 5, acc: true },
+    { id: 'lido', g: 'med', ph: 'cpr', l: () => cprDose('lido') + ' i.v./i.o. (statt Amiodaron)', s: 5, acc: true },
+    { id: 'vel', g: 'med', ph: 'cpr', l: 'Infusion VEL', s: 5, acc: true },
+    { id: 'hits', g: 'urs', ph: 'cpr', l: '4 Hs & HITS prüfen (Anamnese, Untersuchung)', s: 20 },
+    { id: 'entlastung', g: 'urs', ph: 'cpr', l: 'Thoraxentlastungspunktion', s: 30 },
+    { id: 'bz', g: 'urs', ph: 'cpr', l: 'Blutzucker messen', s: 10 },
+    { id: 'glu', g: 'urs', ph: 'cpr', l: 'Glucose 0,2 g/kg i.v./i.o. (Glucose 10 % = 2 ml/kg)', s: 10, acc: true },
     // Post-ROSC
     { id: 'p_atemweg', ph: 'rosc', l: 'A: Atemweg / Lage EGA kontrollieren', s: 15 },
     { id: 'p_beatm', ph: 'rosc', l: 'B: Normoventilation, etCO₂ 35–45 mmHg', s: 15 },
@@ -33353,7 +33372,10 @@ window.ET = window.ET || {};
     else if (ph === 'rosc') main = `<p class="note">ROSC nach ${mmss(r.roscT)}. Postreanimationstherapie nach ABCDE, dann Transport.</p>`;
     $('#cmain').innerHTML = main;
     const list = CACT.filter(a => (a.ph === ph || (a.ph === 'any' && ph !== 'rosc') || (ph === 'analyse' && false)) && (!a.pls || s.mode === 'pls'));
-    $('#cacts').innerHTML = ph === 'analyse' ? '' : list.map(a => { const d = r.done[a.id] != null, bl = a.acc && !r.access; return `<button class="act ${d ? 'done' : ''} ${bl ? 'blocked' : ''}" data-c="${a.id}"><span class="al">${esc(typeof a.l === 'function' ? a.l() : a.l)}</span><span class="am">${a.s ? a.s + ' s' : 'sofort'}${a.acc ? ' · Zugang' : ''}${d ? ' · ✓' : ''}</span></button>`; }).join('');
+    const actB = (a) => { const d = r.done[a.id] != null, bl = a.acc && !r.access; return `<button class="act ${d ? 'done' : ''} ${bl ? 'blocked' : ''}" data-c="${a.id}"><span class="al">${esc(typeof a.l === 'function' ? a.l() : a.l)}</span><span class="am">${a.s ? a.s + ' s' : 'sofort'}${a.acc ? ' · Zugang' : ''}${d ? ' · ✓' : ''}</span></button>`; };
+    // Kritik 14, F25: im Zyklus 15 Maßnahmen in vier Gruppen statt einer ~980 px langen Liste
+    $('#cacts').innerHTML = ph === 'analyse' ? '' : ph !== 'cpr' ? list.map(actB).join('')
+      : CGRP.map(([g, n]) => { const l = list.filter(a => a.g === g); return l.length ? `<h2 class="actgh">${n}</h2>${l.map(actB).join('')}` : ''; }).join('');
     $$('#cacts [data-c]').forEach(b => b.onclick = () => cprAct(b.dataset.c));
     $$('#cmain [data-d]').forEach(b => b.onclick = () => cprDecide(b.dataset.d));
     const ce = $('#cycend'); if (ce) { ce.disabled = r.done.pads == null; ce.title = ce.disabled ? 'Zuerst Defi-Elektroden kleben' : ''; ce.onclick = cprAnalyse; }
@@ -33739,18 +33761,52 @@ window.ET = window.ET || {};
       <nav class="row lsnav" aria-label="Unterthemen">${prev ? `<a class="btn ghost" href="#/lernen/thema/${prev[0]}">← ${esc(prev[1])}</a>` : ''}${next ? `<a class="btn primary lsnext" href="#/lernen/thema/${next[0]}">Weiter: ${esc(next[1])} →</a>` : ''}</nav>`;
     fitTables();
     // Kritik 12, F37: wer bis ans Ende der Lernseite kommt, hat sie gelesen – automatisch markiert, mit „Als ungelesen markieren“
-    let undone = false;
+    let undone = false; const cl = [];
     const drawEnd = () => { const on = seen(sub);
       $('#lsend').innerHTML = on ? `<span class="lseen">✓ Gelesen</span><button type="button" class="btn ghost sm" id="seen">Als ungelesen markieren</button>` : `<button type="button" class="btn" id="seen">Als gelesen markieren</button>`;
       $('#seen').onclick = () => { if (seen(sub)) { delete P.lernSeen[sub]; undone = true; } else P.lernSeen[sub] = Date.now(); save(); drawEnd(); }; };
     drawEnd();
     if (t && !seen(sub) && window.IntersectionObserver) { const io = new IntersectionObserver(([e]) => { if (!e.isIntersecting || undone || seen(sub)) return; P.lernSeen[sub] = Date.now(); save(); drawEnd(); io.disconnect(); }, { threshold: 1 });
-      setTimeout(() => { if ($('#lsend')) io.observe($('#lsend')); }, 800); ET.setCleanup(() => io.disconnect()); }
+      setTimeout(() => { if ($('#lsend')) io.observe($('#lsend')); }, 800); cl.push(() => io.disconnect()); }
     // Sprung-Chips (Impeccable Kritik 2, F7): Abschnitt ansteuern, ohne die Hash-Route zu ändern
     $$('.ljump [data-jump]').forEach(b => b.onclick = () => { const el = document.getElementById(b.dataset.jump); if (el) el.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); });
     // Sprung aus der Wissen-Suche: kurz warten (Seite kann neu gezeichnet werden), nur scrollen, wenn der Abschnitt nicht schon oben ist
     if (jump) { const h = location.hash; [30, 300].forEach(ms => setTimeout(() => { if (location.hash !== h) return; const el = document.getElementById(jump); if (!el) return; const tp = el.getBoundingClientRect().top; if (tp < 0 || tp > innerHeight * 0.4) el.scrollIntoView({ block: 'start' }); }, ms)); }
+    lsBar(cl);
+    ET.setCleanup(() => cl.forEach(f => f()));
   });
+  // Kritik 14, F8: lange Lernseiten (tf6-tox ~9.000 px) – sobald die Sprungleiste oben aus dem Bild ist, steht unter dem Kopf
+  // eine schmale Leiste „Inhalt ▾ · Abschnitt n/N · Titel“; „Inhalt“ öffnet dieselben Sprung-Chips plus „Seitenanfang“ und „Üben“.
+  function lsBar(cl) {
+    const lj = $('.ljump'), chips = $('.ljump .ljchips'); if (!lj || !chips) return;
+    const secs = $$('#app .panel.lab, #app .panel.lmerke, #app .panel.lfallen, #ls-ueben'), nAb = $$('#app .panel.lab').length;
+    lj.insertAdjacentHTML('afterend', `<nav class="lsbar" id="lsbar" aria-label="Abschnitte dieser Seite" hidden><div class="lsbarin"><button type="button" class="lsbtn" aria-expanded="false" aria-controls="lsdrop">Inhalt</button><span class="lspos"></span></div><div class="lsdrop" id="lsdrop" hidden><div class="ljchips"><button type="button" class="chip" data-jump="top">↑ Seitenanfang</button>${chips.innerHTML}${$('#ls-ueben') ? '<button type="button" class="chip" data-jump="ls-ueben">Üben</button>' : ''}</div></div></nav>`);
+    const bar = $('#lsbar'), pos = bar.querySelector('.lspos'), btn = bar.querySelector('.lsbtn'), drop = $('#lsdrop'), main = $('main') || $('#app');
+    const motion = () => matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+    const close = () => { drop.hidden = true; bar.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); };
+    let raf = 0;
+    const upd = () => { raf = 0; if (!bar.isConnected) return;
+      const hb = ($('.top') || { getBoundingClientRect: () => ({ bottom: 0 }) }).getBoundingClientRect().bottom, on = lj.getBoundingClientRect().bottom < hb;
+      if (bar.hidden === on) { bar.hidden = !on; if (!on) close(); }
+      if (!on) return;
+      bar.style.setProperty('--lsw', main.getBoundingClientRect().width + 'px');
+      const line = hb + bar.offsetHeight + 24; let k = -1;
+      secs.forEach((x, j) => { if (x.getBoundingClientRect().top <= line) k = j; });
+      const cur = secs[k], h = cur && cur.querySelector('h2'), t = h ? h.textContent.trim() : '';
+      const lab = !cur ? '' : cur.classList.contains('lab') ? `Abschnitt ${k + 1}/${nAb} · ${t}` : t;
+      if (pos.textContent !== lab) { pos.textContent = lab; drop.querySelectorAll('[data-jump]').forEach(b => b.dataset.jump === (cur && cur.id) ? b.setAttribute('aria-current', 'location') : b.removeAttribute('aria-current')); } };
+    const onS = () => { if (!raf) raf = requestAnimationFrame(upd); };
+    btn.onclick = () => { const o = drop.hidden; drop.hidden = !o; bar.classList.toggle('open', o); btn.setAttribute('aria-expanded', String(o)); };
+    bar.querySelectorAll('[data-jump]').forEach(b => b.onclick = () => { close();
+      if (b.dataset.jump === 'top') { scrollTo({ top: 0, behavior: motion() }); const f = lj.querySelector('summary, button'); if (f) f.focus({ preventScroll: true }); return; }
+      const el = document.getElementById(b.dataset.jump); if (el) el.scrollIntoView({ block: 'start', behavior: motion() }); });
+    const out = (e) => { if (!drop.hidden && !bar.contains(e.target)) close(); };
+    const key = (e) => { if (e.key === 'Escape' && !drop.hidden) { close(); btn.focus(); } };
+    addEventListener('scroll', onS, { passive: true }); addEventListener('resize', onS);
+    document.addEventListener('click', out); document.addEventListener('keydown', key);
+    cl.push(() => { removeEventListener('scroll', onS); removeEventListener('resize', onS); document.removeEventListener('click', out); document.removeEventListener('keydown', key); if (raf) cancelAnimationFrame(raf); });
+    upd();
+  }
 
   route(/^\/lernen\/quiz\/([\w-]+)(?:\/(\d+))?$/, (scope, cnt) => {
     const n = Math.min(+(cnt || 10), 50);
@@ -34824,7 +34880,7 @@ window.ET_ANLEITUNG = {
           ['Verdachtsdiagnose üben', 'kurze Fallvignette → Verdachtsdiagnose']
         ] },
         { name: 'Wissen', href: '#/wissen', icon: '📖', text: 'Nachlesen und verstehen. Die Suche oben findet Lernseiten, Abschnitte, Krankheitsbilder und deine eigenen Notizen.', items: [
-          ['Themenfelder', 'Lernseiten, Quiz und Karteikarten je Themenfeld der Ausbildung'],
+          ['Themenfelder', 'Lernseiten, Quiz und Karteikarten je Themenfeld der Ausbildung; auf langen Lernseiten bleibt beim Scrollen oben eine Leiste „Inhalt“ – sie zeigt, in welchem Abschnitt du bist, und springt zu jedem anderen'],
           ['Karteikarten', 'alle Karten der App in einem Plan: fällige zuerst, dann neue; im Themenfeld nur die Karten dieses Themenfelds. Jede Frage gibt es nur einmal – passt sie zu mehreren Themenfeldern, steht sie in jedem davon und zählt überall mit'],
           ['Krankheitsbilder', 'Kompendium mit Prüfungsfragen'],
           ['Herangehensweise', 'von der Einsatzstelle (Sicherheit) bis zur Übergabe; <c>ABCDE mit Normwerten: oben Patient (Erwachsene, Kind, Schwanger, Geriatrisch) und Notfall (z. B. Trauma, Neuro) antippen – die App merkt sich deine Auswahl'],
@@ -34833,7 +34889,7 @@ window.ET_ANLEITUNG = {
           ['Meine Begriffe', 'deine eigenen Erklärungen und Notizen zu Medikamenten']
         ] },
         { name: 'Einsatz', href: '#/einsatz-ordner', icon: '💊', text: 'Schnell nachschlagen im Dienst. Die Suche oben findet Medikamente, Scores, Algorithmen und Maßnahmen. Jede Suche merkt sich deinen Begriff, solange die App offen ist: Treffer öffnen, zurück – Begriff und Treffer stehen noch da. Antippen markiert ihn, Tippen ersetzt ihn.', items: [
-          ['Medikamente & Dosisrechner', 'jede Anwendung nach SAA/BPR 2025, Dosis für Alter und Gewicht – nie über der Höchstdosis; die Kontraindikationen stehen offen über der Dosis'],
+          ['Medikamente & Dosisrechner', 'jede Anwendung nach SAA/BPR 2025, Dosis für Alter und Gewicht – nie über der Höchstdosis; die Kontraindikationen stehen offen über der Dosis; fehlt ein Medikament auf dem RTW Köln, steht das gleich darüber, mit Knöpfen zu den Alternativen an Bord'],
           ['Scores & Schemata', 'Schnellrechner: GCS, BE-FAST, NEXUS, qSOFA, NEWS2 und mehr; ganz oben <c>ABCDE nach Notfallart mit Normwerten'],
           ['Reanimation', 'ALS, PLS, Neugeborene, Post-ROSC'],
           ['Leitsymptome (BPR)', 'Dyspnoe, Brustschmerz, Synkope, Blutung, Schock, Neuro …'],

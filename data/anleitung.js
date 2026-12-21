@@ -33,7 +33,7 @@ window.ET_ANLEITUNG = {
           ['Verdachtsdiagnose üben', 'kurze Fallvignette → Verdachtsdiagnose']
         ] },
         { name: 'Wissen', href: '#/wissen', icon: '📖', text: 'Nachlesen und verstehen. Die Suche oben findet Lernseiten, Abschnitte, Krankheitsbilder und deine eigenen Notizen.', items: [
-          ['Themenfelder', 'Lernseiten, Quiz und Karteikarten je Themenfeld der Ausbildung'],
+          ['Themenfelder', 'Lernseiten, Quiz und Karteikarten je Themenfeld der Ausbildung; auf langen Lernseiten bleibt beim Scrollen oben eine Leiste „Inhalt“ – sie zeigt, in welchem Abschnitt du bist, und springt zu jedem anderen'],
           ['Karteikarten', 'alle Karten der App in einem Plan: fällige zuerst, dann neue; im Themenfeld nur die Karten dieses Themenfelds. Jede Frage gibt es nur einmal – passt sie zu mehreren Themenfeldern, steht sie in jedem davon und zählt überall mit'],
           ['Krankheitsbilder', 'Kompendium mit Prüfungsfragen'],
           ['Herangehensweise', 'von der Einsatzstelle (Sicherheit) bis zur Übergabe; <c>ABCDE mit Normwerten: oben Patient (Erwachsene, Kind, Schwanger, Geriatrisch) und Notfall (z. B. Trauma, Neuro) antippen – die App merkt sich deine Auswahl'],
@@ -42,7 +42,7 @@ window.ET_ANLEITUNG = {
           ['Meine Begriffe', 'deine eigenen Erklärungen und Notizen zu Medikamenten']
         ] },
         { name: 'Einsatz', href: '#/einsatz-ordner', icon: '💊', text: 'Schnell nachschlagen im Dienst. Die Suche oben findet Medikamente, Scores, Algorithmen und Maßnahmen. Jede Suche merkt sich deinen Begriff, solange die App offen ist: Treffer öffnen, zurück – Begriff und Treffer stehen noch da. Antippen markiert ihn, Tippen ersetzt ihn.', items: [
-          ['Medikamente & Dosisrechner', 'jede Anwendung nach SAA/BPR 2025, Dosis für Alter und Gewicht – nie über der Höchstdosis; die Kontraindikationen stehen offen über der Dosis'],
+          ['Medikamente & Dosisrechner', 'jede Anwendung nach SAA/BPR 2025, Dosis für Alter und Gewicht – nie über der Höchstdosis; die Kontraindikationen stehen offen über der Dosis; fehlt ein Medikament auf dem RTW Köln, steht das gleich darüber, mit Knöpfen zu den Alternativen an Bord'],
           ['Scores & Schemata', 'Schnellrechner: GCS, BE-FAST, NEXUS, qSOFA, NEWS2 und mehr; ganz oben <c>ABCDE nach Notfallart mit Normwerten'],
           ['Reanimation', 'ALS, PLS, Neugeborene, Post-ROSC'],
           ['Leitsymptome (BPR)', 'Dyspnoe, Brustschmerz, Synkope, Blutung, Schock, Neuro …'],

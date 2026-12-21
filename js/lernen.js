@@ -268,18 +268,52 @@ window.ET = window.ET || {};
       <nav class="row lsnav" aria-label="Unterthemen">${prev ? `<a class="btn ghost" href="#/lernen/thema/${prev[0]}">← ${esc(prev[1])}</a>` : ''}${next ? `<a class="btn primary lsnext" href="#/lernen/thema/${next[0]}">Weiter: ${esc(next[1])} →</a>` : ''}</nav>`;
     fitTables();
     // Kritik 12, F37: wer bis ans Ende der Lernseite kommt, hat sie gelesen – automatisch markiert, mit „Als ungelesen markieren“
-    let undone = false;
+    let undone = false; const cl = [];
     const drawEnd = () => { const on = seen(sub);
       $('#lsend').innerHTML = on ? `<span class="lseen">✓ Gelesen</span><button type="button" class="btn ghost sm" id="seen">Als ungelesen markieren</button>` : `<button type="button" class="btn" id="seen">Als gelesen markieren</button>`;
       $('#seen').onclick = () => { if (seen(sub)) { delete P.lernSeen[sub]; undone = true; } else P.lernSeen[sub] = Date.now(); save(); drawEnd(); }; };
     drawEnd();
     if (t && !seen(sub) && window.IntersectionObserver) { const io = new IntersectionObserver(([e]) => { if (!e.isIntersecting || undone || seen(sub)) return; P.lernSeen[sub] = Date.now(); save(); drawEnd(); io.disconnect(); }, { threshold: 1 });
-      setTimeout(() => { if ($('#lsend')) io.observe($('#lsend')); }, 800); ET.setCleanup(() => io.disconnect()); }
+      setTimeout(() => { if ($('#lsend')) io.observe($('#lsend')); }, 800); cl.push(() => io.disconnect()); }
     // Sprung-Chips (Impeccable Kritik 2, F7): Abschnitt ansteuern, ohne die Hash-Route zu ändern
     $$('.ljump [data-jump]').forEach(b => b.onclick = () => { const el = document.getElementById(b.dataset.jump); if (el) el.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); });
     // Sprung aus der Wissen-Suche: kurz warten (Seite kann neu gezeichnet werden), nur scrollen, wenn der Abschnitt nicht schon oben ist
     if (jump) { const h = location.hash; [30, 300].forEach(ms => setTimeout(() => { if (location.hash !== h) return; const el = document.getElementById(jump); if (!el) return; const tp = el.getBoundingClientRect().top; if (tp < 0 || tp > innerHeight * 0.4) el.scrollIntoView({ block: 'start' }); }, ms)); }
+    lsBar(cl);
+    ET.setCleanup(() => cl.forEach(f => f()));
   });
+  // Kritik 14, F8: lange Lernseiten (tf6-tox ~9.000 px) – sobald die Sprungleiste oben aus dem Bild ist, steht unter dem Kopf
+  // eine schmale Leiste „Inhalt ▾ · Abschnitt n/N · Titel“; „Inhalt“ öffnet dieselben Sprung-Chips plus „Seitenanfang“ und „Üben“.
+  function lsBar(cl) {
+    const lj = $('.ljump'), chips = $('.ljump .ljchips'); if (!lj || !chips) return;
+    const secs = $$('#app .panel.lab, #app .panel.lmerke, #app .panel.lfallen, #ls-ueben'), nAb = $$('#app .panel.lab').length;
+    lj.insertAdjacentHTML('afterend', `<nav class="lsbar" id="lsbar" aria-label="Abschnitte dieser Seite" hidden><div class="lsbarin"><button type="button" class="lsbtn" aria-expanded="false" aria-controls="lsdrop">Inhalt</button><span class="lspos"></span></div><div class="lsdrop" id="lsdrop" hidden><div class="ljchips"><button type="button" class="chip" data-jump="top">↑ Seitenanfang</button>${chips.innerHTML}${$('#ls-ueben') ? '<button type="button" class="chip" data-jump="ls-ueben">Üben</button>' : ''}</div></div></nav>`);
+    const bar = $('#lsbar'), pos = bar.querySelector('.lspos'), btn = bar.querySelector('.lsbtn'), drop = $('#lsdrop'), main = $('main') || $('#app');
+    const motion = () => matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+    const close = () => { drop.hidden = true; bar.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); };
+    let raf = 0;
+    const upd = () => { raf = 0; if (!bar.isConnected) return;
+      const hb = ($('.top') || { getBoundingClientRect: () => ({ bottom: 0 }) }).getBoundingClientRect().bottom, on = lj.getBoundingClientRect().bottom < hb;
+      if (bar.hidden === on) { bar.hidden = !on; if (!on) close(); }
+      if (!on) return;
+      bar.style.setProperty('--lsw', main.getBoundingClientRect().width + 'px');
+      const line = hb + bar.offsetHeight + 24; let k = -1;
+      secs.forEach((x, j) => { if (x.getBoundingClientRect().top <= line) k = j; });
+      const cur = secs[k], h = cur && cur.querySelector('h2'), t = h ? h.textContent.trim() : '';
+      const lab = !cur ? '' : cur.classList.contains('lab') ? `Abschnitt ${k + 1}/${nAb} · ${t}` : t;
+      if (pos.textContent !== lab) { pos.textContent = lab; drop.querySelectorAll('[data-jump]').forEach(b => b.dataset.jump === (cur && cur.id) ? b.setAttribute('aria-current', 'location') : b.removeAttribute('aria-current')); } };
+    const onS = () => { if (!raf) raf = requestAnimationFrame(upd); };
+    btn.onclick = () => { const o = drop.hidden; drop.hidden = !o; bar.classList.toggle('open', o); btn.setAttribute('aria-expanded', String(o)); };
+    bar.querySelectorAll('[data-jump]').forEach(b => b.onclick = () => { close();
+      if (b.dataset.jump === 'top') { scrollTo({ top: 0, behavior: motion() }); const f = lj.querySelector('summary, button'); if (f) f.focus({ preventScroll: true }); return; }
+      const el = document.getElementById(b.dataset.jump); if (el) el.scrollIntoView({ block: 'start', behavior: motion() }); });
+    const out = (e) => { if (!drop.hidden && !bar.contains(e.target)) close(); };
+    const key = (e) => { if (e.key === 'Escape' && !drop.hidden) { close(); btn.focus(); } };
+    addEventListener('scroll', onS, { passive: true }); addEventListener('resize', onS);
+    document.addEventListener('click', out); document.addEventListener('keydown', key);
+    cl.push(() => { removeEventListener('scroll', onS); removeEventListener('resize', onS); document.removeEventListener('click', out); document.removeEventListener('keydown', key); if (raf) cancelAnimationFrame(raf); });
+    upd();
+  }
 
   route(/^\/lernen\/quiz\/([\w-]+)(?:\/(\d+))?$/, (scope, cnt) => {
     const n = Math.min(+(cnt || 10), 50);

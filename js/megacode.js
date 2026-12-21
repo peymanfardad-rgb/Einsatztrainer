@@ -36,25 +36,26 @@ window.ET = window.ET || {};
     if (id === 'lido') return k ? `Lidocain ${s.kg} mg (1 mg/kg)` : `Lidocain ${CR.lido.length ? 50 : 100} mg`;
     return '';
   }
+  const CGRP = [['mon', 'Defi & Monitoring'], ['aw', 'Atemweg & Beatmung'], ['med', 'Zugang & Medikamente'], ['urs', 'Reversible Ursachen (4 Hs & HITS)']];
   const CACT = [
     { id: 'check', ph: 'pre', l: 'Bewusstsein & Atmung prüfen (max. 10 s)', s: 10 },
     { id: 'b5', ph: 'pre', l: '5 initiale Beatmungen (Beutel-Maske, O₂)', s: 15, pls: true },
     { id: 'hdm', ph: 'pre', l: 'Herzdruckmassage starten', s: 0 },
-    { id: 'pads', ph: 'any', l: 'Defi einschalten, Elektroden kleben', s: 20 },
-    { id: 'bmv', ph: 'cpr', l: 'Beutel-Masken-Beatmung mit O₂', s: 10 },
-    { id: 'ega', ph: 'cpr', l: 'Extraglottischen Atemweg (EGA) einlegen', s: 30 },
-    { id: 'kapno', ph: 'cpr', l: 'Kapnografie anschließen', s: 5 },
-    { id: 'feedback', ph: 'cpr', l: 'Feedback-System anbringen', s: 5 },
-    { id: 'iv', ph: 'cpr', l: 'i.v.-Zugang legen', s: 60 },
-    { id: 'io', ph: 'cpr', l: 'i.o.-Zugang legen', s: 30 },
-    { id: 'adre', ph: 'cpr', l: () => cprDose('adre') + ' i.v./i.o.', s: 5, acc: true },
-    { id: 'amio', ph: 'cpr', l: () => cprDose('amio') + ' i.v./i.o.', s: 5, acc: true },
-    { id: 'lido', ph: 'cpr', l: () => cprDose('lido') + ' i.v./i.o. (statt Amiodaron)', s: 5, acc: true },
-    { id: 'vel', ph: 'cpr', l: 'Infusion VEL', s: 5, acc: true },
-    { id: 'hits', ph: 'cpr', l: '4 Hs & HITS prüfen (Anamnese, Untersuchung)', s: 20 },
-    { id: 'entlastung', ph: 'cpr', l: 'Thoraxentlastungspunktion', s: 30 },
-    { id: 'bz', ph: 'cpr', l: 'Blutzucker messen', s: 10 },
-    { id: 'glu', ph: 'cpr', l: 'Glucose 0,2 g/kg i.v./i.o. (Glucose 10 % = 2 ml/kg)', s: 10, acc: true },
+    { id: 'pads', g: 'mon', ph: 'any', l: 'Defi einschalten, Elektroden kleben', s: 20 },
+    { id: 'bmv', g: 'aw', ph: 'cpr', l: 'Beutel-Masken-Beatmung mit O₂', s: 10 },
+    { id: 'ega', g: 'aw', ph: 'cpr', l: 'Extraglottischen Atemweg (EGA) einlegen', s: 30 },
+    { id: 'kapno', g: 'mon', ph: 'cpr', l: 'Kapnografie anschließen', s: 5 },
+    { id: 'feedback', g: 'mon', ph: 'cpr', l: 'Feedback-System anbringen', s: 5 },
+    { id: 'iv', g: 'med', ph: 'cpr', l: 'i.v.-Zugang legen', s: 60 },
+    { id: 'io', g: 'med', ph: 'cpr', l: 'i.o.-Zugang legen', s: 30 },
+    { id: 'adre', g: 'med', ph: 'cpr', l: () => cprDose('adre') + ' i.v./i.o.', s: 5, acc: true },
+    { id: 'amio', g: 'med', ph: 'cpr', l: () => cprDose('amio') + ' i.v./i.o.', s: 5, acc: true },
+    { id: 'lido', g: 'med', ph: 'cpr', l: () => cprDose('lido') + ' i.v./i.o. (statt Amiodaron)', s: 5, acc: true },
+    { id: 'vel', g: 'med', ph: 'cpr', l: 'Infusion VEL', s: 5, acc: true },
+    { id: 'hits', g: 'urs', ph: 'cpr', l: '4 Hs & HITS prüfen (Anamnese, Untersuchung)', s: 20 },
+    { id: 'entlastung', g: 'urs', ph: 'cpr', l: 'Thoraxentlastungspunktion', s: 30 },
+    { id: 'bz', g: 'urs', ph: 'cpr', l: 'Blutzucker messen', s: 10 },
+    { id: 'glu', g: 'urs', ph: 'cpr', l: 'Glucose 0,2 g/kg i.v./i.o. (Glucose 10 % = 2 ml/kg)', s: 10, acc: true },
     // Post-ROSC
     { id: 'p_atemweg', ph: 'rosc', l: 'A: Atemweg / Lage EGA kontrollieren', s: 15 },
     { id: 'p_beatm', ph: 'rosc', l: 'B: Normoventilation, etCO₂ 35–45 mmHg', s: 15 },
@@ -201,7 +202,10 @@ window.ET = window.ET || {};
     else if (ph === 'rosc') main = `<p class="note">ROSC nach ${mmss(r.roscT)}. Postreanimationstherapie nach ABCDE, dann Transport.</p>`;
     $('#cmain').innerHTML = main;
     const list = CACT.filter(a => (a.ph === ph || (a.ph === 'any' && ph !== 'rosc') || (ph === 'analyse' && false)) && (!a.pls || s.mode === 'pls'));
-    $('#cacts').innerHTML = ph === 'analyse' ? '' : list.map(a => { const d = r.done[a.id] != null, bl = a.acc && !r.access; return `<button class="act ${d ? 'done' : ''} ${bl ? 'blocked' : ''}" data-c="${a.id}"><span class="al">${esc(typeof a.l === 'function' ? a.l() : a.l)}</span><span class="am">${a.s ? a.s + ' s' : 'sofort'}${a.acc ? ' · Zugang' : ''}${d ? ' · ✓' : ''}</span></button>`; }).join('');
+    const actB = (a) => { const d = r.done[a.id] != null, bl = a.acc && !r.access; return `<button class="act ${d ? 'done' : ''} ${bl ? 'blocked' : ''}" data-c="${a.id}"><span class="al">${esc(typeof a.l === 'function' ? a.l() : a.l)}</span><span class="am">${a.s ? a.s + ' s' : 'sofort'}${a.acc ? ' · Zugang' : ''}${d ? ' · ✓' : ''}</span></button>`; };
+    // Kritik 14, F25: im Zyklus 15 Maßnahmen in vier Gruppen statt einer ~980 px langen Liste
+    $('#cacts').innerHTML = ph === 'analyse' ? '' : ph !== 'cpr' ? list.map(actB).join('')
+      : CGRP.map(([g, n]) => { const l = list.filter(a => a.g === g); return l.length ? `<h2 class="actgh">${n}</h2>${l.map(actB).join('')}` : ''; }).join('');
     $$('#cacts [data-c]').forEach(b => b.onclick = () => cprAct(b.dataset.c));
     $$('#cmain [data-d]').forEach(b => b.onclick = () => cprDecide(b.dataset.d));
     const ce = $('#cycend'); if (ce) { ce.disabled = r.done.pads == null; ce.title = ce.disabled ? 'Zuerst Defi-Elektroden kleben' : ''; ce.onclick = cprAnalyse; }

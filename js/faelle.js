@@ -1056,10 +1056,14 @@ window.ET = window.ET || {};
   }
   // Vitalwerte-Leiste + Sprungknopf: auch nach dem Ersteindruck / beim ersten Messwert neu, nicht nur bei einem Scroll (Kritik 11, F10)
   let monIn = true;
+  // Kritik 14, F14: Handy – Monitor aus dem Bild und weggescrollt → Kopf nur noch eine Zeile (← · Protokoll · Uhr), Titel nur für Screenreader
+  const slimBar = () => { const pb = document.querySelector('body.playing .playbar'); if (pb) pb.classList.toggle('slim', scrollY > 160 && pb.classList.contains('compact')); };
+  addEventListener('scroll', slimBar, { passive: true });
   function syncMini() {
     const pl = $('.play'), off = !pl || pl.classList.contains('nomon') || needFL() || RUN.finished, vis = monIn || off;
     const mv = $('#minivit'); if (mv) mv.hidden = vis;
     const pb = $('.playbar'); if (pb) pb.classList.toggle('compact', !monIn && !needFL());   // Kritik 13, F5: Titel einzeilig, „mittel“ ausgeblendet
+    slimBar();
     const j = $('#jump'); if (j) { j.dataset.to = vis ? '' : 'mon'; j.textContent = vis ? 'Maßnahmen' : 'Monitor'; }
   }
   function tile(cls, label, value, unit, alarm, sub) {

@@ -13,9 +13,9 @@ window.ET_RTW = {
     atropin: 'Atropin 0,5 mg/ml.',
     dimenhydrinat: 'Dimenhydrinat nur als Ampulle 62 mg / 10 ml, keine Zäpfchen.',
     esketamin: 'Esketamin nur 50 mg / 2 ml (25 mg/ml) – in der Liste als „neue Konzentration“ markiert; keine 5-mg/ml-Ampulle an Bord.',
-    fentanyl: 'Fentanyl ist nicht auf dem RTW (Medikamentenliste RTW). Analgesie auf dem RTW: Nalbuphin, Esketamin, Paracetamol.',
-    morphin: 'Morphin ist nicht auf dem RTW (Medikamentenliste RTW). Analgesie auf dem RTW: Nalbuphin, Esketamin, Paracetamol.',
-    ibuprofen: 'Ibuprofen ist nicht auf dem RTW (Medikamentenliste RTW); für Kinder: Paracetamol-Zäpfchen 125 mg / 250 mg.',
+    fentanyl: 'Fentanyl ist nicht auf dem RTW (Medikamentenliste RTW).',
+    morphin: 'Morphin ist nicht auf dem RTW (Medikamentenliste RTW).',
+    ibuprofen: 'Ibuprofen ist nicht auf dem RTW (Medikamentenliste RTW). Für Kinder: Paracetamol-Zäpfchen 125 mg / 250 mg.',
     glucagon: 'Nur Glucagon 1 mg i.m. (Pulver + 1 ml Lösungsmittel), kein nasales Glucagon.',
     glukose: 'Glukose 10 % (10 g / 100 ml) und Glukose 5 % (5 g / 100 ml, nur als Trägerlösung für Amiodaron oder Magnesium).',
     midazolam: 'Midazolam nur 5 mg/ml (Ampullen und Applikationsspritze) sowie buccale Fertigspritzen 2,5 mg / 0,5 ml – keine 1-mg/ml-Ampulle an Bord.',
@@ -23,6 +23,12 @@ window.ET_RTW = {
     predni: 'Prednisolon 250 mg (Pulver + 5 ml) und Prednison-Zäpfchen 100 mg.',
     ipra: 'Ipratropiumbromid 0,25 mg/ml (Fertiginhalat).',
     lidocain: 'Lidocain 2 % (100 mg / 5 ml).'
+  },
+  // Kritik 14, F3: nicht an Bord → Alternativen auf dem RTW (Chips direkt unter der Dosis); l = Beschriftung vor den Chips
+  alt: {
+    fentanyl: { l: 'Analgesie auf dem RTW', ids: ['nalbuphin', 'esketamin', 'paracetamol'] },
+    morphin: { l: 'Analgesie auf dem RTW', ids: ['nalbuphin', 'esketamin', 'paracetamol'] },
+    ibuprofen: { l: 'Auf dem RTW stattdessen', ids: ['paracetamol'] }
   },
   inv: {
     ega: 'Kein i-gel an Bord: Erwachsene Larynxtubus Gr. 3 / 4 / 5 (Fach 13 und Rucksack Beatmung), Kinder Larynxmasken Gr. 1–3 in der Kindernotfalltasche („neu statt Larynxtuben“).',

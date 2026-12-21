@@ -1800,3 +1800,41 @@ table.stbl.mtxt{display:none}
 }
 /* 1.161.2 Kritik 14, F6: im Stapel ohne kv trennt etwas Luft die Etikett-Wert-Paare (sonst laufen Wert und nächstes Etikett ineinander) */
 @media (max-width:600px){.stbl.stack:not(.kv) td:not(:first-child)+td{padding-top:7px}}
+/* 1.162.0 Kritik 14 Schritt 3 (layout) */
+/* F3: RTW-Köln-Zeile direkt unter der Dosis; fehlt das Medikament an Bord, warm getönt mit Chips zu den Alternativen */
+.rtwtop{display:flex;gap:10px;align-items:flex-start;margin-top:10px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--surface-2);font-size:.94rem}
+.rtwtop>.ii{flex:none;margin:2px 0 0}
+.rtwtop>.ii .ico{width:1.25em;height:1.25em}
+.rtwtop p{margin:0}
+.rtwtop.miss{background:var(--warn-soft);border-color:color-mix(in srgb,var(--warn) 40%,var(--line))}
+.rtwtop.miss>.ii{color:var(--warn)}
+.rtwtop .rtwalt{align-items:center;gap:6px 8px;margin:8px 0 2px;padding:0}
+.rtwtop .rtwalt>span{font-size:.8rem;font-weight:700;width:100%}
+.rtwtop .rtwsrc{font-size:.8rem;color:var(--muted);margin-top:4px}
+/* F8: schmale Inhalt-Leiste unter dem Kopf auf langen Lernseiten (erscheint, wenn die Sprungleiste oben aus dem Bild ist) */
+.lsbar{position:fixed;left:0;right:0;top:calc(61px + env(safe-area-inset-top));z-index:14;background:var(--surface);border-bottom:1px solid var(--line)}
+.lsbar[hidden]{display:none}
+.lsbarin,.lsdrop{box-sizing:border-box;max-width:var(--lsw,1240px);margin:0 auto;padding:0 16px}
+.lsbarin{display:flex;align-items:center;gap:10px;min-height:44px}
+.lsbtn{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 4px 0 0;border:0;background:none;font:inherit;font-weight:700;color:var(--accent);cursor:pointer}
+.lsbtn::after{content:"▾";margin-left:6px;transition:transform .2s}
+.lsbtn[aria-expanded="true"]::after{transform:rotate(180deg)}
+.lspos{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.9rem;color:var(--muted)}
+.lsdrop{max-height:min(60vh,420px);overflow:auto;padding-bottom:12px;border-top:1px solid var(--line)}
+.lsdrop .ljchips{margin-top:10px}
+.lsdrop .chip{white-space:normal;height:auto;min-height:44px;text-align:left;line-height:1.25;font-size:.9rem}
+.panel.lab,.panel.lmerke,.panel.lfallen,#ls-ueben{scroll-margin-top:calc(118px + env(safe-area-inset-top))}
+@media (prefers-reduced-motion: reduce){.lsbtn::after{transition:none}}
+.lsbar.open{box-shadow:0 10px 30px rgba(20,35,43,.18)}
+:root[data-theme="dark"] .lsbar.open{box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.lsdrop .chip[aria-current]{background:var(--accent-soft);border-color:var(--accent);color:var(--ink)}
+/* F14: Fall- und Megacode-Kopf auf dem Handy – Uhr in der Protokoll-Zeile (der Titel bekommt die Breite);
+   ist der Monitor aus dem Bild und die Seite gescrollt (.slim), eine einzige Zeile ← · Protokoll · Uhr (Titel bleibt für Screenreader) */
+@media (max-width:899px){
+  .playbar .pt{flex:1 1 calc(100% - 60px)}
+  .playbar .logbar,.playbar #clogbar{order:2;flex:1 1 60%}
+  .playbar .clock{order:3;flex:none;align-self:stretch;display:flex;align-items:center}
+  .playbar .minivit{order:4}
+  .playbar .logdrop{order:5}
+  .playbar.slim .pt{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+}
