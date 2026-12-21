@@ -88,11 +88,13 @@ window.ET_LERN.themen.push(
       'Wegerecht nur mit Blaulicht UND Horn – und nie Vorfahrt.'
     ],
     fallen: [
-      'Kompendium: Pat. „muss“ das Verweigerungsformular unterschreiben – BPR: empfehlenswert, nicht zwingend; die Besatzung unterschreibt als Zeuge immer.',
-      'Kompendium: „Ehegatten haben keine Vertretungsbefugnis“ – seit 2023 gibt § 1358 BGB ein befristetes Notvertretungsrecht in Gesundheitsfragen (SAA nennt noch die alten §§ 1896 / 1901c).',
       'Dem Polizisten ungefragt oder auf Nachfrage den Alkoholgeruch des Patienten mitteilen – § 203 StGB (Ausnahme nur bei gegenwärtiger Gefahr, z. B. Weiterfahrt → § 34).',
       'Mit Blaulicht ohne Horn über Rot fahren und auf das Wegerecht vertrauen.',
       '„Über Risiken aufgeklärt“ als Floskel dokumentieren – konkrete Risiken und Ablehnungsgründe gehören ins Protokoll.'
+    ],
+    abw: [
+      { gilt: 'BPR: Unterschrift des Patienten **empfehlenswert, nicht zwingend**; die Besatzung unterschreibt als Zeuge immer.', lb: 'Pat. „muss“ das Verweigerungsformular unterschreiben' },
+      { gilt: '**§ 1358 BGB** (seit 2023): befristetes Notvertretungsrecht für Ehegatten in Gesundheitsfragen (die SAA nennt noch die alten §§ 1896 / 1901c).', lb: '„Ehegatten haben keine Vertretungsbefugnis“' }
     ],
     links: [['score', 'fallen'], ['inv', 'standard'], ['mega', 'vf'], ['fall', 'hypervent'], ['fall', 'hypo'], ['sz', 'verweigerung'], ['sz', 'psych'], ['sz', 'beschwerde'], ['sz', 'doku'], ['sz', 'sonderrechte'], ['sz', 'medizinprodukte'], ['sz', 'englisch']],
     quellen: ['Themenfeld-10-Kompendium, PDF-S. 3–12', 'SAA/BPR 2025, PDF-S. 14–18, 40–41']
@@ -223,11 +225,13 @@ window.ET_LERN.themen.push(
       'X auf der Warntafel = kein Wasser.'
     ],
     fallen: [
-      'Kompendium: Tourniquet „5–7 cm proximal“ – SAA Tourniquet: ca. 5–10 cm proximal, gelenkfern, nicht über Kleidung.',
-      'Kompendium: HWS-Regel beim SHT als „SAA Achsengerechte Immobilisation“ – diese SAA regelt die Reposition von Frakturen; die HWS-Regel ist S3 / Lehrbuch.',
-      'Kompendium: Schockraum bei „Tod eines Insassen“ – BPR Polytrauma nennt Sturz > 3 m, Ejektion, Fraktur langer Röhrenknochen.',
       'In der Vorsichtung SK IV vergeben oder den Tod feststellen – beides ist ärztlich.',
       'Beckenschlinge über die Beckenkämme legen – richtig: Höhe Trochanter major.'
+    ],
+    abw: [
+      { gilt: 'SAA Tourniquet: ca. **5–10 cm proximal**, gelenkfern, nicht über Kleidung.', lb: 'Tourniquet „5–7 cm proximal“' },
+      { gilt: 'Die SAA Achsengerechte Immobilisation regelt die **Reposition von Frakturen**; die HWS-Regel ist S3 / Lehrbuch.', lb: 'HWS-Regel beim SHT als „SAA Achsengerechte Immobilisation“' },
+      { gilt: 'BPR Polytrauma nennt **Sturz > 3 m, Ejektion, Fraktur langer Röhrenknochen**, nicht den Tod eines Insassen.', lb: 'Schockraum bei „Tod eines Insassen“' }
     ],
     links: [['inv', 'tourniquet'], ['inv', 'becken'], ['inv', 'achse'], ['score', 'nexus'], ['algo', 'blutung'], ['algo', 'schock'], ['fall', 'trauma'], ['fall', 'spannungspneu'], ['fall', 'becken'], ['fall', 'wirbelsaeule'], ['fall', 'co'], ['fall', 'strom'], ['fall', 'venacava'], ['fall', 'hypothermie'], ['fall', 'alkylphosphat']],
     quellen: ['Themenfeld-10-Kompendium, PDF-S. 16–21', 'SAA/BPR 2025, PDF-S. 29–31, 73–74, 154']

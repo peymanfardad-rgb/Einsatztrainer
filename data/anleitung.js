@@ -26,14 +26,14 @@ window.ET_ANLEITUNG = {
         { name: 'Training', href: '#/training', icon: '🚑', text: 'Selbst handeln und üben.', items: [
           ['Fälle', 'Mit Live-Monitor – von der Alarmierung bis zur Übergabe, mit Auswertung; dazu der Ordner ⚖️ Recht, Organisation & Kommunikation mit Entscheidungs-Szenarien (Geschichte in Abschnitten, nach jedem eine Frage)'],
           ['Prüfungssimulation', 'Fall, 30 Fragen und Megacode – wie im Examen'],
-          ['Megacode', 'Reanimation nach ALS und PLS'],
+          ['Megacode', 'Reanimation nach ALS und PLS; bei der Rhythmusanalyse liest du den Rhythmus selbst am Monitor ab – das Protokoll nennt ihn erst nach deiner Entscheidung'],
           ['EKG-Trainer', 'Rhythmus erkennen, schockbar oder nicht, STEMI lokalisieren'],
           ['Skill-Trainer', 'Maßnahmen Schritt für Schritt, mit den typischen Fallen'],
           ['Quiz gemischt', '10 Fragen aus allen Themenfeldern'],
           ['Verdachtsdiagnose üben', 'kurze Fallvignette → Verdachtsdiagnose']
         ] },
         { name: 'Wissen', href: '#/wissen', icon: '📖', text: 'Nachlesen und verstehen. Die Suche oben findet Lernseiten, Abschnitte, Krankheitsbilder und deine eigenen Notizen.', items: [
-          ['Themenfelder', 'Lernseiten, Quiz und Karteikarten je Themenfeld der Ausbildung; auf langen Lernseiten bleibt beim Scrollen oben eine Leiste „Inhalt“ – sie zeigt, in welchem Abschnitt du bist, und springt zu jedem anderen'],
+          ['Themenfelder', 'Lernseiten, Quiz und Karteikarten je Themenfeld der Ausbildung; auf langen Lernseiten bleibt beim Scrollen oben eine Leiste „Inhalt“ – sie zeigt, in welchem Abschnitt du bist, und springt zu jedem anderen. Wo das Lehrbuch (Themenfeld-Kompendium) von der SAA/BPR abweicht, steht das am Ende der Lernseite unter „Abweichungen im Lehrbuch“ – oben der SAA/BPR-Wert, darunter die Lehrbuch-Angabe'],
           ['Karteikarten', 'alle Karten der App in einem Plan: fällige zuerst, dann neue; im Themenfeld nur die Karten dieses Themenfelds. Jede Frage gibt es nur einmal – passt sie zu mehreren Themenfeldern, steht sie in jedem davon und zählt überall mit'],
           ['Krankheitsbilder', 'Kompendium mit Prüfungsfragen'],
           ['Herangehensweise', 'von der Einsatzstelle (Sicherheit) bis zur Übergabe; <c>ABCDE mit Normwerten: oben Patient (Erwachsene, Kind, Schwanger, Geriatrisch) und Notfall (z. B. Trauma, Neuro) antippen – die App merkt sich deine Auswahl'],

@@ -93,8 +93,10 @@ window.ET_LERN.themen.push(
       '„Keine ST-Hebung, also kein Infarkt“ – auch OMI-Bilder, neue Schenkelblöcke und ST-Senkungen in V2–V4 (posteriorer Infarkt) zählen.',
       'Hohe, spitze T-Wellen übersehen: Sie sind das früheste Infarktzeichen, aber auch typisch für Hyperkaliämie.',
       'Ein normales EKG schließt ein ACS nicht aus – Verlaufs-EKG alle ca. 15 min bei weiterem Verdacht.',
-      'Kompendium: Sgarbossa „ab 3 Punkten“ – die Punkte gehören zum Original-Score. Bei den modifizierten Zeichen (BPR ACS) reicht ein positives Zeichen.',
       'Neuer überdrehter Rechtstyp beim Erwachsenen als Normvariante abtun – an Lungenembolie und vertauschte Elektroden denken.'
+    ],
+    abw: [
+      { gilt: 'BPR ACS (modifizierte Sgarbossa-Zeichen): **ein positives Zeichen reicht**. Punkte gehören nur zum Original-Score.', lb: 'Sgarbossa „ab 3 Punkten“' }
     ],
     links: [['fall', 'stemi'], ['fall', 'rechtsherz'], ['fall', 'brady'], ['algo', 'brustschmerz'], ['ekg', 'rhythm']],
     quellen: ['Die 50 wichtigsten Fälle EKG, PDF-S. 9, 46, 66, 198', 'SAA/BPR 2025, PDF-S. 35, 116–117, 138']
@@ -176,11 +178,13 @@ window.ET_LERN.themen.push(
       'Atropin weiter geben, obwohl es nicht wirkt – nach Wirkungslosigkeit direkt auf Epinephrin wechseln.',
       'Kardioversion im unsynchronisierten Modus oder beim wachen Patienten – KI laut SAA.',
       'Sinustachykardie kardiovertieren – sie ist Folge (Fieber, Volumenmangel, Schmerz), nicht Ursache.',
-      'Captures am Monitor sehen, aber keinen Puls tasten – nur die tastbare Pulswelle beweist Auswurf.',
-      'Kompendium „Kardioversion 70–120 J (schmal) bzw. 120–150 J (breit), eskalierend“: Die SAA Kardioversion nennt für Erwachsene 150 J, ggf. 2× wiederholen; die BPR sagt nur, dass Breitkomplex eher mehr Energie braucht.',
-      'Kompendium Epinephrin „2–10 µg/min, Perfusor 12–60 ml/h, bis HF > 50/min“: SAA = 0,5 ml (5 µg) jede Minute bis adäquater HF-Anstieg, Perfusor 30 ml/h.',
-      'Kompendium Schrittmacher „Start 25–30 mA, 5–10-mA-Schritte, +10–15 mA, 60–80/min“: SAA = 70/min, 25 mA, +10 mA bis Capture, dann +15 mA.',
-      'Kompendium „SAA Kalziumglukonat 10 %“ und Salbutamol 10–20 mg: gibt es in der SAA/BPR 2025 nicht. SAA Salbutamol hat nur die Indikation Bronchialobstruktion (> 12 J. 2,5 mg).'
+      'Captures am Monitor sehen, aber keinen Puls tasten – nur die tastbare Pulswelle beweist Auswurf.'
+    ],
+    abw: [
+      { gilt: 'SAA Kardioversion: Erwachsene **150 J**, ggf. 2× wiederholen. Der BPR sagt nur, dass Breitkomplex eher mehr Energie braucht.', lb: 'Kardioversion „70–120 J (schmal) bzw. 120–150 J (breit), eskalierend“' },
+      { gilt: 'SAA: Epinephrin **0,5 ml (5 µg) jede Minute** bis adäquater HF-Anstieg, Perfusor **30 ml/h**.', lb: 'Epinephrin „2–10 µg/min, Perfusor 12–60 ml/h, bis HF > 50/min“' },
+      { gilt: 'SAA: Schrittmacher **70/min, 25 mA**, +10 mA bis Capture, dann +15 mA.', lb: 'Schrittmacher „Start 25–30 mA, 5–10-mA-Schritte, +10–15 mA, 60–80/min“' },
+      { gilt: 'Eine SAA Kalziumglukonat und Salbutamol 10–20 mg gibt es in der SAA/BPR 2025 **nicht**. SAA Salbutamol hat nur die Indikation Bronchialobstruktion (> 12 J. 2,5 mg).', lb: '„SAA Kalziumglukonat 10 %“ und Salbutamol 10–20 mg' }
     ],
     links: [['med', 'atropin'], ['med', 'adre'], ['med', 'amiodaron'], ['med', 'metoprolol'], ['algo', 'tloc'], ['algo', 'als'], ['mega', 'vf'], ['ekg', 'lex'], ['fall', 'brady'], ['fall', 'tachy'], ['inv', 'pacer'], ['inv', 'kardioversion']],
     quellen: ['SAA/BPR 2025, PDF-S. 34–35, 44–45, 49, 60, 137–140']
@@ -246,12 +250,14 @@ window.ET_LERN.themen.push(
       'Heparin bei Patienten mit DOAK oder Marcumar weglassen – laut BPR ACS gibt es keinen Unterschied.',
       'Lehrbuch statt SAA: Ältere Bücher nennen 25 % RR-Senkung oder 150–500 mg ASS. Prüfungsverbindlich sind 20 % und 250 mg i.v.',
       'Nitro beim inferioren Infarkt ohne V2R–V4R – bei RV-Beteiligung droht der Blutdruckabsturz.',
-      'Hochlagern der Extremität beim arteriellen Verschluss – richtig ist Tieflagerung.',
-      'Kompendium: O₂-Ziel 94–98 % beim ACS und Aortensyndrom – BPR ACS 94–96 % (nur bei SpO₂ ≤ 90 %, Dyspnoe, Herzinsuffizienz), sonst SAA Sauerstoff 92–96 %.',
-      'Kompendium: ASS oral 150–300 mg – die SAA ASS nennt oral 200 mg (i.v. 250 mg).',
-      'Kompendium Morphin-KI „GCS < 14, RR < 90 mmHg, kardiogener Schock“, „alle 3–5 min“ – SAA Morphin: KI Sopor/Koma und Atemdepression (Somnolenz = Vorsicht), alle 3–4 min.',
-      'Kompendium „max. 20–25 % RR-Senkung“ und „Nitro ab RRsys > 120“: BPR max. 20 %; SAA Glyceroltrinitrat ist erst unter RRsys 100 mmHg kontraindiziert (≤ 120 = Vorsicht).',
-      'Kompendium „Heparin beim arteriellen Verschluss nach Notarzt-Konsultation“: Im BPR Arterieller Verschluss ist Heparin 5.000 I.E. i.v. ein NotSan-Schritt (SAA Heparin) – regionale Vorgaben beachten.'
+      'Hochlagern der Extremität beim arteriellen Verschluss – richtig ist Tieflagerung.'
+    ],
+    abw: [
+      { gilt: 'BPR ACS: O₂-Ziel **94–96 %** (nur bei SpO₂ ≤ 90 %, Dyspnoe, Herzinsuffizienz), sonst SAA Sauerstoff **92–96 %**.', lb: 'O₂-Ziel 94–98 % beim ACS und Aortensyndrom' },
+      { gilt: 'SAA ASS: oral **200 mg** (i.v. 250 mg).', lb: 'ASS oral 150–300 mg' },
+      { gilt: 'SAA Morphin: KI **Sopor / Koma und Atemdepression** (Somnolenz = Vorsicht), Repetition alle **3–4 min**.', lb: 'Morphin-KI „GCS < 14, RR < 90 mmHg, kardiogener Schock“, „alle 3–5 min“' },
+      { gilt: 'BPR: RR-Senkung **max. 20 %**. SAA Glyceroltrinitrat: KI erst unter **RRsys 100 mmHg** (≤ 120 = Vorsicht).', lb: '„max. 20–25 % RR-Senkung“ und „Nitro ab RRsys > 120“' },
+      { gilt: 'BPR Arterieller Verschluss: Heparin **5.000 I.E. i.v.** ist ein NotSan-Schritt (SAA Heparin) – regionale Vorgaben beachten.', lb: '„Heparin beim arteriellen Verschluss nach Notarzt-Konsultation“' }
     ],
     links: [['med', 'ass'], ['med', 'heparin'], ['med', 'morphin'], ['med', 'nitro'], ['med', 'metoprolol'], ['med', 'urapidil'], ['algo', 'brustschmerz'], ['ekg', 'stemi'], ['score', 'wells'], ['score', 'spesi'], ['fall', 'aorta'], ['fall', 'arterie'], ['fall', 'hypertensiv']],
     quellen: ['SAA/BPR 2025, PDF-S. 43, 55–56, 60, 70, 114–117, 120, 131–132', 'Prüfungswissen Kap. 3, PDF-S. 79–80', 'Krankheitsbilder, PDF-S. 3']

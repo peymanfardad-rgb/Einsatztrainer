@@ -95,14 +95,16 @@ window.ET_LERN.themen.push(
       'Jede Kinderdosis über Gewicht + Hilfsmittel + laut wiederholen – 10-fach-Fehler vermeiden.'
     ],
     fallen: [
-      'Kompendium: Prednisolon beim Pseudokrupp „alternativ 2 mg/kgKG i.v.“ – SAA: Pseudokrupp 100 mg rektal; 2 mg/kgKG i.v. ist die Dosis bei Bronchialobstruktion ≤ 12 J.',
-      'Kompendium: Glucose beim Kind „0,5–1,0 g/kgKG“ – SAA Glucose 0,2 g/kgKG.',
-      'Kompendium: O₂-Ziel „≥ 95 %“ beim Pseudokrupp – der BPR nennt nur „Sauerstoff bei Zyanose“, damit gilt die SAA Sauerstoff (92–96 %).',
       'Beim stabilen Pseudokrupp einen Zugang erzwingen – Weinen verstärkt die Obstruktion.',
       'Herzfrequenz 75/min beim Säugling für „normal“ halten – das ist bereits eine Hypoxie-Bradykardie.',
       'Beim 2-jährigen Kind mit 12 kg nach buccalem Midazolam wiederholen, „weil > 10 kg“ – SAA buccal 1–4 J.: keine Repetition; nasal (MAD) wäre sie möglich.',
       'Fieber mit roten Flecken für einen harmlosen Infekt halten – Glastest machen.',
       'Themenabschnitt 3.2: VEL „30 ml/kgKG“ bei Sepsis – SAA VEL: ≤ 12 J. 10 ml/kgKG (Repetition möglich), > 12 J. 500–1.000 ml; der BPR Sepsis sagt nur „angepasste Volumengabe“.'
+    ],
+    abw: [
+      { gilt: 'SAA Pseudokrupp: Prednisolon **100 mg rektal**. 2 mg/kgKG i.v. ist die Dosis bei Bronchialobstruktion ≤ 12 J.', lb: 'Prednisolon beim Pseudokrupp „alternativ 2 mg/kgKG i.v.“' },
+      { gilt: 'SAA Glucose Kind: **0,2 g/kgKG**.', lb: 'Glucose beim Kind „0,5–1,0 g/kgKG“' },
+      { gilt: 'SAA Sauerstoff: **92–96 %**. Der BPR Pseudokrupp nennt nur „Sauerstoff bei Zyanose“.', lb: 'O₂-Ziel „≥ 95 %“ beim Pseudokrupp' }
     ],
     links: [['fall', 'sepsis'], ['med', 'vel'], ['algo', 'pls'], ['mega', 'kind'], ['mega', 'saeugling'], ['fall', 'krupp'], ['fall', 'epiglottitis'], ['fall', 'fieberkrampf'], ['fall', 'fremdkoerper'], ['fall', 'verbrennung_kind'], ['med', 'adre'], ['med', 'predni'], ['med', 'midazolam'], ['med', 'paracetamol'], ['med', 'ibuprofen'], ['med', 'glukose'], ['inv', 'nasal'], ['inv', 'io']],
     quellen: ['Themenfeld-8-Kompendium, PDF-S. 4–9', 'SAA/BPR 2025, PDF-S. 43–71, 147–148, 151–152, 157–158 (Sepsis)', 'Themenabschnitt 3.2, Block 6 (Meningokokkensepsis / Waterhouse-Friderichsen)']
@@ -172,11 +174,13 @@ window.ET_LERN.themen.push(
     ],
     fallen: [
       'Ovarialtorsion als „Blinddarm“ abtun und die Gynäkologie nicht einplanen – der Eierstock ist zeitkritisch.',
-      'Kompendium: „1 g TXA bei PPH“ als Rettungsdienst-Maßnahme – SAA Tranexamsäure: Indikation nur Trauma, KI Schwangerschaft; postpartal entscheidet der Notarzt.',
       'Neugeborenes initial mit 100 % O₂ beatmen – BPR NLS: Raumluft; FiO₂ 1,0 erst bei Thoraxkompressionen.',
       'NLS mit 15 : 2 oder ohne die 5 initialen Beatmungen.',
-      'An der Nabelschnur ziehen, um die Plazenta zu holen – Gefahr der Uterusinversion.',
-      'Kompendium: Abnabelklemmen „3 cm Abstand“ – BPR Erstversorgung: 5 cm Abstand, 15–20 cm vom Nabel.'
+      'An der Nabelschnur ziehen, um die Plazenta zu holen – Gefahr der Uterusinversion.'
+    ],
+    abw: [
+      { gilt: 'SAA Tranexamsäure: **Indikation nur Trauma, KI Schwangerschaft**; postpartal entscheidet der Notarzt.', lb: '„1 g TXA bei PPH“ als Rettungsdienst-Maßnahme' },
+      { gilt: 'BPR Erstversorgung: Klemmen mit **5 cm Abstand**, 15–20 cm vom Nabel.', lb: 'Abnabelklemmen „3 cm Abstand“' }
     ],
     links: [['algo', 'neugeborene'], ['algo', 'nls'], ['score', 'apgar'], ['fall', 'geburt'], ['fall', 'geburt2'], ['fall', 'atonie'], ['fall', 'nabelschnur'], ['fall', 'eklampsie'], ['fall', 'venacava'], ['fall', 'praevia'], ['fall', 'eug'], ['med', 'urapidil'], ['med', 'txa'], ['med', 'midazolam'], ['med', 'vel'], ['med', 'adre']],
     quellen: ['Themenfeld-8-Kompendium, PDF-S. 10–14', 'SAA/BPR 2025, PDF-S. 89–92, 127–128', 'Notfallsanitäter Heute, Kap. 34 (Adnexitis, Stieldrehung, Fehlgeburt)']
@@ -237,8 +241,10 @@ window.ET_LERN.themen.push(
       'Transportverweigerung eines alkoholisierten, desorientierten Patienten (GCS 14) unterschreiben lassen und gehen – nach BPR nicht einwilligungsfähig.',
       'Selbst fixieren oder „einweisen“ – Zwang und Unterbringung sind Sache von Polizei, Arzt und Gericht (Ausnahme: Notwehr / Notstand).',
       'Wahnvorstellungen ausreden wollen – verstärkt Misstrauen und Erregung.',
-      'Midazolam zur Beruhigung eines erregten Patienten durch den NotSan – keine SAA-Indikation.',
-      'Kompendium: Morphin-KI „RRsys < 90 mmHg“ – steht nicht in der SAA-KI-Liste (Blutdruckabfall ist UAW, Vorsicht im Schock).'
+      'Midazolam zur Beruhigung eines erregten Patienten durch den NotSan – keine SAA-Indikation.'
+    ],
+    abw: [
+      { gilt: 'SAA Morphin-KI: **kein RR-Grenzwert** in der KI-Liste. Blutdruckabfall ist UAW, Vorsicht im Schock.', lb: 'Morphin-KI „RRsys < 90 mmHg“' }
     ],
     links: [['sz', 'psych'], ['fall', 'hypo'], ['fall', 'hypervent'], ['fall', 'opioid'], ['fall', 'sepsis'], ['fall', 'co'], ['score', 'gcs'], ['score', 'qsofa'], ['med', 'midazolam'], ['med', 'glukose'], ['med', 'naloxon']],
     quellen: ['Themenfeld-8-Kompendium, PDF-S. 15–20', 'SAA/BPR 2025, PDF-S. 16–17, 61']

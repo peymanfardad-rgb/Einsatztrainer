@@ -111,6 +111,7 @@ window.ET = window.ET || {};
       (t.abschnitte || []).forEach((a, i) => add('Abschnitt', '📄', a.t, `${S.name} · ${pg}`, `#/lernen/thema/${sid}/ls-${i}`, wFlat([a.p, a.tab])));
       if ((t.merke || []).length) add('Merke', '✓', 'Merke: ' + S.name, pg, `#/lernen/thema/${sid}/ls-merke`, wFlat(t.merke));
       if ((t.fallen || []).length) add('Prüfungsfallen', '⚠', 'Prüfungsfallen: ' + S.name, pg, `#/lernen/thema/${sid}/ls-fallen`, wFlat(t.fallen));
+      if ((t.abw || []).length) add('Lehrbuch-Abweichung', '≠', 'Abweichungen im Lehrbuch: ' + S.name, pg, `#/lernen/thema/${sid}/ls-abw`, wFlat(t.abw));
     });
     (ET.KB || []).forEach(k => add('Krankheitsbild', '📚', k.name, k.kurz || '', '#/krankheitsbilder/zeige/' + k.id, wFlat(k)));
     (ET.KV || []).forEach(k => add('Verdachtsdiagnose', '🔎', k.name, 'Leitbefunde, DD, Red Flags', '#/klinische-bilder/zeige/' + k.id, wFlat([k.kurz, k.leit, k.dd, k.red])));   // Kritik 13, F6
@@ -183,6 +184,8 @@ window.ET = window.ET || {};
   P.lernSeen = P.lernSeen || {};
   const seen = (sub) => !!P.lernSeen[sub];
   const rt = ET.rt;   // **fett** im Lerntext
+  // Kritik 14, F12: Lehrbuch-Abweichungen (abw: [{ gilt, lb }]) als eigener Block nach den Prüfungsfallen, SAA/BPR-Wert zuerst
+  const abwHTML = (abw) => `<section class="panel labw" id="ls-abw"><h2 class="sh">Abweichungen im Lehrbuch</h2><p class="abwi">Hier sagt das Lehrbuch (Themenfeld-Kompendium) etwas anderes. Es gilt jeweils die obere Zeile: SAA/BPR 2025 bzw. geltendes Recht.</p><ul class="abwl">${abw.map(x => `<li><p class="abwg">${rt(x.gilt)}</p><p class="abwlb"><span class="abwk">Lehrbuch:</span> ${rt(x.lb)}</p></li>`).join('')}</ul></section>`;
   const algoHref = (a) => '#/' + (a.gruppe === 'Reanimation' ? 'reanimation' : 'leitsymptome') + '/zeige/' + a.id;
   const EKG_LINKS = { lex: ['EKG-Lexikon', '#/ekg/lex'], rhythm: ['EKG-Trainer: Rhythmus erkennen', '#/ekg/rhythm'], shock: ['EKG-Trainer: Schockbar oder nicht?', '#/ekg/shock'], stemi: ['EKG-Trainer: STEMI lokalisieren', '#/ekg/stemi'] };
   // Link-Arten in data/themen: ['med', id] ['score', id] ['algo', id] ['fall', id] ['mega', id] ['ekg', lex|rhythm|shock|stemi] ['sz', Szenario-id]
@@ -255,11 +258,12 @@ window.ET = window.ET || {};
     const t = THEMEN[sub], m = mastery(sub), links = subLinks(sub);
     const i = S.tf.subs.findIndex(([id]) => id === sub), prev = S.tf.subs[i - 1], next = S.tf.subs[i + 1];
     app().innerHTML = `<div class="pagehead"><a class="btn ghost sm" href="#/themenfelder">← Themenfelder</a><h1>${esc(S.name)}</h1><p>Themenfeld ${S.tf.n}: ${esc(S.tf.name)}${t && t.stand ? ` · Stand ${esc(t.stand)}` : ''}</p></div>
-      ${t && (t.abschnitte || []).length >= 3 ? `<nav class="ljump" aria-label="Auf dieser Seite"><details class="ljtoc"><summary>Inhalt · ${(t.abschnitte || []).length} Abschnitte</summary><div class="ljchips">${(t.abschnitte || []).map((a, i) => `<button type="button" class="chip" data-jump="ls-${i}">${esc(a.t.replace(/\*\*/g, '').replace(/\s*\(.*\)\s*$/, ''))}</button>`).join('')}${t.merke && t.merke.length ? '<button type="button" class="chip" data-jump="ls-merke">Merke</button>' : ''}${t.fallen && t.fallen.length ? '<button type="button" class="chip" data-jump="ls-fallen">Prüfungsfallen</button>' : ''}</div></details><button type="button" class="btn primary sm" data-jump="ls-ueben">Üben ↓</button></nav>` : ''}
+      ${t && (t.abschnitte || []).length >= 3 ? `<nav class="ljump" aria-label="Auf dieser Seite"><details class="ljtoc"><summary>Inhalt · ${(t.abschnitte || []).length} Abschnitte</summary><div class="ljchips">${(t.abschnitte || []).map((a, i) => `<button type="button" class="chip" data-jump="ls-${i}">${esc(a.t.replace(/\*\*/g, '').replace(/\s*\(.*\)\s*$/, ''))}</button>`).join('')}${t.merke && t.merke.length ? '<button type="button" class="chip" data-jump="ls-merke">Merke</button>' : ''}${t.fallen && t.fallen.length ? '<button type="button" class="chip" data-jump="ls-fallen">Prüfungsfallen</button>' : ''}${t.abw && t.abw.length ? '<button type="button" class="chip" data-jump="ls-abw">Abweichungen im Lehrbuch</button>' : ''}</div></details><button type="button" class="btn primary sm" data-jump="ls-ueben">Üben ↓</button></nav>` : ''}
       ${t ? `${t.kurz ? `<section class="panel lkurz"><p>${rt(t.kurz)}</p></section>` : ''}
         ${(t.abschnitte || []).map((a, i) => `<section class="panel lab" id="ls-${i}"><h2 class="sh">${rt(a.t)}</h2>${a.p && a.p.length ? `<ul class="teach">${a.p.map(x => `<li>${rt(x)}</li>`).join('')}</ul>` : ''}${a.tab ? tblHTML(a.tab) : ''}${a.q ? `<p class="note">Quelle: ${esc(srcShow(a.q))}</p>` : ''}</section>`).join('')}
         ${t.merke && t.merke.length ? `<section class="panel lmerke" id="ls-merke"><h2 class="sh">Merke</h2><ul class="teach">${t.merke.map(x => `<li>${rt(x)}</li>`).join('')}</ul></section>` : ''}
         ${t.fallen && t.fallen.length ? `<section class="panel lfallen" id="ls-fallen"><h2 class="sh">Prüfungsfallen</h2><ul class="teach">${t.fallen.map(x => `<li>${rt(x)}</li>`).join('')}</ul></section>` : ''}
+        ${t.abw && t.abw.length ? abwHTML(t.abw) : ''}
         ${t.quellen && t.quellen.length ? `<p class="note">Quellen: ${t.quellen.map(q => esc(srcShow(q))).join(' · ')}. Bei Abweichungen gilt die SAA/BPR 2025.</p>` : ''}`
       : `<section class="panel"><p><b>Zu diesem Unterthema gibt es noch keine Lernseite.</b> Unten findest du alles, was die App zum Thema schon hat: Quiz, Karteikarten und passende Inhalte.</p></section>`}
       <section class="panel" id="ls-ueben"><h2 class="sh">Üben</h2><div class="row">${m.q ? `<a class="btn primary" href="#/lernen/quiz/${sub}/10">Quiz · ${Math.min(10, m.q)} von ${m.q} Fragen</a>` : ''}${m.c ? `<a class="btn" href="#/lernen/karten/${sub}">Karteikarten zum Thema (${m.c})</a>` : ''}${!m.q && !m.c ? '<span class="note">Noch keine Fragen oder Karten.</span>' : ''}</div>${m.a ? meter(m) : ''}</section>
@@ -286,7 +290,7 @@ window.ET = window.ET || {};
   // eine schmale Leiste „Inhalt ▾ · Abschnitt n/N · Titel“; „Inhalt“ öffnet dieselben Sprung-Chips plus „Seitenanfang“ und „Üben“.
   function lsBar(cl) {
     const lj = $('.ljump'), chips = $('.ljump .ljchips'); if (!lj || !chips) return;
-    const secs = $$('#app .panel.lab, #app .panel.lmerke, #app .panel.lfallen, #ls-ueben'), nAb = $$('#app .panel.lab').length;
+    const secs = $$('#app .panel.lab, #app .panel.lmerke, #app .panel.lfallen, #app .panel.labw, #ls-ueben'), nAb = $$('#app .panel.lab').length;
     lj.insertAdjacentHTML('afterend', `<nav class="lsbar" id="lsbar" aria-label="Abschnitte dieser Seite" hidden><div class="lsbarin"><button type="button" class="lsbtn" aria-expanded="false" aria-controls="lsdrop">Inhalt</button><span class="lspos"></span></div><div class="lsdrop" id="lsdrop" hidden><div class="ljchips"><button type="button" class="chip" data-jump="top">↑ Seitenanfang</button>${chips.innerHTML}${$('#ls-ueben') ? '<button type="button" class="chip" data-jump="ls-ueben">Üben</button>' : ''}</div></div></nav>`);
     const bar = $('#lsbar'), pos = bar.querySelector('.lspos'), btn = bar.querySelector('.lsbtn'), drop = $('#lsdrop'), main = $('main') || $('#app');
     const motion = () => matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';

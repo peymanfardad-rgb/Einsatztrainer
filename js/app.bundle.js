@@ -9087,8 +9087,10 @@ window.ET_LERN.themen.push(
       '„Keine ST-Hebung, also kein Infarkt“ – auch OMI-Bilder, neue Schenkelblöcke und ST-Senkungen in V2–V4 (posteriorer Infarkt) zählen.',
       'Hohe, spitze T-Wellen übersehen: Sie sind das früheste Infarktzeichen, aber auch typisch für Hyperkaliämie.',
       'Ein normales EKG schließt ein ACS nicht aus – Verlaufs-EKG alle ca. 15 min bei weiterem Verdacht.',
-      'Kompendium: Sgarbossa „ab 3 Punkten“ – die Punkte gehören zum Original-Score. Bei den modifizierten Zeichen (BPR ACS) reicht ein positives Zeichen.',
       'Neuer überdrehter Rechtstyp beim Erwachsenen als Normvariante abtun – an Lungenembolie und vertauschte Elektroden denken.'
+    ],
+    abw: [
+      { gilt: 'BPR ACS (modifizierte Sgarbossa-Zeichen): **ein positives Zeichen reicht**. Punkte gehören nur zum Original-Score.', lb: 'Sgarbossa „ab 3 Punkten“' }
     ],
     links: [['fall', 'stemi'], ['fall', 'rechtsherz'], ['fall', 'brady'], ['algo', 'brustschmerz'], ['ekg', 'rhythm']],
     quellen: ['Die 50 wichtigsten Fälle EKG, PDF-S. 9, 46, 66, 198', 'SAA/BPR 2025, PDF-S. 35, 116–117, 138']
@@ -9170,11 +9172,13 @@ window.ET_LERN.themen.push(
       'Atropin weiter geben, obwohl es nicht wirkt – nach Wirkungslosigkeit direkt auf Epinephrin wechseln.',
       'Kardioversion im unsynchronisierten Modus oder beim wachen Patienten – KI laut SAA.',
       'Sinustachykardie kardiovertieren – sie ist Folge (Fieber, Volumenmangel, Schmerz), nicht Ursache.',
-      'Captures am Monitor sehen, aber keinen Puls tasten – nur die tastbare Pulswelle beweist Auswurf.',
-      'Kompendium „Kardioversion 70–120 J (schmal) bzw. 120–150 J (breit), eskalierend“: Die SAA Kardioversion nennt für Erwachsene 150 J, ggf. 2× wiederholen; die BPR sagt nur, dass Breitkomplex eher mehr Energie braucht.',
-      'Kompendium Epinephrin „2–10 µg/min, Perfusor 12–60 ml/h, bis HF > 50/min“: SAA = 0,5 ml (5 µg) jede Minute bis adäquater HF-Anstieg, Perfusor 30 ml/h.',
-      'Kompendium Schrittmacher „Start 25–30 mA, 5–10-mA-Schritte, +10–15 mA, 60–80/min“: SAA = 70/min, 25 mA, +10 mA bis Capture, dann +15 mA.',
-      'Kompendium „SAA Kalziumglukonat 10 %“ und Salbutamol 10–20 mg: gibt es in der SAA/BPR 2025 nicht. SAA Salbutamol hat nur die Indikation Bronchialobstruktion (> 12 J. 2,5 mg).'
+      'Captures am Monitor sehen, aber keinen Puls tasten – nur die tastbare Pulswelle beweist Auswurf.'
+    ],
+    abw: [
+      { gilt: 'SAA Kardioversion: Erwachsene **150 J**, ggf. 2× wiederholen. Der BPR sagt nur, dass Breitkomplex eher mehr Energie braucht.', lb: 'Kardioversion „70–120 J (schmal) bzw. 120–150 J (breit), eskalierend“' },
+      { gilt: 'SAA: Epinephrin **0,5 ml (5 µg) jede Minute** bis adäquater HF-Anstieg, Perfusor **30 ml/h**.', lb: 'Epinephrin „2–10 µg/min, Perfusor 12–60 ml/h, bis HF > 50/min“' },
+      { gilt: 'SAA: Schrittmacher **70/min, 25 mA**, +10 mA bis Capture, dann +15 mA.', lb: 'Schrittmacher „Start 25–30 mA, 5–10-mA-Schritte, +10–15 mA, 60–80/min“' },
+      { gilt: 'Eine SAA Kalziumglukonat und Salbutamol 10–20 mg gibt es in der SAA/BPR 2025 **nicht**. SAA Salbutamol hat nur die Indikation Bronchialobstruktion (> 12 J. 2,5 mg).', lb: '„SAA Kalziumglukonat 10 %“ und Salbutamol 10–20 mg' }
     ],
     links: [['med', 'atropin'], ['med', 'adre'], ['med', 'amiodaron'], ['med', 'metoprolol'], ['algo', 'tloc'], ['algo', 'als'], ['mega', 'vf'], ['ekg', 'lex'], ['fall', 'brady'], ['fall', 'tachy'], ['inv', 'pacer'], ['inv', 'kardioversion']],
     quellen: ['SAA/BPR 2025, PDF-S. 34–35, 44–45, 49, 60, 137–140']
@@ -9240,12 +9244,14 @@ window.ET_LERN.themen.push(
       'Heparin bei Patienten mit DOAK oder Marcumar weglassen – laut BPR ACS gibt es keinen Unterschied.',
       'Lehrbuch statt SAA: Ältere Bücher nennen 25 % RR-Senkung oder 150–500 mg ASS. Prüfungsverbindlich sind 20 % und 250 mg i.v.',
       'Nitro beim inferioren Infarkt ohne V2R–V4R – bei RV-Beteiligung droht der Blutdruckabsturz.',
-      'Hochlagern der Extremität beim arteriellen Verschluss – richtig ist Tieflagerung.',
-      'Kompendium: O₂-Ziel 94–98 % beim ACS und Aortensyndrom – BPR ACS 94–96 % (nur bei SpO₂ ≤ 90 %, Dyspnoe, Herzinsuffizienz), sonst SAA Sauerstoff 92–96 %.',
-      'Kompendium: ASS oral 150–300 mg – die SAA ASS nennt oral 200 mg (i.v. 250 mg).',
-      'Kompendium Morphin-KI „GCS < 14, RR < 90 mmHg, kardiogener Schock“, „alle 3–5 min“ – SAA Morphin: KI Sopor/Koma und Atemdepression (Somnolenz = Vorsicht), alle 3–4 min.',
-      'Kompendium „max. 20–25 % RR-Senkung“ und „Nitro ab RRsys > 120“: BPR max. 20 %; SAA Glyceroltrinitrat ist erst unter RRsys 100 mmHg kontraindiziert (≤ 120 = Vorsicht).',
-      'Kompendium „Heparin beim arteriellen Verschluss nach Notarzt-Konsultation“: Im BPR Arterieller Verschluss ist Heparin 5.000 I.E. i.v. ein NotSan-Schritt (SAA Heparin) – regionale Vorgaben beachten.'
+      'Hochlagern der Extremität beim arteriellen Verschluss – richtig ist Tieflagerung.'
+    ],
+    abw: [
+      { gilt: 'BPR ACS: O₂-Ziel **94–96 %** (nur bei SpO₂ ≤ 90 %, Dyspnoe, Herzinsuffizienz), sonst SAA Sauerstoff **92–96 %**.', lb: 'O₂-Ziel 94–98 % beim ACS und Aortensyndrom' },
+      { gilt: 'SAA ASS: oral **200 mg** (i.v. 250 mg).', lb: 'ASS oral 150–300 mg' },
+      { gilt: 'SAA Morphin: KI **Sopor / Koma und Atemdepression** (Somnolenz = Vorsicht), Repetition alle **3–4 min**.', lb: 'Morphin-KI „GCS < 14, RR < 90 mmHg, kardiogener Schock“, „alle 3–5 min“' },
+      { gilt: 'BPR: RR-Senkung **max. 20 %**. SAA Glyceroltrinitrat: KI erst unter **RRsys 100 mmHg** (≤ 120 = Vorsicht).', lb: '„max. 20–25 % RR-Senkung“ und „Nitro ab RRsys > 120“' },
+      { gilt: 'BPR Arterieller Verschluss: Heparin **5.000 I.E. i.v.** ist ein NotSan-Schritt (SAA Heparin) – regionale Vorgaben beachten.', lb: '„Heparin beim arteriellen Verschluss nach Notarzt-Konsultation“' }
     ],
     links: [['med', 'ass'], ['med', 'heparin'], ['med', 'morphin'], ['med', 'nitro'], ['med', 'metoprolol'], ['med', 'urapidil'], ['algo', 'brustschmerz'], ['ekg', 'stemi'], ['score', 'wells'], ['score', 'spesi'], ['fall', 'aorta'], ['fall', 'arterie'], ['fall', 'hypertensiv']],
     quellen: ['SAA/BPR 2025, PDF-S. 43, 55–56, 60, 70, 114–117, 120, 131–132', 'Prüfungswissen Kap. 3, PDF-S. 79–80', 'Krankheitsbilder, PDF-S. 3']
@@ -9646,9 +9652,11 @@ window.ET_LERN.themen.push(
       'VT mit Puls asynchron defibrillieren – falsch: R-auf-T-Gefahr, synchronisierte Kardioversion nach BPR instabile Tachykardie.',
       'Amiodaron trotz Jod-Allergie – falsch: SAA-Kontraindikation, stattdessen Lidocain 100 mg.',
       'Unter CPR schnell beatmen – falsch: Hyperventilation senkt Rückstrom und CPP; mit EGA genau 10/min.',
-      'Kompendium Themenfeld 5: Defibrillation „150–200 J, Steigerung bis 360 J“ – die SAA Manuelle Defibrillation verlangt die gerätespezifische Energie laut Herstellerangabe.',
-      'Kompendium: bei Hyperkaliämie unter CPR „Calcium und Natriumbicarbonat 8,4 % bereithalten“ – dafür gibt es keine SAA; das ist Notarzt-Therapie.',
       'Eine Nulllinie „sicherheitshalber“ defibrillieren – erst Gain, Elektroden und zweite Ableitung prüfen; Asystolie wird nicht geschockt.'
+    ],
+    abw: [
+      { gilt: 'SAA Manuelle Defibrillation: **gerätespezifische Energie laut Herstellerangabe**.', lb: 'Defibrillation „150–200 J, Steigerung bis 360 J“' },
+      { gilt: 'Für Calcium und Natriumbicarbonat gibt es **keine SAA**: Das ist Notarzt-Therapie.', lb: 'Bei Hyperkaliämie unter CPR „Calcium und Natriumbicarbonat 8,4 % bereithalten“' }
     ],
     links: [['algo', 'als'], ['mega', 'vf'], ['mega', 'asys'], ['mega', 'pea'], ['med', 'adre'], ['med', 'amiodaron'], ['med', 'lidocain'], ['ekg', 'shock'], ['fall', 'hypothermie'], ['fall', 'spannungspneu'], ['fall', 'lae']],
     quellen: ['SAA/BPR 2025, PDF-S. 33, 44, 49, 59, 85–86', 'Prüfungswissen Kap. 9, PDF-S. 272–279', 'Kompendium Themenbloecke A3 Reanimation 01 + 02']
@@ -9739,11 +9747,13 @@ window.ET_LERN.themen.push(
       'Kleinkind mit VF: Amiodaron 5 mg/kg – falsch unter 3 Jahren: Lidocain 1 mg/kg.',
       'Frühgeborenes erst gründlich abtrocknen – falsch: nass in Wärmefolie, Kopf bedecken.',
       'Nach 2 Fehlpunktionen weiter i.v. versuchen – falsch: i.o.-Zugang (proximale Tibia).',
-      'AHA-Werte (2 J/kg, erst Kompressionen) – falsch: SAA 4 J/kg und 5 Initialbeatmungen.',
-      'Kompendium Themenfeld 5 „i.o., wenn i.v. nicht binnen 60 s“ – BPR PLS: i.o., wenn i.v. nach zwei Versuchen in höchstens 5 min nicht möglich oder ohne Erfolgsaussicht.',
-      'Kompendium NLS „bevorzugt Nabelvenenkatheter“ – BPR NLS: i.o. ist der primäre rettungsdienstliche Zugang, Nabelvenenkatheter nur durch ausgebildetes Personal.',
-      'Kompendium „Frühgeborene < 32 SSW nicht abtrocknen“ – BPR Erstversorgung: jedes Frühgeborene (< 37 + 0) ohne Abtrocknen in Wärmefolie, Kopf bedecken, Raum > 25 °C.',
-      'Kompendium Abnabeln „ca. 4–5 cm“ – BPR: 2 sterile Klemmen mit 5 cm Abstand, 15–20 cm vom Nabel.'
+      'AHA-Werte (2 J/kg, erst Kompressionen) – falsch: SAA 4 J/kg und 5 Initialbeatmungen.'
+    ],
+    abw: [
+      { gilt: 'BPR PLS: i.o., wenn i.v. nach **zwei Versuchen in höchstens 5 min** nicht möglich oder ohne Erfolgsaussicht.', lb: '„i.o., wenn i.v. nicht binnen 60 s“' },
+      { gilt: 'BPR NLS: **i.o. ist der primäre** rettungsdienstliche Zugang; Nabelvenenkatheter nur durch ausgebildetes Personal.', lb: 'NLS „bevorzugt Nabelvenenkatheter“' },
+      { gilt: 'BPR Erstversorgung: **jedes Frühgeborene (< 37 + 0)** ohne Abtrocknen in Wärmefolie, Kopf bedecken, Raum > 25 °C.', lb: '„Frühgeborene < 32 SSW nicht abtrocknen“' },
+      { gilt: 'BPR: 2 sterile Klemmen mit **5 cm Abstand**, 15–20 cm vom Nabel.', lb: 'Abnabeln „ca. 4–5 cm“' }
     ],
     links: [['algo', 'pls'], ['algo', 'neugeborene'], ['algo', 'nls'], ['mega', 'kind'], ['mega', 'saeugling'], ['med', 'adre'], ['med', 'amiodaron'], ['score', 'apgar'], ['fall', 'geburt'], ['fall', 'geburt2'], ['fall', 'fieberkrampf'], ['med', 'lidocain']],
     quellen: ['SAA/BPR 2025, PDF-S. 87–92', 'Prüfungswissen Kap. 9, PDF-S. 275–277', 'Kompendium Themenbloecke A3 Reanimation Pädiatrie (NLS / PLS)']
@@ -9811,8 +9821,10 @@ window.ET_LERN.themen.push(
       'Den nächstgelegenen Grundversorger anfahren, weil er näher ist – oft falsch: geeignete Klinik / Cardiac Arrest Center nach Zuweisungskonzept.',
       'RR nur einmal messen – falsch: alle 1–3 Minuten, Ziel RRsys > 100 mmHg.',
       'Eisgekühlte Infusionen zur präklinischen Kühlung – falsch: Lungenödem, Re-Arrest, kein neurologischer Nutzen.',
-      'Mit pressendem, hypotonem Patienten sofort losfahren – falsch: erst Sedierung / Intubation durch NA und Kreislauf stabilisieren.',
-      'Kompendium Themenfeld 5: nach ROSC „Midazolam 0,1 mg/kgKG bis max. 10 mg“ – laut BPR optimiert der Notarzt (Analgo-)Sedierung und Relaxierung; die SAA Midazolam sieht Midazolam für den NotSan nur beim Krampfanfall und zur Analgosedierung mit Esketamin vor.'
+      'Mit pressendem, hypotonem Patienten sofort losfahren – falsch: erst Sedierung / Intubation durch NA und Kreislauf stabilisieren.'
+    ],
+    abw: [
+      { gilt: 'BPR: Nach ROSC optimiert der **Notarzt** (Analgo-)Sedierung und Relaxierung. Die SAA Midazolam sieht Midazolam für den NotSan nur beim Krampfanfall und zur Analgosedierung mit Esketamin vor.', lb: 'Nach ROSC „Midazolam 0,1 mg/kgKG bis max. 10 mg“' }
     ],
     links: [['algo', 'postrosc'], ['algo', 'als'], ['mega', 'vf'], ['med', 'sauerstoff'], ['med', 'vel'], ['med', 'glukose'], ['score', 'gcs'], ['fall', 'stemi'], ['ekg', 'stemi']],
     quellen: ['SAA/BPR 2025, PDF-S. 93–94', 'Prüfungswissen Kap. 9, PDF-S. 273–274', 'Kompendium Themenbloecke A3 Reanimation 02']
@@ -10185,9 +10197,11 @@ window.ET_LERN.themen.push(
     fallen: [
       'Urapidil beim Schlaganfall schon bei 190/100 mmHg – falsch: erst ab > 220 systolisch oder > 120 diastolisch (Penumbra lebt vom Druck).',
       'Zugang oder RR-Manschette am gelähmten Arm, i.m.-Spritzen – falsch (Lyse-Blutung, falsche Messwerte).',
-      'Kompendium: Ziel-SpO₂ 94–98 % auch beim Krampfanfall – die SAA Sauerstoff nennt 92–96 %; 94–98 % nur beim Schlaganfall / neurologischen Defizit.',
-      'Kompendium: Urapidil „keine Gabe < 6 J.“ – die SAA sagt: keine Anwendung bei Kindern < 12 Jahren.',
       'Midazolam bei einem Krampfanfall durch Ersticken (Bolus) – Kontraindikation „primär hypoxisch“: erst Atemweg und Sauerstoff.'
+    ],
+    abw: [
+      { gilt: 'SAA Sauerstoff: **92–96 %**, auch beim Krampfanfall; 94–98 % nur beim Schlaganfall / neurologischen Defizit.', lb: 'Ziel-SpO₂ 94–98 % auch beim Krampfanfall' },
+      { gilt: 'SAA Urapidil: **keine Anwendung bei Kindern < 12 Jahren**.', lb: 'Urapidil „keine Gabe < 6 J.“' }
     ],
     links: [['fall', 'stroke'], ['fall', 'stroke2'], ['fall', 'sab'], ['fall', 'krampf'], ['fall', 'fieberkrampf'], ['algo', 'neuro'], ['score', 'befast'], ['score', 'gcs'], ['med', 'urapidil'], ['med', 'glukose'], ['med', 'vel'], ['med', 'midazolam'], ['med', 'sauerstoff']],
     quellen: ['Themenfeld-6-Kompendium, PDF-S. 4–9', 'SAA/BPR 2025, PDF-S. 145–147 (Krampfanfall), 155–156 (Schlaganfall), 61 (Midazolam), 70 (Urapidil)']
@@ -10235,8 +10249,10 @@ window.ET_LERN.themen.push(
       'Glucose 5 % bei Hypoglykämie – zu wenig Zucker, viel freies Wasser (Hirnödem).',
       'Orale Glucose beim eingetrübten Patienten – Aspiration.',
       'Kussmaul-Atmung als „Hyperventilation“ abtun – bei Azetongeruch an die DKA denken.',
-      'DKA mit Bauchschmerz als akutes Abdomen fehldeuten – beim Bauchschmerz immer BZ messen.',
-      'Kompendium: Kinder-VEL „10 ml/kgKG/h“ – die SAA nennt 10 ml/kgKG je Gabe (Repetition möglich).'
+      'DKA mit Bauchschmerz als akutes Abdomen fehldeuten – beim Bauchschmerz immer BZ messen.'
+    ],
+    abw: [
+      { gilt: 'SAA VEL Kind: **10 ml/kgKG je Gabe** (Repetition möglich).', lb: 'Kinder-VEL „10 ml/kgKG/h“' }
     ],
     links: [['fall', 'hypo'], ['fall', 'hyperglyk'], ['fall', 'dka2'], ['fall', 'dehydratation'], ['med', 'glukose'], ['med', 'glucagon'], ['med', 'vel'], ['score', 'gcs'], ['algo', 'neuro']],
     quellen: ['Themenfeld-6-Kompendium, PDF-S. 10–12', 'SAA/BPR 2025, PDF-S. 129–130 (Hyperglykämie), 133 (Hypoglykämie), 53–54, 71']
@@ -10299,8 +10315,10 @@ window.ET_LERN.themen.push(
     fallen: [
       'Analgesie „erst nach dem Chirurgen“ – veraltet; die BPR Schmerzen gilt auch beim Bauchschmerz.',
       'Viel Volumen bei Aortenruptur oder GI-Blutung – erhöht den Druck und spült Gerinnsel weg.',
-      'ASS, Heparin oder Ibuprofen bei Aortensyndrom oder GI-Blutung.',
-      'Kompendium: Butylscopolamin-KI „Prostatahyperplasie“ – laut SAA ist ein Harnverhalt nur Vorsicht; KI sind u.a. Tachyarrhythmie, Glaukom, Ileus, Schwangerschaft.'
+      'ASS, Heparin oder Ibuprofen bei Aortensyndrom oder GI-Blutung.'
+    ],
+    abw: [
+      { gilt: 'SAA Butylscopolamin: Harnverhalt ist **nur Vorsicht**; KI sind u.a. Tachyarrhythmie, Glaukom, Ileus, Schwangerschaft.', lb: 'Butylscopolamin-KI „Prostatahyperplasie“' }
     ],
     links: [['fall', 'kolik'], ['fall', 'aorta'], ['fall', 'eug'], ['fall', 'dka2'], ['fall', 'stemi'], ['algo', 'schmerzen'], ['algo', 'schock'], ['med', 'butylscopolamin'], ['med', 'paracetamol'], ['med', 'ibuprofen'], ['med', 'morphin'], ['med', 'nalbuphin'], ['med', 'fentanyl'], ['med', 'dimenhydrinat'], ['med', 'urapidil'], ['med', 'vel']],
     quellen: ['Themenfeld-6-Kompendium, PDF-S. 13–15', 'SAA/BPR 2025, PDF-S. 104 (Schmerzen), 114 (Aortensyndrom), 46–47']
@@ -10384,10 +10402,12 @@ window.ET_LERN.themen.push(
       'Beim komatösen GHB-Patienten auf Naloxon hoffen – GHB ist kein Opioid; Atemweg und Beatmung entscheiden.',
       'Naloxon 0,4 mg unverdünnt als Bolus – Entzug, Erbrechen, Aspiration, Lungenödem.',
       'Bei CO „SpO₂ 99 %, alles gut“ – das Pulsoxymeter misst CO-Hb mit.',
-      'Kortison oder Dimetinden vor Epinephrin – tödliche Verzögerung.',
-      'Kompendium: Prednisolon bei Anaphylaxie Kind „2 mg/kg, max. 80 mg“ – das ist die Dosis bei Bronchialobstruktion; SAA Anaphylaxie: 50 mg (15–30 kg), 100 mg (30–60 kg) oder 100 mg rektal.',
-      'Kompendium: VEL Kind 20 ml/kgKG – die SAA VEL nennt 10 ml/kgKG (Repetition möglich).',
-      'Kompendium: „Transportverweigerung nach Naloxon unzulässig“ – ein einwilligungsfähiger Patient darf ablehnen; dann aufklären, Notarzt, dokumentieren.'
+      'Kortison oder Dimetinden vor Epinephrin – tödliche Verzögerung.'
+    ],
+    abw: [
+      { gilt: 'SAA Anaphylaxie, Prednisolon Kind: **50 mg (15–30 kg), 100 mg (30–60 kg)** oder 100 mg rektal. 2 mg/kg ist die Dosis bei Bronchialobstruktion.', lb: 'Prednisolon bei Anaphylaxie Kind „2 mg/kg, max. 80 mg“' },
+      { gilt: 'SAA VEL Kind: **10 ml/kgKG** (Repetition möglich).', lb: 'VEL Kind 20 ml/kgKG' },
+      { gilt: 'Ein **einwilligungsfähiger Patient darf ablehnen**, auch nach Naloxon: aufklären, Notarzt, dokumentieren.', lb: '„Transportverweigerung nach Naloxon unzulässig“' }
     ],
     links: [['fall', 'opioid'], ['fall', 'co'], ['fall', 'alkylphosphat'], ['fall', 'anaphylaxie'], ['fall', 'aproblem'], ['med', 'naloxon'], ['med', 'sauerstoff'], ['med', 'adre'], ['med', 'salbu'], ['med', 'dimetinden'], ['med', 'predni'], ['med', 'vel'], ['med', 'paracetamol'], ['med', 'midazolam'], ['med', 'fentanyl'], ['inv', 'cpap'], ['inv', 'im']],
     quellen: ['Themenfeld-6-Kompendium, PDF-S. 16–21', 'SAA/BPR 2025, PDF-S. 118 (Anaphylaxie), 141 (Intoxikation), 48–49, 64, 66, 68, 71', 'Notfallsanitäter Heute, Kap. 40 (Paracetamol, GHB, Cannabinoide)', 'Themenabschnitt 3.4, Block 6 (Serotonin-Syndrom)']
@@ -10703,11 +10723,13 @@ window.ET_LERN.themen.push(
       'TXA: **15 mg/kgKG, max. 1 g, über 15 min, ≤ 3 h nach Trauma**.'
     ],
     fallen: [
-      'Kompendium: Ziel-SpO₂ „94–98 %“ für jeden Traumapatienten – die **SAA Sauerstoff** nennt 92–96 % (94–98 % nur bei Schlaganfall / neurologischem Defizit und Post-ROSC). Entscheidend beim Trauma: **Hypoxie < 90 % vermeiden**.',
-      'Kompendium: Esketamin nasal „0,4 mg/kgKG“ und Midazolam pauschal „1 mg“ – **SAA: nasal / i.m. 1 mg/kgKG**; Midazolam bei Erwachsenen > 50 kgKG **2 mg**, 1 mg nur bei > 60 J., < 50 kgKG oder Kindern.',
-      'Kompendium: Morphin-KI „Schock / RRsys < 90“ – steht **nicht** in der SAA-KI-Liste (Überempfindlichkeit, Sopor / Koma, Atemdepression). Blutdruckabfall ist eine UAW → im Schock besser Esketamin.',
-      'Kompendium: VEL Kind „10–20 ml/kgKG“ – **SAA VEL: 10 ml/kgKG**, Repetition möglich.',
       'TXA beim **isolierten SHT** oder bei **Schwangeren** – SAA: nicht empfohlen bzw. Kontraindikation.'
+    ],
+    abw: [
+      { gilt: 'SAA Sauerstoff: **92–96 %** (94–98 % nur bei Schlaganfall / neurologischem Defizit und Post-ROSC). Entscheidend beim Trauma: **Hypoxie < 90 % vermeiden**.', lb: 'Ziel-SpO₂ „94–98 %“ für jeden Traumapatienten' },
+      { gilt: 'SAA Esketamin nasal / i.m.: **1 mg/kgKG**. Midazolam bei Erwachsenen > 50 kgKG **2 mg**, 1 mg nur bei > 60 J., < 50 kgKG oder Kindern.', lb: 'Esketamin nasal „0,4 mg/kgKG“ und Midazolam pauschal „1 mg“' },
+      { gilt: 'SAA Morphin-KI: Überempfindlichkeit, **Sopor / Koma, Atemdepression**; kein RR-Grenzwert. Blutdruckabfall ist eine UAW → im Schock besser Esketamin.', lb: 'Morphin-KI „Schock / RRsys < 90“' },
+      { gilt: 'SAA VEL Kind: **10 ml/kgKG**, Repetition möglich.', lb: 'VEL Kind „10–20 ml/kgKG“' }
     ],
     links: [['fall', 'trauma'], ['fall', 'becken'], ['fall', 'spannungspneu'], ['fall', 'arterie'], ['algo', 'blutung'], ['algo', 'schock'], ['algo', 'schmerzen'], ['mega', 'pea'],
       ['inv', 'tourniquet'], ['inv', 'becken'], ['inv', 'entlastung'], ['inv', 'io'], ['med', 'txa'], ['med', 'vel'], ['med', 'esketamin'], ['med', 'midazolam'], ['med', 'sauerstoff'], ['score', 'gcs']],
@@ -10785,11 +10807,13 @@ window.ET_LERN.themen.push(
       'Tastbarer Puls schließt ein **Kompartmentsyndrom** nicht aus.'
     ],
     fallen: [
-      'Kompendium: SpO₂-Ziel „94–98 %“ beim SHT – SAA Sauerstoff 92–96 %; entscheidend ist **nie unter 90 %**.',
-      'Kompendium: VEL Kind „10–20 ml/kgKG“ – **SAA VEL: 10 ml/kgKG**, Repetition möglich.',
-      'Kompendium: Morphin-KI „RRsys < 90“ – steht nicht in der SAA; beim SHT greifen aber die echten KI **Sopor / Koma** und **Atemdepression**.',
       '„Er hat ja getrunken“ – Alkohol erklärt **keine** Anisokorie und keine Eintrübung nach Sturz.',
       'Amputat **direkt auf Eis** oder in Wasser – führt zu Erfrierung bzw. Aufquellen; richtig ist die Doppelbeutelmethode.'
+    ],
+    abw: [
+      { gilt: 'SAA Sauerstoff: **92–96 %**; beim SHT entscheidend: **nie unter 90 %**.', lb: 'SpO₂-Ziel „94–98 %“ beim SHT' },
+      { gilt: 'SAA VEL Kind: **10 ml/kgKG**, Repetition möglich.', lb: 'VEL Kind „10–20 ml/kgKG“' },
+      { gilt: 'SAA Morphin-KI: **Sopor / Koma** und **Atemdepression** – beim SHT greifen genau diese; einen RR-Grenzwert nennt die SAA nicht.', lb: 'Morphin-KI „RRsys < 90“' }
     ],
     links: [['fall', 'sht'], ['fall', 'wirbelsaeule'], ['fall', 'trauma'], ['fall', 'arterie'], ['score', 'gcs'], ['score', 'nexus'], ['algo', 'neuro'], ['algo', 'schmerzen'],
       ['inv', 'achse'], ['inv', 'tourniquet'], ['med', 'esketamin'], ['med', 'midazolam'], ['med', 'fentanyl'], ['med', 'nalbuphin'], ['med', 'morphin'], ['med', 'txa'], ['med', 'vel']],
@@ -10869,12 +10893,14 @@ window.ET_LERN.themen.push(
       'Ertrinken: **5 Initialbeatmungen** – Hypoxie ist die Ursache.'
     ],
     fallen: [
-      'Kompendium: „spezielles Infrarot-Trommelfellthermometer“ für tiefe Temperaturen – **BPR Hypothermie: Infrarot-Tympano-Thermometer sind dafür nicht geeignet**, Ösophagus- oder rektale Messung.',
-      'Kompendium: VEL bei Verbrennung „erst ab > 15 % VKOF“ – das BPR nennt **keinen** solchen Grenzwert, nur Höchstmengen (1 l/h bzw. 10 ml/kgKG/h) und: bei < 10 % VKOF kann auf den Zugang verzichtet werden, wenn er nicht sofort gelingt und die Klinik in < 30 min erreicht ist.',
-      'Kompendium: Stromunfall „ausnahmslos 24-h-EKG-Überwachung“ – steht so **nicht im BPR** (dort: 12-Kanal-EKG, Behandlung nach Symptomen, Transport).',
-      'Kompendium: Hitzschlag „O₂ 10–15 l/min“ pauschal – **SAA Sauerstoff**: titriert 92–96 %, hochdosiert nur ohne Pulsoximetriesignal / kritisch krank.',
       'Cortison beim Inhalationstrauma – BPR: **keine Cortison-Gabe in jeglicher Form**.',
       'Ersthelfer kühlen seit 10 min mit dem Gartenschlauch → **sofort beenden**, nicht „noch 10 min weiter“.'
+    ],
+    abw: [
+      { gilt: 'BPR Hypothermie: **Infrarot-Tympano-Thermometer sind dafür nicht geeignet**; Ösophagus- oder rektale Messung.', lb: '„spezielles Infrarot-Trommelfellthermometer“ für tiefe Temperaturen' },
+      { gilt: 'BPR Verbrennung: **kein VKOF-Grenzwert** für VEL, nur Höchstmengen (1 l/h bzw. 10 ml/kgKG/h). Bei < 10 % VKOF kann auf den Zugang verzichtet werden, wenn er nicht sofort gelingt und die Klinik in < 30 min erreicht ist.', lb: 'VEL bei Verbrennung „erst ab > 15 % VKOF“' },
+      { gilt: 'BPR Stromunfall: **12-Kanal-EKG**, Behandlung nach Symptomen, Transport. Eine „ausnahmslose“ 24-h-Überwachung steht dort nicht.', lb: 'Stromunfall „ausnahmslos 24-h-EKG-Überwachung“' },
+      { gilt: 'SAA Sauerstoff: **titriert 92–96 %**, hochdosiert nur ohne Pulsoximetriesignal / kritisch krank.', lb: 'Hitzschlag „O₂ 10–15 l/min“ pauschal' }
     ],
     links: [['fall', 'verbrennung'], ['fall', 'verbrennung_kind'], ['fall', 'hypothermie'], ['fall', 'strom'], ['fall', 'co'], ['mega', 'asys'], ['mega', 'kind'], ['algo', 'als'], ['algo', 'pls'],
       ['med', 'vel'], ['med', 'sauerstoff'], ['med', 'salbu'], ['med', 'esketamin'], ['med', 'midazolam'], ['inv', 'io'], ['ekg', 'rhythm']],
@@ -11069,14 +11095,16 @@ window.ET_LERN.themen.push(
       'Jede Kinderdosis über Gewicht + Hilfsmittel + laut wiederholen – 10-fach-Fehler vermeiden.'
     ],
     fallen: [
-      'Kompendium: Prednisolon beim Pseudokrupp „alternativ 2 mg/kgKG i.v.“ – SAA: Pseudokrupp 100 mg rektal; 2 mg/kgKG i.v. ist die Dosis bei Bronchialobstruktion ≤ 12 J.',
-      'Kompendium: Glucose beim Kind „0,5–1,0 g/kgKG“ – SAA Glucose 0,2 g/kgKG.',
-      'Kompendium: O₂-Ziel „≥ 95 %“ beim Pseudokrupp – der BPR nennt nur „Sauerstoff bei Zyanose“, damit gilt die SAA Sauerstoff (92–96 %).',
       'Beim stabilen Pseudokrupp einen Zugang erzwingen – Weinen verstärkt die Obstruktion.',
       'Herzfrequenz 75/min beim Säugling für „normal“ halten – das ist bereits eine Hypoxie-Bradykardie.',
       'Beim 2-jährigen Kind mit 12 kg nach buccalem Midazolam wiederholen, „weil > 10 kg“ – SAA buccal 1–4 J.: keine Repetition; nasal (MAD) wäre sie möglich.',
       'Fieber mit roten Flecken für einen harmlosen Infekt halten – Glastest machen.',
       'Themenabschnitt 3.2: VEL „30 ml/kgKG“ bei Sepsis – SAA VEL: ≤ 12 J. 10 ml/kgKG (Repetition möglich), > 12 J. 500–1.000 ml; der BPR Sepsis sagt nur „angepasste Volumengabe“.'
+    ],
+    abw: [
+      { gilt: 'SAA Pseudokrupp: Prednisolon **100 mg rektal**. 2 mg/kgKG i.v. ist die Dosis bei Bronchialobstruktion ≤ 12 J.', lb: 'Prednisolon beim Pseudokrupp „alternativ 2 mg/kgKG i.v.“' },
+      { gilt: 'SAA Glucose Kind: **0,2 g/kgKG**.', lb: 'Glucose beim Kind „0,5–1,0 g/kgKG“' },
+      { gilt: 'SAA Sauerstoff: **92–96 %**. Der BPR Pseudokrupp nennt nur „Sauerstoff bei Zyanose“.', lb: 'O₂-Ziel „≥ 95 %“ beim Pseudokrupp' }
     ],
     links: [['fall', 'sepsis'], ['med', 'vel'], ['algo', 'pls'], ['mega', 'kind'], ['mega', 'saeugling'], ['fall', 'krupp'], ['fall', 'epiglottitis'], ['fall', 'fieberkrampf'], ['fall', 'fremdkoerper'], ['fall', 'verbrennung_kind'], ['med', 'adre'], ['med', 'predni'], ['med', 'midazolam'], ['med', 'paracetamol'], ['med', 'ibuprofen'], ['med', 'glukose'], ['inv', 'nasal'], ['inv', 'io']],
     quellen: ['Themenfeld-8-Kompendium, PDF-S. 4–9', 'SAA/BPR 2025, PDF-S. 43–71, 147–148, 151–152, 157–158 (Sepsis)', 'Themenabschnitt 3.2, Block 6 (Meningokokkensepsis / Waterhouse-Friderichsen)']
@@ -11146,11 +11174,13 @@ window.ET_LERN.themen.push(
     ],
     fallen: [
       'Ovarialtorsion als „Blinddarm“ abtun und die Gynäkologie nicht einplanen – der Eierstock ist zeitkritisch.',
-      'Kompendium: „1 g TXA bei PPH“ als Rettungsdienst-Maßnahme – SAA Tranexamsäure: Indikation nur Trauma, KI Schwangerschaft; postpartal entscheidet der Notarzt.',
       'Neugeborenes initial mit 100 % O₂ beatmen – BPR NLS: Raumluft; FiO₂ 1,0 erst bei Thoraxkompressionen.',
       'NLS mit 15 : 2 oder ohne die 5 initialen Beatmungen.',
-      'An der Nabelschnur ziehen, um die Plazenta zu holen – Gefahr der Uterusinversion.',
-      'Kompendium: Abnabelklemmen „3 cm Abstand“ – BPR Erstversorgung: 5 cm Abstand, 15–20 cm vom Nabel.'
+      'An der Nabelschnur ziehen, um die Plazenta zu holen – Gefahr der Uterusinversion.'
+    ],
+    abw: [
+      { gilt: 'SAA Tranexamsäure: **Indikation nur Trauma, KI Schwangerschaft**; postpartal entscheidet der Notarzt.', lb: '„1 g TXA bei PPH“ als Rettungsdienst-Maßnahme' },
+      { gilt: 'BPR Erstversorgung: Klemmen mit **5 cm Abstand**, 15–20 cm vom Nabel.', lb: 'Abnabelklemmen „3 cm Abstand“' }
     ],
     links: [['algo', 'neugeborene'], ['algo', 'nls'], ['score', 'apgar'], ['fall', 'geburt'], ['fall', 'geburt2'], ['fall', 'atonie'], ['fall', 'nabelschnur'], ['fall', 'eklampsie'], ['fall', 'venacava'], ['fall', 'praevia'], ['fall', 'eug'], ['med', 'urapidil'], ['med', 'txa'], ['med', 'midazolam'], ['med', 'vel'], ['med', 'adre']],
     quellen: ['Themenfeld-8-Kompendium, PDF-S. 10–14', 'SAA/BPR 2025, PDF-S. 89–92, 127–128', 'Notfallsanitäter Heute, Kap. 34 (Adnexitis, Stieldrehung, Fehlgeburt)']
@@ -11211,8 +11241,10 @@ window.ET_LERN.themen.push(
       'Transportverweigerung eines alkoholisierten, desorientierten Patienten (GCS 14) unterschreiben lassen und gehen – nach BPR nicht einwilligungsfähig.',
       'Selbst fixieren oder „einweisen“ – Zwang und Unterbringung sind Sache von Polizei, Arzt und Gericht (Ausnahme: Notwehr / Notstand).',
       'Wahnvorstellungen ausreden wollen – verstärkt Misstrauen und Erregung.',
-      'Midazolam zur Beruhigung eines erregten Patienten durch den NotSan – keine SAA-Indikation.',
-      'Kompendium: Morphin-KI „RRsys < 90 mmHg“ – steht nicht in der SAA-KI-Liste (Blutdruckabfall ist UAW, Vorsicht im Schock).'
+      'Midazolam zur Beruhigung eines erregten Patienten durch den NotSan – keine SAA-Indikation.'
+    ],
+    abw: [
+      { gilt: 'SAA Morphin-KI: **kein RR-Grenzwert** in der KI-Liste. Blutdruckabfall ist UAW, Vorsicht im Schock.', lb: 'Morphin-KI „RRsys < 90 mmHg“' }
     ],
     links: [['sz', 'psych'], ['fall', 'hypo'], ['fall', 'hypervent'], ['fall', 'opioid'], ['fall', 'sepsis'], ['fall', 'co'], ['score', 'gcs'], ['score', 'qsofa'], ['med', 'midazolam'], ['med', 'glukose'], ['med', 'naloxon']],
     quellen: ['Themenfeld-8-Kompendium, PDF-S. 15–20', 'SAA/BPR 2025, PDF-S. 16–17, 61']
@@ -11468,8 +11500,10 @@ window.ET_LERN.themen.push(
       'Nalbuphin bei Patienten mit Fentanylpflaster, Opioid-Dauertherapie oder Methadon-Substitution – SAA-KI, löst ein akutes Entzugssyndrom aus.',
       'Esketamin beim ACS oder bei RR > 180/100 – beides SAA-KI; beim nichttraumatischen Brustschmerz ist das Opioid vorgesehen.',
       'Analgesie beim akuten Abdomen „wegen der Diagnostik“ zurückhalten – obsolet, BPR sieht ab NRS ≥ 6 ein Opioid vor.',
-      'Naloxon unverdünnt als Bolus „bis wach“ – SAA: verdünnt auf 0,1 mg/ml, 0,1 mg alle 2 min titrieren, Ziel ausreichende Spontanatmung und Schutzreflexe, nicht volles Erwachen.',
-      'Kompendium: „mindestens 6 h stationär nach Naloxon“ steht so nicht in der SAA (dort: fortgesetzte Überwachung zwingend) – als Lehrbuchwert kennzeichnen.'
+      'Naloxon unverdünnt als Bolus „bis wach“ – SAA: verdünnt auf 0,1 mg/ml, 0,1 mg alle 2 min titrieren, Ziel ausreichende Spontanatmung und Schutzreflexe, nicht volles Erwachen.'
+    ],
+    abw: [
+      { gilt: 'SAA: fortgesetzte Überwachung **zwingend**; eine feste Stundenzahl nennt die SAA nicht.', lb: '„mindestens 6 h stationär nach Naloxon“' }
     ],
     links: [['algo', 'schmerzen'], ['med', 'paracetamol'], ['med', 'ibuprofen'], ['med', 'butylscopolamin'], ['med', 'esketamin'], ['med', 'midazolam'], ['med', 'morphin'], ['med', 'fentanyl'], ['med', 'nalbuphin'], ['med', 'naloxon'], ['med', 'dimenhydrinat'], ['fall', 'trauma'], ['fall', 'kolik'], ['fall', 'opioid'], ['fall', 'stemi'], ['inv', 'nasal']],
     quellen: ['Themenfeld-9-Kompendium, PDF-S. 8–11 und 24–25', 'SAA/BPR 2025, PDF-S. 8–9, 42, 46, 50–51, 57, 61–65, 104']
@@ -11591,8 +11625,10 @@ window.ET_LERN.themen.push(
     fallen: [
       'i.v.-Zugang am Shunt-Arm oder am Arm nach axillärer Lymphknotenentfernung – SAA-KI; bei beiden Armen betroffen → i.o.',
       'i.m.-Injektion bei einem Patienten unter NOAK / Marcumar – SAA-KI (Blutungsneigung).',
-      'Kompendium: „i.o. nach 90–120 s bzw. 2–3 Versuchen“ – SAA/ALS: nach zwei Versuchen; PLS: zwei Versuche in höchstens 5 min.',
       'Lidocain vor i.o.-Infusion beim wachen Patienten durch den NotSan – SAA: keine Lidocaingabe durch NotSan.'
+    ],
+    abw: [
+      { gilt: 'SAA/ALS: i.o. **nach zwei Versuchen**; PLS: zwei Versuche in höchstens 5 min.', lb: '„i.o. nach 90–120 s bzw. 2–3 Versuchen“' }
     ],
     links: [['inv', 'standard'], ['inv', 'iv'], ['inv', 'io'], ['inv', 'im'], ['inv', 'nasal'], ['algo', 'als'], ['algo', 'pls'], ['algo', 'nls'], ['med', 'adre'], ['med', 'midazolam'], ['med', 'glucagon'], ['fall', 'anaphylaxie'], ['fall', 'krampf'], ['fall', 'hypo'], ['mega', 'kind']],
     quellen: ['SAA/BPR 2025, PDF-S. 20–22, 37–38, 86, 88, 92', 'Themenfeld-9-Kompendium, PDF-S. 19–21 und 29–30']
@@ -11894,11 +11930,13 @@ window.ET_LERN.themen.push(
       'Wegerecht nur mit Blaulicht UND Horn – und nie Vorfahrt.'
     ],
     fallen: [
-      'Kompendium: Pat. „muss“ das Verweigerungsformular unterschreiben – BPR: empfehlenswert, nicht zwingend; die Besatzung unterschreibt als Zeuge immer.',
-      'Kompendium: „Ehegatten haben keine Vertretungsbefugnis“ – seit 2023 gibt § 1358 BGB ein befristetes Notvertretungsrecht in Gesundheitsfragen (SAA nennt noch die alten §§ 1896 / 1901c).',
       'Dem Polizisten ungefragt oder auf Nachfrage den Alkoholgeruch des Patienten mitteilen – § 203 StGB (Ausnahme nur bei gegenwärtiger Gefahr, z. B. Weiterfahrt → § 34).',
       'Mit Blaulicht ohne Horn über Rot fahren und auf das Wegerecht vertrauen.',
       '„Über Risiken aufgeklärt“ als Floskel dokumentieren – konkrete Risiken und Ablehnungsgründe gehören ins Protokoll.'
+    ],
+    abw: [
+      { gilt: 'BPR: Unterschrift des Patienten **empfehlenswert, nicht zwingend**; die Besatzung unterschreibt als Zeuge immer.', lb: 'Pat. „muss“ das Verweigerungsformular unterschreiben' },
+      { gilt: '**§ 1358 BGB** (seit 2023): befristetes Notvertretungsrecht für Ehegatten in Gesundheitsfragen (die SAA nennt noch die alten §§ 1896 / 1901c).', lb: '„Ehegatten haben keine Vertretungsbefugnis“' }
     ],
     links: [['score', 'fallen'], ['inv', 'standard'], ['mega', 'vf'], ['fall', 'hypervent'], ['fall', 'hypo'], ['sz', 'verweigerung'], ['sz', 'psych'], ['sz', 'beschwerde'], ['sz', 'doku'], ['sz', 'sonderrechte'], ['sz', 'medizinprodukte'], ['sz', 'englisch']],
     quellen: ['Themenfeld-10-Kompendium, PDF-S. 3–12', 'SAA/BPR 2025, PDF-S. 14–18, 40–41']
@@ -12029,11 +12067,13 @@ window.ET_LERN.themen.push(
       'X auf der Warntafel = kein Wasser.'
     ],
     fallen: [
-      'Kompendium: Tourniquet „5–7 cm proximal“ – SAA Tourniquet: ca. 5–10 cm proximal, gelenkfern, nicht über Kleidung.',
-      'Kompendium: HWS-Regel beim SHT als „SAA Achsengerechte Immobilisation“ – diese SAA regelt die Reposition von Frakturen; die HWS-Regel ist S3 / Lehrbuch.',
-      'Kompendium: Schockraum bei „Tod eines Insassen“ – BPR Polytrauma nennt Sturz > 3 m, Ejektion, Fraktur langer Röhrenknochen.',
       'In der Vorsichtung SK IV vergeben oder den Tod feststellen – beides ist ärztlich.',
       'Beckenschlinge über die Beckenkämme legen – richtig: Höhe Trochanter major.'
+    ],
+    abw: [
+      { gilt: 'SAA Tourniquet: ca. **5–10 cm proximal**, gelenkfern, nicht über Kleidung.', lb: 'Tourniquet „5–7 cm proximal“' },
+      { gilt: 'Die SAA Achsengerechte Immobilisation regelt die **Reposition von Frakturen**; die HWS-Regel ist S3 / Lehrbuch.', lb: 'HWS-Regel beim SHT als „SAA Achsengerechte Immobilisation“' },
+      { gilt: 'BPR Polytrauma nennt **Sturz > 3 m, Ejektion, Fraktur langer Röhrenknochen**, nicht den Tod eines Insassen.', lb: 'Schockraum bei „Tod eines Insassen“' }
     ],
     links: [['inv', 'tourniquet'], ['inv', 'becken'], ['inv', 'achse'], ['score', 'nexus'], ['algo', 'blutung'], ['algo', 'schock'], ['fall', 'trauma'], ['fall', 'spannungspneu'], ['fall', 'becken'], ['fall', 'wirbelsaeule'], ['fall', 'co'], ['fall', 'strom'], ['fall', 'venacava'], ['fall', 'hypothermie'], ['fall', 'alkylphosphat']],
     quellen: ['Themenfeld-10-Kompendium, PDF-S. 16–21', 'SAA/BPR 2025, PDF-S. 29–31, 73–74, 154']
@@ -33330,7 +33370,7 @@ window.ET = window.ET || {};
     if (r.firstAnalysis == null) r.firstAnalysis = r.t;
     if (r.rh !== 'rosc' && cprReady()) r.rh = 'rosc';
     r.t += 5; r.phase = 'analyse';
-    cLog('info', 'Rhythmusanalyse', `Hands-off. ${RH_INFO[r.rh][2]}.`);
+    cLog('info', 'Rhythmusanalyse', 'Hands-off. Rhythmus am Monitor beurteilen.');   // Kritik 14, F2: Rhythmus erst nach der Entscheidung nennen
     cprDraw();
     cJump($('#cmain'));   // Kritik 13, F1: Rhythmus + Entscheidung sichtbar über der unteren Leiste
   }
@@ -33345,12 +33385,12 @@ window.ET = window.ET || {};
     }
     if (d === 'shock') {
       r.t += 3;
-      if (rh === 'vf') { r.shocks++; cLog('info', `${r.shocks}. Defibrillation`, r.s.mode === 'pls' ? `Schock mit 4 J/kg (${4 * r.s.kg} J). Sofort weiterdrücken.` : 'Schock abgegeben. Sofort weiterdrücken.'); }
+      if (rh === 'vf') { r.shocks++; cLog('info', `${r.shocks}. Defibrillation`, `${RH_INFO.vf[2]}: schockbar ✓. ` + (r.s.mode === 'pls' ? `Schock mit 4 J/kg (${4 * r.s.kg} J). Sofort weiterdrücken.` : 'Schock abgegeben. Sofort weiterdrücken.')); }
       else { r.wrong++; cErr(`Schock bei nicht schockbarem Rhythmus (${RH_INFO[rh][2]}).`); }
     } else {
       if (rh === 'vf') { r.missed++; cErr('Kammerflimmern nicht defibrilliert!'); }
       else if (rh === 'rosc') cErr('Organisierter Rhythmus: Puls tasten (< 10 s), um einen ROSC zu erkennen.', 'warn');
-      else cLog('info', 'Kein Schock', 'Defi entladen, sofort weiterdrücken.');
+      else cLog('info', 'Kein Schock', `${RH_INFO[rh][2]}: nicht schockbar ✓. Defi entladen, sofort weiterdrücken.`);
     }
     r.cyc++; r.cycStart = r.t; r.phase = 'cpr';
     if (rh !== 'rosc' && cprReady()) r.rh = 'rosc';
@@ -33604,6 +33644,7 @@ window.ET = window.ET || {};
       (t.abschnitte || []).forEach((a, i) => add('Abschnitt', '📄', a.t, `${S.name} · ${pg}`, `#/lernen/thema/${sid}/ls-${i}`, wFlat([a.p, a.tab])));
       if ((t.merke || []).length) add('Merke', '✓', 'Merke: ' + S.name, pg, `#/lernen/thema/${sid}/ls-merke`, wFlat(t.merke));
       if ((t.fallen || []).length) add('Prüfungsfallen', '⚠', 'Prüfungsfallen: ' + S.name, pg, `#/lernen/thema/${sid}/ls-fallen`, wFlat(t.fallen));
+      if ((t.abw || []).length) add('Lehrbuch-Abweichung', '≠', 'Abweichungen im Lehrbuch: ' + S.name, pg, `#/lernen/thema/${sid}/ls-abw`, wFlat(t.abw));
     });
     (ET.KB || []).forEach(k => add('Krankheitsbild', '📚', k.name, k.kurz || '', '#/krankheitsbilder/zeige/' + k.id, wFlat(k)));
     (ET.KV || []).forEach(k => add('Verdachtsdiagnose', '🔎', k.name, 'Leitbefunde, DD, Red Flags', '#/klinische-bilder/zeige/' + k.id, wFlat([k.kurz, k.leit, k.dd, k.red])));   // Kritik 13, F6
@@ -33676,6 +33717,8 @@ window.ET = window.ET || {};
   P.lernSeen = P.lernSeen || {};
   const seen = (sub) => !!P.lernSeen[sub];
   const rt = ET.rt;   // **fett** im Lerntext
+  // Kritik 14, F12: Lehrbuch-Abweichungen (abw: [{ gilt, lb }]) als eigener Block nach den Prüfungsfallen, SAA/BPR-Wert zuerst
+  const abwHTML = (abw) => `<section class="panel labw" id="ls-abw"><h2 class="sh">Abweichungen im Lehrbuch</h2><p class="abwi">Hier sagt das Lehrbuch (Themenfeld-Kompendium) etwas anderes. Es gilt jeweils die obere Zeile: SAA/BPR 2025 bzw. geltendes Recht.</p><ul class="abwl">${abw.map(x => `<li><p class="abwg">${rt(x.gilt)}</p><p class="abwlb"><span class="abwk">Lehrbuch:</span> ${rt(x.lb)}</p></li>`).join('')}</ul></section>`;
   const algoHref = (a) => '#/' + (a.gruppe === 'Reanimation' ? 'reanimation' : 'leitsymptome') + '/zeige/' + a.id;
   const EKG_LINKS = { lex: ['EKG-Lexikon', '#/ekg/lex'], rhythm: ['EKG-Trainer: Rhythmus erkennen', '#/ekg/rhythm'], shock: ['EKG-Trainer: Schockbar oder nicht?', '#/ekg/shock'], stemi: ['EKG-Trainer: STEMI lokalisieren', '#/ekg/stemi'] };
   // Link-Arten in data/themen: ['med', id] ['score', id] ['algo', id] ['fall', id] ['mega', id] ['ekg', lex|rhythm|shock|stemi] ['sz', Szenario-id]
@@ -33748,11 +33791,12 @@ window.ET = window.ET || {};
     const t = THEMEN[sub], m = mastery(sub), links = subLinks(sub);
     const i = S.tf.subs.findIndex(([id]) => id === sub), prev = S.tf.subs[i - 1], next = S.tf.subs[i + 1];
     app().innerHTML = `<div class="pagehead"><a class="btn ghost sm" href="#/themenfelder">← Themenfelder</a><h1>${esc(S.name)}</h1><p>Themenfeld ${S.tf.n}: ${esc(S.tf.name)}${t && t.stand ? ` · Stand ${esc(t.stand)}` : ''}</p></div>
-      ${t && (t.abschnitte || []).length >= 3 ? `<nav class="ljump" aria-label="Auf dieser Seite"><details class="ljtoc"><summary>Inhalt · ${(t.abschnitte || []).length} Abschnitte</summary><div class="ljchips">${(t.abschnitte || []).map((a, i) => `<button type="button" class="chip" data-jump="ls-${i}">${esc(a.t.replace(/\*\*/g, '').replace(/\s*\(.*\)\s*$/, ''))}</button>`).join('')}${t.merke && t.merke.length ? '<button type="button" class="chip" data-jump="ls-merke">Merke</button>' : ''}${t.fallen && t.fallen.length ? '<button type="button" class="chip" data-jump="ls-fallen">Prüfungsfallen</button>' : ''}</div></details><button type="button" class="btn primary sm" data-jump="ls-ueben">Üben ↓</button></nav>` : ''}
+      ${t && (t.abschnitte || []).length >= 3 ? `<nav class="ljump" aria-label="Auf dieser Seite"><details class="ljtoc"><summary>Inhalt · ${(t.abschnitte || []).length} Abschnitte</summary><div class="ljchips">${(t.abschnitte || []).map((a, i) => `<button type="button" class="chip" data-jump="ls-${i}">${esc(a.t.replace(/\*\*/g, '').replace(/\s*\(.*\)\s*$/, ''))}</button>`).join('')}${t.merke && t.merke.length ? '<button type="button" class="chip" data-jump="ls-merke">Merke</button>' : ''}${t.fallen && t.fallen.length ? '<button type="button" class="chip" data-jump="ls-fallen">Prüfungsfallen</button>' : ''}${t.abw && t.abw.length ? '<button type="button" class="chip" data-jump="ls-abw">Abweichungen im Lehrbuch</button>' : ''}</div></details><button type="button" class="btn primary sm" data-jump="ls-ueben">Üben ↓</button></nav>` : ''}
       ${t ? `${t.kurz ? `<section class="panel lkurz"><p>${rt(t.kurz)}</p></section>` : ''}
         ${(t.abschnitte || []).map((a, i) => `<section class="panel lab" id="ls-${i}"><h2 class="sh">${rt(a.t)}</h2>${a.p && a.p.length ? `<ul class="teach">${a.p.map(x => `<li>${rt(x)}</li>`).join('')}</ul>` : ''}${a.tab ? tblHTML(a.tab) : ''}${a.q ? `<p class="note">Quelle: ${esc(srcShow(a.q))}</p>` : ''}</section>`).join('')}
         ${t.merke && t.merke.length ? `<section class="panel lmerke" id="ls-merke"><h2 class="sh">Merke</h2><ul class="teach">${t.merke.map(x => `<li>${rt(x)}</li>`).join('')}</ul></section>` : ''}
         ${t.fallen && t.fallen.length ? `<section class="panel lfallen" id="ls-fallen"><h2 class="sh">Prüfungsfallen</h2><ul class="teach">${t.fallen.map(x => `<li>${rt(x)}</li>`).join('')}</ul></section>` : ''}
+        ${t.abw && t.abw.length ? abwHTML(t.abw) : ''}
         ${t.quellen && t.quellen.length ? `<p class="note">Quellen: ${t.quellen.map(q => esc(srcShow(q))).join(' · ')}. Bei Abweichungen gilt die SAA/BPR 2025.</p>` : ''}`
       : `<section class="panel"><p><b>Zu diesem Unterthema gibt es noch keine Lernseite.</b> Unten findest du alles, was die App zum Thema schon hat: Quiz, Karteikarten und passende Inhalte.</p></section>`}
       <section class="panel" id="ls-ueben"><h2 class="sh">Üben</h2><div class="row">${m.q ? `<a class="btn primary" href="#/lernen/quiz/${sub}/10">Quiz · ${Math.min(10, m.q)} von ${m.q} Fragen</a>` : ''}${m.c ? `<a class="btn" href="#/lernen/karten/${sub}">Karteikarten zum Thema (${m.c})</a>` : ''}${!m.q && !m.c ? '<span class="note">Noch keine Fragen oder Karten.</span>' : ''}</div>${m.a ? meter(m) : ''}</section>
@@ -33779,7 +33823,7 @@ window.ET = window.ET || {};
   // eine schmale Leiste „Inhalt ▾ · Abschnitt n/N · Titel“; „Inhalt“ öffnet dieselben Sprung-Chips plus „Seitenanfang“ und „Üben“.
   function lsBar(cl) {
     const lj = $('.ljump'), chips = $('.ljump .ljchips'); if (!lj || !chips) return;
-    const secs = $$('#app .panel.lab, #app .panel.lmerke, #app .panel.lfallen, #ls-ueben'), nAb = $$('#app .panel.lab').length;
+    const secs = $$('#app .panel.lab, #app .panel.lmerke, #app .panel.lfallen, #app .panel.labw, #ls-ueben'), nAb = $$('#app .panel.lab').length;
     lj.insertAdjacentHTML('afterend', `<nav class="lsbar" id="lsbar" aria-label="Abschnitte dieser Seite" hidden><div class="lsbarin"><button type="button" class="lsbtn" aria-expanded="false" aria-controls="lsdrop">Inhalt</button><span class="lspos"></span></div><div class="lsdrop" id="lsdrop" hidden><div class="ljchips"><button type="button" class="chip" data-jump="top">↑ Seitenanfang</button>${chips.innerHTML}${$('#ls-ueben') ? '<button type="button" class="chip" data-jump="ls-ueben">Üben</button>' : ''}</div></div></nav>`);
     const bar = $('#lsbar'), pos = bar.querySelector('.lspos'), btn = bar.querySelector('.lsbtn'), drop = $('#lsdrop'), main = $('main') || $('#app');
     const motion = () => matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
@@ -34873,14 +34917,14 @@ window.ET_ANLEITUNG = {
         { name: 'Training', href: '#/training', icon: '🚑', text: 'Selbst handeln und üben.', items: [
           ['Fälle', 'Mit Live-Monitor – von der Alarmierung bis zur Übergabe, mit Auswertung; dazu der Ordner ⚖️ Recht, Organisation & Kommunikation mit Entscheidungs-Szenarien (Geschichte in Abschnitten, nach jedem eine Frage)'],
           ['Prüfungssimulation', 'Fall, 30 Fragen und Megacode – wie im Examen'],
-          ['Megacode', 'Reanimation nach ALS und PLS'],
+          ['Megacode', 'Reanimation nach ALS und PLS; bei der Rhythmusanalyse liest du den Rhythmus selbst am Monitor ab – das Protokoll nennt ihn erst nach deiner Entscheidung'],
           ['EKG-Trainer', 'Rhythmus erkennen, schockbar oder nicht, STEMI lokalisieren'],
           ['Skill-Trainer', 'Maßnahmen Schritt für Schritt, mit den typischen Fallen'],
           ['Quiz gemischt', '10 Fragen aus allen Themenfeldern'],
           ['Verdachtsdiagnose üben', 'kurze Fallvignette → Verdachtsdiagnose']
         ] },
         { name: 'Wissen', href: '#/wissen', icon: '📖', text: 'Nachlesen und verstehen. Die Suche oben findet Lernseiten, Abschnitte, Krankheitsbilder und deine eigenen Notizen.', items: [
-          ['Themenfelder', 'Lernseiten, Quiz und Karteikarten je Themenfeld der Ausbildung; auf langen Lernseiten bleibt beim Scrollen oben eine Leiste „Inhalt“ – sie zeigt, in welchem Abschnitt du bist, und springt zu jedem anderen'],
+          ['Themenfelder', 'Lernseiten, Quiz und Karteikarten je Themenfeld der Ausbildung; auf langen Lernseiten bleibt beim Scrollen oben eine Leiste „Inhalt“ – sie zeigt, in welchem Abschnitt du bist, und springt zu jedem anderen. Wo das Lehrbuch (Themenfeld-Kompendium) von der SAA/BPR abweicht, steht das am Ende der Lernseite unter „Abweichungen im Lehrbuch“ – oben der SAA/BPR-Wert, darunter die Lehrbuch-Angabe'],
           ['Karteikarten', 'alle Karten der App in einem Plan: fällige zuerst, dann neue; im Themenfeld nur die Karten dieses Themenfelds. Jede Frage gibt es nur einmal – passt sie zu mehreren Themenfeldern, steht sie in jedem davon und zählt überall mit'],
           ['Krankheitsbilder', 'Kompendium mit Prüfungsfragen'],
           ['Herangehensweise', 'von der Einsatzstelle (Sicherheit) bis zur Übergabe; <c>ABCDE mit Normwerten: oben Patient (Erwachsene, Kind, Schwanger, Geriatrisch) und Notfall (z. B. Trauma, Neuro) antippen – die App merkt sich deine Auswahl'],

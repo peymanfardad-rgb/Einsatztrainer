@@ -89,9 +89,11 @@ window.ET_LERN.themen.push(
     fallen: [
       'Urapidil beim Schlaganfall schon bei 190/100 mmHg – falsch: erst ab > 220 systolisch oder > 120 diastolisch (Penumbra lebt vom Druck).',
       'Zugang oder RR-Manschette am gelähmten Arm, i.m.-Spritzen – falsch (Lyse-Blutung, falsche Messwerte).',
-      'Kompendium: Ziel-SpO₂ 94–98 % auch beim Krampfanfall – die SAA Sauerstoff nennt 92–96 %; 94–98 % nur beim Schlaganfall / neurologischen Defizit.',
-      'Kompendium: Urapidil „keine Gabe < 6 J.“ – die SAA sagt: keine Anwendung bei Kindern < 12 Jahren.',
       'Midazolam bei einem Krampfanfall durch Ersticken (Bolus) – Kontraindikation „primär hypoxisch“: erst Atemweg und Sauerstoff.'
+    ],
+    abw: [
+      { gilt: 'SAA Sauerstoff: **92–96 %**, auch beim Krampfanfall; 94–98 % nur beim Schlaganfall / neurologischen Defizit.', lb: 'Ziel-SpO₂ 94–98 % auch beim Krampfanfall' },
+      { gilt: 'SAA Urapidil: **keine Anwendung bei Kindern < 12 Jahren**.', lb: 'Urapidil „keine Gabe < 6 J.“' }
     ],
     links: [['fall', 'stroke'], ['fall', 'stroke2'], ['fall', 'sab'], ['fall', 'krampf'], ['fall', 'fieberkrampf'], ['algo', 'neuro'], ['score', 'befast'], ['score', 'gcs'], ['med', 'urapidil'], ['med', 'glukose'], ['med', 'vel'], ['med', 'midazolam'], ['med', 'sauerstoff']],
     quellen: ['Themenfeld-6-Kompendium, PDF-S. 4–9', 'SAA/BPR 2025, PDF-S. 145–147 (Krampfanfall), 155–156 (Schlaganfall), 61 (Midazolam), 70 (Urapidil)']
@@ -139,8 +141,10 @@ window.ET_LERN.themen.push(
       'Glucose 5 % bei Hypoglykämie – zu wenig Zucker, viel freies Wasser (Hirnödem).',
       'Orale Glucose beim eingetrübten Patienten – Aspiration.',
       'Kussmaul-Atmung als „Hyperventilation“ abtun – bei Azetongeruch an die DKA denken.',
-      'DKA mit Bauchschmerz als akutes Abdomen fehldeuten – beim Bauchschmerz immer BZ messen.',
-      'Kompendium: Kinder-VEL „10 ml/kgKG/h“ – die SAA nennt 10 ml/kgKG je Gabe (Repetition möglich).'
+      'DKA mit Bauchschmerz als akutes Abdomen fehldeuten – beim Bauchschmerz immer BZ messen.'
+    ],
+    abw: [
+      { gilt: 'SAA VEL Kind: **10 ml/kgKG je Gabe** (Repetition möglich).', lb: 'Kinder-VEL „10 ml/kgKG/h“' }
     ],
     links: [['fall', 'hypo'], ['fall', 'hyperglyk'], ['fall', 'dka2'], ['fall', 'dehydratation'], ['med', 'glukose'], ['med', 'glucagon'], ['med', 'vel'], ['score', 'gcs'], ['algo', 'neuro']],
     quellen: ['Themenfeld-6-Kompendium, PDF-S. 10–12', 'SAA/BPR 2025, PDF-S. 129–130 (Hyperglykämie), 133 (Hypoglykämie), 53–54, 71']
@@ -203,8 +207,10 @@ window.ET_LERN.themen.push(
     fallen: [
       'Analgesie „erst nach dem Chirurgen“ – veraltet; die BPR Schmerzen gilt auch beim Bauchschmerz.',
       'Viel Volumen bei Aortenruptur oder GI-Blutung – erhöht den Druck und spült Gerinnsel weg.',
-      'ASS, Heparin oder Ibuprofen bei Aortensyndrom oder GI-Blutung.',
-      'Kompendium: Butylscopolamin-KI „Prostatahyperplasie“ – laut SAA ist ein Harnverhalt nur Vorsicht; KI sind u.a. Tachyarrhythmie, Glaukom, Ileus, Schwangerschaft.'
+      'ASS, Heparin oder Ibuprofen bei Aortensyndrom oder GI-Blutung.'
+    ],
+    abw: [
+      { gilt: 'SAA Butylscopolamin: Harnverhalt ist **nur Vorsicht**; KI sind u.a. Tachyarrhythmie, Glaukom, Ileus, Schwangerschaft.', lb: 'Butylscopolamin-KI „Prostatahyperplasie“' }
     ],
     links: [['fall', 'kolik'], ['fall', 'aorta'], ['fall', 'eug'], ['fall', 'dka2'], ['fall', 'stemi'], ['algo', 'schmerzen'], ['algo', 'schock'], ['med', 'butylscopolamin'], ['med', 'paracetamol'], ['med', 'ibuprofen'], ['med', 'morphin'], ['med', 'nalbuphin'], ['med', 'fentanyl'], ['med', 'dimenhydrinat'], ['med', 'urapidil'], ['med', 'vel']],
     quellen: ['Themenfeld-6-Kompendium, PDF-S. 13–15', 'SAA/BPR 2025, PDF-S. 104 (Schmerzen), 114 (Aortensyndrom), 46–47']
@@ -288,10 +294,12 @@ window.ET_LERN.themen.push(
       'Beim komatösen GHB-Patienten auf Naloxon hoffen – GHB ist kein Opioid; Atemweg und Beatmung entscheiden.',
       'Naloxon 0,4 mg unverdünnt als Bolus – Entzug, Erbrechen, Aspiration, Lungenödem.',
       'Bei CO „SpO₂ 99 %, alles gut“ – das Pulsoxymeter misst CO-Hb mit.',
-      'Kortison oder Dimetinden vor Epinephrin – tödliche Verzögerung.',
-      'Kompendium: Prednisolon bei Anaphylaxie Kind „2 mg/kg, max. 80 mg“ – das ist die Dosis bei Bronchialobstruktion; SAA Anaphylaxie: 50 mg (15–30 kg), 100 mg (30–60 kg) oder 100 mg rektal.',
-      'Kompendium: VEL Kind 20 ml/kgKG – die SAA VEL nennt 10 ml/kgKG (Repetition möglich).',
-      'Kompendium: „Transportverweigerung nach Naloxon unzulässig“ – ein einwilligungsfähiger Patient darf ablehnen; dann aufklären, Notarzt, dokumentieren.'
+      'Kortison oder Dimetinden vor Epinephrin – tödliche Verzögerung.'
+    ],
+    abw: [
+      { gilt: 'SAA Anaphylaxie, Prednisolon Kind: **50 mg (15–30 kg), 100 mg (30–60 kg)** oder 100 mg rektal. 2 mg/kg ist die Dosis bei Bronchialobstruktion.', lb: 'Prednisolon bei Anaphylaxie Kind „2 mg/kg, max. 80 mg“' },
+      { gilt: 'SAA VEL Kind: **10 ml/kgKG** (Repetition möglich).', lb: 'VEL Kind 20 ml/kgKG' },
+      { gilt: 'Ein **einwilligungsfähiger Patient darf ablehnen**, auch nach Naloxon: aufklären, Notarzt, dokumentieren.', lb: '„Transportverweigerung nach Naloxon unzulässig“' }
     ],
     links: [['fall', 'opioid'], ['fall', 'co'], ['fall', 'alkylphosphat'], ['fall', 'anaphylaxie'], ['fall', 'aproblem'], ['med', 'naloxon'], ['med', 'sauerstoff'], ['med', 'adre'], ['med', 'salbu'], ['med', 'dimetinden'], ['med', 'predni'], ['med', 'vel'], ['med', 'paracetamol'], ['med', 'midazolam'], ['med', 'fentanyl'], ['inv', 'cpap'], ['inv', 'im']],
     quellen: ['Themenfeld-6-Kompendium, PDF-S. 16–21', 'SAA/BPR 2025, PDF-S. 118 (Anaphylaxie), 141 (Intoxikation), 48–49, 64, 66, 68, 71', 'Notfallsanitäter Heute, Kap. 40 (Paracetamol, GHB, Cannabinoide)', 'Themenabschnitt 3.4, Block 6 (Serotonin-Syndrom)']

@@ -150,8 +150,10 @@ window.ET_LERN.themen.push(
       'Nalbuphin bei Patienten mit Fentanylpflaster, Opioid-Dauertherapie oder Methadon-Substitution – SAA-KI, löst ein akutes Entzugssyndrom aus.',
       'Esketamin beim ACS oder bei RR > 180/100 – beides SAA-KI; beim nichttraumatischen Brustschmerz ist das Opioid vorgesehen.',
       'Analgesie beim akuten Abdomen „wegen der Diagnostik“ zurückhalten – obsolet, BPR sieht ab NRS ≥ 6 ein Opioid vor.',
-      'Naloxon unverdünnt als Bolus „bis wach“ – SAA: verdünnt auf 0,1 mg/ml, 0,1 mg alle 2 min titrieren, Ziel ausreichende Spontanatmung und Schutzreflexe, nicht volles Erwachen.',
-      'Kompendium: „mindestens 6 h stationär nach Naloxon“ steht so nicht in der SAA (dort: fortgesetzte Überwachung zwingend) – als Lehrbuchwert kennzeichnen.'
+      'Naloxon unverdünnt als Bolus „bis wach“ – SAA: verdünnt auf 0,1 mg/ml, 0,1 mg alle 2 min titrieren, Ziel ausreichende Spontanatmung und Schutzreflexe, nicht volles Erwachen.'
+    ],
+    abw: [
+      { gilt: 'SAA: fortgesetzte Überwachung **zwingend**; eine feste Stundenzahl nennt die SAA nicht.', lb: '„mindestens 6 h stationär nach Naloxon“' }
     ],
     links: [['algo', 'schmerzen'], ['med', 'paracetamol'], ['med', 'ibuprofen'], ['med', 'butylscopolamin'], ['med', 'esketamin'], ['med', 'midazolam'], ['med', 'morphin'], ['med', 'fentanyl'], ['med', 'nalbuphin'], ['med', 'naloxon'], ['med', 'dimenhydrinat'], ['fall', 'trauma'], ['fall', 'kolik'], ['fall', 'opioid'], ['fall', 'stemi'], ['inv', 'nasal']],
     quellen: ['Themenfeld-9-Kompendium, PDF-S. 8–11 und 24–25', 'SAA/BPR 2025, PDF-S. 8–9, 42, 46, 50–51, 57, 61–65, 104']
@@ -273,8 +275,10 @@ window.ET_LERN.themen.push(
     fallen: [
       'i.v.-Zugang am Shunt-Arm oder am Arm nach axillärer Lymphknotenentfernung – SAA-KI; bei beiden Armen betroffen → i.o.',
       'i.m.-Injektion bei einem Patienten unter NOAK / Marcumar – SAA-KI (Blutungsneigung).',
-      'Kompendium: „i.o. nach 90–120 s bzw. 2–3 Versuchen“ – SAA/ALS: nach zwei Versuchen; PLS: zwei Versuche in höchstens 5 min.',
       'Lidocain vor i.o.-Infusion beim wachen Patienten durch den NotSan – SAA: keine Lidocaingabe durch NotSan.'
+    ],
+    abw: [
+      { gilt: 'SAA/ALS: i.o. **nach zwei Versuchen**; PLS: zwei Versuche in höchstens 5 min.', lb: '„i.o. nach 90–120 s bzw. 2–3 Versuchen“' }
     ],
     links: [['inv', 'standard'], ['inv', 'iv'], ['inv', 'io'], ['inv', 'im'], ['inv', 'nasal'], ['algo', 'als'], ['algo', 'pls'], ['algo', 'nls'], ['med', 'adre'], ['med', 'midazolam'], ['med', 'glucagon'], ['fall', 'anaphylaxie'], ['fall', 'krampf'], ['fall', 'hypo'], ['mega', 'kind']],
     quellen: ['SAA/BPR 2025, PDF-S. 20–22, 37–38, 86, 88, 92', 'Themenfeld-9-Kompendium, PDF-S. 19–21 und 29–30']

@@ -136,9 +136,11 @@ window.ET_LERN.themen.push(
       'VT mit Puls asynchron defibrillieren – falsch: R-auf-T-Gefahr, synchronisierte Kardioversion nach BPR instabile Tachykardie.',
       'Amiodaron trotz Jod-Allergie – falsch: SAA-Kontraindikation, stattdessen Lidocain 100 mg.',
       'Unter CPR schnell beatmen – falsch: Hyperventilation senkt Rückstrom und CPP; mit EGA genau 10/min.',
-      'Kompendium Themenfeld 5: Defibrillation „150–200 J, Steigerung bis 360 J“ – die SAA Manuelle Defibrillation verlangt die gerätespezifische Energie laut Herstellerangabe.',
-      'Kompendium: bei Hyperkaliämie unter CPR „Calcium und Natriumbicarbonat 8,4 % bereithalten“ – dafür gibt es keine SAA; das ist Notarzt-Therapie.',
       'Eine Nulllinie „sicherheitshalber“ defibrillieren – erst Gain, Elektroden und zweite Ableitung prüfen; Asystolie wird nicht geschockt.'
+    ],
+    abw: [
+      { gilt: 'SAA Manuelle Defibrillation: **gerätespezifische Energie laut Herstellerangabe**.', lb: 'Defibrillation „150–200 J, Steigerung bis 360 J“' },
+      { gilt: 'Für Calcium und Natriumbicarbonat gibt es **keine SAA**: Das ist Notarzt-Therapie.', lb: 'Bei Hyperkaliämie unter CPR „Calcium und Natriumbicarbonat 8,4 % bereithalten“' }
     ],
     links: [['algo', 'als'], ['mega', 'vf'], ['mega', 'asys'], ['mega', 'pea'], ['med', 'adre'], ['med', 'amiodaron'], ['med', 'lidocain'], ['ekg', 'shock'], ['fall', 'hypothermie'], ['fall', 'spannungspneu'], ['fall', 'lae']],
     quellen: ['SAA/BPR 2025, PDF-S. 33, 44, 49, 59, 85–86', 'Prüfungswissen Kap. 9, PDF-S. 272–279', 'Kompendium Themenbloecke A3 Reanimation 01 + 02']
@@ -229,11 +231,13 @@ window.ET_LERN.themen.push(
       'Kleinkind mit VF: Amiodaron 5 mg/kg – falsch unter 3 Jahren: Lidocain 1 mg/kg.',
       'Frühgeborenes erst gründlich abtrocknen – falsch: nass in Wärmefolie, Kopf bedecken.',
       'Nach 2 Fehlpunktionen weiter i.v. versuchen – falsch: i.o.-Zugang (proximale Tibia).',
-      'AHA-Werte (2 J/kg, erst Kompressionen) – falsch: SAA 4 J/kg und 5 Initialbeatmungen.',
-      'Kompendium Themenfeld 5 „i.o., wenn i.v. nicht binnen 60 s“ – BPR PLS: i.o., wenn i.v. nach zwei Versuchen in höchstens 5 min nicht möglich oder ohne Erfolgsaussicht.',
-      'Kompendium NLS „bevorzugt Nabelvenenkatheter“ – BPR NLS: i.o. ist der primäre rettungsdienstliche Zugang, Nabelvenenkatheter nur durch ausgebildetes Personal.',
-      'Kompendium „Frühgeborene < 32 SSW nicht abtrocknen“ – BPR Erstversorgung: jedes Frühgeborene (< 37 + 0) ohne Abtrocknen in Wärmefolie, Kopf bedecken, Raum > 25 °C.',
-      'Kompendium Abnabeln „ca. 4–5 cm“ – BPR: 2 sterile Klemmen mit 5 cm Abstand, 15–20 cm vom Nabel.'
+      'AHA-Werte (2 J/kg, erst Kompressionen) – falsch: SAA 4 J/kg und 5 Initialbeatmungen.'
+    ],
+    abw: [
+      { gilt: 'BPR PLS: i.o., wenn i.v. nach **zwei Versuchen in höchstens 5 min** nicht möglich oder ohne Erfolgsaussicht.', lb: '„i.o., wenn i.v. nicht binnen 60 s“' },
+      { gilt: 'BPR NLS: **i.o. ist der primäre** rettungsdienstliche Zugang; Nabelvenenkatheter nur durch ausgebildetes Personal.', lb: 'NLS „bevorzugt Nabelvenenkatheter“' },
+      { gilt: 'BPR Erstversorgung: **jedes Frühgeborene (< 37 + 0)** ohne Abtrocknen in Wärmefolie, Kopf bedecken, Raum > 25 °C.', lb: '„Frühgeborene < 32 SSW nicht abtrocknen“' },
+      { gilt: 'BPR: 2 sterile Klemmen mit **5 cm Abstand**, 15–20 cm vom Nabel.', lb: 'Abnabeln „ca. 4–5 cm“' }
     ],
     links: [['algo', 'pls'], ['algo', 'neugeborene'], ['algo', 'nls'], ['mega', 'kind'], ['mega', 'saeugling'], ['med', 'adre'], ['med', 'amiodaron'], ['score', 'apgar'], ['fall', 'geburt'], ['fall', 'geburt2'], ['fall', 'fieberkrampf'], ['med', 'lidocain']],
     quellen: ['SAA/BPR 2025, PDF-S. 87–92', 'Prüfungswissen Kap. 9, PDF-S. 275–277', 'Kompendium Themenbloecke A3 Reanimation Pädiatrie (NLS / PLS)']
@@ -301,8 +305,10 @@ window.ET_LERN.themen.push(
       'Den nächstgelegenen Grundversorger anfahren, weil er näher ist – oft falsch: geeignete Klinik / Cardiac Arrest Center nach Zuweisungskonzept.',
       'RR nur einmal messen – falsch: alle 1–3 Minuten, Ziel RRsys > 100 mmHg.',
       'Eisgekühlte Infusionen zur präklinischen Kühlung – falsch: Lungenödem, Re-Arrest, kein neurologischer Nutzen.',
-      'Mit pressendem, hypotonem Patienten sofort losfahren – falsch: erst Sedierung / Intubation durch NA und Kreislauf stabilisieren.',
-      'Kompendium Themenfeld 5: nach ROSC „Midazolam 0,1 mg/kgKG bis max. 10 mg“ – laut BPR optimiert der Notarzt (Analgo-)Sedierung und Relaxierung; die SAA Midazolam sieht Midazolam für den NotSan nur beim Krampfanfall und zur Analgosedierung mit Esketamin vor.'
+      'Mit pressendem, hypotonem Patienten sofort losfahren – falsch: erst Sedierung / Intubation durch NA und Kreislauf stabilisieren.'
+    ],
+    abw: [
+      { gilt: 'BPR: Nach ROSC optimiert der **Notarzt** (Analgo-)Sedierung und Relaxierung. Die SAA Midazolam sieht Midazolam für den NotSan nur beim Krampfanfall und zur Analgosedierung mit Esketamin vor.', lb: 'Nach ROSC „Midazolam 0,1 mg/kgKG bis max. 10 mg“' }
     ],
     links: [['algo', 'postrosc'], ['algo', 'als'], ['mega', 'vf'], ['med', 'sauerstoff'], ['med', 'vel'], ['med', 'glukose'], ['score', 'gcs'], ['fall', 'stemi'], ['ekg', 'stemi']],
     quellen: ['SAA/BPR 2025, PDF-S. 93–94', 'Prüfungswissen Kap. 9, PDF-S. 273–274', 'Kompendium Themenbloecke A3 Reanimation 02']

@@ -160,7 +160,7 @@ window.ET = window.ET || {};
     if (r.firstAnalysis == null) r.firstAnalysis = r.t;
     if (r.rh !== 'rosc' && cprReady()) r.rh = 'rosc';
     r.t += 5; r.phase = 'analyse';
-    cLog('info', 'Rhythmusanalyse', `Hands-off. ${RH_INFO[r.rh][2]}.`);
+    cLog('info', 'Rhythmusanalyse', 'Hands-off. Rhythmus am Monitor beurteilen.');   // Kritik 14, F2: Rhythmus erst nach der Entscheidung nennen
     cprDraw();
     cJump($('#cmain'));   // Kritik 13, F1: Rhythmus + Entscheidung sichtbar über der unteren Leiste
   }
@@ -175,12 +175,12 @@ window.ET = window.ET || {};
     }
     if (d === 'shock') {
       r.t += 3;
-      if (rh === 'vf') { r.shocks++; cLog('info', `${r.shocks}. Defibrillation`, r.s.mode === 'pls' ? `Schock mit 4 J/kg (${4 * r.s.kg} J). Sofort weiterdrücken.` : 'Schock abgegeben. Sofort weiterdrücken.'); }
+      if (rh === 'vf') { r.shocks++; cLog('info', `${r.shocks}. Defibrillation`, `${RH_INFO.vf[2]}: schockbar ✓. ` + (r.s.mode === 'pls' ? `Schock mit 4 J/kg (${4 * r.s.kg} J). Sofort weiterdrücken.` : 'Schock abgegeben. Sofort weiterdrücken.')); }
       else { r.wrong++; cErr(`Schock bei nicht schockbarem Rhythmus (${RH_INFO[rh][2]}).`); }
     } else {
       if (rh === 'vf') { r.missed++; cErr('Kammerflimmern nicht defibrilliert!'); }
       else if (rh === 'rosc') cErr('Organisierter Rhythmus: Puls tasten (< 10 s), um einen ROSC zu erkennen.', 'warn');
-      else cLog('info', 'Kein Schock', 'Defi entladen, sofort weiterdrücken.');
+      else cLog('info', 'Kein Schock', `${RH_INFO[rh][2]}: nicht schockbar ✓. Defi entladen, sofort weiterdrücken.`);
     }
     r.cyc++; r.cycStart = r.t; r.phase = 'cpr';
     if (rh !== 'rosc' && cprReady()) r.rh = 'rosc';

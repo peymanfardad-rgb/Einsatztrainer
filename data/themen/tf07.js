@@ -92,11 +92,13 @@ window.ET_LERN.themen.push(
       'TXA: **15 mg/kgKG, max. 1 g, über 15 min, ≤ 3 h nach Trauma**.'
     ],
     fallen: [
-      'Kompendium: Ziel-SpO₂ „94–98 %“ für jeden Traumapatienten – die **SAA Sauerstoff** nennt 92–96 % (94–98 % nur bei Schlaganfall / neurologischem Defizit und Post-ROSC). Entscheidend beim Trauma: **Hypoxie < 90 % vermeiden**.',
-      'Kompendium: Esketamin nasal „0,4 mg/kgKG“ und Midazolam pauschal „1 mg“ – **SAA: nasal / i.m. 1 mg/kgKG**; Midazolam bei Erwachsenen > 50 kgKG **2 mg**, 1 mg nur bei > 60 J., < 50 kgKG oder Kindern.',
-      'Kompendium: Morphin-KI „Schock / RRsys < 90“ – steht **nicht** in der SAA-KI-Liste (Überempfindlichkeit, Sopor / Koma, Atemdepression). Blutdruckabfall ist eine UAW → im Schock besser Esketamin.',
-      'Kompendium: VEL Kind „10–20 ml/kgKG“ – **SAA VEL: 10 ml/kgKG**, Repetition möglich.',
       'TXA beim **isolierten SHT** oder bei **Schwangeren** – SAA: nicht empfohlen bzw. Kontraindikation.'
+    ],
+    abw: [
+      { gilt: 'SAA Sauerstoff: **92–96 %** (94–98 % nur bei Schlaganfall / neurologischem Defizit und Post-ROSC). Entscheidend beim Trauma: **Hypoxie < 90 % vermeiden**.', lb: 'Ziel-SpO₂ „94–98 %“ für jeden Traumapatienten' },
+      { gilt: 'SAA Esketamin nasal / i.m.: **1 mg/kgKG**. Midazolam bei Erwachsenen > 50 kgKG **2 mg**, 1 mg nur bei > 60 J., < 50 kgKG oder Kindern.', lb: 'Esketamin nasal „0,4 mg/kgKG“ und Midazolam pauschal „1 mg“' },
+      { gilt: 'SAA Morphin-KI: Überempfindlichkeit, **Sopor / Koma, Atemdepression**; kein RR-Grenzwert. Blutdruckabfall ist eine UAW → im Schock besser Esketamin.', lb: 'Morphin-KI „Schock / RRsys < 90“' },
+      { gilt: 'SAA VEL Kind: **10 ml/kgKG**, Repetition möglich.', lb: 'VEL Kind „10–20 ml/kgKG“' }
     ],
     links: [['fall', 'trauma'], ['fall', 'becken'], ['fall', 'spannungspneu'], ['fall', 'arterie'], ['algo', 'blutung'], ['algo', 'schock'], ['algo', 'schmerzen'], ['mega', 'pea'],
       ['inv', 'tourniquet'], ['inv', 'becken'], ['inv', 'entlastung'], ['inv', 'io'], ['med', 'txa'], ['med', 'vel'], ['med', 'esketamin'], ['med', 'midazolam'], ['med', 'sauerstoff'], ['score', 'gcs']],
@@ -174,11 +176,13 @@ window.ET_LERN.themen.push(
       'Tastbarer Puls schließt ein **Kompartmentsyndrom** nicht aus.'
     ],
     fallen: [
-      'Kompendium: SpO₂-Ziel „94–98 %“ beim SHT – SAA Sauerstoff 92–96 %; entscheidend ist **nie unter 90 %**.',
-      'Kompendium: VEL Kind „10–20 ml/kgKG“ – **SAA VEL: 10 ml/kgKG**, Repetition möglich.',
-      'Kompendium: Morphin-KI „RRsys < 90“ – steht nicht in der SAA; beim SHT greifen aber die echten KI **Sopor / Koma** und **Atemdepression**.',
       '„Er hat ja getrunken“ – Alkohol erklärt **keine** Anisokorie und keine Eintrübung nach Sturz.',
       'Amputat **direkt auf Eis** oder in Wasser – führt zu Erfrierung bzw. Aufquellen; richtig ist die Doppelbeutelmethode.'
+    ],
+    abw: [
+      { gilt: 'SAA Sauerstoff: **92–96 %**; beim SHT entscheidend: **nie unter 90 %**.', lb: 'SpO₂-Ziel „94–98 %“ beim SHT' },
+      { gilt: 'SAA VEL Kind: **10 ml/kgKG**, Repetition möglich.', lb: 'VEL Kind „10–20 ml/kgKG“' },
+      { gilt: 'SAA Morphin-KI: **Sopor / Koma** und **Atemdepression** – beim SHT greifen genau diese; einen RR-Grenzwert nennt die SAA nicht.', lb: 'Morphin-KI „RRsys < 90“' }
     ],
     links: [['fall', 'sht'], ['fall', 'wirbelsaeule'], ['fall', 'trauma'], ['fall', 'arterie'], ['score', 'gcs'], ['score', 'nexus'], ['algo', 'neuro'], ['algo', 'schmerzen'],
       ['inv', 'achse'], ['inv', 'tourniquet'], ['med', 'esketamin'], ['med', 'midazolam'], ['med', 'fentanyl'], ['med', 'nalbuphin'], ['med', 'morphin'], ['med', 'txa'], ['med', 'vel']],
@@ -258,12 +262,14 @@ window.ET_LERN.themen.push(
       'Ertrinken: **5 Initialbeatmungen** – Hypoxie ist die Ursache.'
     ],
     fallen: [
-      'Kompendium: „spezielles Infrarot-Trommelfellthermometer“ für tiefe Temperaturen – **BPR Hypothermie: Infrarot-Tympano-Thermometer sind dafür nicht geeignet**, Ösophagus- oder rektale Messung.',
-      'Kompendium: VEL bei Verbrennung „erst ab > 15 % VKOF“ – das BPR nennt **keinen** solchen Grenzwert, nur Höchstmengen (1 l/h bzw. 10 ml/kgKG/h) und: bei < 10 % VKOF kann auf den Zugang verzichtet werden, wenn er nicht sofort gelingt und die Klinik in < 30 min erreicht ist.',
-      'Kompendium: Stromunfall „ausnahmslos 24-h-EKG-Überwachung“ – steht so **nicht im BPR** (dort: 12-Kanal-EKG, Behandlung nach Symptomen, Transport).',
-      'Kompendium: Hitzschlag „O₂ 10–15 l/min“ pauschal – **SAA Sauerstoff**: titriert 92–96 %, hochdosiert nur ohne Pulsoximetriesignal / kritisch krank.',
       'Cortison beim Inhalationstrauma – BPR: **keine Cortison-Gabe in jeglicher Form**.',
       'Ersthelfer kühlen seit 10 min mit dem Gartenschlauch → **sofort beenden**, nicht „noch 10 min weiter“.'
+    ],
+    abw: [
+      { gilt: 'BPR Hypothermie: **Infrarot-Tympano-Thermometer sind dafür nicht geeignet**; Ösophagus- oder rektale Messung.', lb: '„spezielles Infrarot-Trommelfellthermometer“ für tiefe Temperaturen' },
+      { gilt: 'BPR Verbrennung: **kein VKOF-Grenzwert** für VEL, nur Höchstmengen (1 l/h bzw. 10 ml/kgKG/h). Bei < 10 % VKOF kann auf den Zugang verzichtet werden, wenn er nicht sofort gelingt und die Klinik in < 30 min erreicht ist.', lb: 'VEL bei Verbrennung „erst ab > 15 % VKOF“' },
+      { gilt: 'BPR Stromunfall: **12-Kanal-EKG**, Behandlung nach Symptomen, Transport. Eine „ausnahmslose“ 24-h-Überwachung steht dort nicht.', lb: 'Stromunfall „ausnahmslos 24-h-EKG-Überwachung“' },
+      { gilt: 'SAA Sauerstoff: **titriert 92–96 %**, hochdosiert nur ohne Pulsoximetriesignal / kritisch krank.', lb: 'Hitzschlag „O₂ 10–15 l/min“ pauschal' }
     ],
     links: [['fall', 'verbrennung'], ['fall', 'verbrennung_kind'], ['fall', 'hypothermie'], ['fall', 'strom'], ['fall', 'co'], ['mega', 'asys'], ['mega', 'kind'], ['algo', 'als'], ['algo', 'pls'],
       ['med', 'vel'], ['med', 'sauerstoff'], ['med', 'salbu'], ['med', 'esketamin'], ['med', 'midazolam'], ['inv', 'io'], ['ekg', 'rhythm']],
