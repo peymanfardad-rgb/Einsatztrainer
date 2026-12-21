@@ -22,7 +22,7 @@ window.ET_ANLEITUNG = {
       id: 'tabs', icon: '🧭', t: 'Die vier Tabs',
       p: ['Unten (am PC oben) wechselst du zwischen vier Bereichen. Oben rechts ist dein **Profil** (auch ganz unten auf „Heute“).'],
       tabs: [
-        { name: 'Heute', href: '#/', icon: '☀️', text: 'Dein Startpunkt: Fall fortsetzen, Zufallsfall (ohne Titel – wie eine echte Alarmierung) – nach einem schwachen Fall zuerst „Nochmal“ –, Empfehlungen für heute und „Wiederholen“ mit Wissenslücke und fälligen Karten.' },
+        { name: 'Heute', href: '#/', icon: '☀️', text: 'Dein Startpunkt: beim allerersten Öffnen eine kurze Begrüßung, die verschwindet, sobald du irgendetwas lernst (Fall, Quiz, Karten …); solange du noch keinen Fall gespielt hast, steht „Ersten Fall spielen“ oben. Danach: Fall fortsetzen, Zufallsfall (ohne Titel – wie eine echte Alarmierung) – nach einem schwachen Fall zuerst „Nochmal“ –, Empfehlungen für heute und „Wiederholen“ mit Wissenslücke und fälligen Karten.' },
         { name: 'Training', href: '#/training', icon: '🚑', text: 'Selbst handeln und üben.', items: [
           ['Fälle', 'Mit Live-Monitor – von der Alarmierung bis zur Übergabe, mit Auswertung; dazu der Ordner ⚖️ Recht, Organisation & Kommunikation mit Entscheidungs-Szenarien (Geschichte in Abschnitten, nach jedem eine Frage)'],
           ['Prüfungssimulation', 'Fall, 30 Fragen und Megacode – wie im Examen'],
