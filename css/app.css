@@ -1903,3 +1903,37 @@ details.kbvoll{border:0;border-top:1px solid var(--line);border-radius:0;padding
 .edmiss li b{display:inline-block;min-width:1.4em}
 .edres .why{color:var(--ink);font-size:.92rem;line-height:1.4}
 @media (max-width:480px){.edmiss .askact{grid-template-columns:1fr}}
+
+/* 1.165.0 Tab „Prüfung“ (js/klausur.js): Termin, Zeitwahl, Modulstand, offene Aufgaben mit Selbstcheck */
+.pdate{margin:0 0 14px}
+.pdate>summary{display:flex;align-items:center;gap:12px;min-height:44px;cursor:pointer;list-style:none}
+.pdate>summary::-webkit-details-marker{display:none}
+.pdate .ptxt{flex:1;min-width:0}.pdate .why{display:block;color:var(--muted);font-size:.86rem}
+.pedit{color:var(--accent);font-weight:650}
+.pdate input[type=date]{min-height:44px;border-radius:8px;border:1px solid var(--field);background:var(--surface);color:var(--ink);font:inherit;padding:0 10px}
+.ptimes{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ptime{flex-direction:column;align-items:flex-start;gap:0;min-height:60px;padding:8px 14px;text-align:left;white-space:normal;line-height:1.3}
+.ptime span{font-size:.86rem;font-weight:400;color:var(--muted)}
+@media (min-width:760px){.ptimes{grid-template-columns:repeat(4,1fr)}}
+.pfacts{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:0 0 8px}.pfacts dt{color:var(--muted)}.pfacts dd{margin:0;font-weight:650}
+.pstate{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:8px}
+@media (min-width:760px){.pstate{grid-template-columns:repeat(3,1fr)}}
+.pst{display:grid;grid-template-columns:22px 1fr;gap:8px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.pst .ic{font-weight:800;color:var(--muted)}.pst.on .ic{color:var(--good)}
+.pst .why{display:block;color:var(--muted);font-size:.86rem;line-height:1.35}
+.pgo{margin:0 0 10px}
+.pcases{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.pcases .hrow{width:100%;font:inherit;text-align:left;cursor:pointer}
+.klage{margin:0 0 12px}.klage>p:last-child{margin-bottom:0}
+.ksit{margin:0 0 10px;padding:10px 12px;border-radius:8px;background:var(--warn-soft)}
+.kmode{display:flex;gap:8px;margin:10px 0}
+.kpap{margin:0;padding:12px;border:1px dashed var(--field);border-radius:8px}
+#ktxt{width:100%;border:1px solid var(--field);border-radius:8px;background:var(--surface);color:var(--ink);font:inherit;padding:10px 12px;resize:vertical}
+.kh{font-size:1rem;margin:14px 0 4px}
+.kown{margin:0;padding:10px 12px;border-radius:8px;background:var(--surface-2);overflow-wrap:anywhere}
+.ktask .fqp{align-items:flex-start}.ktask .fqp>span:not(.kp){flex:1;min-width:0}
+.kp{flex:none;color:var(--muted);font-size:.86rem;font-variant-numeric:tabular-nums}
+.kscore{margin:0 0 10px}
+.kmust>summary{min-height:44px;display:flex;align-items:center;font-weight:650;cursor:pointer}.kmust>p{margin:0 0 10px;max-width:72ch}
+.kup{margin:0 0 12px;padding:10px 12px;border-radius:8px;background:var(--warn-soft)}
+#presume{height:auto;padding:10px 22px;line-height:1.3}

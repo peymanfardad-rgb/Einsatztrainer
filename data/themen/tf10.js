@@ -26,7 +26,7 @@ window.ET_LERN.quellen.TF10 = 'Themenfeld-10-Kompendium (Sources/Themenfelder)';
 
 window.ET_LERN.themen.push(
   {
-    sub: 'tf10-recht', stand: '10.12.2026',
+    sub: 'tf10-recht', stand: '22.12.2026',
     kurz: 'Rund **70 % der Zwischenfälle** gehen auf menschliche Faktoren zurück – deshalb **CRM**: Closed Loop, 10-for-10, strukturierte Übergabe. Dazu das Recht im Einsatz: jede Maßnahme braucht **Indikation + Einwilligung** (BPR Aufklärung), die **Verweigerung** läuft nach BPR, die **Schweigepflicht** gilt auch gegenüber der Polizei, und Sonderrechte sind keine Vorfahrt.',
     abschnitte: [
       { t: 'Fehler entstehen im System', p: [
@@ -76,9 +76,36 @@ window.ET_LERN.themen.push(
         'Eigenunfall: anhalten, sichern, Verletzte versorgen, Polizei über die Leitstelle (§ 34 StVO)',
         '**Arbeitsunfall (SGB VII)**: äußeres, unfreiwilliges Ereignis im Dienst (auch Wegeunfall); Kostenträger BG / Unfallkasse, **D-Arzt**; Nadelstich = Arbeitsunfall',
         'NSV: Blutung anregen, desinfizieren, sofort D-Arzt / Betriebsarzt (**PEP möglichst < 2 h**, nach 72 h nicht mehr), Indexpatient, Unfallanzeige, Kontrollen',
-        '**MPBetreibV**: Anwendung nur nach dokumentierter **Einweisung** (§ 10, auch neue Software); Funktionsprüfung vor Gebrauch; **STK** (§ 11, aktive Geräte) / **MTK** (§ 14, Messgeräte); **MP-Buch** (§ 12); defekt → sperren, schwerwiegende Vorkommnisse an das **BfArM**',
+        '**MPBetreibV**: Anwendung nur nach **Einweisung** (§§ 4, 11; bei aktiven Geräten dokumentiert, auch nach größeren Software-Updates); Funktionsprüfung vor Gebrauch; **STK** (§ 12, aktive Geräte, spätestens alle 2 Jahre) / **MTK** (§ 15, Messgeräte, Blutdruck alle 2 Jahre); **MP-Buch** (§ 13); defekt → sperren, schwerwiegende Vorkommnisse unverzüglich an das **BfArM** (§ 3 MPAMIV)',
         'Kosten: 75–80 % Vorhaltekosten (v. a. Personal); Wirtschaftlichkeitsgebot § 12 SGB V; Transportscheine nicht selbst ändern (§ 267 StGB)'
-      ], q: 'Themenfeld-10-Kompendium, PDF-S. 10–12 (Lehrbuch)' }
+      ], q: 'Themenfeld-10-Kompendium, PDF-S. 10–12 (Lehrbuch); MPBetreibV 2025, MPAMIV (Stand 22.12.2026)' },
+      { t: 'Betäubungsmittel durch Notfallsanitäter', p: [
+        '**§ 13 Abs. 1b BtMG**: Notfallsanitäter dürfen BtM der Anlage III **ohne vorherige ärztliche Anordnung** geben, wenn sie nach **standardisierten ärztlichen Vorgaben in Textform** handeln, **nicht auf einen Arzt gewartet** werden kann und die Gabe **Gesundheitsgefahren abwendet oder erhebliche Beschwerden lindert**',
+        'Das Ziel darf ohne BtM nicht erreichbar sein (§ 13 Abs. 1 BtMG); die SAA verlangt Schulung und regelmäßige Zertifizierung',
+        '**Nachweis**: Wer nach Abs. 1b gibt, dokumentiert **Verbleib und Bestand** (§ 6 BtMVV); ein beauftragter Arzt verschreibt, eine Apotheke prüft die Vorräte **mindestens halbjährlich**',
+        'BtM **gesondert aufbewahren** und gegen unbefugte Entnahme sichern (§ 15 BtMG)'
+      ], q: 'BtMG, BtMVV (gesetze-im-internet.de, Stand 22.12.2026); SAA/BPR 2025, PDF-S. 9' },
+      { t: 'Wer entscheidet, wenn der Patient es nicht kann?', tab: [
+        ['Wer / was', 'Voraussetzung', 'Merke'],
+        ['Patientenverfügung (§ 1827 BGB)', 'volljährig, beim Verfassen einwilligungsfähig, **schriftlich**, konkrete Maßnahmen', 'bindet nur, wenn sie auf die **aktuelle Situation** passt; jederzeit formlos widerrufbar'],
+        ['Vorsorgebevollmächtigte (§ 1820 BGB)', 'Vollmacht für Gesundheitsfragen', 'Umfang prüfen, zeigen lassen'],
+        ['Betreuer (§ 1814 BGB)', 'vom Gericht bestellt', 'nur im genannten Aufgabenkreis'],
+        ['Ehegatte (§ 1358 BGB)', 'Partner wegen Bewusstlosigkeit oder Krankheit entscheidungsunfähig', 'höchstens **6 Monate**; nicht bei Trennung, Betreuer oder anderer Vollmacht'],
+        ['Niemand erreichbar', 'Maßnahme ist **unaufschiebbar**', '**mutmaßlicher Wille** (§ 630d Abs. 1 BGB), im Zweifel für das Leben']
+      ], q: 'BGB (gesetze-im-internet.de, Stand 22.12.2026); SAA/BPR 2025, PDF-S. 14, 18; Notfallsanitäter Heute, PDF-S. 118' },
+      { t: 'Minderjährige und Kinderschutz', p: [
+        '**Keine feste Altersgrenze** (BPR): unter 14 nicht einwilligungsfähig, über 16 oft schon; es zählen Alter, Reife und Schwere der Situation',
+        'Eltern nicht erreichbar und Kind nicht einwilligungsfähig → vorgehen wie bei unwirksamer Verweigerung Erwachsener: NA / TNA, gesetzliche Grundlage, dokumentieren',
+        'Verlangt das Kind Schweigen gegenüber den Eltern: **Einzelfall**, der BPR rät dringend zu **ärztlicher Unterstützung**',
+        '**§ 4 KKG** bei Verdacht auf Kindeswohlgefährdung: ansprechen und Hilfe anbieten (nur wenn das den Schutz nicht gefährdet) → Beratung durch erfahrene Fachkraft → **Jugendamt informieren ist erlaubt**; bei **dringender Gefahr unverzüglich**'
+      ], q: 'SAA/BPR 2025, PDF-S. 16; § 4 KKG (Stand 22.12.2026)' },
+      { t: 'Unterbringung gegen den Willen (PsychKG NRW)', p: [
+        '**Voraussetzungen (§ 11)**: krankheitsbedingtes Verhalten + **gegenwärtige**, **erhebliche** Selbst- oder Fremdgefährdung + **nicht anders abwendbar**; fehlende Behandlungsbereitschaft allein genügt nie',
+        '**Regelfall (§ 12)**: Amtsgericht ordnet an, auf Antrag der örtlichen Ordnungsbehörde mit ärztlichem Zeugnis',
+        '**Sofort (§ 14)**: bei Gefahr im Verzug nimmt die **Ordnungsbehörde** die Unterbringung vor – mit **ärztlichem Zeugnis** (höchstens vom Vortag, persönliche Untersuchung); danach unverzüglich Antrag beim Gericht. Ohne Beschluss bis zum **Ablauf des Folgetages** → Entlassung',
+        'Der Rettungsdienst **ordnet nichts an**: versorgen, Arzt holen, transportieren; Zwang übernimmt die Polizei',
+        'Andere Bundesländer haben eigene Gesetze (PsychKG, Unterbringungsgesetz)'
+      ], q: 'PsychKG NRW, Fassung ab 01.07.2025 (recht.nrw.de)' }
     ],
     merke: [
       'Jede Anordnung im Closed Loop – Name, Auftrag, Read-Back, Bestätigung.',
@@ -94,6 +121,7 @@ window.ET_LERN.themen.push(
     ],
     abw: [
       { gilt: 'BPR: Unterschrift des Patienten **empfehlenswert, nicht zwingend**; die Besatzung unterschreibt als Zeuge immer.', lb: 'Pat. „muss“ das Verweigerungsformular unterschreiben' },
+      { gilt: '**MPBetreibV 2025**: Einweisung §§ 4 und 11, STK **§ 12**, Medizinproduktebuch **§ 13**, MTK **§ 15**.', lb: 'Einweisung § 10, STK § 11, MP-Buch § 12, MTK § 14 (alte Zählung)' },
       { gilt: '**§ 1358 BGB** (seit 2023): befristetes Notvertretungsrecht für Ehegatten in Gesundheitsfragen (die SAA nennt noch die alten §§ 1896 / 1901c).', lb: '„Ehegatten haben keine Vertretungsbefugnis“' }
     ],
     links: [['score', 'fallen'], ['inv', 'standard'], ['mega', 'vf'], ['fall', 'hypervent'], ['fall', 'hypo'], ['sz', 'verweigerung'], ['sz', 'psych'], ['sz', 'beschwerde'], ['sz', 'doku'], ['sz', 'sonderrechte'], ['sz', 'medizinprodukte'], ['sz', 'englisch']],
@@ -378,6 +406,15 @@ window.ET_LERN.fragen.push(
   ['tf10-hyg', 'Welche Zielwerte nennt der BPR Sepsis?', ['Ziel-SpO₂ 92–96 %', 'Ziel-MAP ≥ 65 mmHg', 'angepasste Volumengabe mit VEL', 'RRsys ≥ 160 mmHg'], [0, 1, 2], 'Vorher prüfen: Dehydratation unwahrscheinlich, Sepsis wahrscheinlichste Ursache.', 'SAA/BPR 2025, PDF-S. 157'],
   ['tf10-hyg', 'Welche Aussage zur Kontamination stimmt?', ['Verunreinigung mit Erregern ohne deren Vermehrung', 'Erreger dringt ein und vermehrt sich', 'immer meldepflichtig', 'nur bei Viren möglich'], [0], 'Die zweite Aussage beschreibt eine Infektion.', 'TF10'],
 
+  // 1.165.0: Recht bei der Behandlung (Klausur 3)
+  ['tf10-recht', 'Wann darf ein Notfallsanitäter ein Betäubungsmittel ohne vorherige ärztliche Anordnung geben (§ 13 Abs. 1b BtMG)?', ['er handelt nach standardisierten ärztlichen Vorgaben in Textform', 'das Eintreffen eines Arztes kann nicht abgewartet werden', 'die Gabe wendet Gesundheitsgefahren ab oder lindert erhebliche Beschwerden', 'der Patient verlangt ausdrücklich ein Opioid'], [0, 1, 2], 'Das Ziel darf außerdem nicht ohne BtM erreichbar sein. Der Wunsch des Patienten ist keine Voraussetzung.', '§ 13 Abs. 1 und 1b BtMG; SAA/BPR 2025, PDF-S. 9'],
+  ['tf10-recht', 'Wer führt nach einer BtM-Gabe gemäß § 13 Abs. 1b BtMG den Nachweis über Verbleib und Bestand?', ['der Notfallsanitäter, der das Mittel gegeben hat', 'die Apotheke', 'die Leitstelle', 'der aufnehmende Klinikarzt'], [0], '§ 6 Abs. 2 BtMVV. Die Apotheke prüft die Vorräte mindestens halbjährlich.', '§ 6 BtMVV'],
+  ['tf10-recht', 'Welche Voraussetzungen hat eine Patientenverfügung nach § 1827 BGB?', ['der Verfasser ist volljährig und beim Verfassen einwilligungsfähig', 'sie ist schriftlich', 'sie nennt konkrete Maßnahmen, die auf die aktuelle Situation passen', 'ein Notar hat sie beglaubigt'], [0, 1, 2], 'Eine notarielle Beglaubigung verlangt § 1827 BGB nicht. Widerrufen kann man sie jederzeit formlos.', '§ 1827 BGB'],
+  ['tf10-recht', 'Wann entfällt das Notvertretungsrecht des Ehegatten nach § 1358 BGB?', ['die Ehegatten leben getrennt', 'der Patient hat eine andere Person für Gesundheitsfragen bevollmächtigt', 'für die Gesundheitssorge ist ein Betreuer bestellt', 'der Ehegatte ist älter als 75 Jahre'], [0, 1, 2], 'Es endet außerdem spätestens nach sechs Monaten. Ein Höchstalter gibt es nicht.', '§ 1358 Abs. 3 BGB'],
+  ['tf10-recht', 'Ein bewusstloser Patient braucht eine unaufschiebbare Maßnahme, niemand kann für ihn entscheiden. Was gilt?', ['sie darf ohne Einwilligung erfolgen, wenn sie seinem mutmaßlichen Willen entspricht', 'du musst auf einen gesetzlichen Vertreter warten', 'du brauchst zuerst einen Gerichtsbeschluss', 'der Arbeitgeber des Patienten darf entscheiden'], [0], '§ 630d Abs. 1 Satz 4 BGB; der BPR Aufklärung sieht dasselbe vor.', '§ 630d BGB; SAA/BPR 2025, PDF-S. 14'],
+  ['tf10-recht', 'Was sagt der BPR zur Einwilligungsfähigkeit von Minderjährigen?', ['es gibt keine feste Altersgrenze, geprüft wird im Einzelfall', 'Anhaltswert: unter 14 Jahren nicht einwilligungsfähig', 'Anhaltswert: über 16 Jahren oft schon einwilligungsfähig', 'ab 12 Jahren immer einwilligungsfähig'], [0, 1, 2], 'Es zählen Alter, Reife, Art und Schwere der Erkrankung im Einzelfall.', 'SAA/BPR 2025, PDF-S. 16'],
+  ['tf10-recht', 'Du siehst bei einem Kind gewichtige Anhaltspunkte für eine Misshandlung und eine dringende Gefahr. Was gilt nach § 4 KKG?', ['du sollst das Jugendamt unverzüglich informieren', 'die Schweigepflicht steht dem nicht entgegen', 'die Eltern müssen vorher zustimmen', 'nur Ärzte dürfen das Jugendamt informieren'], [0, 1], '§ 4 KKG gilt für alle Heilberufe mit staatlich geregelter Ausbildung. Die Betroffenen werden vorher informiert, außer das gefährdet den Schutz des Kindes.', '§ 4 Abs. 1 und 3 KKG'],
+  ['tf10-recht', 'Wer nimmt in Nordrhein-Westfalen eine sofortige Unterbringung nach § 14 PsychKG vor?', ['die örtliche Ordnungsbehörde', 'der Notfallsanitäter', 'die Angehörigen', 'der Ärztliche Leiter Rettungsdienst'], [0], 'Sie braucht ein aktuelles ärztliches Zeugnis und beantragt danach unverzüglich die Entscheidung des Amtsgerichts.', '§ 14 PsychKG NRW (Fassung ab 01.07.2025)'],
   // ---------- tf10-org ----------
   ['tf10-org', 'Wofür steht AAAA-C-EEEE im BPR Basismaßnahmen?', ['Atemgifte, Ausbreitung, Atomare Gefahren, Angstreaktion', 'Chemische / biologische Gefahrstoffe', 'Explosion, Erkrankung / Verletzung, Elektrizität, Einsturz', 'Alarmierung, Anfahrt, Ankunft, Abfahrt'], [0, 1, 2], 'Dazu allgemeine Gefahren: Wasser, Wetter, Verkehr, Dunkelheit.', 'SAA/BPR 2025, PDF-S. 73'],
   ['tf10-org', 'Wo stellst du den ersten RTW an einer Unfallstelle auf (BPR Basismaßnahmen)?', ['bei nötiger Verkehrsabsicherung in Fahrtrichtung vor die Einsatzstelle', 'sonst hinter die Einsatzstelle (sichere Abfahrt)', 'außerhalb von Aufstellflächen für Drehleiter oder RTH', 'möglichst mitten in die Gefahrenzone'], [0, 1, 2], 'Gleiche Rettungsmittel gesammelt aufstellen, nicht verteilt.', 'SAA/BPR 2025, PDF-S. 74'],
@@ -420,7 +457,7 @@ window.ET_LERN.karten.push(
   ['tf10-recht', 'Schweigepflicht – Grenzen?', ['§ 203 StGB: gegenüber jedem, auch Polizei; über den Tod hinaus', 'Bruch: Einwilligung', 'gesetzliche Meldepflicht (IfSG, § 138 StGB)', '§ 34 StGB bei gegenwärtiger Gefahr; Kinderschutz § 4 KKG'], 'TF10'],
   ['tf10-recht', 'Sonderrecht vs. Wegerecht?', ['§ 35 Abs. 5a: Befreiung bei höchster Eile, fahrzeugbezogen', '§ 35 Abs. 8: nur mit gebührender Sorgfalt', '§ 38: Wegerecht nur Blaulicht UND Horn', 'nie Vorfahrt; Polizei-Weisung geht vor'], 'TF10'],
   ['tf10-recht', 'Nadelstichverletzung – Stufenplan?', ['Blutung anregen, desinfizieren', 'sofort D-Arzt / Betriebsarzt – PEP möglichst < 2 h (max. 72 h)', 'Indexpatient klären (Einwilligung)', 'Unfallanzeige BG, Kontrollserologien'], 'TF10'],
-  ['tf10-recht', 'Medizinprodukte – Pflichten?', ['Einweisung vor Anwendung (§ 10), auch bei neuer Software', 'Funktionsprüfung vor Gebrauch', 'STK aktive Geräte / MTK Messgeräte, MP-Buch', 'defekt: sperren; Vorkommnis an BfArM'], 'TF10'],
+  ['tf10-recht', 'Medizinprodukte – Pflichten?', ['Einweisung vor Anwendung (§§ 4, 11 MPBetreibV 2025), auch nach größeren Software-Updates', 'Funktionsprüfung vor Gebrauch', 'STK aktive Geräte / MTK Messgeräte, MP-Buch', 'defekt: sperren; Vorkommnis an BfArM'], 'TF10'],
 
   // ---------- tf10-hyg ----------
   ['tf10-hyg', 'Angeborene vs. erworbene Abwehr?', ['angeboren: sofort, unspezifisch – Barrieren, Fresszellen, NK-Zellen, Komplement', 'erworben: nach Antigenkontakt, spezifisch, mit Gedächtnis', 'T-Zellen (zellulär) / B-Zellen → Plasmazellen → Antikörper'], 'TF10'],
@@ -432,6 +469,9 @@ window.ET_LERN.karten.push(
   ['tf10-hyg', 'BPR Sepsis – Screening und Ziele?', ['qSOFA: AF ≥ 22, RRsys ≤ 100, GCS < 15 – ab 2 Punkten', 'und / oder NEWS2 ≥ 5', 'Dehydratation abgrenzen', 'O₂ 92–96 %, Zugang, VEL bis MAP ≥ 65, Voranmeldung'], 'SAA/BPR 2025, PDF-S. 157'],
   ['tf10-hyg', 'Sepsis – Pathophysiologie?', ['fehlregulierte Wirtsantwort auf Infektion', 'NO → Vasodilatation (distributiver Schock)', 'Kapillarleck, Mikrothromben', 'Laktat > 2 mmol/l; qSOFA < 2 schließt nichts aus'], 'TF10'],
 
+  ['tf10-recht', 'Rechtfertigender Notstand (§ 34 StGB): Welche vier Voraussetzungen?', ['gegenwärtige Gefahr für ein Rechtsgut (z. B. Leben)', 'nicht anders abwendbar', 'geschütztes Interesse überwiegt wesentlich', 'Tat ist ein angemessenes Mittel'], '§ 34 StGB'],
+  ['tf10-recht', 'PsychKG NRW: Voraussetzungen einer Unterbringung gegen den Willen (§ 11)?', ['krankheitsbedingtes Verhalten', 'gegenwärtige, erhebliche Selbst- oder Fremdgefährdung', 'nicht anders abwendbar', 'fehlende Behandlungsbereitschaft allein genügt nicht'], '§ 11 PsychKG NRW (Fassung ab 01.07.2025)'],
+  ['tf10-recht', 'Beweislast nach § 630h BGB: Was passiert bei fehlender Dokumentation?', ['nicht dokumentierte gebotene Maßnahme: es wird vermutet, dass sie unterblieben ist', 'Aufklärung und Einwilligung muss die Behandlungsseite beweisen', 'Dokumentation 10 Jahre aufbewahren (§ 630f)'], '§§ 630f, 630h BGB'],
   // ---------- tf10-org ----------
   ['tf10-org', 'BPR Basismaßnahmen – Gefahren?', ['dynamisch beurteilen: Anfahrt, 50 m, Aufstellung, Einsatz', 'AAAA-C-EEEE + Wasser, Wetter, Verkehr, Dunkelheit', 'Ursache bekämpfen / Wirkung unterbrechen / Objekt entfernen', 'unkalkulierbar → Rückzug'], 'SAA/BPR 2025, PDF-S. 73–74'],
   ['tf10-org', 'Lagerung – wer wie?', ['Dyspnoe / Lungenödem: OK hoch', 'Volumenmangel: Beine hoch – außer 5 B', 'Schwangere: Linksseitenlage 15–30°', 'arterieller Verschluss tief, Thrombose hoch'], 'TF10'],

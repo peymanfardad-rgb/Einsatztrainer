@@ -1,0 +1,58 @@
+/* Tab „Prüfung“: Aufbau des Staatsexamens nach NotSan-APrV (§§ 15–17, Anlage 1) mit Modulen
+ * teile:  die Prüfungsteile, je Teil eine Liste von Modul-ids. par = Paragraf, tb = Themenbereiche der Anlage 1
+ * module: id → { t, kurz, aprv: ['6b'], lern: [Unterthemen mit Lernseite], links: [[Art, id]] wie in data/themen, mehr: [[hash, icon, Titel, Text]],
+ *           dat: 'k3-behandlung' = Datei mit offenen Prüfungsaufgaben (data/pruefung/<dat>.js, wird erst beim Üben geladen), pre = Anfang der Aufgaben-ids, n / p = Aufgaben / Punkte darin }
+ * Inhalte bleiben, wo sie sind (Lernseiten, Quiz, Karten, Fälle); ein Modul verlinkt sie nur. Neu sind allein die offenen Aufgaben.
+ * Ohne dat zeigt die App „Offene Prüfungsaufgaben folgen“. Aufbau der Aufgaben: .claude/skills/klausur/SKILL.md. */
+window.ET_PRUEF = {
+  ziel: 70,   // Trainingsziel der App in % – die APrV nennt nur Noten (§ 8), keine Prozentgrenzen
+  teile: [
+    { id: 'k1', art: 'Schriftlich', n: 'Klausur 1', t: 'Maßnahmen, Gefahrenabwehr, Algorithmen', icon: '📝', tb: '2 und 4', par: '§ 15 Abs. 1 Nr. 1', dauer: '120 Minuten',
+      wie: 'Eine von drei Aufsichtsarbeiten, jede an einem eigenen Tag. Du bearbeitest schriftlich gestellte Aufgaben.', module: ['k1-basis', 'k1-atemweg', 'k1-rea', 'k1-technik', 'k1-hygiene', 'k1-konzept'] },
+    { id: 'k2', art: 'Schriftlich', n: 'Klausur 2', t: 'Diagnostik, Therapie, lebenserhaltende Maßnahmen', icon: '📝', tb: '7', par: '§ 15 Abs. 1 Nr. 2', dauer: '120 Minuten',
+      wie: 'Der größte Themenbereich der Ausbildung (500 Stunden): Krankheitsbilder erkennen, behandeln und begründen.', module: ['k2-herz', 'k2-atmung', 'k2-neuro', 'k2-trauma', 'k2-gruppen', 'k2-pharma', 'k2-grundlagen'] },
+    { id: 'k3', art: 'Schriftlich', n: 'Klausur 3', t: 'Recht, Qualität, Wirtschaft, Beruf', icon: '⚖️', tb: '6 und 9', par: '§ 15 Abs. 1 Nr. 3', dauer: '120 Minuten',
+      wie: 'Recht, Qualitätsmanagement, wirtschaftliche und ökologische Rahmenbedingungen und die Entwicklung des Berufs.', module: ['k3-rd', 'k3-behandlung', 'k3-straf', 'k3-arbeit', 'k3-qm', 'k3-wirt', 'k3-gesund', 'k3-beruf'] },
+    { id: 'm', art: 'Mündlich', n: 'Mündliche Prüfung', t: '3 Themenbereiche, einzeln oder zu zweit', icon: '🗣️', tb: '1, 3 + 10, 7', par: '§ 16', dauer: '30–45 Minuten',
+      wie: 'Drei Abschnitte mit je zwei Fachprüfern. Im Abschnitt Diagnostik und Therapie prüft eine Ärztin oder ein Arzt mit.', module: ['m-lage', 'm-komm', 'm-medizin'] },
+    { id: 'p', art: 'Praktisch', n: 'Praktische Prüfung', t: '4 Fallbeispiele mit Fachgespräch', icon: '🚑', tb: 'Notfallversorgung', par: '§ 17', dauer: 'je 20–40 Minuten',
+      wie: 'Vier Fälle: internistisch, traumatologisch, Kreislaufstillstand mit Reanimation und ein weiterer. Mindestens einmal gehören Zielklinik, Leitstelle, Anmeldung und Übergabe dazu. Nach jedem Fall folgt ein Fachgespräch.', module: ['p-innere', 'p-trauma', 'p-rea', 'p-vier'] }
+  ],
+  module: {
+    // ---------- Klausur 1 (Themenbereiche 2 und 4)
+    'k1-basis': { t: 'Basismaßnahmen & Gefahrenabwehr', kurz: 'Eigenschutz, <c>ABCDE, Lagerung und Transport', lern: ['tf2-abcde', 'tf10-org'], mehr: [['#/herangehensweise', '🧭', 'Herangehensweise', 'Von der Einsatzstelle bis zur Übergabe']] },
+    'k1-atemweg': { t: 'Atemweg & Beatmung', kurz: 'Hilfsmittel, Techniken, CPAP / NIV', lern: ['tf3-a', 'tf3-tech', 'tf3-beat'], mehr: [['#/invasiv', '💉', 'Invasive Maßnahmen', 'Schritt für Schritt nach SAA']] },
+    'k1-rea': { t: 'Reanimation', kurz: 'ALS, PLS, NLS und die Phase danach', lern: ['tf5-als', 'tf5-pls', 'tf5-rosc', 'tf5-bes'], mehr: [['#/reanimation/megacode', '⚡', 'Megacode', 'Szenarien nach ALS und PLS']] },
+    'k1-technik': { t: 'Zugänge & invasive Maßnahmen', kurz: 'i.v., i.o., Tourniquet, Beckenschlinge, Entlastungspunktion', lern: ['tf9-inv'], mehr: [['#/skills', '🖐️', 'Skill-Trainer', 'Maßnahmen in der richtigen Reihenfolge']] },
+    'k1-hygiene': { t: 'Hygiene & Infektionsschutz', kurz: 'Desinfektion, Schutzausrüstung, Infektionstransport', lern: ['tf10-hyg'] },
+    'k1-konzept': { t: 'Algorithmen & Einsatzkonzepte', kurz: 'SAA / BPR anwenden, Großschadenslage', lern: ['tf2-ls', 'tf10-org'], mehr: [['#/leitsymptome', '🩺', 'Leitsymptome', 'Behandlungspfade nach BPR']] },
+    // ---------- Klausur 2 (Themenbereich 7)
+    'k2-herz': { t: 'Herz, Kreislauf & EKG', kurz: 'ACS, Rhythmusstörungen, Schock, Sepsis', lern: ['tf4-ekg', 'tf4-rhythm', 'tf4-acs', 'tf4-schock'], mehr: [['#/ekg', '📈', 'EKG-Trainer', 'Rhythmus und STEMI erkennen']] },
+    'k2-atmung': { t: 'Atmung', kurz: 'Asthma, COPD, Lungenödem, Lungenembolie', lern: ['tf3-krank'] },
+    'k2-neuro': { t: 'Neuro, Stoffwechsel, Abdomen, Vergiftung', kurz: 'Schlaganfall, Krampf, Blutzucker, Bauch, Anaphylaxie', lern: ['tf6-neuro', 'tf6-endo', 'tf6-abd', 'tf6-tox', 'tf6-spez'] },
+    'k2-trauma': { t: 'Trauma & Umwelt', kurz: 'Polytrauma, SHT, Verbrennung, Unterkühlung', lern: ['tf7-poly', 'tf7-spez', 'tf7-umwelt'] },
+    'k2-gruppen': { t: 'Kinder, Geburt, Psychiatrie', kurz: 'Besondere Patientengruppen', lern: ['tf8-kind', 'tf8-gyn', 'tf8-psych'] },
+    'k2-pharma': { t: 'Medikamente & Analgesie', kurz: 'Wirkung, Dosis, Kontraindikation nach SAA', lern: ['tf9-allg', 'tf9-analg', 'tf9-saa', 'tf9-gerin'], mehr: [['#/einsatz', '💊', 'Medikamente & Dosisrechner', 'Jede Anwendung nach SAA/BPR 2025']] },
+    'k2-grundlagen': { t: 'Anatomie & Physiologie', kurz: 'Die Grundlagen für jede Begründung', lern: ['tf1-term', 'tf1-zell', 'tf1-vns', 'tf1-anat', 'tf1-herz', 'tf1-atm'] },
+    // ---------- Klausur 3 (Themenbereiche 6 und 9)
+    'k3-rd': { t: 'Rettungsdienst- & Katastrophenschutzrecht', kurz: 'Wer organisiert, wer bezahlt, wer führt', aprv: ['6a'], lern: ['tf10-org'] },
+    'k3-behandlung': { t: 'Recht bei der Behandlung', kurz: 'Einwilligung, Vertretung, BtM, Medizinprodukte, PsychKG', aprv: ['6b'], lern: ['tf10-recht'], dat: 'k3-behandlung', pre: 'k3b', n: 32, p: 133,
+      links: [['sz', 'verweigerung'], ['sz', 'psych'], ['sz', 'beschwerde'], ['sz', 'medizinprodukte']] },
+    'k3-straf': { t: 'Straf-, Zivil- & Straßenverkehrsrecht', kurz: 'Schweigepflicht, Haftung, Sonder- und Wegerecht', aprv: ['6c'], lern: ['tf10-recht'], links: [['sz', 'sonderrechte'], ['sz', 'beschwerde']] },
+    'k3-arbeit': { t: 'Arbeits- & Arbeitsschutzrecht', kurz: 'Arbeitszeit, Unfallversicherung, Gefährdungsbeurteilung', aprv: ['6c'], lern: ['tf10-recht'], links: [['sz', 'arbeitsunfall']] },
+    'k3-qm': { t: 'Qualitätsmanagement & Dokumentation', kurz: 'PDCA, CIRS, Beschwerden, Datenschutz', aprv: ['6d'], lern: ['tf10-recht'], links: [['sz', 'doku'], ['sz', 'beschwerde']] },
+    'k3-wirt': { t: 'Wirtschaft & Ökologie', kurz: 'Finanzierung, Vergabe, Nachhaltigkeit', aprv: ['6'], lern: [] },
+    'k3-gesund': { t: 'Gesundheitssystem & Rettungsdienst im Vergleich', kurz: 'Deutschland, Bundesländer, Europa', aprv: ['9a', '9e'], lern: [] },
+    'k3-beruf': { t: 'Beruf, Berufspolitik & Fachenglisch', kurz: 'Eigenständigkeit, Zusammenarbeit, lebenslanges Lernen', aprv: ['9b', '9c', '9d'], lern: ['tf10-engl'], links: [['sz', 'englisch']] },
+    // ---------- Mündlich (§ 16)
+    'm-lage': { t: 'Notfälle erkennen & bewerten', kurz: 'Themenbereich 1: Lage, Leitsymptom, Priorität', lern: ['tf2-abcde', 'tf2-unters', 'tf2-scores', 'tf2-ls'], mehr: [['#/klinische-bilder', '🔎', 'Verdachtsdiagnose üben', 'Kurze Vignette, dann begründen']] },
+    'm-komm': { t: 'Kommunikation & Team', kurz: 'Themenbereiche 3 und 10: Gespräch, CRM, Übergabe', lern: ['tf2-anam', 'tf10-recht', 'tf10-psych', 'tf10-engl'], links: [['sz', 'psych'], ['sz', 'beschwerde'], ['sz', 'englisch']] },
+    'm-medizin': { t: 'Diagnostik & Therapie begründen', kurz: 'Themenbereich 7: „Warum machen Sie das?“', lern: ['tf4-acs', 'tf6-neuro', 'tf7-poly', 'tf9-saa'], mehr: [['#/krankheitsbilder', '📚', 'Krankheitsbilder', 'Prüfungsfragen mit Musterlösung'], ['#/faelle', '🚑', 'Fachwissen-Quiz nach dem Fall', 'Mit Warum-Fragen wie im Prüfungsgespräch']] },
+    // ---------- Praktisch (§ 17)
+    'p-innere': { t: 'Internistischer Notfall', kurz: 'Fallbeispiel mit Übergabe nach SINNHAFT', lern: [], links: [['fall', 'stemi'], ['fall', 'lungenoedem'], ['fall', 'asthma'], ['fall', 'sepsis'], ['fall', 'lae']] },
+    'p-trauma': { t: 'Traumatologischer Notfall', kurz: '<c>ABCDE, Blutung, Immobilisation', lern: [], links: [['fall', 'trauma'], ['fall', 'becken'], ['fall', 'spannungspneu'], ['fall', 'leiter'], ['fall', 'beifahrerin']] },
+    'p-rea': { t: 'Kreislaufstillstand mit Reanimation', kurz: 'Megacode Erwachsene und Kinder', lern: [], mehr: [['#/reanimation/megacode', '⚡', 'Megacode', 'Szenarien nach ALS und PLS']] },
+    'p-vier': { t: 'Das vierte Fallbeispiel', kurz: 'Der Prüfungsausschuss wählt frei – übe quer durch', lern: [], mehr: [['#/fall/zufall', '🚨', 'Zufallsfall', 'Ohne Titel und Diagnose, wie eine echte Alarmierung'], ['#/skills', '🖐️', 'Skill-Trainer', 'Einzelne Maßnahmen im Prüfungsmodus']] }
+  },
+  data: {}   // wird von data/pruefung/<dat>.js gefüllt
+};

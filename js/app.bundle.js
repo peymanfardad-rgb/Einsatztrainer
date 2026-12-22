@@ -11890,7 +11890,7 @@ window.ET_LERN.quellen.TF10 = 'Themenfeld-10-Kompendium (Sources/Themenfelder)';
 
 window.ET_LERN.themen.push(
   {
-    sub: 'tf10-recht', stand: '10.12.2026',
+    sub: 'tf10-recht', stand: '22.12.2026',
     kurz: 'Rund **70 % der Zwischenfälle** gehen auf menschliche Faktoren zurück – deshalb **CRM**: Closed Loop, 10-for-10, strukturierte Übergabe. Dazu das Recht im Einsatz: jede Maßnahme braucht **Indikation + Einwilligung** (BPR Aufklärung), die **Verweigerung** läuft nach BPR, die **Schweigepflicht** gilt auch gegenüber der Polizei, und Sonderrechte sind keine Vorfahrt.',
     abschnitte: [
       { t: 'Fehler entstehen im System', p: [
@@ -11940,9 +11940,36 @@ window.ET_LERN.themen.push(
         'Eigenunfall: anhalten, sichern, Verletzte versorgen, Polizei über die Leitstelle (§ 34 StVO)',
         '**Arbeitsunfall (SGB VII)**: äußeres, unfreiwilliges Ereignis im Dienst (auch Wegeunfall); Kostenträger BG / Unfallkasse, **D-Arzt**; Nadelstich = Arbeitsunfall',
         'NSV: Blutung anregen, desinfizieren, sofort D-Arzt / Betriebsarzt (**PEP möglichst < 2 h**, nach 72 h nicht mehr), Indexpatient, Unfallanzeige, Kontrollen',
-        '**MPBetreibV**: Anwendung nur nach dokumentierter **Einweisung** (§ 10, auch neue Software); Funktionsprüfung vor Gebrauch; **STK** (§ 11, aktive Geräte) / **MTK** (§ 14, Messgeräte); **MP-Buch** (§ 12); defekt → sperren, schwerwiegende Vorkommnisse an das **BfArM**',
+        '**MPBetreibV**: Anwendung nur nach **Einweisung** (§§ 4, 11; bei aktiven Geräten dokumentiert, auch nach größeren Software-Updates); Funktionsprüfung vor Gebrauch; **STK** (§ 12, aktive Geräte, spätestens alle 2 Jahre) / **MTK** (§ 15, Messgeräte, Blutdruck alle 2 Jahre); **MP-Buch** (§ 13); defekt → sperren, schwerwiegende Vorkommnisse unverzüglich an das **BfArM** (§ 3 MPAMIV)',
         'Kosten: 75–80 % Vorhaltekosten (v. a. Personal); Wirtschaftlichkeitsgebot § 12 SGB V; Transportscheine nicht selbst ändern (§ 267 StGB)'
-      ], q: 'Themenfeld-10-Kompendium, PDF-S. 10–12 (Lehrbuch)' }
+      ], q: 'Themenfeld-10-Kompendium, PDF-S. 10–12 (Lehrbuch); MPBetreibV 2025, MPAMIV (Stand 22.12.2026)' },
+      { t: 'Betäubungsmittel durch Notfallsanitäter', p: [
+        '**§ 13 Abs. 1b BtMG**: Notfallsanitäter dürfen BtM der Anlage III **ohne vorherige ärztliche Anordnung** geben, wenn sie nach **standardisierten ärztlichen Vorgaben in Textform** handeln, **nicht auf einen Arzt gewartet** werden kann und die Gabe **Gesundheitsgefahren abwendet oder erhebliche Beschwerden lindert**',
+        'Das Ziel darf ohne BtM nicht erreichbar sein (§ 13 Abs. 1 BtMG); die SAA verlangt Schulung und regelmäßige Zertifizierung',
+        '**Nachweis**: Wer nach Abs. 1b gibt, dokumentiert **Verbleib und Bestand** (§ 6 BtMVV); ein beauftragter Arzt verschreibt, eine Apotheke prüft die Vorräte **mindestens halbjährlich**',
+        'BtM **gesondert aufbewahren** und gegen unbefugte Entnahme sichern (§ 15 BtMG)'
+      ], q: 'BtMG, BtMVV (gesetze-im-internet.de, Stand 22.12.2026); SAA/BPR 2025, PDF-S. 9' },
+      { t: 'Wer entscheidet, wenn der Patient es nicht kann?', tab: [
+        ['Wer / was', 'Voraussetzung', 'Merke'],
+        ['Patientenverfügung (§ 1827 BGB)', 'volljährig, beim Verfassen einwilligungsfähig, **schriftlich**, konkrete Maßnahmen', 'bindet nur, wenn sie auf die **aktuelle Situation** passt; jederzeit formlos widerrufbar'],
+        ['Vorsorgebevollmächtigte (§ 1820 BGB)', 'Vollmacht für Gesundheitsfragen', 'Umfang prüfen, zeigen lassen'],
+        ['Betreuer (§ 1814 BGB)', 'vom Gericht bestellt', 'nur im genannten Aufgabenkreis'],
+        ['Ehegatte (§ 1358 BGB)', 'Partner wegen Bewusstlosigkeit oder Krankheit entscheidungsunfähig', 'höchstens **6 Monate**; nicht bei Trennung, Betreuer oder anderer Vollmacht'],
+        ['Niemand erreichbar', 'Maßnahme ist **unaufschiebbar**', '**mutmaßlicher Wille** (§ 630d Abs. 1 BGB), im Zweifel für das Leben']
+      ], q: 'BGB (gesetze-im-internet.de, Stand 22.12.2026); SAA/BPR 2025, PDF-S. 14, 18; Notfallsanitäter Heute, PDF-S. 118' },
+      { t: 'Minderjährige und Kinderschutz', p: [
+        '**Keine feste Altersgrenze** (BPR): unter 14 nicht einwilligungsfähig, über 16 oft schon; es zählen Alter, Reife und Schwere der Situation',
+        'Eltern nicht erreichbar und Kind nicht einwilligungsfähig → vorgehen wie bei unwirksamer Verweigerung Erwachsener: NA / TNA, gesetzliche Grundlage, dokumentieren',
+        'Verlangt das Kind Schweigen gegenüber den Eltern: **Einzelfall**, der BPR rät dringend zu **ärztlicher Unterstützung**',
+        '**§ 4 KKG** bei Verdacht auf Kindeswohlgefährdung: ansprechen und Hilfe anbieten (nur wenn das den Schutz nicht gefährdet) → Beratung durch erfahrene Fachkraft → **Jugendamt informieren ist erlaubt**; bei **dringender Gefahr unverzüglich**'
+      ], q: 'SAA/BPR 2025, PDF-S. 16; § 4 KKG (Stand 22.12.2026)' },
+      { t: 'Unterbringung gegen den Willen (PsychKG NRW)', p: [
+        '**Voraussetzungen (§ 11)**: krankheitsbedingtes Verhalten + **gegenwärtige**, **erhebliche** Selbst- oder Fremdgefährdung + **nicht anders abwendbar**; fehlende Behandlungsbereitschaft allein genügt nie',
+        '**Regelfall (§ 12)**: Amtsgericht ordnet an, auf Antrag der örtlichen Ordnungsbehörde mit ärztlichem Zeugnis',
+        '**Sofort (§ 14)**: bei Gefahr im Verzug nimmt die **Ordnungsbehörde** die Unterbringung vor – mit **ärztlichem Zeugnis** (höchstens vom Vortag, persönliche Untersuchung); danach unverzüglich Antrag beim Gericht. Ohne Beschluss bis zum **Ablauf des Folgetages** → Entlassung',
+        'Der Rettungsdienst **ordnet nichts an**: versorgen, Arzt holen, transportieren; Zwang übernimmt die Polizei',
+        'Andere Bundesländer haben eigene Gesetze (PsychKG, Unterbringungsgesetz)'
+      ], q: 'PsychKG NRW, Fassung ab 01.07.2025 (recht.nrw.de)' }
     ],
     merke: [
       'Jede Anordnung im Closed Loop – Name, Auftrag, Read-Back, Bestätigung.',
@@ -11958,6 +11985,7 @@ window.ET_LERN.themen.push(
     ],
     abw: [
       { gilt: 'BPR: Unterschrift des Patienten **empfehlenswert, nicht zwingend**; die Besatzung unterschreibt als Zeuge immer.', lb: 'Pat. „muss“ das Verweigerungsformular unterschreiben' },
+      { gilt: '**MPBetreibV 2025**: Einweisung §§ 4 und 11, STK **§ 12**, Medizinproduktebuch **§ 13**, MTK **§ 15**.', lb: 'Einweisung § 10, STK § 11, MP-Buch § 12, MTK § 14 (alte Zählung)' },
       { gilt: '**§ 1358 BGB** (seit 2023): befristetes Notvertretungsrecht für Ehegatten in Gesundheitsfragen (die SAA nennt noch die alten §§ 1896 / 1901c).', lb: '„Ehegatten haben keine Vertretungsbefugnis“' }
     ],
     links: [['score', 'fallen'], ['inv', 'standard'], ['mega', 'vf'], ['fall', 'hypervent'], ['fall', 'hypo'], ['sz', 'verweigerung'], ['sz', 'psych'], ['sz', 'beschwerde'], ['sz', 'doku'], ['sz', 'sonderrechte'], ['sz', 'medizinprodukte'], ['sz', 'englisch']],
@@ -12242,6 +12270,15 @@ window.ET_LERN.fragen.push(
   ['tf10-hyg', 'Welche Zielwerte nennt der BPR Sepsis?', ['Ziel-SpO₂ 92–96 %', 'Ziel-MAP ≥ 65 mmHg', 'angepasste Volumengabe mit VEL', 'RRsys ≥ 160 mmHg'], [0, 1, 2], 'Vorher prüfen: Dehydratation unwahrscheinlich, Sepsis wahrscheinlichste Ursache.', 'SAA/BPR 2025, PDF-S. 157'],
   ['tf10-hyg', 'Welche Aussage zur Kontamination stimmt?', ['Verunreinigung mit Erregern ohne deren Vermehrung', 'Erreger dringt ein und vermehrt sich', 'immer meldepflichtig', 'nur bei Viren möglich'], [0], 'Die zweite Aussage beschreibt eine Infektion.', 'TF10'],
 
+  // 1.165.0: Recht bei der Behandlung (Klausur 3)
+  ['tf10-recht', 'Wann darf ein Notfallsanitäter ein Betäubungsmittel ohne vorherige ärztliche Anordnung geben (§ 13 Abs. 1b BtMG)?', ['er handelt nach standardisierten ärztlichen Vorgaben in Textform', 'das Eintreffen eines Arztes kann nicht abgewartet werden', 'die Gabe wendet Gesundheitsgefahren ab oder lindert erhebliche Beschwerden', 'der Patient verlangt ausdrücklich ein Opioid'], [0, 1, 2], 'Das Ziel darf außerdem nicht ohne BtM erreichbar sein. Der Wunsch des Patienten ist keine Voraussetzung.', '§ 13 Abs. 1 und 1b BtMG; SAA/BPR 2025, PDF-S. 9'],
+  ['tf10-recht', 'Wer führt nach einer BtM-Gabe gemäß § 13 Abs. 1b BtMG den Nachweis über Verbleib und Bestand?', ['der Notfallsanitäter, der das Mittel gegeben hat', 'die Apotheke', 'die Leitstelle', 'der aufnehmende Klinikarzt'], [0], '§ 6 Abs. 2 BtMVV. Die Apotheke prüft die Vorräte mindestens halbjährlich.', '§ 6 BtMVV'],
+  ['tf10-recht', 'Welche Voraussetzungen hat eine Patientenverfügung nach § 1827 BGB?', ['der Verfasser ist volljährig und beim Verfassen einwilligungsfähig', 'sie ist schriftlich', 'sie nennt konkrete Maßnahmen, die auf die aktuelle Situation passen', 'ein Notar hat sie beglaubigt'], [0, 1, 2], 'Eine notarielle Beglaubigung verlangt § 1827 BGB nicht. Widerrufen kann man sie jederzeit formlos.', '§ 1827 BGB'],
+  ['tf10-recht', 'Wann entfällt das Notvertretungsrecht des Ehegatten nach § 1358 BGB?', ['die Ehegatten leben getrennt', 'der Patient hat eine andere Person für Gesundheitsfragen bevollmächtigt', 'für die Gesundheitssorge ist ein Betreuer bestellt', 'der Ehegatte ist älter als 75 Jahre'], [0, 1, 2], 'Es endet außerdem spätestens nach sechs Monaten. Ein Höchstalter gibt es nicht.', '§ 1358 Abs. 3 BGB'],
+  ['tf10-recht', 'Ein bewusstloser Patient braucht eine unaufschiebbare Maßnahme, niemand kann für ihn entscheiden. Was gilt?', ['sie darf ohne Einwilligung erfolgen, wenn sie seinem mutmaßlichen Willen entspricht', 'du musst auf einen gesetzlichen Vertreter warten', 'du brauchst zuerst einen Gerichtsbeschluss', 'der Arbeitgeber des Patienten darf entscheiden'], [0], '§ 630d Abs. 1 Satz 4 BGB; der BPR Aufklärung sieht dasselbe vor.', '§ 630d BGB; SAA/BPR 2025, PDF-S. 14'],
+  ['tf10-recht', 'Was sagt der BPR zur Einwilligungsfähigkeit von Minderjährigen?', ['es gibt keine feste Altersgrenze, geprüft wird im Einzelfall', 'Anhaltswert: unter 14 Jahren nicht einwilligungsfähig', 'Anhaltswert: über 16 Jahren oft schon einwilligungsfähig', 'ab 12 Jahren immer einwilligungsfähig'], [0, 1, 2], 'Es zählen Alter, Reife, Art und Schwere der Erkrankung im Einzelfall.', 'SAA/BPR 2025, PDF-S. 16'],
+  ['tf10-recht', 'Du siehst bei einem Kind gewichtige Anhaltspunkte für eine Misshandlung und eine dringende Gefahr. Was gilt nach § 4 KKG?', ['du sollst das Jugendamt unverzüglich informieren', 'die Schweigepflicht steht dem nicht entgegen', 'die Eltern müssen vorher zustimmen', 'nur Ärzte dürfen das Jugendamt informieren'], [0, 1], '§ 4 KKG gilt für alle Heilberufe mit staatlich geregelter Ausbildung. Die Betroffenen werden vorher informiert, außer das gefährdet den Schutz des Kindes.', '§ 4 Abs. 1 und 3 KKG'],
+  ['tf10-recht', 'Wer nimmt in Nordrhein-Westfalen eine sofortige Unterbringung nach § 14 PsychKG vor?', ['die örtliche Ordnungsbehörde', 'der Notfallsanitäter', 'die Angehörigen', 'der Ärztliche Leiter Rettungsdienst'], [0], 'Sie braucht ein aktuelles ärztliches Zeugnis und beantragt danach unverzüglich die Entscheidung des Amtsgerichts.', '§ 14 PsychKG NRW (Fassung ab 01.07.2025)'],
   // ---------- tf10-org ----------
   ['tf10-org', 'Wofür steht AAAA-C-EEEE im BPR Basismaßnahmen?', ['Atemgifte, Ausbreitung, Atomare Gefahren, Angstreaktion', 'Chemische / biologische Gefahrstoffe', 'Explosion, Erkrankung / Verletzung, Elektrizität, Einsturz', 'Alarmierung, Anfahrt, Ankunft, Abfahrt'], [0, 1, 2], 'Dazu allgemeine Gefahren: Wasser, Wetter, Verkehr, Dunkelheit.', 'SAA/BPR 2025, PDF-S. 73'],
   ['tf10-org', 'Wo stellst du den ersten RTW an einer Unfallstelle auf (BPR Basismaßnahmen)?', ['bei nötiger Verkehrsabsicherung in Fahrtrichtung vor die Einsatzstelle', 'sonst hinter die Einsatzstelle (sichere Abfahrt)', 'außerhalb von Aufstellflächen für Drehleiter oder RTH', 'möglichst mitten in die Gefahrenzone'], [0, 1, 2], 'Gleiche Rettungsmittel gesammelt aufstellen, nicht verteilt.', 'SAA/BPR 2025, PDF-S. 74'],
@@ -12284,7 +12321,7 @@ window.ET_LERN.karten.push(
   ['tf10-recht', 'Schweigepflicht – Grenzen?', ['§ 203 StGB: gegenüber jedem, auch Polizei; über den Tod hinaus', 'Bruch: Einwilligung', 'gesetzliche Meldepflicht (IfSG, § 138 StGB)', '§ 34 StGB bei gegenwärtiger Gefahr; Kinderschutz § 4 KKG'], 'TF10'],
   ['tf10-recht', 'Sonderrecht vs. Wegerecht?', ['§ 35 Abs. 5a: Befreiung bei höchster Eile, fahrzeugbezogen', '§ 35 Abs. 8: nur mit gebührender Sorgfalt', '§ 38: Wegerecht nur Blaulicht UND Horn', 'nie Vorfahrt; Polizei-Weisung geht vor'], 'TF10'],
   ['tf10-recht', 'Nadelstichverletzung – Stufenplan?', ['Blutung anregen, desinfizieren', 'sofort D-Arzt / Betriebsarzt – PEP möglichst < 2 h (max. 72 h)', 'Indexpatient klären (Einwilligung)', 'Unfallanzeige BG, Kontrollserologien'], 'TF10'],
-  ['tf10-recht', 'Medizinprodukte – Pflichten?', ['Einweisung vor Anwendung (§ 10), auch bei neuer Software', 'Funktionsprüfung vor Gebrauch', 'STK aktive Geräte / MTK Messgeräte, MP-Buch', 'defekt: sperren; Vorkommnis an BfArM'], 'TF10'],
+  ['tf10-recht', 'Medizinprodukte – Pflichten?', ['Einweisung vor Anwendung (§§ 4, 11 MPBetreibV 2025), auch nach größeren Software-Updates', 'Funktionsprüfung vor Gebrauch', 'STK aktive Geräte / MTK Messgeräte, MP-Buch', 'defekt: sperren; Vorkommnis an BfArM'], 'TF10'],
 
   // ---------- tf10-hyg ----------
   ['tf10-hyg', 'Angeborene vs. erworbene Abwehr?', ['angeboren: sofort, unspezifisch – Barrieren, Fresszellen, NK-Zellen, Komplement', 'erworben: nach Antigenkontakt, spezifisch, mit Gedächtnis', 'T-Zellen (zellulär) / B-Zellen → Plasmazellen → Antikörper'], 'TF10'],
@@ -12296,6 +12333,9 @@ window.ET_LERN.karten.push(
   ['tf10-hyg', 'BPR Sepsis – Screening und Ziele?', ['qSOFA: AF ≥ 22, RRsys ≤ 100, GCS < 15 – ab 2 Punkten', 'und / oder NEWS2 ≥ 5', 'Dehydratation abgrenzen', 'O₂ 92–96 %, Zugang, VEL bis MAP ≥ 65, Voranmeldung'], 'SAA/BPR 2025, PDF-S. 157'],
   ['tf10-hyg', 'Sepsis – Pathophysiologie?', ['fehlregulierte Wirtsantwort auf Infektion', 'NO → Vasodilatation (distributiver Schock)', 'Kapillarleck, Mikrothromben', 'Laktat > 2 mmol/l; qSOFA < 2 schließt nichts aus'], 'TF10'],
 
+  ['tf10-recht', 'Rechtfertigender Notstand (§ 34 StGB): Welche vier Voraussetzungen?', ['gegenwärtige Gefahr für ein Rechtsgut (z. B. Leben)', 'nicht anders abwendbar', 'geschütztes Interesse überwiegt wesentlich', 'Tat ist ein angemessenes Mittel'], '§ 34 StGB'],
+  ['tf10-recht', 'PsychKG NRW: Voraussetzungen einer Unterbringung gegen den Willen (§ 11)?', ['krankheitsbedingtes Verhalten', 'gegenwärtige, erhebliche Selbst- oder Fremdgefährdung', 'nicht anders abwendbar', 'fehlende Behandlungsbereitschaft allein genügt nicht'], '§ 11 PsychKG NRW (Fassung ab 01.07.2025)'],
+  ['tf10-recht', 'Beweislast nach § 630h BGB: Was passiert bei fehlender Dokumentation?', ['nicht dokumentierte gebotene Maßnahme: es wird vermutet, dass sie unterblieben ist', 'Aufklärung und Einwilligung muss die Behandlungsseite beweisen', 'Dokumentation 10 Jahre aufbewahren (§ 630f)'], '§§ 630f, 630h BGB'],
   // ---------- tf10-org ----------
   ['tf10-org', 'BPR Basismaßnahmen – Gefahren?', ['dynamisch beurteilen: Anfahrt, 50 m, Aufstellung, Einsatz', 'AAAA-C-EEEE + Wasser, Wetter, Verkehr, Dunkelheit', 'Ursache bekämpfen / Wirkung unterbrechen / Objekt entfernen', 'unkalkulierbar → Rückzug'], 'SAA/BPR 2025, PDF-S. 73–74'],
   ['tf10-org', 'Lagerung – wer wie?', ['Dyspnoe / Lungenödem: OK hoch', 'Volumenmangel: Beine hoch – außer 5 B', 'Schwangere: Linksseitenlage 15–30°', 'arterieller Verschluss tief, Thrombose hoch'], 'TF10'],
@@ -29222,12 +29262,13 @@ window.ET = window.ET || {};
     for (const [re, fn] of routes) { const m = path.match(re); if (m) { const tb = tabFor(path); if (tb) curTab = tb; fn(...m.slice(1).map(decodeURIComponent)); crumb(path); if (!PROFIL.some(p => path.startsWith(p))) lastMain = path; navState(path); requestAnimationFrame(() => setTitle()); if (ET.updateGapBadge) ET.updateGapBadge(); if (ET.updateSrsBadge) ET.updateSrsBadge(); return; } }
     location.hash = '#/';
   }
-  // 4 Tabs (Schritt 29): „tun“ = Training, „lesen“ = Wissen, „im Einsatz nachschlagen“ = Einsatz, „wiederholen“ = Heute.
+  // 5 Tabs (Schritt 29; „Prüfung“ seit 1.165.0): „tun“ = Training, „lesen“ = Wissen, „im Einsatz nachschlagen“ = Einsatz, „wiederholen“ = Heute.
   // Pfad → Tab: der längste passende Anfang gewinnt (/ekg = Training, /ekg/lex = Wissen; /reanimation = Einsatz, /reanimation/megacode = Training).
   const TABS = [
     { id: 'heute', href: '#/', name: 'Heute', hub: '/', paths: ['/luecken'] },
-    { id: 'training', href: '#/training', name: 'Training', hub: '/training', paths: ['/faelle', '/fall/', '/fallquiz', '/pruefung', '/reanimation/megacode', '/ekg', '/skills', '/lernen/quiz', '/klinische-bilder'] },
+    { id: 'training', href: '#/training', name: 'Training', hub: '/training', paths: ['/faelle', '/fall/', '/fallquiz', '/reanimation/megacode', '/ekg', '/skills', '/lernen/quiz', '/klinische-bilder'] },
     { id: 'wissen', href: '#/wissen', name: 'Wissen', hub: '/wissen', paths: ['/karten', '/themenfelder', '/lernen/thema', '/lernen/karten', '/krankheitsbilder', '/herangehensweise', '/ekg/lex'] },
+    { id: 'pruefung', href: '#/pruefung', name: 'Prüfung', hub: '/pruefung', paths: ['/pruefung/'] },
     { id: 'einsatz', href: '#/einsatz-ordner', name: 'Einsatz', hub: '/einsatz-ordner', paths: ['/einsatz', '/invasiv', '/reanimation', '/leitsymptome', '/score', '/medikamente'] }
   ];
   const PROFIL = ['/profil', '/lernstand', '/erfolge', '/anleitung'];   // Profil (Chip oben, kein Tab) – Rücksprung nach Heute
@@ -29240,7 +29281,7 @@ window.ET = window.ET || {};
     return best;
   }
   // Kritik 9, F3: Seiten, die aus zwei Tabs erreichbar sind, behalten den Tab, aus dem man kam (sonst Standard nach tabOf)
-  const SHARED = [['/lernen/quiz', ['training', 'wissen']], ['/karten', ['heute', 'wissen']], ['/luecken', ['heute', 'wissen']], ['/herangehensweise/abcde', ['wissen', 'einsatz']]];   // Schritt 36.2: <c>ABCDE auch aus Einsatz → Scores & Schemata
+  const SHARED = [['/lernen/quiz', ['training', 'wissen', 'pruefung']], ['/lernen/thema', ['wissen', 'pruefung']], ['/lernen/karten', ['wissen', 'pruefung']], ['/szenario', ['training', 'pruefung']], ['/karten', ['heute', 'wissen']], ['/luecken', ['heute', 'wissen']], ['/herangehensweise/abcde', ['wissen', 'einsatz']]];   // Schritt 36.2: <c>ABCDE auch aus Einsatz → Scores & Schemata
   let curTab = null;
   function tabFor(path) {
     const sh = SHARED.find(([p]) => path === p || path.startsWith(p + '/'));
@@ -29261,11 +29302,11 @@ window.ET = window.ET || {};
     const t = tabFor(path);
     $$('[data-tab]').forEach(a => a.classList.toggle('on', !!t && a.dataset.tab === t.id));
     const gc = document.getElementById('gchip'); if (gc) { if (PROFIL.some(p => path.startsWith(p))) gc.setAttribute('aria-current', 'page'); else gc.removeAttribute('aria-current'); }   // Kritik 13, F15
-    document.body.classList.toggle('playing', /^\/(fall\/(?![\w-]+\/auswertung)|reanimation\/megacode\/|pruefung\/quiz$)/.test(path));   // Kritik 10, F17: auch Megacode und schriftliche Prüfung ohne Tab-Leiste
+    document.body.classList.toggle('playing', /^\/(fall\/(?![\w-]+\/auswertung)|reanimation\/megacode\/|pruefung\/(quiz|lauf)$)/.test(path));   // Kritik 10, F17: auch Megacode und schriftliche Prüfung ohne Tab-Leiste
     document.body.classList.toggle('footfull', /^\/(profil|anleitung|einsatz)/.test(path));   // ausführliche Fußzeile nur hier (Impeccable Kritik 6, F24)
     document.body.classList.toggle('lookup', !!t && t.id === 'einsatz');
     document.body.classList.toggle('read', /^\/(lernen\/thema|herangehensweise|krankheitsbilder|wissen\/pruefungsfallen|anleitung)/.test(path));   // Lese-Seiten: Zeilenlänge ~75 Zeichen
-    document.body.classList.toggle('wide', /^\/(fall\/|reanimation\/megacode\/|pruefung)/.test(path));   // Seiten mit Spalten-Layout behalten die volle Breite (Impeccable F16)
+    document.body.classList.toggle('wide', /^\/(fall\/|reanimation\/megacode\/|pruefung\/(simulation|quiz|bericht))/.test(path));   // Seiten mit Spalten-Layout behalten die volle Breite (Impeccable F16)
     const look = lookupHref(path); if (look) noteRecent(look);
   }
   // „Zuletzt“ im Tab Einsatz (Impeccable Kritik 2, F16): zuletzt geöffnete Medikamente, Scores, Algorithmen, invasive Maßnahmen (nur auf dem Gerät, im Backup)
@@ -33803,10 +33844,9 @@ window.ET = window.ET || {};
   route(/^\/training$/, () => {
     const done = CASES.filter(c => P.best[c.id] != null).length, cpr = ET.CPR_SCEN || [], cprDone = cpr.filter(x => (P.cpr || {})[x.id] != null).length;
     const skOk = ET.SKILLS ? ET.SKILLS.filter(s => ((P.skills || {})[s.id] || {}).ok).length : 0;
-    app().innerHTML = `<div class="pagehead"><h1>Training</h1><p>Selbst handeln: Fälle spielen, Prüfung üben, gezielt drillen.</p></div>
-      ${ET.hubGroup('Simulation & Prüfung', [
+    app().innerHTML = `<div class="pagehead"><h1>Training</h1><p>Selbst handeln: Fälle spielen und gezielt drillen.</p></div>
+      ${ET.hubGroup('Simulation', [
         ['#/faelle', '🚑', 'Fälle', `${done}/${CASES.length} gespielt · mit Live-Monitor`, '', 'hl'],
-        ['#/pruefung', '📝', 'Prüfungssimulation', 'Fall, 30 Fragen und Megacode – wie im Examen'],
         ['#/reanimation/megacode', '⚡', 'Megacode', `${cprDone}/${cpr.length} Szenarien gespielt · ALS und PLS`]
       ])}
       ${ET.hubGroup('Gezielte Drills', [
@@ -34626,7 +34666,7 @@ window.ET = window.ET || {};
     const cpr = CPR_SCEN.find(x => P.cpr[x.id] == null) || CPR_SCEN.find(x => P.cpr[x.id] < 85);
     if (cpr) recs.push({ i: '❤️', t: `Megacode: ${cpr.title}`, d: P.cpr[cpr.id] == null ? 'Noch nicht gespielt.' : `Bestwert ${P.cpr[cpr.id]} %.`, h: `#/reanimation/megacode/${cpr.id}` });
     const lastExam = (P.exams || []).slice(-1)[0];
-    if (P.runs.length >= 5 && (!lastExam || Date.now() - lastExam.at > 7 * 864e5)) recs.push({ i: '📝', t: 'Prüfungssimulation', d: lastExam ? 'Letzte Simulation ist über eine Woche her.' : 'Fall, 30 Fragen und Megacode – wie im Examen.', h: '#/pruefung' });
+    if (P.runs.length >= 5 && (!lastExam || Date.now() - lastExam.at > 7 * 864e5)) recs.push({ i: '📝', t: 'Prüfungssimulation', d: lastExam ? 'Letzte Simulation ist über eine Woche her.' : 'Fall, 30 Fragen und Megacode.', h: '#/pruefung/simulation' });
     return recs.slice(0, 6);   // Heute zeigt höchstens 3 (Karten / Erster Fall werden dort ausgefiltert)
   }
   function todayHTML(first, skip) {   // first = erster Besuch: nur eine Empfehlung (Impeccable Kritik 2, F4); skip = Link, der schon als Knopf oben steht
@@ -34693,6 +34733,67 @@ window.ET = window.ET || {};
 })(window.ET);
 
 
+;// ---- data/pruefung/_index.js ----
+/* Tab „Prüfung“: Aufbau des Staatsexamens nach NotSan-APrV (§§ 15–17, Anlage 1) mit Modulen
+ * teile:  die Prüfungsteile, je Teil eine Liste von Modul-ids. par = Paragraf, tb = Themenbereiche der Anlage 1
+ * module: id → { t, kurz, aprv: ['6b'], lern: [Unterthemen mit Lernseite], links: [[Art, id]] wie in data/themen, mehr: [[hash, icon, Titel, Text]],
+ *           dat: 'k3-behandlung' = Datei mit offenen Prüfungsaufgaben (data/pruefung/<dat>.js, wird erst beim Üben geladen), pre = Anfang der Aufgaben-ids, n / p = Aufgaben / Punkte darin }
+ * Inhalte bleiben, wo sie sind (Lernseiten, Quiz, Karten, Fälle); ein Modul verlinkt sie nur. Neu sind allein die offenen Aufgaben.
+ * Ohne dat zeigt die App „Offene Prüfungsaufgaben folgen“. Aufbau der Aufgaben: .claude/skills/klausur/SKILL.md. */
+window.ET_PRUEF = {
+  ziel: 70,   // Trainingsziel der App in % – die APrV nennt nur Noten (§ 8), keine Prozentgrenzen
+  teile: [
+    { id: 'k1', art: 'Schriftlich', n: 'Klausur 1', t: 'Maßnahmen, Gefahrenabwehr, Algorithmen', icon: '📝', tb: '2 und 4', par: '§ 15 Abs. 1 Nr. 1', dauer: '120 Minuten',
+      wie: 'Eine von drei Aufsichtsarbeiten, jede an einem eigenen Tag. Du bearbeitest schriftlich gestellte Aufgaben.', module: ['k1-basis', 'k1-atemweg', 'k1-rea', 'k1-technik', 'k1-hygiene', 'k1-konzept'] },
+    { id: 'k2', art: 'Schriftlich', n: 'Klausur 2', t: 'Diagnostik, Therapie, lebenserhaltende Maßnahmen', icon: '📝', tb: '7', par: '§ 15 Abs. 1 Nr. 2', dauer: '120 Minuten',
+      wie: 'Der größte Themenbereich der Ausbildung (500 Stunden): Krankheitsbilder erkennen, behandeln und begründen.', module: ['k2-herz', 'k2-atmung', 'k2-neuro', 'k2-trauma', 'k2-gruppen', 'k2-pharma', 'k2-grundlagen'] },
+    { id: 'k3', art: 'Schriftlich', n: 'Klausur 3', t: 'Recht, Qualität, Wirtschaft, Beruf', icon: '⚖️', tb: '6 und 9', par: '§ 15 Abs. 1 Nr. 3', dauer: '120 Minuten',
+      wie: 'Recht, Qualitätsmanagement, wirtschaftliche und ökologische Rahmenbedingungen und die Entwicklung des Berufs.', module: ['k3-rd', 'k3-behandlung', 'k3-straf', 'k3-arbeit', 'k3-qm', 'k3-wirt', 'k3-gesund', 'k3-beruf'] },
+    { id: 'm', art: 'Mündlich', n: 'Mündliche Prüfung', t: '3 Themenbereiche, einzeln oder zu zweit', icon: '🗣️', tb: '1, 3 + 10, 7', par: '§ 16', dauer: '30–45 Minuten',
+      wie: 'Drei Abschnitte mit je zwei Fachprüfern. Im Abschnitt Diagnostik und Therapie prüft eine Ärztin oder ein Arzt mit.', module: ['m-lage', 'm-komm', 'm-medizin'] },
+    { id: 'p', art: 'Praktisch', n: 'Praktische Prüfung', t: '4 Fallbeispiele mit Fachgespräch', icon: '🚑', tb: 'Notfallversorgung', par: '§ 17', dauer: 'je 20–40 Minuten',
+      wie: 'Vier Fälle: internistisch, traumatologisch, Kreislaufstillstand mit Reanimation und ein weiterer. Mindestens einmal gehören Zielklinik, Leitstelle, Anmeldung und Übergabe dazu. Nach jedem Fall folgt ein Fachgespräch.', module: ['p-innere', 'p-trauma', 'p-rea', 'p-vier'] }
+  ],
+  module: {
+    // ---------- Klausur 1 (Themenbereiche 2 und 4)
+    'k1-basis': { t: 'Basismaßnahmen & Gefahrenabwehr', kurz: 'Eigenschutz, <c>ABCDE, Lagerung und Transport', lern: ['tf2-abcde', 'tf10-org'], mehr: [['#/herangehensweise', '🧭', 'Herangehensweise', 'Von der Einsatzstelle bis zur Übergabe']] },
+    'k1-atemweg': { t: 'Atemweg & Beatmung', kurz: 'Hilfsmittel, Techniken, CPAP / NIV', lern: ['tf3-a', 'tf3-tech', 'tf3-beat'], mehr: [['#/invasiv', '💉', 'Invasive Maßnahmen', 'Schritt für Schritt nach SAA']] },
+    'k1-rea': { t: 'Reanimation', kurz: 'ALS, PLS, NLS und die Phase danach', lern: ['tf5-als', 'tf5-pls', 'tf5-rosc', 'tf5-bes'], mehr: [['#/reanimation/megacode', '⚡', 'Megacode', 'Szenarien nach ALS und PLS']] },
+    'k1-technik': { t: 'Zugänge & invasive Maßnahmen', kurz: 'i.v., i.o., Tourniquet, Beckenschlinge, Entlastungspunktion', lern: ['tf9-inv'], mehr: [['#/skills', '🖐️', 'Skill-Trainer', 'Maßnahmen in der richtigen Reihenfolge']] },
+    'k1-hygiene': { t: 'Hygiene & Infektionsschutz', kurz: 'Desinfektion, Schutzausrüstung, Infektionstransport', lern: ['tf10-hyg'] },
+    'k1-konzept': { t: 'Algorithmen & Einsatzkonzepte', kurz: 'SAA / BPR anwenden, Großschadenslage', lern: ['tf2-ls', 'tf10-org'], mehr: [['#/leitsymptome', '🩺', 'Leitsymptome', 'Behandlungspfade nach BPR']] },
+    // ---------- Klausur 2 (Themenbereich 7)
+    'k2-herz': { t: 'Herz, Kreislauf & EKG', kurz: 'ACS, Rhythmusstörungen, Schock, Sepsis', lern: ['tf4-ekg', 'tf4-rhythm', 'tf4-acs', 'tf4-schock'], mehr: [['#/ekg', '📈', 'EKG-Trainer', 'Rhythmus und STEMI erkennen']] },
+    'k2-atmung': { t: 'Atmung', kurz: 'Asthma, COPD, Lungenödem, Lungenembolie', lern: ['tf3-krank'] },
+    'k2-neuro': { t: 'Neuro, Stoffwechsel, Abdomen, Vergiftung', kurz: 'Schlaganfall, Krampf, Blutzucker, Bauch, Anaphylaxie', lern: ['tf6-neuro', 'tf6-endo', 'tf6-abd', 'tf6-tox', 'tf6-spez'] },
+    'k2-trauma': { t: 'Trauma & Umwelt', kurz: 'Polytrauma, SHT, Verbrennung, Unterkühlung', lern: ['tf7-poly', 'tf7-spez', 'tf7-umwelt'] },
+    'k2-gruppen': { t: 'Kinder, Geburt, Psychiatrie', kurz: 'Besondere Patientengruppen', lern: ['tf8-kind', 'tf8-gyn', 'tf8-psych'] },
+    'k2-pharma': { t: 'Medikamente & Analgesie', kurz: 'Wirkung, Dosis, Kontraindikation nach SAA', lern: ['tf9-allg', 'tf9-analg', 'tf9-saa', 'tf9-gerin'], mehr: [['#/einsatz', '💊', 'Medikamente & Dosisrechner', 'Jede Anwendung nach SAA/BPR 2025']] },
+    'k2-grundlagen': { t: 'Anatomie & Physiologie', kurz: 'Die Grundlagen für jede Begründung', lern: ['tf1-term', 'tf1-zell', 'tf1-vns', 'tf1-anat', 'tf1-herz', 'tf1-atm'] },
+    // ---------- Klausur 3 (Themenbereiche 6 und 9)
+    'k3-rd': { t: 'Rettungsdienst- & Katastrophenschutzrecht', kurz: 'Wer organisiert, wer bezahlt, wer führt', aprv: ['6a'], lern: ['tf10-org'] },
+    'k3-behandlung': { t: 'Recht bei der Behandlung', kurz: 'Einwilligung, Vertretung, BtM, Medizinprodukte, PsychKG', aprv: ['6b'], lern: ['tf10-recht'], dat: 'k3-behandlung', pre: 'k3b', n: 32, p: 133,
+      links: [['sz', 'verweigerung'], ['sz', 'psych'], ['sz', 'beschwerde'], ['sz', 'medizinprodukte']] },
+    'k3-straf': { t: 'Straf-, Zivil- & Straßenverkehrsrecht', kurz: 'Schweigepflicht, Haftung, Sonder- und Wegerecht', aprv: ['6c'], lern: ['tf10-recht'], links: [['sz', 'sonderrechte'], ['sz', 'beschwerde']] },
+    'k3-arbeit': { t: 'Arbeits- & Arbeitsschutzrecht', kurz: 'Arbeitszeit, Unfallversicherung, Gefährdungsbeurteilung', aprv: ['6c'], lern: ['tf10-recht'], links: [['sz', 'arbeitsunfall']] },
+    'k3-qm': { t: 'Qualitätsmanagement & Dokumentation', kurz: 'PDCA, CIRS, Beschwerden, Datenschutz', aprv: ['6d'], lern: ['tf10-recht'], links: [['sz', 'doku'], ['sz', 'beschwerde']] },
+    'k3-wirt': { t: 'Wirtschaft & Ökologie', kurz: 'Finanzierung, Vergabe, Nachhaltigkeit', aprv: ['6'], lern: [] },
+    'k3-gesund': { t: 'Gesundheitssystem & Rettungsdienst im Vergleich', kurz: 'Deutschland, Bundesländer, Europa', aprv: ['9a', '9e'], lern: [] },
+    'k3-beruf': { t: 'Beruf, Berufspolitik & Fachenglisch', kurz: 'Eigenständigkeit, Zusammenarbeit, lebenslanges Lernen', aprv: ['9b', '9c', '9d'], lern: ['tf10-engl'], links: [['sz', 'englisch']] },
+    // ---------- Mündlich (§ 16)
+    'm-lage': { t: 'Notfälle erkennen & bewerten', kurz: 'Themenbereich 1: Lage, Leitsymptom, Priorität', lern: ['tf2-abcde', 'tf2-unters', 'tf2-scores', 'tf2-ls'], mehr: [['#/klinische-bilder', '🔎', 'Verdachtsdiagnose üben', 'Kurze Vignette, dann begründen']] },
+    'm-komm': { t: 'Kommunikation & Team', kurz: 'Themenbereiche 3 und 10: Gespräch, CRM, Übergabe', lern: ['tf2-anam', 'tf10-recht', 'tf10-psych', 'tf10-engl'], links: [['sz', 'psych'], ['sz', 'beschwerde'], ['sz', 'englisch']] },
+    'm-medizin': { t: 'Diagnostik & Therapie begründen', kurz: 'Themenbereich 7: „Warum machen Sie das?“', lern: ['tf4-acs', 'tf6-neuro', 'tf7-poly', 'tf9-saa'], mehr: [['#/krankheitsbilder', '📚', 'Krankheitsbilder', 'Prüfungsfragen mit Musterlösung'], ['#/faelle', '🚑', 'Fachwissen-Quiz nach dem Fall', 'Mit Warum-Fragen wie im Prüfungsgespräch']] },
+    // ---------- Praktisch (§ 17)
+    'p-innere': { t: 'Internistischer Notfall', kurz: 'Fallbeispiel mit Übergabe nach SINNHAFT', lern: [], links: [['fall', 'stemi'], ['fall', 'lungenoedem'], ['fall', 'asthma'], ['fall', 'sepsis'], ['fall', 'lae']] },
+    'p-trauma': { t: 'Traumatologischer Notfall', kurz: '<c>ABCDE, Blutung, Immobilisation', lern: [], links: [['fall', 'trauma'], ['fall', 'becken'], ['fall', 'spannungspneu'], ['fall', 'leiter'], ['fall', 'beifahrerin']] },
+    'p-rea': { t: 'Kreislaufstillstand mit Reanimation', kurz: 'Megacode Erwachsene und Kinder', lern: [], mehr: [['#/reanimation/megacode', '⚡', 'Megacode', 'Szenarien nach ALS und PLS']] },
+    'p-vier': { t: 'Das vierte Fallbeispiel', kurz: 'Der Prüfungsausschuss wählt frei – übe quer durch', lern: [], mehr: [['#/fall/zufall', '🚨', 'Zufallsfall', 'Ohne Titel und Diagnose, wie eine echte Alarmierung'], ['#/skills', '🖐️', 'Skill-Trainer', 'Einzelne Maßnahmen im Prüfungsmodus']] }
+  },
+  data: {}   // wird von data/pruefung/<dat>.js gefüllt
+};
+
+
 ;// ---- js/pruefung.js ----
 /* EinsatzTrainer – Prüfungssimulation: Fall + 30 Fragen (Zeitlimit) + Megacode mit Abschlussbericht */
 window.ET = window.ET || {};
@@ -34723,9 +34824,9 @@ window.ET = window.ET || {};
   function examBar() {
     let bar = document.getElementById('examBar');
     const path = (location.hash || '#/').slice(1);
-    const show = P.exam && !/^\/pruefung/.test(path);
+    const show = P.exam && !/^\/pruefung(\/(simulation|quiz|bericht)|$)/.test(path);
     if (!show) { if (bar) bar.hidden = true; return; }
-    if (!bar) { bar = document.createElement('a'); bar.id = 'examBar'; bar.className = 'exambar'; bar.href = '#/pruefung'; document.body.appendChild(bar); }
+    if (!bar) { bar = document.createElement('a'); bar.id = 'examBar'; bar.className = 'exambar'; bar.href = '#/pruefung/simulation'; document.body.appendChild(bar); }
     const done = stations(P.exam).filter(s => s.pct != null).length;
     bar.textContent = `Prüfungssimulation läuft (${done}/3 Stationen) – zur Übersicht`;
     bar.hidden = false;
@@ -34734,18 +34835,18 @@ window.ET = window.ET || {};
   setTimeout(examBar, 0);
 
   // ---------- Übersicht ----------
-  route(/^\/pruefung$/, () => {
+  route(/^\/pruefung\/simulation$/, () => {
     const ex = P.exam;
     const hist = P.exams.slice().reverse().slice(0, 8);
     if (!ex) {
-      app().innerHTML = `<div class="pagehead"><h1>Prüfungssimulation</h1><p>Wie im Staatsexamen: ein Fallbeispiel (praktisch), ${QN} Fragen aus allen 10 Themenfeldern in ${QTIME / 60} Minuten (schriftlich) und ein Megacode (Reanimation). Am Ende bekommst du einen Bericht mit deinen Stärken und Lücken.</p></div>
+      app().innerHTML = `<div class="pagehead"><a class="btn ghost sm" href="#/pruefung">← Prüfung</a><h1>Prüfungssimulation</h1><p>Kurzform zum Testen deines Stands: ein Fallbeispiel (praktisch), ${QN} Fragen aus allen 10 Themenfeldern in ${QTIME / 60} Minuten (schriftlich) und ein Megacode (Reanimation). Am Ende bekommst du einen Bericht mit deinen Stärken und Lücken.</p></div>
         <section class="panel"><div class="row"><button class="btn primary big" id="start">Neue Prüfung starten</button></div><p class="note"><b>Dauer:</b> etwa ${QTIME / 60 + 20} Minuten – Fall ca. 10, schriftlich ${QTIME / 60}, Megacode ca. 10. <b>Pause:</b> zwischen den Stationen jederzeit, die Prüfung bleibt gespeichert. Nur im schriftlichen Teil läuft die Uhr weiter, auch wenn du ihn verlässt.</p><p class="note">Die Stationen kannst du in beliebiger Reihenfolge machen. Bestanden = jede Station mindestens 70 %. Falsche Antworten landen in der Wissenslücke.</p></section>
         ${hist.length ? `<section class="panel"><h3>Bisherige Prüfungen</h3><ul class="checks">${hist.map((h, k) => `<li class="${h.pass ? 'ok' : 'no'}"><span class="ic">${h.pass ? '✓' : '✗'}</span><span>${new Date(h.at).toLocaleDateString('de-DE')}<span class="why">Fall ${h.case} % · Fragen ${h.quiz} % · Megacode ${h.cpr} %${h.qz ? ` · <a href="#/pruefung/bericht/${P.exams.length - 1 - k}">Bericht ansehen</a>` : ''}</span></span><span class="pts">${h.total} %</span></li>`).join('')}</ul></section>` : ''}`;
       $('#start').onclick = () => { newExam(); render(); };
       return;
     }
     const st = stations(ex), all = st.every(s => s.pct != null);
-    app().innerHTML = `<div class="pagehead"><h1>Prüfungssimulation</h1><p>Gestartet ${new Date(ex.at).toLocaleString('de-DE', { dateStyle: 'short', timeStyle: 'short' })}. Bearbeite alle drei Stationen.</p></div>
+    app().innerHTML = `<div class="pagehead"><a class="btn ghost sm" href="#/pruefung">← Prüfung</a><h1>Prüfungssimulation</h1><p>Gestartet ${new Date(ex.at).toLocaleString('de-DE', { dateStyle: 'short', timeStyle: 'short' })}. Bearbeite alle drei Stationen.</p></div>
       <div class="cards">${st.map((s, i) => `<a class="case" href="${s.href}"><div class="case-top"><span class="tag">Station ${i + 1}</span>${s.pct != null ? `<span class="best ${s.pct >= 70 ? 'good' : 'bad'}">${s.pct} %</span>` : ''}</div><h3>${esc(s.t)}</h3><p>${esc(s.d)}</p><div class="case-bot"><span class="go">${s.pct != null ? 'Erledigt' : 'Starten'}</span></div></a>`).join('')}</div>
       <div class="row">${all ? '<button class="btn primary big" id="fin">Prüfung abschließen & Bericht</button>' : '<p class="note">Der Bericht wird freigeschaltet, sobald alle drei Stationen erledigt sind.</p>'}<button class="btn ghost" id="abort">Prüfung abbrechen</button></div>`;
     if (all) $('#fin').onclick = () => finish();
@@ -34754,8 +34855,8 @@ window.ET = window.ET || {};
 
   // ---------- Schriftlicher Teil ----------
   route(/^\/pruefung\/quiz$/, () => {
-    const ex = P.exam; if (!ex) { location.hash = '#/pruefung'; return; }
-    if (ex.quiz) { location.hash = '#/pruefung'; return; }
+    const ex = P.exam; if (!ex) { location.hash = '#/pruefung/simulation'; return; }
+    if (ex.quiz) { location.hash = '#/pruefung/simulation'; return; }
     // Entwurf in P.exam.quizDraft: Fragen, Antworten und aktuelle Frage bleiben erhalten, wenn man die Seite verlässt
     // (Zurück-Link, Menü) – beim Wiederkommen geht es dort weiter; die Zeit läuft wie in der Prüfung weiter.
     if (!ex.quizDraft) {
@@ -34778,11 +34879,11 @@ window.ET = window.ET || {};
         if (!ok) gapAdd('q:' + q.id, { src: 'Prüfungssimulation: ' + SUBS[q.sub].name, top: SUBS[q.sub].name, front: q.q, back: okList(q.o, q.k) + (q.e ? `<p>${esc(q.e)}</p>` : '') });
       });
       ex.quiz = { pct: Math.round(right / qs.length * 100), right, n: qs.length, per, sec: QTIME - left(), wrong: qs.filter(q => !q.ok).map(q => ({ q: q.q, a: q.k.map(j => q.o[j]) })) };
-      save(); location.hash = '#/pruefung';
+      save(); location.hash = '#/pruefung/simulation';
     };
     const show = () => {
       const q = qs[i];
-      app().innerHTML = `<div class="pagehead"><a class="btn ghost sm" href="#/pruefung" id="qleave">← Übersicht</a><h1>Schriftlicher Teil</h1></div>
+      app().innerHTML = `<div class="pagehead"><a class="btn ghost sm" href="#/pruefung/simulation" id="qleave">← Übersicht</a><h1>Schriftlicher Teil</h1></div>
         <div class="qsticky"><p class="qclk"><b id="clk">${mmss(left())}</b> verbleibend · Frage ${i + 1} von ${qs.length} · ${qs.filter(x => x.sel.length).length} beantwortet</p><div class="qprog"><i style="width:${i / qs.length * 100}%"></i></div></div>
         <section class="panel quiz"><p class="eyebrow">${esc(SUBS[q.sub].tf.n + ' · ' + SUBS[q.sub].name)}</p><h2 class="qq">${esc(q.q)}</h2><p class="note">Eine oder mehrere Antworten sind richtig.</p>
           <div class="mc">${q.o.map((o, j) => `<button type="button" class="mco ${q.sel.includes(j) ? 'on' : ''}" data-j="${j}" aria-pressed="${q.sel.includes(j)}"><span class="box"></span><span>${esc(o)}</span></button>`).join('')}</div>
@@ -34815,12 +34916,12 @@ window.ET = window.ET || {};
   route(/^\/pruefung\/bericht\/(\d+)$/, (n) => report(+n));
   function report(n) {
     const h = P.exams[n];
-    if (!h || !h.qz) { location.replace('#/pruefung'); return; }
+    if (!h || !h.qz) { location.replace('#/pruefung/simulation'); return; }
     const { case: cs, cpr: cp, total, pass } = h, qz = { pct: h.quiz, ...h.qz };
     const per = L.felder.map(f => ({ f, ...(qz.per[f.id] || { r: 0, n: 0 }) }));
     const weak = per.filter(x => x.n && x.r / x.n < 0.67);
     const c = CASES.find(x => x.id === h.caseId), s = CPR_SCEN.find(x => x.id === h.cprId);
-    app().innerHTML = `<div class="pagehead"><a class="btn ghost sm" href="#/pruefung">← Prüfungssimulation</a><h1>Prüfungsbericht</h1><p>${new Date(h.at).toLocaleDateString('de-DE')} · jederzeit wieder aufrufbar unter Prüfungssimulation → Bisherige Prüfungen</p></div>
+    app().innerHTML = `<div class="pagehead"><a class="btn ghost sm" href="#/pruefung/simulation">← Prüfungssimulation</a><h1>Prüfungsbericht</h1><p>${new Date(h.at).toLocaleDateString('de-DE')} · jederzeit wieder aufrufbar unter Prüfungssimulation → Bisherige Prüfungen</p></div>
       <section class="panel center"><div class="score">${total}<small> % gesamt</small></div><div class="meter"><i class="${pass ? 'good' : 'bad'}" style="width:${total}%"></i></div>
         <p class="verdict">${pass ? '✓ Bestanden – jede Station mindestens 70 %.' : '✗ Nicht bestanden – mindestens eine Station unter 70 %.'}</p></section>
       <div class="result"><div class="stack">
@@ -34840,6 +34941,264 @@ window.ET = window.ET || {};
   }
 
   Object.assign(ET, { examBar });
+})(window.ET);
+
+
+;// ---- js/klausur.js ----
+/* EinsatzTrainer – Tab „Prüfung“ (1.165.0): Vorbereitung nach dem Aufbau des Staatsexamens (NotSan-APrV §§ 15–17)
+ * Seiten: #/pruefung (Übersicht) · #/pruefung/teil/<id> · #/pruefung/modul/<id> · #/pruefung/lauf (laufende Übung) · #/pruefung/ergebnis. Die Simulation liegt in js/pruefung.js.
+ * Daten: data/pruefung/_index.js (Teile, Module, Links) und data/pruefung/<dat>.js (Fälle mit offenen Aufgaben, erst beim Üben geladen).
+ * Speicher P.klausur (Sicherung automatisch; Zurücksetzen und Laden in js/lernstand.js):
+ *   datum  'JJJJ-MM-TT' erster Prüfungstag · papier true = Antworten auf Papier
+ *   t      { <Aufgabe>: { b: Bestwert %, l: zuletzt %, n: Versuche, at, g: [bis zu 2 Tage mit ≥ Ziel] } } – „sicher“ = an zwei Tagen ≥ Ziel
+ *   lauf   laufende Übung (Entwürfe bleiben beim Verlassen erhalten) · runs die letzten 30 Übungen
+ * Bewertung = Selbstcheck mit Kernpunkten; unter 60 % kommt die Aufgabe als Karte in die Wissenslücke (Schlüssel kw:<Aufgabe>). */
+window.ET = window.ET || {};
+(function (ET) {
+  'use strict';
+  const { $, $$, esc, rt, app, P, save, route, render, shuffle, gapAdd, SRS, SUBS, THEMEN, mastery, resolveLink } = ET;
+  const PR = window.ET_PRUEF, ZIEL = PR.ziel, LUECKE = 60;
+  const K = () => (P.klausur = P.klausur || {});
+  const teilOf = (mod) => PR.teile.find(t => t.module.includes(mod));
+  const plain = (s) => String(s).replace(/\*\*/g, '');
+
+  // ---------- Daten bei Bedarf laden (offline aus dem Speicher der App) ----------
+  function load(dat) {
+    if (PR.data[dat]) return Promise.resolve(PR.data[dat]);
+    return new Promise((ok, no) => {
+      const s = document.createElement('script'); s.src = 'data/pruefung/' + dat + '.js';
+      s.onload = () => PR.data[dat] ? ok(PR.data[dat]) : no(new Error('Aufgabendatei ohne Inhalt: ' + dat));
+      s.onerror = () => no(new Error('Die Aufgaben konnten nicht geladen werden (' + dat + ').'));
+      document.head.appendChild(s);
+    });
+  }
+  const tasksOf = (D) => D.faelle.flatMap(f => f.aufgaben.map(a => ({ f, a })));
+  const find = (D, id) => tasksOf(D).find(x => x.a.id === id);
+  const maxP = (a) => a.p;
+  const ticked = (a, idx) => Math.min(a.p, (idx || []).reduce((s, i) => s + (a.punkte[i] ? a.punkte[i].p : 0), 0));
+
+  // Prüfung einer Aufgabendatei (Selbsttest und Skill /klausur)
+  function validate(dat, D) {
+    const bad = [], ids = new Set(), e = (t) => bad.push(dat + ': ' + t);
+    const mod = Object.values(PR.module).find(m => m.dat === dat);
+    if (!D || !Array.isArray(D.faelle) || !D.faelle.length) return [dat + ': keine Fälle'];
+    if (!D.stand) e('stand fehlt');
+    D.faelle.forEach(f => {
+      if (!f.id || !f.titel || !f.kurz || !(f.lage || []).length) e(`Fall ${f.id || '?'}: id, titel, kurz oder lage fehlt`);
+      if ((f.aufgaben || []).length < 6) e(`${f.id}: weniger als 6 Aufgaben`);
+      (f.aufgaben || []).forEach(a => {
+        if (!a.id || ids.has(a.id)) e('Aufgaben-id fehlt oder doppelt: ' + a.id); ids.add(a.id);
+        if (!OPS[a.op]) e(`${a.id}: unbekannter Operator ${a.op}`);
+        if (!a.q || !a.muster || !a.src) e(`${a.id}: Frage, Musterlösung oder Quelle fehlt`);
+        if (!Array.isArray(a.punkte) || a.punkte.length < 3) e(`${a.id}: weniger als 3 Kernpunkte`);
+        else if (a.punkte.reduce((s, x) => s + x.p, 0) < a.p || !(a.p > 0)) e(`${a.id}: Kernpunkte ergeben weniger als ${a.p} Punkte`);
+      });
+    });
+    if (mod) { const all = tasksOf(D); if (mod.n !== all.length || mod.p !== all.reduce((s, x) => s + x.a.p, 0)) e(`n / p in _index.js passen nicht (${all.length} Aufgaben, ${all.reduce((s, x) => s + x.a.p, 0)} Punkte)`);
+      if (all.some(x => !x.a.id.startsWith(mod.pre + '-'))) e('Aufgaben-ids passen nicht zu pre'); }
+    return bad;
+  }
+  // Operatoren (Aufforderungsverben): was die Antwort leisten muss
+  const OPS = { Nennen: 'Kurz auflisten, Stichworte genügen.', Beschreiben: 'Den Ablauf geordnet in eigenen Worten darstellen.', 'Erläutern': 'Den Zusammenhang verständlich machen und sagen, warum.', Vergleichen: 'Unterschiede und Gemeinsamkeiten gegenüberstellen.',
+    Beurteilen: 'Die Lage einschätzen und mit Regeln oder Befunden begründen.', 'Begründen': 'Gründe angeben, möglichst mit Rechtsgrundlage oder Wirkung.', Zuordnen: 'Zu jedem Punkt die passende Aufgabe nennen.', Ableiten: 'Aus den Angaben im Fall Schlüsse ziehen.' };
+
+  // ---------- Stand je Aufgabe / Modul ----------
+  const T = () => (K().t = K().t || {});
+  const safe = (id) => ((T()[id] || {}).g || []).length >= 2;
+  function modState(id) {
+    const m = PR.module[id], subs = m.lern || [], ids = m.pre ? Object.keys(T()).filter(k => k.startsWith(m.pre + '-')) : [];
+    const read = subs.filter(s => (P.lernSeen || {})[s]).length;
+    const ms = subs.map(s => mastery(s)), n = ms.reduce((s, x) => s + x.n, 0), a = ms.reduce((s, x) => s + x.a, 0);
+    const sich = ids.filter(safe).length, done = ids.length;
+    return { subs: subs.length, read, n, a, done, sich, tn: m.dat ? m.n : 0,
+      gelesen: subs.length ? read === subs.length : null, geuebt: n ? a / n >= 0.5 : null, reif: m.dat ? sich === m.n : null, any: read > 0 || a > 0 || done > 0 };
+  }
+  const chip = (on, name, txt) => `<li class="pst${on ? ' on' : ''}"><span class="ic" aria-hidden="true">${on ? '✓' : '○'}</span><span><b>${name}</b><span class="why">${txt}</span></span></li>`;
+  const stateLine = (s) => { const o = []; if (s.subs) o.push(`${s.read}/${s.subs} gelesen`); if (s.n) o.push(`${Math.round(s.a / s.n * 100)} % geübt`); if (s.tn) o.push(`${s.sich}/${s.tn} Aufgaben sicher`); return o.join(' · '); };
+
+  // ---------- Übersicht ----------
+  const DAY = 864e5;
+  const dateTxt = (iso) => new Date(iso + 'T12:00').toLocaleDateString('de-DE', { day: 'numeric', month: 'long', year: 'numeric' });
+  function daysLeft() { const d = K().datum; if (!d) return null; const t = new Date(d + 'T00:00'), n = new Date(); n.setHours(0, 0, 0, 0); return Math.round((t - n) / DAY); }
+  function countdown() {
+    const n = daysLeft(), d = K().datum;
+    const txt = n == null ? '<b>Wann ist deine erste Prüfung?</b><span class="why">Mit dem Termin siehst du hier, wie viel Zeit bleibt.</span>'
+      : n > 0 ? `<b>Noch ${n} ${n === 1 ? 'Tag' : 'Tage'} bis zur Prüfung</b><span class="why">${dateTxt(d)}${n >= 14 ? ` · rund ${Math.round(n / 7)} Wochen` : ''}</span>`
+        : n === 0 ? '<b>Heute ist Prüfung – viel Erfolg!</b>' : `<b>Prüfungstermin vorbei</b><span class="why">${dateTxt(d)}</span>`;
+    return `<details class="panel pdate" id="pdate"><summary><span class="ptxt">${txt}</span><span class="pedit">${n == null ? 'Eintragen' : 'Ändern'}</span></summary>
+      <div class="row"><label class="field">Erster Prüfungstag <input type="date" id="pd" value="${d || ''}"></label><button type="button" class="btn primary" id="pdok">Speichern</button>${d ? '<button type="button" class="btn ghost" id="pdno">Entfernen</button>' : ''}</div></details>`;
+  }
+  const withTasks = () => Object.entries(PR.module).filter(([, m]) => m.dat);
+  const MODES = { 5: ['5 Minuten', 'Eine Aufgabe'], 15: ['15 Minuten', 'Drei Aufgaben'], 45: ['45 Minuten', 'Ein ganzer Prüfungsfall'], 120: ['120 Minuten', 'Klausur mit Zeit'] };
+  const lauf = () => K().lauf;
+  const resumeHTML = () => { const L = lauf(); if (!L) return ''; const m = PR.module[L.mod];
+    return `<div class="row"><a class="btn primary big" href="#/pruefung/lauf" id="presume">Weitermachen: ${esc(m ? m.t : 'Übung')} · Aufgabe ${L.i + 1} von ${L.ids.length}</a></div>`; };
+  const partRow = (t) => { const st = t.module.map(modState), any = st.filter(s => s.any).length;
+    return ['#/pruefung/teil/' + t.id, t.icon, t.n, `${t.t} · ${t.dauer}${any ? ` · ${any} von ${t.module.length} Modulen begonnen` : ''}`]; };
+
+  route(/^\/pruefung$/, () => {
+    const g = (a) => PR.teile.filter(t => t.art === a).map(partRow), src = withTasks().map(([, m]) => m.t);
+    app().innerHTML = `<div class="pagehead"><h1>Prüfung</h1><p>Vorbereitung nach dem Aufbau des Staatsexamens (NotSan-APrV).</p></div>
+      ${resumeHTML()}${countdown()}
+      <section class="hubg"><h2 class="tileh">Wie viel Zeit hast du?</h2>
+        <div class="ptimes">${Object.entries(MODES).map(([m, [t, s]]) => `<button type="button" class="btn ptime" data-min="${m}"><b>${t}</b><span>${s}</span></button>`).join('')}</div>
+        <p class="note">Offene Prüfungsaufgaben, bisher aus: ${src.map(esc).join(', ')}. Nur ein paar Karten? <a href="#/karten/lernen">Fällige Karten lernen</a></p></section>
+      ${ET.hubGroup('Schriftliche Prüfung', g('Schriftlich'))}
+      ${ET.hubGroup('Mündliche und praktische Prüfung', [...g('Mündlich'), ...g('Praktisch')])}
+      ${ET.hubGroup('Alles auf einmal', [['#/pruefung/simulation', '🎯', 'Prüfungssimulation', P.exam ? 'Läuft – zur Übersicht der Stationen' : 'Fall, 30 Fragen und Megacode mit Bericht']])}
+      <p class="note">Bestanden ist die Prüfung nur, wenn jede Klausur, jeder mündliche Themenbereich und jedes Fallbeispiel mindestens „ausreichend“ ist. Jede nicht bestandene Klausur, die mündliche Prüfung und jedes Fallbeispiel kannst du einmal wiederholen (§§ 9, 15–17 NotSan-APrV).</p>`;
+    $$('.ptime').forEach(b => { b.onclick = () => begin(+b.dataset.min); });
+    $('#pdok').onclick = () => { const v = $('#pd').value; if (!v) return $('#pd').focus(); K().datum = v; save(false); render(); };
+    if ($('#pdno')) $('#pdno').onclick = () => { delete K().datum; save(false); render(); };
+  });
+
+  route(/^\/pruefung\/teil\/(\w+)$/, (id) => {
+    const t = PR.teile.find(x => x.id === id); if (!t) { location.replace('#/pruefung'); return; }
+    app().innerHTML = `<div class="pagehead"><a class="btn ghost sm" href="#/pruefung">← Prüfung</a><h1>${esc(t.n)}</h1><p>${esc(t.t)}</p></div>
+      <section class="panel"><dl class="facts pfacts"><dt>Dauer</dt><dd>${esc(t.dauer)}</dd><dt>${/\d/.test(t.tb) ? 'Themenbereiche' : 'Inhalt'}</dt><dd>${esc(t.tb)}</dd><dt>Grundlage</dt><dd>${esc(t.par)} NotSan-APrV</dd></dl><p class="note">${esc(t.wie)}</p></section>
+      ${ET.hubGroup('Module', t.module.map(m => { const M = PR.module[m], s = modState(m); return ['#/pruefung/modul/' + m, M.dat ? '📝' : '📖', plain(M.t), `${plain(M.kurz)}${s.any ? ' · ' + stateLine(s) : ''}`, null, M.dat ? 'hl' : '']; }))}
+      ${t.module.some(m => PR.module[m].dat) ? '<p class="note">Hervorgehoben: Module mit offenen Prüfungsaufgaben. Die übrigen verlinken vorerst, was die App dazu schon hat.</p>' : '<p class="note">Diese Module verlinken, was die App schon hat. Offene Prüfungsaufgaben kommen nach und nach dazu.</p>'}`;
+  });
+
+  route(/^\/pruefung\/modul\/([\w-]+)$/, (id) => {
+    const m = PR.module[id], t = teilOf(id); if (!m || !t) { location.replace('#/pruefung'); return; }
+    const s = modState(id), links = (m.links || []).map(resolveLink).filter(Boolean);
+    const lern = (m.lern || []).filter(x => SUBS[x] && THEMEN[x]);
+    app().innerHTML = `<div class="pagehead"><a class="btn ghost sm" href="#/pruefung/teil/${t.id}">← ${esc(t.n)}</a><h1>${esc(m.t)}</h1><p>${esc(m.kurz)}${m.aprv ? ` · Themenbereich ${m.aprv.join(', ')}` : ''}</p></div>
+      ${s.subs || s.tn ? `<ul class="pstate">${s.subs ? chip(s.gelesen, 'Ausgearbeitet', `${s.read} von ${s.subs} Lernseiten gelesen`) : ''}${s.n ? chip(s.geuebt, 'Wiederholt', `${Math.round(s.a / s.n * 100)} % der Fragen und Karten geübt (Ziel: die Hälfte)`) : ''}${s.tn ? chip(s.reif, 'Prüfungsreif', `${s.sich} von ${s.tn} Aufgaben an zwei Tagen ab ${ZIEL} %`) : ''}</ul>` : ''}
+      ${m.dat ? `<section class="hubg" id="ptasks"><h2 class="tileh">Offene Prüfungsaufgaben</h2><div class="row pgo"><button type="button" class="btn primary" data-min="15">Drei Aufgaben üben</button><button type="button" class="btn" data-min="5">Eine Aufgabe</button></div><div id="pfaelle"><p class="note">Lädt …</p></div></section>`
+        : `<section class="panel"><p><b>Offene Prüfungsaufgaben folgen.</b> Bis dahin lernst du mit dem, was die App zu diesem Thema schon hat.</p></section>`}
+      ${lern.length ? ET.hubGroup('Lernen', lern.flatMap(x => { const q = mastery(x); return [['#/lernen/thema/' + x, '📖', plain(SUBS[x].name), `Lernseite${(P.lernSeen || {})[x] ? ' · gelesen ✓' : ''} · ${q.q} Fragen · ${q.c} Karten`]]; })) : ''}
+      ${m.mehr ? ET.hubGroup('Üben', m.mehr) : ''}
+      ${links.length ? `<section class="panel"><h2 class="sh">Passt dazu in der App</h2><div class="chips llinks">${links.map(([l, h]) => `<a class="chip" href="${h}">${esc(l.replace(/^(Fall|Megacode|Score): /, ''))}</a>`).join('')}</div></section>` : ''}`;
+    if (!m.dat) return;
+    $$('.pgo [data-min]').forEach(b => { b.onclick = () => begin(+b.dataset.min, id); });
+    const hash = location.hash;
+    load(m.dat).then(D => { if (location.hash !== hash) return;
+      $('#pfaelle').innerHTML = `<ul class="pcases">${D.faelle.map(f => { const n = f.aufgaben.length, p = f.aufgaben.reduce((x, a) => x + a.p, 0), d = f.aufgaben.filter(a => T()[a.id]), av = d.length === n ? Math.round(d.reduce((x, a) => x + T()[a.id].l * a.p, 0) / p) : null;
+        return `<li><button type="button" class="hrow" data-fall="${f.id}"><span class="ti" aria-hidden="true">${ET.ico('📝')}</span><span class="ht"><b>${esc(f.titel)}</b><span class="why">${n} Aufgaben · ${p} Punkte · etwa 45 Minuten${av != null ? ` · zuletzt ${av} %` : d.length ? ` · ${d.length} geübt` : ''}</span></span><span class="go" aria-hidden="true">›</span></button></li>`; }).join('')}</ul><p class="note">Ein Fall ist wie ein Teil der Klausur: alle Aufgaben mit Zeit, Auswertung am Ende. Stand der Rechtslage: ${esc(D.stand)}.</p>`;
+      $$('[data-fall]').forEach(b => { b.onclick = () => begin(45, id, b.dataset.fall); });
+    }).catch(err => { if (location.hash === hash) $('#pfaelle').innerHTML = `<p class="empty">${esc(err.message)}</p>`; });
+  });
+
+  // ---------- Übung starten ----------
+  // Auswahl: ungeübte Aufgaben zuerst, dann die schwächsten, dann die am längsten nicht geübten
+  const prio = (list) => shuffle(list).sort((x, y) => { const a = T()[x.a.id], b = T()[y.a.id]; return (a ? 1 : 0) - (b ? 1 : 0) || (a && b ? (a.l >= ZIEL) - (b.l >= ZIEL) || a.at - b.at : 0); });
+  async function begin(min, mod, fall) {
+    const L = lauf();
+    if (L && !(await ET.ask('Du hast eine angefangene Übung. Verwerfen und neu beginnen?', 'Neu beginnen', 'Behalten'))) { location.hash = '#/pruefung/lauf'; return; }
+    const pool = withTasks(); mod = mod || pick(pool);
+    const m = PR.module[mod]; let D; try { D = await load(m.dat); } catch (err) { await ET.ask(err.message, 'OK', 'Zurück'); return; }
+    let ids;
+    if (fall) ids = D.faelle.find(f => f.id === fall).aufgaben.map(a => a.id);
+    else if (min >= 45) { const seen = (f) => f.aufgaben.filter(a => T()[a.id]).length, fs = shuffle(D.faelle.slice()).sort((a, b) => seen(a) - seen(b)).slice(0, min === 120 ? 3 : 1); ids = fs.flatMap(f => f.aufgaben.map(a => a.id)); }
+    else ids = prio(tasksOf(D)).slice(0, min === 5 ? 1 : 3).map(x => x.a.id);
+    K().lauf = { min, mod, dat: m.dat, ids, i: 0, t0: Date.now(), ph: 'w', txt: {}, chk: {} }; save(false);
+    if (location.hash === '#/pruefung/lauf') render(); else location.hash = '#/pruefung/lauf';
+  }
+  // Modul mit den meisten noch nicht sicheren Aufgaben zuerst
+  const pick = (pool) => pool.slice().sort((a, b) => modState(a[0]).sich / a[1].n - modState(b[0]).sich / b[1].n)[0][0];
+
+  // ---------- Laufende Übung ----------
+  let LAST = null;
+  const mmss = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+  route(/^\/pruefung\/lauf$/, () => {
+    const L = lauf(); if (!L) { location.replace('#/pruefung'); return; }
+    const hash = location.hash;
+    app().innerHTML = '<p class="note">Lädt …</p>';
+    load(L.dat).then(D => { if (location.hash === hash && lauf() === L) run(L, D); }).catch(err => { app().innerHTML = `<div class="pagehead"><a class="btn ghost sm" href="#/pruefung">← Prüfung</a><h1>Übung</h1></div><p class="empty">${esc(err.message)}</p>`; });
+  });
+  function run(L, D) {
+    const exam = L.min >= 45, m = PR.module[L.mod], LIM = L.min * 60; let timer = null, sv = null, openLage = null;
+    L.ids = L.ids.filter(id => find(D, id)); if (!L.ids.length) { delete K().lauf; save(false); location.replace('#/pruefung'); return; }
+    L.i = Math.min(L.i, L.ids.length - 1);
+    const left = () => Math.max(0, LIM - Math.round((Date.now() - L.t0) / 1000));
+    const keep = () => { clearTimeout(sv); sv = null; save(false); };
+    const head = (sub) => `<div class="pagehead"><a class="btn ghost sm" href="#/pruefung/modul/${L.mod}">← Unterbrechen</a><h1>${L.min === 120 ? 'Klausur' : L.min === 45 ? 'Prüfungsfall' : 'Prüfungsaufgaben'}</h1></div>
+      <div class="qsticky"><p class="qclk">${exam && L.ph === 'w' ? `<b id="clk">${mmss(left())}</b> verbleibend · ` : ''}${sub}</p><div class="qprog"><i style="width:${(L.i + (L.ph === 'k' ? 1 : 0)) / L.ids.length * 100}%"></i></div></div>`;
+    const lageHTML = (f, open) => `<details class="panel klage" ${open ? 'open' : ''}><summary><b>${esc(f.titel)}</b><span class="scsum">Falltext</span></summary>${f.lage.map(x => `<p>${esc(x)}</p>`).join('')}</details>`;
+    const sit = (a) => a.sit ? `<p class="ksit">${esc(a.sit)}</p>` : '';
+    const qHead = (a) => `<p class="eyebrow">${esc(a.op)} · ${a.p} Punkte</p><h2 class="qq">${esc(a.q)}</h2>`;
+    const bindLage = () => { const d = $('.klage'); if (d) d.querySelector('summary').addEventListener('click', () => { openLage = !d.open; }); };   // nur eigenes Auf-/Zuklappen merken (toggle feuert auch beim ersten Zeichnen)
+
+    function write() {
+      const { f, a } = find(D, L.ids[L.i]), prev = L.i ? find(D, L.ids[L.i - 1]).f : null, last = L.i + 1 === L.ids.length;
+      if (prev !== f) openLage = null;
+      app().innerHTML = head(`Aufgabe ${L.i + 1} von ${L.ids.length}${exam ? ` · ${L.ids.filter(id => (L.txt[id] || '').trim() || (L.pap || {})[id]).length} beantwortet` : ''}`) + lageHTML(f, openLage == null ? prev !== f || !exam : openLage) + `
+        <section class="panel quiz ktask">${sit(a)}${qHead(a)}<p class="note">${esc(OPS[a.op])}</p>
+          <div class="kmode" role="group" aria-label="Wie antwortest du?"><button type="button" class="chip${K().papier ? '' : ' on'}" aria-pressed="${!K().papier}" data-pap="0">In der App</button><button type="button" class="chip${K().papier ? ' on' : ''}" aria-pressed="${!!K().papier}" data-pap="1">Auf Papier</button></div>
+          ${K().papier ? '<p class="kpap">Schreib deine Antwort von Hand, wie in der Prüfung. Danach vergleichst du sie mit den Kernpunkten.</p>' : `<label class="sr-only" for="ktxt">Deine Antwort</label><textarea id="ktxt" rows="7" placeholder="Deine Antwort …">${esc(L.txt[a.id] || '')}</textarea>`}
+          <div class="row">${exam ? `<button type="button" class="btn" id="prev" ${L.i ? '' : 'disabled'}>Zurück</button>` : ''}${exam ? `<button type="button" class="btn primary" id="next">${last ? 'Abgeben' : 'Weiter'}</button>` : '<button type="button" class="btn primary" id="show">Antwort vergleichen</button>'}</div></section>`;
+      bindLage();
+      const tx = $('#ktxt'); if (tx) tx.oninput = () => { L.txt[a.id] = tx.value; clearTimeout(sv); sv = setTimeout(keep, 800); };
+      $$('.kmode [data-pap]').forEach(b => { b.onclick = () => { K().papier = b.dataset.pap === '1'; keep(); write(); }; });
+      const seen = () => { if (K().papier) (L.pap = L.pap || {})[a.id] = 1; };
+      if ($('#show')) $('#show').onclick = () => { seen(); L.ph = 'k'; keep(); check(); up(); };
+      if ($('#prev')) $('#prev').onclick = () => { L.i--; keep(); write(); up(); };
+      if ($('#next')) $('#next').onclick = async () => { seen();
+        if (!last) { L.i++; keep(); write(); up(); return; }
+        const open = L.ids.filter(id => !(L.txt[id] || '').trim() && !(L.pap || {})[id]).length;
+        if (open && !(await ET.ask(`${open} ${open === 1 ? 'Aufgabe ist' : 'Aufgaben sind'} noch leer. Trotzdem abgeben?`, 'Abgeben', 'Weiterschreiben'))) return;
+        submit(); };
+    }
+    function submit(timeUp) { clearInterval(timer); L.sec = Math.min(LIM, Math.round((Date.now() - L.t0) / 1000)); L.ph = 'k'; L.i = 0; if (timeUp) L.up = 1; keep(); openLage = null; check(); up(); }
+
+    function check() {
+      const { f, a } = find(D, L.ids[L.i]), last = L.i + 1 === L.ids.length, own = (L.txt[a.id] || '').trim(), sel = new Set(L.chk[a.id] || []);
+      app().innerHTML = head(`${exam ? 'Auswertung · ' : ''}Aufgabe ${L.i + 1} von ${L.ids.length}`) + (L.up && !L.i ? '<p class="kup" role="status"><b>Die Zeit ist um.</b> Jetzt vergleichst du deine Antworten.</p>' : '') + lageHTML(f, openLage === true) + `
+        <section class="panel quiz ktask">${sit(a)}${qHead(a)}
+          ${own ? `<h3 class="kh">Deine Antwort</h3><p class="kown">${esc(own).replace(/\n/g, '<br>')}</p>` : ''}
+          <h3 class="kh" id="kpt">Kernpunkte: Was stand sinngemäß in deiner Antwort?</h3>
+          <div class="fqpts">${a.punkte.map((x, i) => `<label class="fqp"><input type="checkbox" data-n="${i}" ${sel.has(i) ? 'checked' : ''}><span>${rt(x.t)}</span><span class="kp">${x.p} P.</span></label>`).join('')}</div>
+          <p class="kscore" id="kscore" role="status"></p>
+          <details class="kmust" open><summary>So könnte eine gute Antwort klingen</summary><p>${esc(a.muster)}</p></details>
+          <p class="note">Quelle: ${esc(a.src)}</p>
+          <div class="row">${exam && L.i ? '<button type="button" class="btn" id="cprev">Zurück</button>' : ''}<button type="button" class="btn primary" id="cnext">${last ? 'Ergebnis' : exam ? 'Nächste Auswertung' : 'Nächste Aufgabe'}</button></div></section>`;
+      bindLage();
+      const draw = () => { const p = ticked(a, [...sel]); $('#kscore').innerHTML = `<b>${p} von ${a.p} Punkten</b>${a.punkte.reduce((s, x) => s + x.p, 0) > a.p ? ` · ${a.p} genügen` : ''}`; };
+      draw();
+      $$('.fqp input').forEach(c => { c.onchange = () => { const n = +c.dataset.n; c.checked ? sel.add(n) : sel.delete(n); L.chk[a.id] = [...sel]; draw(); clearTimeout(sv); sv = setTimeout(keep, 800); }; });
+      if ($('#cprev')) $('#cprev').onclick = () => { L.i--; openLage = null; keep(); check(); up(); };
+      $('#cnext').onclick = () => { L.chk[a.id] = [...sel]; if (!exam) grade(L, D, a.id);
+        if (last) return finish(); L.i++; L.ph = exam ? 'k' : 'w'; openLage = null; keep(); exam ? check() : write(); up(); };
+    }
+    // Ergebnis einer Aufgabe merken; schwache Aufgaben als Karte in die Wissenslücke
+    function grade(L, D, id) {
+      const { f, a } = find(D, id), pct = Math.round(ticked(a, L.chk[id]) / a.p * 100), o = T()[id] || { n: 0, b: 0, g: [] }, day = SRS.dayKey();
+      const g = pct >= ZIEL ? [...new Set([...(o.g || []), day])].slice(0, 2) : (o.g || []);
+      T()[id] = { b: Math.max(o.b, pct), l: pct, n: o.n + 1, at: Date.now(), g };
+      if (pct < LUECKE) gapAdd('kw:' + id, { src: `Prüfung: ${m.t}`, top: `${teilOf(L.mod).n} · ${f.titel}`, front: `${f.kurz} ${a.sit ? a.sit + ' ' : ''}– ${a.q}`, back: `<ul>${a.punkte.map(x => `<li>${rt(x.t)}</li>`).join('')}</ul><p>${esc(a.muster)}</p><p class="note">${esc(a.src)}</p>` });
+      save();
+    }
+    function finish() {
+      if (exam) L.ids.forEach(id => grade(L, D, id));
+      const rows = L.ids.map(id => { const { f, a } = find(D, id); return { id, titel: f.titel, q: a.q, p: ticked(a, L.chk[id]), max: maxP(a) }; });
+      LAST = { min: L.min, mod: L.mod, rows, sec: exam ? L.sec : null, up: L.up };
+      K().runs = [...(K().runs || []), { at: Date.now(), min: L.min, mod: L.mod, p: rows.reduce((s, r) => s + r.p, 0), max: rows.reduce((s, r) => s + r.max, 0), ...(exam ? { sec: L.sec } : {}) }].slice(-30);
+      delete K().lauf; save(); ET.runCleanup();
+      history.replaceState(null, '', '#/pruefung/ergebnis'); result(LAST); if (ET.pageChanged) ET.pageChanged(); scrollTo(0, 0);
+    }
+    const up = () => { scrollTo(0, 0); ET.softFocus(null, $('.ktask h2')); };
+    if (exam && L.ph === 'w') {
+      if (!left()) { submit(true); } else timer = setInterval(() => { const c = $('#clk'); if (c) c.textContent = mmss(left()); if (!left()) submit(true); }, 1000);
+    }
+    ET.setCleanup(() => { clearInterval(timer); if (lauf() === L) keep(); });
+    if (L.ph === 'k') check(); else write();
+  }
+  route(/^\/pruefung\/ergebnis$/, () => { if (LAST) result(LAST); else location.replace('#/pruefung'); });
+  function result(R) {
+    const p = R.rows.reduce((s, r) => s + r.p, 0), max = R.rows.reduce((s, r) => s + r.max, 0), pct = Math.round(p / max * 100), weak = R.rows.filter(r => r.p / r.max * 100 < LUECKE).length, m = PR.module[R.mod];
+    app().innerHTML = `<div class="pagehead"><a class="btn ghost sm" href="#/pruefung/modul/${R.mod}">← ${esc(m.t)}</a><h1>Ergebnis</h1></div>
+      <div class="stack"><section class="panel center"><div class="score">${pct}<small> %</small></div><div class="meter"><i class="${pct >= ZIEL ? 'good' : pct >= 50 ? 'warn' : 'bad'}" style="width:${pct}%"></i></div>
+        <p class="verdict">${p} von ${max} Punkten${R.sec ? ` in ${R.sec < 90 ? '1 Minute' : Math.round(R.sec / 60) + ' Minuten'}` : ''} – ${pct >= ZIEL ? 'Trainingsziel erreicht.' : `Trainingsziel: ${ZIEL} %.`}</p>
+        <p class="note">Deine eigene Einschätzung. Die Prüfungsordnung kennt nur Noten; ab wie viel Prozent eine Klausur bestanden ist, legt deine Schule fest.</p>
+        <div class="row center"><button type="button" class="btn primary" id="again">${R.min >= 45 ? 'Drei Aufgaben üben' : 'Weitere Aufgaben üben'}</button><a class="btn" href="#/pruefung">Zur Übersicht</a></div></section>
+      <section class="panel"><h2 class="sh">Aufgaben</h2><ul class="checks">${R.rows.map(r => { const q = r.p / r.max * 100, c = q >= ZIEL ? 'ok' : q >= LUECKE ? 'part' : 'no'; return `<li class="${c}"><span class="ic" aria-hidden="true">${c === 'ok' ? '✓' : c === 'part' ? '◐' : '✗'}</span><span>${esc(r.q)}<span class="why">${esc(r.titel)}</span></span><span class="pts">${r.p}/${r.max}</span></li>`; }).join('')}</ul>
+        ${weak ? `<p class="note">${weak === 1 ? 'Eine Aufgabe liegt' : weak + ' Aufgaben liegen'} jetzt in deiner <a href="#/luecken">Wissenslücke</a> und ${weak === 1 ? 'kommt' : 'kommen'} wieder.</p>` : ''}</section></div>`;
+    $('#again').onclick = () => begin(R.min >= 45 ? 15 : R.min, R.mod);
+  }
+
+  Object.assign(ET, { klLoad: load, klValidate: validate, klState: modState, klBegin: begin, klDaysLeft: daysLeft, PRUEF: PR });
 })(window.ET);
 
 
@@ -35105,13 +35464,12 @@ window.ET_ANLEITUNG = {
       links: [['#/profil/install', 'App installieren']]
     },
     {
-      id: 'tabs', icon: '🧭', t: 'Die vier Tabs',
-      p: ['Unten (am PC oben) wechselst du zwischen vier Bereichen. Oben rechts ist dein **Profil** (auch ganz unten auf „Heute“).'],
+      id: 'tabs', icon: '🧭', t: 'Die fünf Tabs',
+      p: ['Unten (am PC oben) wechselst du zwischen fünf Bereichen. Oben rechts ist dein **Profil** (auch ganz unten auf „Heute“).'],
       tabs: [
         { name: 'Heute', href: '#/', icon: '☀️', text: 'Dein Startpunkt: beim allerersten Öffnen eine kurze Begrüßung, die verschwindet, sobald du irgendetwas lernst (Fall, Quiz, Karten …); solange du noch keinen Fall gespielt hast, steht „Ersten Fall spielen“ oben. Danach: Fall fortsetzen, Zufallsfall (ohne Titel – wie eine echte Alarmierung) – nach einem schwachen Fall zuerst „Nochmal“ –, Empfehlungen für heute und „Wiederholen“ mit Wissenslücke und fälligen Karten.' },
         { name: 'Training', href: '#/training', icon: '🚑', text: 'Selbst handeln und üben.', items: [
           ['Fälle', 'Mit Live-Monitor – von der Alarmierung bis zur Übergabe, mit Auswertung; dazu der Ordner ⚖️ Recht, Organisation & Kommunikation mit Entscheidungs-Szenarien (Geschichte in Abschnitten, nach jedem eine Frage)'],
-          ['Prüfungssimulation', 'Fall, 30 Fragen und Megacode – wie im Examen'],
           ['Megacode', 'Reanimation nach ALS und PLS; bei der Rhythmusanalyse liest du den Rhythmus selbst am Monitor ab – das Protokoll nennt ihn erst nach deiner Entscheidung'],
           ['EKG-Trainer', 'Rhythmus erkennen, schockbar oder nicht, STEMI lokalisieren'],
           ['Skill-Trainer', 'Maßnahmen Schritt für Schritt, mit den typischen Fallen'],
@@ -35126,6 +35484,11 @@ window.ET_ANLEITUNG = {
           ['EKG: Rhythmus-Lexikon', 'alle Rhythmen mit Kriterien und Beispiel-EKG'],
           ['Prüfungsfallen & SAA-/BPR-Unterschiede', 'die häufigsten Verwechslungen im Examen und was gilt, wenn SAA und BPR sich unterscheiden'],
           ['Meine Begriffe', 'deine eigenen Erklärungen und Notizen zu Medikamenten']
+        ] },
+        { name: 'Prüfung', href: '#/pruefung', icon: '🎓', text: 'Vorbereitung nach dem Aufbau des Staatsexamens. Trag deinen Prüfungstermin ein und wähle, wie viel Zeit du hast: 5, 15, 45 oder 120 Minuten. Du beantwortest offene Aufgaben – in der App oder auf Papier – und vergleichst sie mit Kernpunkten und Musterlösung. Unterbrichst du, bleibt alles erhalten; bei 45 und 120 Minuten läuft die Zeit weiter.', items: [
+          ['Klausur 1, Klausur 2, Klausur 3', 'je Prüfungsteil Module mit Lernseiten, Quiz und Karten; offene Prüfungsaufgaben gibt es zuerst für Klausur 3 (Recht bei der Behandlung), weitere folgen'],
+          ['Mündliche Prüfung und Praktische Prüfung', 'was geprüft wird und womit du es in der App übst'],
+          ['Prüfungssimulation', 'Fall, 30 Fragen und Megacode mit Bericht']
         ] },
         { name: 'Einsatz', href: '#/einsatz-ordner', icon: '💊', text: 'Schnell nachschlagen im Dienst. Die Suche oben findet Medikamente, Scores, Algorithmen und Maßnahmen; bei einem Tippfehler schlägt sie vor, was du meintest („Meintest du: …“). Jede Suche merkt sich deinen Begriff, solange die App offen ist: Treffer öffnen, zurück – Begriff und Treffer stehen noch da. Antippen markiert ihn, Tippen ersetzt ihn.', items: [
           ['Medikamente & Dosisrechner', 'jede Anwendung nach SAA/BPR 2025, Dosis für Alter und Gewicht – nie über der Höchstdosis; die Kontraindikationen stehen offen über der Dosis; fehlt ein Medikament auf dem RTW Köln, steht das gleich darüber, mit Knöpfen zu den Alternativen an Bord'],
@@ -35237,7 +35600,7 @@ window.ET = window.ET || {};
       ${ET.gamePanel ? ET.gamePanel() : ''}
       ${needsBackup() ? `<section class="panel backupbar" id="bkWarn"><span>${ET.ico('💾')} <b>${days == null ? 'Dein Lernstand wurde noch nie gesichert.' : `Letzte Sicherung vor ${days} Tagen.`}</b> Er liegt nur in diesem Browser – sichere ihn regelmäßig.</span>
         <span class="row"><button class="btn primary sm" id="bkNow">Jetzt sichern</button><a class="btn sm" href="#/profil/sicherung">Teilen / Übertragen</a></span></section>` : ''}
-      ${fresh ? '' : `<details class="panel folder" data-o="fortschritt" ${op('fortschritt')}><summary><span class="fic" aria-hidden="true">${ET.ico('📊')}</span><h2 class="hb">Lernfortschritt</h2><span class="note">7 Bereiche</span></summary>
+      ${fresh ? '' : `<details class="panel folder" data-o="fortschritt" ${op('fortschritt')}><summary><span class="fic" aria-hidden="true">${ET.ico('📊')}</span><h2 class="hb">Lernfortschritt</h2><span class="note">8 Bereiche</span></summary>
         <div class="lsecs">
         ${oldBest ? '<p class="note lsold">Einige Bestwerte stammen aus einer älteren, einfacheren Bewertung (ohne Ersteindruck, Lagerung, SAMPLER und Absaugbereitschaft) und bleiben erhalten.</p>' : ''}
         ${sec('faelle', '🚑', 'Fälle', `${played.length}/${CASES.length} gespielt${played.length ? ` · Ø ${avg} %` : ''}`, played.length / CASES.length * 100,
@@ -35250,6 +35613,8 @@ window.ET = window.ET || {};
           `<ul class="checks">${SKL.map(s => { const r = (P.skills || {})[s.id]; const cl = !r ? 'none' : r.ok ? 'ok' : 'part'; return `<li class="${cl}"><span class="ic">${!r ? '○' : r.ok ? '✓' : '◐'}</span><span><a href="#/skills/${s.id}">${esc(s.name)}</a><span class="why">${r ? r.n + '× geübt' : 'noch nicht geübt'}</span></span><span class="pts">${r ? r.best + ' %' : '–'}</span></li>`; }).join('')}</ul>`)}
         ${sec('ekg', '📈', 'EKG-Trainer', `${ekgDone.length}/${ekgModes.length} Modi${ekgDone.length ? ` · Ø ${ekgBest} %` : ''}`, ekgDone.length ? ekgBest : 0,
           `<ul class="checks">${ekgModes.map(([k, m]) => `<li class="${P.ekg[k] == null ? 'none' : P.ekg[k] >= 8 ? 'ok' : 'part'}"><span class="ic">${P.ekg[k] == null ? '○' : '✓'}</span><span><a href="#/ekg/${k}">${m.t}</a></span><span class="pts">${P.ekg[k] == null ? '–' : P.ekg[k] + '/' + ROUND}</span></li>`).join('')}</ul>`)}
+        ${(() => { const t = (P.klausur || {}).t || {}, ids = Object.keys(t), all = Object.values((window.ET_PRUEF || { module: {} }).module).reduce((s, m) => s + (m.n || 0), 0), si = ids.filter(k => (t[k].g || []).length >= 2).length;
+          return sec('aufgaben', '⚖️', 'Offene Prüfungsaufgaben', `${ids.length}/${all} geübt · ${si} sicher`, all ? si / all * 100 : 0, `<p>Sicher ist eine Aufgabe, wenn du sie an zwei Tagen mit mindestens 70 % gelöst hast.</p><p><a href="#/pruefung">Zum Tab Prüfung</a></p>`); })()}
         ${sec('pruefung', '📝', 'Prüfungssimulation', lastExam ? `zuletzt ${lastExam.total} % · ${lastExam.pass ? 'bestanden' : 'nicht bestanden'}` : 'noch keine', lastExam ? lastExam.total : null,
           exams.length ? `<ul class="checks">${exams.slice().reverse().slice(0, 5).map(h => `<li class="${h.pass ? 'ok' : 'no'}"><span class="ic">${h.pass ? '✓' : '✗'}</span><span>${new Date(h.at).toLocaleDateString('de-DE')}<span class="why">Fall ${h.case} % · Fragen ${h.quiz} % · Megacode ${h.cpr} %</span></span><span class="pts">${h.total} %</span></li>`).join('')}</ul>` : '<p class="empty">Noch keine Simulation. <a href="#/pruefung">Jetzt starten</a></p>')}
         ${sec('letzte', '📋', 'Letzte Fälle', runs.length ? `${runs.length} zuletzt gespielt` : 'noch keine', null,
@@ -35308,7 +35673,7 @@ window.ET = window.ET || {};
       try {
         const d = JSON.parse(await e.target.files[0].text()); if (typeof d !== 'object' || !d.best) throw 0;
         const fsrs = !!d.fsrsStart;
-        Object.assign(P, { best: d.best || {}, runs: Array.isArray(d.runs) ? d.runs : [], ekg: d.ekg || {}, cpr: d.cpr || {}, lern: d.lern || {}, lernSeen: d.lernSeen || {}, heranSeen: d.heranSeen || {}, fallquiz: d.fallquiz || {}, skills: d.skills || {}, skillsL: d.skillsL || {}, uebergabe: d.uebergabe || {}, szenarien: d.szenarien || P.szenarien || {}, days: { ...(d.days || {}), ...(P.days || {}) }, notizen: { ...(P.notizen || {}), ...(d.notizen || {}) }, drugNotes: { ...(P.drugNotes || {}), ...(d.drugNotes || {}) }, recent: Array.isArray(d.recent) ? d.recent : (P.recent || []), cprRuns: d.cprRuns || [], exams: d.exams || [], badges: { ...(d.badges || {}), ...(P.badges || {}) },
+        Object.assign(P, { best: d.best || {}, runs: Array.isArray(d.runs) ? d.runs : [], ekg: d.ekg || {}, cpr: d.cpr || {}, lern: d.lern || {}, lernSeen: d.lernSeen || {}, heranSeen: d.heranSeen || {}, fallquiz: d.fallquiz || {}, klausur: d.klausur || P.klausur || {}, skills: d.skills || {}, skillsL: d.skillsL || {}, uebergabe: d.uebergabe || {}, szenarien: d.szenarien || P.szenarien || {}, days: { ...(d.days || {}), ...(P.days || {}) }, notizen: { ...(P.notizen || {}), ...(d.notizen || {}) }, drugNotes: { ...(P.drugNotes || {}), ...(d.drugNotes || {}) }, recent: Array.isArray(d.recent) ? d.recent : (P.recent || []), cprRuns: d.cprRuns || [], exams: d.exams || [], badges: { ...(d.badges || {}), ...(P.badges || {}) },
           gaps: fsrs ? d.gaps || {} : {}, srs: fsrs ? d.srs || {} : {}, srsRev: fsrs ? d.srsRev || {} : {}, srsClear: fsrs ? d.srsClear || {} : {}, lvlFloor: Math.max(P.lvlFloor || 0, d.lvlFloor || 0), fsrsStart: d.fsrsStart || P.fsrsStart || Date.now() });
         delete P.exam; delete P.srsDay; delete P.fsrsNotice;
         [...ET.SRS.REG.keys()].filter(id => /^gap:/.test(id)).forEach(ET.SRS.unregister); ET.gapSync();
@@ -35321,7 +35686,7 @@ window.ET = window.ET || {};
     $('#reset').onclick = async () => {
       if (!(await ET.ask('Gesamten Fortschritt löschen? Fälle samt Auswertungen, Karten, Quiz, Prüfungen, Level, Abzeichen und Lernserie sind danach weg. Deine Notizen, Begriffe und Einstellungen bleiben. Zurückholen geht nur mit einer Sicherung; die gespeicherten Auswertungen sind darin nicht enthalten.', 'Löschen', 'Abbrechen', 'bad'))) return;
       [...ET.SRS.REG.keys()].filter(id => /^gap:/.test(id)).forEach(ET.SRS.unregister); ET.SRS.logClear();
-      Object.assign(P, { best: {}, runs: [], ekg: {}, cpr: {}, lern: {}, lernSeen: {}, heranSeen: {}, fallquiz: {}, skills: {}, skillsL: {}, uebergabe: {}, szenarien: {}, badges: {}, days: {}, gaps: {}, srs: {}, srsRev: {}, srsClear: {}, cprRuns: [], exams: [] });
+      Object.assign(P, { best: {}, runs: [], ekg: {}, cpr: {}, lern: {}, lernSeen: {}, heranSeen: {}, fallquiz: {}, klausur: {}, skills: {}, skillsL: {}, uebergabe: {}, szenarien: {}, badges: {}, days: {}, gaps: {}, srs: {}, srsRev: {}, srsClear: {}, cprRuns: [], exams: [] });
       delete P.exam; delete P.srsDay; delete P.lvlFloor; delete P.lvlSeen; if (ET.fcDebClear) ET.fcDebClear();
       save(false); updateGapBadge(); render(); };   // save(false): Löschen ist kein Lerntag
     if ($('#inst')) $('#inst').onclick = installApp;

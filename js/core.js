@@ -84,12 +84,13 @@ window.ET = window.ET || {};
     for (const [re, fn] of routes) { const m = path.match(re); if (m) { const tb = tabFor(path); if (tb) curTab = tb; fn(...m.slice(1).map(decodeURIComponent)); crumb(path); if (!PROFIL.some(p => path.startsWith(p))) lastMain = path; navState(path); requestAnimationFrame(() => setTitle()); if (ET.updateGapBadge) ET.updateGapBadge(); if (ET.updateSrsBadge) ET.updateSrsBadge(); return; } }
     location.hash = '#/';
   }
-  // 4 Tabs (Schritt 29): „tun“ = Training, „lesen“ = Wissen, „im Einsatz nachschlagen“ = Einsatz, „wiederholen“ = Heute.
+  // 5 Tabs (Schritt 29; „Prüfung“ seit 1.165.0): „tun“ = Training, „lesen“ = Wissen, „im Einsatz nachschlagen“ = Einsatz, „wiederholen“ = Heute.
   // Pfad → Tab: der längste passende Anfang gewinnt (/ekg = Training, /ekg/lex = Wissen; /reanimation = Einsatz, /reanimation/megacode = Training).
   const TABS = [
     { id: 'heute', href: '#/', name: 'Heute', hub: '/', paths: ['/luecken'] },
-    { id: 'training', href: '#/training', name: 'Training', hub: '/training', paths: ['/faelle', '/fall/', '/fallquiz', '/pruefung', '/reanimation/megacode', '/ekg', '/skills', '/lernen/quiz', '/klinische-bilder'] },
+    { id: 'training', href: '#/training', name: 'Training', hub: '/training', paths: ['/faelle', '/fall/', '/fallquiz', '/reanimation/megacode', '/ekg', '/skills', '/lernen/quiz', '/klinische-bilder'] },
     { id: 'wissen', href: '#/wissen', name: 'Wissen', hub: '/wissen', paths: ['/karten', '/themenfelder', '/lernen/thema', '/lernen/karten', '/krankheitsbilder', '/herangehensweise', '/ekg/lex'] },
+    { id: 'pruefung', href: '#/pruefung', name: 'Prüfung', hub: '/pruefung', paths: ['/pruefung/'] },
     { id: 'einsatz', href: '#/einsatz-ordner', name: 'Einsatz', hub: '/einsatz-ordner', paths: ['/einsatz', '/invasiv', '/reanimation', '/leitsymptome', '/score', '/medikamente'] }
   ];
   const PROFIL = ['/profil', '/lernstand', '/erfolge', '/anleitung'];   // Profil (Chip oben, kein Tab) – Rücksprung nach Heute
@@ -102,7 +103,7 @@ window.ET = window.ET || {};
     return best;
   }
   // Kritik 9, F3: Seiten, die aus zwei Tabs erreichbar sind, behalten den Tab, aus dem man kam (sonst Standard nach tabOf)
-  const SHARED = [['/lernen/quiz', ['training', 'wissen']], ['/karten', ['heute', 'wissen']], ['/luecken', ['heute', 'wissen']], ['/herangehensweise/abcde', ['wissen', 'einsatz']]];   // Schritt 36.2: <c>ABCDE auch aus Einsatz → Scores & Schemata
+  const SHARED = [['/lernen/quiz', ['training', 'wissen', 'pruefung']], ['/lernen/thema', ['wissen', 'pruefung']], ['/lernen/karten', ['wissen', 'pruefung']], ['/szenario', ['training', 'pruefung']], ['/karten', ['heute', 'wissen']], ['/luecken', ['heute', 'wissen']], ['/herangehensweise/abcde', ['wissen', 'einsatz']]];   // Schritt 36.2: <c>ABCDE auch aus Einsatz → Scores & Schemata
   let curTab = null;
   function tabFor(path) {
     const sh = SHARED.find(([p]) => path === p || path.startsWith(p + '/'));
@@ -123,11 +124,11 @@ window.ET = window.ET || {};
     const t = tabFor(path);
     $$('[data-tab]').forEach(a => a.classList.toggle('on', !!t && a.dataset.tab === t.id));
     const gc = document.getElementById('gchip'); if (gc) { if (PROFIL.some(p => path.startsWith(p))) gc.setAttribute('aria-current', 'page'); else gc.removeAttribute('aria-current'); }   // Kritik 13, F15
-    document.body.classList.toggle('playing', /^\/(fall\/(?![\w-]+\/auswertung)|reanimation\/megacode\/|pruefung\/quiz$)/.test(path));   // Kritik 10, F17: auch Megacode und schriftliche Prüfung ohne Tab-Leiste
+    document.body.classList.toggle('playing', /^\/(fall\/(?![\w-]+\/auswertung)|reanimation\/megacode\/|pruefung\/(quiz|lauf)$)/.test(path));   // Kritik 10, F17: auch Megacode und schriftliche Prüfung ohne Tab-Leiste
     document.body.classList.toggle('footfull', /^\/(profil|anleitung|einsatz)/.test(path));   // ausführliche Fußzeile nur hier (Impeccable Kritik 6, F24)
     document.body.classList.toggle('lookup', !!t && t.id === 'einsatz');
     document.body.classList.toggle('read', /^\/(lernen\/thema|herangehensweise|krankheitsbilder|wissen\/pruefungsfallen|anleitung)/.test(path));   // Lese-Seiten: Zeilenlänge ~75 Zeichen
-    document.body.classList.toggle('wide', /^\/(fall\/|reanimation\/megacode\/|pruefung)/.test(path));   // Seiten mit Spalten-Layout behalten die volle Breite (Impeccable F16)
+    document.body.classList.toggle('wide', /^\/(fall\/|reanimation\/megacode\/|pruefung\/(simulation|quiz|bericht))/.test(path));   // Seiten mit Spalten-Layout behalten die volle Breite (Impeccable F16)
     const look = lookupHref(path); if (look) noteRecent(look);
   }
   // „Zuletzt“ im Tab Einsatz (Impeccable Kritik 2, F16): zuletzt geöffnete Medikamente, Scores, Algorithmen, invasive Maßnahmen (nur auf dem Gerät, im Backup)

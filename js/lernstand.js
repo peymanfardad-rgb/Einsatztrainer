@@ -30,7 +30,7 @@ window.ET = window.ET || {};
       ${ET.gamePanel ? ET.gamePanel() : ''}
       ${needsBackup() ? `<section class="panel backupbar" id="bkWarn"><span>${ET.ico('💾')} <b>${days == null ? 'Dein Lernstand wurde noch nie gesichert.' : `Letzte Sicherung vor ${days} Tagen.`}</b> Er liegt nur in diesem Browser – sichere ihn regelmäßig.</span>
         <span class="row"><button class="btn primary sm" id="bkNow">Jetzt sichern</button><a class="btn sm" href="#/profil/sicherung">Teilen / Übertragen</a></span></section>` : ''}
-      ${fresh ? '' : `<details class="panel folder" data-o="fortschritt" ${op('fortschritt')}><summary><span class="fic" aria-hidden="true">${ET.ico('📊')}</span><h2 class="hb">Lernfortschritt</h2><span class="note">7 Bereiche</span></summary>
+      ${fresh ? '' : `<details class="panel folder" data-o="fortschritt" ${op('fortschritt')}><summary><span class="fic" aria-hidden="true">${ET.ico('📊')}</span><h2 class="hb">Lernfortschritt</h2><span class="note">8 Bereiche</span></summary>
         <div class="lsecs">
         ${oldBest ? '<p class="note lsold">Einige Bestwerte stammen aus einer älteren, einfacheren Bewertung (ohne Ersteindruck, Lagerung, SAMPLER und Absaugbereitschaft) und bleiben erhalten.</p>' : ''}
         ${sec('faelle', '🚑', 'Fälle', `${played.length}/${CASES.length} gespielt${played.length ? ` · Ø ${avg} %` : ''}`, played.length / CASES.length * 100,
@@ -43,6 +43,8 @@ window.ET = window.ET || {};
           `<ul class="checks">${SKL.map(s => { const r = (P.skills || {})[s.id]; const cl = !r ? 'none' : r.ok ? 'ok' : 'part'; return `<li class="${cl}"><span class="ic">${!r ? '○' : r.ok ? '✓' : '◐'}</span><span><a href="#/skills/${s.id}">${esc(s.name)}</a><span class="why">${r ? r.n + '× geübt' : 'noch nicht geübt'}</span></span><span class="pts">${r ? r.best + ' %' : '–'}</span></li>`; }).join('')}</ul>`)}
         ${sec('ekg', '📈', 'EKG-Trainer', `${ekgDone.length}/${ekgModes.length} Modi${ekgDone.length ? ` · Ø ${ekgBest} %` : ''}`, ekgDone.length ? ekgBest : 0,
           `<ul class="checks">${ekgModes.map(([k, m]) => `<li class="${P.ekg[k] == null ? 'none' : P.ekg[k] >= 8 ? 'ok' : 'part'}"><span class="ic">${P.ekg[k] == null ? '○' : '✓'}</span><span><a href="#/ekg/${k}">${m.t}</a></span><span class="pts">${P.ekg[k] == null ? '–' : P.ekg[k] + '/' + ROUND}</span></li>`).join('')}</ul>`)}
+        ${(() => { const t = (P.klausur || {}).t || {}, ids = Object.keys(t), all = Object.values((window.ET_PRUEF || { module: {} }).module).reduce((s, m) => s + (m.n || 0), 0), si = ids.filter(k => (t[k].g || []).length >= 2).length;
+          return sec('aufgaben', '⚖️', 'Offene Prüfungsaufgaben', `${ids.length}/${all} geübt · ${si} sicher`, all ? si / all * 100 : 0, `<p>Sicher ist eine Aufgabe, wenn du sie an zwei Tagen mit mindestens 70 % gelöst hast.</p><p><a href="#/pruefung">Zum Tab Prüfung</a></p>`); })()}
         ${sec('pruefung', '📝', 'Prüfungssimulation', lastExam ? `zuletzt ${lastExam.total} % · ${lastExam.pass ? 'bestanden' : 'nicht bestanden'}` : 'noch keine', lastExam ? lastExam.total : null,
           exams.length ? `<ul class="checks">${exams.slice().reverse().slice(0, 5).map(h => `<li class="${h.pass ? 'ok' : 'no'}"><span class="ic">${h.pass ? '✓' : '✗'}</span><span>${new Date(h.at).toLocaleDateString('de-DE')}<span class="why">Fall ${h.case} % · Fragen ${h.quiz} % · Megacode ${h.cpr} %</span></span><span class="pts">${h.total} %</span></li>`).join('')}</ul>` : '<p class="empty">Noch keine Simulation. <a href="#/pruefung">Jetzt starten</a></p>')}
         ${sec('letzte', '📋', 'Letzte Fälle', runs.length ? `${runs.length} zuletzt gespielt` : 'noch keine', null,
@@ -101,7 +103,7 @@ window.ET = window.ET || {};
       try {
         const d = JSON.parse(await e.target.files[0].text()); if (typeof d !== 'object' || !d.best) throw 0;
         const fsrs = !!d.fsrsStart;
-        Object.assign(P, { best: d.best || {}, runs: Array.isArray(d.runs) ? d.runs : [], ekg: d.ekg || {}, cpr: d.cpr || {}, lern: d.lern || {}, lernSeen: d.lernSeen || {}, heranSeen: d.heranSeen || {}, fallquiz: d.fallquiz || {}, skills: d.skills || {}, skillsL: d.skillsL || {}, uebergabe: d.uebergabe || {}, szenarien: d.szenarien || P.szenarien || {}, days: { ...(d.days || {}), ...(P.days || {}) }, notizen: { ...(P.notizen || {}), ...(d.notizen || {}) }, drugNotes: { ...(P.drugNotes || {}), ...(d.drugNotes || {}) }, recent: Array.isArray(d.recent) ? d.recent : (P.recent || []), cprRuns: d.cprRuns || [], exams: d.exams || [], badges: { ...(d.badges || {}), ...(P.badges || {}) },
+        Object.assign(P, { best: d.best || {}, runs: Array.isArray(d.runs) ? d.runs : [], ekg: d.ekg || {}, cpr: d.cpr || {}, lern: d.lern || {}, lernSeen: d.lernSeen || {}, heranSeen: d.heranSeen || {}, fallquiz: d.fallquiz || {}, klausur: d.klausur || P.klausur || {}, skills: d.skills || {}, skillsL: d.skillsL || {}, uebergabe: d.uebergabe || {}, szenarien: d.szenarien || P.szenarien || {}, days: { ...(d.days || {}), ...(P.days || {}) }, notizen: { ...(P.notizen || {}), ...(d.notizen || {}) }, drugNotes: { ...(P.drugNotes || {}), ...(d.drugNotes || {}) }, recent: Array.isArray(d.recent) ? d.recent : (P.recent || []), cprRuns: d.cprRuns || [], exams: d.exams || [], badges: { ...(d.badges || {}), ...(P.badges || {}) },
           gaps: fsrs ? d.gaps || {} : {}, srs: fsrs ? d.srs || {} : {}, srsRev: fsrs ? d.srsRev || {} : {}, srsClear: fsrs ? d.srsClear || {} : {}, lvlFloor: Math.max(P.lvlFloor || 0, d.lvlFloor || 0), fsrsStart: d.fsrsStart || P.fsrsStart || Date.now() });
         delete P.exam; delete P.srsDay; delete P.fsrsNotice;
         [...ET.SRS.REG.keys()].filter(id => /^gap:/.test(id)).forEach(ET.SRS.unregister); ET.gapSync();
@@ -114,7 +116,7 @@ window.ET = window.ET || {};
     $('#reset').onclick = async () => {
       if (!(await ET.ask('Gesamten Fortschritt löschen? Fälle samt Auswertungen, Karten, Quiz, Prüfungen, Level, Abzeichen und Lernserie sind danach weg. Deine Notizen, Begriffe und Einstellungen bleiben. Zurückholen geht nur mit einer Sicherung; die gespeicherten Auswertungen sind darin nicht enthalten.', 'Löschen', 'Abbrechen', 'bad'))) return;
       [...ET.SRS.REG.keys()].filter(id => /^gap:/.test(id)).forEach(ET.SRS.unregister); ET.SRS.logClear();
-      Object.assign(P, { best: {}, runs: [], ekg: {}, cpr: {}, lern: {}, lernSeen: {}, heranSeen: {}, fallquiz: {}, skills: {}, skillsL: {}, uebergabe: {}, szenarien: {}, badges: {}, days: {}, gaps: {}, srs: {}, srsRev: {}, srsClear: {}, cprRuns: [], exams: [] });
+      Object.assign(P, { best: {}, runs: [], ekg: {}, cpr: {}, lern: {}, lernSeen: {}, heranSeen: {}, fallquiz: {}, klausur: {}, skills: {}, skillsL: {}, uebergabe: {}, szenarien: {}, badges: {}, days: {}, gaps: {}, srs: {}, srsRev: {}, srsClear: {}, cprRuns: [], exams: [] });
       delete P.exam; delete P.srsDay; delete P.lvlFloor; delete P.lvlSeen; if (ET.fcDebClear) ET.fcDebClear();
       save(false); updateGapBadge(); render(); };   // save(false): Löschen ist kein Lerntag
     if ($('#inst')) $('#inst').onclick = installApp;

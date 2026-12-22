@@ -27,9 +27,9 @@ window.ET = window.ET || {};
   function examBar() {
     let bar = document.getElementById('examBar');
     const path = (location.hash || '#/').slice(1);
-    const show = P.exam && !/^\/pruefung/.test(path);
+    const show = P.exam && !/^\/pruefung(\/(simulation|quiz|bericht)|$)/.test(path);
     if (!show) { if (bar) bar.hidden = true; return; }
-    if (!bar) { bar = document.createElement('a'); bar.id = 'examBar'; bar.className = 'exambar'; bar.href = '#/pruefung'; document.body.appendChild(bar); }
+    if (!bar) { bar = document.createElement('a'); bar.id = 'examBar'; bar.className = 'exambar'; bar.href = '#/pruefung/simulation'; document.body.appendChild(bar); }
     const done = stations(P.exam).filter(s => s.pct != null).length;
     bar.textContent = `Prüfungssimulation läuft (${done}/3 Stationen) – zur Übersicht`;
     bar.hidden = false;
@@ -38,18 +38,18 @@ window.ET = window.ET || {};
   setTimeout(examBar, 0);
 
   // ---------- Übersicht ----------
-  route(/^\/pruefung$/, () => {
+  route(/^\/pruefung\/simulation$/, () => {
     const ex = P.exam;
     const hist = P.exams.slice().reverse().slice(0, 8);
     if (!ex) {
-      app().innerHTML = `<div class="pagehead"><h1>Prüfungssimulation</h1><p>Wie im Staatsexamen: ein Fallbeispiel (praktisch), ${QN} Fragen aus allen 10 Themenfeldern in ${QTIME / 60} Minuten (schriftlich) und ein Megacode (Reanimation). Am Ende bekommst du einen Bericht mit deinen Stärken und Lücken.</p></div>
+      app().innerHTML = `<div class="pagehead"><a class="btn ghost sm" href="#/pruefung">← Prüfung</a><h1>Prüfungssimulation</h1><p>Kurzform zum Testen deines Stands: ein Fallbeispiel (praktisch), ${QN} Fragen aus allen 10 Themenfeldern in ${QTIME / 60} Minuten (schriftlich) und ein Megacode (Reanimation). Am Ende bekommst du einen Bericht mit deinen Stärken und Lücken.</p></div>
         <section class="panel"><div class="row"><button class="btn primary big" id="start">Neue Prüfung starten</button></div><p class="note"><b>Dauer:</b> etwa ${QTIME / 60 + 20} Minuten – Fall ca. 10, schriftlich ${QTIME / 60}, Megacode ca. 10. <b>Pause:</b> zwischen den Stationen jederzeit, die Prüfung bleibt gespeichert. Nur im schriftlichen Teil läuft die Uhr weiter, auch wenn du ihn verlässt.</p><p class="note">Die Stationen kannst du in beliebiger Reihenfolge machen. Bestanden = jede Station mindestens 70 %. Falsche Antworten landen in der Wissenslücke.</p></section>
         ${hist.length ? `<section class="panel"><h3>Bisherige Prüfungen</h3><ul class="checks">${hist.map((h, k) => `<li class="${h.pass ? 'ok' : 'no'}"><span class="ic">${h.pass ? '✓' : '✗'}</span><span>${new Date(h.at).toLocaleDateString('de-DE')}<span class="why">Fall ${h.case} % · Fragen ${h.quiz} % · Megacode ${h.cpr} %${h.qz ? ` · <a href="#/pruefung/bericht/${P.exams.length - 1 - k}">Bericht ansehen</a>` : ''}</span></span><span class="pts">${h.total} %</span></li>`).join('')}</ul></section>` : ''}`;
       $('#start').onclick = () => { newExam(); render(); };
       return;
     }
     const st = stations(ex), all = st.every(s => s.pct != null);
-    app().innerHTML = `<div class="pagehead"><h1>Prüfungssimulation</h1><p>Gestartet ${new Date(ex.at).toLocaleString('de-DE', { dateStyle: 'short', timeStyle: 'short' })}. Bearbeite alle drei Stationen.</p></div>
+    app().innerHTML = `<div class="pagehead"><a class="btn ghost sm" href="#/pruefung">← Prüfung</a><h1>Prüfungssimulation</h1><p>Gestartet ${new Date(ex.at).toLocaleString('de-DE', { dateStyle: 'short', timeStyle: 'short' })}. Bearbeite alle drei Stationen.</p></div>
       <div class="cards">${st.map((s, i) => `<a class="case" href="${s.href}"><div class="case-top"><span class="tag">Station ${i + 1}</span>${s.pct != null ? `<span class="best ${s.pct >= 70 ? 'good' : 'bad'}">${s.pct} %</span>` : ''}</div><h3>${esc(s.t)}</h3><p>${esc(s.d)}</p><div class="case-bot"><span class="go">${s.pct != null ? 'Erledigt' : 'Starten'}</span></div></a>`).join('')}</div>
       <div class="row">${all ? '<button class="btn primary big" id="fin">Prüfung abschließen & Bericht</button>' : '<p class="note">Der Bericht wird freigeschaltet, sobald alle drei Stationen erledigt sind.</p>'}<button class="btn ghost" id="abort">Prüfung abbrechen</button></div>`;
     if (all) $('#fin').onclick = () => finish();
@@ -58,8 +58,8 @@ window.ET = window.ET || {};
 
   // ---------- Schriftlicher Teil ----------
   route(/^\/pruefung\/quiz$/, () => {
-    const ex = P.exam; if (!ex) { location.hash = '#/pruefung'; return; }
-    if (ex.quiz) { location.hash = '#/pruefung'; return; }
+    const ex = P.exam; if (!ex) { location.hash = '#/pruefung/simulation'; return; }
+    if (ex.quiz) { location.hash = '#/pruefung/simulation'; return; }
     // Entwurf in P.exam.quizDraft: Fragen, Antworten und aktuelle Frage bleiben erhalten, wenn man die Seite verlässt
     // (Zurück-Link, Menü) – beim Wiederkommen geht es dort weiter; die Zeit läuft wie in der Prüfung weiter.
     if (!ex.quizDraft) {
@@ -82,11 +82,11 @@ window.ET = window.ET || {};
         if (!ok) gapAdd('q:' + q.id, { src: 'Prüfungssimulation: ' + SUBS[q.sub].name, top: SUBS[q.sub].name, front: q.q, back: okList(q.o, q.k) + (q.e ? `<p>${esc(q.e)}</p>` : '') });
       });
       ex.quiz = { pct: Math.round(right / qs.length * 100), right, n: qs.length, per, sec: QTIME - left(), wrong: qs.filter(q => !q.ok).map(q => ({ q: q.q, a: q.k.map(j => q.o[j]) })) };
-      save(); location.hash = '#/pruefung';
+      save(); location.hash = '#/pruefung/simulation';
     };
     const show = () => {
       const q = qs[i];
-      app().innerHTML = `<div class="pagehead"><a class="btn ghost sm" href="#/pruefung" id="qleave">← Übersicht</a><h1>Schriftlicher Teil</h1></div>
+      app().innerHTML = `<div class="pagehead"><a class="btn ghost sm" href="#/pruefung/simulation" id="qleave">← Übersicht</a><h1>Schriftlicher Teil</h1></div>
         <div class="qsticky"><p class="qclk"><b id="clk">${mmss(left())}</b> verbleibend · Frage ${i + 1} von ${qs.length} · ${qs.filter(x => x.sel.length).length} beantwortet</p><div class="qprog"><i style="width:${i / qs.length * 100}%"></i></div></div>
         <section class="panel quiz"><p class="eyebrow">${esc(SUBS[q.sub].tf.n + ' · ' + SUBS[q.sub].name)}</p><h2 class="qq">${esc(q.q)}</h2><p class="note">Eine oder mehrere Antworten sind richtig.</p>
           <div class="mc">${q.o.map((o, j) => `<button type="button" class="mco ${q.sel.includes(j) ? 'on' : ''}" data-j="${j}" aria-pressed="${q.sel.includes(j)}"><span class="box"></span><span>${esc(o)}</span></button>`).join('')}</div>
@@ -119,12 +119,12 @@ window.ET = window.ET || {};
   route(/^\/pruefung\/bericht\/(\d+)$/, (n) => report(+n));
   function report(n) {
     const h = P.exams[n];
-    if (!h || !h.qz) { location.replace('#/pruefung'); return; }
+    if (!h || !h.qz) { location.replace('#/pruefung/simulation'); return; }
     const { case: cs, cpr: cp, total, pass } = h, qz = { pct: h.quiz, ...h.qz };
     const per = L.felder.map(f => ({ f, ...(qz.per[f.id] || { r: 0, n: 0 }) }));
     const weak = per.filter(x => x.n && x.r / x.n < 0.67);
     const c = CASES.find(x => x.id === h.caseId), s = CPR_SCEN.find(x => x.id === h.cprId);
-    app().innerHTML = `<div class="pagehead"><a class="btn ghost sm" href="#/pruefung">← Prüfungssimulation</a><h1>Prüfungsbericht</h1><p>${new Date(h.at).toLocaleDateString('de-DE')} · jederzeit wieder aufrufbar unter Prüfungssimulation → Bisherige Prüfungen</p></div>
+    app().innerHTML = `<div class="pagehead"><a class="btn ghost sm" href="#/pruefung/simulation">← Prüfungssimulation</a><h1>Prüfungsbericht</h1><p>${new Date(h.at).toLocaleDateString('de-DE')} · jederzeit wieder aufrufbar unter Prüfungssimulation → Bisherige Prüfungen</p></div>
       <section class="panel center"><div class="score">${total}<small> % gesamt</small></div><div class="meter"><i class="${pass ? 'good' : 'bad'}" style="width:${total}%"></i></div>
         <p class="verdict">${pass ? '✓ Bestanden – jede Station mindestens 70 %.' : '✗ Nicht bestanden – mindestens eine Station unter 70 %.'}</p></section>
       <div class="result"><div class="stack">

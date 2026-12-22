@@ -85,10 +85,9 @@ window.ET = window.ET || {};
   route(/^\/training$/, () => {
     const done = CASES.filter(c => P.best[c.id] != null).length, cpr = ET.CPR_SCEN || [], cprDone = cpr.filter(x => (P.cpr || {})[x.id] != null).length;
     const skOk = ET.SKILLS ? ET.SKILLS.filter(s => ((P.skills || {})[s.id] || {}).ok).length : 0;
-    app().innerHTML = `<div class="pagehead"><h1>Training</h1><p>Selbst handeln: Fälle spielen, Prüfung üben, gezielt drillen.</p></div>
-      ${ET.hubGroup('Simulation & Prüfung', [
+    app().innerHTML = `<div class="pagehead"><h1>Training</h1><p>Selbst handeln: Fälle spielen und gezielt drillen.</p></div>
+      ${ET.hubGroup('Simulation', [
         ['#/faelle', '🚑', 'Fälle', `${done}/${CASES.length} gespielt · mit Live-Monitor`, '', 'hl'],
-        ['#/pruefung', '📝', 'Prüfungssimulation', 'Fall, 30 Fragen und Megacode – wie im Examen'],
         ['#/reanimation/megacode', '⚡', 'Megacode', `${cprDone}/${cpr.length} Szenarien gespielt · ALS und PLS`]
       ])}
       ${ET.hubGroup('Gezielte Drills', [
