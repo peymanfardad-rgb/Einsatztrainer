@@ -15,8 +15,8 @@
   --good:#1B7A45; --good-soft:#DCF0E3; --warn:#8F5A0E; --warn-soft:#F6E9D2; --bad:#B3261E; --bad-soft:#F7DDDA;
   --paper:#FFF8F6; --grid-fine:#F4D3CC; --grid-bold:#E3A597; --trace:#1A1A1A;
   --r:12px; --shadow:none; --lift:0 10px 30px rgba(20,35,43,.18);
-  --f:"Barlow",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
-  --fd:"Barlow Semi Condensed","Barlow",system-ui,sans-serif;
+  --f:"Barlow",Roboto,Arial,Tahoma,"Segoe UI Symbol",sans-serif;   /* ohne system-ui / Segoe UI (laden unter Windows beim ersten Bild langsam). Tahoma und Segoe UI Symbol decken Zeichen ab, die Barlow fehlen (₂, →, ≥ bzw. ▾ ✓ ⚠) – sonst sucht Windows und lädt für ▾ die riesige Cambria Math */
+  --fd:"Barlow Semi Condensed","Barlow",Roboto,Arial,Tahoma,"Segoe UI Symbol",sans-serif;
   color-scheme:light;
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){

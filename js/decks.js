@@ -11,7 +11,10 @@ window.ET = window.ET || {};
   function makeDeck(cfg) {
     // cfg: key (Deck für FSRS), base ('/medikamente'), items (A–Z), one/many (Bezeichnungen), title, intro(),
     //      questions(it) → [{ id (stabil!), top, main, a (HTML) | custom }], details(it) → HTML, sub(it) → Text, learnLabel
-    const learnable = cfg.items.filter(it => cfg.questions(it).length);
+    const build = cfg.questions, QS = new Map();
+    const learnable = cfg.items.filter(it => build(it).length);
+    // danach je Eintrag nur einmal bauen. Erst merken, wenn ET.doseQuiz (js/einsatz.js, lädt nach dieser Datei) da ist – sonst fehlen die Dosis-Fragen
+    cfg.questions = (it) => { if (!ET.doseQuiz) return build(it); if (!QS.has(it)) QS.set(it, build(it)); return QS.get(it); };
     // cfg.noSingle: kein „Ein … lernen“ / freies Üben je Eintrag (Klinische Bilder: würde die Antwort verraten)
     // cfg.lookup: Nachschlage-Seite (Schritt 29 Teil 5): ohne Karten-Panel / Auswahl oben; je Eintrag Inhalt → cfg.links(it) („Passend dazu“)
     //   → „Üben“ ganz unten; am Seitenende Deck-Zeile + cfg.uebenExtra() (z.B. Megacode)
@@ -74,12 +77,18 @@ window.ET = window.ET || {};
         // Nachschlage-Modus: Inhalt → „Passend dazu“ → „Üben“ ganz unten
         const lookupHTML = (it) => { const can = learnable.includes(it), [lk, ln] = can ? learnedOf(it) : [0, 0]; return `<details class="panel drug" data-id="${it.id}" ${list.length === 1 || (nm(it) && nNm <= 2) ? 'open' : ''}><summary><h2 class="hb">${esc(it.name)}</h2><span>${esc(cfg.sub(it))}</span></summary>
           ${cfg.details(it)}${cfg.links ? cfg.links(it) : ''}${can ? `<section class="df ueben"><h3>Üben</h3><div class="row"><a class="btn primary sm" href="#${cfg.base}/karten/${it.id}">${esc(it.name)} üben</a><span class="note">${ln} Karten · ${lk}/${ln} gelernt · freies Üben, ändert keine Termine</span></div></section>` : ''}</details>`; };
+        // Inhalt geschlossener Einträge erst beim Öffnen bauen (Krankheitsbilder: sonst > 12.000 verborgene Elemente je Aufruf)
+        const full = (it) => cfg.details(it) + (cfg.more ? cfg.more(it) : ''), body = (it, open) => open ? full(it) : `<div data-lazy="${it.id}"></div>`;
         const itemHTML = (it) => { if (cfg.lookup) return lookupHTML(it); const can = learnable.includes(it), [lk, ln] = can ? learnedOf(it) : [0, 0]; return `<details class="panel drug" ${list.length === 1 || (nm(it) && nNm <= 2) ? 'open' : ''}><summary><h2 class="hb">${esc(it.name)}</h2><span>${esc(cfg.sub(it))}</span>${can ? `<span class="fach" title="Karten im Langzeitgedächtnis (FSRS „gelernt“)">${lk}/${ln} gelernt</span>` : '<span class="fach">keine Karten</span>'}</summary>
-          ${can && !cfg.noSingle ? `<div class="row"><a class="btn primary sm" href="#${cfg.base}/karten/${it.id}">${esc(cfg.learnLabel)}</a><span class="note">${ln} Karten · freies Üben</span></div>` : ''}${cfg.details(it)}${cfg.more ? cfg.more(it) : ''}</details>`; };
+          ${can && !cfg.noSingle ? `<div class="row"><a class="btn primary sm" href="#${cfg.base}/karten/${it.id}">${esc(cfg.learnLabel)}</a><span class="note">${ln} Karten · freies Üben</span></div>` : ''}${body(it, list.length === 1 || (nm(it) && nNm <= 2))}</details>`; };
         // cfg.groups(list) → [{ name, items }]: Ordner (z.B. Krankheitsbilder nach Block); bei Suche flache Liste
         const groups = cfg.groups && !q ? cfg.groups(list) : null;
         $('#items').innerHTML = (groups ? groups.map(g => `<details class="panel folder dfold" ${g.open ? 'open' : ''}><summary><span class="fic" aria-hidden="true">${ET.ico(g.icon)}</span><h2 class="hb">${esc(g.name)}</h2><span class="note">${g.items.length}</span></summary><div class="drugs">${g.items.map(itemHTML).join('')}</div></details>`).join('')
           : list.map(itemHTML).join('')) || '<p class="empty">Nichts gefunden.</p>';
+        const fill = (el) => { const z = el.querySelector(':scope > [data-lazy]'), it = z && cfg.items.find(x => x.id === z.dataset.lazy); if (it) z.outerHTML = full(it); };
+        // beim Antippen (vor dem Aufklappen, kein leerer Moment) und bei jedem anderen Öffnen
+        $$('#items details.drug').forEach(el => { el.querySelector('summary').addEventListener('click', () => fill(el)); el.addEventListener('toggle', () => { if (el.open) fill(el); }); });
+        ET.deckFillAll = () => $$('#items details.drug').forEach(fill);   // Selbsttest: Inhalte ohne Aufklappen prüfen
         // Kritik 12, F16: ein Umschalter wie in Fälle / Einsatz (nur bei Ordnern, nicht in der Suchliste)
         const da = $('#dAll'); if (da) { const fs = () => $$('#items details.dfold'), lbl = () => { da.textContent = fs().some(f => !f.open) ? 'Alle Ordner öffnen' : 'Alle schließen'; };
           $('#dAllRow').hidden = !groups; da.onclick = () => { const on = fs().some(f => !f.open); fs().forEach(f => { f.open = on; }); lbl(); }; fs().forEach(f => f.addEventListener('toggle', lbl)); lbl(); }

@@ -23,7 +23,8 @@
 (function () {
   // Zahlen exakt anzeigen (bis 4 Nachkommastellen, nur Gleitkomma-Rauschen wird entfernt)
   const exact = (x) => Math.round(x * 1e6) / 1e6;
-  const n = (x) => exact(x).toLocaleString('de-DE', { maximumFractionDigits: 4 });
+  const NF = new Intl.NumberFormat('de-DE', { maximumFractionDigits: 4 });   // einmal anlegen: toLocaleString baut ihn bei jeder Zahl neu (Start: ~0,1 s)
+  const n = (x) => NF.format(exact(x));
   const kgTxt = (f, kg, u, max) => `${n(f)} ${u}/kg × ${n(kg)} kg = ${n(f * kg)} ${u}${max != null && f * kg > max ? ` → begrenzt auf ${n(max)} ${u}` : ''}`;
   const lim = (x, max) => Math.min(x, max);
   const under = (p, y, txt) => p.age < y ? (txt || `keine Anwendung bei Pat. < ${y} Jahren`) : '';

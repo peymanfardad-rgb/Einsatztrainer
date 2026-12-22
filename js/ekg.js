@@ -155,8 +155,16 @@
     <pattern id="gb${id}" width="5" height="5" patternUnits="userSpaceOnUse"><rect width="5" height="5" fill="url(#gs${id})"/><path d="M5 0H0V5" fill="none" stroke="var(--grid-bold)" stroke-width=".18"/></pattern></defs>`;
   }
   function pathFor(fn, t0, dur, x0, y0, step = 0.004, mmps = 25) {
-    let d = '';
-    for (let t = 0; t <= dur; t += step) { const x = x0 + t * mmps, y = y0 - fn(t0 + t) * 10; d += (d ? 'L' : 'M') + x.toFixed(2) + ' ' + y.toFixed(2); }
+    // Punkte, die auf einer Geraden liegen (< 0,01 mm Abweichung, höchstens 12 in Folge), weglassen: gleiche Kurve, viel kürzerer Pfad
+    let d = '', ax = 0, ay = 0, px = 0, py = 0, n = -1;
+    const put = (x, y) => { d += (d ? 'L' : 'M') + Math.round(x * 100) / 100 + ' ' + Math.round(y * 100) / 100; ax = x; ay = y; n = 0; };
+    for (let t = 0; t <= dur; t += step) {
+      const x = x0 + t * mmps, y = y0 - fn(t0 + t) * 10;
+      if (n < 0) put(x, y);
+      else if (n && (n >= 12 || Math.abs(ay + (y - ay) * (px - ax) / (x - ax) - py) > 0.01)) { put(px, py); n = 1; } else n++;
+      px = x; py = y;
+    }
+    put(px, py);
     return d;
   }
   function stripSVG(key, opts = {}) {
@@ -199,7 +207,8 @@
     let paths = '', labels = '';
     COLS12.forEach((col, ci) => col.forEach((ld, ri) => {
       const lp = { ...LEADS[ld], st: inf.st[ld] || 0 };
-      const fn = (t) => { let v = bg(t); for (const b of beats) { const x = t - b.t; if (x > -0.45 && x < 0.6) v += beatV(x, b, lp); } return v; };
+      const near = beats.filter(b => b.t > ci * seg - 0.6 && b.t < (ci + 1) * seg + 0.45);   // nur Schläge, die diese Spalte berühren
+      const fn = (t) => { let v = bg(t); for (const b of near) { const x = t - b.t; if (x > -0.45 && x < 0.6) v += beatV(x, b, lp); } return v; };
       paths += `<path d="${pathFor(fn, ci * seg, seg, ci * colW, ri * rowH + 17, 0.004, MMPS12)}" fill="none" stroke="var(--trace)" stroke-width=".3"/>`;
       labels += `<text x="${ci * colW + 1.5}" y="${ri * rowH + 5}" font-size="3.2" font-weight="600" fill="var(--ink)">${ld}</text>`;
     }));
@@ -303,7 +312,7 @@
       // Beschriftung
       const plLab = H * (cap ? 0.42 : 0.6);
       // Hintergrund über die volle Textbreite löschen: sonst überlagern sich alte Glyphen und die Kurve (Impeccable F9)
-      ctx.font = '600 11px system-ui, sans-serif';
+      ctx.font = '600 11px Barlow, Roboto, Arial, Tahoma, sans-serif';
       const label = (txt, color, y) => { ctx.fillStyle = '#05090a'; ctx.fillRect(0, y, Math.ceil(Math.max(ctx.measureText(txt).width, ctx.measureText('EKG – keine Elektroden').width)) + 12, 16); ctx.fillStyle = color; ctx.fillText(txt, 6, y + 12); };
       label(st.showEkg ? 'II  ×1' : 'EKG – keine Elektroden', st.showEkg ? '#3EE06E' : '#5c6b6d', 0);
       if (st.showPleth || !st.noPleth) label(st.showPleth ? 'Pleth' : 'SpO₂ – kein Sensor', st.showPleth ? '#3CC6EE' : '#5c6b6d', plLab);   // Kritik 12, F22: unter Reanimation keine Sensor-Zeile

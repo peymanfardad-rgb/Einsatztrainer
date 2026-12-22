@@ -5545,7 +5545,8 @@ window.ET_SZENARIEN = [
 (function () {
   // Zahlen exakt anzeigen (bis 4 Nachkommastellen, nur Gleitkomma-Rauschen wird entfernt)
   const exact = (x) => Math.round(x * 1e6) / 1e6;
-  const n = (x) => exact(x).toLocaleString('de-DE', { maximumFractionDigits: 4 });
+  const NF = new Intl.NumberFormat('de-DE', { maximumFractionDigits: 4 });   // einmal anlegen: toLocaleString baut ihn bei jeder Zahl neu (Start: ~0,1 s)
+  const n = (x) => NF.format(exact(x));
   const kgTxt = (f, kg, u, max) => `${n(f)} ${u}/kg × ${n(kg)} kg = ${n(f * kg)} ${u}${max != null && f * kg > max ? ` → begrenzt auf ${n(max)} ${u}` : ''}`;
   const lim = (x, max) => Math.min(x, max);
   const under = (p, y, txt) => p.age < y ? (txt || `keine Anwendung bei Pat. < ${y} Jahren`) : '';
@@ -26894,8 +26895,16 @@ window.ET_KV.push(
     <pattern id="gb${id}" width="5" height="5" patternUnits="userSpaceOnUse"><rect width="5" height="5" fill="url(#gs${id})"/><path d="M5 0H0V5" fill="none" stroke="var(--grid-bold)" stroke-width=".18"/></pattern></defs>`;
   }
   function pathFor(fn, t0, dur, x0, y0, step = 0.004, mmps = 25) {
-    let d = '';
-    for (let t = 0; t <= dur; t += step) { const x = x0 + t * mmps, y = y0 - fn(t0 + t) * 10; d += (d ? 'L' : 'M') + x.toFixed(2) + ' ' + y.toFixed(2); }
+    // Punkte, die auf einer Geraden liegen (< 0,01 mm Abweichung, höchstens 12 in Folge), weglassen: gleiche Kurve, viel kürzerer Pfad
+    let d = '', ax = 0, ay = 0, px = 0, py = 0, n = -1;
+    const put = (x, y) => { d += (d ? 'L' : 'M') + Math.round(x * 100) / 100 + ' ' + Math.round(y * 100) / 100; ax = x; ay = y; n = 0; };
+    for (let t = 0; t <= dur; t += step) {
+      const x = x0 + t * mmps, y = y0 - fn(t0 + t) * 10;
+      if (n < 0) put(x, y);
+      else if (n && (n >= 12 || Math.abs(ay + (y - ay) * (px - ax) / (x - ax) - py) > 0.01)) { put(px, py); n = 1; } else n++;
+      px = x; py = y;
+    }
+    put(px, py);
     return d;
   }
   function stripSVG(key, opts = {}) {
@@ -26938,7 +26947,8 @@ window.ET_KV.push(
     let paths = '', labels = '';
     COLS12.forEach((col, ci) => col.forEach((ld, ri) => {
       const lp = { ...LEADS[ld], st: inf.st[ld] || 0 };
-      const fn = (t) => { let v = bg(t); for (const b of beats) { const x = t - b.t; if (x > -0.45 && x < 0.6) v += beatV(x, b, lp); } return v; };
+      const near = beats.filter(b => b.t > ci * seg - 0.6 && b.t < (ci + 1) * seg + 0.45);   // nur Schläge, die diese Spalte berühren
+      const fn = (t) => { let v = bg(t); for (const b of near) { const x = t - b.t; if (x > -0.45 && x < 0.6) v += beatV(x, b, lp); } return v; };
       paths += `<path d="${pathFor(fn, ci * seg, seg, ci * colW, ri * rowH + 17, 0.004, MMPS12)}" fill="none" stroke="var(--trace)" stroke-width=".3"/>`;
       labels += `<text x="${ci * colW + 1.5}" y="${ri * rowH + 5}" font-size="3.2" font-weight="600" fill="var(--ink)">${ld}</text>`;
     }));
@@ -27042,7 +27052,7 @@ window.ET_KV.push(
       // Beschriftung
       const plLab = H * (cap ? 0.42 : 0.6);
       // Hintergrund über die volle Textbreite löschen: sonst überlagern sich alte Glyphen und die Kurve (Impeccable F9)
-      ctx.font = '600 11px system-ui, sans-serif';
+      ctx.font = '600 11px Barlow, Roboto, Arial, Tahoma, sans-serif';
       const label = (txt, color, y) => { ctx.fillStyle = '#05090a'; ctx.fillRect(0, y, Math.ceil(Math.max(ctx.measureText(txt).width, ctx.measureText('EKG – keine Elektroden').width)) + 12, 16); ctx.fillStyle = color; ctx.fillText(txt, 6, y + 12); };
       label(st.showEkg ? 'II  ×1' : 'EKG – keine Elektroden', st.showEkg ? '#3EE06E' : '#5c6b6d', 0);
       if (st.showPleth || !st.noPleth) label(st.showPleth ? 'Pleth' : 'SpO₂ – kein Sensor', st.showPleth ? '#3CC6EE' : '#5c6b6d', plLab);   // Kritik 12, F22: unter Reanimation keine Sensor-Zeile
@@ -32016,7 +32026,10 @@ window.ET = window.ET || {};
   function makeDeck(cfg) {
     // cfg: key (Deck für FSRS), base ('/medikamente'), items (A–Z), one/many (Bezeichnungen), title, intro(),
     //      questions(it) → [{ id (stabil!), top, main, a (HTML) | custom }], details(it) → HTML, sub(it) → Text, learnLabel
-    const learnable = cfg.items.filter(it => cfg.questions(it).length);
+    const build = cfg.questions, QS = new Map();
+    const learnable = cfg.items.filter(it => build(it).length);
+    // danach je Eintrag nur einmal bauen. Erst merken, wenn ET.doseQuiz (js/einsatz.js, lädt nach dieser Datei) da ist – sonst fehlen die Dosis-Fragen
+    cfg.questions = (it) => { if (!ET.doseQuiz) return build(it); if (!QS.has(it)) QS.set(it, build(it)); return QS.get(it); };
     // cfg.noSingle: kein „Ein … lernen“ / freies Üben je Eintrag (Klinische Bilder: würde die Antwort verraten)
     // cfg.lookup: Nachschlage-Seite (Schritt 29 Teil 5): ohne Karten-Panel / Auswahl oben; je Eintrag Inhalt → cfg.links(it) („Passend dazu“)
     //   → „Üben“ ganz unten; am Seitenende Deck-Zeile + cfg.uebenExtra() (z.B. Megacode)
@@ -32079,12 +32092,18 @@ window.ET = window.ET || {};
         // Nachschlage-Modus: Inhalt → „Passend dazu“ → „Üben“ ganz unten
         const lookupHTML = (it) => { const can = learnable.includes(it), [lk, ln] = can ? learnedOf(it) : [0, 0]; return `<details class="panel drug" data-id="${it.id}" ${list.length === 1 || (nm(it) && nNm <= 2) ? 'open' : ''}><summary><h2 class="hb">${esc(it.name)}</h2><span>${esc(cfg.sub(it))}</span></summary>
           ${cfg.details(it)}${cfg.links ? cfg.links(it) : ''}${can ? `<section class="df ueben"><h3>Üben</h3><div class="row"><a class="btn primary sm" href="#${cfg.base}/karten/${it.id}">${esc(it.name)} üben</a><span class="note">${ln} Karten · ${lk}/${ln} gelernt · freies Üben, ändert keine Termine</span></div></section>` : ''}</details>`; };
+        // Inhalt geschlossener Einträge erst beim Öffnen bauen (Krankheitsbilder: sonst > 12.000 verborgene Elemente je Aufruf)
+        const full = (it) => cfg.details(it) + (cfg.more ? cfg.more(it) : ''), body = (it, open) => open ? full(it) : `<div data-lazy="${it.id}"></div>`;
         const itemHTML = (it) => { if (cfg.lookup) return lookupHTML(it); const can = learnable.includes(it), [lk, ln] = can ? learnedOf(it) : [0, 0]; return `<details class="panel drug" ${list.length === 1 || (nm(it) && nNm <= 2) ? 'open' : ''}><summary><h2 class="hb">${esc(it.name)}</h2><span>${esc(cfg.sub(it))}</span>${can ? `<span class="fach" title="Karten im Langzeitgedächtnis (FSRS „gelernt“)">${lk}/${ln} gelernt</span>` : '<span class="fach">keine Karten</span>'}</summary>
-          ${can && !cfg.noSingle ? `<div class="row"><a class="btn primary sm" href="#${cfg.base}/karten/${it.id}">${esc(cfg.learnLabel)}</a><span class="note">${ln} Karten · freies Üben</span></div>` : ''}${cfg.details(it)}${cfg.more ? cfg.more(it) : ''}</details>`; };
+          ${can && !cfg.noSingle ? `<div class="row"><a class="btn primary sm" href="#${cfg.base}/karten/${it.id}">${esc(cfg.learnLabel)}</a><span class="note">${ln} Karten · freies Üben</span></div>` : ''}${body(it, list.length === 1 || (nm(it) && nNm <= 2))}</details>`; };
         // cfg.groups(list) → [{ name, items }]: Ordner (z.B. Krankheitsbilder nach Block); bei Suche flache Liste
         const groups = cfg.groups && !q ? cfg.groups(list) : null;
         $('#items').innerHTML = (groups ? groups.map(g => `<details class="panel folder dfold" ${g.open ? 'open' : ''}><summary><span class="fic" aria-hidden="true">${ET.ico(g.icon)}</span><h2 class="hb">${esc(g.name)}</h2><span class="note">${g.items.length}</span></summary><div class="drugs">${g.items.map(itemHTML).join('')}</div></details>`).join('')
           : list.map(itemHTML).join('')) || '<p class="empty">Nichts gefunden.</p>';
+        const fill = (el) => { const z = el.querySelector(':scope > [data-lazy]'), it = z && cfg.items.find(x => x.id === z.dataset.lazy); if (it) z.outerHTML = full(it); };
+        // beim Antippen (vor dem Aufklappen, kein leerer Moment) und bei jedem anderen Öffnen
+        $$('#items details.drug').forEach(el => { el.querySelector('summary').addEventListener('click', () => fill(el)); el.addEventListener('toggle', () => { if (el.open) fill(el); }); });
+        ET.deckFillAll = () => $$('#items details.drug').forEach(fill);   // Selbsttest: Inhalte ohne Aufklappen prüfen
         // Kritik 12, F16: ein Umschalter wie in Fälle / Einsatz (nur bei Ordnern, nicht in der Suchliste)
         const da = $('#dAll'); if (da) { const fs = () => $$('#items details.dfold'), lbl = () => { da.textContent = fs().some(f => !f.open) ? 'Alle Ordner öffnen' : 'Alle schließen'; };
           $('#dAllRow').hidden = !groups; da.onclick = () => { const on = fs().some(f => !f.open); fs().forEach(f => { f.open = on; }); lbl(); }; fs().forEach(f => f.addEventListener('toggle', lbl)); lbl(); }
@@ -32872,10 +32891,13 @@ window.ET = window.ET || {};
     return (ET.lastDoseQ = { html, check, key: { first: res.lo, max: res.maxTot, rep: repOk[0], routes: okRoutes, p, s: s.id } });
   }
   // Fragen je Indikation eines Medikaments (Sauerstoff hat keine Dosis → keine Frage)
+  const DQ = new Map();   // je Medikament einmal berechnen (Decks, Lernen und Kartenkatalog fragen beim Start alle danach)
   function doseQuiz(d) {
+    if (DQ.has(d.id)) return DQ.get(d.id);
     const inds = [...new Set((X.D[d.id] || []).map(s => s.ind).filter(Boolean))];
-    return inds.filter(ind => (X.D[d.id] || []).some(s => s.ind === ind && poolFor(d.id, s).length))
+    const qs = inds.filter(ind => (X.D[d.id] || []).some(s => s.ind === ind && poolFor(d.id, s).length))
       .map(ind => ({ id: `kq-${d.id}-${ind}`, top: 'Dosierung – ' + X.IND[ind], main: `${d.name}: ${X.IND[ind]}`, a: '', custom: { make: () => makeDoseQ(d, ind) } }));
+    DQ.set(d.id, qs); return qs;
   }
 
   // ======================= Tab „Einsatz“: Suche + Bereiche (Medikamente & Dosisrechner, Scores, Algorithmen, Invasiv) =======================
@@ -34279,6 +34301,8 @@ window.ET = window.ET || {};
 
   // ---------- Kartenkatalog ----------
   const CARD = new Map();
+  // Vorderseite erst beim ersten Ansehen bauen: EKG-Karten zeichnen sonst beim App-Start alle Streifen und 12-Kanal-Bilder
+  const lazyFront = (card, make) => { let h = null; return Object.defineProperty(card, 'front', { enumerable: true, configurable: true, get: () => h == null ? (h = make()) : h, set: (v) => { h = v; } }); };
   DECKS.forEach(cfg => cfg.items.forEach(it => cfg.questions(it).forEach(q => {
     if (!q.id || CARD.has(q.id)) return;
     CARD.set(q.id, {
@@ -34291,10 +34315,10 @@ window.ET = window.ET || {};
     const ex = CARD.get(c.id);
     if (ex) { ex.sub = ex.sub || c.sub; ex.src = ex.src || c.src; return; }
     const cs = /^kc-[vzc]-(.+)$/.exec(c.id), kb = cs && ET.kbForCase && ET.kbForCase(cs[1]);
-    CARD.set(c.id, {
+    CARD.set(c.id, lazyFront({
       id: c.id, deck: 'lernen', sub: c.sub, grp: cs ? 'c:' + cs[1] : c.id, ...(kb ? { details: () => ET.kbFacts(kb) } : {}),
-      eyebrow: (SUBS[c.sub] ? SUBS[c.sub].tf.n + ' · ' : '') + c.top, front: gapFront(c), back: c.back, src: c.src
-    });
+      eyebrow: (SUBS[c.sub] ? SUBS[c.sub].tf.n + ' · ' : '') + c.top, back: c.back, src: c.src
+    }, () => gapFront(c)));
   });
   // Schritt 36.3: gleiche Karten zusammenlegen (data/karten-gleich.js) – eine Karte je Fakt, in JEDEM Themenfeld / Deck der Gruppe,
   // im gemischten Plan einmal; der stärkere Lernstand bleibt (srs.js alias). Quizfragen bleiben unverändert.
@@ -35006,9 +35030,11 @@ window.ET = window.ET || {};
     b.hidden = false;
   }
 
+  // nur wirklich neuere Versionen melden: direkt nach einem Update kann noch der alte Service Worker antworten
+  const newer = (a, b) => { const x = String(a).split('.').map(Number), y = String(b).split('.').map(Number); for (let i = 0; i < 3; i++) if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) > (y[i] || 0); return false; };
   function gotVersion(v) {
     const n = String(v || '').replace(/^et-/, '');
-    if (n && n !== cur()) { ready = n; bar(); }
+    if (n && newer(n, cur())) { ready = n; bar(); }
     waiters.forEach((f) => f()); waiters = [];
   }
   const ask = () => { if (SW && SW.controller) SW.controller.postMessage('version'); };

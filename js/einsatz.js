@@ -432,10 +432,13 @@ window.ET = window.ET || {};
     return (ET.lastDoseQ = { html, check, key: { first: res.lo, max: res.maxTot, rep: repOk[0], routes: okRoutes, p, s: s.id } });
   }
   // Fragen je Indikation eines Medikaments (Sauerstoff hat keine Dosis → keine Frage)
+  const DQ = new Map();   // je Medikament einmal berechnen (Decks, Lernen und Kartenkatalog fragen beim Start alle danach)
   function doseQuiz(d) {
+    if (DQ.has(d.id)) return DQ.get(d.id);
     const inds = [...new Set((X.D[d.id] || []).map(s => s.ind).filter(Boolean))];
-    return inds.filter(ind => (X.D[d.id] || []).some(s => s.ind === ind && poolFor(d.id, s).length))
+    const qs = inds.filter(ind => (X.D[d.id] || []).some(s => s.ind === ind && poolFor(d.id, s).length))
       .map(ind => ({ id: `kq-${d.id}-${ind}`, top: 'Dosierung – ' + X.IND[ind], main: `${d.name}: ${X.IND[ind]}`, a: '', custom: { make: () => makeDoseQ(d, ind) } }));
+    DQ.set(d.id, qs); return qs;
   }
 
   // ======================= Tab „Einsatz“: Suche + Bereiche (Medikamente & Dosisrechner, Scores, Algorithmen, Invasiv) =======================

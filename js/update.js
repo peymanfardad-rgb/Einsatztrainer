@@ -23,9 +23,11 @@
     b.hidden = false;
   }
 
+  // nur wirklich neuere Versionen melden: direkt nach einem Update kann noch der alte Service Worker antworten
+  const newer = (a, b) => { const x = String(a).split('.').map(Number), y = String(b).split('.').map(Number); for (let i = 0; i < 3; i++) if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) > (y[i] || 0); return false; };
   function gotVersion(v) {
     const n = String(v || '').replace(/^et-/, '');
-    if (n && n !== cur()) { ready = n; bar(); }
+    if (n && newer(n, cur())) { ready = n; bar(); }
     waiters.forEach((f) => f()); waiters = [];
   }
   const ask = () => { if (SW && SW.controller) SW.controller.postMessage('version'); };

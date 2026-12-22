@@ -10,6 +10,8 @@ window.ET = window.ET || {};
 
   // ---------- Kartenkatalog ----------
   const CARD = new Map();
+  // Vorderseite erst beim ersten Ansehen bauen: EKG-Karten zeichnen sonst beim App-Start alle Streifen und 12-Kanal-Bilder
+  const lazyFront = (card, make) => { let h = null; return Object.defineProperty(card, 'front', { enumerable: true, configurable: true, get: () => h == null ? (h = make()) : h, set: (v) => { h = v; } }); };
   DECKS.forEach(cfg => cfg.items.forEach(it => cfg.questions(it).forEach(q => {
     if (!q.id || CARD.has(q.id)) return;
     CARD.set(q.id, {
@@ -22,10 +24,10 @@ window.ET = window.ET || {};
     const ex = CARD.get(c.id);
     if (ex) { ex.sub = ex.sub || c.sub; ex.src = ex.src || c.src; return; }
     const cs = /^kc-[vzc]-(.+)$/.exec(c.id), kb = cs && ET.kbForCase && ET.kbForCase(cs[1]);
-    CARD.set(c.id, {
+    CARD.set(c.id, lazyFront({
       id: c.id, deck: 'lernen', sub: c.sub, grp: cs ? 'c:' + cs[1] : c.id, ...(kb ? { details: () => ET.kbFacts(kb) } : {}),
-      eyebrow: (SUBS[c.sub] ? SUBS[c.sub].tf.n + ' · ' : '') + c.top, front: gapFront(c), back: c.back, src: c.src
-    });
+      eyebrow: (SUBS[c.sub] ? SUBS[c.sub].tf.n + ' · ' : '') + c.top, back: c.back, src: c.src
+    }, () => gapFront(c)));
   });
   // Schritt 36.3: gleiche Karten zusammenlegen (data/karten-gleich.js) – eine Karte je Fakt, in JEDEM Themenfeld / Deck der Gruppe,
   // im gemischten Plan einmal; der stärkere Lernstand bleibt (srs.js alias). Quizfragen bleiben unverändert.
