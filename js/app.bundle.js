@@ -29394,10 +29394,10 @@ window.ET = window.ET || {};
   // Einträge (Krankheitsbild, Klinisches Bild) in Fachgebiet-Ordner sortieren: fachOf(item) → FACH-id
   const fachGroups = (list, fachOf) => FACH.map(f => { const items = list.filter(it => fachOf(it) === f.id); return items.length ? { name: f.name, items, icon: f.icon } : null; }).filter(Boolean);
   // Kritik 12, F31: Rückfrage als App-Dialog (wie Übergabe / Dosis) statt Browser-confirm() → Promise<true|false>
-  const ask = (msg, okLabel = 'OK', noLabel = 'Zurück') => new Promise((res) => {
+  const ask = (msg, okLabel = 'OK', noLabel = 'Zurück', okCls = 'primary') => new Promise((res) => {
     let d = document.getElementById('askdlg');
     if (!d) { d = document.createElement('dialog'); d.id = 'askdlg'; d.className = 'dlg askdlg'; document.body.append(d); }
-    d.innerHTML = `<form method="dialog" class="ho"><p class="askq" id="askq">${esc(msg)}</p><div class="askact"><button class="btn" value="no" id="askno">${esc(noLabel)}</button><button class="btn primary" value="ok" id="askok">${esc(okLabel)}</button></div></form>`;
+    d.innerHTML = `<form method="dialog" class="ho"><p class="askq" id="askq">${esc(msg)}</p><div class="askact"><button class="btn" value="no" id="askno">${esc(noLabel)}</button><button class="btn ${okCls}" value="ok" id="askok">${esc(okLabel)}</button></div></form>`;
     d.setAttribute('aria-labelledby', 'askq'); d.returnValue = '';
     d.onclose = () => res(d.returnValue === 'ok');
     d.showModal(); if (!(window.matchMedia && matchMedia('(pointer: fine)').matches)) $('#askno', d).focus();
@@ -31193,6 +31193,8 @@ window.ET = window.ET || {};
     LASTD = { c, r: RUN, at: sv.at, ...sv.d };
     return true;
   }
+  // Profil → „Alles zurücksetzen“: gespeicherte Auswertungen löschen (auch die gerade offene)
+  ET.fcDebClear = () => { LASTD = null; try { localStorage.removeItem(DEB_KEY); } catch (e) { } };
   const debAt = (id, at) => debList().some(x => x.id === id && x.at === at);
   // Kritik 11, F24: neueste gespeicherte Auswertung als Link (Heute, Fälle) – nicht nur über Profil → Lernfortschritt
   const lastDebrief = () => { const x = debList().slice().reverse().find(e => e.d && CASES.some(c => c.id === e.id)); if (!x) return null; const c = CASES.find(k => k.id === x.id);
@@ -35037,7 +35039,8 @@ window.ET_ANLEITUNG = {
         'Dein Fortschritt liegt **nur auf diesem Gerät** – kein Konto, keine Cloud.',
         'Sichere ihn regelmäßig: Profil → „Sicherung & Übertragen“ → **„Lernstand sichern (Datei)“**. Wird es Zeit, steht am Profil-Chip oben „Sichern“.',
         '**Neues Handy:** die Sicherungsdatei auf das neue Gerät schicken (Messenger, E-Mail, Cloud) und dort „Sicherung laden“. Karten-Plan, Begriffe und Notizen kommen mit.',
-        'Achtung: Browserdaten löschen oder die App deinstallieren löscht den Lernstand – vorher sichern.'
+        '**Neu anfangen:** Profil → „Einstellungen“ → „Alles zurücksetzen“ löscht deinen ganzen Fortschritt, auch Level und Abzeichen. Deine Notizen und Begriffe bleiben.',
+        'Achtung: Browserdaten löschen oder die App deinstallieren löscht alles, auch deine Notizen – vorher sichern.'
       ],
       links: [['#/profil/sicherung', '💾 Zur Sicherung']]
     }
@@ -35153,7 +35156,7 @@ window.ET = window.ET || {};
             <div class="row"><button class="btn" id="srsCsv">Bewertungen als Tabelle (CSV) exportieren</button><span class="note" id="srsLogN"></span></div></details>
           <div class="row" id="oldbk" hidden><button class="btn" id="oldbkDl">Stand vor der Umstellung herunterladen</button><span class="note" id="oldbkN"></span></div>
           <h4>Zurücksetzen</h4>
-          <div class="row"><button class="btn bad" id="reset">Alles zurücksetzen</button><span class="note">Löscht den gesamten Lernstand auf diesem Gerät – vorher sichern.</span></div>
+          <div class="row"><button class="btn bad" id="reset">Alles zurücksetzen</button><span class="note">Löscht deinen gesamten Fortschritt auf diesem Gerät, auch Level, Abzeichen und Lernserie. Deine Notizen, Begriffe und Einstellungen bleiben. Vorher sichern.</span></div>
         </div></details>
         <details class="panel folder" data-o="install" ${op('install')}><summary><span class="fic" aria-hidden="true">${ET.ico('📲')}</span><h2 class="hb">App installieren</h2><span class="note">${isInstalled() ? 'installiert' : 'für den Startbildschirm'}</span></summary><div class="lsb"><p>Als installierte App startet der EinsatzTrainer vom Startbildschirm wie eine normale App und funktioniert ohne Internet.</p>${isInstalled() ? '<p class="note"><b>✓ Die App läuft bereits als installierte App.</b></p>' : '<button class="btn primary" id="inst">Jetzt installieren</button><div id="instmsg"></div>'}<p class="note">Inhalte: ${CASES.length} Fälle · ${DRUGS.length} Medikamente · ${Object.keys(EKG.INFO).length - 1} Rhythmen · Version ${window.ET_VERSION}</p>${window.ET_SAA ? `<p class="note" id="saaprof">${ET.ico('📚')} ${esc(window.ET_SAA.text())}</p>` : ''}</div></details>
       </div>`;
@@ -35185,7 +35188,7 @@ window.ET = window.ET || {};
       try {
         const d = JSON.parse(await e.target.files[0].text()); if (typeof d !== 'object' || !d.best) throw 0;
         const fsrs = !!d.fsrsStart;
-        Object.assign(P, { best: d.best || {}, runs: Array.isArray(d.runs) ? d.runs : [], ekg: d.ekg || {}, cpr: d.cpr || {}, lern: d.lern || {}, lernSeen: d.lernSeen || {}, heranSeen: d.heranSeen || {}, fallquiz: d.fallquiz || {}, skills: d.skills || {}, skillsL: d.skillsL || {}, uebergabe: d.uebergabe || {}, notizen: { ...(P.notizen || {}), ...(d.notizen || {}) }, drugNotes: { ...(P.drugNotes || {}), ...(d.drugNotes || {}) }, recent: Array.isArray(d.recent) ? d.recent : (P.recent || []), cprRuns: d.cprRuns || [], exams: d.exams || [], badges: { ...(d.badges || {}), ...(P.badges || {}) },
+        Object.assign(P, { best: d.best || {}, runs: Array.isArray(d.runs) ? d.runs : [], ekg: d.ekg || {}, cpr: d.cpr || {}, lern: d.lern || {}, lernSeen: d.lernSeen || {}, heranSeen: d.heranSeen || {}, fallquiz: d.fallquiz || {}, skills: d.skills || {}, skillsL: d.skillsL || {}, uebergabe: d.uebergabe || {}, szenarien: d.szenarien || P.szenarien || {}, days: { ...(d.days || {}), ...(P.days || {}) }, notizen: { ...(P.notizen || {}), ...(d.notizen || {}) }, drugNotes: { ...(P.drugNotes || {}), ...(d.drugNotes || {}) }, recent: Array.isArray(d.recent) ? d.recent : (P.recent || []), cprRuns: d.cprRuns || [], exams: d.exams || [], badges: { ...(d.badges || {}), ...(P.badges || {}) },
           gaps: fsrs ? d.gaps || {} : {}, srs: fsrs ? d.srs || {} : {}, srsRev: fsrs ? d.srsRev || {} : {}, srsClear: fsrs ? d.srsClear || {} : {}, lvlFloor: Math.max(P.lvlFloor || 0, d.lvlFloor || 0), fsrsStart: d.fsrsStart || P.fsrsStart || Date.now() });
         delete P.exam; delete P.srsDay; delete P.fsrsNotice;
         [...ET.SRS.REG.keys()].filter(id => /^gap:/.test(id)).forEach(ET.SRS.unregister); ET.gapSync();
@@ -35194,9 +35197,13 @@ window.ET = window.ET || {};
         save(); render();
       } catch (err) { $('#msg').textContent = 'Die Datei ist keine gültige Sicherung.'; }
     };
-    $('#reset').onclick = () => { if (confirm('Wirklich den gesamten Lernstand löschen?')) {
+    // Alles zurücksetzen (1.163.1): der ganze Fortschritt; es bleiben P.notizen, P.drugNotes, P.recent und die Einstellungen (et-settings)
+    $('#reset').onclick = async () => {
+      if (!(await ET.ask('Gesamten Fortschritt löschen? Fälle samt Auswertungen, Karten, Quiz, Prüfungen, Level, Abzeichen und Lernserie sind danach weg. Deine Notizen, Begriffe und Einstellungen bleiben. Zurückholen geht nur mit einer Sicherung; die gespeicherten Auswertungen sind darin nicht enthalten.', 'Löschen', 'Abbrechen', 'bad'))) return;
       [...ET.SRS.REG.keys()].filter(id => /^gap:/.test(id)).forEach(ET.SRS.unregister); ET.SRS.logClear();
-      Object.assign(P, { best: {}, runs: [], ekg: {}, cpr: {}, lern: {}, lernSeen: {}, fallquiz: {}, skills: {}, gaps: {}, srs: {}, srsRev: {}, srsClear: {}, cprRuns: [], exams: [] }); delete P.exam; delete P.srsDay; save(); updateGapBadge(); render(); } };
+      Object.assign(P, { best: {}, runs: [], ekg: {}, cpr: {}, lern: {}, lernSeen: {}, heranSeen: {}, fallquiz: {}, skills: {}, skillsL: {}, uebergabe: {}, szenarien: {}, badges: {}, days: {}, gaps: {}, srs: {}, srsRev: {}, srsClear: {}, cprRuns: [], exams: [] });
+      delete P.exam; delete P.srsDay; delete P.lvlFloor; delete P.lvlSeen; if (ET.fcDebClear) ET.fcDebClear();
+      save(false); updateGapBadge(); render(); };   // save(false): Löschen ist kein Lerntag
     if ($('#inst')) $('#inst').onclick = installApp;
   });
 

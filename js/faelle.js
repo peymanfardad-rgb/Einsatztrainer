@@ -1341,6 +1341,8 @@ window.ET = window.ET || {};
     LASTD = { c, r: RUN, at: sv.at, ...sv.d };
     return true;
   }
+  // Profil → „Alles zurücksetzen“: gespeicherte Auswertungen löschen (auch die gerade offene)
+  ET.fcDebClear = () => { LASTD = null; try { localStorage.removeItem(DEB_KEY); } catch (e) { } };
   const debAt = (id, at) => debList().some(x => x.id === id && x.at === at);
   // Kritik 11, F24: neueste gespeicherte Auswertung als Link (Heute, Fälle) – nicht nur über Profil → Lernfortschritt
   const lastDebrief = () => { const x = debList().slice().reverse().find(e => e.d && CASES.some(c => c.id === e.id)); if (!x) return null; const c = CASES.find(k => k.id === x.id);

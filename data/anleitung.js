@@ -72,7 +72,8 @@ window.ET_ANLEITUNG = {
         'Dein Fortschritt liegt **nur auf diesem Gerät** – kein Konto, keine Cloud.',
         'Sichere ihn regelmäßig: Profil → „Sicherung & Übertragen“ → **„Lernstand sichern (Datei)“**. Wird es Zeit, steht am Profil-Chip oben „Sichern“.',
         '**Neues Handy:** die Sicherungsdatei auf das neue Gerät schicken (Messenger, E-Mail, Cloud) und dort „Sicherung laden“. Karten-Plan, Begriffe und Notizen kommen mit.',
-        'Achtung: Browserdaten löschen oder die App deinstallieren löscht den Lernstand – vorher sichern.'
+        '**Neu anfangen:** Profil → „Einstellungen“ → „Alles zurücksetzen“ löscht deinen ganzen Fortschritt, auch Level und Abzeichen. Deine Notizen und Begriffe bleiben.',
+        'Achtung: Browserdaten löschen oder die App deinstallieren löscht alles, auch deine Notizen – vorher sichern.'
       ],
       links: [['#/profil/sicherung', '💾 Zur Sicherung']]
     }
