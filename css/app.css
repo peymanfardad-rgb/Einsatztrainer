@@ -1888,3 +1888,18 @@ details.kbvoll{border:0;border-top:1px solid var(--line);border-radius:0;padding
 /* F30: Lesetext auf Lernseiten bei breitem Fenster höchstens ~72 Zeichen je Zeile */
 .lab :is(ul.teach,p.note,p.abwi){max-width:72ch}
 /* F28 bewusst gelassen: der Dosis-Kasten (.dres) behält seinen Einsatzblau-Rahmen – DESIGN.md „Dosis-Blau“ */
+
+/* 1.164.0 Einschätzung in zwei Stufen: Ersteindruck (potenziell …) → nach dem xABCDE endgültig (js/faelle.js openED, drawEdBar) */
+.edbar{margin:0 0 10px}
+.edbtn{display:flex;flex-direction:column;align-items:flex-start;gap:1px;width:100%;min-height:52px;padding:8px 14px;text-align:left;white-space:normal;line-height:1.3}
+.edbtn span{font-size:.85rem;font-weight:400;color:var(--muted)}
+.edbtn.primary span{color:inherit}
+.eddone{margin:0;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);font-size:.92rem}
+.eddone span{color:var(--muted)}
+.edf .edq,.edf .ednext{margin:0}
+.edf .note{margin:0 0 8px}
+.edmiss>p{margin:0 0 4px}
+.edmiss ul{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:4px}
+.edmiss li b{display:inline-block;min-width:1.4em}
+.edres .why{color:var(--ink);font-size:.92rem;line-height:1.4}
+@media (max-width:480px){.edmiss .askact{grid-template-columns:1fr}}

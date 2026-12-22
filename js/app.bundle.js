@@ -52,7 +52,7 @@ window.ET_TARGETS = {
 window.ET_ACTIONS = [
   // Lage & Organisation
   { id: 'lage', g: 'org', l: 'Lage erkunden & Eigenschutz', min: 0, once: true, def: 'Einsatzstelle sicher, keine weiteren Gefahren erkennbar.' },
-  { id: 'ersteindruck', g: 'org', l: 'Ersteindruck (kritisch / nicht kritisch)', min: 0, once: true, def: 'Patient wach, ansprechbar.' },
+  { id: 'ersteindruck', g: 'org', l: 'Ersteindruck', min: 0, once: true, def: 'Patient wach, ansprechbar.' },
   { id: 'na', g: 'org', l: 'Notarzt nachfordern', min: 0, once: true, def: 'Notarzt ist alarmiert, Eintreffen in ca. 8 Minuten.' },
   { id: 'nachalarm', g: 'org', l: 'Weitere Kräfte nachfordern', min: 0, once: true, def: 'Ein weiterer RTW ist alarmiert.' },
   { id: 'gefahr', g: 'org', l: 'Gefahrenbereich sichern (Abstand, Feuerwehr / Fachdienst)', min: 0, once: true, def: 'Keine besonderen Gefahren, kein Fachdienst nötig.' },
@@ -306,7 +306,7 @@ window.ET_CASES = [
         voranmeldung: 'PCI-Klinik voranmeldet (STEMI, Ankunft in 20 min).',
         immobil: 'Der Patient darf nicht selbst laufen, ihr tragt ihn mit dem Tragestuhl.',
         herzbett: { t: 'Herzbettlagerung.', fx: { rrs: -6 } },
-      ersteindruck: 'Kritisch: grau-blasse, schweißige Haut, Patient wirkt ängstlich.',
+      ersteindruck: 'Grau-blasse, schweißige Haut, wirkt ängstlich, Hand auf der Brust.',
       atemweg: 'Atemweg frei, Patient spricht in ganzen Sätzen.',
       auskult: 'Vesikuläres Atemgeräusch beidseits, keine Rasselgeräusche.',
       haut: 'Haut blass, kaltschweißig. Rekapillarisierung 2 s.',
@@ -375,7 +375,7 @@ window.ET_CASES = [
       { k: 'bz', d: -0.5, lim: -8, until: ['glukose', 'glukose_oral'] }
     ],
     res: {
-      ersteindruck: 'Kritisch: Bewusstseinsstörung, kaltschweißige Haut.',
+      ersteindruck: 'Reagiert nur verlangsamt, Haut kaltschweißig.',
       atemweg: 'Atemweg frei, Schutzreflexe erhalten.',
       auskult: 'Vesikuläres Atemgeräusch beidseits.',
       haut: 'Haut blass, feucht, kaltschweißig. Rekapillarisierung unter 2 s.',
@@ -434,7 +434,7 @@ window.ET_CASES = [
     res: {
         atemanleitung: { t: 'Lippenbremse und Kutschersitz erklärt. Die Patientin atmet etwas ruhiger aus.', fx: { af: -2, spo2: 1 } },
         rueckatmung: { t: 'Rückatmung begonnen.', fx: { spo2: -6 }, err: 'Keine Rückatmung beim Asthmaanfall: Die Hypoxie wird verstärkt.' },
-      ersteindruck: 'Kritisch: schwere Atemnot, Kutschersitz, spricht nur in einzelnen Worten.',
+      ersteindruck: 'Schwere Atemnot, Kutschersitz, spricht nur einzelne Worte, Pfeifen beim Ausatmen hörbar.',
       atemweg: 'Atemweg frei. Kein inspiratorischer Stridor.',
       auskult: 'Deutlich verlängertes Exspirium, Giemen und Brummen über allen Lungenabschnitten. Einsatz der Atemhilfsmuskulatur.',
       af: 'Atemfrequenz {af}/min, flache Atmung.',
@@ -500,7 +500,7 @@ window.ET_CASES = [
     res: {
         katecho_vorb: 'Adrenalin-Perfusor für den Notarzt vorbereitet.',
         rsi_vorb: 'Atemwegssicherung vorbereitet (Larynxödem).',
-      ersteindruck: 'Kritisch: Hautreaktion, heisere Stimme, Atemnot, blass.',
+      ersteindruck: 'Gesicht gerötet und geschwollen, heisere Stimme, Atemnot, kratzt sich an den Armen.',
       atemweg: 'Zunge und Lippen geschwollen, beginnender inspiratorischer Stridor.',
       auskult: 'Leises Giemen beidseits.',
       haut: 'Generalisierte Urtikaria, Gesicht gerötet. Rekapillarisierung 3 s, Hände kühl.',
@@ -561,7 +561,7 @@ window.ET_CASES = [
         nexus: 'NEXUS: Kein Trauma – nicht anwendbar.',
         voranmeldung: 'Stroke Unit voranmeldet: Symptombeginn, Antikoagulation, Alter.',
         immobil: 'Der Patient wird nicht mobilisiert und getragen.',
-      ersteindruck: 'Nicht primär kritisch (A, B, C stabil), aber zeitkritisches Krankheitsbild.',
+      ersteindruck: 'Wach, atmet ruhig. Rechter Mundwinkel hängt, bringt nur einzelne Laute heraus.',
       atemweg: 'Atemweg frei, Schlucken erschwert.',
       gcs: 'Versteht offenbar, was du sagst, bringt aber nur einzelne Laute heraus (Aphasie – der Verbal-Wert sinkt trotzdem).',
       pupillen: 'Pupillen isokor, prompte Lichtreaktion. Blick leicht nach links gerichtet.',
@@ -631,7 +631,7 @@ window.ET_CASES = [
         voranmeldung: 'Schockraum voranmeldet (ATMIST).',
         druckinf: { t: 'VEL als Druckinfusion (permissive Hypotonie beachten).', fx: { rrs: 6, hf: -3 } },
       lage: 'Unfallstelle durch Polizei abgesichert. Kein Brand, kein Kraftstoffaustritt.',
-      ersteindruck: 'Kritisch: spritzende Blutung am rechten Oberschenkel, Patient blass.',
+      ersteindruck: 'Spritzende hellrote Blutung am rechten Oberschenkel, Patient blass.',
       kompression: { t: 'Du drückst fest auf die Wunde. Die Blutung wird schwächer, aber deine Hände sind gebunden.', fx: { rrs: 2 } },
       tourniquet: { t: 'Tourniquet proximal am rechten Oberschenkel angelegt und festgezogen, bis die Blutung steht. Uhrzeit notiert.', fx: { rrs: 4, hf: -4 } },
       druckverband: { t: 'Der Druckverband färbt sich sofort durch.', warn: 'Bei spritzender Extremitätenblutung ist ein Tourniquet das Mittel der Wahl.' },
@@ -715,7 +715,7 @@ window.ET_CASES = [
         { k: 'hf', d: 2, lim: 20, until: ['heimlich', 'laryngo'] }
       ],
       res: {
-        ersteindruck: 'Kritisch: Erstickungszeichen beim Essen, kein Sprechen möglich, Zyanose beginnt.',
+        ersteindruck: 'Greift sich an den Hals, bekommt kein Wort heraus, Gesicht rot-bläulich.',
         atemweg: 'Herr F. versucht zu husten, es kommt aber kaum ein Geräusch. Einatmung vor dem Husten kaum möglich, inspiratorischer Stridor. Hinweise für eine schwere Atemwegsverlegung.',
         rueckenschlag: { t: 'Du beugst Herrn F. nach vorn und schlägst fünfmal mit der Handwurzel zwischen die Schulterblätter. Der Fremdkörper löst sich nicht.', fx: { spo2: 1 } },
         heimlich: { t: 'Du stellst dich hinter ihn, Faust zwischen Nabel und Brustkorb, ruckartig nach innen und oben. Beim dritten Stoß fliegt ein großes Stück Fleisch heraus. Herr F. holt laut Luft und hustet.', fx: { spo2: 22, gcs: 12, hf: -22, af: -14, rrs: -20 } },
@@ -772,7 +772,7 @@ window.ET_CASES = [
         { k: 'af', d: 0.4, lim: 6, until: ['adre_neb'] }
       ],
       res: {
-        ersteindruck: 'Kritisch: obere Atemwegsobstruktion (A-Problem) durch Schwellung im Mund-Rachen-Raum.',
+        ersteindruck: 'Lippen und Zunge massiv geschwollen, kloßige Sprache, Speichel läuft aus dem Mund.',
         atemweg: 'Zunge und Lippen stark geschwollen, Uvula ödematös. Leiser inspiratorischer Stridor. Schlucken erschwert. Kein Fremdkörper.',
         auskult: 'Fortgeleitetes Stridorgeräusch, kein Giemen.',
         haut: 'Haut blass-rosig, keine Urtikaria, kein Flush. Rekapillarisierung unter 2 s.',
@@ -829,7 +829,7 @@ window.ET_CASES = [
         iv2: 'Zweiter großlumiger Zugang liegt (Rupturgefahr).',
         voranmeldung: 'Aortenzentrum voranmeldet, Gefäßchirurgie informiert.',
         rsi_vorb: 'Narkose vorbereitet – strenge Indikationsstellung wegen Kreislaufinstabilität (Notarzt).',
-        ersteindruck: 'Kritisch: stärkster Schmerz, kaltschweißig, unruhig.',
+        ersteindruck: 'Kaltschweißig, unruhig, stöhnt vor stärksten Schmerzen.',
         atemweg: 'Atemweg frei, spricht in Sätzen.',
         auskult: 'Vesikuläres Atemgeräusch beidseits.',
         haut: 'Blass, kaltschweißig.',
@@ -896,7 +896,7 @@ window.ET_CASES = [
       res: {
         hochlage: { t: 'Das Bein wird hochgelagert und noch blasser.', err: 'Arterieller Verschluss: Extremität tief lagern, nicht hoch (Perfusion sinkt).' },
         voranmeldung: 'Gefäßchirurgie voranmeldet (Ischämiezeit läuft).',
-        ersteindruck: 'Nicht primär kritisch (ABC stabil), aber zeitkritisches Krankheitsbild der Extremität.',
+        ersteindruck: 'Wach, spricht, atmet ruhig, starke Schmerzen. Rechter Unterschenkel blass und marmoriert.',
         atemweg: 'Atemweg frei.',
         puls: 'Puls radial unregelmäßig, {hf}/min.',
         monitor: 'Monitor-EKG: absolute Arrhythmie bei Vorhofflimmern.',
@@ -960,7 +960,7 @@ window.ET_CASES = [
       ],
       res: {
         gcs: 'Kann nach der Kehlkopfentfernung nicht sprechen – verständigt sich mit Gesten, wirkt dabei unruhig und nicht sicher orientiert.',
-        ersteindruck: 'Kritisch: schwere Atemnot, Zyanose, Unruhe.',
+        ersteindruck: 'Ringt nach Luft, unruhig, Lippen bläulich, brodelndes Geräusch aus der Trachealkanüle.',
         sampler: 'Ehefrau: S: Atemnot seit 30 min. A: keine. M: Levothyroxin. P: Kehlkopfkrebs, Laryngektomie 2023, Kanüle mit Innen- und Außenkanüle. L: Mittag. E: seit zwei Tagen erkältet, „viel zäher Schleim“. R: verschlossener Kehlkopf.',
         atemweg: 'Tracheostoma mit Kanüle und aufgesetztem HME-Filter (feuchte Nase). Mund und Nase haben keine Verbindung zur Lunge (Laryngektomie).',
         tracheo: { t: 'HME-Aufsatz abgenommen, Innenkanüle entfernt: Sie ist mit zähem, eingetrocknetem Sekret fast verschlossen. Herr T. atmet etwas leichter.', fx: { spo2: 5, af: -3 } },
@@ -1020,7 +1020,7 @@ window.ET_CASES = [
       res: {
         atemanleitung: { t: 'Lippenbremse angeleitet, Kutschersitz. Die Ausatmung wird länger.', fx: { af: -2, spo2: 1 } },
         rueckatmung: { t: 'Rückatmung begonnen.', fx: { spo2: -6 }, err: 'Keine Rückatmung bei COPD: Hypoxie und Hyperkapnie werden verstärkt.' },
-        ersteindruck: 'Kritisch: Atemnot, Lippenbremse, Einsatz der Atemhilfsmuskulatur.',
+        ersteindruck: 'Atemnot, Arme aufgestützt, Lippenbremse, Atemhilfsmuskulatur im Einsatz.',
         atemweg: 'Atemweg frei, spricht in kurzen Sätzen.',
         auskult: 'Leises Atemgeräusch, verlängertes Exspirium, Giemen und Brummen beidseits. Rechts basal feinblasige Rasselgeräusche.',
         haut: 'Lippen zyanotisch, Fassthorax.',
@@ -1078,7 +1078,7 @@ window.ET_CASES = [
       rhythm: 'tachy', ekg12: 'normal',
       drift: [],
       res: {
-        ersteindruck: 'Kritisch: seit heute verwirrt und schläfrig, schwacher schneller Puls, trockene Haut.',
+        ersteindruck: 'Schläfrig und verwirrt, Haut trocken.',
         atemweg: 'Atemweg frei. Zunge trocken und borkig.',
         haut: 'Haut trocken (auch in der Achsel), stehende Hautfalten. Rekapillarisierung 3 s. Schleimhäute trocken.',
         puls: 'Puls schwach, schnell: {hf}/min, geringe Druckamplitude.',
@@ -1131,7 +1131,7 @@ window.ET_CASES = [
       drift: [],
       res: {
         apgar: 'APGAR nach 1 min: Atmung 2, Puls 2, Tonus 1, Aussehen 1 (Akrozyanose), Reflexe 2 = 8; nach 5 min 9 → unauffällig.',
-        ersteindruck: 'Nicht kritisch, aber unmittelbar nahende Geburt möglich.',
+        ersteindruck: 'Wach, spricht zwischen den Wehen, stöhnt. Die Wehen kommen fast pausenlos.',
         geb_anam: 'Mutterpass: 3. Schwangerschaft, 2 Spontangeburten. Errechneter Termin in 8 Tagen. Kind in Schädellage, Plazenta unauffällig. Keine Risiken eingetragen.',
         geb_unters: 'Presswehen alle 2 min, Uterus in der Wehe nicht eindrückbar. In der Wehe ist der kindliche Kopf in der Vulva sichtbar, der Anus klafft. Austreibungsphase: Geburt unmittelbar bevorstehend, Transport nicht mehr sinnvoll.',
         geb_vorb: 'Raum geheizt, Licht an, warme Tücher und Abnabelungsset liegen bereit. Frau G. liegt in Steinschnittlage auf dem Sofa. Der Ehemann hilft.',
@@ -1201,7 +1201,7 @@ window.ET_CASES = [
         iv2: 'Zweiter großlumiger Zugang liegt.',
         blutentnahme: 'Blut für Labor (Elektrolyte, BGA in der Klinik) abgenommen.',
         rsi_vorb: 'Intubation vorbereitet, falls der Patient weiter eintrübt.',
-        ersteindruck: 'Kritisch: Vigilanzminderung, tiefe schnelle Atmung (Kussmaul), Exsikkose.',
+        ersteindruck: 'Schläfrig, atmet tief und schnell, Haut und Lippen trocken.',
         atemweg: 'Atemweg frei. Der Atem riecht obstartig.',
         auskult: 'Vesikuläres Atemgeräusch, tiefe, regelmäßige Atemzüge.',
         af: 'Atemfrequenz {af}/min, auffallend tief.',
@@ -1253,7 +1253,7 @@ window.ET_CASES = [
       rhythm: 'sinus', ekg12: 'normal', ziel: { rrs: [180, 200] },
       drift: [],
       res: {
-        ersteindruck: 'Kritisch: sehr hoher Blutdruck mit zerebralen Symptomen.',
+        ersteindruck: 'Wach, Gesicht gerötet, hält sich den Kopf, sieht „alles verschwommen“.',
         atemweg: 'Atemweg frei.',
         auskult: 'Vesikuläres Atemgeräusch, keine Rasselgeräusche.',
         rr_beide: 'RR rechts {rrs}/{rrd} mmHg, links 228/120 mmHg. Der höhere Wert (rechts) ist maßgeblich.',
@@ -1314,7 +1314,7 @@ window.ET_CASES = [
       ],
       res: {
         lage: 'Kalte, nasse Umgebung. Zügige Rettung in den beheizten RTW, ohne den Patienten aktiv bewegen zu lassen.',
-        ersteindruck: 'Kritisch: Bewusstseinsstörung, kein Kältezittern, kalte Haut.',
+        ersteindruck: 'Murmelt unverständlich, nasse Kleidung, Haut kalt, kein Kältezittern.',
         atemweg: 'Atemweg frei.',
         af: 'Atemfrequenz {af}/min, flach.',
         auskult: 'Leises vesikuläres Atemgeräusch beidseits.',
@@ -1378,7 +1378,7 @@ window.ET_CASES = [
         { k: 'gcs', d: -0.15, lim: -3, until: ['pacing', 'adre_brady'] }
       ],
       res: {
-        ersteindruck: 'Kritisch: Synkope, Schockzeichen, sehr langsamer Puls.',
+        ersteindruck: 'Wach, blass und kaltschweißig, ihr wird immer wieder schwarz vor Augen.',
         atemweg: 'Atemweg frei.',
         auskult: 'Feinblasige Rasselgeräusche basal beidseits.',
         puls: 'Puls radial sehr langsam und schwach: {hf}/min, regelmäßig.',
@@ -1445,7 +1445,7 @@ window.ET_CASES = [
         { k: 'gcs', d: -0.3, lim: -3, until: ['kardioversion'] }
       ],
       res: {
-        ersteindruck: 'Kritisch: bewusstseinsgetrübt, grau, schweißig. Atmung vorhanden.',
+        ersteindruck: 'Reagiert kaum, grau und schweißig, Atmung vorhanden.',
         atemweg: 'Atemweg frei, schnarchende Atmung.',
         esmarch: 'Esmarch-Handgriff: Die Atmung wird ruhiger.',
         puls: 'Karotispuls tastbar, sehr schnell und schwach: {hf}/min. Radial kaum tastbar. Kein Kreislaufstillstand!',
@@ -1506,7 +1506,7 @@ window.ET_CASES = [
       ],
       res: {
         lage: 'Eigenschutz: benutzte Spritze am Boden. Du sicherst sie mit Handschuhen in einen Abwurfbehälter.',
-        ersteindruck: 'Kritisch: bewusstlos, kaum Atmung, zyanotisch.',
+        ersteindruck: 'Keine Reaktion auf Ansprache, kaum sichtbare Atmung, Haut bläulich.',
         atemweg: 'Atemweg durch zurückgefallene Zunge teilweise verlegt, Schnarchen.',
         esmarch: { t: 'Kopf überstreckt, Esmarch-Handgriff: Atemweg frei.', fx: { spo2: 2 } },
         af: 'Atemfrequenz {af}/min, sehr flach.',
@@ -1572,7 +1572,7 @@ window.ET_CASES = [
         atemanleitung: { t: 'Du beruhigst und leitest zu ruhigerem Atmen an.', fx: { af: -1 } },
         rueckatmung: { t: 'Rückatmung begonnen.', fx: { spo2: -6 }, err: 'Keine Rückatmung beim Lungenödem: Hypoxie wird verstärkt.' },
         rsi_vorb: 'Narkose und Intubation vorbereitet, falls CPAP nicht ausreicht.',
-        ersteindruck: 'Kritisch: Atemnot, Unruhe, Angst, Rasseln auf Distanz hörbar.',
+        ersteindruck: 'Ringt nach Luft, unruhig und ängstlich, Rasseln auf Distanz hörbar.',
         atemweg: 'Atemweg frei, rosa schaumiges Sekret im Mund.',
         auskult: 'Feuchte, grobblasige Rasselgeräusche über beiden Lungen bis zur Mitte, leises exspiratorisches Giemen.',
         haut: 'Blass, kaltschweißig, Lippen zyanotisch. Halsvenen gestaut, Unterschenkelödeme.',
@@ -1636,7 +1636,7 @@ window.ET_CASES = [
         { k: 'hf', d: 0.8, lim: 10, until: ['midazolam'] }
       ],
       res: {
-        ersteindruck: 'Kritisch: generalisierter tonisch-klonischer Krampfanfall, länger als 5 Minuten = Status epilepticus.',
+        ersteindruck: 'Krampft am ganzen Körper, keine Reaktion auf Ansprache, blutiger Speichel am Mund.',
         lage: 'Gefahrenquellen (Regal, Einkaufswagen) entfernt, Kopf mit einer Jacke abgepolstert.',
         atemweg: 'Kiefer verkrampft, blutiger Speichel (Zungenbiss), schnarchende Atmung.',
         af: 'Unregelmäßige, flache Atmung, ca. {af}/min.',
@@ -1700,7 +1700,7 @@ window.ET_CASES = [
         { k: 'spo2', d: -0.7, lim: -9, until: ['midazolam_kind'] }
       ],
       res: {
-        ersteindruck: 'Kritisch: generalisierter Krampfanfall > 5 min beim Kleinkind = Status epilepticus.',
+        ersteindruck: 'Zuckt rhythmisch an Armen und Beinen, keine Reaktion auf Ansprache, blass um den Mund.',
         atemweg: 'Speichel im Mund, Atemweg frei.',
         absaugen: 'Speichel aus dem Mund abgesaugt.',
         af: 'Atemfrequenz {af}/min, unregelmäßig.',
@@ -1765,7 +1765,7 @@ window.ET_CASES = [
         immobil: 'Frau P. darf nicht aufstehen, ihr tragt sie (Gefahr weiterer Embolien).',
         rueckatmung: { t: 'Rückatmung begonnen.', fx: { spo2: -6 }, err: 'Keine Rückatmung: Bei Lungenembolie verstärkt sie die Hypoxie. Hyperventilationssyndrom ist eine Ausschlussdiagnose.' },
         voranmeldung: 'Klinik mit CT und Intensivstation voranmeldet.',
-        ersteindruck: 'Kritisch: Atemnot, Tachykardie, Angst.',
+        ersteindruck: 'Wach, ängstlich, Atemnot, atmet schnell, hält sich die rechte Brustseite.',
         atemweg: 'Atemweg frei.',
         auskult: 'Vesikuläres Atemgeräusch beidseits, keine Rasselgeräusche, kein Giemen.',
         haut: 'Blass, leicht zyanotisch an den Lippen.',
@@ -1826,7 +1826,7 @@ window.ET_CASES = [
         { k: 'af', d: 0.3, lim: 6, until: ['adre_neb', 'beruhigen'] }
       ],
       res: {
-        ersteindruck: 'Kritisch: inspiratorischer Stridor, Einziehungen, aber wach und kräftig.',
+        ersteindruck: 'Wach und kräftig, weint. Hörbares Ziehen beim Einatmen, Einziehungen, bellender Husten.',
         atemweg: 'Lauter inspiratorischer Stridor, Heiserkeit. Kein Speichelfluss, Schlucken möglich.',
         auskult: 'Fortgeleiteter Stridor, sonst seitengleiches Atemgeräusch.',
         haut: 'Haut gräulich-blass, keine Zyanose.',
@@ -1890,7 +1890,7 @@ window.ET_CASES = [
         iv2: 'Zweiter Zugang liegt.',
         voranmeldung: 'Klinik mit Intensivstation voranmeldet: V.a. Sepsis, qSOFA 2.',
         katecho_vorb: 'Noradrenalin-Perfusor für den Notarzt vorbereitet.',
-        ersteindruck: 'Kritisch: Fieber, Tachypnoe, Verwirrtheit, Hypotonie.',
+        ersteindruck: 'Verwirrt, zittert, Haut heiß, atmet schnell.',
         atemweg: 'Atemweg frei.',
         auskult: 'Vesikuläres Atemgeräusch beidseits, keine Rasselgeräusche.',
         af: 'Atemfrequenz {af}/min.',
@@ -1950,7 +1950,7 @@ window.ET_CASES = [
       res: {
         lage: 'Das Kabel an der Kabeltrommel ist noch eingesteckt. Niederspannung (< 1.000 V): Sicherheitsabstand 1 Meter, Stromkreis unterbrechen.',
         gefahr: 'Der Kollege zieht auf deine Anweisung den Netzstecker und entfernt die Sicherung. Spannungsfreiheit bestätigt.',
-        ersteindruck: 'Nicht primär kritisch: wach, Schmerzen in der Hand, Herzklopfen.',
+        ersteindruck: 'Wach, spricht, atmet ruhig, hält sich die rechte Hand, klagt über Herzklopfen.',
         atemweg: 'Atemweg frei.',
         puls: 'Puls unregelmäßig, {hf}/min.',
         monitor: 'Monitor-EKG: absolute Arrhythmie (neu aufgetretenes Vorhofflimmern).',
@@ -2008,7 +2008,7 @@ window.ET_CASES = [
       ],
       res: {
         lage: 'Feuer am Grill ist gelöscht, Spiritusflasche sichergestellt. Keine weitere Gefahr.',
-        ersteindruck: 'Kritisch: großflächige Verbrennung, Unterkühlung durch lange Kühlung, starke Schmerzen.',
+        ersteindruck: 'Wach, zittert stark, großflächige Verbrennung an Brust und Armen, starke Schmerzen.',
         kuehl_stop: 'Du bittest die Frau, den Schlauch wegzulegen. Herr W. wird in trockene Tücher gelegt.',
         atemweg: 'Gesichtsbehaarung und Augenbrauen versengt, Ruß an der Nase. Stimme leicht heiser, kein Stridor.',
         auskult: 'Vesikuläres Atemgeräusch, vereinzelt trockene Nebengeräusche.',
@@ -2137,7 +2137,7 @@ window.ET_CASES = [
         telemetrie: 'EKG inkl. V3R/V4R an das Herzkatheterlabor übertragen.',
         voranmeldung: 'PCI-Klinik voranmeldet: inferiorer STEMI mit Rechtsherzbeteiligung.',
         herzbett: { t: 'Herzbettlagerung: Herr K. wird blasser, der Blutdruck sinkt.', fx: { rrs: -12 }, warn: 'Rechtsherzinfarkt ist vorlastabhängig: keine Vorlastsenkung (Beine tief) – eher flach lagern.' },
-        ersteindruck: 'Kritisch: blass, kaltschweißig, Übelkeit, starke Schmerzen.',
+        ersteindruck: 'Blass, kaltschweißig, Übelkeit, starke Schmerzen.',
         auskult: 'Vesikuläres Atemgeräusch beidseits, keine Rasselgeräusche. Die Lunge ist frei.',
         haut: 'Blass, kaltschweißig, Rekapillarisierung 2–3 s. Halsvenen im Sitzen gestaut.',
         opqrst: 'O: seit 50 min, in Ruhe. P: nicht lage- oder atemabhängig. Q: Druck im Oberbauch und hinter dem Brustbein. R: Ausstrahlung in den Unterkiefer. S: NRS 7. T: konstant.',
@@ -2210,7 +2210,7 @@ window.ET_CASES = [
         rsi_vorb: 'Narkose und Intubation vorbereitet, falls Herr B. erschöpft.',
         telemetrie: 'EKG an das Herzkatheterlabor übertragen.',
         voranmeldung: 'PCI-Klinik voranmeldet: kardiogener Schock bei Vorderwand-STEMI.',
-        ersteindruck: 'Kritisch: Schock und Atemnot.',
+        ersteindruck: 'Ringt nach Luft, Haut grau-marmoriert, spricht nur einzelne Worte.',
         auskult: 'Feuchte, feinblasige Rasselgeräusche beidseits bis zur Mitte der Lunge.',
         haut: 'Kalt, blass-marmoriert, Rekapillarisierung 4 s. Halsvenen gestaut.',
         puls: 'Puls schnell und fadenförmig, {hf}/min. Schockindex über 1.',
@@ -2280,7 +2280,7 @@ window.ET_CASES = [
         voranmeldung: 'Schockraum voranmeldet (ATMIST).',
         rsi_vorb: 'Narkose, Intubation und Beatmung vorbereitet (nach Entlastung).',
         lage: 'Polizei sichert die Bundesstraße. Keine weitere Gefahr.',
-        ersteindruck: 'Kritisch: schwere Atemnot, Zyanose, Schockzeichen.',
+        ersteindruck: 'Atmet schnell und flach, Lippen bläulich, hält sich die rechte Brustseite.',
         atemweg: 'Helm zu zweit abgenommen, HWS gehalten. Atemweg frei. Trachea leicht nach links verschoben.',
         auskult: 'Rechts kein Atemgeräusch, hypersonorer Klopfschall. Die rechte Thoraxhälfte hebt sich kaum. Prellmarke und Krepitation rechts.',
         haut: 'Blass-zyanotisch, kaltschweißig. Halsvenen prall gestaut. Rekapillarisierung 4 s.',
@@ -2344,7 +2344,7 @@ window.ET_CASES = [
         rsi_vorb: 'Narkose, Intubation und Beatmung für den Notarzt vorbereitet (GCS ≤ 8).',
         voranmeldung: 'Traumazentrum mit Neurochirurgie voranmeldet: schweres SHT mit Anisokorie.',
         lage: 'Treppenhaus gesichert, Licht an. Der Nachbar hat ihn gefunden, Sturz vermutlich vor 20 min.',
-        ersteindruck: 'Kritisch: bewusstlos, schnarchende Atmung.',
+        ersteindruck: 'Keine Reaktion auf Ansprache, schnarchende Atmung, Blutlache am Kopf.',
         atemweg: 'Schnarchgeräusch, die Zunge fällt zurück. Blut und Speichel im Mund.',
         esmarch: { t: 'Esmarch-Handgriff (Kiefer vorziehen ohne Reklination, HWS gehalten): Atmung leiser.', fx: { spo2: 3 } },
         absaugen: { t: 'Blut und Speichel abgesaugt.', fx: { spo2: 2 } },
@@ -2421,7 +2421,7 @@ window.ET_CASES = [
         voranmeldung: 'Schockraum voranmeldet (ATMIST).',
         katecho_vorb: 'Noradrenalin-Perfusor vorbereitet.',
         lage: 'Baustelle gesichert, Fallhöhe ca. 5 m auf Beton. Kollegen haben ihn nicht bewegt.',
-        ersteindruck: 'Kritisch: Schockzeichen nach Hochrasanztrauma.',
+        ersteindruck: 'Wach, blass, stöhnt, hält die Hände an die Hüften, ein Bein liegt verdreht.',
         auskult: 'Vesikuläres Atemgeräusch beidseits.',
         haut: 'Blass, kaltschweißig, Rekapillarisierung 3–4 s.',
         bodycheck: 'Thorax stabil, Abdomen weich. Becken: starker Schmerz, Hämatom am Damm und in der Leiste, rechtes Bein verkürzt und außenrotiert. Keine Kompressionsprüfung nötig (KISS: Kinematik, Inspektion, Schmerz → Stabilisierung).',
@@ -2477,7 +2477,7 @@ window.ET_CASES = [
       res: {
         nexus: 'NEXUS eindeutig positiv: Druckschmerz über der HWS-Mittellinie, neurologisches Defizit, Alkohol → strikte HWS-Immobilisation.',
         lage: 'Badesee, Sprung vom Steg ins ca. 80 cm tiefe Wasser. Die Freunde haben ihn ohne HWS-Schutz herausgezogen.',
-        ersteindruck: 'Kritisch: Lähmung nach Sprung, Hypotonie.',
+        ersteindruck: 'Wach, spricht, weint, bewegt die Beine nicht.',
         hws: 'Manuelle In-line-Stabilisierung durch den Kollegen.',
         stiffneck: 'HWS-Orthese angelegt (kein Hinweis auf Hirndruck).',
         vakuum: 'Mit Schaufeltrage achsengerecht in die Vakuummatratze, Kopf fixiert.',
@@ -2535,7 +2535,7 @@ window.ET_CASES = [
         voranmeldung: 'Neurochirurgische Klinik voranmeldet: V.a. SAB.',
         rsi_vorb: 'Narkose und Intubation vorbereitet, falls Frau S. eintrübt.',
         immobil: 'Frau S. wird nicht mobilisiert, liegend mit 30° Oberkörper getragen.',
-        ersteindruck: 'Kritisch: Vernichtungskopfschmerz.',
+        ersteindruck: 'Stöhnt vor stärksten Kopfschmerzen, hält sich den Hinterkopf, lichtscheu.',
         opqrst: 'O: schlagartig vor 30 min beim Anheben eines Wasserkastens. Q: explosionsartig, „wie ein Schlag auf den Hinterkopf“. R: Hinterkopf, Nacken. S: NRS 10. T: so stark wie noch nie.',
         neuro: 'Nackensteifigkeit (Meningismus). Keine Halbseitensymptomatik. Das rechte Oberlid hängt leicht.',
         befast: 'BE-FAST: Gesicht symmetrisch, Arme ohne Absinken, Sprache verlangsamt. Augen: Doppelbilder.',
@@ -2596,7 +2596,7 @@ window.ET_CASES = [
         lage: 'Altbau, Gastherme im Bad, alle Fenster geschlossen. Die Tochter klagt ebenfalls über Kopfschmerz.',
         gefahr: 'Sofortiger Rückzug: Frau T. und die Tochter werden zügig ins Freie gebracht, Feuerwehr nachgefordert, die Wohnung wird von der Feuerwehr belüftet und gemessen.',
         nachalarm: 'Ein zweiter RTW kommt für die Tochter.',
-        ersteindruck: 'Kritisch: Bewusstseinsstörung, mehrere Betroffene, Gefahr für das Team.',
+        ersteindruck: 'Verwirrt, Kopfschmerz und Übelkeit. Auch die Tochter ist blass, ihr ist übel.',
         spo2: 'SpO₂ 99 %. Achtung: Das Standard-Pulsoxymeter unterscheidet nicht zwischen O₂-Hb und CO-Hb!',
         o2: { t: 'Sauerstoff 15 l/min über Maske mit Reservoir (FiO₂ ≈ 1,0).', fx: { nrs: -2, hf: -8 } },
         o2nasal: { t: 'Sauerstoff über Nasenbrille.', warn: 'Bei CO-Vergiftung höchstmögliche FiO₂: Reservoirmaske 15 l/min, unabhängig von der SpO₂.' },
@@ -2651,7 +2651,7 @@ window.ET_CASES = [
         dekon: 'Kontaminierte Kleidung entfernt und luftdicht verpackt, Haut mit viel Wasser gespült (Kontaktgift).',
         asservieren: 'Kanister fotografiert. Etikett: Parathion (E 605).',
         giftnotruf: 'Giftnotruf: Alkylphosphat-Vergiftung. Atropin hochdosiert durch den Notarzt (2–5 mg i.v. alle 5–10 min, bis die Bronchialsekretion sistiert), Obidoxim in der Klinik.',
-        ersteindruck: 'Kritisch: Atemnot, Bronchorrhoe, Bradykardie.',
+        ersteindruck: 'Schweißnass, Speichel läuft aus dem Mund, brodelnde Atmung, stechender Chemiegeruch.',
         atemweg: 'Massiver Speichelfluss, brodelnde Atmung.',
         absaugen: { t: 'Reichlich Speichel und Sekret abgesaugt.', fx: { spo2: 4 } },
         auskult: 'Grobblasige feuchte Rasselgeräusche und Giemen beidseits (Bronchorrhoe, Bronchospasmus).',
@@ -2702,7 +2702,7 @@ window.ET_CASES = [
       normal: KID,
       rhythm: 'tachy', ekg12: 'normal',
       res: {
-        ersteindruck: 'PBD: Appearance auffällig (ängstlich, still), Breathing auffällig (Stridor, Tripod-Haltung), Circulation rosig. Kritisch!',
+        ersteindruck: 'PBD: Appearance auffällig (ängstlich, still), Breathing auffällig (Stridor, Tripod-Haltung, Speichelfluss), Circulation rosig.',
         atemweg: 'Nur von außen beurteilt: Mund offen, Speichelfluss, kloßige Sprache, inspiratorischer Stridor. Kein Husten.',
         spatel: { t: 'Du drückst die Zunge mit dem Spatel herunter. Mia würgt, der Stridor wird schlagartig lauter.', fx: { spo2: -10, hf: 20 }, err: 'Bei V.a. Epiglottitis absolutes Inspektionsverbot mit Spatel: reflektorischer Laryngospasmus, totale Verlegung.' },
         o2: { t: 'Die Mutter hält die Sauerstoffmaske vor Mias Gesicht (O₂-Vorlage), Mia bleibt auf ihrem Schoß.', fx: { spo2: 5 } },
@@ -2757,7 +2757,7 @@ window.ET_CASES = [
       ziel: { rrs: [140, 170] },
       res: {
         lage: 'Wohnung, keine Gefahr. Mutterpass liegt auf dem Tisch.',
-        ersteindruck: 'Kritisch: generalisierter tonisch-klonischer Krampf, Zyanose, Schwangerschaftsbauch.',
+        ersteindruck: 'Krampft am ganzen Körper, keine Reaktion auf Ansprache, Lippen bläulich, Schwangerschaftsbauch.',
         midazolam: { t: 'Midazolam 10 mg nasal: Der Krampf hört nach 2 Minuten auf.', fx: { spo2: 4, hf: -6, gcs: 3 } },
         linksseite: 'Linksseitenlage, Polster unter der rechten Hüfte.',
         seitenlage: 'Stabile Seitenlage nach links.',
@@ -2815,7 +2815,7 @@ window.ET_CASES = [
       rhythm: 'tachy', ekg12: 'normal',
       res: {
         lage: 'Wohnzimmer, keine Gefahr. Sie hat sich zum Ausruhen flach hingelegt.',
-        ersteindruck: 'Kreislaufproblem bei Schwangerer in Rückenlage.',
+        ersteindruck: 'Wach, blass, schwitzt, klagt über Schwindel, liegt hochschwanger flach auf dem Rücken.',
         linksseite: { t: 'Linksseitenlage (Polster unter die rechte Hüfte). Nach 1–2 Minuten wird Frau N. wieder rosig, der Schwindel ist weg.', fx: { rrs: 34, rrd: 24, hf: -36 } },
         seitenlage: { t: 'Frau N. liegt auf der linken Seite: Es geht ihr sofort besser.', fx: { rrs: 34, rrd: 24, hf: -36 } },
         schocklage: { t: 'Beine hoch in Rückenlage: kaum Besserung.', fx: { rrs: 3 }, warn: 'Schwangere ab der 20. SSW nie flach auf den Rücken lagern: Linksseitenlage!' },
@@ -2863,7 +2863,7 @@ window.ET_CASES = [
       res: {
         apgar: 'APGAR 9 nach 5 min: Das Kind ist rosig und schreit kräftig.',
         lage: 'Kind vor 20 min geboren, Plazenta vor 5 min vollständig geboren (in einer Schüssel). Keine Gefahr.',
-        ersteindruck: 'Kritisch: starke Blutung, Schockzeichen.',
+        ersteindruck: 'Wach, blass und zittrig, Unterlagen blutdurchtränkt.',
         fundus: 'Uterus weich und teigig, Fundus über dem Nabel, kaum abgrenzbar. Bei Druck schwallartige Blutung.',
         fundusmassage: { t: 'Kräftige Massage des Uterus von außen, Credé-Handgriff: Der Uterus wird fest, die Blutung lässt nach.', fx: { rrs: 10, hf: -8 } },
         anlegen: { t: 'Kind an die Brust angelegt (Oxytocin-Ausschüttung).', fx: { rrs: 3 } },
@@ -2920,7 +2920,7 @@ window.ET_CASES = [
       start: { hf: 112, rrs: 98, rrd: 60, spo2: 97, af: 20, bz: 102, temp: 36.8, gcs: 15, nrs: 1 },
       rhythm: 'tachy', ekg12: 'normal',
       res: {
-        ersteindruck: 'Kritisch: Blutung in der Spätschwangerschaft.',
+        ersteindruck: 'Wach, blass und ängstlich, hellrotes Blut auf dem Boden, sichtbar schwanger.',
         bodycheck: 'Bauch weich, nicht druckschmerzhaft, keine Wehen. Vorlage stark mit hellrotem Blut durchtränkt.',
         geb_anam: 'Mutterpass: 32. SSW, Vermerk „Placenta praevia – Kontrolle“.',
         linksseite: { t: 'Linksseitenlage.', fx: { rrs: 6, hf: -6 } },
@@ -2969,7 +2969,7 @@ window.ET_CASES = [
         iv2: 'Zweiter großlumiger Zugang liegt.',
         druckinf: { t: 'VEL als Druckinfusion (Ziel RRsys 80–90 mmHg).', fx: { rrs: 6, hf: -3 } },
         voranmeldung: 'Gynäkologie / OP voranmeldet: V.a. rupturierte EUG.',
-        ersteindruck: 'Kritisch: Schockzeichen, starke Schmerzen.',
+        ersteindruck: 'Wach, blass und schweißig, liegt zusammengekrümmt, starke Schmerzen.',
         opqrst: 'O: plötzlich vor 40 min, zerreißend. P: jede Bewegung schlimmer. R: linker Unterbauch, Ausstrahlung in die linke Schulter (Kehr-Zeichen). S: NRS 8. T: zunehmend.',
         sampler: 'S: Bauchschmerz, kurz ohnmächtig. A: keine. M: keine Pille, Kinderwunsch. P: Eileiterentzündung vor 2 Jahren. L: Frühstück. E: letzte Regel vor 7 Wochen, Schwangerschaftstest gestern positiv. R: –',
         bodycheck: 'Unterbauch links druckschmerzhaft, Abwehrspannung. Leichte Schmierblutung.',
@@ -3018,7 +3018,7 @@ window.ET_CASES = [
       start: { hf: 98, rrs: 148, rrd: 88, spo2: 97, af: 20, bz: 118, temp: 37.6, gcs: 15, nrs: 8 },
       rhythm: 'sinus', ekg12: 'normal',
       res: {
-        ersteindruck: 'Nicht kritisch, aber starke Schmerzen.',
+        ersteindruck: 'Wach, spricht, atmet ruhig, läuft unruhig umher, starke Schmerzen.',
         opqrst: 'O: 1 h nach einem fetten Essen. P: Bewegung bessert nicht. Q: krampfartig, wellenförmig. R: rechter Oberbauch, Ausstrahlung in die rechte Schulter. S: NRS 8. T: in Wellen.',
         bodycheck: 'Druckschmerz im rechten Oberbauch, Murphy-Zeichen positiv. Keine Abwehrspannung, Darmgeräusche vorhanden. Keine Gelbfärbung der Haut.',
         sampler: 'S: Übelkeit, einmal erbrochen. A: keine. M: keine. P: Gallensteine bekannt. Keine Herzerkrankung. L: Schweinebraten. E: nach dem Essen. R: Übergewicht.',
@@ -3069,7 +3069,7 @@ window.ET_CASES = [
       rhythm: 'sinus', ekg12: 'normal',
       res: {
         apgar: 'APGAR: Das Kind ist noch nicht geboren.',
-        ersteindruck: 'Kritisch für das Kind.',
+        ersteindruck: 'Mutter wach, spricht, sehr aufgeregt. Seit dem Blasensprung hängt etwas aus der Scheide.',
         geb_anam: 'Mutterpass: 38. SSW, 2. Kind. Beim letzten Termin: Kopf noch nicht fest im Becken.',
         geb_unters: 'Vor der Scheide hängt eine pulsierende Nabelschnurschlinge. Leichte Wehen, kein Kopf sichtbar, kein Pressdrang.',
         beckenhoch: 'Knie-Ellenbogen-Lage, das Becken ist hochgelagert.',
@@ -3140,7 +3140,7 @@ window.ET_CASES = [
       res: {
         lage: 'Einsatzstelle sicher. Es gab einen lauten Streit zwischen Vater und Tochter, der Vater ist weiter aufgebracht.',
         gefahr: 'Eigengefährdung derzeit gering, aber der Vater kann eskalieren: ruhig bleiben, nicht provozieren, Rückzugsweg freihalten, ggf. Polizei.',
-        ersteindruck: 'Potenziell kritisch: massive Atemnot und Panik. Aber: wach, rosig, spricht in kurzen Sätzen.',
+        ersteindruck: 'Wach, weint, atmet extrem schnell und tief, Panik, Hände verkrampft, Haut rosig.',
         atemweg: 'Atemweg frei.',
         auskult: 'Vesikuläres Atemgeräusch beidseits, keine Nebengeräusche, Thorax hebt sich symmetrisch.',
         spo2: 'SpO₂ {spo2} % – trotz subjektiver Atemnot.',
@@ -3220,7 +3220,7 @@ window.ET_CASES = [
       ziel: { rrs: [180, 260] },
       res: {
         lage: 'Einsatzstelle sicher. Uhrzeit des Symptombeginns: vor 15 Minuten (Ehefrau).',
-        ersteindruck: 'Kritisch: Bewusstseinsstörung, Sprachstörung, Halbseitenzeichen.',
+        ersteindruck: 'Sitzt zur Seite gekippt, starrt an dir vorbei, Speichel läuft aus dem linken Mundwinkel, spricht kaum verständlich.',
         atemweg: 'Reichlich Speichel im Mund, Zunge fällt leicht zurück.',
         absaugen: { t: 'Speichel abgesaugt.', fx: { spo2: 2 } },
         esmarch: { t: 'Esmarch-Handgriff: Das Schnarchen hört auf.', fx: { spo2: 3 } },
@@ -3286,7 +3286,7 @@ window.ET_CASES = [
       ziel: { rrs: [80, 120] },
       res: {
         wellstvt: 'Wells (TVT): Keine Beinschwellung, kein Druckschmerz – keine Hinweise auf TVT.',
-        ersteindruck: 'Kritisch: zentrale Zyanose, Sprechdyspnoe, Schockzeichen.',
+        ersteindruck: 'Ringt nach Luft, Gesicht und Lippen tiefblau, schweißnass, spricht nur einzelne Worte.',
         auskult: 'Vesikuläres Atemgeräusch beidseits apikal und basal – trotz massiver Atemnot!',
         haut: 'Halsvenen deutlich gestaut, blass, kaltschweißig, Akrozyanose, Rekap 4 s.',
         o2: { t: 'Sauerstoff 15 l/min über Maske mit Reservoir: SpO₂ steigt kaum.', fx: { spo2: 2 } },
@@ -3350,6 +3350,7 @@ window.ET_CASES = [
       start: { hf: 108, rrs: 124, rrd: 76, spo2: 98, af: 22, bz: 96, temp: 36.8, gcs: 15, nrs: 9 },
       rhythm: 'tachy', ekg12: 'normal',
       res: {
+        ersteindruck: 'Wach, spricht zwischen den Wehen, presst bei der Wehe sichtbar mit.',
         lage: 'Wohnung einfach, Tabakgeruch, keine Gefahr. Zwei weitere Kinder (7 und 8 J.) sind noch bis 13 Uhr in der Schule.',
         psa: 'Doppelte Handschuhe und Schutzbrille angelegt, Abwurfbehälter für Kanülen bereit (Hepatitis C).',
         geb_anam: 'Mutterpass: 38. SSW, Schädellage, 2 regelrechte Geburten. Vermerke: Hepatitis C, Thrombozytopenie, Methadonsubstitution.',
@@ -3412,7 +3413,7 @@ window.ET_CASES = [
       drift: [{ k: 'rrs', d: -0.6, lim: -8, until: ['vel'] }],
       res: {
         lage: 'Wohnung sicher. Aufzug zu klein für die Trage.',
-        ersteindruck: 'Kritisch: Koma, Kussmaul-Atmung, Schockzeichen.',
+        ersteindruck: 'Keine Reaktion auf Ansprache, atmet tief und schnell, Atem riecht obstartig.',
         atemweg: 'Atemweg frei, Schleimhäute trocken, deutlicher Azetongeruch.',
         auskult: 'Vesikuläres Atemgeräusch beidseits. Tiefe, schnelle Atmung (Kussmaul).',
         haut: 'Blass, trocken, Hautturgor vermindert, Rekap 3 s, Halsvenen nicht sichtbar.',
@@ -3470,7 +3471,7 @@ window.ET_CASES = [
       res: {
         gcs: 'Starrt mit offenen Augen an dir vorbei.',
         lage: 'Dachgeschoss, nur über eine schmale Wendeltreppe erreichbar, großes Fenster zur Straße.',
-        ersteindruck: 'Kritisch: Vigilanzminderung, Tachypnoe, Schockzeichen.',
+        ersteindruck: 'Augen offen, keine Reaktion auf Ansprache, atmet schnell, Mund trocken.',
         nachalarm: 'Feuerwehr mit Drehleiter nachgefordert (Aufstellfläche vor dem Fenster, Tragenlagerung). Ansprechpartner: Fahrzeugführer der Drehleiter bzw. Einsatzleiter.',
         atemweg: 'Atemweg frei, aber durch die Vigilanzminderung bedroht.',
         auskult: 'Grobblasige Rasselgeräusche über beiden Lungen.',
@@ -3532,7 +3533,7 @@ window.ET_CASES = [
       ],
       res: {
         lage: 'Grill ist aus, Spiritusflasche weggestellt. Die Mutter hat ihn mit einem Eimer Wasser gelöscht.',
-        ersteindruck: 'Kritisch: Inhalationstrauma, großflächige Verbrennung, Unterkühlung.',
+        ersteindruck: 'Wach, weint, zittert. Blasen und Ruß im Gesicht, Haare und Augenbrauen vorn verbrannt.',
         atemweg: 'Inspiratorischer Stridor, Zunge leicht geschwollen, Ruß im Rachen: Inhalationstrauma!',
         auskult: 'Seitengleich belüftet, inspiratorischer Stridor.',
         o2: { t: 'Sauerstoff 15 l/min über Maske.', fx: { spo2: 2 } },
@@ -3617,7 +3618,7 @@ window.ET_CASES = [
       ],
       res: {
         lage: 'Einsatzstelle sicher. Zimmer unauffällig, großer Aufzug für die Trage. Die Pflegerin bleibt da und kennt die Bewohnerin.',
-        ersteindruck: 'Kritisch: Somnolenz, Tachypnoe, Lippenzyanose, ausgetrocknete Haut.',
+        ersteindruck: 'Reagiert nicht auf euer Eintreten, atmet schnell, Lippen leicht bläulich, Haut grau und trocken.',
         atemweg: 'Atemweg frei. Mundschleimhaut und Zunge sehr trocken.',
         auskult: 'Rechts oben grobblasige Rasselgeräusche. Über beiden Lungen exspiratorisches Giemen, verlängertes Exspirium.',
         haut: 'Blass, warm und trocken, stehende Hautfalten am ganzen Körper. Rekapillarisierung 2–3 s. Halsvenen nicht gestaut.',
@@ -3723,7 +3724,7 @@ window.ET_CASES = [
       ziel: { rrs: [180, 240] },
       res: {
         lage: 'Einsatzstelle sicher, enges Bad – Trage passt nicht hinein, Tragetuch nötig. Beginn vor 25 Minuten (Ehefrau).',
-        ersteindruck: 'Kritisch: plötzlicher Vernichtungskopfschmerz, Halbseitenlähmung links, zunehmend schläfrig.',
+        ersteindruck: 'Schläft fast wieder ein, hält sich den Kopf, linker Arm liegt schlaff.',
         atemweg: 'Leises Schnarchen, Atemweg sonst frei; Schluckreflex vorhanden.',
         esmarch: { t: 'Esmarch-Handgriff: Das Schnarchen hört auf.', fx: { spo2: 3 } },
         wendl: { t: 'Wendl-Tubus eingelegt, wird toleriert.', fx: { spo2: 3 } },
@@ -3805,7 +3806,7 @@ window.ET_CASES = [
       ],
       res: {
         lage: 'Einsatzstelle sicher. Wohnung im Erdgeschoss, die Trage passt bis ins Wohnzimmer. Die Ehefrau ist anwesend.',
-        ersteindruck: 'Kritisch: blass-grau, kaltschweißig, Tachypnoe, spricht nur in kurzen Sätzen.',
+        ersteindruck: 'Blass-grau, kaltschweißig, atmet schnell, spricht nur in kurzen Sätzen.',
         atemweg: 'Atemweg frei, Herr S. spricht in kurzen Sätzen.',
         haut: 'Blass-grau, kaltschweißig, Lippen leicht zyanotisch. Rekapillarisierung 3 s. Halsvenen prall gestaut – auch im Sitzen.',
         puls: 'Radialispuls schnell und flach; beim Einatmen wird er deutlich schwächer und ist kaum noch tastbar (Pulsus paradoxus).',
@@ -3896,7 +3897,7 @@ window.ET_CASES = [
       ],
       res: {
         lage: 'Sportplatz, Einsatzstelle sicher. Der RTW kann bis an den Spielfeldrand fahren. Trainer und Mitspieler sind da.',
-        ersteindruck: 'Kritisch: blass, kaltschweißig, Brustschmerz und Luftnot, spricht in kurzen Sätzen.',
+        ersteindruck: 'Blass, kaltschweißig, Hand auf der Brust, Luftnot, spricht in kurzen Sätzen.',
         atemweg: 'Atemweg frei, er spricht in kurzen Sätzen.',
         haut: 'Blass, kaltschweißig, kühle Hände. Rekapillarisierung 3 s. Halsvenen nicht gestaut.',
         puls: 'Radialispuls schnell, unregelmäßig durch Extraschläge, mäßig gefüllt.',
@@ -3982,7 +3983,7 @@ window.ET_CASES = [
       ],
       res: {
         lage: 'Wohnung im Erdgeschoss, Einsatzstelle sicher. Die Ehefrau öffnet.',
-        ersteindruck: 'Kritisch: Atemnot in Ruhe, blass-marmoriert, kaltschweißig, leicht verwirrt.',
+        ersteindruck: 'Atemnot in Ruhe, blass-marmoriert, kaltschweißig, leicht verwirrt.',
         atemweg: 'Atemweg frei, er spricht in kurzen Sätzen.',
         haut: 'Blass, an den Knien marmoriert, kaltschweißig. Rekapillarisierung 3,5 s. Halsvenen nicht gestaut.',
         puls: 'Radialispuls schnell, regelmäßig, schwach gefüllt.',
@@ -4088,7 +4089,7 @@ window.ET_CASES = [
       ],
       res: {
         lage: 'Polizei sperrt die Straße. Ein verletztes Kind; die Fahrerin ist unverletzt, aber aufgelöst. Mechanismus: Radfahrer von Pkw erfasst (BPR Polytrauma: an schwere Verletzungen denken).',
-        ersteindruck: 'Kritisch: Der Junge ist auffällig still und blass – nach einem Unfall ist ein ruhiges, blasses Kind ein Warnzeichen.',
+        ersteindruck: 'Wach, auffällig still und blass, hält sich mit beiden Händen den Bauch.',
         atemweg: 'Atemweg frei, er antwortet leise in kurzen Sätzen.',
         hws: 'Kollegin stabilisiert die HWS manuell. Der Junge gibt keine Nackenschmerzen an.',
         stiffneck: 'HWS-Orthese in Kindergröße angelegt.',
@@ -4171,7 +4172,7 @@ window.ET_CASES = [
       ],
       res: {
         lage: 'Keine Gefahr für euch. Die Oma kommt aufgeregt aus der Küche.',
-        ersteindruck: 'Kritisch: Kind kaum erweckbar, langsame schnarchende Atmung, bläuliche Lippen.',
+        ersteindruck: 'Schlaff, kaum erweckbar, langsame schnarchende Atmung, Lippen bläulich.',
         atemweg: 'Schnarchende Atmung – die Zunge verlegt den Atemweg teilweise. Mund leer, kein Fremdkörper.',
         esmarch: { t: 'Kopf in Neutralposition (Kleinkind nicht überstrecken), Esmarch-Handgriff: Die Atmung wird freier.', fx: { spo2: 3 } },
         absaugen: 'Etwas Speichel abgesaugt, keine Tablettenreste.',
@@ -4265,7 +4266,7 @@ window.ET_CASES = [
       res: {
         lage: 'Abgeschlossene Lage: ein Fahrzeug abseits der Fahrbahn, zwei Insassen, kein Rauch, kein auslaufender Kraftstoff. Der RTW sichert die Einsatzstelle zur Straße hin. NEF (4 min), zweiter RTW, Feuerwehr und Polizei kommen.',
         gefahr: 'Zündung aus, Airbags ausgelöst. Die Feuerwehr übernimmt Brandschutz und technische Rettung des Fahrers.',
-        ersteindruck: 'Zwei Patienten. Fahrer: keine Atmung, kein Carotispuls, eingeklemmt, nur Kopf und Hals zugänglich. Beifahrerin: kritisch – spritzende Blutung aus einer offenen Unterschenkelfraktur rechts, blass, stöhnt.',
+        ersteindruck: 'Zwei Patienten. Fahrer: keine Atmung, kein Carotispuls, eingeklemmt, nur Kopf und Hals zugänglich. Beifahrerin: spritzende Blutung aus einer offenen Unterschenkelfraktur rechts, blass, stöhnt.',
         tourniquet: { t: 'Tourniquet direkt auf der Haut am distalen Oberschenkel rechts (nicht in Höhe des Fibulaköpfchens) angelegt und zugedreht, bis die Blutung steht. Anlagezeit notiert.', fx: { rrs: 6, hf: -6 } },
         druckverband: { t: 'Druckverband auf die offene Fraktur – er ist sofort durchgeblutet.', warn: 'Spritzende Extremitätenblutung mit Schock: Das Tourniquet ist hier die schnellste sichere Blutstillung (SAA Tourniquet: schwere Extremitätenblutung bei gleichzeitigem kritischem C-Problem).' },
         atemweg: 'Atemweg frei, sie stöhnt und antwortet verwaschen.',
@@ -4342,7 +4343,7 @@ window.ET_CASES = [
       res: {
         lage: 'Bevor ihr die Koppel betretet, fragst du den Pfleger: Das Pferd ist eingefangen und steht angebunden im Stall. Die Koppel ist sicher.',
         gefahr: 'Pferd gesichert im Stall, Tor geschlossen.',
-        ersteindruck: 'Nicht kritisch: wach, spricht, rosige Haut, keine Blutung – aber Verdacht auf eine Wirbelsäulenverletzung.',
+        ersteindruck: 'Wach, spricht, Haut rosig, keine sichtbare Blutung, liegt auf dem Rücken und stöhnt leise.',
         hws: 'Manuelle In-Line-Stabilisierung des Kopfes durch deinen Kollegen.',
         stiffneck: 'HWS-Orthese angelegt (ersetzt die Ganzkörperimmobilisation nicht).',
         atemweg: 'Atemweg frei.',
@@ -4420,7 +4421,7 @@ window.ET_CASES = [
       ],
       res: {
         lage: 'Sicher: Garten, Leiter liegt am Boden, keine Stromleitung in der Nähe. Der Patient ist von allen Seiten zugänglich. Ihr seid allein – NEF gebunden.',
-        ersteindruck: 'Kritisch: nicht erweckbar, schnarchende Atmung mit Blut im Mund, grau-blass.',
+        ersteindruck: 'Keine Reaktion auf Ansprache, schnarchende Atmung, Blut im Mund, grau-blass.',
         atemweg: 'Blut im Mund-Rachen-Raum, schnarchendes Atemgeräusch – A-Problem.',
         absaugen: { t: 'Unter manueller HWS-Stabilisierung kurz auf die Seite gedreht (Log-Roll), Blut läuft ab, mit dem starren Katheter abgesaugt: Atemweg frei.', fx: { spo2: 4 } },
         esmarch: { t: 'Esmarch-Handgriff (ohne Überstrecken): etwas freier.', fx: { spo2: 1 } },
@@ -4502,7 +4503,7 @@ window.ET_CASES = [
       rhythm: 'sinus', ekg12: 'normal',
       res: {
         lage: 'Einsatzstelle durch die Polizei gesichert. Mechanismus: von der Stoßstange erfasst, niedrige Geschwindigkeit, keine Fahrzeugdeformierung.',
-        ersteindruck: 'Nicht kritisch: wach, spricht, keine relevante Blutung, ABC stabil.',
+        ersteindruck: 'Wach, spricht, Schmerzen im rechten Unterschenkel, Hose dort nur leicht blutig.',
         atemweg: 'Atemweg frei.',
         auskult: 'Seitengleich belüftet, Thorax unauffällig.',
         haut: 'Warm, rosig, Rekapillarisierung 2 s.',
@@ -4535,7 +4536,7 @@ window.ET_CASES = [
       ],
       score: [
         { l: 'Lage und Mechanismus erfasst', any: ['lage'], pts: 1, by: 2, why: '' },
-        { l: 'Als nicht kritisch eingestuft', any: ['ersteindruck'], pts: 1, by: 2, why: 'Kein ABC-Problem – Zeit für gründliche Untersuchung und Analgesie.' },
+        { l: 'Als nicht kritisch eingestuft', ed: 'nicht', pts: 1, why: 'Kein ABC-Problem – Zeit für gründliche Untersuchung und Analgesie.' },
         { l: 'Fraktur freigelegt und inspiziert', any: ['kleidung'], pts: 1, by: 5, why: 'Sichere Frakturzeichen: offene Fraktur, Fehlstellung, abnorme Beweglichkeit, Krepitation.' },
         { l: 'DMS vor jeder Maßnahme', any: ['neuro'], pts: 2, by: 6, why: 'Fehlender Fußpuls + Gefühlsstörung = Durchblutungsstörung → Reposition nötig.' },
         { l: 'Monitoring vor Analgosedierung', all: ['monitor', 'spo2', 'rr'], pts: 1, by: 8, why: 'EKG, SpO₂, RR sind Pflicht bei Esketamin + Midazolam.' },
@@ -4571,7 +4572,8 @@ window.ET_CASES = [
 ;// ---- data/case-extra.js ----
 /* Zusatzfelder je Fall (Fahrplan Schritt 25, Teil 3) – EINE Tabelle zum Prüfen und Ergänzen.
  * Wird beim Laden in die Fälle gemischt (js/faelle.js). Neue Fälle: hier eine Zeile ergänzen (Selbsttest prüft Vollständigkeit).
- *   krit   Ersteindruck: 'kritisch' (ABCDE-Problem) | 'zeitkritisch' (ABC stabil, aber zeitkritisches Krankheitsbild) | 'nicht' (nicht kritisch)
+ *   krit   endgültige Einschätzung nach dem xABCDE (Zustand beim Eintreffen): 'kritisch' (ABCDE-Problem) | 'zeitkritisch' (ABC stabil, aber zeitkritisches Krankheitsbild) | 'nicht' (nicht kritisch)
+ *   pn     true = im Ersteindruck ist auch „potenziell nicht kritisch“ richtig („potenziell kritisch“ gilt immer als richtig, Prüfungswissen Kap. 2)
  *   lag    Lagerung: ok = Maßnahmen-ids, die als richtige Lagerung zählen; bad = { id: 'Begründung' } (falsche Lagerung)
  *   agb    true = Absaugbereitschaft Pflicht (zusätzlich automatisch bei GCS ≤ 12)
  *   meds   Hausmedikation aus dem SAMPLER-Text (Wirkstoff, Handelsname in Klammern) – Vorbereitung Hausmedikations-Quiz (Phase 3)
@@ -4593,7 +4595,7 @@ window.ET_CASE_EXTRA = {
   brady: { krit: 'kritisch', lag: { ok: ['flach', 'schocklage'], bad: {} }, meds: ['Bisoprolol', 'Ramipril', 'Spironolacton', 'Kalium (Brausetablette)'] },
   tachy: { krit: 'kritisch', lag: { ok: ['flach', 'schocklage'], bad: { ohl: 'Bewusstseinsgetrübt und Schock: nicht aufsetzen.' } }, meds: ['ASS', 'Bisoprolol', 'Atorvastatin'] },
   aorta: { krit: 'kritisch', lag: { ok: ['ohl_leicht', 'ohl'], bad: { schocklage: 'Hypertensive Dissektion: keine Beine-hoch-Lage.' } }, meds: ['Candesartan'] },
-  arterie: { krit: 'zeitkritisch', lag: { ok: ['tieflage'], bad: { hochlage: 'Arterieller Verschluss: Hochlagern verschlechtert die Restdurchblutung.', schocklage: 'Arterieller Verschluss: Bein tief, nicht hoch.' } }, meds: ['Apixaban (seit 5 Tagen pausiert)', 'Bisoprolol'] },
+  arterie: { krit: 'zeitkritisch', pn: true, lag: { ok: ['tieflage'], bad: { hochlage: 'Arterieller Verschluss: Hochlagern verschlechtert die Restdurchblutung.', schocklage: 'Arterieller Verschluss: Bein tief, nicht hoch.' } }, meds: ['Apixaban (seit 5 Tagen pausiert)', 'Bisoprolol'] },
   hypertensiv: { krit: 'kritisch', lag: { ok: ['ohl', 'ohl_leicht'], bad: { schocklage: 'Hypertensiver Notfall: Oberkörper hoch, keine Beine-hoch-Lage.' } }, meds: ['Amlodipin', 'Ramipril'] },
   // ---------------- Atmung
   asthma: { kapnoForm: 'obstruktiv', krit: 'kritisch', lag: { ok: ['ohl'], bad: { schocklage: 'Asthmaanfall: sitzend (Kutschersitz), nicht flach.', flach: 'Asthmaanfall: Flachlagerung verstärkt die Atemnot.' } }, meds: ['Salbutamol', 'Budesonid/Formoterol'] },
@@ -4626,10 +4628,10 @@ window.ET_CASE_EXTRA = {
   co: { krit: 'kritisch', lag: { ok: ['ohl_leicht', 'flach', 'ohl'], bad: {} }, meds: [] },
   alkylphosphat: { krit: 'kritisch', agb: true, lag: { ok: ['ohl', 'ohl_leicht', 'seitenlage'], bad: { flach: 'Bronchorrhoe: flache Rückenlage erhöht die Aspirationsgefahr.' } }, meds: ['Ramipril'] },
   // ---------------- Abdomen
-  kolik: { krit: 'nicht', lag: { ok: ['knierolle'], bad: {} }, meds: [] },
+  kolik: { krit: 'nicht', pn: true, lag: { ok: ['knierolle'], bad: {} }, meds: [] },
   // ---------------- Gynäkologie & Geburtshilfe
-  geburt: { krit: 'zeitkritisch', lag: { ok: ['linksseite', 'geb_vorb'], bad: { flach: 'Schwangere ab der 20. SSW nicht flach auf den Rücken (V.-cava-Kompression).' } }, meds: ['Eisen', 'Folsäure'] },
-  geburt2: { krit: 'zeitkritisch', lag: { ok: ['linksseite', 'geb_vorb'], bad: { flach: 'Schwangere ab der 20. SSW nicht flach auf den Rücken (V.-cava-Kompression).' } }, meds: ['Methadon (Substitution)'] },
+  geburt: { krit: 'zeitkritisch', pn: true, lag: { ok: ['linksseite', 'geb_vorb'], bad: { flach: 'Schwangere ab der 20. SSW nicht flach auf den Rücken (V.-cava-Kompression).' } }, meds: ['Eisen', 'Folsäure'] },
+  geburt2: { krit: 'zeitkritisch', pn: true, lag: { ok: ['linksseite', 'geb_vorb'], bad: { flach: 'Schwangere ab der 20. SSW nicht flach auf den Rücken (V.-cava-Kompression).' } }, meds: ['Methadon (Substitution)'] },
   eklampsie: { krit: 'kritisch', lag: { ok: ['linksseite', 'seitenlage'], bad: { schocklage: 'Schwangere: Linksseitenlage statt Rückenlage.', flach: 'Schwangere: Linksseitenlage statt Rückenlage.' } }, meds: ['Eisen', 'Folsäure'] },
   venacava: { krit: 'kritisch', lag: { ok: ['linksseite', 'seitenlage'], bad: { flach: 'V.-cava-Kompression: Rückenlage ist die Ursache – Linksseitenlage.' } }, meds: ['Eisen'] },
   praevia: { krit: 'kritisch', lag: { ok: ['linksseite', 'seitenlage'], bad: { flach: 'Ab der 20. SSW Linksseitenlage statt Rückenlage.' } }, meds: ['Eisen'] },
@@ -4645,9 +4647,9 @@ window.ET_CASE_EXTRA = {
   kindopioid: { krit: 'kritisch', agb: true, reflex: 'abgeschwächt', lag: { ok: ['flach'], bad: { ohl: 'Bradypnoe und Bewusstseinsstörung: flach lagern und beatmen.' } }, meds: [] },
   // ---------------- Trauma (Prüfungstrainer 2.2, 2.9, 2.10, 3.7)
   beifahrerin: { krit: 'kritisch', lag: { ok: ['flach', 'vakuum'], bad: { ohl: 'Hämorrhagischer Schock: nicht aufsetzen, flach und achsengerecht.' } }, meds: ['Orale Kontrazeptiva (Pille)'] },
-  reiter: { krit: 'nicht', lag: { ok: ['vakuum', 'flach'], bad: { ohl: 'V.a. Wirbelsäulenverletzung: achsengerecht flach in der Vakuummatratze, nicht aufsetzen.', schocklage: 'Kein Schock: Beine hoch bewegt die Wirbelsäule unnötig.' } }, meds: [] },
+  reiter: { krit: 'nicht', pn: true, lag: { ok: ['vakuum', 'flach'], bad: { ohl: 'V.a. Wirbelsäulenverletzung: achsengerecht flach in der Vakuummatratze, nicht aufsetzen.', schocklage: 'Kein Schock: Beine hoch bewegt die Wirbelsäule unnötig.' } }, meds: [] },
   leiter: { krit: 'kritisch', agb: true, sb: true, lag: { ok: ['vakuum', 'flach'], bad: { ohl: 'Schock nach Sturz aus Höhe: flach und achsengerecht.', schocklage: 'Beckentrauma und SHT: keine Beine-hoch-Lage.' } }, meds: [] },
-  unterschenkel: { krit: 'nicht', lag: { ok: ['flach', 'vakuum'], bad: {} }, meds: [] },
+  unterschenkel: { krit: 'nicht', pn: true, lag: { ok: ['flach', 'vakuum'], bad: {} }, meds: [] },
   // ---------------- Trauma
   trauma: { krit: 'kritisch', lag: { ok: ['flach', 'vakuum'], bad: { schocklage: 'Oberschenkelfraktur: Beine nicht anheben, achsengerecht lagern.' } }, meds: [] },
   sht: { krit: 'kritisch', sb: true, lag: { ok: ['ohl_leicht', 'ohl', 'vakuum'], bad: { schocklage: 'SHT: keine Kopftieflage – der Hirndruck steigt.' } }, meds: [] },
@@ -4655,11 +4657,11 @@ window.ET_CASE_EXTRA = {
   wirbelsaeule: { krit: 'kritisch', lag: { ok: ['vakuum', 'flach', 'schocklage'], bad: { ohl: 'HWS-Verletzung: achsengerecht flach immobilisieren.' } }, meds: [] },
   // ---------------- Thermische & Umweltnotfälle
   hypothermie: { krit: 'kritisch', lag: { ok: ['flach', 'immobil'], bad: { ohl: 'Hypothermie: unnötige Lagewechsel vermeiden (Afterdrop, Kammerflimmern).', schocklage: 'Hypothermie: Beine nicht anheben (Afterdrop).' } }, meds: ['Donepezil', 'Ramipril'] },
-  strom: { krit: 'nicht', lag: { ok: ['flach', 'ohl_leicht', 'ohl'], bad: {} }, meds: [] },
+  strom: { krit: 'nicht', pn: true, lag: { ok: ['flach', 'ohl_leicht', 'ohl'], bad: {} }, meds: [] },
   verbrennung: { krit: 'kritisch', agb: true, lag: { ok: ['ohl_leicht', 'ohl', 'flach'], bad: {} }, meds: [] }
 };
 
-/* Ersteindruck: Begründung je Fall (Impeccable Kritik 13, F2) – erscheint mit dem Urteil (Protokoll) und in der Auswertung.
+/* Endgültige Einschätzung: Begründung je Fall (Impeccable Kritik 13, F2) – erscheint mit der Auflösung nach dem xABCDE und in der Auswertung.
  * Nur Befunde und ABCDE-Buchstabe, keine Diagnose (die fragt die Übergabe ab). Selbsttest prüft Vollständigkeit. */
 window.ET_CASE_FLWHY = {
   stemi: 'C-Problem: grau-blass und kaltschweißig (Zentralisation), dazu stärkster Brustschmerz (NRS 8) – auch bei normalem Blutdruck kritisch.',
@@ -30029,7 +30031,10 @@ window.ET = window.ET || {};
   function snapshot(label) { UNDO.push({ label, s: JSON.stringify(RUN) }); if (UNDO.length > 60) UNDO.shift(); }
   function undoStep() {
     const u = UNDO.pop(); if (!u || RUN.finished) return;
-    RUN = JSON.parse(u.s); RUN.shown = RUN.log.length;
+    const ed = RUN.ed, edLog = RUN.log.filter(l => l.ed);
+    RUN = JSON.parse(u.s);
+    if (ed != null && RUN.ed == null) { RUN.ed = ed; RUN.edHint = 1; RUN.log.push(...edLog.map(l => ({ ...l, m: RUN.t }))); }   // die Einschätzung gilt einmal: Rückgängig öffnet sie nach der Auflösung nicht wieder
+    RUN.shown = RUN.log.length;
     const fb = $('#fbt'); if (fb) fb.hidden = true;
     updatePlay();
     if (fb) { fb.innerHTML = `<p class="info"><b>Rückgängig.</b> ${esc(u.label)} – Zeit zurück auf Minute ${RUN.t}.</p><button type="button" class="fbx" aria-label="Schließen">×</button>`; fb.hidden = false; fb.querySelector('.fbx').onclick = () => { fb.hidden = true; }; clearTimeout(fb._t); fb._t = setTimeout(() => { fb.hidden = true; }, 4000); }
@@ -30191,7 +30196,7 @@ window.ET = window.ET || {};
     if (id === 'ekg12') { const rh = monitorRhythm(); const ok12 = EKG.canTwelve(rh); r.ekgs.push({ t: r.t, rh, hf: Math.round(r.v.hf), k: ok12 ? '12' : 'strip', ...(ok12 ? {} : { ar: 1 }) }); extra.ekg = 1; }
     const lab = dv ? `${doseMap(id).lk}, ${dv.given}` : a.l;
     (r.acts = r.acts || []).push({ id, m: r.t, lab, li: r.log.length }); // für die SINNHAFT-Übergabe (js/uebergabe.js); li = Protokolleintrag
-    if (dv) extra.dose = 1;   // Kritik 11, F26: Dosiszeilen in der Rückmeldung nie gekürzt
+    if (dv || id === 'ersteindruck') extra.dose = 1;   // Kritik 11, F26: Dosiszeilen in der Rückmeldung nie gekürzt
     logIt(res.err ? 'err' : res.warn ? 'warn' : 'info', dv && dv.vol ? `${lab} · ${dv.vol}` : lab, fill(res.t), extra);
     if (a.sub) (r.exam = r.exam || {})[id] = fill(res.t);   // Befund für die IPPAF-Auswahl
     if (res.err) { r.errs.push({ t: a.l, w: res.err, sev: 'err' }); logIt('err', 'Fehler', res.err); }
@@ -30654,15 +30659,16 @@ window.ET = window.ET || {};
       </div>
       <div class="col-r">
         <div class="casetools"><button type="button" class="btn sm" id="undo" aria-keyshortcuts="Z" disabled>Rückgängig</button></div>
+        <div class="edbar" id="edbar" hidden></div>
         <p class="hint" id="acthint">Jede Maßnahme kostet Zeit. Vitalwerte siehst du erst, wenn du sie misst oder das Gerät angeschlossen ist.</p>
-        <p class="hint kbdh">Tastatur: <kbd>/</kbd> Maßnahme suchen · <kbd>Z</kbd> Rückgängig · <kbd>P</kbd> Protokoll · <kbd>U</kbd> Übergabe</p>
+        <p class="hint kbdh">Tastatur: <kbd>/</kbd> Maßnahme suchen · <kbd>Z</kbd> Rückgängig · <kbd>P</kbd> Protokoll · <kbd>E</kbd> Einschätzung · <kbd>U</kbd> Übergabe</p>
         <div class="actsearch"><input id="actq" type="search" autocomplete="off" aria-keyshortcuts="/" placeholder="Maßnahme suchen" aria-label="Maßnahme in allen Gruppen suchen, z.B. Zugang, Puls, Adrenalin"></div>
         <nav class="groups" id="groups" role="group" aria-label="Maßnahmen-Gruppen">${GROUPS.map(g => `<button type="button" class="grp ${g[0] === curGroup ? 'on' : ''}" aria-pressed="${g[0] === curGroup}" data-g="${g[0]}"><span class="gk">${({ sc: ET.ico('🧮'), med: ET.ico('💊') })[g[0]] || g[1]}</span><span class="gl">${g[2]}</span></button>`).join('')}</nav>
         <div class="acts" id="acts"></div>
         <details class="casesets"><summary>Fall-Einstellungen</summary>
         <label class="pchk hint"><input type="checkbox" id="doseAsk" ${doseAsk() ? 'checked' : ''}> Bei Medikamenten die Dosis abfragen (Anweisung lesen, Dosis eingeben – überspringbar)</label>
         <label class="pchk hint"><input type="checkbox" id="scoreAsk" ${scoreAsk() ? 'checked' : ''}> Scores & Schemata selbst ausfüllen (mit „Automatisch ausfüllen“, ★ = passt zum Fall)</label>
-        <label class="pchk hint"><input type="checkbox" id="flAsk" ${firstLook() ? 'checked' : ''}> Ersteindruck zu Beginn selbst einschätzen (kritisch / zeitkritisch / nicht kritisch)</label>
+        <label class="pchk hint"><input type="checkbox" id="flAsk" ${firstLook() ? 'checked' : ''}> Patient selbst einschätzen: Ersteindruck zu Beginn, kritisch / nicht kritisch nach dem xABCDE</label>
         <label class="pchk hint"><input type="checkbox" id="enAsk" ${energyAsk() ? 'checked' : ''}> Energie bei Kardioversion / Pacing selbst eingeben (Joule, Frequenz, mA)</label>
         <div class="row"><button type="button" class="btn ghost sm" id="restart">Fall neu starten</button><button type="button" class="btn ghost sm" id="discard">Abbrechen ohne Wertung</button></div>
         </details>
@@ -30674,10 +30680,11 @@ window.ET = window.ET || {};
     <dialog id="dosedlg" class="dlg"></dialog>
     <dialog id="scoredlg" class="dlg"></dialog>
     <dialog id="formdlg" class="dlg"></dialog>
-    <dialog id="endlg" class="dlg"></dialog>`;
+    <dialog id="endlg" class="dlg"></dialog>
+    <dialog id="edlg" class="dlg"></dialog>`;
     $('#doseAsk').onchange = () => { SET.doseAsk = $('#doseAsk').checked; store.set('et-settings', SET); drawActs(); };
     $('#scoreAsk').onchange = () => { SET.scoreAsk = $('#scoreAsk').checked; store.set('et-settings', SET); drawActs(); };
-    $('#flAsk').onchange = () => { SET.firstLook = $('#flAsk').checked; store.set('et-settings', SET); drawActs(); };
+    $('#flAsk').onchange = () => { SET.firstLook = $('#flAsk').checked; store.set('et-settings', SET); updatePlay(); };
     $('#enAsk').onchange = () => { SET.energyAsk = $('#enAsk').checked; store.set('et-settings', SET); };
     RUN.shown = RUN.log.length;
     $$('#groups .grp').forEach(b => b.onclick = () => { actQ = ''; $('#actq').value = ''; curGroup = b.dataset.g; $$('#groups .grp').forEach(x => grpOn(x, x === b)); drawActs(); });
@@ -30697,7 +30704,7 @@ window.ET = window.ET || {};
       if (!document.body.classList.contains('playing') || !document.getElementById('actq') || e.ctrlKey || e.metaKey || e.altKey || document.querySelector('dialog[open]')) return;
       const t = e.target; if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
       const k = e.key.toLowerCase(), clk = (id) => { const b = document.getElementById(id); if (b && !b.disabled && !b.hidden) { e.preventDefault(); b.click(); } };
-      if (k === '/' || k === 's') { e.preventDefault(); document.getElementById('actq').focus(); } else if (k === 'z') clk('undo'); else if (k === 'p') clk('logbar'); else if (k === 'u' || k === 'ü') clk('finish');
+      if (k === '/' || k === 's') { e.preventDefault(); document.getElementById('actq').focus(); } else if (k === 'z') clk('undo'); else if (k === 'p') clk('logbar'); else if (k === 'e') clk('edbtn'); else if (k === 'u' || k === 'ü') clk('finish');
     }); }
     // Einsatzprotokoll-Leiste: immer sichtbar, Antippen klappt das ganze Protokoll auf / zu
     const tglLog = () => { const dr = $('#logdrop'), open = dr.hidden; dr.hidden = !open; $('#logbar').setAttribute('aria-expanded', open); $('#logbar .lgt').textContent = open ? 'Protokoll ▴' : 'Protokoll ▾'; updatePlay(); };
@@ -30844,27 +30851,96 @@ window.ET = window.ET || {};
     $$('#acts [data-a]').forEach(b => b.onclick = () => { const id = b.dataset.a; done(); pressAct(id); });
     $$('#acts [data-drug]').forEach(b => b.onclick = () => { const dr = b.dataset.drug; done(); drawActs(); pickForm(dr); });
   }
-  // ---------- Ersteindruck (First Look): vor der ersten Maßnahme selbst einschätzen (Einstellung SET.firstLook, Standard: an) ----------
+  // ---------- Einschätzung in zwei Stufen (Prüfungswissen Kap. 2; Einstellung SET.firstLook, Standard: an) ----------
+  // 1. Ersteindruck vor der ersten Maßnahme: potenziell (nicht) kritisch – RUN.fl = 'pk' | 'pn', ohne Auflösung.
+  // 2. nach dem xABCDE endgültig (Zustand beim Eintreffen) – RUN.ed = 'kritisch' | 'zeitkritisch' | 'nicht', einmalig; danach die Auflösung für beide.
   const firstLook = () => SET.firstLook !== false;
+  const cap = (x) => x.charAt(0).toUpperCase() + x.slice(1);
+  const P1_NAME = { pk: 'potenziell kritisch', pn: 'potenziell nicht kritisch' };
+  const P1_OPTS = [['pk', 'Potenziell kritisch', 'Etwas wirkt bedrohlich: Atemnot, Haut blass, bläulich oder schweißig, starke Blutung, Bewusstsein gestört, Krampf, Lähmung, starker Schmerz in Brust oder Kopf – oder du bist unsicher'], ['pn', 'Potenziell nicht kritisch', 'Wach, spricht, atmet ruhig, Haut unauffällig, keine starke Blutung']];
   const FL_NAME = { kritisch: 'kritisch', zeitkritisch: 'nicht kritisch, aber zeitkritisch (ABC stabil)', nicht: 'nicht kritisch' };
   // Kritik 13, F2: Optionen nennen das Kriterium (welcher Befund), nicht eine Diagnose
   const FL_OPTS = [['kritisch', 'Kritisch', 'Störung in A, B, C oder D – z. B. Atemnot, Zyanose, Schockzeichen (blass, kaltschweißig), starke Blutung, Bewusstseinsstörung, Krampf'], ['zeitkritisch', 'Nicht kritisch, aber zeitkritisch', 'Wach, A, B, C stabil – aber ein Krankheitsbild mit engem Zeitfenster (z. B. Schlaganfall, Gefäßverschluss, Geburt)'], ['nicht', 'Nicht kritisch', 'Wach, A, B, C stabil, kein enges Zeitfenster']];
+  const FL_NEXT = { kritisch: 'Alle 3–5 Minuten und nach jeder Veränderung neu beurteilen. Klären, ob Notarzt oder weitere Kräfte nötig sind.',
+    zeitkritisch: 'Die Zeit zählt: Versorgung auf das enge Zeitfenster ausrichten. Alle 10–15 Minuten neu beurteilen, bei Veränderung sofort.',
+    nicht: 'Alle 10–15 Minuten neu beurteilen, bei Veränderung sofort. Es bleibt Zeit für die erweiterte Untersuchung.' };
+  const oldFL = (r) => !!FL_NAME[r.fl];   // Durchgang von vor 1.164.0: eine Frage mit drei Antworten, keine zweite Einschätzung
   const needFL = () => firstLook() && CASE.krit && RUN.fl == null && !RUN.finished;
+  const needED = () => !!(firstLook() && CASE.krit && RUN.fl != null && !oldFL(RUN) && RUN.ed == null && !RUN.finished);
+  // „untersucht“ = mindestens eine Untersuchung je Buchstabe (Behandlung allein zählt nicht)
+  const ED_CHECK = [['A', ['atemweg', 'spatel', 'laryngo', 'tracheo'], 'Atemweg inspizieren'], ['B', ['af', 'spo2', 'auskult', 'thorax', 'kapno'], 'Atemfrequenz, SpO₂, Thorax'], ['C', ['puls', 'haut', 'rr', 'rr_beide', 'monitor', 'ekg12'], 'Puls, Haut, Blutdruck'],
+    ['D', ['gcs', 'pupillen', 'lidreflex', 'bz', 'befast', 'neuro'], 'Bewusstsein, Pupillen, BZ'], ['E', ['bodycheck', 'abdomen', 'temp', 'vkof', 'geb_unters'], 'Bodycheck, Abdomen, Temperatur']];
+  const edMissing = () => ED_CHECK.filter(([, ids]) => !ids.some(isDone));
+  // Urteil über beide Einschätzungen: { ok, why } – Dialog, Protokoll, Auswertung, Wissenslücke
+  const seenText = (c) => { const x = c.res && c.res.ersteindruck; return (x && x.t) || x || ''; };
+  function judgeFL(c, r) {
+    if (r.fl == null) return { ok: false, why: `Keine Einschätzung. Richtig: ${c.pn ? 'beides vertretbar' : P1_NAME.pk}. Auf den ersten Blick: ${seenText(c)}` };
+    if (r.fl === 'pk') return { ok: true, why: 'Potenziell kritisch – richtig.' + (c.pn ? ' Auch „potenziell nicht kritisch“ wäre hier vertretbar; im Zweifel ist die vorsichtige Wahl nie falsch.' : '') };
+    return c.pn ? { ok: true, why: 'Potenziell nicht kritisch – richtig: auf den ersten Blick wirkt nichts bedrohlich.' }
+      : { ok: false, why: `Potenziell nicht kritisch – nicht ganz, richtig ist: potenziell kritisch. Auf den ersten Blick: ${seenText(c)}` };
+  }
+  function judgeED(c, r) {
+    const w = c.flWhy ? ' ' + c.flWhy : '';
+    if (r.ed == null) return { ok: false, why: `Keine Einschätzung. Richtig: ${FL_NAME[c.krit]}.${w}` };
+    return r.ed === c.krit ? { ok: true, why: `${cap(FL_NAME[r.ed])} – richtig.${w}` } : { ok: false, why: `${cap(FL_NAME[r.ed])} – nicht ganz, richtig ist: ${FL_NAME[c.krit]}.${w}` };
+  }
+  const optBtns = (opts, at) => opts.map(([k, l, d]) => `<button type="button" class="btn flopt" data-${at}="${k}"><b>${l}</b><span>${d}</span></button>`).join('');
   function drawFL() {
-    $('#acts').innerHTML = `<div class="panel flpanel" id="fl"><h2 class="flh">Ersteindruck: Wie wirkt der Patient auf den ersten Blick?</h2><p>Lies Alarmierung und Lage – erst entscheiden, dann handeln. Monitor und Maßnahmen erscheinen nach deiner Einschätzung.</p>
-      <div class="flopts">${FL_OPTS.map(([k, l, d]) => `<button type="button" class="btn flopt" data-fl="${k}"><b>${l}</b><span>${d}</span></button>`).join('')}</div></div>`;
+    $('#acts').innerHTML = `<div class="panel flpanel" id="fl"><h2 class="flh">Ersteindruck: Wie wirkt der Patient auf den ersten Blick?</h2><p>Lies Alarmierung und Lage. Das ist nur eine schnelle erste Einteilung – endgültig entscheidest du nach dem xABCDE. Monitor und Maßnahmen erscheinen nach deiner Wahl.</p>
+      <div class="flopts">${optBtns(P1_OPTS, 'fl')}</div></div>`;
     $$('#fl [data-fl]').forEach(b => { b.onclick = () => chooseFL(b.dataset.fl); });
   }
   function chooseFL(k) {
-    if (!needFL()) return;
+    if (!needFL() || !P1_NAME[k]) return;
     RUN.fl = k;
-    doAction('ersteindruck');                         // Auflösung: Ersteindruck-Text des Falls
+    logIt('info', 'Deine Einschätzung', `${cap(P1_NAME[k])}. Endgültig entscheidest du nach dem xABCDE.`);   // kein Urteil: das kommt erst nach der zweiten Einschätzung
+    doAction('ersteindruck');                         // nur was man auf den ersten Blick sieht
     const sc = $('.scene'); if (sc) sc.open = false;   // Alarm zuklappen: Monitor und Maßnahmen rücken hoch (Impeccable Kritik 4, F3)
-    const ok = k === CASE.krit;
-    const cap = (x) => x.charAt(0).toUpperCase() + x.slice(1);   // Kritik 7, F8: Satzanfang groß, falsche Einschätzung rot
-    const why = CASE.flWhy ? ' ' + CASE.flWhy : '';   // Kritik 13, F2: Urteil mit Begründung; Kritik 14, F26: derselbe Ton wie im Quiz („Nicht ganz – richtig ist“)
-    logIt(ok ? 'info' : 'err', 'Deine Einschätzung', ok ? `${cap(FL_NAME[k])} – richtig.${why}` : `${cap(FL_NAME[k])} – nicht ganz, richtig ist: ${FL_NAME[CASE.krit]}.${why}`);
     updatePlay();
+  }
+  // Endgültige Einschätzung; then = danach weiter zur Übergabe
+  function openED(then) {
+    const d = $('#edlg'); if (!d || !needED()) return;
+    const miss = edMissing(), fb = $('#fbt'); if (fb) { clearTimeout(fb._t); fb.hidden = true; }   // Erinnerung weg, sobald die Frage offen ist
+    d.innerHTML = `<form method="dialog" class="ho edf">
+      <header class="hohead"><h2 tabindex="-1">Kritisch oder nicht kritisch?</h2><button class="dx" value="cancel" aria-label="Schließen und weiter untersuchen">×</button></header>
+      <p class="edq">Wie stufst du den Patienten nach dem xABCDE ein (Zustand beim Eintreffen)?</p>
+      ${miss.length ? `<div class="edmiss" id="edmiss"><p><b>Noch nicht untersucht:</b></p><ul>${miss.map(([L, , h]) => `<li><b>${L}</b> ${h}</li>`).join('')}</ul>
+        <div class="askact"><button class="btn primary" value="cancel">Weiter untersuchen</button><button type="button" class="btn" id="edForce">Trotzdem entscheiden</button></div></div>` : ''}
+      <div id="edopts" ${miss.length ? 'hidden' : ''}><p class="note">Du entscheidest einmal, danach kommt die Auflösung.</p><div class="flopts">${optBtns(FL_OPTS, 'ed')}</div></div>
+    </form>`;
+    const fo = $('#edForce'); if (fo) fo.onclick = () => { $('#edmiss').hidden = true; $('#edopts').hidden = false; ET.softFocus(null, d.querySelector('h2')); };
+    $$('[data-ed]', d).forEach(b => { b.onclick = () => chooseED(b.dataset.ed, then); });
+    d.showModal(); ET.softFocus(null, d.querySelector('h2'));
+  }
+  function chooseED(k, then) {
+    if (!needED() || !FL_NAME[k]) return;
+    const c = CASE, r = RUN, d = $('#edlg'); r.ed = k; r.edHint = 1;
+    const a = judgeFL(c, r), b = judgeED(c, r);
+    logIt(b.ok ? 'info' : 'err', 'Einschätzung nach xABCDE', b.why, { ed: 1 });
+    if (!a.ok) logIt('err', 'Dein Ersteindruck', a.why, { ed: 1 });
+    r.shown = r.log.length;   // steht im Dialog – keine zweite Einblendung
+    updatePlay();
+    const li = (n, x) => `<li class="${x.ok ? 'ok' : 'no'}"><span class="ic" aria-hidden="true">${x.ok ? '✓' : '✗'}</span><span><b>${n}</b><span class="why">${esc(x.why)}</span></span></li>`;
+    d.innerHTML = `<form method="dialog" class="ho edf">
+      <header class="hohead"><h2 tabindex="-1">Auflösung: ${esc(FL_NAME[c.krit])}</h2><button class="dx" value="cancel" aria-label="Schließen">×</button></header>
+      <ul class="checks edres">${li('Nach dem xABCDE', b)}${li('Ersteindruck', a)}</ul>
+      <p class="ednext"><b>Das heißt für dich:</b> ${FL_NEXT[c.krit]}</p>
+      <div class="row end"><button class="btn primary" value="ok" id="edGo">${then ? 'Weiter zur Übergabe' : 'Weiter versorgen'}</button></div>
+    </form>`;
+    if (then) $('#edGo').onclick = (e) => { e.preventDefault(); d.close(); then(); };
+    ET.softFocus(null, d.querySelector('h2'));
+  }
+  // Zeile über den Maßnahmen: Knopf zur endgültigen Einschätzung, danach das Ergebnis; A bis E untersucht → Hauptknopf + einmalige Erinnerung
+  function drawEdBar() {
+    const el = $('#edbar'), r = RUN; if (!el) return false;
+    const open = needED(), ready = open && !edMissing().length, done = r.ed != null;
+    el.hidden = !open && !done;
+    el.innerHTML = open ? `<button type="button" class="btn edbtn${ready ? ' primary' : ''}" id="edbtn" aria-keyshortcuts="E"><b>Einschätzung: kritisch oder nicht?</b><span>${ready ? 'A bis E untersucht – jetzt entscheiden' : 'Sobald du dir sicher bist, spätestens vor der Übergabe'}</span></button>`
+      : done ? `<p class="eddone">Einschätzung: <b>${esc(FL_NAME[CASE.krit])}</b> <span>(${r.ed === CASE.krit ? 'richtig eingeschätzt' : 'du: ' + esc(FL_NAME[r.ed])})</span></p>` : '';
+    const b = $('#edbtn'); if (b) b.onclick = () => openED();
+    if (!ready || r.edHint) return false;
+    r.edHint = 1; return true;
   }
   function drawActs() {
     const pl = $('.play'); if (pl) pl.classList.toggle('flmode', needFL());   // Ersteindruck offen: nur Alarm + Auswahl zeigen
@@ -30973,6 +31049,16 @@ window.ET = window.ET || {};
       fb.onclick = () => { fb.hidden = true; const dr = $('#logdrop'); if (dr && dr.hidden && matchMedia('(max-width:899px)').matches) $('#logbar').click(); };   // Impeccable Kritik 7, F1
       clearTimeout(fb._t); fb._t = setTimeout(() => { fb.hidden = true; }, neu.some(l => l.kind === 'err' || l.kind === 'warn') ? 10000 : 4000);   // Korrekturen bleiben 10 s (Kritik 12, F36; vorher 15 s) (oder bis zur nächsten Maßnahme / Antippen)
     }
+    // A bis E untersucht: einmal an die endgültige Einschätzung erinnern (blockiert nichts; der Knopf über den Maßnahmen bleibt)
+    if (drawEdBar() && fb) {
+      const had = !fb.hidden && fb.querySelector('.fbx');
+      if (!had) { fb.innerHTML = '<button type="button" class="fbx" aria-label="Schließen">×</button>'; fb.onclick = null; }
+      const x = fb.querySelector('.fbx'); x.insertAdjacentHTML('beforebegin', '<p class="info"><b>A bis E untersucht.</b> Ist der Patient kritisch oder nicht kritisch?</p><button type="button" class="btn sm fbgo" id="fbed">Jetzt einschätzen</button>');
+      if (!had) { fb.hidden = false; fb.classList.remove('show'); void fb.offsetWidth; fb.classList.add('show'); }
+      x.onclick = (e) => { e.stopPropagation(); fb.hidden = true; };
+      $('#fbed').onclick = (e) => { e.stopPropagation(); fb.hidden = true; openED(); };
+      clearTimeout(fb._t); fb._t = setTimeout(() => { fb.hidden = true; }, 10000);
+    }
     // EKG-Ausdrucke: jeder Ausdruck einzeln, neuester oben offen, ältere zugeklappt (neu gezeichnet nur, wenn sich die Anzahl ändert)
     const tw = $('#twelve');
     if (tw && tw.dataset.n !== String(r.ekgs.length)) {
@@ -30992,7 +31078,7 @@ window.ET = window.ET || {};
     const pl = $('.play'); if (pl) pl.classList.toggle('nomon', !curve && !Object.keys(m).some(k => m[k]));
     syncMini();
     drawActs();
-    const nDone = Object.keys(r.done).filter(k => k !== 'ersteindruck').length; if ($('#acthint')) $('#acthint').hidden = nDone > 0; const hoNow = nDone >= 3 && coreShare() >= 0.6; ['#finish', '#finish2'].forEach(id => { const fbtn = $(id); if (fbtn) fbtn.classList.toggle('primary', hoNow); });   // Kritik 13, F10: erst wenn ≥ 60 % der bewerteten Kernmaßnahmen erledigt sind; vorher: Übergabe wird nach 3 Maßnahmen zum Hauptknopf (Impeccable Kritik 6, F18)
+    const nDone = Object.keys(r.done).filter(k => k !== 'ersteindruck').length; if ($('#acthint')) $('#acthint').hidden = nDone > 0; const hoNow = nDone >= 3 && coreShare() >= 0.6 && !(needED() && !edMissing().length); ['#finish', '#finish2'].forEach(id => { const fbtn = $(id); if (fbtn) fbtn.classList.toggle('primary', hoNow); });   // Kritik 13, F10: erst wenn ≥ 60 % der bewerteten Kernmaßnahmen erledigt sind; vorher: Übergabe wird nach 3 Maßnahmen zum Hauptknopf (Impeccable Kritik 6, F18)
     ['#undo', '#undo2'].forEach(id => { const ub = $(id); if (ub) { ub.disabled = !UNDO.length; ub.title = UNDO.length ? 'Rückgängig: ' + UNDO[UNDO.length - 1].label : 'Noch nichts rückgängig zu machen'; } });
     saveRun();
   }
@@ -31014,7 +31100,7 @@ window.ET = window.ET || {};
   // Befunde aus dem Einsatz (Untersuchung, Anamnese, Lage) – Score-Dialog und Übergabe (Kritik 13, F3)
   function findsOf() {
     const scLabels = ACTIONS.filter(x => x.g === 'sc').map(x => x.l);
-    return RUN.log.filter(l => (l.kind === 'info' || l.kind === 'event') && l.b && !['Dosis', 'Fehler', 'Hinweis', 'Schema', 'Deine Einschätzung'].includes(l.b) && !scLabels.includes(l.b) && !/bereits erledigt/.test(l.x));
+    return RUN.log.filter(l => (l.kind === 'info' || l.kind === 'event') && l.b && !['Dosis', 'Fehler', 'Hinweis', 'Schema', 'Deine Einschätzung', 'Einschätzung nach xABCDE', 'Dein Ersteindruck'].includes(l.b) && !scLabels.includes(l.b) && !/bereits erledigt/.test(l.x));
   }
   function hoBefunde() {
     const bf = findsOf(), ek = (RUN.ekgs || []).slice(-1), mv = $('#minivit');
@@ -31026,6 +31112,7 @@ window.ET = window.ET || {};
   }
   // Kritik 14, F23: der Dialog sagt, was er ist (Diagnose + Ziel); SINNHAFT folgt in der Auswertung
   function openHandover() {
+    if (needED()) return openED(openHandover);   // endgültige Einschätzung spätestens vor der Übergabe
     const c = CASE, d = $('#handover');
     d.innerHTML = `<form method="dialog" class="ho">
       <header class="hohead"><h2 tabindex="-1">Übergabe: Diagnose & Transportziel</h2><button class="dx" value="cancel" aria-label="Schließen und weiter versorgen">×</button></header>
@@ -31100,6 +31187,7 @@ window.ET = window.ET || {};
       if (s.all) { const sets = [s.all, ...(s.alt || [])]; const hit = sets.find(set => set.every(isDone)); ok = !!hit; if (ok) time = Math.max(...hit.map(i => r.done[i])); }
       if (s.none) { ok = !s.none.some(isDone); }
       if (s.after) { const [a, b] = s.after; ok = !!(r.seq[a] && r.seq[b] && Math.max(...r.seq[a]) > Math.min(...r.seq[b])); }
+      if (s.ed) { if (oldFL(r)) ok = r.fl === s.ed; else if (firstLook() || r.ed != null) ok = r.ed === s.ed; else continue; }   // endgültige Einschätzung (nur, wenn sie abgefragt wird)
       if (s.maxTime) { ok = r.t <= s.maxTime; }
       if (s.keep) { ok = Math.min(...r.hist.map(h => h[s.keep.k])) >= s.keep.min; }
       let pts = ok ? s.pts : 0, why = s.why || '';
@@ -31112,12 +31200,17 @@ window.ET = window.ET || {};
       if (ok && s.by != null && time > s.by) { pts = Math.ceil(s.pts / 2); why = `Erst in Minute ${time} (Ziel: bis Minute ${s.by}). ` + why; }
       if (!ok && !s.none && !HAS_DOSE.test(why)) why = (why + doseHint(c, s)).trim();
       // Kritik 10, F2: Maßnahmen und Zeitziel mitgeben – die Lückenkarte beantwortet damit „was“, auch wenn der Fall kein „warum“ hat
-      const acts = s.none || s.keep || s.maxTime ? [] : (s.any || s.all || (s.after ? [s.after[1], s.after[0]] : [])).map(i => ACT[i] ? ACT[i].l : i);
-      items.push({ label: s.l, pts, max: s.pts, why, acts, all: !!s.all || !!s.after, by: s.by, none: s.none ? s.none.map(i => ACT[i] ? ACT[i].l : i) : null });
+      const acts = s.none || s.keep || s.maxTime || s.ed ? [] : (s.any || s.all || (s.after ? [s.after[1], s.after[0]] : [])).map(i => ACT[i] ? ACT[i].l : i);
+      items.push({ label: s.l, pts, max: s.pts, why, acts, ed: s.ed, all: !!s.all || !!s.after, by: s.by, none: s.none ? s.none.map(i => ACT[i] ? ACT[i].l : i) : null });
     }
     // Pflichtpunkte für alle Fälle (Fahrplan 25 Teil 4) – nur, wenn der Fall den Punkt nicht schon selbst bewertet
     const scored = (ids) => (c.score || []).some(s => [...(s.any || []), ...(s.all || []), ...(s.alt || []).flat()].some(i => ids.includes(i)));
-    if (c.krit && (firstLook() || r.fl != null)) { const ok = r.fl === c.krit; items.push({ label: 'Ersteindruck', pts: ok ? 2 : 0, max: 2, why: (ok ? 'Richtig eingeschätzt: ' + FL_NAME[c.krit] + '.' : `Deine Einschätzung: ${r.fl ? FL_NAME[r.fl] : 'keine'}. Richtig: ${FL_NAME[c.krit]}.`) + (c.flWhy ? ' ' + c.flWhy : '') }); }
+    if (c.krit && oldFL(r)) { const ok = r.fl === c.krit; items.push({ label: 'Ersteindruck', pts: ok ? 2 : 0, max: 2, why: (ok ? 'Richtig eingeschätzt: ' + FL_NAME[c.krit] + '.' : `Deine Einschätzung: ${FL_NAME[r.fl]}. Richtig: ${FL_NAME[c.krit]}.`) + (c.flWhy ? ' ' + c.flWhy : '') }); }
+    else if (c.krit && (firstLook() || r.fl != null)) {
+      const a = judgeFL(c, r), al = c.alarm.replace(/^[^:]+:\s*/, '');
+      items.push({ label: 'Ersteindruck', pts: a.ok ? 1 : 0, max: 1, why: a.why, q: `${al} ${c.scene} – Ersteindruck: potenziell kritisch oder potenziell nicht kritisch?` });
+      if (firstLook() || r.ed != null) { const b = judgeED(c, r); items.push({ label: 'Einschätzung nach xABCDE', pts: b.ok ? 2 : 0, max: 2, why: b.why, q: `${c.dx.opts[c.dx.ok]}: nach dem xABCDE kritisch, zeitkritisch oder nicht kritisch – und warum?` }); }
+    }
     if (c.lag && !scored(c.lag.ok)) { const ok = c.lag.ok.some(isDone); items.push({ label: 'Lagerung', pts: ok ? 2 : 0, max: 2, why: ok ? '' : 'Richtig: ' + c.lag.ok.map(i => ACT[i] ? ACT[i].l : i).join(' oder ') + '.' }); }
     if (!scored(['sampler'])) { const ok = isDone('sampler'); items.push({ label: 'SAMPLER-Anamnese', pts: ok ? 2 : 0, max: 2, why: ok ? '' : 'Jeder Einsatz braucht eine SAMPLER-Anamnese – beim bewusstlosen Patienten als Fremdanamnese.' }); }
     if ((c.agb || c.start.gcs <= 12 || (r.gmin != null && r.gmin < 12.5)) && !scored(['agb', 'absaugen'])) {
@@ -31145,14 +31238,14 @@ window.ET = window.ET || {};
     const items = evaluate();
     // Kritik 10, F11: ohne echte Versorgung (< 2 Maßnahmen) kein Versäumtes als Lückenkarte – sonst landen 8 Karten für einen leeren Fall in der Wissenslücke;
     // echte Fehler (falscher Ersteindruck, gewählte Diagnose / Ziel falsch, Fehler im Protokoll) zählen weiter
-    const fewActs = actsDone(r) < 2, chosen = (i) => (i.label === 'Ersteindruck' && r.fl != null) || (i.label === 'Verdachtsdiagnose' && r.dx != null) || (i.label === 'Transportziel' && r.tg != null);
+    const fewActs = actsDone(r) < 2, chosen = (i) => (i.label === 'Ersteindruck' && r.fl != null) || (i.label === 'Einschätzung nach xABCDE' && r.ed != null) || (i.label === 'Verdachtsdiagnose' && r.dx != null) || (i.label === 'Transportziel' && r.tg != null);
     {
       const dxN = c.dx.opts[c.dx.ok], src = 'Fall: ' + c.title, top = 'Fall „' + c.title + '“';
       items.forEach(i => {
-        if (i.pts >= i.max || (fewActs && !chosen(i))) return;
+        if (i.ed || i.pts >= i.max || (fewActs && !chosen(i))) return;   // i.ed: dieselbe Lücke wie „Einschätzung nach xABCDE“
         if (i.label === 'Verdachtsdiagnose') gapAdd(`f:${c.id}:dx`, { src, top, front: `${c.alarm.replace(/^[^:]+:\s*/, '')} – Welche Verdachtsdiagnose?`, back: `<p><b>${esc(dxN)}</b></p>${listHTML((c.teach || []).slice(0, 3))}` });
         else if (i.label === 'Transportziel') gapAdd(`f:${c.id}:tg`, { src, top, front: `${dxN}: Welches Transportziel?`, back: `<p><b>${esc(TARGETS[c.target])}</b></p>` });
-        else gapAdd(`f:${c.id}:${hashId(i.label)}`, { src, top, front: `${dxN}: ${i.label} – ${i.why ? 'was und warum?' : 'was gehört dazu?'}`, back: gapBack(c, i) });
+        else gapAdd(`f:${c.id}:${hashId(i.label)}`, { src, top, front: i.q || `${dxN}: ${i.label} – ${i.why ? 'was und warum?' : 'was gehört dazu?'}`, back: gapBack(c, i) });
       });
       r.errs.forEach(e => gapAdd(`f:${c.id}:e:${hashId(e.t + e.w)}`, { src, top, front: `${dxN}: Was ist bei „${e.t}“ zu beachten?`, back: `<p>${esc(e.w)}</p>` }));
     }
@@ -31293,7 +31386,7 @@ window.ET = window.ET || {};
       <text x="${W - 6}" y="12" text-anchor="end" font-size="10" fill="var(--muted)">${Math.round(vals[vals.length - 1])}</text></svg>`;
   }
 
-  Object.assign(ET, { listCat, lvlDots, RUN, CASE, NORMAL, BOUNDS, clampV, out, startCase, isDone, tgt, tick, logIt, fireEvents, val, fill, doAction, askDose, pressAct, judgeDose, doseAsk, SEEN_NAME, missing, V, fmt, ageOf, needMsg, SCALC, MON, curGroup, showLog, monitorRhythm, renderPlay, drawActs, tile, updatePlay, openHandover, evaluate, finishCase, bprPanel, trendSVG, fcHasDebrief: hasDebrief, fcDebAt: debAt, lastDebrief, lastDebLink, run: () => RUN, curCase: () => CASE, numClaims, numOff, FL_NAME });
+  Object.assign(ET, { listCat, lvlDots, RUN, CASE, NORMAL, BOUNDS, clampV, out, startCase, isDone, tgt, tick, logIt, fireEvents, val, fill, doAction, askDose, pressAct, judgeDose, doseAsk, SEEN_NAME, missing, V, fmt, ageOf, needMsg, SCALC, MON, curGroup, showLog, monitorRhythm, renderPlay, drawActs, tile, updatePlay, openHandover, openED, needED, judgeFL, judgeED, evaluate, finishCase, bprPanel, trendSVG, fcHasDebrief: hasDebrief, fcDebAt: debAt, lastDebrief, lastDebLink, run: () => RUN, curCase: () => CASE, numClaims, numOff, FL_NAME });
 })(window.ET);
 
 
@@ -35021,7 +35114,8 @@ window.ET_ANLEITUNG = {
     {
       id: 'lernen', icon: '🔁', t: 'So lernst du mit der App',
       schritte: [
-        '**Fall spielen:** Alarmierung lesen, Patient untersuchen (<c>ABCDE), Maßnahmen und Medikamente wählen, übergeben nach SINNHAFT. Thorax und Abdomen untersuchst du Schritt für Schritt: „Thorax untersuchen (IPPAF)“ unter B, „Abdomen untersuchen (IAPPF)“ unter E – jeder Schritt einzeln, der Befund steht direkt beim Schritt. Beim Bauch erst hören, dann tasten. Medikamente stehen nach Indikation gruppiert, oben die zuletzt gegebenen; ob die Dosis abgefragt wird, stellst du unter Fall-Einstellungen ein. Braucht ein Medikament einen Zugang und es liegt noch keiner, bietet die App „Zugang legen“ an. Der Monitor zeigt Kurven, sobald EKG, SpO₂ oder Kapnografie angeschlossen sind. Während Fall, Megacode und schriftlicher Prüfung ist die Tab-Leiste ausgeblendet. Auf dem Handy zeigt die Leiste oben neue Befunde (sie blinkt kurz; Hinweise und Fehler erscheinen zusätzlich unten über der Fall-Leiste – Antippen öffnet das Protokoll) und die Vitalwerte, sobald der Monitor aus dem Bild scrollt, und die Leiste unten hat Rückgängig, den Sprung zwischen Monitor und Maßnahmen und die Übergabe („Fall neu starten“ steht unter Fall-Einstellungen); fehlen bei der Übergabe Verdachtsdiagnose oder Transportziel, fragt die App einmal nach. „Abbrechen ohne Wertung“ (in der Übergabe und unter Fall-Einstellungen) beendet den Fall, ohne dass er zählt. Am Computer gehen Tasten: / Maßnahme suchen, Z Rückgängig, P Protokoll, U Übergabe.',
+        '**Fall spielen:** Alarmierung lesen, Patient untersuchen (<c>ABCDE), Maßnahmen und Medikamente wählen, übergeben nach SINNHAFT. Thorax und Abdomen untersuchst du Schritt für Schritt: „Thorax untersuchen (IPPAF)“ unter B, „Abdomen untersuchen (IAPPF)“ unter E – jeder Schritt einzeln, der Befund steht direkt beim Schritt. Beim Bauch erst hören, dann tasten. Medikamente stehen nach Indikation gruppiert, oben die zuletzt gegebenen; ob die Dosis abgefragt wird, stellst du unter Fall-Einstellungen ein. Braucht ein Medikament einen Zugang und es liegt noch keiner, bietet die App „Zugang legen“ an. Der Monitor zeigt Kurven, sobald EKG, SpO₂ oder Kapnografie angeschlossen sind. Während Fall, Megacode und schriftlicher Prüfung ist die Tab-Leiste ausgeblendet. Auf dem Handy zeigt die Leiste oben neue Befunde (sie blinkt kurz; Hinweise und Fehler erscheinen zusätzlich unten über der Fall-Leiste – Antippen öffnet das Protokoll) und die Vitalwerte, sobald der Monitor aus dem Bild scrollt, und die Leiste unten hat Rückgängig, den Sprung zwischen Monitor und Maßnahmen und die Übergabe („Fall neu starten“ steht unter Fall-Einstellungen); fehlen bei der Übergabe Verdachtsdiagnose oder Transportziel, fragt die App einmal nach. „Abbrechen ohne Wertung“ (in der Übergabe und unter Fall-Einstellungen) beendet den Fall, ohne dass er zählt. Am Computer gehen Tasten: / Maßnahme suchen, Z Rückgängig, P Protokoll, E Einschätzung, U Übergabe.',
+        '**Kritisch oder nicht?** Du entscheidest zweimal. Zu Beginn der Ersteindruck: „potenziell kritisch“ oder „potenziell nicht kritisch“ – nur nach dem, was du siehst. Nach dem xABCDE legst du dich mit dem Knopf „Einschätzung“ über den Maßnahmen fest: kritisch, zeitkritisch oder nicht kritisch. Gemeint ist der Zustand beim Eintreffen. Erst dann kommt die Auflösung für beides. Spätestens vor der Übergabe fragt die App danach. Ausschalten kannst du beide Fragen unter Fall-Einstellungen.',
         '**Auswertung lesen:** oben dein Ergebnis mit „Nochmal spielen“ (ab 65 %: Fachwissen-Quiz) und „Nächster Fall“; Quiz, Zufallsfall und passende Skills stehen unter „Weiter üben“. Darunter „Gut gemacht“ (bis zu drei erfüllte Punkte), dann „Beim nächsten Mal zuerst“ – zuerst, was dem Patienten geschadet hat, dann die bis zu drei Punkte, die am meisten gekostet haben; alle Bewertungspunkte zum Aufklappen. Dazu die Musterübergabe. Die Auswertung bleibt gespeichert (auch nach Neuladen); ältere öffnest du im Profil unter „Letzte Fälle“.',
         '**Wissenslücke:** Jeder Fehler aus Fällen, Quiz und Prüfung landet automatisch dort und kommt wieder, bis er sitzt.',
         '**Karteikarten:** Planung wie bei Anki (FSRS). Nach „Antwort zeigen“ bewertest du mit Nochmal / Schwer / Gut / Einfach – die App plant die nächste Wiederholung. Alle Karten der App stehen in einem gemeinsamen Plan: unter Heute → „Wiederholen“ und unter Wissen → „Karteikarten“; im Themenfeld lernst du nur die Karten dieses Themenfelds.',

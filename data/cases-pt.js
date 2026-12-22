@@ -19,7 +19,7 @@
       res: {
         lage: 'Einsatzstelle sicher. Es gab einen lauten Streit zwischen Vater und Tochter, der Vater ist weiter aufgebracht.',
         gefahr: 'Eigengefährdung derzeit gering, aber der Vater kann eskalieren: ruhig bleiben, nicht provozieren, Rückzugsweg freihalten, ggf. Polizei.',
-        ersteindruck: 'Potenziell kritisch: massive Atemnot und Panik. Aber: wach, rosig, spricht in kurzen Sätzen.',
+        ersteindruck: 'Wach, weint, atmet extrem schnell und tief, Panik, Hände verkrampft, Haut rosig.',
         atemweg: 'Atemweg frei.',
         auskult: 'Vesikuläres Atemgeräusch beidseits, keine Nebengeräusche, Thorax hebt sich symmetrisch.',
         spo2: 'SpO₂ {spo2} % – trotz subjektiver Atemnot.',

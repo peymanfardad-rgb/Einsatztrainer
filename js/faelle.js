@@ -177,7 +177,10 @@ window.ET = window.ET || {};
   function snapshot(label) { UNDO.push({ label, s: JSON.stringify(RUN) }); if (UNDO.length > 60) UNDO.shift(); }
   function undoStep() {
     const u = UNDO.pop(); if (!u || RUN.finished) return;
-    RUN = JSON.parse(u.s); RUN.shown = RUN.log.length;
+    const ed = RUN.ed, edLog = RUN.log.filter(l => l.ed);
+    RUN = JSON.parse(u.s);
+    if (ed != null && RUN.ed == null) { RUN.ed = ed; RUN.edHint = 1; RUN.log.push(...edLog.map(l => ({ ...l, m: RUN.t }))); }   // die Einschätzung gilt einmal: Rückgängig öffnet sie nach der Auflösung nicht wieder
+    RUN.shown = RUN.log.length;
     const fb = $('#fbt'); if (fb) fb.hidden = true;
     updatePlay();
     if (fb) { fb.innerHTML = `<p class="info"><b>Rückgängig.</b> ${esc(u.label)} – Zeit zurück auf Minute ${RUN.t}.</p><button type="button" class="fbx" aria-label="Schließen">×</button>`; fb.hidden = false; fb.querySelector('.fbx').onclick = () => { fb.hidden = true; }; clearTimeout(fb._t); fb._t = setTimeout(() => { fb.hidden = true; }, 4000); }
@@ -339,7 +342,7 @@ window.ET = window.ET || {};
     if (id === 'ekg12') { const rh = monitorRhythm(); const ok12 = EKG.canTwelve(rh); r.ekgs.push({ t: r.t, rh, hf: Math.round(r.v.hf), k: ok12 ? '12' : 'strip', ...(ok12 ? {} : { ar: 1 }) }); extra.ekg = 1; }
     const lab = dv ? `${doseMap(id).lk}, ${dv.given}` : a.l;
     (r.acts = r.acts || []).push({ id, m: r.t, lab, li: r.log.length }); // für die SINNHAFT-Übergabe (js/uebergabe.js); li = Protokolleintrag
-    if (dv) extra.dose = 1;   // Kritik 11, F26: Dosiszeilen in der Rückmeldung nie gekürzt
+    if (dv || id === 'ersteindruck') extra.dose = 1;   // Kritik 11, F26: Dosiszeilen in der Rückmeldung nie gekürzt
     logIt(res.err ? 'err' : res.warn ? 'warn' : 'info', dv && dv.vol ? `${lab} · ${dv.vol}` : lab, fill(res.t), extra);
     if (a.sub) (r.exam = r.exam || {})[id] = fill(res.t);   // Befund für die IPPAF-Auswahl
     if (res.err) { r.errs.push({ t: a.l, w: res.err, sev: 'err' }); logIt('err', 'Fehler', res.err); }
@@ -802,15 +805,16 @@ window.ET = window.ET || {};
       </div>
       <div class="col-r">
         <div class="casetools"><button type="button" class="btn sm" id="undo" aria-keyshortcuts="Z" disabled>Rückgängig</button></div>
+        <div class="edbar" id="edbar" hidden></div>
         <p class="hint" id="acthint">Jede Maßnahme kostet Zeit. Vitalwerte siehst du erst, wenn du sie misst oder das Gerät angeschlossen ist.</p>
-        <p class="hint kbdh">Tastatur: <kbd>/</kbd> Maßnahme suchen · <kbd>Z</kbd> Rückgängig · <kbd>P</kbd> Protokoll · <kbd>U</kbd> Übergabe</p>
+        <p class="hint kbdh">Tastatur: <kbd>/</kbd> Maßnahme suchen · <kbd>Z</kbd> Rückgängig · <kbd>P</kbd> Protokoll · <kbd>E</kbd> Einschätzung · <kbd>U</kbd> Übergabe</p>
         <div class="actsearch"><input id="actq" type="search" autocomplete="off" aria-keyshortcuts="/" placeholder="Maßnahme suchen" aria-label="Maßnahme in allen Gruppen suchen, z.B. Zugang, Puls, Adrenalin"></div>
         <nav class="groups" id="groups" role="group" aria-label="Maßnahmen-Gruppen">${GROUPS.map(g => `<button type="button" class="grp ${g[0] === curGroup ? 'on' : ''}" aria-pressed="${g[0] === curGroup}" data-g="${g[0]}"><span class="gk">${({ sc: ET.ico('🧮'), med: ET.ico('💊') })[g[0]] || g[1]}</span><span class="gl">${g[2]}</span></button>`).join('')}</nav>
         <div class="acts" id="acts"></div>
         <details class="casesets"><summary>Fall-Einstellungen</summary>
         <label class="pchk hint"><input type="checkbox" id="doseAsk" ${doseAsk() ? 'checked' : ''}> Bei Medikamenten die Dosis abfragen (Anweisung lesen, Dosis eingeben – überspringbar)</label>
         <label class="pchk hint"><input type="checkbox" id="scoreAsk" ${scoreAsk() ? 'checked' : ''}> Scores & Schemata selbst ausfüllen (mit „Automatisch ausfüllen“, ★ = passt zum Fall)</label>
-        <label class="pchk hint"><input type="checkbox" id="flAsk" ${firstLook() ? 'checked' : ''}> Ersteindruck zu Beginn selbst einschätzen (kritisch / zeitkritisch / nicht kritisch)</label>
+        <label class="pchk hint"><input type="checkbox" id="flAsk" ${firstLook() ? 'checked' : ''}> Patient selbst einschätzen: Ersteindruck zu Beginn, kritisch / nicht kritisch nach dem xABCDE</label>
         <label class="pchk hint"><input type="checkbox" id="enAsk" ${energyAsk() ? 'checked' : ''}> Energie bei Kardioversion / Pacing selbst eingeben (Joule, Frequenz, mA)</label>
         <div class="row"><button type="button" class="btn ghost sm" id="restart">Fall neu starten</button><button type="button" class="btn ghost sm" id="discard">Abbrechen ohne Wertung</button></div>
         </details>
@@ -822,10 +826,11 @@ window.ET = window.ET || {};
     <dialog id="dosedlg" class="dlg"></dialog>
     <dialog id="scoredlg" class="dlg"></dialog>
     <dialog id="formdlg" class="dlg"></dialog>
-    <dialog id="endlg" class="dlg"></dialog>`;
+    <dialog id="endlg" class="dlg"></dialog>
+    <dialog id="edlg" class="dlg"></dialog>`;
     $('#doseAsk').onchange = () => { SET.doseAsk = $('#doseAsk').checked; store.set('et-settings', SET); drawActs(); };
     $('#scoreAsk').onchange = () => { SET.scoreAsk = $('#scoreAsk').checked; store.set('et-settings', SET); drawActs(); };
-    $('#flAsk').onchange = () => { SET.firstLook = $('#flAsk').checked; store.set('et-settings', SET); drawActs(); };
+    $('#flAsk').onchange = () => { SET.firstLook = $('#flAsk').checked; store.set('et-settings', SET); updatePlay(); };
     $('#enAsk').onchange = () => { SET.energyAsk = $('#enAsk').checked; store.set('et-settings', SET); };
     RUN.shown = RUN.log.length;
     $$('#groups .grp').forEach(b => b.onclick = () => { actQ = ''; $('#actq').value = ''; curGroup = b.dataset.g; $$('#groups .grp').forEach(x => grpOn(x, x === b)); drawActs(); });
@@ -845,7 +850,7 @@ window.ET = window.ET || {};
       if (!document.body.classList.contains('playing') || !document.getElementById('actq') || e.ctrlKey || e.metaKey || e.altKey || document.querySelector('dialog[open]')) return;
       const t = e.target; if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
       const k = e.key.toLowerCase(), clk = (id) => { const b = document.getElementById(id); if (b && !b.disabled && !b.hidden) { e.preventDefault(); b.click(); } };
-      if (k === '/' || k === 's') { e.preventDefault(); document.getElementById('actq').focus(); } else if (k === 'z') clk('undo'); else if (k === 'p') clk('logbar'); else if (k === 'u' || k === 'ü') clk('finish');
+      if (k === '/' || k === 's') { e.preventDefault(); document.getElementById('actq').focus(); } else if (k === 'z') clk('undo'); else if (k === 'p') clk('logbar'); else if (k === 'e') clk('edbtn'); else if (k === 'u' || k === 'ü') clk('finish');
     }); }
     // Einsatzprotokoll-Leiste: immer sichtbar, Antippen klappt das ganze Protokoll auf / zu
     const tglLog = () => { const dr = $('#logdrop'), open = dr.hidden; dr.hidden = !open; $('#logbar').setAttribute('aria-expanded', open); $('#logbar .lgt').textContent = open ? 'Protokoll ▴' : 'Protokoll ▾'; updatePlay(); };
@@ -992,27 +997,96 @@ window.ET = window.ET || {};
     $$('#acts [data-a]').forEach(b => b.onclick = () => { const id = b.dataset.a; done(); pressAct(id); });
     $$('#acts [data-drug]').forEach(b => b.onclick = () => { const dr = b.dataset.drug; done(); drawActs(); pickForm(dr); });
   }
-  // ---------- Ersteindruck (First Look): vor der ersten Maßnahme selbst einschätzen (Einstellung SET.firstLook, Standard: an) ----------
+  // ---------- Einschätzung in zwei Stufen (Prüfungswissen Kap. 2; Einstellung SET.firstLook, Standard: an) ----------
+  // 1. Ersteindruck vor der ersten Maßnahme: potenziell (nicht) kritisch – RUN.fl = 'pk' | 'pn', ohne Auflösung.
+  // 2. nach dem xABCDE endgültig (Zustand beim Eintreffen) – RUN.ed = 'kritisch' | 'zeitkritisch' | 'nicht', einmalig; danach die Auflösung für beide.
   const firstLook = () => SET.firstLook !== false;
+  const cap = (x) => x.charAt(0).toUpperCase() + x.slice(1);
+  const P1_NAME = { pk: 'potenziell kritisch', pn: 'potenziell nicht kritisch' };
+  const P1_OPTS = [['pk', 'Potenziell kritisch', 'Etwas wirkt bedrohlich: Atemnot, Haut blass, bläulich oder schweißig, starke Blutung, Bewusstsein gestört, Krampf, Lähmung, starker Schmerz in Brust oder Kopf – oder du bist unsicher'], ['pn', 'Potenziell nicht kritisch', 'Wach, spricht, atmet ruhig, Haut unauffällig, keine starke Blutung']];
   const FL_NAME = { kritisch: 'kritisch', zeitkritisch: 'nicht kritisch, aber zeitkritisch (ABC stabil)', nicht: 'nicht kritisch' };
   // Kritik 13, F2: Optionen nennen das Kriterium (welcher Befund), nicht eine Diagnose
   const FL_OPTS = [['kritisch', 'Kritisch', 'Störung in A, B, C oder D – z. B. Atemnot, Zyanose, Schockzeichen (blass, kaltschweißig), starke Blutung, Bewusstseinsstörung, Krampf'], ['zeitkritisch', 'Nicht kritisch, aber zeitkritisch', 'Wach, A, B, C stabil – aber ein Krankheitsbild mit engem Zeitfenster (z. B. Schlaganfall, Gefäßverschluss, Geburt)'], ['nicht', 'Nicht kritisch', 'Wach, A, B, C stabil, kein enges Zeitfenster']];
+  const FL_NEXT = { kritisch: 'Alle 3–5 Minuten und nach jeder Veränderung neu beurteilen. Klären, ob Notarzt oder weitere Kräfte nötig sind.',
+    zeitkritisch: 'Die Zeit zählt: Versorgung auf das enge Zeitfenster ausrichten. Alle 10–15 Minuten neu beurteilen, bei Veränderung sofort.',
+    nicht: 'Alle 10–15 Minuten neu beurteilen, bei Veränderung sofort. Es bleibt Zeit für die erweiterte Untersuchung.' };
+  const oldFL = (r) => !!FL_NAME[r.fl];   // Durchgang von vor 1.164.0: eine Frage mit drei Antworten, keine zweite Einschätzung
   const needFL = () => firstLook() && CASE.krit && RUN.fl == null && !RUN.finished;
+  const needED = () => !!(firstLook() && CASE.krit && RUN.fl != null && !oldFL(RUN) && RUN.ed == null && !RUN.finished);
+  // „untersucht“ = mindestens eine Untersuchung je Buchstabe (Behandlung allein zählt nicht)
+  const ED_CHECK = [['A', ['atemweg', 'spatel', 'laryngo', 'tracheo'], 'Atemweg inspizieren'], ['B', ['af', 'spo2', 'auskult', 'thorax', 'kapno'], 'Atemfrequenz, SpO₂, Thorax'], ['C', ['puls', 'haut', 'rr', 'rr_beide', 'monitor', 'ekg12'], 'Puls, Haut, Blutdruck'],
+    ['D', ['gcs', 'pupillen', 'lidreflex', 'bz', 'befast', 'neuro'], 'Bewusstsein, Pupillen, BZ'], ['E', ['bodycheck', 'abdomen', 'temp', 'vkof', 'geb_unters'], 'Bodycheck, Abdomen, Temperatur']];
+  const edMissing = () => ED_CHECK.filter(([, ids]) => !ids.some(isDone));
+  // Urteil über beide Einschätzungen: { ok, why } – Dialog, Protokoll, Auswertung, Wissenslücke
+  const seenText = (c) => { const x = c.res && c.res.ersteindruck; return (x && x.t) || x || ''; };
+  function judgeFL(c, r) {
+    if (r.fl == null) return { ok: false, why: `Keine Einschätzung. Richtig: ${c.pn ? 'beides vertretbar' : P1_NAME.pk}. Auf den ersten Blick: ${seenText(c)}` };
+    if (r.fl === 'pk') return { ok: true, why: 'Potenziell kritisch – richtig.' + (c.pn ? ' Auch „potenziell nicht kritisch“ wäre hier vertretbar; im Zweifel ist die vorsichtige Wahl nie falsch.' : '') };
+    return c.pn ? { ok: true, why: 'Potenziell nicht kritisch – richtig: auf den ersten Blick wirkt nichts bedrohlich.' }
+      : { ok: false, why: `Potenziell nicht kritisch – nicht ganz, richtig ist: potenziell kritisch. Auf den ersten Blick: ${seenText(c)}` };
+  }
+  function judgeED(c, r) {
+    const w = c.flWhy ? ' ' + c.flWhy : '';
+    if (r.ed == null) return { ok: false, why: `Keine Einschätzung. Richtig: ${FL_NAME[c.krit]}.${w}` };
+    return r.ed === c.krit ? { ok: true, why: `${cap(FL_NAME[r.ed])} – richtig.${w}` } : { ok: false, why: `${cap(FL_NAME[r.ed])} – nicht ganz, richtig ist: ${FL_NAME[c.krit]}.${w}` };
+  }
+  const optBtns = (opts, at) => opts.map(([k, l, d]) => `<button type="button" class="btn flopt" data-${at}="${k}"><b>${l}</b><span>${d}</span></button>`).join('');
   function drawFL() {
-    $('#acts').innerHTML = `<div class="panel flpanel" id="fl"><h2 class="flh">Ersteindruck: Wie wirkt der Patient auf den ersten Blick?</h2><p>Lies Alarmierung und Lage – erst entscheiden, dann handeln. Monitor und Maßnahmen erscheinen nach deiner Einschätzung.</p>
-      <div class="flopts">${FL_OPTS.map(([k, l, d]) => `<button type="button" class="btn flopt" data-fl="${k}"><b>${l}</b><span>${d}</span></button>`).join('')}</div></div>`;
+    $('#acts').innerHTML = `<div class="panel flpanel" id="fl"><h2 class="flh">Ersteindruck: Wie wirkt der Patient auf den ersten Blick?</h2><p>Lies Alarmierung und Lage. Das ist nur eine schnelle erste Einteilung – endgültig entscheidest du nach dem xABCDE. Monitor und Maßnahmen erscheinen nach deiner Wahl.</p>
+      <div class="flopts">${optBtns(P1_OPTS, 'fl')}</div></div>`;
     $$('#fl [data-fl]').forEach(b => { b.onclick = () => chooseFL(b.dataset.fl); });
   }
   function chooseFL(k) {
-    if (!needFL()) return;
+    if (!needFL() || !P1_NAME[k]) return;
     RUN.fl = k;
-    doAction('ersteindruck');                         // Auflösung: Ersteindruck-Text des Falls
+    logIt('info', 'Deine Einschätzung', `${cap(P1_NAME[k])}. Endgültig entscheidest du nach dem xABCDE.`);   // kein Urteil: das kommt erst nach der zweiten Einschätzung
+    doAction('ersteindruck');                         // nur was man auf den ersten Blick sieht
     const sc = $('.scene'); if (sc) sc.open = false;   // Alarm zuklappen: Monitor und Maßnahmen rücken hoch (Impeccable Kritik 4, F3)
-    const ok = k === CASE.krit;
-    const cap = (x) => x.charAt(0).toUpperCase() + x.slice(1);   // Kritik 7, F8: Satzanfang groß, falsche Einschätzung rot
-    const why = CASE.flWhy ? ' ' + CASE.flWhy : '';   // Kritik 13, F2: Urteil mit Begründung; Kritik 14, F26: derselbe Ton wie im Quiz („Nicht ganz – richtig ist“)
-    logIt(ok ? 'info' : 'err', 'Deine Einschätzung', ok ? `${cap(FL_NAME[k])} – richtig.${why}` : `${cap(FL_NAME[k])} – nicht ganz, richtig ist: ${FL_NAME[CASE.krit]}.${why}`);
     updatePlay();
+  }
+  // Endgültige Einschätzung; then = danach weiter zur Übergabe
+  function openED(then) {
+    const d = $('#edlg'); if (!d || !needED()) return;
+    const miss = edMissing(), fb = $('#fbt'); if (fb) { clearTimeout(fb._t); fb.hidden = true; }   // Erinnerung weg, sobald die Frage offen ist
+    d.innerHTML = `<form method="dialog" class="ho edf">
+      <header class="hohead"><h2 tabindex="-1">Kritisch oder nicht kritisch?</h2><button class="dx" value="cancel" aria-label="Schließen und weiter untersuchen">×</button></header>
+      <p class="edq">Wie stufst du den Patienten nach dem xABCDE ein (Zustand beim Eintreffen)?</p>
+      ${miss.length ? `<div class="edmiss" id="edmiss"><p><b>Noch nicht untersucht:</b></p><ul>${miss.map(([L, , h]) => `<li><b>${L}</b> ${h}</li>`).join('')}</ul>
+        <div class="askact"><button class="btn primary" value="cancel">Weiter untersuchen</button><button type="button" class="btn" id="edForce">Trotzdem entscheiden</button></div></div>` : ''}
+      <div id="edopts" ${miss.length ? 'hidden' : ''}><p class="note">Du entscheidest einmal, danach kommt die Auflösung.</p><div class="flopts">${optBtns(FL_OPTS, 'ed')}</div></div>
+    </form>`;
+    const fo = $('#edForce'); if (fo) fo.onclick = () => { $('#edmiss').hidden = true; $('#edopts').hidden = false; ET.softFocus(null, d.querySelector('h2')); };
+    $$('[data-ed]', d).forEach(b => { b.onclick = () => chooseED(b.dataset.ed, then); });
+    d.showModal(); ET.softFocus(null, d.querySelector('h2'));
+  }
+  function chooseED(k, then) {
+    if (!needED() || !FL_NAME[k]) return;
+    const c = CASE, r = RUN, d = $('#edlg'); r.ed = k; r.edHint = 1;
+    const a = judgeFL(c, r), b = judgeED(c, r);
+    logIt(b.ok ? 'info' : 'err', 'Einschätzung nach xABCDE', b.why, { ed: 1 });
+    if (!a.ok) logIt('err', 'Dein Ersteindruck', a.why, { ed: 1 });
+    r.shown = r.log.length;   // steht im Dialog – keine zweite Einblendung
+    updatePlay();
+    const li = (n, x) => `<li class="${x.ok ? 'ok' : 'no'}"><span class="ic" aria-hidden="true">${x.ok ? '✓' : '✗'}</span><span><b>${n}</b><span class="why">${esc(x.why)}</span></span></li>`;
+    d.innerHTML = `<form method="dialog" class="ho edf">
+      <header class="hohead"><h2 tabindex="-1">Auflösung: ${esc(FL_NAME[c.krit])}</h2><button class="dx" value="cancel" aria-label="Schließen">×</button></header>
+      <ul class="checks edres">${li('Nach dem xABCDE', b)}${li('Ersteindruck', a)}</ul>
+      <p class="ednext"><b>Das heißt für dich:</b> ${FL_NEXT[c.krit]}</p>
+      <div class="row end"><button class="btn primary" value="ok" id="edGo">${then ? 'Weiter zur Übergabe' : 'Weiter versorgen'}</button></div>
+    </form>`;
+    if (then) $('#edGo').onclick = (e) => { e.preventDefault(); d.close(); then(); };
+    ET.softFocus(null, d.querySelector('h2'));
+  }
+  // Zeile über den Maßnahmen: Knopf zur endgültigen Einschätzung, danach das Ergebnis; A bis E untersucht → Hauptknopf + einmalige Erinnerung
+  function drawEdBar() {
+    const el = $('#edbar'), r = RUN; if (!el) return false;
+    const open = needED(), ready = open && !edMissing().length, done = r.ed != null;
+    el.hidden = !open && !done;
+    el.innerHTML = open ? `<button type="button" class="btn edbtn${ready ? ' primary' : ''}" id="edbtn" aria-keyshortcuts="E"><b>Einschätzung: kritisch oder nicht?</b><span>${ready ? 'A bis E untersucht – jetzt entscheiden' : 'Sobald du dir sicher bist, spätestens vor der Übergabe'}</span></button>`
+      : done ? `<p class="eddone">Einschätzung: <b>${esc(FL_NAME[CASE.krit])}</b> <span>(${r.ed === CASE.krit ? 'richtig eingeschätzt' : 'du: ' + esc(FL_NAME[r.ed])})</span></p>` : '';
+    const b = $('#edbtn'); if (b) b.onclick = () => openED();
+    if (!ready || r.edHint) return false;
+    r.edHint = 1; return true;
   }
   function drawActs() {
     const pl = $('.play'); if (pl) pl.classList.toggle('flmode', needFL());   // Ersteindruck offen: nur Alarm + Auswahl zeigen
@@ -1121,6 +1195,16 @@ window.ET = window.ET || {};
       fb.onclick = () => { fb.hidden = true; const dr = $('#logdrop'); if (dr && dr.hidden && matchMedia('(max-width:899px)').matches) $('#logbar').click(); };   // Impeccable Kritik 7, F1
       clearTimeout(fb._t); fb._t = setTimeout(() => { fb.hidden = true; }, neu.some(l => l.kind === 'err' || l.kind === 'warn') ? 10000 : 4000);   // Korrekturen bleiben 10 s (Kritik 12, F36; vorher 15 s) (oder bis zur nächsten Maßnahme / Antippen)
     }
+    // A bis E untersucht: einmal an die endgültige Einschätzung erinnern (blockiert nichts; der Knopf über den Maßnahmen bleibt)
+    if (drawEdBar() && fb) {
+      const had = !fb.hidden && fb.querySelector('.fbx');
+      if (!had) { fb.innerHTML = '<button type="button" class="fbx" aria-label="Schließen">×</button>'; fb.onclick = null; }
+      const x = fb.querySelector('.fbx'); x.insertAdjacentHTML('beforebegin', '<p class="info"><b>A bis E untersucht.</b> Ist der Patient kritisch oder nicht kritisch?</p><button type="button" class="btn sm fbgo" id="fbed">Jetzt einschätzen</button>');
+      if (!had) { fb.hidden = false; fb.classList.remove('show'); void fb.offsetWidth; fb.classList.add('show'); }
+      x.onclick = (e) => { e.stopPropagation(); fb.hidden = true; };
+      $('#fbed').onclick = (e) => { e.stopPropagation(); fb.hidden = true; openED(); };
+      clearTimeout(fb._t); fb._t = setTimeout(() => { fb.hidden = true; }, 10000);
+    }
     // EKG-Ausdrucke: jeder Ausdruck einzeln, neuester oben offen, ältere zugeklappt (neu gezeichnet nur, wenn sich die Anzahl ändert)
     const tw = $('#twelve');
     if (tw && tw.dataset.n !== String(r.ekgs.length)) {
@@ -1140,7 +1224,7 @@ window.ET = window.ET || {};
     const pl = $('.play'); if (pl) pl.classList.toggle('nomon', !curve && !Object.keys(m).some(k => m[k]));
     syncMini();
     drawActs();
-    const nDone = Object.keys(r.done).filter(k => k !== 'ersteindruck').length; if ($('#acthint')) $('#acthint').hidden = nDone > 0; const hoNow = nDone >= 3 && coreShare() >= 0.6; ['#finish', '#finish2'].forEach(id => { const fbtn = $(id); if (fbtn) fbtn.classList.toggle('primary', hoNow); });   // Kritik 13, F10: erst wenn ≥ 60 % der bewerteten Kernmaßnahmen erledigt sind; vorher: Übergabe wird nach 3 Maßnahmen zum Hauptknopf (Impeccable Kritik 6, F18)
+    const nDone = Object.keys(r.done).filter(k => k !== 'ersteindruck').length; if ($('#acthint')) $('#acthint').hidden = nDone > 0; const hoNow = nDone >= 3 && coreShare() >= 0.6 && !(needED() && !edMissing().length); ['#finish', '#finish2'].forEach(id => { const fbtn = $(id); if (fbtn) fbtn.classList.toggle('primary', hoNow); });   // Kritik 13, F10: erst wenn ≥ 60 % der bewerteten Kernmaßnahmen erledigt sind; vorher: Übergabe wird nach 3 Maßnahmen zum Hauptknopf (Impeccable Kritik 6, F18)
     ['#undo', '#undo2'].forEach(id => { const ub = $(id); if (ub) { ub.disabled = !UNDO.length; ub.title = UNDO.length ? 'Rückgängig: ' + UNDO[UNDO.length - 1].label : 'Noch nichts rückgängig zu machen'; } });
     saveRun();
   }
@@ -1162,7 +1246,7 @@ window.ET = window.ET || {};
   // Befunde aus dem Einsatz (Untersuchung, Anamnese, Lage) – Score-Dialog und Übergabe (Kritik 13, F3)
   function findsOf() {
     const scLabels = ACTIONS.filter(x => x.g === 'sc').map(x => x.l);
-    return RUN.log.filter(l => (l.kind === 'info' || l.kind === 'event') && l.b && !['Dosis', 'Fehler', 'Hinweis', 'Schema', 'Deine Einschätzung'].includes(l.b) && !scLabels.includes(l.b) && !/bereits erledigt/.test(l.x));
+    return RUN.log.filter(l => (l.kind === 'info' || l.kind === 'event') && l.b && !['Dosis', 'Fehler', 'Hinweis', 'Schema', 'Deine Einschätzung', 'Einschätzung nach xABCDE', 'Dein Ersteindruck'].includes(l.b) && !scLabels.includes(l.b) && !/bereits erledigt/.test(l.x));
   }
   function hoBefunde() {
     const bf = findsOf(), ek = (RUN.ekgs || []).slice(-1), mv = $('#minivit');
@@ -1174,6 +1258,7 @@ window.ET = window.ET || {};
   }
   // Kritik 14, F23: der Dialog sagt, was er ist (Diagnose + Ziel); SINNHAFT folgt in der Auswertung
   function openHandover() {
+    if (needED()) return openED(openHandover);   // endgültige Einschätzung spätestens vor der Übergabe
     const c = CASE, d = $('#handover');
     d.innerHTML = `<form method="dialog" class="ho">
       <header class="hohead"><h2 tabindex="-1">Übergabe: Diagnose & Transportziel</h2><button class="dx" value="cancel" aria-label="Schließen und weiter versorgen">×</button></header>
@@ -1248,6 +1333,7 @@ window.ET = window.ET || {};
       if (s.all) { const sets = [s.all, ...(s.alt || [])]; const hit = sets.find(set => set.every(isDone)); ok = !!hit; if (ok) time = Math.max(...hit.map(i => r.done[i])); }
       if (s.none) { ok = !s.none.some(isDone); }
       if (s.after) { const [a, b] = s.after; ok = !!(r.seq[a] && r.seq[b] && Math.max(...r.seq[a]) > Math.min(...r.seq[b])); }
+      if (s.ed) { if (oldFL(r)) ok = r.fl === s.ed; else if (firstLook() || r.ed != null) ok = r.ed === s.ed; else continue; }   // endgültige Einschätzung (nur, wenn sie abgefragt wird)
       if (s.maxTime) { ok = r.t <= s.maxTime; }
       if (s.keep) { ok = Math.min(...r.hist.map(h => h[s.keep.k])) >= s.keep.min; }
       let pts = ok ? s.pts : 0, why = s.why || '';
@@ -1260,12 +1346,17 @@ window.ET = window.ET || {};
       if (ok && s.by != null && time > s.by) { pts = Math.ceil(s.pts / 2); why = `Erst in Minute ${time} (Ziel: bis Minute ${s.by}). ` + why; }
       if (!ok && !s.none && !HAS_DOSE.test(why)) why = (why + doseHint(c, s)).trim();
       // Kritik 10, F2: Maßnahmen und Zeitziel mitgeben – die Lückenkarte beantwortet damit „was“, auch wenn der Fall kein „warum“ hat
-      const acts = s.none || s.keep || s.maxTime ? [] : (s.any || s.all || (s.after ? [s.after[1], s.after[0]] : [])).map(i => ACT[i] ? ACT[i].l : i);
-      items.push({ label: s.l, pts, max: s.pts, why, acts, all: !!s.all || !!s.after, by: s.by, none: s.none ? s.none.map(i => ACT[i] ? ACT[i].l : i) : null });
+      const acts = s.none || s.keep || s.maxTime || s.ed ? [] : (s.any || s.all || (s.after ? [s.after[1], s.after[0]] : [])).map(i => ACT[i] ? ACT[i].l : i);
+      items.push({ label: s.l, pts, max: s.pts, why, acts, ed: s.ed, all: !!s.all || !!s.after, by: s.by, none: s.none ? s.none.map(i => ACT[i] ? ACT[i].l : i) : null });
     }
     // Pflichtpunkte für alle Fälle (Fahrplan 25 Teil 4) – nur, wenn der Fall den Punkt nicht schon selbst bewertet
     const scored = (ids) => (c.score || []).some(s => [...(s.any || []), ...(s.all || []), ...(s.alt || []).flat()].some(i => ids.includes(i)));
-    if (c.krit && (firstLook() || r.fl != null)) { const ok = r.fl === c.krit; items.push({ label: 'Ersteindruck', pts: ok ? 2 : 0, max: 2, why: (ok ? 'Richtig eingeschätzt: ' + FL_NAME[c.krit] + '.' : `Deine Einschätzung: ${r.fl ? FL_NAME[r.fl] : 'keine'}. Richtig: ${FL_NAME[c.krit]}.`) + (c.flWhy ? ' ' + c.flWhy : '') }); }
+    if (c.krit && oldFL(r)) { const ok = r.fl === c.krit; items.push({ label: 'Ersteindruck', pts: ok ? 2 : 0, max: 2, why: (ok ? 'Richtig eingeschätzt: ' + FL_NAME[c.krit] + '.' : `Deine Einschätzung: ${FL_NAME[r.fl]}. Richtig: ${FL_NAME[c.krit]}.`) + (c.flWhy ? ' ' + c.flWhy : '') }); }
+    else if (c.krit && (firstLook() || r.fl != null)) {
+      const a = judgeFL(c, r), al = c.alarm.replace(/^[^:]+:\s*/, '');
+      items.push({ label: 'Ersteindruck', pts: a.ok ? 1 : 0, max: 1, why: a.why, q: `${al} ${c.scene} – Ersteindruck: potenziell kritisch oder potenziell nicht kritisch?` });
+      if (firstLook() || r.ed != null) { const b = judgeED(c, r); items.push({ label: 'Einschätzung nach xABCDE', pts: b.ok ? 2 : 0, max: 2, why: b.why, q: `${c.dx.opts[c.dx.ok]}: nach dem xABCDE kritisch, zeitkritisch oder nicht kritisch – und warum?` }); }
+    }
     if (c.lag && !scored(c.lag.ok)) { const ok = c.lag.ok.some(isDone); items.push({ label: 'Lagerung', pts: ok ? 2 : 0, max: 2, why: ok ? '' : 'Richtig: ' + c.lag.ok.map(i => ACT[i] ? ACT[i].l : i).join(' oder ') + '.' }); }
     if (!scored(['sampler'])) { const ok = isDone('sampler'); items.push({ label: 'SAMPLER-Anamnese', pts: ok ? 2 : 0, max: 2, why: ok ? '' : 'Jeder Einsatz braucht eine SAMPLER-Anamnese – beim bewusstlosen Patienten als Fremdanamnese.' }); }
     if ((c.agb || c.start.gcs <= 12 || (r.gmin != null && r.gmin < 12.5)) && !scored(['agb', 'absaugen'])) {
@@ -1293,14 +1384,14 @@ window.ET = window.ET || {};
     const items = evaluate();
     // Kritik 10, F11: ohne echte Versorgung (< 2 Maßnahmen) kein Versäumtes als Lückenkarte – sonst landen 8 Karten für einen leeren Fall in der Wissenslücke;
     // echte Fehler (falscher Ersteindruck, gewählte Diagnose / Ziel falsch, Fehler im Protokoll) zählen weiter
-    const fewActs = actsDone(r) < 2, chosen = (i) => (i.label === 'Ersteindruck' && r.fl != null) || (i.label === 'Verdachtsdiagnose' && r.dx != null) || (i.label === 'Transportziel' && r.tg != null);
+    const fewActs = actsDone(r) < 2, chosen = (i) => (i.label === 'Ersteindruck' && r.fl != null) || (i.label === 'Einschätzung nach xABCDE' && r.ed != null) || (i.label === 'Verdachtsdiagnose' && r.dx != null) || (i.label === 'Transportziel' && r.tg != null);
     {
       const dxN = c.dx.opts[c.dx.ok], src = 'Fall: ' + c.title, top = 'Fall „' + c.title + '“';
       items.forEach(i => {
-        if (i.pts >= i.max || (fewActs && !chosen(i))) return;
+        if (i.ed || i.pts >= i.max || (fewActs && !chosen(i))) return;   // i.ed: dieselbe Lücke wie „Einschätzung nach xABCDE“
         if (i.label === 'Verdachtsdiagnose') gapAdd(`f:${c.id}:dx`, { src, top, front: `${c.alarm.replace(/^[^:]+:\s*/, '')} – Welche Verdachtsdiagnose?`, back: `<p><b>${esc(dxN)}</b></p>${listHTML((c.teach || []).slice(0, 3))}` });
         else if (i.label === 'Transportziel') gapAdd(`f:${c.id}:tg`, { src, top, front: `${dxN}: Welches Transportziel?`, back: `<p><b>${esc(TARGETS[c.target])}</b></p>` });
-        else gapAdd(`f:${c.id}:${hashId(i.label)}`, { src, top, front: `${dxN}: ${i.label} – ${i.why ? 'was und warum?' : 'was gehört dazu?'}`, back: gapBack(c, i) });
+        else gapAdd(`f:${c.id}:${hashId(i.label)}`, { src, top, front: i.q || `${dxN}: ${i.label} – ${i.why ? 'was und warum?' : 'was gehört dazu?'}`, back: gapBack(c, i) });
       });
       r.errs.forEach(e => gapAdd(`f:${c.id}:e:${hashId(e.t + e.w)}`, { src, top, front: `${dxN}: Was ist bei „${e.t}“ zu beachten?`, back: `<p>${esc(e.w)}</p>` }));
     }
@@ -1441,5 +1532,5 @@ window.ET = window.ET || {};
       <text x="${W - 6}" y="12" text-anchor="end" font-size="10" fill="var(--muted)">${Math.round(vals[vals.length - 1])}</text></svg>`;
   }
 
-  Object.assign(ET, { listCat, lvlDots, RUN, CASE, NORMAL, BOUNDS, clampV, out, startCase, isDone, tgt, tick, logIt, fireEvents, val, fill, doAction, askDose, pressAct, judgeDose, doseAsk, SEEN_NAME, missing, V, fmt, ageOf, needMsg, SCALC, MON, curGroup, showLog, monitorRhythm, renderPlay, drawActs, tile, updatePlay, openHandover, evaluate, finishCase, bprPanel, trendSVG, fcHasDebrief: hasDebrief, fcDebAt: debAt, lastDebrief, lastDebLink, run: () => RUN, curCase: () => CASE, numClaims, numOff, FL_NAME });
+  Object.assign(ET, { listCat, lvlDots, RUN, CASE, NORMAL, BOUNDS, clampV, out, startCase, isDone, tgt, tick, logIt, fireEvents, val, fill, doAction, askDose, pressAct, judgeDose, doseAsk, SEEN_NAME, missing, V, fmt, ageOf, needMsg, SCALC, MON, curGroup, showLog, monitorRhythm, renderPlay, drawActs, tile, updatePlay, openHandover, openED, needED, judgeFL, judgeED, evaluate, finishCase, bprPanel, trendSVG, fcHasDebrief: hasDebrief, fcDebAt: debAt, lastDebrief, lastDebLink, run: () => RUN, curCase: () => CASE, numClaims, numOff, FL_NAME });
 })(window.ET);

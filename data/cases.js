@@ -46,7 +46,7 @@ window.ET_CASES = [
         voranmeldung: 'PCI-Klinik voranmeldet (STEMI, Ankunft in 20 min).',
         immobil: 'Der Patient darf nicht selbst laufen, ihr tragt ihn mit dem Tragestuhl.',
         herzbett: { t: 'Herzbettlagerung.', fx: { rrs: -6 } },
-      ersteindruck: 'Kritisch: grau-blasse, schweißige Haut, Patient wirkt ängstlich.',
+      ersteindruck: 'Grau-blasse, schweißige Haut, wirkt ängstlich, Hand auf der Brust.',
       atemweg: 'Atemweg frei, Patient spricht in ganzen Sätzen.',
       auskult: 'Vesikuläres Atemgeräusch beidseits, keine Rasselgeräusche.',
       haut: 'Haut blass, kaltschweißig. Rekapillarisierung 2 s.',
@@ -115,7 +115,7 @@ window.ET_CASES = [
       { k: 'bz', d: -0.5, lim: -8, until: ['glukose', 'glukose_oral'] }
     ],
     res: {
-      ersteindruck: 'Kritisch: Bewusstseinsstörung, kaltschweißige Haut.',
+      ersteindruck: 'Reagiert nur verlangsamt, Haut kaltschweißig.',
       atemweg: 'Atemweg frei, Schutzreflexe erhalten.',
       auskult: 'Vesikuläres Atemgeräusch beidseits.',
       haut: 'Haut blass, feucht, kaltschweißig. Rekapillarisierung unter 2 s.',
@@ -174,7 +174,7 @@ window.ET_CASES = [
     res: {
         atemanleitung: { t: 'Lippenbremse und Kutschersitz erklärt. Die Patientin atmet etwas ruhiger aus.', fx: { af: -2, spo2: 1 } },
         rueckatmung: { t: 'Rückatmung begonnen.', fx: { spo2: -6 }, err: 'Keine Rückatmung beim Asthmaanfall: Die Hypoxie wird verstärkt.' },
-      ersteindruck: 'Kritisch: schwere Atemnot, Kutschersitz, spricht nur in einzelnen Worten.',
+      ersteindruck: 'Schwere Atemnot, Kutschersitz, spricht nur einzelne Worte, Pfeifen beim Ausatmen hörbar.',
       atemweg: 'Atemweg frei. Kein inspiratorischer Stridor.',
       auskult: 'Deutlich verlängertes Exspirium, Giemen und Brummen über allen Lungenabschnitten. Einsatz der Atemhilfsmuskulatur.',
       af: 'Atemfrequenz {af}/min, flache Atmung.',
@@ -240,7 +240,7 @@ window.ET_CASES = [
     res: {
         katecho_vorb: 'Adrenalin-Perfusor für den Notarzt vorbereitet.',
         rsi_vorb: 'Atemwegssicherung vorbereitet (Larynxödem).',
-      ersteindruck: 'Kritisch: Hautreaktion, heisere Stimme, Atemnot, blass.',
+      ersteindruck: 'Gesicht gerötet und geschwollen, heisere Stimme, Atemnot, kratzt sich an den Armen.',
       atemweg: 'Zunge und Lippen geschwollen, beginnender inspiratorischer Stridor.',
       auskult: 'Leises Giemen beidseits.',
       haut: 'Generalisierte Urtikaria, Gesicht gerötet. Rekapillarisierung 3 s, Hände kühl.',
@@ -301,7 +301,7 @@ window.ET_CASES = [
         nexus: 'NEXUS: Kein Trauma – nicht anwendbar.',
         voranmeldung: 'Stroke Unit voranmeldet: Symptombeginn, Antikoagulation, Alter.',
         immobil: 'Der Patient wird nicht mobilisiert und getragen.',
-      ersteindruck: 'Nicht primär kritisch (A, B, C stabil), aber zeitkritisches Krankheitsbild.',
+      ersteindruck: 'Wach, atmet ruhig. Rechter Mundwinkel hängt, bringt nur einzelne Laute heraus.',
       atemweg: 'Atemweg frei, Schlucken erschwert.',
       gcs: 'Versteht offenbar, was du sagst, bringt aber nur einzelne Laute heraus (Aphasie – der Verbal-Wert sinkt trotzdem).',
       pupillen: 'Pupillen isokor, prompte Lichtreaktion. Blick leicht nach links gerichtet.',
@@ -371,7 +371,7 @@ window.ET_CASES = [
         voranmeldung: 'Schockraum voranmeldet (ATMIST).',
         druckinf: { t: 'VEL als Druckinfusion (permissive Hypotonie beachten).', fx: { rrs: 6, hf: -3 } },
       lage: 'Unfallstelle durch Polizei abgesichert. Kein Brand, kein Kraftstoffaustritt.',
-      ersteindruck: 'Kritisch: spritzende Blutung am rechten Oberschenkel, Patient blass.',
+      ersteindruck: 'Spritzende hellrote Blutung am rechten Oberschenkel, Patient blass.',
       kompression: { t: 'Du drückst fest auf die Wunde. Die Blutung wird schwächer, aber deine Hände sind gebunden.', fx: { rrs: 2 } },
       tourniquet: { t: 'Tourniquet proximal am rechten Oberschenkel angelegt und festgezogen, bis die Blutung steht. Uhrzeit notiert.', fx: { rrs: 4, hf: -4 } },
       druckverband: { t: 'Der Druckverband färbt sich sofort durch.', warn: 'Bei spritzender Extremitätenblutung ist ein Tourniquet das Mittel der Wahl.' },

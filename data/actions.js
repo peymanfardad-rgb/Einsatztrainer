@@ -50,7 +50,7 @@ window.ET_TARGETS = {
 window.ET_ACTIONS = [
   // Lage & Organisation
   { id: 'lage', g: 'org', l: 'Lage erkunden & Eigenschutz', min: 0, once: true, def: 'Einsatzstelle sicher, keine weiteren Gefahren erkennbar.' },
-  { id: 'ersteindruck', g: 'org', l: 'Ersteindruck (kritisch / nicht kritisch)', min: 0, once: true, def: 'Patient wach, ansprechbar.' },
+  { id: 'ersteindruck', g: 'org', l: 'Ersteindruck', min: 0, once: true, def: 'Patient wach, ansprechbar.' },
   { id: 'na', g: 'org', l: 'Notarzt nachfordern', min: 0, once: true, def: 'Notarzt ist alarmiert, Eintreffen in ca. 8 Minuten.' },
   { id: 'nachalarm', g: 'org', l: 'Weitere Kräfte nachfordern', min: 0, once: true, def: 'Ein weiterer RTW ist alarmiert.' },
   { id: 'gefahr', g: 'org', l: 'Gefahrenbereich sichern (Abstand, Feuerwehr / Fachdienst)', min: 0, once: true, def: 'Keine besonderen Gefahren, kein Fachdienst nötig.' },

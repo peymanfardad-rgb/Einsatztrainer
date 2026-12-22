@@ -26,7 +26,7 @@
       ],
       res: {
         lage: 'Polizei sperrt die Straße. Ein verletztes Kind; die Fahrerin ist unverletzt, aber aufgelöst. Mechanismus: Radfahrer von Pkw erfasst (BPR Polytrauma: an schwere Verletzungen denken).',
-        ersteindruck: 'Kritisch: Der Junge ist auffällig still und blass – nach einem Unfall ist ein ruhiges, blasses Kind ein Warnzeichen.',
+        ersteindruck: 'Wach, auffällig still und blass, hält sich mit beiden Händen den Bauch.',
         atemweg: 'Atemweg frei, er antwortet leise in kurzen Sätzen.',
         hws: 'Kollegin stabilisiert die HWS manuell. Der Junge gibt keine Nackenschmerzen an.',
         stiffneck: 'HWS-Orthese in Kindergröße angelegt.',
@@ -109,7 +109,7 @@
       ],
       res: {
         lage: 'Keine Gefahr für euch. Die Oma kommt aufgeregt aus der Küche.',
-        ersteindruck: 'Kritisch: Kind kaum erweckbar, langsame schnarchende Atmung, bläuliche Lippen.',
+        ersteindruck: 'Schlaff, kaum erweckbar, langsame schnarchende Atmung, Lippen bläulich.',
         atemweg: 'Schnarchende Atmung – die Zunge verlegt den Atemweg teilweise. Mund leer, kein Fremdkörper.',
         esmarch: { t: 'Kopf in Neutralposition (Kleinkind nicht überstrecken), Esmarch-Handgriff: Die Atmung wird freier.', fx: { spo2: 3 } },
         absaugen: 'Etwas Speichel abgesaugt, keine Tablettenreste.',

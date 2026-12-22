@@ -1,6 +1,7 @@
 /* Zusatzfelder je Fall (Fahrplan Schritt 25, Teil 3) – EINE Tabelle zum Prüfen und Ergänzen.
  * Wird beim Laden in die Fälle gemischt (js/faelle.js). Neue Fälle: hier eine Zeile ergänzen (Selbsttest prüft Vollständigkeit).
- *   krit   Ersteindruck: 'kritisch' (ABCDE-Problem) | 'zeitkritisch' (ABC stabil, aber zeitkritisches Krankheitsbild) | 'nicht' (nicht kritisch)
+ *   krit   endgültige Einschätzung nach dem xABCDE (Zustand beim Eintreffen): 'kritisch' (ABCDE-Problem) | 'zeitkritisch' (ABC stabil, aber zeitkritisches Krankheitsbild) | 'nicht' (nicht kritisch)
+ *   pn     true = im Ersteindruck ist auch „potenziell nicht kritisch“ richtig („potenziell kritisch“ gilt immer als richtig, Prüfungswissen Kap. 2)
  *   lag    Lagerung: ok = Maßnahmen-ids, die als richtige Lagerung zählen; bad = { id: 'Begründung' } (falsche Lagerung)
  *   agb    true = Absaugbereitschaft Pflicht (zusätzlich automatisch bei GCS ≤ 12)
  *   meds   Hausmedikation aus dem SAMPLER-Text (Wirkstoff, Handelsname in Klammern) – Vorbereitung Hausmedikations-Quiz (Phase 3)
@@ -22,7 +23,7 @@ window.ET_CASE_EXTRA = {
   brady: { krit: 'kritisch', lag: { ok: ['flach', 'schocklage'], bad: {} }, meds: ['Bisoprolol', 'Ramipril', 'Spironolacton', 'Kalium (Brausetablette)'] },
   tachy: { krit: 'kritisch', lag: { ok: ['flach', 'schocklage'], bad: { ohl: 'Bewusstseinsgetrübt und Schock: nicht aufsetzen.' } }, meds: ['ASS', 'Bisoprolol', 'Atorvastatin'] },
   aorta: { krit: 'kritisch', lag: { ok: ['ohl_leicht', 'ohl'], bad: { schocklage: 'Hypertensive Dissektion: keine Beine-hoch-Lage.' } }, meds: ['Candesartan'] },
-  arterie: { krit: 'zeitkritisch', lag: { ok: ['tieflage'], bad: { hochlage: 'Arterieller Verschluss: Hochlagern verschlechtert die Restdurchblutung.', schocklage: 'Arterieller Verschluss: Bein tief, nicht hoch.' } }, meds: ['Apixaban (seit 5 Tagen pausiert)', 'Bisoprolol'] },
+  arterie: { krit: 'zeitkritisch', pn: true, lag: { ok: ['tieflage'], bad: { hochlage: 'Arterieller Verschluss: Hochlagern verschlechtert die Restdurchblutung.', schocklage: 'Arterieller Verschluss: Bein tief, nicht hoch.' } }, meds: ['Apixaban (seit 5 Tagen pausiert)', 'Bisoprolol'] },
   hypertensiv: { krit: 'kritisch', lag: { ok: ['ohl', 'ohl_leicht'], bad: { schocklage: 'Hypertensiver Notfall: Oberkörper hoch, keine Beine-hoch-Lage.' } }, meds: ['Amlodipin', 'Ramipril'] },
   // ---------------- Atmung
   asthma: { kapnoForm: 'obstruktiv', krit: 'kritisch', lag: { ok: ['ohl'], bad: { schocklage: 'Asthmaanfall: sitzend (Kutschersitz), nicht flach.', flach: 'Asthmaanfall: Flachlagerung verstärkt die Atemnot.' } }, meds: ['Salbutamol', 'Budesonid/Formoterol'] },
@@ -55,10 +56,10 @@ window.ET_CASE_EXTRA = {
   co: { krit: 'kritisch', lag: { ok: ['ohl_leicht', 'flach', 'ohl'], bad: {} }, meds: [] },
   alkylphosphat: { krit: 'kritisch', agb: true, lag: { ok: ['ohl', 'ohl_leicht', 'seitenlage'], bad: { flach: 'Bronchorrhoe: flache Rückenlage erhöht die Aspirationsgefahr.' } }, meds: ['Ramipril'] },
   // ---------------- Abdomen
-  kolik: { krit: 'nicht', lag: { ok: ['knierolle'], bad: {} }, meds: [] },
+  kolik: { krit: 'nicht', pn: true, lag: { ok: ['knierolle'], bad: {} }, meds: [] },
   // ---------------- Gynäkologie & Geburtshilfe
-  geburt: { krit: 'zeitkritisch', lag: { ok: ['linksseite', 'geb_vorb'], bad: { flach: 'Schwangere ab der 20. SSW nicht flach auf den Rücken (V.-cava-Kompression).' } }, meds: ['Eisen', 'Folsäure'] },
-  geburt2: { krit: 'zeitkritisch', lag: { ok: ['linksseite', 'geb_vorb'], bad: { flach: 'Schwangere ab der 20. SSW nicht flach auf den Rücken (V.-cava-Kompression).' } }, meds: ['Methadon (Substitution)'] },
+  geburt: { krit: 'zeitkritisch', pn: true, lag: { ok: ['linksseite', 'geb_vorb'], bad: { flach: 'Schwangere ab der 20. SSW nicht flach auf den Rücken (V.-cava-Kompression).' } }, meds: ['Eisen', 'Folsäure'] },
+  geburt2: { krit: 'zeitkritisch', pn: true, lag: { ok: ['linksseite', 'geb_vorb'], bad: { flach: 'Schwangere ab der 20. SSW nicht flach auf den Rücken (V.-cava-Kompression).' } }, meds: ['Methadon (Substitution)'] },
   eklampsie: { krit: 'kritisch', lag: { ok: ['linksseite', 'seitenlage'], bad: { schocklage: 'Schwangere: Linksseitenlage statt Rückenlage.', flach: 'Schwangere: Linksseitenlage statt Rückenlage.' } }, meds: ['Eisen', 'Folsäure'] },
   venacava: { krit: 'kritisch', lag: { ok: ['linksseite', 'seitenlage'], bad: { flach: 'V.-cava-Kompression: Rückenlage ist die Ursache – Linksseitenlage.' } }, meds: ['Eisen'] },
   praevia: { krit: 'kritisch', lag: { ok: ['linksseite', 'seitenlage'], bad: { flach: 'Ab der 20. SSW Linksseitenlage statt Rückenlage.' } }, meds: ['Eisen'] },
@@ -74,9 +75,9 @@ window.ET_CASE_EXTRA = {
   kindopioid: { krit: 'kritisch', agb: true, reflex: 'abgeschwächt', lag: { ok: ['flach'], bad: { ohl: 'Bradypnoe und Bewusstseinsstörung: flach lagern und beatmen.' } }, meds: [] },
   // ---------------- Trauma (Prüfungstrainer 2.2, 2.9, 2.10, 3.7)
   beifahrerin: { krit: 'kritisch', lag: { ok: ['flach', 'vakuum'], bad: { ohl: 'Hämorrhagischer Schock: nicht aufsetzen, flach und achsengerecht.' } }, meds: ['Orale Kontrazeptiva (Pille)'] },
-  reiter: { krit: 'nicht', lag: { ok: ['vakuum', 'flach'], bad: { ohl: 'V.a. Wirbelsäulenverletzung: achsengerecht flach in der Vakuummatratze, nicht aufsetzen.', schocklage: 'Kein Schock: Beine hoch bewegt die Wirbelsäule unnötig.' } }, meds: [] },
+  reiter: { krit: 'nicht', pn: true, lag: { ok: ['vakuum', 'flach'], bad: { ohl: 'V.a. Wirbelsäulenverletzung: achsengerecht flach in der Vakuummatratze, nicht aufsetzen.', schocklage: 'Kein Schock: Beine hoch bewegt die Wirbelsäule unnötig.' } }, meds: [] },
   leiter: { krit: 'kritisch', agb: true, sb: true, lag: { ok: ['vakuum', 'flach'], bad: { ohl: 'Schock nach Sturz aus Höhe: flach und achsengerecht.', schocklage: 'Beckentrauma und SHT: keine Beine-hoch-Lage.' } }, meds: [] },
-  unterschenkel: { krit: 'nicht', lag: { ok: ['flach', 'vakuum'], bad: {} }, meds: [] },
+  unterschenkel: { krit: 'nicht', pn: true, lag: { ok: ['flach', 'vakuum'], bad: {} }, meds: [] },
   // ---------------- Trauma
   trauma: { krit: 'kritisch', lag: { ok: ['flach', 'vakuum'], bad: { schocklage: 'Oberschenkelfraktur: Beine nicht anheben, achsengerecht lagern.' } }, meds: [] },
   sht: { krit: 'kritisch', sb: true, lag: { ok: ['ohl_leicht', 'ohl', 'vakuum'], bad: { schocklage: 'SHT: keine Kopftieflage – der Hirndruck steigt.' } }, meds: [] },
@@ -84,11 +85,11 @@ window.ET_CASE_EXTRA = {
   wirbelsaeule: { krit: 'kritisch', lag: { ok: ['vakuum', 'flach', 'schocklage'], bad: { ohl: 'HWS-Verletzung: achsengerecht flach immobilisieren.' } }, meds: [] },
   // ---------------- Thermische & Umweltnotfälle
   hypothermie: { krit: 'kritisch', lag: { ok: ['flach', 'immobil'], bad: { ohl: 'Hypothermie: unnötige Lagewechsel vermeiden (Afterdrop, Kammerflimmern).', schocklage: 'Hypothermie: Beine nicht anheben (Afterdrop).' } }, meds: ['Donepezil', 'Ramipril'] },
-  strom: { krit: 'nicht', lag: { ok: ['flach', 'ohl_leicht', 'ohl'], bad: {} }, meds: [] },
+  strom: { krit: 'nicht', pn: true, lag: { ok: ['flach', 'ohl_leicht', 'ohl'], bad: {} }, meds: [] },
   verbrennung: { krit: 'kritisch', agb: true, lag: { ok: ['ohl_leicht', 'ohl', 'flach'], bad: {} }, meds: [] }
 };
 
-/* Ersteindruck: Begründung je Fall (Impeccable Kritik 13, F2) – erscheint mit dem Urteil (Protokoll) und in der Auswertung.
+/* Endgültige Einschätzung: Begründung je Fall (Impeccable Kritik 13, F2) – erscheint mit der Auflösung nach dem xABCDE und in der Auswertung.
  * Nur Befunde und ABCDE-Buchstabe, keine Diagnose (die fragt die Übergabe ab). Selbsttest prüft Vollständigkeit. */
 window.ET_CASE_FLWHY = {
   stemi: 'C-Problem: grau-blass und kaltschweißig (Zentralisation), dazu stärkster Brustschmerz (NRS 8) – auch bei normalem Blutdruck kritisch.',

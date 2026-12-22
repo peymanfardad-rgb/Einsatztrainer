@@ -22,7 +22,7 @@
       ziel: { rrs: [180, 260] },
       res: {
         lage: 'Einsatzstelle sicher. Uhrzeit des Symptombeginns: vor 15 Minuten (Ehefrau).',
-        ersteindruck: 'Kritisch: Bewusstseinsstörung, Sprachstörung, Halbseitenzeichen.',
+        ersteindruck: 'Sitzt zur Seite gekippt, starrt an dir vorbei, Speichel läuft aus dem linken Mundwinkel, spricht kaum verständlich.',
         atemweg: 'Reichlich Speichel im Mund, Zunge fällt leicht zurück.',
         absaugen: { t: 'Speichel abgesaugt.', fx: { spo2: 2 } },
         esmarch: { t: 'Esmarch-Handgriff: Das Schnarchen hört auf.', fx: { spo2: 3 } },
@@ -88,7 +88,7 @@
       ziel: { rrs: [80, 120] },
       res: {
         wellstvt: 'Wells (TVT): Keine Beinschwellung, kein Druckschmerz – keine Hinweise auf TVT.',
-        ersteindruck: 'Kritisch: zentrale Zyanose, Sprechdyspnoe, Schockzeichen.',
+        ersteindruck: 'Ringt nach Luft, Gesicht und Lippen tiefblau, schweißnass, spricht nur einzelne Worte.',
         auskult: 'Vesikuläres Atemgeräusch beidseits apikal und basal – trotz massiver Atemnot!',
         haut: 'Halsvenen deutlich gestaut, blass, kaltschweißig, Akrozyanose, Rekap 4 s.',
         o2: { t: 'Sauerstoff 15 l/min über Maske mit Reservoir: SpO₂ steigt kaum.', fx: { spo2: 2 } },
@@ -152,6 +152,7 @@
       start: { hf: 108, rrs: 124, rrd: 76, spo2: 98, af: 22, bz: 96, temp: 36.8, gcs: 15, nrs: 9 },
       rhythm: 'tachy', ekg12: 'normal',
       res: {
+        ersteindruck: 'Wach, spricht zwischen den Wehen, presst bei der Wehe sichtbar mit.',
         lage: 'Wohnung einfach, Tabakgeruch, keine Gefahr. Zwei weitere Kinder (7 und 8 J.) sind noch bis 13 Uhr in der Schule.',
         psa: 'Doppelte Handschuhe und Schutzbrille angelegt, Abwurfbehälter für Kanülen bereit (Hepatitis C).',
         geb_anam: 'Mutterpass: 38. SSW, Schädellage, 2 regelrechte Geburten. Vermerke: Hepatitis C, Thrombozytopenie, Methadonsubstitution.',
@@ -214,7 +215,7 @@
       drift: [{ k: 'rrs', d: -0.6, lim: -8, until: ['vel'] }],
       res: {
         lage: 'Wohnung sicher. Aufzug zu klein für die Trage.',
-        ersteindruck: 'Kritisch: Koma, Kussmaul-Atmung, Schockzeichen.',
+        ersteindruck: 'Keine Reaktion auf Ansprache, atmet tief und schnell, Atem riecht obstartig.',
         atemweg: 'Atemweg frei, Schleimhäute trocken, deutlicher Azetongeruch.',
         auskult: 'Vesikuläres Atemgeräusch beidseits. Tiefe, schnelle Atmung (Kussmaul).',
         haut: 'Blass, trocken, Hautturgor vermindert, Rekap 3 s, Halsvenen nicht sichtbar.',
@@ -272,7 +273,7 @@
       res: {
         gcs: 'Starrt mit offenen Augen an dir vorbei.',
         lage: 'Dachgeschoss, nur über eine schmale Wendeltreppe erreichbar, großes Fenster zur Straße.',
-        ersteindruck: 'Kritisch: Vigilanzminderung, Tachypnoe, Schockzeichen.',
+        ersteindruck: 'Augen offen, keine Reaktion auf Ansprache, atmet schnell, Mund trocken.',
         nachalarm: 'Feuerwehr mit Drehleiter nachgefordert (Aufstellfläche vor dem Fenster, Tragenlagerung). Ansprechpartner: Fahrzeugführer der Drehleiter bzw. Einsatzleiter.',
         atemweg: 'Atemweg frei, aber durch die Vigilanzminderung bedroht.',
         auskult: 'Grobblasige Rasselgeräusche über beiden Lungen.',
@@ -334,7 +335,7 @@
       ],
       res: {
         lage: 'Grill ist aus, Spiritusflasche weggestellt. Die Mutter hat ihn mit einem Eimer Wasser gelöscht.',
-        ersteindruck: 'Kritisch: Inhalationstrauma, großflächige Verbrennung, Unterkühlung.',
+        ersteindruck: 'Wach, weint, zittert. Blasen und Ruß im Gesicht, Haare und Augenbrauen vorn verbrannt.',
         atemweg: 'Inspiratorischer Stridor, Zunge leicht geschwollen, Ruß im Rachen: Inhalationstrauma!',
         auskult: 'Seitengleich belüftet, inspiratorischer Stridor.',
         o2: { t: 'Sauerstoff 15 l/min über Maske.', fx: { spo2: 2 } },

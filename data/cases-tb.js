@@ -23,7 +23,7 @@
       ziel: { rrs: [180, 240] },
       res: {
         lage: 'Einsatzstelle sicher, enges Bad – Trage passt nicht hinein, Tragetuch nötig. Beginn vor 25 Minuten (Ehefrau).',
-        ersteindruck: 'Kritisch: plötzlicher Vernichtungskopfschmerz, Halbseitenlähmung links, zunehmend schläfrig.',
+        ersteindruck: 'Schläft fast wieder ein, hält sich den Kopf, linker Arm liegt schlaff.',
         atemweg: 'Leises Schnarchen, Atemweg sonst frei; Schluckreflex vorhanden.',
         esmarch: { t: 'Esmarch-Handgriff: Das Schnarchen hört auf.', fx: { spo2: 3 } },
         wendl: { t: 'Wendl-Tubus eingelegt, wird toleriert.', fx: { spo2: 3 } },
@@ -105,7 +105,7 @@
       ],
       res: {
         lage: 'Einsatzstelle sicher. Wohnung im Erdgeschoss, die Trage passt bis ins Wohnzimmer. Die Ehefrau ist anwesend.',
-        ersteindruck: 'Kritisch: blass-grau, kaltschweißig, Tachypnoe, spricht nur in kurzen Sätzen.',
+        ersteindruck: 'Blass-grau, kaltschweißig, atmet schnell, spricht nur in kurzen Sätzen.',
         atemweg: 'Atemweg frei, Herr S. spricht in kurzen Sätzen.',
         haut: 'Blass-grau, kaltschweißig, Lippen leicht zyanotisch. Rekapillarisierung 3 s. Halsvenen prall gestaut – auch im Sitzen.',
         puls: 'Radialispuls schnell und flach; beim Einatmen wird er deutlich schwächer und ist kaum noch tastbar (Pulsus paradoxus).',
@@ -196,7 +196,7 @@
       ],
       res: {
         lage: 'Sportplatz, Einsatzstelle sicher. Der RTW kann bis an den Spielfeldrand fahren. Trainer und Mitspieler sind da.',
-        ersteindruck: 'Kritisch: blass, kaltschweißig, Brustschmerz und Luftnot, spricht in kurzen Sätzen.',
+        ersteindruck: 'Blass, kaltschweißig, Hand auf der Brust, Luftnot, spricht in kurzen Sätzen.',
         atemweg: 'Atemweg frei, er spricht in kurzen Sätzen.',
         haut: 'Blass, kaltschweißig, kühle Hände. Rekapillarisierung 3 s. Halsvenen nicht gestaut.',
         puls: 'Radialispuls schnell, unregelmäßig durch Extraschläge, mäßig gefüllt.',
@@ -282,7 +282,7 @@
       ],
       res: {
         lage: 'Wohnung im Erdgeschoss, Einsatzstelle sicher. Die Ehefrau öffnet.',
-        ersteindruck: 'Kritisch: Atemnot in Ruhe, blass-marmoriert, kaltschweißig, leicht verwirrt.',
+        ersteindruck: 'Atemnot in Ruhe, blass-marmoriert, kaltschweißig, leicht verwirrt.',
         atemweg: 'Atemweg frei, er spricht in kurzen Sätzen.',
         haut: 'Blass, an den Knien marmoriert, kaltschweißig. Rekapillarisierung 3,5 s. Halsvenen nicht gestaut.',
         puls: 'Radialispuls schnell, regelmäßig, schwach gefüllt.',

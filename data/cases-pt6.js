@@ -20,7 +20,7 @@
       ],
       res: {
         lage: 'Einsatzstelle sicher. Zimmer unauffällig, großer Aufzug für die Trage. Die Pflegerin bleibt da und kennt die Bewohnerin.',
-        ersteindruck: 'Kritisch: Somnolenz, Tachypnoe, Lippenzyanose, ausgetrocknete Haut.',
+        ersteindruck: 'Reagiert nicht auf euer Eintreten, atmet schnell, Lippen leicht bläulich, Haut grau und trocken.',
         atemweg: 'Atemweg frei. Mundschleimhaut und Zunge sehr trocken.',
         auskult: 'Rechts oben grobblasige Rasselgeräusche. Über beiden Lungen exspiratorisches Giemen, verlängertes Exspirium.',
         haut: 'Blass, warm und trocken, stehende Hautfalten am ganzen Körper. Rekapillarisierung 2–3 s. Halsvenen nicht gestaut.',

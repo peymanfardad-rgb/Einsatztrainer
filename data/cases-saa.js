@@ -28,7 +28,7 @@
         { k: 'hf', d: 2, lim: 20, until: ['heimlich', 'laryngo'] }
       ],
       res: {
-        ersteindruck: 'Kritisch: Erstickungszeichen beim Essen, kein Sprechen möglich, Zyanose beginnt.',
+        ersteindruck: 'Greift sich an den Hals, bekommt kein Wort heraus, Gesicht rot-bläulich.',
         atemweg: 'Herr F. versucht zu husten, es kommt aber kaum ein Geräusch. Einatmung vor dem Husten kaum möglich, inspiratorischer Stridor. Hinweise für eine schwere Atemwegsverlegung.',
         rueckenschlag: { t: 'Du beugst Herrn F. nach vorn und schlägst fünfmal mit der Handwurzel zwischen die Schulterblätter. Der Fremdkörper löst sich nicht.', fx: { spo2: 1 } },
         heimlich: { t: 'Du stellst dich hinter ihn, Faust zwischen Nabel und Brustkorb, ruckartig nach innen und oben. Beim dritten Stoß fliegt ein großes Stück Fleisch heraus. Herr F. holt laut Luft und hustet.', fx: { spo2: 22, gcs: 12, hf: -22, af: -14, rrs: -20 } },
@@ -85,7 +85,7 @@
         { k: 'af', d: 0.4, lim: 6, until: ['adre_neb'] }
       ],
       res: {
-        ersteindruck: 'Kritisch: obere Atemwegsobstruktion (A-Problem) durch Schwellung im Mund-Rachen-Raum.',
+        ersteindruck: 'Lippen und Zunge massiv geschwollen, kloßige Sprache, Speichel läuft aus dem Mund.',
         atemweg: 'Zunge und Lippen stark geschwollen, Uvula ödematös. Leiser inspiratorischer Stridor. Schlucken erschwert. Kein Fremdkörper.',
         auskult: 'Fortgeleitetes Stridorgeräusch, kein Giemen.',
         haut: 'Haut blass-rosig, keine Urtikaria, kein Flush. Rekapillarisierung unter 2 s.',
@@ -142,7 +142,7 @@
         iv2: 'Zweiter großlumiger Zugang liegt (Rupturgefahr).',
         voranmeldung: 'Aortenzentrum voranmeldet, Gefäßchirurgie informiert.',
         rsi_vorb: 'Narkose vorbereitet – strenge Indikationsstellung wegen Kreislaufinstabilität (Notarzt).',
-        ersteindruck: 'Kritisch: stärkster Schmerz, kaltschweißig, unruhig.',
+        ersteindruck: 'Kaltschweißig, unruhig, stöhnt vor stärksten Schmerzen.',
         atemweg: 'Atemweg frei, spricht in Sätzen.',
         auskult: 'Vesikuläres Atemgeräusch beidseits.',
         haut: 'Blass, kaltschweißig.',
@@ -209,7 +209,7 @@
       res: {
         hochlage: { t: 'Das Bein wird hochgelagert und noch blasser.', err: 'Arterieller Verschluss: Extremität tief lagern, nicht hoch (Perfusion sinkt).' },
         voranmeldung: 'Gefäßchirurgie voranmeldet (Ischämiezeit läuft).',
-        ersteindruck: 'Nicht primär kritisch (ABC stabil), aber zeitkritisches Krankheitsbild der Extremität.',
+        ersteindruck: 'Wach, spricht, atmet ruhig, starke Schmerzen. Rechter Unterschenkel blass und marmoriert.',
         atemweg: 'Atemweg frei.',
         puls: 'Puls radial unregelmäßig, {hf}/min.',
         monitor: 'Monitor-EKG: absolute Arrhythmie bei Vorhofflimmern.',
@@ -273,7 +273,7 @@
       ],
       res: {
         gcs: 'Kann nach der Kehlkopfentfernung nicht sprechen – verständigt sich mit Gesten, wirkt dabei unruhig und nicht sicher orientiert.',
-        ersteindruck: 'Kritisch: schwere Atemnot, Zyanose, Unruhe.',
+        ersteindruck: 'Ringt nach Luft, unruhig, Lippen bläulich, brodelndes Geräusch aus der Trachealkanüle.',
         sampler: 'Ehefrau: S: Atemnot seit 30 min. A: keine. M: Levothyroxin. P: Kehlkopfkrebs, Laryngektomie 2023, Kanüle mit Innen- und Außenkanüle. L: Mittag. E: seit zwei Tagen erkältet, „viel zäher Schleim“. R: verschlossener Kehlkopf.',
         atemweg: 'Tracheostoma mit Kanüle und aufgesetztem HME-Filter (feuchte Nase). Mund und Nase haben keine Verbindung zur Lunge (Laryngektomie).',
         tracheo: { t: 'HME-Aufsatz abgenommen, Innenkanüle entfernt: Sie ist mit zähem, eingetrocknetem Sekret fast verschlossen. Herr T. atmet etwas leichter.', fx: { spo2: 5, af: -3 } },
@@ -333,7 +333,7 @@
       res: {
         atemanleitung: { t: 'Lippenbremse angeleitet, Kutschersitz. Die Ausatmung wird länger.', fx: { af: -2, spo2: 1 } },
         rueckatmung: { t: 'Rückatmung begonnen.', fx: { spo2: -6 }, err: 'Keine Rückatmung bei COPD: Hypoxie und Hyperkapnie werden verstärkt.' },
-        ersteindruck: 'Kritisch: Atemnot, Lippenbremse, Einsatz der Atemhilfsmuskulatur.',
+        ersteindruck: 'Atemnot, Arme aufgestützt, Lippenbremse, Atemhilfsmuskulatur im Einsatz.',
         atemweg: 'Atemweg frei, spricht in kurzen Sätzen.',
         auskult: 'Leises Atemgeräusch, verlängertes Exspirium, Giemen und Brummen beidseits. Rechts basal feinblasige Rasselgeräusche.',
         haut: 'Lippen zyanotisch, Fassthorax.',
@@ -391,7 +391,7 @@
       rhythm: 'tachy', ekg12: 'normal',
       drift: [],
       res: {
-        ersteindruck: 'Kritisch: seit heute verwirrt und schläfrig, schwacher schneller Puls, trockene Haut.',
+        ersteindruck: 'Schläfrig und verwirrt, Haut trocken.',
         atemweg: 'Atemweg frei. Zunge trocken und borkig.',
         haut: 'Haut trocken (auch in der Achsel), stehende Hautfalten. Rekapillarisierung 3 s. Schleimhäute trocken.',
         puls: 'Puls schwach, schnell: {hf}/min, geringe Druckamplitude.',
@@ -444,7 +444,7 @@
       drift: [],
       res: {
         apgar: 'APGAR nach 1 min: Atmung 2, Puls 2, Tonus 1, Aussehen 1 (Akrozyanose), Reflexe 2 = 8; nach 5 min 9 → unauffällig.',
-        ersteindruck: 'Nicht kritisch, aber unmittelbar nahende Geburt möglich.',
+        ersteindruck: 'Wach, spricht zwischen den Wehen, stöhnt. Die Wehen kommen fast pausenlos.',
         geb_anam: 'Mutterpass: 3. Schwangerschaft, 2 Spontangeburten. Errechneter Termin in 8 Tagen. Kind in Schädellage, Plazenta unauffällig. Keine Risiken eingetragen.',
         geb_unters: 'Presswehen alle 2 min, Uterus in der Wehe nicht eindrückbar. In der Wehe ist der kindliche Kopf in der Vulva sichtbar, der Anus klafft. Austreibungsphase: Geburt unmittelbar bevorstehend, Transport nicht mehr sinnvoll.',
         geb_vorb: 'Raum geheizt, Licht an, warme Tücher und Abnabelungsset liegen bereit. Frau G. liegt in Steinschnittlage auf dem Sofa. Der Ehemann hilft.',
@@ -514,7 +514,7 @@
         iv2: 'Zweiter großlumiger Zugang liegt.',
         blutentnahme: 'Blut für Labor (Elektrolyte, BGA in der Klinik) abgenommen.',
         rsi_vorb: 'Intubation vorbereitet, falls der Patient weiter eintrübt.',
-        ersteindruck: 'Kritisch: Vigilanzminderung, tiefe schnelle Atmung (Kussmaul), Exsikkose.',
+        ersteindruck: 'Schläfrig, atmet tief und schnell, Haut und Lippen trocken.',
         atemweg: 'Atemweg frei. Der Atem riecht obstartig.',
         auskult: 'Vesikuläres Atemgeräusch, tiefe, regelmäßige Atemzüge.',
         af: 'Atemfrequenz {af}/min, auffallend tief.',
@@ -566,7 +566,7 @@
       rhythm: 'sinus', ekg12: 'normal', ziel: { rrs: [180, 200] },
       drift: [],
       res: {
-        ersteindruck: 'Kritisch: sehr hoher Blutdruck mit zerebralen Symptomen.',
+        ersteindruck: 'Wach, Gesicht gerötet, hält sich den Kopf, sieht „alles verschwommen“.',
         atemweg: 'Atemweg frei.',
         auskult: 'Vesikuläres Atemgeräusch, keine Rasselgeräusche.',
         rr_beide: 'RR rechts {rrs}/{rrd} mmHg, links 228/120 mmHg. Der höhere Wert (rechts) ist maßgeblich.',
@@ -627,7 +627,7 @@
       ],
       res: {
         lage: 'Kalte, nasse Umgebung. Zügige Rettung in den beheizten RTW, ohne den Patienten aktiv bewegen zu lassen.',
-        ersteindruck: 'Kritisch: Bewusstseinsstörung, kein Kältezittern, kalte Haut.',
+        ersteindruck: 'Murmelt unverständlich, nasse Kleidung, Haut kalt, kein Kältezittern.',
         atemweg: 'Atemweg frei.',
         af: 'Atemfrequenz {af}/min, flach.',
         auskult: 'Leises vesikuläres Atemgeräusch beidseits.',
@@ -691,7 +691,7 @@
         { k: 'gcs', d: -0.15, lim: -3, until: ['pacing', 'adre_brady'] }
       ],
       res: {
-        ersteindruck: 'Kritisch: Synkope, Schockzeichen, sehr langsamer Puls.',
+        ersteindruck: 'Wach, blass und kaltschweißig, ihr wird immer wieder schwarz vor Augen.',
         atemweg: 'Atemweg frei.',
         auskult: 'Feinblasige Rasselgeräusche basal beidseits.',
         puls: 'Puls radial sehr langsam und schwach: {hf}/min, regelmäßig.',
@@ -758,7 +758,7 @@
         { k: 'gcs', d: -0.3, lim: -3, until: ['kardioversion'] }
       ],
       res: {
-        ersteindruck: 'Kritisch: bewusstseinsgetrübt, grau, schweißig. Atmung vorhanden.',
+        ersteindruck: 'Reagiert kaum, grau und schweißig, Atmung vorhanden.',
         atemweg: 'Atemweg frei, schnarchende Atmung.',
         esmarch: 'Esmarch-Handgriff: Die Atmung wird ruhiger.',
         puls: 'Karotispuls tastbar, sehr schnell und schwach: {hf}/min. Radial kaum tastbar. Kein Kreislaufstillstand!',
@@ -819,7 +819,7 @@
       ],
       res: {
         lage: 'Eigenschutz: benutzte Spritze am Boden. Du sicherst sie mit Handschuhen in einen Abwurfbehälter.',
-        ersteindruck: 'Kritisch: bewusstlos, kaum Atmung, zyanotisch.',
+        ersteindruck: 'Keine Reaktion auf Ansprache, kaum sichtbare Atmung, Haut bläulich.',
         atemweg: 'Atemweg durch zurückgefallene Zunge teilweise verlegt, Schnarchen.',
         esmarch: { t: 'Kopf überstreckt, Esmarch-Handgriff: Atemweg frei.', fx: { spo2: 2 } },
         af: 'Atemfrequenz {af}/min, sehr flach.',
@@ -885,7 +885,7 @@
         atemanleitung: { t: 'Du beruhigst und leitest zu ruhigerem Atmen an.', fx: { af: -1 } },
         rueckatmung: { t: 'Rückatmung begonnen.', fx: { spo2: -6 }, err: 'Keine Rückatmung beim Lungenödem: Hypoxie wird verstärkt.' },
         rsi_vorb: 'Narkose und Intubation vorbereitet, falls CPAP nicht ausreicht.',
-        ersteindruck: 'Kritisch: Atemnot, Unruhe, Angst, Rasseln auf Distanz hörbar.',
+        ersteindruck: 'Ringt nach Luft, unruhig und ängstlich, Rasseln auf Distanz hörbar.',
         atemweg: 'Atemweg frei, rosa schaumiges Sekret im Mund.',
         auskult: 'Feuchte, grobblasige Rasselgeräusche über beiden Lungen bis zur Mitte, leises exspiratorisches Giemen.',
         haut: 'Blass, kaltschweißig, Lippen zyanotisch. Halsvenen gestaut, Unterschenkelödeme.',
@@ -949,7 +949,7 @@
         { k: 'hf', d: 0.8, lim: 10, until: ['midazolam'] }
       ],
       res: {
-        ersteindruck: 'Kritisch: generalisierter tonisch-klonischer Krampfanfall, länger als 5 Minuten = Status epilepticus.',
+        ersteindruck: 'Krampft am ganzen Körper, keine Reaktion auf Ansprache, blutiger Speichel am Mund.',
         lage: 'Gefahrenquellen (Regal, Einkaufswagen) entfernt, Kopf mit einer Jacke abgepolstert.',
         atemweg: 'Kiefer verkrampft, blutiger Speichel (Zungenbiss), schnarchende Atmung.',
         af: 'Unregelmäßige, flache Atmung, ca. {af}/min.',
@@ -1013,7 +1013,7 @@
         { k: 'spo2', d: -0.7, lim: -9, until: ['midazolam_kind'] }
       ],
       res: {
-        ersteindruck: 'Kritisch: generalisierter Krampfanfall > 5 min beim Kleinkind = Status epilepticus.',
+        ersteindruck: 'Zuckt rhythmisch an Armen und Beinen, keine Reaktion auf Ansprache, blass um den Mund.',
         atemweg: 'Speichel im Mund, Atemweg frei.',
         absaugen: 'Speichel aus dem Mund abgesaugt.',
         af: 'Atemfrequenz {af}/min, unregelmäßig.',
@@ -1078,7 +1078,7 @@
         immobil: 'Frau P. darf nicht aufstehen, ihr tragt sie (Gefahr weiterer Embolien).',
         rueckatmung: { t: 'Rückatmung begonnen.', fx: { spo2: -6 }, err: 'Keine Rückatmung: Bei Lungenembolie verstärkt sie die Hypoxie. Hyperventilationssyndrom ist eine Ausschlussdiagnose.' },
         voranmeldung: 'Klinik mit CT und Intensivstation voranmeldet.',
-        ersteindruck: 'Kritisch: Atemnot, Tachykardie, Angst.',
+        ersteindruck: 'Wach, ängstlich, Atemnot, atmet schnell, hält sich die rechte Brustseite.',
         atemweg: 'Atemweg frei.',
         auskult: 'Vesikuläres Atemgeräusch beidseits, keine Rasselgeräusche, kein Giemen.',
         haut: 'Blass, leicht zyanotisch an den Lippen.',
@@ -1139,7 +1139,7 @@
         { k: 'af', d: 0.3, lim: 6, until: ['adre_neb', 'beruhigen'] }
       ],
       res: {
-        ersteindruck: 'Kritisch: inspiratorischer Stridor, Einziehungen, aber wach und kräftig.',
+        ersteindruck: 'Wach und kräftig, weint. Hörbares Ziehen beim Einatmen, Einziehungen, bellender Husten.',
         atemweg: 'Lauter inspiratorischer Stridor, Heiserkeit. Kein Speichelfluss, Schlucken möglich.',
         auskult: 'Fortgeleiteter Stridor, sonst seitengleiches Atemgeräusch.',
         haut: 'Haut gräulich-blass, keine Zyanose.',
@@ -1203,7 +1203,7 @@
         iv2: 'Zweiter Zugang liegt.',
         voranmeldung: 'Klinik mit Intensivstation voranmeldet: V.a. Sepsis, qSOFA 2.',
         katecho_vorb: 'Noradrenalin-Perfusor für den Notarzt vorbereitet.',
-        ersteindruck: 'Kritisch: Fieber, Tachypnoe, Verwirrtheit, Hypotonie.',
+        ersteindruck: 'Verwirrt, zittert, Haut heiß, atmet schnell.',
         atemweg: 'Atemweg frei.',
         auskult: 'Vesikuläres Atemgeräusch beidseits, keine Rasselgeräusche.',
         af: 'Atemfrequenz {af}/min.',
@@ -1263,7 +1263,7 @@
       res: {
         lage: 'Das Kabel an der Kabeltrommel ist noch eingesteckt. Niederspannung (< 1.000 V): Sicherheitsabstand 1 Meter, Stromkreis unterbrechen.',
         gefahr: 'Der Kollege zieht auf deine Anweisung den Netzstecker und entfernt die Sicherung. Spannungsfreiheit bestätigt.',
-        ersteindruck: 'Nicht primär kritisch: wach, Schmerzen in der Hand, Herzklopfen.',
+        ersteindruck: 'Wach, spricht, atmet ruhig, hält sich die rechte Hand, klagt über Herzklopfen.',
         atemweg: 'Atemweg frei.',
         puls: 'Puls unregelmäßig, {hf}/min.',
         monitor: 'Monitor-EKG: absolute Arrhythmie (neu aufgetretenes Vorhofflimmern).',
@@ -1321,7 +1321,7 @@
       ],
       res: {
         lage: 'Feuer am Grill ist gelöscht, Spiritusflasche sichergestellt. Keine weitere Gefahr.',
-        ersteindruck: 'Kritisch: großflächige Verbrennung, Unterkühlung durch lange Kühlung, starke Schmerzen.',
+        ersteindruck: 'Wach, zittert stark, großflächige Verbrennung an Brust und Armen, starke Schmerzen.',
         kuehl_stop: 'Du bittest die Frau, den Schlauch wegzulegen. Herr W. wird in trockene Tücher gelegt.',
         atemweg: 'Gesichtsbehaarung und Augenbrauen versengt, Ruß an der Nase. Stimme leicht heiser, kein Stridor.',
         auskult: 'Vesikuläres Atemgeräusch, vereinzelt trockene Nebengeräusche.',

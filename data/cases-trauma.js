@@ -26,7 +26,7 @@
       res: {
         lage: 'Abgeschlossene Lage: ein Fahrzeug abseits der Fahrbahn, zwei Insassen, kein Rauch, kein auslaufender Kraftstoff. Der RTW sichert die Einsatzstelle zur Straße hin. NEF (4 min), zweiter RTW, Feuerwehr und Polizei kommen.',
         gefahr: 'Zündung aus, Airbags ausgelöst. Die Feuerwehr übernimmt Brandschutz und technische Rettung des Fahrers.',
-        ersteindruck: 'Zwei Patienten. Fahrer: keine Atmung, kein Carotispuls, eingeklemmt, nur Kopf und Hals zugänglich. Beifahrerin: kritisch – spritzende Blutung aus einer offenen Unterschenkelfraktur rechts, blass, stöhnt.',
+        ersteindruck: 'Zwei Patienten. Fahrer: keine Atmung, kein Carotispuls, eingeklemmt, nur Kopf und Hals zugänglich. Beifahrerin: spritzende Blutung aus einer offenen Unterschenkelfraktur rechts, blass, stöhnt.',
         tourniquet: { t: 'Tourniquet direkt auf der Haut am distalen Oberschenkel rechts (nicht in Höhe des Fibulaköpfchens) angelegt und zugedreht, bis die Blutung steht. Anlagezeit notiert.', fx: { rrs: 6, hf: -6 } },
         druckverband: { t: 'Druckverband auf die offene Fraktur – er ist sofort durchgeblutet.', warn: 'Spritzende Extremitätenblutung mit Schock: Das Tourniquet ist hier die schnellste sichere Blutstillung (SAA Tourniquet: schwere Extremitätenblutung bei gleichzeitigem kritischem C-Problem).' },
         atemweg: 'Atemweg frei, sie stöhnt und antwortet verwaschen.',
@@ -103,7 +103,7 @@
       res: {
         lage: 'Bevor ihr die Koppel betretet, fragst du den Pfleger: Das Pferd ist eingefangen und steht angebunden im Stall. Die Koppel ist sicher.',
         gefahr: 'Pferd gesichert im Stall, Tor geschlossen.',
-        ersteindruck: 'Nicht kritisch: wach, spricht, rosige Haut, keine Blutung – aber Verdacht auf eine Wirbelsäulenverletzung.',
+        ersteindruck: 'Wach, spricht, Haut rosig, keine sichtbare Blutung, liegt auf dem Rücken und stöhnt leise.',
         hws: 'Manuelle In-Line-Stabilisierung des Kopfes durch deinen Kollegen.',
         stiffneck: 'HWS-Orthese angelegt (ersetzt die Ganzkörperimmobilisation nicht).',
         atemweg: 'Atemweg frei.',
@@ -181,7 +181,7 @@
       ],
       res: {
         lage: 'Sicher: Garten, Leiter liegt am Boden, keine Stromleitung in der Nähe. Der Patient ist von allen Seiten zugänglich. Ihr seid allein – NEF gebunden.',
-        ersteindruck: 'Kritisch: nicht erweckbar, schnarchende Atmung mit Blut im Mund, grau-blass.',
+        ersteindruck: 'Keine Reaktion auf Ansprache, schnarchende Atmung, Blut im Mund, grau-blass.',
         atemweg: 'Blut im Mund-Rachen-Raum, schnarchendes Atemgeräusch – A-Problem.',
         absaugen: { t: 'Unter manueller HWS-Stabilisierung kurz auf die Seite gedreht (Log-Roll), Blut läuft ab, mit dem starren Katheter abgesaugt: Atemweg frei.', fx: { spo2: 4 } },
         esmarch: { t: 'Esmarch-Handgriff (ohne Überstrecken): etwas freier.', fx: { spo2: 1 } },
@@ -263,7 +263,7 @@
       rhythm: 'sinus', ekg12: 'normal',
       res: {
         lage: 'Einsatzstelle durch die Polizei gesichert. Mechanismus: von der Stoßstange erfasst, niedrige Geschwindigkeit, keine Fahrzeugdeformierung.',
-        ersteindruck: 'Nicht kritisch: wach, spricht, keine relevante Blutung, ABC stabil.',
+        ersteindruck: 'Wach, spricht, Schmerzen im rechten Unterschenkel, Hose dort nur leicht blutig.',
         atemweg: 'Atemweg frei.',
         auskult: 'Seitengleich belüftet, Thorax unauffällig.',
         haut: 'Warm, rosig, Rekapillarisierung 2 s.',
@@ -296,7 +296,7 @@
       ],
       score: [
         { l: 'Lage und Mechanismus erfasst', any: ['lage'], pts: 1, by: 2, why: '' },
-        { l: 'Als nicht kritisch eingestuft', any: ['ersteindruck'], pts: 1, by: 2, why: 'Kein ABC-Problem – Zeit für gründliche Untersuchung und Analgesie.' },
+        { l: 'Als nicht kritisch eingestuft', ed: 'nicht', pts: 1, why: 'Kein ABC-Problem – Zeit für gründliche Untersuchung und Analgesie.' },
         { l: 'Fraktur freigelegt und inspiziert', any: ['kleidung'], pts: 1, by: 5, why: 'Sichere Frakturzeichen: offene Fraktur, Fehlstellung, abnorme Beweglichkeit, Krepitation.' },
         { l: 'DMS vor jeder Maßnahme', any: ['neuro'], pts: 2, by: 6, why: 'Fehlender Fußpuls + Gefühlsstörung = Durchblutungsstörung → Reposition nötig.' },
         { l: 'Monitoring vor Analgosedierung', all: ['monitor', 'spo2', 'rr'], pts: 1, by: 8, why: 'EKG, SpO₂, RR sind Pflicht bei Esketamin + Midazolam.' },
