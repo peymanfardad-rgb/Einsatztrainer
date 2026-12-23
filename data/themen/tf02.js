@@ -8,7 +8,7 @@
 window.ET_LERN.quellen.TF2 = 'Themenfeld-2-Kompendium (Sources/Themenfelder)';
 window.ET_LERN.themen.push(
   {
-    sub: 'tf2-abcde', stand: '23.11.2026',
+    sub: 'tf2-abcde', stand: '23.12.2026',
     kurz: 'Das **<c>ABCDE-Schema** ordnet die Erstuntersuchung nach Lebensgefahr: **Treat first what kills first.** Jedes gefundene Problem wird sofort behandelt, bevor der nächste Buchstabe kommt – der Primary Survey dauert nur rund 90 Sekunden.',
     abschnitte: [
       { t: 'Warum die Reihenfolge zählt', p: [
@@ -33,6 +33,22 @@ window.ET_LERN.themen.push(
         '**schwere Herzinsuffizienz** (Lungenödem, Orthopnoe, gestaute Halsvenen)',
         'Schon **ein** Zeichen = instabiler Patient: Notarzt nachfordern, zügig handeln, engmaschig re-evaluieren.'
       ], q: 'SAA/BPR 2025, PDF-S. 76 (Instabilitäten); Themenfeld-2-Kompendium, PDF-S. 3' },
+      { t: 'Grenzwerte: Wann ist der Patient instabil? (BPR)', tab: [['Schritt', 'Zeichen und Grenzwerte'],
+        ['<c>', 'anhaltend spritzende Blutung, ausgeprägte Blässe'],
+        ['A', 'gefährdeter Atemweg, Schnarchen, Gurgeln, Stridor, Verlegung durch Erbrochenes, Blut oder Fremdkörper'],
+        ['B', 'Atemfrequenz **unter 8 oder über 30**/min, SpO₂ **unter 90 %**, Einziehungen, krankhaftes Atemgeräusch'],
+        ['C', 'RRsys **unter 80 oder über 200** mmHg, Herzfrequenz **unter 40 oder über 130**/min, schwache Pulse, Rekapillarisierung **über 2 Sekunden**, kühle oder feuchte Haut'],
+        ['D', 'bewusstlos oder eingetrübt, Lähmung, Gefühlsstörung, Blutzucker entgleist'],
+        ['E', 'Unterkühlung oder Überwärmung, schlechter Gesamteindruck']
+      ], p: [
+        'Der BPR Schock nennt für den **Schock** RRsys **unter 90** mmHg. Ein Patient kann also im Schock sein, bevor er die Grenze von 80 erreicht.',
+        'Diese Werte gelten für **Erwachsene**. Ein einzelner Wert ersetzt nicht den Blick auf den Patienten.'
+      ], q: '<c>ABCDE – Instabilitäten, SAA/BPR 2025 S. 76; BPR Schock S. 106' },
+      { t: 'Basismonitoring und Verlauf', p: [
+        '**Basismonitoring (BPR):** EKG mit Herzfrequenz, Atemfrequenz, SpO₂ mit Pulsfrequenz, Blutdruck systolisch und diastolisch. Dazu nach Lage Blutzucker, Temperatur, Kapnografie.',
+        '**Erneut beurteilen**: nach jeder Maßnahme, bei jeder Änderung, vor und nach dem Umlagern, vor der Abfahrt. Kritische Patienten etwa alle 5 Minuten, stabile etwa alle 15 Minuten.',
+        'Den **Verlauf** aufschreiben: Ein einzelner Blutdruck sagt wenig, drei Werte zeigen die Richtung.'
+      ], q: 'BPR Basismaßnahmen S. 73 und <c>ABCDE S. 75 (SAA/BPR 2025); Abstände: Grundlagenwissen (Lehrbuch)' },
       { t: 'Sauerstoff nach SAA – zielwertgesteuert', tab: [['Situation', 'Ziel'],
         ['ohne Hyperkapnierisiko', 'SpO₂ **92–96 %**'],
         ['mit Hyperkapnierisiko (COPD, Mukoviszidose, Thoraxdeformität, neuromuskulär, BMI > 40)', 'SpO₂ **88–92 %**'],
@@ -257,9 +273,23 @@ window.ET_LERN.themen.push(
     quellen: ['Themenfeld-2-Kompendium, PDF-S. 12–17', 'Schemata & Scores (SAA/BPR 2025)', 'SAA/BPR 2025, PDF-S. 77']
   },
   {
-    sub: 'tf2-ls', stand: '23.11.2026',
+    sub: 'tf2-ls', stand: '23.12.2026',
     kurz: 'Leitsymptome sind der Einstieg, wenn die Diagnose noch offen ist. Die BPR geben je Leitsymptom einen Pfad vor: **Dyspnoe, kritische Blutung, Schock, kurzzeitige Bewusstlosigkeit, nichttraumatischer Brustschmerz, Schmerzen, neurologisches Defizit**. Ziel: die lebensbedrohlichen Ursachen zuerst ausschließen.',
     abschnitte: [
+      { t: 'BPR und SAA: So arbeitest du damit', p: [
+        '**BPR** (Behandlungspfad) = der **Weg**: Was tue ich bei diesem Leitsymptom oder Krankheitsbild, in welcher Reihenfolge? **SAA** (Standard-Arbeitsanweisung) = das **Werkzeug**: Wie führe ich eine Maßnahme durch, wie dosiere ich ein Medikament?',
+        '**Reihenfolge:** Basismaßnahmen und <c>ABCDE → BPR zum **Leitsymptom** → BPR zum **Krankheitsbild** → passende SAA → neu beurteilen.',
+        '**Unterscheiden sich die Werte**, gilt der BPR für sein Krankheitsbild, die SAA bleibt die allgemeine Regel. Beispiel Sauerstoff: SAA 92–96 %, BPR Akutes Koronarsyndrom 94–96 % – und dort nur bei Hypoxie, Atemnot oder Herzschwäche, nicht routinemäßig über 90 %.',
+        '**Kontraindikationen:** Was in einer SAA unter **„keine Anwendung, wenn …“** steht, ist für Notfallsanitäter **absolut**, solange kein (Tele-)Notarzt beteiligt ist. Viele Medikamenten-SAA haben dazu eine zweite Liste: „Anwendung nach sorgfältiger Nutzen-/Risiko-Abwägung“. Beispiel Acetylsalicylsäure: Überempfindlichkeit gegen den Wirkstoff = keine Anwendung; Asthmaanfall = abwägen.',
+        '**Freigabe:** SAA und BPR gelten erst, wenn die **Ärztliche Leitung Rettungsdienst** sie bei euch freigegeben hat. Sie trägt die Anordnungsverantwortung, du die **Durchführungsverantwortung**.',
+        '**Notarzt:** Bei kritischen Patienten in der Regel dazurufen. Du entscheidest nach Zustand, Risiko, Nutzen für den Patienten und Zeitvorteil bis zur Klinik. Auch wenn du ihn abbestellst, muss der Patient **ärztlich gesehen** werden.',
+        'Fehlt eine Freigabe und besteht Lebensgefahr, kann **§ 2a NotSanG** greifen: gelernt und beherrscht, Arzt nicht rechtzeitig da, Maßnahme nötig und zumutbar.'
+      ], q: 'SAA/BPR 2025, Vorwort S. 8–10, SAA Medikamente S. 40, SAA Acetylsalicylsäure S. 43; SAA Sauerstoff S. 68; BPR Akutes Koronarsyndrom; § 2a NotSanG' },
+      { t: 'Wege im BPR: Brustschmerz und Schock', p: [
+        '**Brustschmerz ohne Verletzung:** Basismaßnahmen mit **Blutdruck an beiden Armen**, **12-Kanal-EKG**. Dann der Reihe nach: akutes Koronarsyndrom? Pneumothorax? Lungenembolie? akutes Aortensyndrom? Bei „ja“ weiter mit diesem BPR, sonst Schmerztherapie und Transport.',
+        '**Schock:** RRsys unter 90 mmHg, Rekapillarisierung verlängert, blass, kaltschweißig, unruhig, eingetrübt. Dann fragen: Trauma? kardiogen? Anaphylaxie? Sepsis? Dehydratation? Jede Antwort führt zum passenden BPR.',
+        'Der BPR stellt keine Diagnose. Er sorgt dafür, dass die **gefährlichen Ursachen zuerst** geprüft werden.'
+      ], q: 'BPR Nichttraumatischer Brustschmerz S. 102, BPR Schock S. 106 (SAA/BPR 2025)' },
       { t: 'Dyspnoe – vier Mechanismen', p: [
         '**Obstruktion** (Asthma, COPD): halber Bronchiendurchmesser = **16-facher** Widerstand (Hagen-Poiseuille); bei COPD „Air Trapping“ mit Überblähung.',
         '**Kardiales Lungenödem**: Linksherzversagen → Flüssigkeit in den Alveolen, Rasselgeräusche, Orthopnoe.',
@@ -372,6 +402,7 @@ window.ET_LERN.fragen.push(
   ['tf2-scores', 'Wann darf der NotSan nach SAA Heparin bei Verdacht auf Lungenembolie geben?', ['Wells ≥ 5 UND sPESI ≥ 1', 'Wells ≥ 5 allein', 'sPESI ≥ 1 allein', 'bei jeder Atemnot'], [0], 'Beide Bedingungen; vorher Dissektion, Blutung und laufende Antikoagulation ausschließen.', 'SAA Heparin'],
   ['tf2-scores', 'Welche Herzfrequenz zählt im sPESI?', ['≥ 110/min', '> 100/min', '> 120/min', '< 60/min'], [0], 'Wells: > 100/min (1,5 Punkte), sPESI: ≥ 110/min (1 Punkt).', 'TF2'],
   // ---- tf2-ls
+  ['tf2-ls', 'In einer SAA steht „keine Anwendung, wenn …“. Wie verbindlich ist das, solange kein Notarzt oder Telenotarzt beteiligt ist?', ['absolut: Das Medikament wird nicht gegeben', 'eine Empfehlung, die der Notfallsanitäter abwägen darf', 'nur bei Kindern verbindlich', 'nur bei Betäubungsmitteln verbindlich'], [0], 'Abwägen darf hier nur ein Arzt. Für andere Punkte gibt es in der SAA eine eigene Liste „nach sorgfältiger Nutzen-/Risiko-Abwägung“.', 'SAA/BPR 2025 S. 8 und 40'],
   ['tf2-ls', 'Um wie viel steigt der Atemwegswiderstand, wenn sich der Bronchusdurchmesser halbiert?', ['16-fach', '2-fach', '4-fach', '8-fach'], [0], 'Hagen-Poiseuille: Widerstand ~ 1/r⁴.', 'TF2'],
   ['tf2-ls', 'Schock mit gestauten Halsvenen – welche Formen kommen in Frage?', ['kardiogen', 'obstruktiv (Spannungspneu, LAE, Tamponade)', 'hypovolämisch', 'anaphylaktisch in der Frühphase'], [0, 1], 'Beim Volumenmangel sind die Halsvenen flach.', 'TF2'],
   ['tf2-ls', 'Wie lautet die Stufenfolge bei einer starken Extremitätenblutung?', ['Druck – Druckverband – Tourniquet', 'Tourniquet – Druckverband – Druck', 'Hochlagern – Kühlen – Druck', 'Abwarten – Druckverband'], [0], 'Bei lebensbedrohlicher Blutung sofort Tourniquet.', 'TF2'],
@@ -391,6 +422,7 @@ window.ET_LERN.karten.push(
   ['tf2-abcde', 'Sauerstoff-Zielwerte nach SAA?', ['ohne Hyperkapnierisiko 92–96 %', 'mit Hyperkapnierisiko 88–92 %', '15 l/min ohne Ziel: Reanimation/kritisch krank, schwere Atemnot, CO, Tauchunfall', 'Sonderfälle laut BPR (Schlaganfall, nach ROSC / Beatmung): 94–98 %'], 'SAA Sauerstoff; BPR Schlaganfall / Post-ROSC'],
   ['tf2-abcde', 'Was zählt als Hyperkapnierisiko (SAA)?', ['COPD', 'Mukoviszidose', 'Thoraxdeformität', 'neuromuskuläre Erkrankungen', 'Adipositas mit BMI > 40'], 'SAA Sauerstoff'],
   ['tf2-abcde', 'Lagerung nach Leitbefund?', ['Atemnot/Lungenödem: Oberkörper hoch, Beine tief', 'Bewusstlos mit Atmung: stabile Seitenlage', 'Volumenmangel ohne Trauma: Schocklage', 'arterieller Verschluss: tief und weich'], 'TF2'],
+  ['tf2-abcde', 'Instabil nach BPR: Grenzwerte für Atemfrequenz, SpO₂, Blutdruck und Herzfrequenz (Erwachsene)?', ['Atemfrequenz unter 8 oder über 30/min', 'SpO₂ unter 90 %', 'RRsys unter 80 oder über 200 mmHg', 'Herzfrequenz unter 40 oder über 130/min'], '<c>ABCDE – Instabilitäten, SAA/BPR 2025 S. 76'],
   ['tf2-abcde', 'Permissive Hypotension – wann ja, wann nein?', ['Ja: Polytrauma mit Blutung ohne SHT (RRsys ca. 80–90 mmHg bis zur Blutstillung)', 'Nein: mit SHT – Gehirn braucht Perfusionsdruck'], 'TF2'],
   ['tf2-abcde', 'Was tun, wenn sich der Patient verschlechtert?', ['Untersuchung abbrechen', 'wieder bei <c>/A beginnen', 'bei Pulslosigkeit Reanimation'], 'TF2'],
   ['tf2-abcde', 'Was ist „10-for-10“?', ['10 Sekunden Team-Time-out', 'für die nächsten 10 Minuten: Lage, Arbeitsdiagnose, Aufgaben, Plan B'], 'TF2'],
@@ -424,6 +456,7 @@ window.ET_LERN.karten.push(
   ['tf2-scores', 'NEXUS – die 5 Kriterien?', ['kein Mittellinien-Druckschmerz', 'keine Neurologie', 'wach und orientiert (GCS 15)', 'keine Intoxikation', 'keine ablenkende Verletzung', 'alle Nein → Verzicht möglich'], 'Schemata & Scores (SAA/BPR 2025)'],
   ['tf2-scores', 'Heparin bei LAE-Verdacht durch NotSan?', ['Wells ≥ 5 UND sPESI ≥ 1', '5.000 I.E. i.v. (SAA Heparin)', 'vorher Dissektion, Blutung, laufende Antikoagulation ausschließen'], 'SAA Heparin'],
   // ---- tf2-ls
+  ['tf2-ls', 'BPR und SAA – was ist der Unterschied?', ['BPR: der Weg bei Leitsymptom oder Krankheitsbild', 'SAA: wie eine Maßnahme oder ein Medikament angewendet wird', 'bei Unterschieden gilt der BPR für sein Krankheitsbild'], 'SAA/BPR 2025 S. 8–10'],
   ['tf2-ls', 'Die vier Schockformen?', ['hypovolämisch', 'kardiogen', 'distributiv (Anaphylaxie, Sepsis, neurogen)', 'obstruktiv (Spannungspneu, LAE, Tamponade)'], 'TF2'],
   ['tf2-ls', 'Big Five beim Brustschmerz?', ['akutes Koronarsyndrom', 'Aortendissektion', 'Lungenembolie', 'Spannungspneumothorax', 'Perikardtamponade / Boerhaave'], 'TF2'],
   ['tf2-ls', 'Blutstillung an der Extremität – Stufen?', ['Druck', 'Druckverband', 'Tourniquet (handbreit oberhalb, nicht über Gelenk)', 'Rumpfübergang: Wundpacking'], 'TF2'],

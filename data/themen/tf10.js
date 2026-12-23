@@ -873,7 +873,7 @@ window.ET_LERN.themen.push(
     quellen: ['Themenfeld-10-Kompendium, PDF-S. 13–15', 'SAA/BPR 2025, PDF-S. 73–74, 157–158']
   },
   {
-    sub: 'tf10-org', stand: '10.12.2026',
+    sub: 'tf10-org', stand: '23.12.2026',
     kurz: 'Einsatztaktik beginnt **vor** dem Patienten: Gefahren nach **AAAA-C-EEEE**, Fahrzeugaufstellung, PSA (BPR Basismaßnahmen). Dann Lagerung, Rettungsmittel, Luftrettung und Rettungstechnik – und beim **MANV** der Wechsel von der Individual- zur Katastrophenmedizin mit Vorsichtung, Raumordnung und Gefahrgut-Kennzeichnung.',
     abschnitte: [
       { t: 'BPR Basismaßnahmen: Sicherheit zuerst', p: [
@@ -906,6 +906,33 @@ window.ET_LERN.themen.push(
         'Schwerem SHT: keine starre HWS-Orthese (Halsvenen → ICP), stattdessen MILS, Headblocks, Vakuummatratze (S3 / Lehrbuch)',
         'Helmabnahme zu zweit (einer stabilisiert, einer zieht kippend ab, dann MILS); **Rautek** nur bei akuter Lebensgefahr; KED nur beim stabilen Patienten; Schaufeltrage: Kopfteil zuerst zu, zuletzt auf; Spineboard nicht für lange Transporte'
       ], q: 'SAA/BPR 2025, PDF-S. 29–31; Themenfeld-10-Kompendium, PDF-S. 17' },
+      { t: 'Gefahren an der Einsatzstelle: Beispiele', tab: [['Gefahr', 'Woran du sie erkennst', 'Was du tust'],
+        ['Verkehr', 'Kurve, Nebel, Dunkelheit', 'absichern, Warnkleidung, Polizei und Feuerwehr'],
+        ['Atemgifte (z. B. CO)', 'Warnmelder, mehrere Personen mit denselben Beschwerden', 'sofort hinaus, Feuerwehr'],
+        ['Elektrizität', 'gerissene Leitung, Trafo, Oberleitung', 'Abstand: unter 1.000 Volt **1 m**, darüber **5 m**. **Leitung am Boden oder Spannung unbekannt: 20 m.** Warten, bis Fachleute abgeschaltet haben'],
+        ['Einsturz, Absturz', 'Risse, Schieflage, Kante, Baugrube', 'nicht betreten, Feuerwehr'],
+        ['Brand, Explosion', 'Rauch, Gasgeruch, auslaufender Kraftstoff', 'Abstand, Zündquellen vermeiden, Feuerwehr'],
+        ['Angstreaktion', 'Panik, Mensch will flüchten oder springen', 'ruhig ansprechen, Fluchtweg frei halten'],
+        ['Gewalt', 'Streit, Alkohol, Waffe', 'Rückzug, Polizei; nie den Fluchtweg versperren']
+      ], p: [
+        'Gegen jede Gefahr gibt es drei Ansätze: **Ursache** bekämpfen (Motor aus), **Wirkung** unterbrechen (Schutzkleidung, absperren) oder das **bedrohte Objekt** entfernen (Patient herausholen). Geht nichts davon sicher: **Rückzug**.',
+        '**Warum 20 Meter?** Die 5 m des BPR schützen vor einem Überschlag durch die Luft. Liegt eine Leitung am Boden, steht auch der **Boden** unter Strom (**Spannungstrichter**). Zwischen deinen Füßen entsteht dann eine **Schrittspannung**. Stehst du schon zu nah: mit **sehr kleinen Schritten** weggehen.'
+      ], q: 'BPR Basismaßnahmen S. 73–74, BPR Stromunfall S. 159–160 (1 m / 5 m), SAA/BPR 2025; 20 m und Schrittspannung: DGUV Fachbereich Feuerwehren, „Elektrische Gefahren an der Einsatzstelle“ (Gefahrenbereich 20 m bei herabgefallenem Leiterseil), Brandwacht Bayern / Bayernwerk; Beispiele: Grundlagenwissen' },
+      { t: 'Kohlenmonoxid: Gefahr ohne Geruch', p: [
+        'CO ist **farblos und geruchlos**. Quellen: Gastherme, Holzkohlegrill in der Wohnung, Generator, Kamin, Brand.',
+        '**Verdacht:** Kopfschmerz, Übelkeit, Schwindel bei **mehreren Personen** oder Tieren im selben Raum, im Freien wird es besser; CO-Warngerät am Rucksack schlägt an.',
+        '**Handeln:** sofort alle hinaus, Fenster und Türen nur öffnen, wenn es ohne Zeitverlust geht; niemand geht wieder hinein. Feuerwehr nachfordern, sie misst und lüftet. Personen zählen.',
+        'Ab welchem **Messwert** ihr euch zurückzieht, steht in eurer örtlichen Anweisung. Im Zweifel: hinaus.',
+        '**SpO₂ täuscht:** Das normale Gerät hält CO-Hämoglobin für Sauerstoff-Hämoglobin und zeigt gute Werte.',
+        '**Behandlung:** 15 l/min Sauerstoff **ohne Zielwert**, bei Bedarf CPAP. Bei Bewusstlosen, Schwangeren und Schwerkranken an eine Druckkammer denken, Zielklinik früh absprechen.'
+      ], q: 'SAA Sauerstoff S. 68, SAA CPAP/NIV S. 28, BPR Intoxikation S. 141 (SAA/BPR 2025); Themenfeld-6-Kompendium, PDF-S. 16–18' },
+      { t: 'Lage erkunden und melden', p: [
+        '**Vier Blicke:** Frontalansicht – Beteiligte befragen – Zugänge prüfen – einmal rundherum.',
+        '**Erste Rückmeldung sofort, auf Sicht:** Stimmt der Ort? Stimmt das Stichwort? Offensichtliche Gefahren? Bei vielen Verletzten das Wort **„MANV“** und eine geschätzte Zahl.',
+        '**Zweite Rückmeldung nach der Erkundung:** Was ist passiert, wie viele (liegend / gehfähig), welche Gefahren, was fehlt (Rettungsmittel, Notarzt, Feuerwehr, Polizei), Anfahrt und Sammelplatz, wer führt und wie ist er erreichbar.',
+        '**Beispiel:** „Bestätige Verkehrsunfall, zwei Pkw, drei Patienten, einer eingeklemmt. Kraftstoff läuft aus. Benötige zwei weitere RTW, Notarzt und Feuerwehr. Anfahrt nur von Süden.“',
+        '**Führen ist ein Kreislauf:** Lage feststellen – planen – Auftrag geben – prüfen, dann von vorn.'
+      ], q: 'Prüfungswissen Kap. 15 (vier Phasen der Lageerkundung); Notfallsanitäter – Retten Kap. 41.1.3; Inhalt der Lagemeldung: MAN-Richtlinie Bayern 2025, Anlage Ersteinschätzung (andere Länder ähnlich)' },
       { t: 'MANV: Organisation', p: [
         '**MANV**: die Regelvorhaltung reicht nicht mehr (DIN 13050); Ziel ist, vermeidbare Todesfälle zu verhindern; Katastrophe = Infrastruktur zerstört, behördlich festgestellt',
         '**Erstes Rettungsmittel**: keine Einzelversorgung – Eigenschutz / Lage erkunden, **Lagemeldung** (Anzahl, Gefahren, Kräfte, LNA / OrgL), Gehfähige sammeln, **Vorsichtung** mit nur lebensrettenden Sofortmaßnahmen, Raum ordnen, Kräfte einweisen',
@@ -918,8 +945,47 @@ window.ET_LERN.themen.push(
         ['II', 'gelb', 'schwer verletzt – dringliche Behandlung (z. B. nicht gehfähig)'],
         ['III', 'grün', 'leicht verletzt – spätere Behandlung (gehfähig)'],
         ['IV', 'blau', 'ohne Überlebenschance – nur ärztlich, nur bei Ressourcenmangel'],
-        ['V / ex', 'schwarz', 'tot – Feststellung nur durch den Arzt']
-      ], q: 'Themenfeld-10-Kompendium, PDF-S. 19–20 (Lehrbuch)' },
+        ['EX (Kennzeichnung)', 'schwarz', 'tot – Feststellung nur durch den Arzt'],
+        ['B (Kennzeichnung)', 'weiß', 'Betroffene: unverletzt, brauchen Betreuung']
+      ], p: [
+        'EX und B sind **keine Sichtungskategorien**, sondern Kennzeichnungen. In Lehrbüchern steht für Tote auch „SK V“.',
+        '**Sichtung** ist ärztlich. Was der Rettungsdienst macht, heißt **Vorsichtung**. Sie vergibt nur **rot, gelb und grün**.'
+      ], q: 'Themenfeld-10-Kompendium, PDF-S. 19–20 (Lehrbuch); Einteilung nach den Sichtungs-Konsensuskonferenzen des BBK (in: MAN-Richtlinie Bayern 2025, Anlage)' },
+      { t: 'Vorsichtung mit PRIOR', tab: [['Frage', 'Antwort „ja“', 'Sofortmaßnahme'],
+        ['lebensbedrohende Blutung?', '**rot**', 'Blutung stoppen, schnellstmöglich transportieren'],
+        ['A: bewusstlos oder Atemweg (drohend) verlegt?', '**rot**', 'Atemweg frei machen, Seitenlage'],
+        ['B: Atemstörung?', '**rot**', 'Atemweg frei machen'],
+        ['C: Kreislaufstörung?', '**rot**', 'starke Blutung stoppen'],
+        ['D: Bewusstseinsstörung?', '**rot**', '–'],
+        ['E: starke Schmerzen am Körperstamm?', '**rot**', '–'],
+        ['liegt oder kann nicht ohne Hilfe gehen?', '**gelb**', '–'],
+        ['alles „nein“', '**grün**', 'zur Sammelstelle']
+      ], p: [
+        'Vor der ersten Frage: **Anschlag** oder **CBRN-Gefahr**? Dann erst nach der Rettung aus dem Gefahrenbereich durch Polizei oder Feuerwehr.',
+        '**Zu zweit:** Eine Person liest vor und schreibt, die andere untersucht. Etwa eine Minute pro Patient, **zuerst die Liegenden**.',
+        'Nur zwei Dinge werden behandelt: **Atemweg frei machen und starke Blutungen stoppen**. Kein Zugang, keine Infusion, keine Reanimation, solange zu wenige Helfer da sind.',
+        'Jeder bekommt eine **Anhängekarte**. Ändert sich der Zustand, wird **neu gesichtet**. Welcher Algorithmus gilt (PRIOR, mSTaRT), legt dein Rettungsdienst fest.'
+      ], q: 'PRIOR-Algorithmus der DGKM/BBK in: Notfallsanitäter – Retten Abb. 41.4 (am Bild geprüft) und Kap. 41.1.4' },
+      { t: 'Raumordnung beim MANV', tab: [['Ort', 'Aufgabe'],
+        ['Gefahrenbereich', 'nur Feuerwehr oder Polizei, sie holen die Verletzten heraus'],
+        ['Patientenablage', 'erster Sammelplatz **außerhalb** der Gefahr: Vorsichtung und Sofortmaßnahmen'],
+        ['Behandlungsplatz', 'Versorgung, bis der Transport möglich ist'],
+        ['Rettungsmittelhalteplatz', 'Fahrzeuge warten auf ihren Transportauftrag, nahe am Ausgang des Behandlungsplatzes'],
+        ['Bereitstellungsraum', 'Kräfte warten auf einen Einsatzauftrag'],
+        ['Sammelraum', 'Leichtverletzte und Unverletzte werden betreut']
+      ], p: [
+        'Fahrzeuge so abstellen, dass An- und Abfahrt frei bleiben. **Besatzung bleibt beim Fahrzeug**, niemand fährt ohne Auftrag ab.'
+      ], q: 'Notfallsanitäter – Retten Kap. 41.1.3' },
+      { t: 'Besondere Einsatzlage: Amok, Terror, Messerangriff', tab: [['Bereich', 'Gefahr durch Täter', 'Wer darf hinein?', 'Was wird gemacht?'],
+        ['unsicher (rot)', 'unmittelbar', '**nur Polizei**', 'Täter stoppen, Verletzte herausbringen, Tourniquet'],
+        ['teilsicher (gelb)', 'nicht ausgeschlossen', 'Rettungsdienst nur **auf Weisung der Polizei** (manche Konzepte: gar nicht)', 'Blutung stoppen, Atemweg, Brustkorb entlasten, schnell hinaus'],
+        ['sicher (grün)', 'keine', 'Rettungsdienst', 'weiter versorgen, transportieren']
+      ], p: [
+        '**Die Polizei führt**, nicht die Feuerwehr. Bist du zuerst da: nicht hineingehen, Abstand, auf die Polizei warten, Funk besetzt halten.',
+        'Motto: **„Stop the bleeding and clear the scene“** – Blutung stoppen und schnell weg.',
+        '**Kein Behandlungsplatz** und keine große Fahrzeugsammlung: Gefahr eines zweiten Anschlags. Fahrzeug in **Fluchtrichtung**, Rückzugsweg frei.',
+        'Verletzte werden an einer **geschützten Patientenablage** von der Polizei übernommen. Auch Patienten können Täter sein: Auf Waffen achten, Polizei prüft.'
+      ], q: 'Notfallsanitäter – Retten Kap. 41.2; Konzepte sind Ländersache' },
       { t: 'Gefahrgut und CBRN', p: [
         'Orange Warntafel: **oben Gefahrnummer (Kemler)**, unten **UN-Nummer**; verdoppelte Ziffer = erhöhte Gefahr (33 Benzin, 30 Diesel); **X = gefährliche Reaktion mit Wasser** (z. B. X423 / 1428 Natrium)',
         'Keine Tafel heißt nicht „kein Gefahrgut“ (Freigrenzen); leere Tafel = mehrere Stoffe',
@@ -940,12 +1006,93 @@ window.ET_LERN.themen.push(
       'Beckenschlinge über die Beckenkämme legen – richtig: Höhe Trochanter major.'
     ],
     abw: [
+      { gilt: 'BBK-Konsens: Es gibt **vier Sichtungskategorien (I–IV)**; Tote bekommen die Kennzeichnung **EX**, Unverletzte **B**.', lb: '„SK V“ (schwarz) für Tote' },
       { gilt: 'SAA Tourniquet: ca. **5–10 cm proximal**, gelenkfern, nicht über Kleidung.', lb: 'Tourniquet „5–7 cm proximal“' },
       { gilt: 'Die SAA Achsengerechte Immobilisation regelt die **Reposition von Frakturen**; die HWS-Regel ist S3 / Lehrbuch.', lb: 'HWS-Regel beim SHT als „SAA Achsengerechte Immobilisation“' },
       { gilt: 'BPR Polytrauma nennt **Sturz > 3 m, Ejektion, Fraktur langer Röhrenknochen**, nicht den Tod eines Insassen.', lb: 'Schockraum bei „Tod eines Insassen“' }
     ],
     links: [['inv', 'tourniquet'], ['inv', 'becken'], ['inv', 'achse'], ['score', 'nexus'], ['algo', 'blutung'], ['algo', 'schock'], ['fall', 'trauma'], ['fall', 'spannungspneu'], ['fall', 'becken'], ['fall', 'wirbelsaeule'], ['fall', 'co'], ['fall', 'strom'], ['fall', 'venacava'], ['fall', 'hypothermie'], ['fall', 'alkylphosphat']],
     quellen: ['Themenfeld-10-Kompendium, PDF-S. 16–21', 'SAA/BPR 2025, PDF-S. 29–31, 73–74, 154']
+  },
+  {
+    sub: 'tf10-funk', stand: '23.12.2026',
+    kurz: 'Funk verbindet dich mit der **Leitstelle** und mit anderen Einheiten. Du musst die **Statusmeldungen** kennen, ein **Gespräch** richtig führen, einen **Notruf** absetzen können und wissen, was am Funk **geheim** bleibt.',
+    abschnitte: [
+      { t: 'Digitalfunk: Das musst du wissen', p: [
+        '**BOS** = Behörden und Organisationen mit Sicherheitsaufgaben: Polizei, Feuerwehr, Technisches Hilfswerk und der Rettungsdienst, wenn er **im öffentlichen Auftrag** fährt. Nur sie dürfen den BOS-Funk nutzen.',
+        '**TMO (Netzbetrieb):** Das Gerät ist über eine Basisstation mit dem Netz verbunden. Reichweite bundesweit, Standard für das Gespräch mit der Leitstelle.',
+        '**DMO (Direktbetrieb):** Gerät spricht direkt mit Gerät, **ohne Netz**. Für die Einsatzstelle, in Tiefgaragen oder Funklöchern. Reichweite nur kurz, die Leitstelle hört nicht mit.',
+        '**Rufgruppe:** Nur wer in derselben Gruppe ist, hört mit. Bei großen Einsätzen bekommt der Rettungsdienst eine eigene Gruppe.',
+        '**Vorteile gegenüber Analogfunk:** verschlüsselt, bessere Sprachqualität, eigene Notruftaste, Ortung und Datenübertragung möglich.',
+        'Schlechter Empfang? **Standort wechseln**, oft genügen wenige Meter.'
+      ], q: 'Notfallsanitäter – Retten Kap. 15.1–15.2; Notfallsanitäter Heute Kap. 54.1' },
+      { t: 'Statusmeldungen', tab: [['Status', 'Bedeutung', 'Wann drückst du?'],
+        ['1', 'einsatzbereit über Funk', 'frei, unterwegs'],
+        ['2', 'einsatzbereit auf der Wache', 'zurück auf der Wache'],
+        ['3', 'Einsatz übernommen', 'beim Ausrücken'],
+        ['4', 'am Einsatzort', 'beim Ankommen'],
+        ['5', 'Sprechwunsch', 'du willst mit der Leitstelle sprechen'],
+        ['6', 'nicht einsatzbereit', 'defekt, Desinfektion, außer Dienst'],
+        ['7', 'einsatzgebunden', 'Patient ist im Fahrzeug, Abfahrt zur Klinik'],
+        ['8', 'bedingt verfügbar', 'am Zielort, z. B. Klinik'],
+        ['9', 'örtlich festgelegt', 'je nach Leitstelle, z. B. Quittung, Anmeldung'],
+        ['0', '**dringender** Sprechwunsch (Analogfunk: Notruf)', 'es eilt, z. B. Notarzt sofort']
+      ], p: [
+        'Ein Tastendruck ersetzt ein Gespräch und hält den Funk frei. Die Leitstelle sieht Fahrzeug und Uhrzeit, die Zeiten stehen später im **Einsatzprotokoll**.',
+        '**Status 9** und Einzelheiten sind **nicht überall gleich**. Es gilt die Liste deiner Leitstelle.'
+      ], q: 'Notfallsanitäter – Retten Tab. 15.5; Notfallsanitäter Heute Kap. 54.1.5; Einsatzprotokoll: Grundlagenwissen' },
+      { t: 'Ein Funkgespräch führen', p: [
+        '**Erst denken, dann drücken, dann sprechen.** Taste drücken und etwa eine Sekunde warten, sonst fehlt der Anfang.',
+        '**Ablauf:** Anruf – Antwort – Nachricht – Bestätigung – Ende.',
+        '„**Leitstelle Musterstadt von** Rotkreuz Musterstadt 1/83/2, **kommen**.“ – „**Hier** Leitstelle Musterstadt, **kommen**.“ – „Benötigen Notarzt, Patient bewusstlos, **kommen**.“ – „**Verstanden**, Notarzt ist alarmiert, **kommen**.“ – „**Verstanden, Ende**.“',
+        'Zuerst wird der **Gerufene** genannt, dann „von“ und der eigene Rufname. Fragen beginnen mit dem Wort **„Frage“**.',
+        '**Durchsage** an mehrere: „Hier … an alle …“, Nachricht, „ich wiederhole“, Nachricht.',
+        'Kurz, sachlich, in „Sie“-Form. **Keine Namen von Patienten**, wenn es nicht unbedingt nötig ist.'
+      ], q: 'Notfallsanitäter – Retten Kap. 15.3 (nach DV 810); Notfallsanitäter Heute Kap. 54.1.3' },
+      { t: 'Buchstabieren und Zahlen', p: [
+        'Schwierige Namen und Straßen werden **buchstabiert**: A Anton, B Berta, C Cäsar, D Dora, E Emil, F Friedrich, G Gustav, H Heinrich, I Ida, J Julius, K Kaufmann, L Ludwig, M Martha, N Nordpol, O Otto, P Paula, Q Quelle, R Richard, S Samuel (auch Siegfried), T Theodor, U Ulrich, V Viktor, W Wilhelm, X Xanthippe, Y Ypsilon, Z Zacharias.',
+        'Für Büro und Telefon gibt es seit 2022 eine neue Tafel mit **Städtenamen** (DIN 5009: Aachen, Berlin, Chemnitz …). Beide werden verstanden. Welche ihr am Funk nutzt, legt deine Leitstelle fest.',
+        'Die Zahl 2 heißt **„zwo“**, damit sie nicht mit „drei“ verwechselt wird. Wichtige Zahlen einzeln sprechen: „eins-fünf“ statt „fünfzehn“.',
+        'Zahlen und Medikamente lässt du dir **wiederholen**.'
+      ], q: 'Notfallsanitäter – Retten Tab. 15.3 und 15.4; Notfallsanitäter Heute Tab. 54.1; Zahlen einzeln, Wiederholung: Grundlagenwissen' },
+      { t: 'Notruf über Funk', p: [
+        'Nur bei **Gefahr für Leib oder Leben der Einsatzkräfte**. Für einen kritischen Patienten nimmst du den dringenden Sprechwunsch.',
+        '**Digitalfunk:** **Notruftaste** drücken. Laufende Gespräche werden unterbrochen, das Mikrofon ist eine Zeit lang offen, alle sehen, wer ruft.',
+        '**Gesprochen:** „**Mayday, mayday, mayday, hier** Rotkreuz Musterstadt 1/83/2, Hauptstraße 5, werden mit Messer bedroht, **mayday, kommen**.“',
+        'Danach: in Sicherheit bringen, Fahrzeug verriegeln, Polizei abwarten. Versehentlich ausgelöst? Sofort bei der Leitstelle **aufklären**.'
+      ], q: 'Notfallsanitäter – Retten Kap. 15.3.3 (nach FwDV 7); Verhalten danach: Grundlagenwissen' },
+      { t: 'Funk und Verschwiegenheit', p: [
+        'Was am Funk gesagt wird, ist **nicht öffentlich**. Fremde dürfen BOS-Funk weder abhören noch weitererzählen (**§ 5 TDDDG**).',
+        'Wer ein Funkgespräch unbefugt **aufnimmt** oder die Aufnahme weitergibt, macht sich strafbar (**§ 201 StGB**). Das gilt auch für ein Video von der Einsatzfahrt, auf dem der Funk zu hören ist.',
+        'Für Patientendaten gilt zusätzlich die **Schweigepflicht** (§ 203 StGB). Am Funk nur sagen, was die Leitstelle wirklich braucht.',
+        'Handfunkgerät nie unbeaufsichtigt lassen, leise stellen, wenn Angehörige danebenstehen. Verlust **sofort melden**, damit das Gerät gesperrt wird.'
+      ], q: '§ 5 TDDDG, §§ 201, 203 StGB (gesetze-im-internet.de, Stand 23.12.2026); Notfallsanitäter – Retten Kap. 15.1.3; Umgang mit dem Gerät: Grundlagenwissen' },
+      { t: 'Klinik anmelden (ZOABCDE)', tab: [['Buchstabe', 'Inhalt'],
+        ['Z', 'Zeiten: wann gemeldet, **wann Ankunft**'],
+        ['O', 'Opening: Alter, Geschlecht, was ist passiert, **Verdachtsdiagnose**, seit wann, Dringlichkeit'],
+        ['A', 'Atemweg: frei, gefährdet, gesichert'],
+        ['B', 'Atmung: Sauerstoff, CPAP, beatmet'],
+        ['C', 'Kreislauf: stabil oder instabil, Blutung, Reanimation'],
+        ['D', 'Neurologie: wach, erweckbar, bewusstlos, BE-FAST'],
+        ['E', 'Extras: Verletzungen, **Gerinnungshemmer**, Infektion, Schwangerschaft']
+      ], p: [
+        'Beispiel: „Ankunft in 15 Minuten. Mann, 64, Verdacht auf STEMI seit einer Stunde, sofort Herzkatheter. A frei, B 3 Liter Sauerstoff, C stabil 130/80, D wach, E nimmt Apixaban.“'
+      ], q: 'Handreichung Patientenanmeldung, SAA/BPR 2025 S. 82' }
+    ],
+    merke: [
+      'Denken – drücken – warten – sprechen.',
+      'TMO mit Netz zur Leitstelle, DMO direkt an der Einsatzstelle.',
+      'Status 5 = Sprechwunsch, Status 0 = dringender Sprechwunsch.',
+      'Notruftaste nur, wenn das Team selbst in Gefahr ist.',
+      'Status 9 ist überall anders: Liste der eigenen Leitstelle lernen.'
+    ],
+    fallen: [
+      'Die Notruftaste für einen kritischen Patienten drücken – dafür ist Status 0 da. Der Notruf gilt der Gefahr für die Einsatzkräfte.',
+      'Beim Anruf zuerst den eigenen Namen nennen – zuerst kommt der Gerufene, dann „von“ und der eigene Rufname.',
+      'Im Keller auf DMO umschalten und die Leitstelle rufen – im Direktbetrieb hört sie dich nicht.'
+    ],
+    links: [['algo', 'schock']],
+    quellen: ['Notfallsanitäter – Retten Kap. 15, PDF-S. 279–287', 'Notfallsanitäter Heute Kap. 54, PDF-S. 1307–1326', 'SAA/BPR 2025 S. 82', '§ 5 TDDDG, §§ 201, 203 StGB (Stand 23.12.2026)']
   },
   {
     sub: 'tf10-psych', stand: '20.12.2026',
@@ -1166,6 +1313,15 @@ window.ET_LERN.fragen.push(
   ['tf10-org', 'Welche Kriterien nennt der BPR Polytrauma zur Schockraumalarmierung?', ['RRsys < 90 mmHg, HF > 120/min oder Schockindex > 0,9', 'GCS ≤ 12, SpO₂ < 90 %, AF < 10 oder > 29/min', 'Anlage eines Tourniquet, instabiles Becken, instabiler Thorax', 'Tod eines Mitinsassen als Pflichtkriterium'], [0, 1, 2], 'Sollte-Kriterien: Sturz > 3 m, Ejektion, Fraktur langer Röhrenknochen.', 'SAA/BPR 2025, PDF-S. 154'],
   ['tf10-org', 'Ein bewusstloser Motorradfahrer trägt einen Integralhelm. Wie nimmst du ihn ab?', ['zu zweit', 'Helfer 1 stabilisiert Kopf und Unterkiefer von vorn bzw. unten', 'Helfer 2 weitet den Helm und zieht ihn kippend nach hinten ab, dann MILS', 'allein durch kräftigen Zug nach oben'], [0, 1, 2], 'Indikation: Bewusstseinsstörung, Atemprobleme, Erbrechen.', 'TF10'],
   ['tf10-org', 'Welche Aufgaben hat das ersteintreffende Rettungsmittel beim MANV?', ['Eigenschutz und Lageerkundung', 'Lagemeldung mit Patientenzahl, LNA / OrgL nachfordern', 'Vorsichtung mit nur lebensrettenden Sofortmaßnahmen', 'den schwersten Patienten sofort selbst in die Klinik fahren'], [0, 1, 2], 'Ohne Freigabe verlässt kein Patient die Einsatzstelle.', 'TF10'],
+  ['tf10-org', 'PRIOR: Ein Patient ist wach, atmet normal, hat einen guten Puls und starke Schmerzen im Bauch. Welche Farbe bekommt er?', ['rot', 'gelb', 'grün', 'blau'], [0], 'Starke Schmerzen am Körperstamm weisen auf eine innere Verletzung hin und führen bei PRIOR zu SK I.', 'PRIOR-Algorithmus, Notfallsanitäter – Retten Abb. 41.4'],
+  ['tf10-org', 'Messerangriff mit mehreren Verletzten, der Täter ist noch nicht gefasst. Was gilt für den ersten RTW?', ['außerhalb des Gefahrenbereichs auf die Polizei warten', 'die Polizei führt den Einsatz', 'sofort zum nächsten Verletzten gehen', 'einen Behandlungsplatz direkt am Tatort aufbauen'], [0, 1], 'Im unsicheren Bereich arbeitet nur die Polizei.', 'Notfallsanitäter – Retten Kap. 41.2'],
+  ['tf10-org', 'Drei Bewohner einer Wohnung haben Kopfschmerzen und Übelkeit, die SpO₂ ist bei allen 99 %. Was tust du sofort?', ['alle sofort ins Freie bringen', 'die Feuerwehr nachfordern', 'in der Wohnung ein 12-Kanal-EKG schreiben', 'Kohlenmonoxid ausschließen, weil die SpO₂ gut ist'], [0, 1], 'Gleiche Beschwerden bei mehreren Personen: an CO denken. Die SpO₂ täuscht.', 'BPR Basismaßnahmen S. 73; SAA Sauerstoff S. 68'],
+  ['tf10-funk', 'Welche Statusmeldung passt, wenn du mit dem Patienten in die Klinik losfährst?', ['Status 7', 'Status 3', 'Status 4', 'Status 1'], [0], 'Status 7 = einsatzgebunden, Patient im Fahrzeug. In der Klinik folgt Status 8.', 'Notfallsanitäter – Retten Tab. 15.5'],
+  ['tf10-funk', 'Du brauchst für einen bewusstlosen Patienten sofort einen Notarzt, der Funk ist stark belegt. Was drückst du im Digitalfunk?', ['Status 0 (dringender Sprechwunsch)', 'Status 5 (Sprechwunsch)', 'die Notruftaste', 'Status 6'], [0], 'Die Notruftaste ist für Gefahr für die Einsatzkräfte da.', 'Notfallsanitäter – Retten Kap. 15.3.3 und Tab. 15.5'],
+  ['tf10-funk', 'Was unterscheidet DMO von TMO?', ['DMO funktioniert direkt von Gerät zu Gerät', 'DMO braucht kein Netz', 'im DMO hört die Leitstelle immer mit', 'DMO hat die größere Reichweite'], [0, 1], 'TMO läuft über Basisstationen, DMO nur auf kurze Entfernung.', 'Notfallsanitäter – Retten Tab. 15.1'],
+  ['tf10-funk', 'Du rufst die Leitstelle über Funk. Wie lautet dein erster Satz?', ['„Leitstelle Musterstadt von Rotkreuz Musterstadt 1/83/2, kommen.“', '„Rotkreuz Musterstadt 1/83/2 an Leitstelle, bitte melden.“', '„Hallo Leitstelle, hier ist der RTW.“', '„Leitstelle, Ende.“'], [0], 'Zuerst der Gerufene, dann „von“ und der eigene Rufname, zum Schluss „kommen“.', 'Notfallsanitäter – Retten Kap. 15.3.2 (DV 810)'],
+  ['tf10-funk', 'Ein Kollege filmt die Einsatzfahrt, im Video ist der Funk zu hören. Was gilt?', ['Das unbefugte Aufnehmen von Funkgesprächen ist strafbar', 'Auch das Weitergeben des Videos ist verboten', 'Es ist erlaubt, wenn keine Patienten zu sehen sind', 'Es ist erlaubt, wenn der Kanal privat ist'], [0, 1], 'Das nichtöffentlich gesprochene Wort ist geschützt.', '§ 201 StGB, § 5 TDDDG (Stand 23.12.2026)'],
+  ['tf10-funk', 'Wer darf den BOS-Funk nutzen?', ['Polizei und Feuerwehr', 'der Rettungsdienst im öffentlichen Auftrag', 'jeder mit einem Funkgerät', 'die Presse bei Großeinsätzen'], [0, 1], 'BOS = Behörden und Organisationen mit Sicherheitsaufgaben.', 'Notfallsanitäter – Retten Kap. 15.1.3'],
   ['tf10-org', 'Was darf in der nichtärztlichen Vorsichtung nicht vergeben werden?', ['SK IV (blau, ohne Überlebenschance)', 'die Todesfeststellung', 'SK I (rot)', 'SK III (grün)'], [0, 1], 'Beides bleibt dem Arzt / LNA vorbehalten.', 'TF10'],
   ['tf10-org', 'Ein LKW trägt die Tafel „X423 / 1428“. Was bedeutet das?', ['X = gefährliche Reaktion mit Wasser', '1428 ist die UN-Nummer (Natrium)', 'oben steht die Gefahrnummer (Kemler-Zahl)', 'mit viel Wasser löschen und spülen'], [0, 1, 2], 'Absperren (≥ 50 m / ≥ 100 m, gegen den Wind), Feuerwehr / Spezialkräfte.', 'TF10'],
   ['tf10-org', 'In welcher Reihenfolge dekontaminierst du bei der Spot-Dekontamination?', ['Augen, dann Nasen-Rachen-Raum', 'dann nicht versorgte Wunden', 'zuletzt kontaminierte Haut', 'zuerst die Haut, Augen zuletzt'], [0, 1, 2], 'Kleidung vom sauberen zum kontaminierten Bereich hin aufschneiden; Wärmeerhalt.', 'TF10'],
@@ -1250,6 +1406,14 @@ window.ET_LERN.karten.push(
   ['tf10-org', 'Tourniquet und Beckenschlinge nach SAA?', ['Tourniquet: 5–10 cm proximal, gelenkfern, nicht über Kleidung, Uhrzeit', 'zuziehen bis Blutung steht – sonst venöse Stauung', 'Beckenschlinge: Höhe Trochanter major, Knie fixiert, leicht innenrotiert'], 'SAA/BPR 2025, PDF-S. 29–30'],
   ['tf10-org', 'Rettungstechnik – Grenzen?', ['Rautek nur bei akuter Lebensgefahr', 'KED nur beim stabilen Patienten', 'Schaufeltrage: Kopfteil zuerst zu, zuletzt auf', 'schweres SHT: keine starre HWS-Orthese (S3)'], 'TF10'],
   ['tf10-org', 'MANV – erstes Rettungsmittel?', ['Eigenschutz, Lage erkunden', 'Lagemeldung: Anzahl, Gefahren, Kräfte, LNA / OrgL', 'Gehfähige sammeln, Vorsichtung, nur Sofortmaßnahmen', 'Raum ordnen, Kräfte einweisen'], 'TF10'],
+  ['tf10-org', 'PRIOR: Welche Befunde führen zu „rot“?', ['lebensbedrohende Blutung', 'A: bewusstlos, Atemweg verlegt', 'B: Atemstörung – C: Kreislaufstörung', 'D: Bewusstseinsstörung', 'E: starke Schmerzen am Körperstamm'], 'PRIOR-Algorithmus, Notfallsanitäter – Retten Abb. 41.4'],
+  ['tf10-org', 'Amok oder Messerangriff: Welche drei Bereiche gibt es, und wer darf hinein?', ['unsicher (rot): nur Polizei', 'teilsicher (gelb): Rettungsdienst nur auf Weisung der Polizei', 'sicher (grün): Rettungsdienst'], 'Notfallsanitäter – Retten Kap. 41.2.2'],
+  ['tf10-funk', 'Statusmeldungen 1 bis 4: Was bedeuten sie?', ['1: einsatzbereit über Funk', '2: einsatzbereit auf der Wache', '3: Einsatz übernommen', '4: am Einsatzort'], 'Notfallsanitäter – Retten Tab. 15.5'],
+  ['tf10-funk', 'Statusmeldungen 5 bis 8 und 0: Was bedeuten sie?', ['5: Sprechwunsch', '6: nicht einsatzbereit', '7: einsatzgebunden (Patient im Fahrzeug)', '8: bedingt verfügbar (am Zielort)', '0: dringender Sprechwunsch'], 'Notfallsanitäter – Retten Tab. 15.5'],
+  ['tf10-funk', 'TMO und DMO: Wann nutzt du was?', ['TMO: über das Netz, zur Leitstelle', 'DMO: direkt von Gerät zu Gerät, an der Einsatzstelle oder im Funkloch', 'im DMO hört die Leitstelle nicht mit'], 'Notfallsanitäter – Retten Tab. 15.1'],
+  ['tf10-funk', 'Aus welchen Teilen besteht ein Funkgespräch?', ['Anruf: Gerufener – „von“ – eigener Rufname – „kommen“', 'Antwort: „hier“ – Rufname – „kommen“', 'Nachricht, Bestätigung mit „verstanden“', 'Schluss mit „Ende“'], 'Notfallsanitäter – Retten Kap. 15.3.2 (DV 810)'],
+  ['tf10-funk', 'Wann darfst du die Notruftaste am Funkgerät drücken, und wie sprichst du den Notruf?', ['nur bei Gefahr für Leib oder Leben der Einsatzkräfte', '3-mal „mayday“, „hier“ + Rufname', 'Standort und Lage', '„mayday, kommen“'], 'Notfallsanitäter – Retten Kap. 15.3.3'],
+  ['tf10-funk', 'Voranmeldung in der Klinik nach SAA/BPR: Wofür steht ZOABCDE?', ['Z: Zeiten (Ankunft)', 'O: Opening – Alter, Ereignis, Verdachtsdiagnose, Dringlichkeit', 'A bis D: Befunde nach ABCD', 'E: Extras, z. B. Gerinnungshemmer, Infektion'], 'SAA/BPR 2025 S. 82'],
   ['tf10-org', 'MANV – Raumordnung und Führung?', ['Gefahrenbereich → Patientenablage → Behandlungsplatz → Bereitstellungsraum', 'LNA: medizinisch, Transportprioritäten', 'OrgL: Organisation, Taktik', 'Abfahrt nur mit Freigabe'], 'TF10'],
   ['tf10-org', 'Warntafel und GAMS?', ['oben Kemler-Zahl, unten UN-Nummer; X = kein Wasser', 'keine Tafel ≠ kein Gefahrgut; leere Tafel = mehrere Stoffe', 'GAMS: Gefahr erkennen, Absperren (50 / 100 m), Menschenrettung, Spezialkräfte'], 'TF10'],
   ['tf10-org', 'CBRN-Verdacht – was tun?', ['mehrere Personen mit gleichen Symptomen = CBRN annehmen', 'Abstand 50–100 m, gegen den Wind, nachalarmieren', 'Spot-Dekon: Augen → Nase / Rachen → Wunden → Haut', 'nie kontaminiert in den RTW'], 'TF10'],

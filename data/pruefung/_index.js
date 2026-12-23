@@ -20,12 +20,12 @@ window.ET_PRUEF = {
   ],
   module: {
     // ---------- Klausur 1 (Themenbereiche 2 und 4)
-    'k1-basis': { t: 'Basismaßnahmen & Gefahrenabwehr', kurz: 'Eigenschutz, <c>ABCDE, Lagerung und Transport', lern: ['tf2-abcde', 'tf10-org'], mehr: [['#/herangehensweise', '🧭', 'Herangehensweise', 'Von der Einsatzstelle bis zur Übergabe']] },
+    'k1-basis': { t: 'Basismaßnahmen & Gefahrenabwehr', kurz: 'Eigenschutz, <c>ABCDE, Lagerung und Transport', lern: ['tf2-abcde', 'tf2-anam', 'tf10-org'], dat: 'k1-basis', pre: 'k1b', n: 32, p: 131, mehr: [['#/herangehensweise', '🧭', 'Herangehensweise', 'Von der Einsatzstelle bis zur Übergabe']] },
     'k1-atemweg': { t: 'Atemweg & Beatmung', kurz: 'Hilfsmittel, Techniken, CPAP / NIV', lern: ['tf3-a', 'tf3-tech', 'tf3-beat'], dat: 'k1-atemweg', pre: 'k1a', n: 32, p: 136, mehr: [['#/invasiv', '💉', 'Invasive Maßnahmen', 'Schritt für Schritt nach SAA']] },
     'k1-rea': { t: 'Reanimation', kurz: 'ALS, PLS, NLS und die Phase danach', lern: ['tf5-als', 'tf5-pls', 'tf5-rosc', 'tf5-bes'], dat: 'k1-rea', pre: 'k1r', n: 40, p: 169, mehr: [['#/reanimation/megacode', '⚡', 'Megacode', 'Szenarien nach ALS und PLS']] },
     'k1-technik': { t: 'Zugänge & invasive Maßnahmen', kurz: 'i.v., i.o., i.m., nasal, Entlastungspunktion, Kardioversion', lern: ['tf9-inv', 'tf4-rhythm'], dat: 'k1-technik', pre: 'k1t', n: 32, p: 133, mehr: [['#/skills', '🖐️', 'Skill-Trainer', 'Maßnahmen in der richtigen Reihenfolge']] },
     'k1-hygiene': { t: 'Hygiene & Infektionsschutz', kurz: 'Desinfektion, Schutzausrüstung, Infektionstransport', lern: ['tf10-hyg'], dat: 'k1-hygiene', pre: 'k1y', n: 32, p: 133 },
-    'k1-konzept': { t: 'Algorithmen & Einsatzkonzepte', kurz: 'SAA / BPR anwenden, Großschadenslage', lern: ['tf2-ls', 'tf10-org'], mehr: [['#/leitsymptome', '🩺', 'Leitsymptome', 'Behandlungspfade nach BPR']] },
+    'k1-konzept': { t: 'Algorithmen & Einsatzkonzepte', kurz: 'SAA / BPR anwenden, Funk, MANV, Amoklage', lern: ['tf2-ls', 'tf10-funk', 'tf10-org', 'tf10-psych'], dat: 'k1-konzept', pre: 'k1m', n: 32, p: 135, mehr: [['#/leitsymptome', '🩺', 'Leitsymptome', 'Behandlungspfade nach BPR']] },
     // ---------- Klausur 2 (Themenbereich 7)
     'k2-herz': { t: 'Herz, Kreislauf & EKG', kurz: 'ACS, Rhythmusstörungen, Schock, Sepsis', lern: ['tf4-ekg', 'tf4-rhythm', 'tf4-acs', 'tf4-schock'], dat: 'k2-herz', pre: 'k2h', n: 24, p: 99, mehr: [['#/ekg', '📈', 'EKG-Trainer', 'Rhythmus und STEMI erkennen']] },
     'k2-atmung': { t: 'Atmung', kurz: 'Asthma, COPD, Lungenödem, Lungenembolie', lern: ['tf3-krank', 'tf3-beat'], dat: 'k2-atmung', pre: 'k2l', n: 23, p: 100 },

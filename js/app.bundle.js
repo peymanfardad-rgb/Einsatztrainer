@@ -7700,7 +7700,7 @@ window.ET_LERN = {
     { id: 'tf9', n: 9, name: 'Pharmakologie, Analgesie & invasive Maßnahmen', subs: [
       ['tf9-allg', 'Allgemeine Pharmakologie'], ['tf9-analg', 'Analgesie & Analgosedierung'], ['tf9-saa', 'SAA-Medikamente'], ['tf9-inv', 'Invasive Maßnahmen & Zugänge'], ['tf9-gerin', 'Gerinnung, Antikoagulanzien & Dauermedikation']] },
     { id: 'tf10', n: 10, name: 'Einsatztaktik, Organisation, Kommunikation, Hygiene & Recht', subs: [
-      ['tf10-recht', 'Kommunikation, CRM & Recht'], ['tf10-haft', 'Schweigepflicht, Haftung & Verkehrsrecht'], ['tf10-rdrecht', 'Rettungsdienst- & Katastrophenschutzrecht'], ['tf10-arbeit', 'Arbeitsrecht & Arbeitsschutz'], ['tf10-qm', 'Qualitätsmanagement, CIRS & Datenschutz'], ['tf10-wirt', 'Wirtschaft, Kosten & Umwelt'], ['tf10-gesund', 'Gesundheitssystem & Rettungsdienst im Vergleich'], ['tf10-beruf', 'Beruf, Zusammenarbeit & lebenslanges Lernen'], ['tf10-hyg', 'Hygiene & Infektionsschutz'], ['tf10-org', 'Einsatzorganisation, MANV & Gefahrenabwehr'], ['tf10-psych', 'Belastung, Psychohygiene & Einsatznachsorge'], ['tf10-engl', 'Medizinisches Fachenglisch']] }
+      ['tf10-recht', 'Kommunikation, CRM & Recht'], ['tf10-haft', 'Schweigepflicht, Haftung & Verkehrsrecht'], ['tf10-rdrecht', 'Rettungsdienst- & Katastrophenschutzrecht'], ['tf10-arbeit', 'Arbeitsrecht & Arbeitsschutz'], ['tf10-qm', 'Qualitätsmanagement, CIRS & Datenschutz'], ['tf10-wirt', 'Wirtschaft, Kosten & Umwelt'], ['tf10-gesund', 'Gesundheitssystem & Rettungsdienst im Vergleich'], ['tf10-beruf', 'Beruf, Zusammenarbeit & lebenslanges Lernen'], ['tf10-hyg', 'Hygiene & Infektionsschutz'], ['tf10-org', 'Einsatzorganisation, MANV & Gefahrenabwehr'], ['tf10-funk', 'Funk, Status & Leitstelle'], ['tf10-psych', 'Belastung, Psychohygiene & Einsatznachsorge'], ['tf10-engl', 'Medizinisches Fachenglisch']] }
   ],
   fragen: []
 };
@@ -8433,7 +8433,7 @@ window.ET_LERN.karten.push(
 window.ET_LERN.quellen.TF2 = 'Themenfeld-2-Kompendium (Sources/Themenfelder)';
 window.ET_LERN.themen.push(
   {
-    sub: 'tf2-abcde', stand: '23.11.2026',
+    sub: 'tf2-abcde', stand: '23.12.2026',
     kurz: 'Das **<c>ABCDE-Schema** ordnet die Erstuntersuchung nach Lebensgefahr: **Treat first what kills first.** Jedes gefundene Problem wird sofort behandelt, bevor der nächste Buchstabe kommt – der Primary Survey dauert nur rund 90 Sekunden.',
     abschnitte: [
       { t: 'Warum die Reihenfolge zählt', p: [
@@ -8458,6 +8458,22 @@ window.ET_LERN.themen.push(
         '**schwere Herzinsuffizienz** (Lungenödem, Orthopnoe, gestaute Halsvenen)',
         'Schon **ein** Zeichen = instabiler Patient: Notarzt nachfordern, zügig handeln, engmaschig re-evaluieren.'
       ], q: 'SAA/BPR 2025, PDF-S. 76 (Instabilitäten); Themenfeld-2-Kompendium, PDF-S. 3' },
+      { t: 'Grenzwerte: Wann ist der Patient instabil? (BPR)', tab: [['Schritt', 'Zeichen und Grenzwerte'],
+        ['<c>', 'anhaltend spritzende Blutung, ausgeprägte Blässe'],
+        ['A', 'gefährdeter Atemweg, Schnarchen, Gurgeln, Stridor, Verlegung durch Erbrochenes, Blut oder Fremdkörper'],
+        ['B', 'Atemfrequenz **unter 8 oder über 30**/min, SpO₂ **unter 90 %**, Einziehungen, krankhaftes Atemgeräusch'],
+        ['C', 'RRsys **unter 80 oder über 200** mmHg, Herzfrequenz **unter 40 oder über 130**/min, schwache Pulse, Rekapillarisierung **über 2 Sekunden**, kühle oder feuchte Haut'],
+        ['D', 'bewusstlos oder eingetrübt, Lähmung, Gefühlsstörung, Blutzucker entgleist'],
+        ['E', 'Unterkühlung oder Überwärmung, schlechter Gesamteindruck']
+      ], p: [
+        'Der BPR Schock nennt für den **Schock** RRsys **unter 90** mmHg. Ein Patient kann also im Schock sein, bevor er die Grenze von 80 erreicht.',
+        'Diese Werte gelten für **Erwachsene**. Ein einzelner Wert ersetzt nicht den Blick auf den Patienten.'
+      ], q: '<c>ABCDE – Instabilitäten, SAA/BPR 2025 S. 76; BPR Schock S. 106' },
+      { t: 'Basismonitoring und Verlauf', p: [
+        '**Basismonitoring (BPR):** EKG mit Herzfrequenz, Atemfrequenz, SpO₂ mit Pulsfrequenz, Blutdruck systolisch und diastolisch. Dazu nach Lage Blutzucker, Temperatur, Kapnografie.',
+        '**Erneut beurteilen**: nach jeder Maßnahme, bei jeder Änderung, vor und nach dem Umlagern, vor der Abfahrt. Kritische Patienten etwa alle 5 Minuten, stabile etwa alle 15 Minuten.',
+        'Den **Verlauf** aufschreiben: Ein einzelner Blutdruck sagt wenig, drei Werte zeigen die Richtung.'
+      ], q: 'BPR Basismaßnahmen S. 73 und <c>ABCDE S. 75 (SAA/BPR 2025); Abstände: Grundlagenwissen (Lehrbuch)' },
       { t: 'Sauerstoff nach SAA – zielwertgesteuert', tab: [['Situation', 'Ziel'],
         ['ohne Hyperkapnierisiko', 'SpO₂ **92–96 %**'],
         ['mit Hyperkapnierisiko (COPD, Mukoviszidose, Thoraxdeformität, neuromuskulär, BMI > 40)', 'SpO₂ **88–92 %**'],
@@ -8682,9 +8698,23 @@ window.ET_LERN.themen.push(
     quellen: ['Themenfeld-2-Kompendium, PDF-S. 12–17', 'Schemata & Scores (SAA/BPR 2025)', 'SAA/BPR 2025, PDF-S. 77']
   },
   {
-    sub: 'tf2-ls', stand: '23.11.2026',
+    sub: 'tf2-ls', stand: '23.12.2026',
     kurz: 'Leitsymptome sind der Einstieg, wenn die Diagnose noch offen ist. Die BPR geben je Leitsymptom einen Pfad vor: **Dyspnoe, kritische Blutung, Schock, kurzzeitige Bewusstlosigkeit, nichttraumatischer Brustschmerz, Schmerzen, neurologisches Defizit**. Ziel: die lebensbedrohlichen Ursachen zuerst ausschließen.',
     abschnitte: [
+      { t: 'BPR und SAA: So arbeitest du damit', p: [
+        '**BPR** (Behandlungspfad) = der **Weg**: Was tue ich bei diesem Leitsymptom oder Krankheitsbild, in welcher Reihenfolge? **SAA** (Standard-Arbeitsanweisung) = das **Werkzeug**: Wie führe ich eine Maßnahme durch, wie dosiere ich ein Medikament?',
+        '**Reihenfolge:** Basismaßnahmen und <c>ABCDE → BPR zum **Leitsymptom** → BPR zum **Krankheitsbild** → passende SAA → neu beurteilen.',
+        '**Unterscheiden sich die Werte**, gilt der BPR für sein Krankheitsbild, die SAA bleibt die allgemeine Regel. Beispiel Sauerstoff: SAA 92–96 %, BPR Akutes Koronarsyndrom 94–96 % – und dort nur bei Hypoxie, Atemnot oder Herzschwäche, nicht routinemäßig über 90 %.',
+        '**Kontraindikationen:** Was in einer SAA unter **„keine Anwendung, wenn …“** steht, ist für Notfallsanitäter **absolut**, solange kein (Tele-)Notarzt beteiligt ist. Viele Medikamenten-SAA haben dazu eine zweite Liste: „Anwendung nach sorgfältiger Nutzen-/Risiko-Abwägung“. Beispiel Acetylsalicylsäure: Überempfindlichkeit gegen den Wirkstoff = keine Anwendung; Asthmaanfall = abwägen.',
+        '**Freigabe:** SAA und BPR gelten erst, wenn die **Ärztliche Leitung Rettungsdienst** sie bei euch freigegeben hat. Sie trägt die Anordnungsverantwortung, du die **Durchführungsverantwortung**.',
+        '**Notarzt:** Bei kritischen Patienten in der Regel dazurufen. Du entscheidest nach Zustand, Risiko, Nutzen für den Patienten und Zeitvorteil bis zur Klinik. Auch wenn du ihn abbestellst, muss der Patient **ärztlich gesehen** werden.',
+        'Fehlt eine Freigabe und besteht Lebensgefahr, kann **§ 2a NotSanG** greifen: gelernt und beherrscht, Arzt nicht rechtzeitig da, Maßnahme nötig und zumutbar.'
+      ], q: 'SAA/BPR 2025, Vorwort S. 8–10, SAA Medikamente S. 40, SAA Acetylsalicylsäure S. 43; SAA Sauerstoff S. 68; BPR Akutes Koronarsyndrom; § 2a NotSanG' },
+      { t: 'Wege im BPR: Brustschmerz und Schock', p: [
+        '**Brustschmerz ohne Verletzung:** Basismaßnahmen mit **Blutdruck an beiden Armen**, **12-Kanal-EKG**. Dann der Reihe nach: akutes Koronarsyndrom? Pneumothorax? Lungenembolie? akutes Aortensyndrom? Bei „ja“ weiter mit diesem BPR, sonst Schmerztherapie und Transport.',
+        '**Schock:** RRsys unter 90 mmHg, Rekapillarisierung verlängert, blass, kaltschweißig, unruhig, eingetrübt. Dann fragen: Trauma? kardiogen? Anaphylaxie? Sepsis? Dehydratation? Jede Antwort führt zum passenden BPR.',
+        'Der BPR stellt keine Diagnose. Er sorgt dafür, dass die **gefährlichen Ursachen zuerst** geprüft werden.'
+      ], q: 'BPR Nichttraumatischer Brustschmerz S. 102, BPR Schock S. 106 (SAA/BPR 2025)' },
       { t: 'Dyspnoe – vier Mechanismen', p: [
         '**Obstruktion** (Asthma, COPD): halber Bronchiendurchmesser = **16-facher** Widerstand (Hagen-Poiseuille); bei COPD „Air Trapping“ mit Überblähung.',
         '**Kardiales Lungenödem**: Linksherzversagen → Flüssigkeit in den Alveolen, Rasselgeräusche, Orthopnoe.',
@@ -8797,6 +8827,7 @@ window.ET_LERN.fragen.push(
   ['tf2-scores', 'Wann darf der NotSan nach SAA Heparin bei Verdacht auf Lungenembolie geben?', ['Wells ≥ 5 UND sPESI ≥ 1', 'Wells ≥ 5 allein', 'sPESI ≥ 1 allein', 'bei jeder Atemnot'], [0], 'Beide Bedingungen; vorher Dissektion, Blutung und laufende Antikoagulation ausschließen.', 'SAA Heparin'],
   ['tf2-scores', 'Welche Herzfrequenz zählt im sPESI?', ['≥ 110/min', '> 100/min', '> 120/min', '< 60/min'], [0], 'Wells: > 100/min (1,5 Punkte), sPESI: ≥ 110/min (1 Punkt).', 'TF2'],
   // ---- tf2-ls
+  ['tf2-ls', 'In einer SAA steht „keine Anwendung, wenn …“. Wie verbindlich ist das, solange kein Notarzt oder Telenotarzt beteiligt ist?', ['absolut: Das Medikament wird nicht gegeben', 'eine Empfehlung, die der Notfallsanitäter abwägen darf', 'nur bei Kindern verbindlich', 'nur bei Betäubungsmitteln verbindlich'], [0], 'Abwägen darf hier nur ein Arzt. Für andere Punkte gibt es in der SAA eine eigene Liste „nach sorgfältiger Nutzen-/Risiko-Abwägung“.', 'SAA/BPR 2025 S. 8 und 40'],
   ['tf2-ls', 'Um wie viel steigt der Atemwegswiderstand, wenn sich der Bronchusdurchmesser halbiert?', ['16-fach', '2-fach', '4-fach', '8-fach'], [0], 'Hagen-Poiseuille: Widerstand ~ 1/r⁴.', 'TF2'],
   ['tf2-ls', 'Schock mit gestauten Halsvenen – welche Formen kommen in Frage?', ['kardiogen', 'obstruktiv (Spannungspneu, LAE, Tamponade)', 'hypovolämisch', 'anaphylaktisch in der Frühphase'], [0, 1], 'Beim Volumenmangel sind die Halsvenen flach.', 'TF2'],
   ['tf2-ls', 'Wie lautet die Stufenfolge bei einer starken Extremitätenblutung?', ['Druck – Druckverband – Tourniquet', 'Tourniquet – Druckverband – Druck', 'Hochlagern – Kühlen – Druck', 'Abwarten – Druckverband'], [0], 'Bei lebensbedrohlicher Blutung sofort Tourniquet.', 'TF2'],
@@ -8816,6 +8847,7 @@ window.ET_LERN.karten.push(
   ['tf2-abcde', 'Sauerstoff-Zielwerte nach SAA?', ['ohne Hyperkapnierisiko 92–96 %', 'mit Hyperkapnierisiko 88–92 %', '15 l/min ohne Ziel: Reanimation/kritisch krank, schwere Atemnot, CO, Tauchunfall', 'Sonderfälle laut BPR (Schlaganfall, nach ROSC / Beatmung): 94–98 %'], 'SAA Sauerstoff; BPR Schlaganfall / Post-ROSC'],
   ['tf2-abcde', 'Was zählt als Hyperkapnierisiko (SAA)?', ['COPD', 'Mukoviszidose', 'Thoraxdeformität', 'neuromuskuläre Erkrankungen', 'Adipositas mit BMI > 40'], 'SAA Sauerstoff'],
   ['tf2-abcde', 'Lagerung nach Leitbefund?', ['Atemnot/Lungenödem: Oberkörper hoch, Beine tief', 'Bewusstlos mit Atmung: stabile Seitenlage', 'Volumenmangel ohne Trauma: Schocklage', 'arterieller Verschluss: tief und weich'], 'TF2'],
+  ['tf2-abcde', 'Instabil nach BPR: Grenzwerte für Atemfrequenz, SpO₂, Blutdruck und Herzfrequenz (Erwachsene)?', ['Atemfrequenz unter 8 oder über 30/min', 'SpO₂ unter 90 %', 'RRsys unter 80 oder über 200 mmHg', 'Herzfrequenz unter 40 oder über 130/min'], '<c>ABCDE – Instabilitäten, SAA/BPR 2025 S. 76'],
   ['tf2-abcde', 'Permissive Hypotension – wann ja, wann nein?', ['Ja: Polytrauma mit Blutung ohne SHT (RRsys ca. 80–90 mmHg bis zur Blutstillung)', 'Nein: mit SHT – Gehirn braucht Perfusionsdruck'], 'TF2'],
   ['tf2-abcde', 'Was tun, wenn sich der Patient verschlechtert?', ['Untersuchung abbrechen', 'wieder bei <c>/A beginnen', 'bei Pulslosigkeit Reanimation'], 'TF2'],
   ['tf2-abcde', 'Was ist „10-for-10“?', ['10 Sekunden Team-Time-out', 'für die nächsten 10 Minuten: Lage, Arbeitsdiagnose, Aufgaben, Plan B'], 'TF2'],
@@ -8849,6 +8881,7 @@ window.ET_LERN.karten.push(
   ['tf2-scores', 'NEXUS – die 5 Kriterien?', ['kein Mittellinien-Druckschmerz', 'keine Neurologie', 'wach und orientiert (GCS 15)', 'keine Intoxikation', 'keine ablenkende Verletzung', 'alle Nein → Verzicht möglich'], 'Schemata & Scores (SAA/BPR 2025)'],
   ['tf2-scores', 'Heparin bei LAE-Verdacht durch NotSan?', ['Wells ≥ 5 UND sPESI ≥ 1', '5.000 I.E. i.v. (SAA Heparin)', 'vorher Dissektion, Blutung, laufende Antikoagulation ausschließen'], 'SAA Heparin'],
   // ---- tf2-ls
+  ['tf2-ls', 'BPR und SAA – was ist der Unterschied?', ['BPR: der Weg bei Leitsymptom oder Krankheitsbild', 'SAA: wie eine Maßnahme oder ein Medikament angewendet wird', 'bei Unterschieden gilt der BPR für sein Krankheitsbild'], 'SAA/BPR 2025 S. 8–10'],
   ['tf2-ls', 'Die vier Schockformen?', ['hypovolämisch', 'kardiogen', 'distributiv (Anaphylaxie, Sepsis, neurogen)', 'obstruktiv (Spannungspneu, LAE, Tamponade)'], 'TF2'],
   ['tf2-ls', 'Big Five beim Brustschmerz?', ['akutes Koronarsyndrom', 'Aortendissektion', 'Lungenembolie', 'Spannungspneumothorax', 'Perikardtamponade / Boerhaave'], 'TF2'],
   ['tf2-ls', 'Blutstillung an der Extremität – Stufen?', ['Druck', 'Druckverband', 'Tourniquet (handbreit oberhalb, nicht über Gelenk)', 'Rumpfübergang: Wundpacking'], 'TF2'],
@@ -13192,7 +13225,7 @@ window.ET_LERN.themen.push(
     quellen: ['Themenfeld-10-Kompendium, PDF-S. 13–15', 'SAA/BPR 2025, PDF-S. 73–74, 157–158']
   },
   {
-    sub: 'tf10-org', stand: '10.12.2026',
+    sub: 'tf10-org', stand: '23.12.2026',
     kurz: 'Einsatztaktik beginnt **vor** dem Patienten: Gefahren nach **AAAA-C-EEEE**, Fahrzeugaufstellung, PSA (BPR Basismaßnahmen). Dann Lagerung, Rettungsmittel, Luftrettung und Rettungstechnik – und beim **MANV** der Wechsel von der Individual- zur Katastrophenmedizin mit Vorsichtung, Raumordnung und Gefahrgut-Kennzeichnung.',
     abschnitte: [
       { t: 'BPR Basismaßnahmen: Sicherheit zuerst', p: [
@@ -13225,6 +13258,33 @@ window.ET_LERN.themen.push(
         'Schwerem SHT: keine starre HWS-Orthese (Halsvenen → ICP), stattdessen MILS, Headblocks, Vakuummatratze (S3 / Lehrbuch)',
         'Helmabnahme zu zweit (einer stabilisiert, einer zieht kippend ab, dann MILS); **Rautek** nur bei akuter Lebensgefahr; KED nur beim stabilen Patienten; Schaufeltrage: Kopfteil zuerst zu, zuletzt auf; Spineboard nicht für lange Transporte'
       ], q: 'SAA/BPR 2025, PDF-S. 29–31; Themenfeld-10-Kompendium, PDF-S. 17' },
+      { t: 'Gefahren an der Einsatzstelle: Beispiele', tab: [['Gefahr', 'Woran du sie erkennst', 'Was du tust'],
+        ['Verkehr', 'Kurve, Nebel, Dunkelheit', 'absichern, Warnkleidung, Polizei und Feuerwehr'],
+        ['Atemgifte (z. B. CO)', 'Warnmelder, mehrere Personen mit denselben Beschwerden', 'sofort hinaus, Feuerwehr'],
+        ['Elektrizität', 'gerissene Leitung, Trafo, Oberleitung', 'Abstand: unter 1.000 Volt **1 m**, darüber **5 m**. **Leitung am Boden oder Spannung unbekannt: 20 m.** Warten, bis Fachleute abgeschaltet haben'],
+        ['Einsturz, Absturz', 'Risse, Schieflage, Kante, Baugrube', 'nicht betreten, Feuerwehr'],
+        ['Brand, Explosion', 'Rauch, Gasgeruch, auslaufender Kraftstoff', 'Abstand, Zündquellen vermeiden, Feuerwehr'],
+        ['Angstreaktion', 'Panik, Mensch will flüchten oder springen', 'ruhig ansprechen, Fluchtweg frei halten'],
+        ['Gewalt', 'Streit, Alkohol, Waffe', 'Rückzug, Polizei; nie den Fluchtweg versperren']
+      ], p: [
+        'Gegen jede Gefahr gibt es drei Ansätze: **Ursache** bekämpfen (Motor aus), **Wirkung** unterbrechen (Schutzkleidung, absperren) oder das **bedrohte Objekt** entfernen (Patient herausholen). Geht nichts davon sicher: **Rückzug**.',
+        '**Warum 20 Meter?** Die 5 m des BPR schützen vor einem Überschlag durch die Luft. Liegt eine Leitung am Boden, steht auch der **Boden** unter Strom (**Spannungstrichter**). Zwischen deinen Füßen entsteht dann eine **Schrittspannung**. Stehst du schon zu nah: mit **sehr kleinen Schritten** weggehen.'
+      ], q: 'BPR Basismaßnahmen S. 73–74, BPR Stromunfall S. 159–160 (1 m / 5 m), SAA/BPR 2025; 20 m und Schrittspannung: DGUV Fachbereich Feuerwehren, „Elektrische Gefahren an der Einsatzstelle“ (Gefahrenbereich 20 m bei herabgefallenem Leiterseil), Brandwacht Bayern / Bayernwerk; Beispiele: Grundlagenwissen' },
+      { t: 'Kohlenmonoxid: Gefahr ohne Geruch', p: [
+        'CO ist **farblos und geruchlos**. Quellen: Gastherme, Holzkohlegrill in der Wohnung, Generator, Kamin, Brand.',
+        '**Verdacht:** Kopfschmerz, Übelkeit, Schwindel bei **mehreren Personen** oder Tieren im selben Raum, im Freien wird es besser; CO-Warngerät am Rucksack schlägt an.',
+        '**Handeln:** sofort alle hinaus, Fenster und Türen nur öffnen, wenn es ohne Zeitverlust geht; niemand geht wieder hinein. Feuerwehr nachfordern, sie misst und lüftet. Personen zählen.',
+        'Ab welchem **Messwert** ihr euch zurückzieht, steht in eurer örtlichen Anweisung. Im Zweifel: hinaus.',
+        '**SpO₂ täuscht:** Das normale Gerät hält CO-Hämoglobin für Sauerstoff-Hämoglobin und zeigt gute Werte.',
+        '**Behandlung:** 15 l/min Sauerstoff **ohne Zielwert**, bei Bedarf CPAP. Bei Bewusstlosen, Schwangeren und Schwerkranken an eine Druckkammer denken, Zielklinik früh absprechen.'
+      ], q: 'SAA Sauerstoff S. 68, SAA CPAP/NIV S. 28, BPR Intoxikation S. 141 (SAA/BPR 2025); Themenfeld-6-Kompendium, PDF-S. 16–18' },
+      { t: 'Lage erkunden und melden', p: [
+        '**Vier Blicke:** Frontalansicht – Beteiligte befragen – Zugänge prüfen – einmal rundherum.',
+        '**Erste Rückmeldung sofort, auf Sicht:** Stimmt der Ort? Stimmt das Stichwort? Offensichtliche Gefahren? Bei vielen Verletzten das Wort **„MANV“** und eine geschätzte Zahl.',
+        '**Zweite Rückmeldung nach der Erkundung:** Was ist passiert, wie viele (liegend / gehfähig), welche Gefahren, was fehlt (Rettungsmittel, Notarzt, Feuerwehr, Polizei), Anfahrt und Sammelplatz, wer führt und wie ist er erreichbar.',
+        '**Beispiel:** „Bestätige Verkehrsunfall, zwei Pkw, drei Patienten, einer eingeklemmt. Kraftstoff läuft aus. Benötige zwei weitere RTW, Notarzt und Feuerwehr. Anfahrt nur von Süden.“',
+        '**Führen ist ein Kreislauf:** Lage feststellen – planen – Auftrag geben – prüfen, dann von vorn.'
+      ], q: 'Prüfungswissen Kap. 15 (vier Phasen der Lageerkundung); Notfallsanitäter – Retten Kap. 41.1.3; Inhalt der Lagemeldung: MAN-Richtlinie Bayern 2025, Anlage Ersteinschätzung (andere Länder ähnlich)' },
       { t: 'MANV: Organisation', p: [
         '**MANV**: die Regelvorhaltung reicht nicht mehr (DIN 13050); Ziel ist, vermeidbare Todesfälle zu verhindern; Katastrophe = Infrastruktur zerstört, behördlich festgestellt',
         '**Erstes Rettungsmittel**: keine Einzelversorgung – Eigenschutz / Lage erkunden, **Lagemeldung** (Anzahl, Gefahren, Kräfte, LNA / OrgL), Gehfähige sammeln, **Vorsichtung** mit nur lebensrettenden Sofortmaßnahmen, Raum ordnen, Kräfte einweisen',
@@ -13237,8 +13297,47 @@ window.ET_LERN.themen.push(
         ['II', 'gelb', 'schwer verletzt – dringliche Behandlung (z. B. nicht gehfähig)'],
         ['III', 'grün', 'leicht verletzt – spätere Behandlung (gehfähig)'],
         ['IV', 'blau', 'ohne Überlebenschance – nur ärztlich, nur bei Ressourcenmangel'],
-        ['V / ex', 'schwarz', 'tot – Feststellung nur durch den Arzt']
-      ], q: 'Themenfeld-10-Kompendium, PDF-S. 19–20 (Lehrbuch)' },
+        ['EX (Kennzeichnung)', 'schwarz', 'tot – Feststellung nur durch den Arzt'],
+        ['B (Kennzeichnung)', 'weiß', 'Betroffene: unverletzt, brauchen Betreuung']
+      ], p: [
+        'EX und B sind **keine Sichtungskategorien**, sondern Kennzeichnungen. In Lehrbüchern steht für Tote auch „SK V“.',
+        '**Sichtung** ist ärztlich. Was der Rettungsdienst macht, heißt **Vorsichtung**. Sie vergibt nur **rot, gelb und grün**.'
+      ], q: 'Themenfeld-10-Kompendium, PDF-S. 19–20 (Lehrbuch); Einteilung nach den Sichtungs-Konsensuskonferenzen des BBK (in: MAN-Richtlinie Bayern 2025, Anlage)' },
+      { t: 'Vorsichtung mit PRIOR', tab: [['Frage', 'Antwort „ja“', 'Sofortmaßnahme'],
+        ['lebensbedrohende Blutung?', '**rot**', 'Blutung stoppen, schnellstmöglich transportieren'],
+        ['A: bewusstlos oder Atemweg (drohend) verlegt?', '**rot**', 'Atemweg frei machen, Seitenlage'],
+        ['B: Atemstörung?', '**rot**', 'Atemweg frei machen'],
+        ['C: Kreislaufstörung?', '**rot**', 'starke Blutung stoppen'],
+        ['D: Bewusstseinsstörung?', '**rot**', '–'],
+        ['E: starke Schmerzen am Körperstamm?', '**rot**', '–'],
+        ['liegt oder kann nicht ohne Hilfe gehen?', '**gelb**', '–'],
+        ['alles „nein“', '**grün**', 'zur Sammelstelle']
+      ], p: [
+        'Vor der ersten Frage: **Anschlag** oder **CBRN-Gefahr**? Dann erst nach der Rettung aus dem Gefahrenbereich durch Polizei oder Feuerwehr.',
+        '**Zu zweit:** Eine Person liest vor und schreibt, die andere untersucht. Etwa eine Minute pro Patient, **zuerst die Liegenden**.',
+        'Nur zwei Dinge werden behandelt: **Atemweg frei machen und starke Blutungen stoppen**. Kein Zugang, keine Infusion, keine Reanimation, solange zu wenige Helfer da sind.',
+        'Jeder bekommt eine **Anhängekarte**. Ändert sich der Zustand, wird **neu gesichtet**. Welcher Algorithmus gilt (PRIOR, mSTaRT), legt dein Rettungsdienst fest.'
+      ], q: 'PRIOR-Algorithmus der DGKM/BBK in: Notfallsanitäter – Retten Abb. 41.4 (am Bild geprüft) und Kap. 41.1.4' },
+      { t: 'Raumordnung beim MANV', tab: [['Ort', 'Aufgabe'],
+        ['Gefahrenbereich', 'nur Feuerwehr oder Polizei, sie holen die Verletzten heraus'],
+        ['Patientenablage', 'erster Sammelplatz **außerhalb** der Gefahr: Vorsichtung und Sofortmaßnahmen'],
+        ['Behandlungsplatz', 'Versorgung, bis der Transport möglich ist'],
+        ['Rettungsmittelhalteplatz', 'Fahrzeuge warten auf ihren Transportauftrag, nahe am Ausgang des Behandlungsplatzes'],
+        ['Bereitstellungsraum', 'Kräfte warten auf einen Einsatzauftrag'],
+        ['Sammelraum', 'Leichtverletzte und Unverletzte werden betreut']
+      ], p: [
+        'Fahrzeuge so abstellen, dass An- und Abfahrt frei bleiben. **Besatzung bleibt beim Fahrzeug**, niemand fährt ohne Auftrag ab.'
+      ], q: 'Notfallsanitäter – Retten Kap. 41.1.3' },
+      { t: 'Besondere Einsatzlage: Amok, Terror, Messerangriff', tab: [['Bereich', 'Gefahr durch Täter', 'Wer darf hinein?', 'Was wird gemacht?'],
+        ['unsicher (rot)', 'unmittelbar', '**nur Polizei**', 'Täter stoppen, Verletzte herausbringen, Tourniquet'],
+        ['teilsicher (gelb)', 'nicht ausgeschlossen', 'Rettungsdienst nur **auf Weisung der Polizei** (manche Konzepte: gar nicht)', 'Blutung stoppen, Atemweg, Brustkorb entlasten, schnell hinaus'],
+        ['sicher (grün)', 'keine', 'Rettungsdienst', 'weiter versorgen, transportieren']
+      ], p: [
+        '**Die Polizei führt**, nicht die Feuerwehr. Bist du zuerst da: nicht hineingehen, Abstand, auf die Polizei warten, Funk besetzt halten.',
+        'Motto: **„Stop the bleeding and clear the scene“** – Blutung stoppen und schnell weg.',
+        '**Kein Behandlungsplatz** und keine große Fahrzeugsammlung: Gefahr eines zweiten Anschlags. Fahrzeug in **Fluchtrichtung**, Rückzugsweg frei.',
+        'Verletzte werden an einer **geschützten Patientenablage** von der Polizei übernommen. Auch Patienten können Täter sein: Auf Waffen achten, Polizei prüft.'
+      ], q: 'Notfallsanitäter – Retten Kap. 41.2; Konzepte sind Ländersache' },
       { t: 'Gefahrgut und CBRN', p: [
         'Orange Warntafel: **oben Gefahrnummer (Kemler)**, unten **UN-Nummer**; verdoppelte Ziffer = erhöhte Gefahr (33 Benzin, 30 Diesel); **X = gefährliche Reaktion mit Wasser** (z. B. X423 / 1428 Natrium)',
         'Keine Tafel heißt nicht „kein Gefahrgut“ (Freigrenzen); leere Tafel = mehrere Stoffe',
@@ -13259,12 +13358,93 @@ window.ET_LERN.themen.push(
       'Beckenschlinge über die Beckenkämme legen – richtig: Höhe Trochanter major.'
     ],
     abw: [
+      { gilt: 'BBK-Konsens: Es gibt **vier Sichtungskategorien (I–IV)**; Tote bekommen die Kennzeichnung **EX**, Unverletzte **B**.', lb: '„SK V“ (schwarz) für Tote' },
       { gilt: 'SAA Tourniquet: ca. **5–10 cm proximal**, gelenkfern, nicht über Kleidung.', lb: 'Tourniquet „5–7 cm proximal“' },
       { gilt: 'Die SAA Achsengerechte Immobilisation regelt die **Reposition von Frakturen**; die HWS-Regel ist S3 / Lehrbuch.', lb: 'HWS-Regel beim SHT als „SAA Achsengerechte Immobilisation“' },
       { gilt: 'BPR Polytrauma nennt **Sturz > 3 m, Ejektion, Fraktur langer Röhrenknochen**, nicht den Tod eines Insassen.', lb: 'Schockraum bei „Tod eines Insassen“' }
     ],
     links: [['inv', 'tourniquet'], ['inv', 'becken'], ['inv', 'achse'], ['score', 'nexus'], ['algo', 'blutung'], ['algo', 'schock'], ['fall', 'trauma'], ['fall', 'spannungspneu'], ['fall', 'becken'], ['fall', 'wirbelsaeule'], ['fall', 'co'], ['fall', 'strom'], ['fall', 'venacava'], ['fall', 'hypothermie'], ['fall', 'alkylphosphat']],
     quellen: ['Themenfeld-10-Kompendium, PDF-S. 16–21', 'SAA/BPR 2025, PDF-S. 29–31, 73–74, 154']
+  },
+  {
+    sub: 'tf10-funk', stand: '23.12.2026',
+    kurz: 'Funk verbindet dich mit der **Leitstelle** und mit anderen Einheiten. Du musst die **Statusmeldungen** kennen, ein **Gespräch** richtig führen, einen **Notruf** absetzen können und wissen, was am Funk **geheim** bleibt.',
+    abschnitte: [
+      { t: 'Digitalfunk: Das musst du wissen', p: [
+        '**BOS** = Behörden und Organisationen mit Sicherheitsaufgaben: Polizei, Feuerwehr, Technisches Hilfswerk und der Rettungsdienst, wenn er **im öffentlichen Auftrag** fährt. Nur sie dürfen den BOS-Funk nutzen.',
+        '**TMO (Netzbetrieb):** Das Gerät ist über eine Basisstation mit dem Netz verbunden. Reichweite bundesweit, Standard für das Gespräch mit der Leitstelle.',
+        '**DMO (Direktbetrieb):** Gerät spricht direkt mit Gerät, **ohne Netz**. Für die Einsatzstelle, in Tiefgaragen oder Funklöchern. Reichweite nur kurz, die Leitstelle hört nicht mit.',
+        '**Rufgruppe:** Nur wer in derselben Gruppe ist, hört mit. Bei großen Einsätzen bekommt der Rettungsdienst eine eigene Gruppe.',
+        '**Vorteile gegenüber Analogfunk:** verschlüsselt, bessere Sprachqualität, eigene Notruftaste, Ortung und Datenübertragung möglich.',
+        'Schlechter Empfang? **Standort wechseln**, oft genügen wenige Meter.'
+      ], q: 'Notfallsanitäter – Retten Kap. 15.1–15.2; Notfallsanitäter Heute Kap. 54.1' },
+      { t: 'Statusmeldungen', tab: [['Status', 'Bedeutung', 'Wann drückst du?'],
+        ['1', 'einsatzbereit über Funk', 'frei, unterwegs'],
+        ['2', 'einsatzbereit auf der Wache', 'zurück auf der Wache'],
+        ['3', 'Einsatz übernommen', 'beim Ausrücken'],
+        ['4', 'am Einsatzort', 'beim Ankommen'],
+        ['5', 'Sprechwunsch', 'du willst mit der Leitstelle sprechen'],
+        ['6', 'nicht einsatzbereit', 'defekt, Desinfektion, außer Dienst'],
+        ['7', 'einsatzgebunden', 'Patient ist im Fahrzeug, Abfahrt zur Klinik'],
+        ['8', 'bedingt verfügbar', 'am Zielort, z. B. Klinik'],
+        ['9', 'örtlich festgelegt', 'je nach Leitstelle, z. B. Quittung, Anmeldung'],
+        ['0', '**dringender** Sprechwunsch (Analogfunk: Notruf)', 'es eilt, z. B. Notarzt sofort']
+      ], p: [
+        'Ein Tastendruck ersetzt ein Gespräch und hält den Funk frei. Die Leitstelle sieht Fahrzeug und Uhrzeit, die Zeiten stehen später im **Einsatzprotokoll**.',
+        '**Status 9** und Einzelheiten sind **nicht überall gleich**. Es gilt die Liste deiner Leitstelle.'
+      ], q: 'Notfallsanitäter – Retten Tab. 15.5; Notfallsanitäter Heute Kap. 54.1.5; Einsatzprotokoll: Grundlagenwissen' },
+      { t: 'Ein Funkgespräch führen', p: [
+        '**Erst denken, dann drücken, dann sprechen.** Taste drücken und etwa eine Sekunde warten, sonst fehlt der Anfang.',
+        '**Ablauf:** Anruf – Antwort – Nachricht – Bestätigung – Ende.',
+        '„**Leitstelle Musterstadt von** Rotkreuz Musterstadt 1/83/2, **kommen**.“ – „**Hier** Leitstelle Musterstadt, **kommen**.“ – „Benötigen Notarzt, Patient bewusstlos, **kommen**.“ – „**Verstanden**, Notarzt ist alarmiert, **kommen**.“ – „**Verstanden, Ende**.“',
+        'Zuerst wird der **Gerufene** genannt, dann „von“ und der eigene Rufname. Fragen beginnen mit dem Wort **„Frage“**.',
+        '**Durchsage** an mehrere: „Hier … an alle …“, Nachricht, „ich wiederhole“, Nachricht.',
+        'Kurz, sachlich, in „Sie“-Form. **Keine Namen von Patienten**, wenn es nicht unbedingt nötig ist.'
+      ], q: 'Notfallsanitäter – Retten Kap. 15.3 (nach DV 810); Notfallsanitäter Heute Kap. 54.1.3' },
+      { t: 'Buchstabieren und Zahlen', p: [
+        'Schwierige Namen und Straßen werden **buchstabiert**: A Anton, B Berta, C Cäsar, D Dora, E Emil, F Friedrich, G Gustav, H Heinrich, I Ida, J Julius, K Kaufmann, L Ludwig, M Martha, N Nordpol, O Otto, P Paula, Q Quelle, R Richard, S Samuel (auch Siegfried), T Theodor, U Ulrich, V Viktor, W Wilhelm, X Xanthippe, Y Ypsilon, Z Zacharias.',
+        'Für Büro und Telefon gibt es seit 2022 eine neue Tafel mit **Städtenamen** (DIN 5009: Aachen, Berlin, Chemnitz …). Beide werden verstanden. Welche ihr am Funk nutzt, legt deine Leitstelle fest.',
+        'Die Zahl 2 heißt **„zwo“**, damit sie nicht mit „drei“ verwechselt wird. Wichtige Zahlen einzeln sprechen: „eins-fünf“ statt „fünfzehn“.',
+        'Zahlen und Medikamente lässt du dir **wiederholen**.'
+      ], q: 'Notfallsanitäter – Retten Tab. 15.3 und 15.4; Notfallsanitäter Heute Tab. 54.1; Zahlen einzeln, Wiederholung: Grundlagenwissen' },
+      { t: 'Notruf über Funk', p: [
+        'Nur bei **Gefahr für Leib oder Leben der Einsatzkräfte**. Für einen kritischen Patienten nimmst du den dringenden Sprechwunsch.',
+        '**Digitalfunk:** **Notruftaste** drücken. Laufende Gespräche werden unterbrochen, das Mikrofon ist eine Zeit lang offen, alle sehen, wer ruft.',
+        '**Gesprochen:** „**Mayday, mayday, mayday, hier** Rotkreuz Musterstadt 1/83/2, Hauptstraße 5, werden mit Messer bedroht, **mayday, kommen**.“',
+        'Danach: in Sicherheit bringen, Fahrzeug verriegeln, Polizei abwarten. Versehentlich ausgelöst? Sofort bei der Leitstelle **aufklären**.'
+      ], q: 'Notfallsanitäter – Retten Kap. 15.3.3 (nach FwDV 7); Verhalten danach: Grundlagenwissen' },
+      { t: 'Funk und Verschwiegenheit', p: [
+        'Was am Funk gesagt wird, ist **nicht öffentlich**. Fremde dürfen BOS-Funk weder abhören noch weitererzählen (**§ 5 TDDDG**).',
+        'Wer ein Funkgespräch unbefugt **aufnimmt** oder die Aufnahme weitergibt, macht sich strafbar (**§ 201 StGB**). Das gilt auch für ein Video von der Einsatzfahrt, auf dem der Funk zu hören ist.',
+        'Für Patientendaten gilt zusätzlich die **Schweigepflicht** (§ 203 StGB). Am Funk nur sagen, was die Leitstelle wirklich braucht.',
+        'Handfunkgerät nie unbeaufsichtigt lassen, leise stellen, wenn Angehörige danebenstehen. Verlust **sofort melden**, damit das Gerät gesperrt wird.'
+      ], q: '§ 5 TDDDG, §§ 201, 203 StGB (gesetze-im-internet.de, Stand 23.12.2026); Notfallsanitäter – Retten Kap. 15.1.3; Umgang mit dem Gerät: Grundlagenwissen' },
+      { t: 'Klinik anmelden (ZOABCDE)', tab: [['Buchstabe', 'Inhalt'],
+        ['Z', 'Zeiten: wann gemeldet, **wann Ankunft**'],
+        ['O', 'Opening: Alter, Geschlecht, was ist passiert, **Verdachtsdiagnose**, seit wann, Dringlichkeit'],
+        ['A', 'Atemweg: frei, gefährdet, gesichert'],
+        ['B', 'Atmung: Sauerstoff, CPAP, beatmet'],
+        ['C', 'Kreislauf: stabil oder instabil, Blutung, Reanimation'],
+        ['D', 'Neurologie: wach, erweckbar, bewusstlos, BE-FAST'],
+        ['E', 'Extras: Verletzungen, **Gerinnungshemmer**, Infektion, Schwangerschaft']
+      ], p: [
+        'Beispiel: „Ankunft in 15 Minuten. Mann, 64, Verdacht auf STEMI seit einer Stunde, sofort Herzkatheter. A frei, B 3 Liter Sauerstoff, C stabil 130/80, D wach, E nimmt Apixaban.“'
+      ], q: 'Handreichung Patientenanmeldung, SAA/BPR 2025 S. 82' }
+    ],
+    merke: [
+      'Denken – drücken – warten – sprechen.',
+      'TMO mit Netz zur Leitstelle, DMO direkt an der Einsatzstelle.',
+      'Status 5 = Sprechwunsch, Status 0 = dringender Sprechwunsch.',
+      'Notruftaste nur, wenn das Team selbst in Gefahr ist.',
+      'Status 9 ist überall anders: Liste der eigenen Leitstelle lernen.'
+    ],
+    fallen: [
+      'Die Notruftaste für einen kritischen Patienten drücken – dafür ist Status 0 da. Der Notruf gilt der Gefahr für die Einsatzkräfte.',
+      'Beim Anruf zuerst den eigenen Namen nennen – zuerst kommt der Gerufene, dann „von“ und der eigene Rufname.',
+      'Im Keller auf DMO umschalten und die Leitstelle rufen – im Direktbetrieb hört sie dich nicht.'
+    ],
+    links: [['algo', 'schock']],
+    quellen: ['Notfallsanitäter – Retten Kap. 15, PDF-S. 279–287', 'Notfallsanitäter Heute Kap. 54, PDF-S. 1307–1326', 'SAA/BPR 2025 S. 82', '§ 5 TDDDG, §§ 201, 203 StGB (Stand 23.12.2026)']
   },
   {
     sub: 'tf10-psych', stand: '20.12.2026',
@@ -13485,6 +13665,15 @@ window.ET_LERN.fragen.push(
   ['tf10-org', 'Welche Kriterien nennt der BPR Polytrauma zur Schockraumalarmierung?', ['RRsys < 90 mmHg, HF > 120/min oder Schockindex > 0,9', 'GCS ≤ 12, SpO₂ < 90 %, AF < 10 oder > 29/min', 'Anlage eines Tourniquet, instabiles Becken, instabiler Thorax', 'Tod eines Mitinsassen als Pflichtkriterium'], [0, 1, 2], 'Sollte-Kriterien: Sturz > 3 m, Ejektion, Fraktur langer Röhrenknochen.', 'SAA/BPR 2025, PDF-S. 154'],
   ['tf10-org', 'Ein bewusstloser Motorradfahrer trägt einen Integralhelm. Wie nimmst du ihn ab?', ['zu zweit', 'Helfer 1 stabilisiert Kopf und Unterkiefer von vorn bzw. unten', 'Helfer 2 weitet den Helm und zieht ihn kippend nach hinten ab, dann MILS', 'allein durch kräftigen Zug nach oben'], [0, 1, 2], 'Indikation: Bewusstseinsstörung, Atemprobleme, Erbrechen.', 'TF10'],
   ['tf10-org', 'Welche Aufgaben hat das ersteintreffende Rettungsmittel beim MANV?', ['Eigenschutz und Lageerkundung', 'Lagemeldung mit Patientenzahl, LNA / OrgL nachfordern', 'Vorsichtung mit nur lebensrettenden Sofortmaßnahmen', 'den schwersten Patienten sofort selbst in die Klinik fahren'], [0, 1, 2], 'Ohne Freigabe verlässt kein Patient die Einsatzstelle.', 'TF10'],
+  ['tf10-org', 'PRIOR: Ein Patient ist wach, atmet normal, hat einen guten Puls und starke Schmerzen im Bauch. Welche Farbe bekommt er?', ['rot', 'gelb', 'grün', 'blau'], [0], 'Starke Schmerzen am Körperstamm weisen auf eine innere Verletzung hin und führen bei PRIOR zu SK I.', 'PRIOR-Algorithmus, Notfallsanitäter – Retten Abb. 41.4'],
+  ['tf10-org', 'Messerangriff mit mehreren Verletzten, der Täter ist noch nicht gefasst. Was gilt für den ersten RTW?', ['außerhalb des Gefahrenbereichs auf die Polizei warten', 'die Polizei führt den Einsatz', 'sofort zum nächsten Verletzten gehen', 'einen Behandlungsplatz direkt am Tatort aufbauen'], [0, 1], 'Im unsicheren Bereich arbeitet nur die Polizei.', 'Notfallsanitäter – Retten Kap. 41.2'],
+  ['tf10-org', 'Drei Bewohner einer Wohnung haben Kopfschmerzen und Übelkeit, die SpO₂ ist bei allen 99 %. Was tust du sofort?', ['alle sofort ins Freie bringen', 'die Feuerwehr nachfordern', 'in der Wohnung ein 12-Kanal-EKG schreiben', 'Kohlenmonoxid ausschließen, weil die SpO₂ gut ist'], [0, 1], 'Gleiche Beschwerden bei mehreren Personen: an CO denken. Die SpO₂ täuscht.', 'BPR Basismaßnahmen S. 73; SAA Sauerstoff S. 68'],
+  ['tf10-funk', 'Welche Statusmeldung passt, wenn du mit dem Patienten in die Klinik losfährst?', ['Status 7', 'Status 3', 'Status 4', 'Status 1'], [0], 'Status 7 = einsatzgebunden, Patient im Fahrzeug. In der Klinik folgt Status 8.', 'Notfallsanitäter – Retten Tab. 15.5'],
+  ['tf10-funk', 'Du brauchst für einen bewusstlosen Patienten sofort einen Notarzt, der Funk ist stark belegt. Was drückst du im Digitalfunk?', ['Status 0 (dringender Sprechwunsch)', 'Status 5 (Sprechwunsch)', 'die Notruftaste', 'Status 6'], [0], 'Die Notruftaste ist für Gefahr für die Einsatzkräfte da.', 'Notfallsanitäter – Retten Kap. 15.3.3 und Tab. 15.5'],
+  ['tf10-funk', 'Was unterscheidet DMO von TMO?', ['DMO funktioniert direkt von Gerät zu Gerät', 'DMO braucht kein Netz', 'im DMO hört die Leitstelle immer mit', 'DMO hat die größere Reichweite'], [0, 1], 'TMO läuft über Basisstationen, DMO nur auf kurze Entfernung.', 'Notfallsanitäter – Retten Tab. 15.1'],
+  ['tf10-funk', 'Du rufst die Leitstelle über Funk. Wie lautet dein erster Satz?', ['„Leitstelle Musterstadt von Rotkreuz Musterstadt 1/83/2, kommen.“', '„Rotkreuz Musterstadt 1/83/2 an Leitstelle, bitte melden.“', '„Hallo Leitstelle, hier ist der RTW.“', '„Leitstelle, Ende.“'], [0], 'Zuerst der Gerufene, dann „von“ und der eigene Rufname, zum Schluss „kommen“.', 'Notfallsanitäter – Retten Kap. 15.3.2 (DV 810)'],
+  ['tf10-funk', 'Ein Kollege filmt die Einsatzfahrt, im Video ist der Funk zu hören. Was gilt?', ['Das unbefugte Aufnehmen von Funkgesprächen ist strafbar', 'Auch das Weitergeben des Videos ist verboten', 'Es ist erlaubt, wenn keine Patienten zu sehen sind', 'Es ist erlaubt, wenn der Kanal privat ist'], [0, 1], 'Das nichtöffentlich gesprochene Wort ist geschützt.', '§ 201 StGB, § 5 TDDDG (Stand 23.12.2026)'],
+  ['tf10-funk', 'Wer darf den BOS-Funk nutzen?', ['Polizei und Feuerwehr', 'der Rettungsdienst im öffentlichen Auftrag', 'jeder mit einem Funkgerät', 'die Presse bei Großeinsätzen'], [0, 1], 'BOS = Behörden und Organisationen mit Sicherheitsaufgaben.', 'Notfallsanitäter – Retten Kap. 15.1.3'],
   ['tf10-org', 'Was darf in der nichtärztlichen Vorsichtung nicht vergeben werden?', ['SK IV (blau, ohne Überlebenschance)', 'die Todesfeststellung', 'SK I (rot)', 'SK III (grün)'], [0, 1], 'Beides bleibt dem Arzt / LNA vorbehalten.', 'TF10'],
   ['tf10-org', 'Ein LKW trägt die Tafel „X423 / 1428“. Was bedeutet das?', ['X = gefährliche Reaktion mit Wasser', '1428 ist die UN-Nummer (Natrium)', 'oben steht die Gefahrnummer (Kemler-Zahl)', 'mit viel Wasser löschen und spülen'], [0, 1, 2], 'Absperren (≥ 50 m / ≥ 100 m, gegen den Wind), Feuerwehr / Spezialkräfte.', 'TF10'],
   ['tf10-org', 'In welcher Reihenfolge dekontaminierst du bei der Spot-Dekontamination?', ['Augen, dann Nasen-Rachen-Raum', 'dann nicht versorgte Wunden', 'zuletzt kontaminierte Haut', 'zuerst die Haut, Augen zuletzt'], [0, 1, 2], 'Kleidung vom sauberen zum kontaminierten Bereich hin aufschneiden; Wärmeerhalt.', 'TF10'],
@@ -13569,6 +13758,14 @@ window.ET_LERN.karten.push(
   ['tf10-org', 'Tourniquet und Beckenschlinge nach SAA?', ['Tourniquet: 5–10 cm proximal, gelenkfern, nicht über Kleidung, Uhrzeit', 'zuziehen bis Blutung steht – sonst venöse Stauung', 'Beckenschlinge: Höhe Trochanter major, Knie fixiert, leicht innenrotiert'], 'SAA/BPR 2025, PDF-S. 29–30'],
   ['tf10-org', 'Rettungstechnik – Grenzen?', ['Rautek nur bei akuter Lebensgefahr', 'KED nur beim stabilen Patienten', 'Schaufeltrage: Kopfteil zuerst zu, zuletzt auf', 'schweres SHT: keine starre HWS-Orthese (S3)'], 'TF10'],
   ['tf10-org', 'MANV – erstes Rettungsmittel?', ['Eigenschutz, Lage erkunden', 'Lagemeldung: Anzahl, Gefahren, Kräfte, LNA / OrgL', 'Gehfähige sammeln, Vorsichtung, nur Sofortmaßnahmen', 'Raum ordnen, Kräfte einweisen'], 'TF10'],
+  ['tf10-org', 'PRIOR: Welche Befunde führen zu „rot“?', ['lebensbedrohende Blutung', 'A: bewusstlos, Atemweg verlegt', 'B: Atemstörung – C: Kreislaufstörung', 'D: Bewusstseinsstörung', 'E: starke Schmerzen am Körperstamm'], 'PRIOR-Algorithmus, Notfallsanitäter – Retten Abb. 41.4'],
+  ['tf10-org', 'Amok oder Messerangriff: Welche drei Bereiche gibt es, und wer darf hinein?', ['unsicher (rot): nur Polizei', 'teilsicher (gelb): Rettungsdienst nur auf Weisung der Polizei', 'sicher (grün): Rettungsdienst'], 'Notfallsanitäter – Retten Kap. 41.2.2'],
+  ['tf10-funk', 'Statusmeldungen 1 bis 4: Was bedeuten sie?', ['1: einsatzbereit über Funk', '2: einsatzbereit auf der Wache', '3: Einsatz übernommen', '4: am Einsatzort'], 'Notfallsanitäter – Retten Tab. 15.5'],
+  ['tf10-funk', 'Statusmeldungen 5 bis 8 und 0: Was bedeuten sie?', ['5: Sprechwunsch', '6: nicht einsatzbereit', '7: einsatzgebunden (Patient im Fahrzeug)', '8: bedingt verfügbar (am Zielort)', '0: dringender Sprechwunsch'], 'Notfallsanitäter – Retten Tab. 15.5'],
+  ['tf10-funk', 'TMO und DMO: Wann nutzt du was?', ['TMO: über das Netz, zur Leitstelle', 'DMO: direkt von Gerät zu Gerät, an der Einsatzstelle oder im Funkloch', 'im DMO hört die Leitstelle nicht mit'], 'Notfallsanitäter – Retten Tab. 15.1'],
+  ['tf10-funk', 'Aus welchen Teilen besteht ein Funkgespräch?', ['Anruf: Gerufener – „von“ – eigener Rufname – „kommen“', 'Antwort: „hier“ – Rufname – „kommen“', 'Nachricht, Bestätigung mit „verstanden“', 'Schluss mit „Ende“'], 'Notfallsanitäter – Retten Kap. 15.3.2 (DV 810)'],
+  ['tf10-funk', 'Wann darfst du die Notruftaste am Funkgerät drücken, und wie sprichst du den Notruf?', ['nur bei Gefahr für Leib oder Leben der Einsatzkräfte', '3-mal „mayday“, „hier“ + Rufname', 'Standort und Lage', '„mayday, kommen“'], 'Notfallsanitäter – Retten Kap. 15.3.3'],
+  ['tf10-funk', 'Voranmeldung in der Klinik nach SAA/BPR: Wofür steht ZOABCDE?', ['Z: Zeiten (Ankunft)', 'O: Opening – Alter, Ereignis, Verdachtsdiagnose, Dringlichkeit', 'A bis D: Befunde nach ABCD', 'E: Extras, z. B. Gerinnungshemmer, Infektion'], 'SAA/BPR 2025 S. 82'],
   ['tf10-org', 'MANV – Raumordnung und Führung?', ['Gefahrenbereich → Patientenablage → Behandlungsplatz → Bereitstellungsraum', 'LNA: medizinisch, Transportprioritäten', 'OrgL: Organisation, Taktik', 'Abfahrt nur mit Freigabe'], 'TF10'],
   ['tf10-org', 'Warntafel und GAMS?', ['oben Kemler-Zahl, unten UN-Nummer; X = kein Wasser', 'keine Tafel ≠ kein Gefahrgut; leere Tafel = mehrere Stoffe', 'GAMS: Gefahr erkennen, Absperren (50 / 100 m), Menschenrettung, Spezialkräfte'], 'TF10'],
   ['tf10-org', 'CBRN-Verdacht – was tun?', ['mehrere Personen mit gleichen Symptomen = CBRN annehmen', 'Abstand 50–100 m, gegen den Wind, nachalarmieren', 'Spot-Dekon: Augen → Nase / Rachen → Wunden → Haut', 'nie kontaminiert in den RTW'], 'TF10'],
@@ -35994,12 +36191,12 @@ window.ET_PRUEF = {
   ],
   module: {
     // ---------- Klausur 1 (Themenbereiche 2 und 4)
-    'k1-basis': { t: 'Basismaßnahmen & Gefahrenabwehr', kurz: 'Eigenschutz, <c>ABCDE, Lagerung und Transport', lern: ['tf2-abcde', 'tf10-org'], mehr: [['#/herangehensweise', '🧭', 'Herangehensweise', 'Von der Einsatzstelle bis zur Übergabe']] },
+    'k1-basis': { t: 'Basismaßnahmen & Gefahrenabwehr', kurz: 'Eigenschutz, <c>ABCDE, Lagerung und Transport', lern: ['tf2-abcde', 'tf2-anam', 'tf10-org'], dat: 'k1-basis', pre: 'k1b', n: 32, p: 131, mehr: [['#/herangehensweise', '🧭', 'Herangehensweise', 'Von der Einsatzstelle bis zur Übergabe']] },
     'k1-atemweg': { t: 'Atemweg & Beatmung', kurz: 'Hilfsmittel, Techniken, CPAP / NIV', lern: ['tf3-a', 'tf3-tech', 'tf3-beat'], dat: 'k1-atemweg', pre: 'k1a', n: 32, p: 136, mehr: [['#/invasiv', '💉', 'Invasive Maßnahmen', 'Schritt für Schritt nach SAA']] },
     'k1-rea': { t: 'Reanimation', kurz: 'ALS, PLS, NLS und die Phase danach', lern: ['tf5-als', 'tf5-pls', 'tf5-rosc', 'tf5-bes'], dat: 'k1-rea', pre: 'k1r', n: 40, p: 169, mehr: [['#/reanimation/megacode', '⚡', 'Megacode', 'Szenarien nach ALS und PLS']] },
     'k1-technik': { t: 'Zugänge & invasive Maßnahmen', kurz: 'i.v., i.o., i.m., nasal, Entlastungspunktion, Kardioversion', lern: ['tf9-inv', 'tf4-rhythm'], dat: 'k1-technik', pre: 'k1t', n: 32, p: 133, mehr: [['#/skills', '🖐️', 'Skill-Trainer', 'Maßnahmen in der richtigen Reihenfolge']] },
     'k1-hygiene': { t: 'Hygiene & Infektionsschutz', kurz: 'Desinfektion, Schutzausrüstung, Infektionstransport', lern: ['tf10-hyg'], dat: 'k1-hygiene', pre: 'k1y', n: 32, p: 133 },
-    'k1-konzept': { t: 'Algorithmen & Einsatzkonzepte', kurz: 'SAA / BPR anwenden, Großschadenslage', lern: ['tf2-ls', 'tf10-org'], mehr: [['#/leitsymptome', '🩺', 'Leitsymptome', 'Behandlungspfade nach BPR']] },
+    'k1-konzept': { t: 'Algorithmen & Einsatzkonzepte', kurz: 'SAA / BPR anwenden, Funk, MANV, Amoklage', lern: ['tf2-ls', 'tf10-funk', 'tf10-org', 'tf10-psych'], dat: 'k1-konzept', pre: 'k1m', n: 32, p: 135, mehr: [['#/leitsymptome', '🩺', 'Leitsymptome', 'Behandlungspfade nach BPR']] },
     // ---------- Klausur 2 (Themenbereich 7)
     'k2-herz': { t: 'Herz, Kreislauf & EKG', kurz: 'ACS, Rhythmusstörungen, Schock, Sepsis', lern: ['tf4-ekg', 'tf4-rhythm', 'tf4-acs', 'tf4-schock'], dat: 'k2-herz', pre: 'k2h', n: 24, p: 99, mehr: [['#/ekg', '📈', 'EKG-Trainer', 'Rhythmus und STEMI erkennen']] },
     'k2-atmung': { t: 'Atmung', kurz: 'Asthma, COPD, Lungenödem, Lungenembolie', lern: ['tf3-krank', 'tf3-beat'], dat: 'k2-atmung', pre: 'k2l', n: 23, p: 100 },
@@ -36761,7 +36958,7 @@ window.ET_ANLEITUNG = {
           ['Meine Begriffe', 'deine eigenen Erklärungen und Notizen zu Medikamenten']
         ] },
         { name: 'Prüfung', href: '#/pruefung', icon: '🎓', text: 'Vorbereitung nach dem Aufbau des Staatsexamens. Trag deinen Prüfungstermin ein und wähle, wie viel Zeit du hast: 5, 15, 45 oder 120 Minuten. Du beantwortest offene Aufgaben – in der App oder auf Papier – und vergleichst sie mit Kernpunkten und Musterlösung. Unterbrichst du, bleibt alles erhalten; bei 45 und 120 Minuten läuft die Zeit weiter. Neu im Thema? Bei 5 und 15 Minuten zeigt dir „Erst kurz lesen“ vorher die passenden Abschnitte.', items: [
-          ['Klausur 1, Klausur 2, Klausur 3', 'je Prüfungsteil Module mit Lernseiten, Quiz und Karten; offene Prüfungsaufgaben gibt es für alle Module von Klausur 2 und Klausur 3, bei Klausur 1 schon für Atemweg & Beatmung, Reanimation, invasive Maßnahmen und Hygiene. Bei 120 Minuten wählst du, welche Klausur du schreibst'],
+          ['Klausur 1, Klausur 2, Klausur 3', 'je Prüfungsteil Module mit Lernseiten, Quiz und Karten; offene Prüfungsaufgaben gibt es für alle Module der drei Klausuren. Bei 120 Minuten wählst du, welche Klausur du schreibst'],
           ['Mündliche Prüfung und Praktische Prüfung', 'was geprüft wird und womit du es in der App übst'],
           ['Eigene Notizen zu Fachwörtern', 'in Falltext, Frage, Kernpunkten und Musterlösung ein Wort markieren und „Notiz“ tippen; alle Notizen stehen unter Wissen → „Meine Begriffe“'],
           ['Prüfungssimulation', 'Fall, 30 Fragen und Megacode mit Bericht']
