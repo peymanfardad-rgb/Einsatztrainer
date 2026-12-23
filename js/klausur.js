@@ -64,7 +64,7 @@ window.ET = window.ET || {};
   }
   // Operatoren (Aufforderungsverben): was die Antwort leisten muss
   const OPS = { Nennen: 'Kurz auflisten, Stichworte genügen.', Beschreiben: 'Den Ablauf geordnet in eigenen Worten darstellen.', 'Erläutern': 'Den Zusammenhang verständlich machen und sagen, warum.', Vergleichen: 'Unterschiede und Gemeinsamkeiten gegenüberstellen.',
-    Beurteilen: 'Die Lage einschätzen und mit Regeln oder Befunden begründen.', 'Begründen': 'Gründe angeben, möglichst mit Rechtsgrundlage oder Wirkung.', Zuordnen: 'Zu jedem Punkt die passende Aufgabe nennen.', Ableiten: 'Aus den Angaben im Fall Schlüsse ziehen.' };
+    Beurteilen: 'Die Lage einschätzen und mit Regeln oder Befunden begründen.', 'Begründen': 'Gründe angeben, möglichst mit Rechtsgrundlage oder Wirkung.', Zuordnen: 'Zu jedem Punkt die passende Aufgabe nennen.', Ableiten: 'Aus den Angaben im Fall Schlüsse ziehen.', Berechnen: 'Rechenweg und Ergebnis mit Einheit angeben.', 'Übersetzen': 'Sinngemäß richtig, in einfachen, ganzen Sätzen.' };
 
   // ---------- Stand je Aufgabe / Modul ----------
   const T = () => (K().t = K().t || {});
@@ -101,7 +101,7 @@ window.ET = window.ET || {};
     return ['#/pruefung/teil/' + t.id, t.icon, t.n, `${t.t} · ${t.dauer}${any ? ` · ${any} von ${t.module.length} Modulen begonnen` : ''}`]; };
 
   route(/^\/pruefung$/, () => {
-    const g = (a) => PR.teile.filter(t => t.art === a).map(partRow), src = withTasks().map(([, m]) => m.t);
+    const g = (a) => PR.teile.filter(t => t.art === a).map(partRow), src = PR.teile.flatMap(t => { const d = t.module.filter(m => PR.module[m].dat); return !d.length ? [] : d.length === t.module.length ? [t.n + ' (alle Module)'] : d.map(m => PR.module[m].t); });
     app().innerHTML = `<div class="pagehead"><h1>Prüfung</h1><p>Vorbereitung nach dem Aufbau des Staatsexamens (NotSan-APrV).</p></div>
       ${resumeHTML()}${countdown()}
       <section class="hubg"><h2 class="tileh">Wie viel Zeit hast du?</h2>
@@ -121,7 +121,7 @@ window.ET = window.ET || {};
     app().innerHTML = `<div class="pagehead"><a class="btn ghost sm" href="#/pruefung">← Prüfung</a><h1>${esc(t.n)}</h1><p>${esc(t.t)}</p></div>
       <section class="panel"><dl class="facts pfacts"><dt>Dauer</dt><dd>${esc(t.dauer)}</dd><dt>${/\d/.test(t.tb) ? 'Themenbereiche' : 'Inhalt'}</dt><dd>${esc(t.tb)}</dd><dt>Grundlage</dt><dd>${esc(t.par)} NotSan-APrV</dd></dl><p class="note">${esc(t.wie)}</p></section>
       ${ET.hubGroup('Module', t.module.map(m => { const M = PR.module[m], s = modState(m); return ['#/pruefung/modul/' + m, M.dat ? '📝' : '📖', plain(M.t), `${plain(M.kurz)}${s.any ? ' · ' + stateLine(s) : ''}`, null, M.dat ? 'hl' : '']; }))}
-      ${t.module.some(m => PR.module[m].dat) ? '<p class="note">Hervorgehoben: Module mit offenen Prüfungsaufgaben. Die übrigen verlinken vorerst, was die App dazu schon hat.</p>' : '<p class="note">Diese Module verlinken, was die App schon hat. Offene Prüfungsaufgaben kommen nach und nach dazu.</p>'}`;
+      ${t.module.every(m => PR.module[m].dat) ? '<p class="note">Zu jedem Modul gibt es eine Lernseite und offene Prüfungsaufgaben. Die Klausur mit 120 Minuten startest du auf der Übersicht.</p>' : t.module.some(m => PR.module[m].dat) ? '<p class="note">Hervorgehoben: Module mit offenen Prüfungsaufgaben. Die übrigen verlinken vorerst, was die App dazu schon hat.</p>' : '<p class="note">Diese Module verlinken, was die App schon hat. Offene Prüfungsaufgaben kommen nach und nach dazu.</p>'}`;
   });
 
   route(/^\/pruefung\/modul\/([\w-]+)$/, (id) => {

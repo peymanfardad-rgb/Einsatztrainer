@@ -45,7 +45,7 @@ window.ET_LERN = {
     { id: 'tf9', n: 9, name: 'Pharmakologie, Analgesie & invasive Maßnahmen', subs: [
       ['tf9-allg', 'Allgemeine Pharmakologie'], ['tf9-analg', 'Analgesie & Analgosedierung'], ['tf9-saa', 'SAA-Medikamente'], ['tf9-inv', 'Invasive Maßnahmen & Zugänge'], ['tf9-gerin', 'Gerinnung, Antikoagulanzien & Dauermedikation']] },
     { id: 'tf10', n: 10, name: 'Einsatztaktik, Organisation, Kommunikation, Hygiene & Recht', subs: [
-      ['tf10-recht', 'Kommunikation, CRM & Recht'], ['tf10-haft', 'Schweigepflicht, Haftung & Verkehrsrecht'], ['tf10-rdrecht', 'Rettungsdienst- & Katastrophenschutzrecht'], ['tf10-arbeit', 'Arbeitsrecht & Arbeitsschutz'], ['tf10-qm', 'Qualitätsmanagement, CIRS & Datenschutz'], ['tf10-hyg', 'Hygiene & Infektionsschutz'], ['tf10-org', 'Einsatzorganisation, MANV & Gefahrenabwehr'], ['tf10-psych', 'Belastung, Psychohygiene & Einsatznachsorge'], ['tf10-engl', 'Medizinisches Fachenglisch']] }
+      ['tf10-recht', 'Kommunikation, CRM & Recht'], ['tf10-haft', 'Schweigepflicht, Haftung & Verkehrsrecht'], ['tf10-rdrecht', 'Rettungsdienst- & Katastrophenschutzrecht'], ['tf10-arbeit', 'Arbeitsrecht & Arbeitsschutz'], ['tf10-qm', 'Qualitätsmanagement, CIRS & Datenschutz'], ['tf10-wirt', 'Wirtschaft, Kosten & Umwelt'], ['tf10-gesund', 'Gesundheitssystem & Rettungsdienst im Vergleich'], ['tf10-beruf', 'Beruf, Zusammenarbeit & lebenslanges Lernen'], ['tf10-hyg', 'Hygiene & Infektionsschutz'], ['tf10-org', 'Einsatzorganisation, MANV & Gefahrenabwehr'], ['tf10-psych', 'Belastung, Psychohygiene & Einsatznachsorge'], ['tf10-engl', 'Medizinisches Fachenglisch']] }
   ],
   fragen: []
 };

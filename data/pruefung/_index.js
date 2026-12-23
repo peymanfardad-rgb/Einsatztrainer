@@ -41,9 +41,9 @@ window.ET_PRUEF = {
     'k3-straf': { t: 'Straf-, Zivil- & Straßenverkehrsrecht', kurz: 'Schweigepflicht, Haftung, Sonder- und Wegerecht', aprv: ['6c'], lern: ['tf10-haft', 'tf10-recht'], dat: 'k3-straf', pre: 'k3s', n: 24, p: 99, links: [['sz', 'sonderrechte'], ['sz', 'beschwerde']] },
     'k3-arbeit': { t: 'Arbeits- & Arbeitsschutzrecht', kurz: 'Arbeitszeit, Kündigung, Mutterschutz, Arbeitsunfall', aprv: ['6c'], lern: ['tf10-arbeit'], dat: 'k3-arbeit', pre: 'k3a', n: 24, p: 100, links: [['sz', 'arbeitsunfall']] },
     'k3-qm': { t: 'Qualitätsmanagement & Dokumentation', kurz: 'PDCA, CIRS, Beschwerden, Datenschutz', aprv: ['6d'], lern: ['tf10-qm'], dat: 'k3-qm', pre: 'k3q', n: 24, p: 100, links: [['sz', 'doku'], ['sz', 'beschwerde']] },
-    'k3-wirt': { t: 'Wirtschaft & Ökologie', kurz: 'Finanzierung, Vergabe, Nachhaltigkeit', aprv: ['6'], lern: [] },
-    'k3-gesund': { t: 'Gesundheitssystem & Rettungsdienst im Vergleich', kurz: 'Deutschland, Bundesländer, Europa', aprv: ['9a', '9e'], lern: [] },
-    'k3-beruf': { t: 'Beruf, Berufspolitik & Fachenglisch', kurz: 'Eigenständigkeit, Zusammenarbeit, lebenslanges Lernen', aprv: ['9b', '9c', '9d'], lern: ['tf10-engl'], links: [['sz', 'englisch']] },
+    'k3-wirt': { t: 'Wirtschaft & Ökologie', kurz: 'Finanzierung, Vergabe, Nachhaltigkeit', aprv: ['6'], lern: ['tf10-wirt'], dat: 'k3-wirt', pre: 'k3w', n: 24, p: 99 },
+    'k3-gesund': { t: 'Gesundheitssystem & Rettungsdienst im Vergleich', kurz: 'Deutschland, Bundesländer, Europa', aprv: ['9a', '9e'], lern: ['tf10-gesund'], dat: 'k3-gesund', pre: 'k3g', n: 24, p: 100 },
+    'k3-beruf': { t: 'Beruf, Berufspolitik & Fachenglisch', kurz: 'Eigenständigkeit, Zusammenarbeit, lebenslanges Lernen', aprv: ['9b', '9c', '9d'], lern: ['tf10-beruf', 'tf10-engl'], dat: 'k3-beruf', pre: 'k3p', n: 24, p: 99, links: [['sz', 'englisch']] },
     // ---------- Mündlich (§ 16)
     'm-lage': { t: 'Notfälle erkennen & bewerten', kurz: 'Themenbereich 1: Lage, Leitsymptom, Priorität', lern: ['tf2-abcde', 'tf2-unters', 'tf2-scores', 'tf2-ls'], mehr: [['#/klinische-bilder', '🔎', 'Verdachtsdiagnose üben', 'Kurze Vignette, dann begründen']] },
     'm-komm': { t: 'Kommunikation & Team', kurz: 'Themenbereiche 3 und 10: Gespräch, CRM, Übergabe', lern: ['tf2-anam', 'tf10-recht', 'tf10-psych', 'tf10-engl'], links: [['sz', 'psych'], ['sz', 'beschwerde'], ['sz', 'englisch']] },

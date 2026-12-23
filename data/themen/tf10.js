@@ -499,6 +499,246 @@ window.ET_LERN.themen.push(
     quellen: ['DSGVO, BDSG, BGB §§ 630c–h, RettG NRW §§ 7, 7a (Stand 23.12.2026)', 'Prüfungswissen Notfallsanitäter, Kap. 14', 'Notfallsanitäter Heute (2020), Kap. 9 und 55; Retten, Kap. 12', 'SAA/BPR 2025: keine Regelung zum QM-System']
   },
   {
+    sub: 'tf10-wirt', stand: '23.12.2026',
+    kurz: 'Was der Rettungsdienst **kostet**, wer ihn **bezahlt** und wie du **wirtschaftlich und umweltbewusst** arbeitest. **Neu seit 18.12.2026:** Die Notfallrettung ist eine **eigene Leistung der Krankenkassen** (§ 30 SGB V) – auch ohne Transport. Ältere Bücher beschreiben noch die alte Regelung.',
+    abschnitte: [
+      { t: 'Fixe und variable Kosten', p: [
+        '**Fixe Kosten = Vorhaltekosten**: fallen immer an, egal wie viele Einsätze es gibt – **Personal**, Fahrzeug, Gebäude. Sie machen etwa **75–80 %** aus',
+        '**Variable Kosten**: entstehen durch den einzelnen Einsatz – Kraftstoff, Verbrauchsmaterial, Medikamente (etwa 20–25 %)',
+        '**Vorhaltung** heißt: bereit sein, auch wenn gerade kein Einsatz läuft',
+        '**Personalbedarf**: Ein RTW rund um die Uhr braucht 8.760 Stunden × 2 Personen = 17.520 Stunden im Jahr. Eine Vollzeitkraft leistet nach Urlaub, Krankheit, Fortbildung und Feiertagen etwa 1.500–1.900 Stunden → rund **9 bis 12 Stellen**'
+      ], q: 'Notfallsanitäter Heute, PDF-S. 1338–1339' },
+      { t: 'Kosten eines Einsatzes berechnen', p: [
+        '**Formel**: Vorhaltekosten im Jahr ÷ Zahl der Einsätze + variable Kosten je Einsatz',
+        'Beispiel: 900.000 € ÷ 3.000 Einsätze = 300 €; + 100 € variabel = **400 € je Einsatz**',
+        '**Anteil der Vorhaltung**: 300 € ÷ 400 € = 75 %',
+        'Auf dem **Land** ist ein Einsatz teurer: Die Vorhaltekosten sind fast gleich, verteilen sich aber auf **weniger Einsätze**'
+      ], q: 'Notfallsanitäter Heute, PDF-S. 1339; Zahlen erfunden' },
+      { t: 'Wirtschaftlichkeit und ihre Grenzen', p: [
+        '**Wirtschaftlichkeitsgebot (§ 12 SGB V)**: Leistungen müssen **ausreichend, zweckmäßig und wirtschaftlich** sein und dürfen das **Maß des Notwendigen nicht überschreiten** – bezahlt wird mit Beiträgen aller Versicherten',
+        '**Effektivität**: Wird das Ziel erreicht? **Effizienz**: Verhältnis von Aufwand und Ergebnis',
+        '**Grenze**: Sparen darf niemanden gefährden. Geringe Auslastung ist kein Beweis für Verschwendung',
+        'Der Träger muss **bedarfsgerecht und flächendeckend** versorgen; ob eine Wache nötig ist, entscheidet der **Bedarfsplan** (Eintreffzeiten!)'
+      ], q: '§ 12 SGB V; §§ 2a, 6, 12 RettG NRW (Stand 23.12.2026); Notfallsanitäter Heute, PDF-S. 1339' },
+      { t: 'Notfallrettung als Kassenleistung', p: [
+        '**§ 30 SGB V (seit 18.12.2026)**: Bei einem **rettungsdienstlichen Notfall** – Anhaltspunkte für unmittelbare Lebensgefahr oder ohne sofortige Versorgung drohende schwere Schäden – besteht Anspruch auf **medizinische Notfallrettung**',
+        'Drei Teile: **Notfallmanagement** (Notruf, Vermittlung, telefonische Anleitung) · **notfallmedizinische Versorgung** (vor Ort und unterwegs, Notarzt auch telemedizinisch) · **Notfalltransport** in die nächste geeignete Einrichtung',
+        '**Früher**: nur „Fahrkosten“ (§ 60), an den Transport geknüpft – ein Fehlanreiz. **Heute**: Versorgung vor Ort zählt **auch ohne Transport**',
+        'Transportiert wird nach **medizinischem Bedarf und Patientenwille**, nie wegen der Abrechnung'
+      ], q: '§§ 12, 30 SGB V; Gesetz zur Reform der Notfallversorgung, BGBl. 2026 I Nr. 383' },
+      { t: 'Zuzahlung und Kostenträger', tab: [['Situation', 'Wer zahlt?'],
+        ['Notfall, gesetzlich versichert', '**Krankenkasse**; Zuzahlung **15 €** (Versorgung und Transport zusammen nur einmal), eingezogen von der Kasse; Belastungsgrenze 2 % (chronisch Kranke 1 %) des Jahreseinkommens'],
+        ['Arbeits-, Wege-, Schulunfall', '**gesetzliche Unfallversicherung** (Berufsgenossenschaft / Unfallkasse)'],
+        ['Privat versichert', 'Patient bekommt die **Rechnung**, Versicherung erstattet'],
+        ['Nicht versichert', 'grundsätzlich selbst'],
+        ['**Krankenfahrt**', 'ohne Betreuung (Taxi, Mietwagen, eigenes Auto)'],
+        ['**Krankentransport**', 'mit medizinisch-fachlicher Betreuung (KTW), kein Notfall; in der Regel ärztlich verordnet, teils genehmigungspflichtig'],
+        ['Für die Abrechnung dokumentieren', 'Personalien, Kasse und Versichertennummer, **Unfallart**, Zeiten, Ziel, Befunde und Maßnahmen, Rettungsmittel']
+      ], q: '§§ 30, 60–62 SGB V; §§ 2, 8 SGB VII; § 192 VVG (Stand 23.12.2026)' },
+      { t: 'Wie die Vergütung entsteht', p: [
+        '**Verbände der Krankenkassen** und die nach Landesrecht zuständigen **Leistungserbringer** schließen **Verträge** über die Entgelte (§ 133 SGB V)',
+        'Grundlage: offengelegte **Kostenkalkulation** und Bedarfsplanung; nur Kosten der Notfallrettung, keine anderen öffentlichen Aufgaben',
+        'Keine Einigung → **Schiedsstelle**',
+        '**Übergang bis 1. Dezember 2027**: Abrechnung nach alter Regelung möglich. In NRW setzen die Träger bisher **Gebühren per Satzung** fest (§ 14 RettG NRW, Änderung im Landtag)'
+      ], q: '§ 133 SGB V; § 14 RettG NRW (Stand 23.12.2026)' },
+      { t: 'Vergabe und Bereichsausnahme', p: [
+        'Der Träger überträgt die Durchführung durch **öffentlich-rechtlichen Vertrag**, in NRW höchstens **fünf Jahre**; danach wird neu entschieden (Leistungsfähigkeit, Eignung, Qualität, Kosten, Hilfe beim Massenanfall)',
+        'Öffentliche Aufträge müssen normalerweise nach **Vergaberecht** ausgeschrieben werden',
+        '**Bereichsausnahme (§ 107 Abs. 1 Nr. 4 GWB)**: gilt nicht für die Notfallrettung durch **gemeinnützige Organisationen**; reiner **Krankentransport** fällt nicht unter die Ausnahme. Fair und nachvollziehbar entscheiden muss der Träger trotzdem'
+      ], q: '§ 13 RettG NRW; § 107 GWB (Stand 23.12.2026); Auslegung EuGH: Grundlagenwissen' },
+      { t: 'Wirtschaftlich handeln im Alltag', p: [
+        'Material erst **öffnen, wenn es gebraucht** wird',
+        'Lager: **zuerst verbrauchen, was zuerst abläuft**; Mindest- und Höchstbestand; feste Zuständigkeit für die Verfallskontrolle; bald Ablaufendes weitergeben oder für Übungen nutzen',
+        'Fahrzeug und Geräte pflegen, Mängel früh melden, schnell wieder einsatzbereit sein',
+        '**Vollständig dokumentieren** – sonst kann nicht abgerechnet werden'
+      ], q: 'Grundlagenwissen' },
+      { t: 'Abfall: vermeiden, trennen, entsorgen', p: [
+        '**Abfallhierarchie (§ 6 KrWG)**: 1. Vermeidung · 2. Vorbereitung zur Wiederverwendung · 3. Recycling · 4. sonstige Verwertung (z. B. Energie) · 5. Beseitigung',
+        '**Spitze und scharfe Gegenstände** (AS 18 01 01): sofort in den stich- und bruchfesten Behälter',
+        '**Verbände, Einwegkleidung** mit Blut (AS 18 01 04): dichter, reißfester Sack, nicht nachsortieren',
+        '**Infektiöser Abfall** (AS 18 01 03*): gekennzeichneter, dicht verschlossener Spezialbehälter',
+        '**Altarzneimittel** (AS 18 01 09) getrennt sammeln, nie in den Ausguss; BtM nach eigenen Regeln; Papier und Verpackung zu den Wertstoffen'
+      ], q: '§ 6 KrWG; Abfallverzeichnis-Verordnung; § 11 BioStoffV (Stand 23.12.2026)' },
+      { t: 'Nachhaltigkeit im Rettungsdienst', p: [
+        'Drei Säulen: **ökologisch** (Umwelt), **ökonomisch** (dauerhaft gut wirtschaften), **sozial** (Menschen schützen, z. B. Dienstpläne, elektrische Trage)',
+        '**Rangfolge**: Patienten- und Eigenschutz gehen vor – Hygiene und Umweltschutz schließen sich aber nicht aus: Mehrweg, wo Aufbereitung sicher ist; Desinfektionsmittel nach Plan; Handschuhe nur bei Indikation',
+        '**Energie**: Motor im Stand aus, Stromanschluss in der Halle, vorausschauend fahren, Reifendruck, LED, Elektrofahrzeuge prüfen, unnötige Fahrten durch Telemedizin und gute Disposition vermeiden',
+        '**Klimawandel**: mehr Hitzenotfälle, Unwetter und Hochwasser, Allergien und neue Infektionen, höhere Belastung in Schutzkleidung, Medikamente vor Hitze schützen'
+      ], q: 'Grundlagenwissen' }
+    ],
+    merke: [
+      'Etwa drei Viertel oder mehr der Kosten sind Vorhaltung – vor allem Personal.',
+      'Kosten je Einsatz = Vorhaltekosten ÷ Einsätze + variable Kosten.',
+      'Seit 18.12.2026: Notfallrettung ist eigene Kassenleistung, auch ohne Transport; Zuzahlung 15 €.',
+      'Arbeits-, Wege- und Schulunfälle zahlt die Unfallversicherung – immer nachfragen und dokumentieren.',
+      'Sparen ja, aber nie auf Kosten der Sicherheit.'
+    ],
+    fallen: [
+      'Geringe Auslastung mit schlechter Wirtschaftlichkeit gleichsetzen.',
+      'Glauben, ohne Transport gebe es kein Geld (alte Rechtslage).',
+      'Kanülen in den Restmüll oder Müllsack werfen.',
+      'Krankenfahrt und Krankentransport verwechseln.'
+    ],
+    abw: [
+      { gilt: 'Seit 18.12.2026 ist die Notfallrettung **eigenständige Leistung** nach § 30 SGB V, Zuzahlung **15 €**.', lb: 'Rettungsdienst als „Fahrkosten“ nach § 60 SGB V, Zuzahlung höchstens 10 € (Notfallsanitäter Heute 2020)' }
+    ],
+    links: [['fall', 'hypo'], ['sz', 'verweigerung']],
+    quellen: ['SGB V, SGB VII, KrWG, AVV, GWB, RettG NRW (Stand 23.12.2026)', 'Gesetz zur Reform der Notfallversorgung vom 14.12.2026 (BGBl. 2026 I Nr. 383)', 'Notfallsanitäter Heute (2020), Kap. 49 und 55']
+  },
+  {
+    sub: 'tf10-gesund', stand: '23.12.2026',
+    kurz: 'Wie das **Gesundheitssystem** aufgebaut ist, was die **Notfallreform** vom Dezember 2026 ändert und wie sich Rettungsdienste in **Bundesländern** und in **Europa** unterscheiden. Angaben zum Ausland: Lehrbuch, Stand 2020.',
+    abschnitte: [
+      { t: 'Sozialversicherung und Krankenversicherung', tab: [['', 'Gesetzlich (GKV)', 'Privat (PKV)'],
+        ['Beitrag', 'nach **Einkommen**, Arbeitgeber zahlt mit (Solidarprinzip)', 'nach **Alter, Gesundheit, Tarif**'],
+        ['Familie', 'unter Bedingungen **beitragsfrei** mitversichert', '**jede Person** zahlt eigenen Beitrag'],
+        ['Abrechnung', '**Sachleistung**: Kasse zahlt direkt', '**Kostenerstattung**: Patient bekommt die Rechnung'],
+        ['Fünf Zweige der Sozialversicherung', '**Kranken-, Unfall-, Renten-, Arbeitslosen-, Pflegeversicherung**', '–']
+      ], q: '§§ 2, 3, 10, 13 SGB V; § 4 SGB I; § 192 VVG (Stand 23.12.2026); Notfallsanitäter Heute, Kap. 49.1.3' },
+      { t: 'Grundprinzipien und Akteure', p: [
+        '**Solidarität**: Beiträge nach Einkommen, Leistung nach Bedarf · **Sachleistung** · **Selbstverwaltung**: Kassen, Ärzte und Krankenhäuser regeln vieles selbst, der Staat setzt den Rahmen',
+        '**Krankenkassen**: versichern, bezahlen, schließen Verträge',
+        '**Kassenärztliche Vereinigung (KV)**: sichert die **ambulante** ärztliche Versorgung und den Bereitschaftsdienst **116 117**',
+        '**Krankenhäuser**: **stationäre** Behandlung und Notaufnahme, nach dem Krankenhausplan des Landes',
+        '**Gemeinsamer Bundesausschuss (G-BA)**: legt fest, welche Leistungen die Kassen bezahlen, und Regeln zur Qualität'
+      ], q: '§§ 1–4, 75, 91, 92 SGB V (Stand 23.12.2026); Notfallsanitäter Heute, Kap. 49' },
+      { t: 'Drei Modelle der Finanzierung', p: [
+        '**Staatlicher Gesundheitsdienst**: aus **Steuern** – Großbritannien (NHS)',
+        '**Sozialversicherungsmodell**: aus **Pflichtbeiträgen** – Deutschland',
+        '**Privatversicherungsmodell**: freiwillige private Versicherungen',
+        'Meist gibt es **Mischformen**, in Deutschland z. B. PKV und Steuerzuschüsse'
+      ], q: 'Notfallsanitäter Heute, Kap. 49.1.1' },
+      { t: '112, 116 117 und Integriertes Notfallzentrum', p: [
+        '**112**: Lebensgefahr oder drohende schwere Schäden. **116 117**: ärztlicher Bereitschaftsdienst bei Beschwerden, die nicht bis zur nächsten Sprechstunde warten können, aber nicht lebensbedrohlich sind',
+        'Mit dem Rettungswagen kommt man in der Klinik **nicht schneller** dran – es zählt die **Dringlichkeit**',
+        '**Integriertes Notfallzentrum (INZ, § 123 SGB V)**: **Notaufnahme** + **Notdienstpraxis** der KV + **gemeinsame Ersteinschätzung**. Ziel: richtige Stelle, weniger Überlastung. Standorte werden bis Juni 2027 festgelegt',
+        '**Gesundheitsleitsystem (§ 133a)**: Rettungsleitstelle und **Akutleitstelle** (116 117) vernetzen sich, fragen nach **abgestimmten Standards** ab und geben Hilfesuchende **direkt digital** weiter. Beide Nummern bleiben, Umsetzung schrittweise',
+        'Will ein Patient in die Klinik, obwohl du keine Notwendigkeit siehst: nicht gegen seinen Willen zurücklassen (BPR), ggf. Telenotarzt; Warnzeichen erklären, dokumentieren'
+      ], q: '§§ 30, 75, 123, 123a, 133a, 133c SGB V (Stand 23.12.2026); SAA/BPR 2025, PDF-S. 18' },
+      { t: 'Was die Notfallreform für dich ändert', p: [
+        '**Versorgung vor Ort** ist eine eigene Leistung, auch ohne Transport',
+        '**Telemedizin** gehört zur notfallmedizinischen Versorgung',
+        '**Digitale Notfalldokumentation** und Übergabe werden Pflicht, sobald die Technik bereitsteht',
+        'Standardisierte Notrufabfrage spätestens ab **1. Dezember 2028**',
+        'Ein **Fachgremium** erarbeitet bundesweite Empfehlungen, auch zu eigenständigen Maßnahmen nach §§ 2a und 4 NotSanG, Fortbildung und Qualität'
+      ], q: '§§ 30, 133b, 133c SGB V; BGBl. 2026 I Nr. 383' },
+      { t: 'Bund, Land, Kommune', tab: [['Ebene', 'Aufgabe'],
+        ['**Bund**', 'Beruf und Ausbildung (NotSanG), Notfallrettung im SGB V, BtMG, StGB, ArbZG'],
+        ['**Länder**', '**Rettungsdienstgesetz**: Organisation, Eintreffzeiten, Besetzung, Aufsicht'],
+        ['**Kommunen**', 'Träger (NRW: Kreise und kreisfreie Städte; Bayern: Rettungszweckverbände), Bedarfsplan, Leitstelle'],
+        ['**Krankenkassen**', 'bezahlen und verhandeln Entgelte'],
+        ['**ÄLRD**', 'gibt SAA und Maßnahmen im Bereich frei – beim Wechsel neu einarbeiten und zertifizieren lassen'],
+        ['Föderalismus', 'Vorteil: passt zur **Region**, Neues erproben. Nachteil: **unterschiedliche Versorgung**, Hürden beim Wechsel, Daten schwer vergleichbar']
+      ], q: 'Art. 30, 70, 74 GG; NotSanG; RettG NRW (Stand 23.12.2026); Notfallsanitäter Heute, Kap. 49.2 und PDF-S. 1377' },
+      { t: 'Rettungsdienste vergleichen', p: [
+        'Merkmale: **Finanzierung** · **Ausbildung** · **Notarzt- oder Paramedic-System** · **Befugnisse** · Träger · Notruf und Eintreffzeiten',
+        '**Notarztsystem** (Deutschland, Österreich, Frankreich): ärztliches Können vor Ort, aber teuer und knapp',
+        '**Paramedic-System** (Großbritannien; Niederlande am Boden mit spezialisierten Pflegefachkräften): schnell und selbstständig, braucht lange Ausbildung und medizinische Aufsicht',
+        '**Deutschland im Vergleich**: gute dreijährige Ausbildung, geschützte Bezeichnung, § 2a NotSanG – aber Befugnisse abhängig von Land und ÄLRD, kein Studium als Regel, weniger Selbstständigkeit',
+        '**Einsatz über die Grenze**: vorher klären – Rechtsgrundlage, Führung, Sprache und Funk, Befugnisse und Medikamente (BtM), Zielkliniken, Kosten und Haftung'
+      ], q: 'Notfallsanitäter Heute, Kap. 51 (Stand 2020); NotSanG; § 6 Abs. 4 RettG NRW' },
+      { t: 'Nachbarländer im Überblick', tab: [['Land', 'Personal', 'Besonderheit'],
+        ['**Niederlande**', 'spezialisierte **Pflegefachkraft** (Ambulanceverpleegkundige) und Fahrer, hauptberuflich', 'Notärzte **nur auf dem Hubschrauber**; Arbeit nach Protokollen'],
+        ['**Österreich**', 'Rettungssanitäter 260 Stunden; **Notfallsanitäter 480–1.600 Stunden**, viele Ehrenamtliche', 'gleicher Name, **andere Qualifikation** als in Deutschland; Notarztsystem; Notruf 144; eine Reform der Ausbildung ist geplant'],
+        ['**Schweiz**', '**diplomierte Rettungssanitäter**, 3 Jahre', 'Sache der **Kantone**; Finanzierung vor allem über Einsatzerlöse, Versicherung zahlt nur einen Teil; Notruf 144'],
+        ['**Großbritannien**', '**Paramedics**, meist Bachelor, staatlich registriert', 'aus **Steuern** (NHS)'],
+        ['**Deutschland**', 'Notfallsanitäter, 3 Jahre (**4.600 Stunden**), staatliche Prüfung', 'Notarztsystem mit Telenotarzt; Notruf 112 gilt in der ganzen EU']
+      ], q: 'Notfallsanitäter Heute, PDF-S. 1231–1247 (Stand 2020); § 1 NotSan-APrV' },
+      { t: 'Entwicklungen im Gesundheitswesen', p: [
+        '**Mehr Einsätze** durch: ältere Bevölkerung, weniger Hausärzte, Unsicherheit über die richtige Nummer, mehr Alleinlebende, mehr Verlegungen',
+        '**Entlastung**: standardisierte Notrufabfrage, 116 117, **Telenotarzt**, Gemeindenotfallsanitäter, Zusammenarbeit mit Pflege-, Palliativ- und Krisendiensten, Aufklärung der Bevölkerung',
+        '**Telenotarzt**: ärztliche Hilfe in Minuten, Notarzt bleibt frei, mehr Sicherheit. Grenzen: **keine Handgriffe vor Ort**, abhängig von Netz und Befundübermittlung',
+        '**Personalmangel**: Ursachen Schichtdienst, Belastung, wenig Aufstieg. Dagegen: gesunde Dienstpläne, technische Hilfen, Nachsorge, Ausbildungsplätze, Karrierewege',
+        '**Mitreden**: Berufsverband, Gewerkschaft, Betriebsrat, Befragungen und Studien, Öffentlichkeitsarbeit – ohne Patientendaten'
+      ], q: 'Notfallsanitäter Heute, Kap. 4, 5, 49; §§ 30, 133a–133c SGB V (Stand 23.12.2026); Grundlagenwissen' }
+    ],
+    merke: [
+      'Fünf Zweige: Kranken-, Unfall-, Renten-, Arbeitslosen-, Pflegeversicherung.',
+      '112 = Lebensgefahr, 116 117 = ärztlicher Bereitschaftsdienst.',
+      'INZ = Notaufnahme + Notdienstpraxis + gemeinsame Ersteinschätzung.',
+      'Beruf regelt der Bund, Rettungsdienst das Land.',
+      'Gleicher Name heißt nicht gleiche Ausbildung (Österreich!).'
+    ],
+    fallen: [
+      'Österreichische und deutsche Notfallsanitäter gleichsetzen.',
+      'Glauben, mit dem RTW werde man in der Klinik früher behandelt.',
+      'Kassenärztliche Vereinigung und Krankenkasse verwechseln.',
+      'Angaben aus älteren Büchern zur Finanzierung übernehmen – sie stammen aus der Zeit vor der Notfallreform.'
+    ],
+    links: [['sz', 'verweigerung']],
+    quellen: ['SGB V in der Fassung des Gesetzes zur Reform der Notfallversorgung (BGBl. 2026 I Nr. 383), SGB I, GG, NotSanG, RettG NRW (Stand 23.12.2026)', 'Notfallsanitäter Heute (2020), Kap. 4, 5, 49, 51', 'SAA/BPR 2025: BPR Behandlungsverweigerung']
+  },
+  {
+    sub: 'tf10-beruf', stand: '23.12.2026',
+    kurz: 'Dein Beruf: **Aufgaben** nach dem Notfallsanitätergesetz, **Zusammenarbeit** mit Ärzten und anderen Partnern, **Geschichte**, Kompetenzen, **lebenslanges Lernen**, Berufsverband und Gewerkschaft. Das Fachenglisch steht auf einer eigenen Seite.',
+    abschnitte: [
+      { t: 'Aufgaben nach dem Notfallsanitätergesetz', p: [
+        '**Eigenverantwortlich (§ 4 Abs. 2 Nr. 1)** – du entscheidest selbst: Lage erfassen, Gefahren abwehren · Zustand beurteilen, Hilfe nachfordern · Erstversorgung, auch invasiv bei Lebensgefahr (mit § 2a) · Transportfähigkeit, **Zielklinik**, Überwachung · Übergabe, Dokumentation · Kommunikation · Hygiene, Qualität, Einsatzbereitschaft',
+        '**Mitwirkung (Nr. 2)** – ein Arzt ordnet an oder die ÄLRD gibt vor, du führst **eigenständig** durch: Assistenz, ärztlich veranlasste Maßnahmen, **SAA**',
+        '**Zusammenarbeit (Nr. 3)** mit anderen Berufsgruppen, vom Einzelfall bis zur Katastrophe'
+      ], q: '§§ 2a, 4 NotSanG (Stand 23.12.2026)' },
+      { t: 'Berufsbezeichnung und Erlaubnis', p: [
+        '„Notfallsanitäterin / Notfallsanitäter“ ist **geschützt**: Nur mit staatlicher **Erlaubnis** (§ 1 NotSanG)',
+        'Voraussetzungen (§ 2): **Ausbildung und staatliche Prüfung** · **Zuverlässigkeit** · **gesundheitliche Eignung** · nötige **Deutschkenntnisse**',
+        'Fällt die Zuverlässigkeit weg, wird die Erlaubnis **widerrufen**'
+      ], q: '§§ 1, 2 NotSanG (Stand 23.12.2026)' },
+      { t: 'Geschichte des Berufs', tab: [['Zeit', 'Entwicklung'],
+        ['früher', '**Transportsanitäter**: schnell in die Klinik, kaum Behandlung („load and go“)'],
+        ['**1977**', '**Rettungssanitäter**, 520 Stunden'],
+        ['**1989**', '**Rettungsassistentengesetz**: erster geregelter Beruf, zwei Jahre'],
+        ['**2014**', '**Notfallsanitätergesetz**: drei Jahre, klares Ausbildungsziel'],
+        ['**2021**', '**§ 2a NotSanG**: heilkundliche Maßnahmen eigenverantwortlich bei Lebensgefahr oder drohenden Folgeschäden']
+      ], q: 'Notfallsanitäter Heute, PDF-S. 99–101; §§ 2a, 5 NotSanG' },
+      { t: 'Zusammenarbeit im Einsatz', p: [
+        '**Notarzt**: trägt die **Anordnungsverantwortung**, du die **Durchführungsverantwortung**. Erkennbar falsche Anordnung **nicht ausführen**: sofort klar ansprechen, Grund nennen, neue Anordnung wiederholen (Closed Loop), dokumentieren',
+        '**Pflege**: kennt Alltag, Medikamente, üblichen Zustand · **Hausarzt**: Vorgeschichte, Behandlungsziele · **Feuerwehr**: Rettung, Tragehilfe, Türöffnung · **Polizei**: Sicherheit, Zwang · **Krisenintervention / Notfallseelsorge**: Angehörige',
+        '**Feedback**: zeitnah, unter vier Augen, konkret, Ich-Botschaften, auch Gutes nennen, Vorschlag machen, zuhören'
+      ], q: '§ 4 NotSanG; SAA/BPR 2025, PDF-S. 9 und 40–41; Notfallsanitäter Heute, Kap. 9 und 12' },
+      { t: 'Beruf erklären und vertreten', p: [
+        'Bei abwertenden Sätzen („nur die Fahrer“): **ruhig bleiben**, Angst erkennen, mit **Name und Beruf** vorstellen, kurz erklären (dreijährige Ausbildung), sagen, was gerade passiert, eine **Aufgabe geben**',
+        'Die **Versorgung geht vor**, keine Diskussion am Patienten',
+        'In der Öffentlichkeit sachlich bleiben und die **Schweigepflicht** beachten'
+      ], q: '§ 5 NotSanG; Notfallsanitäter Heute, Kap. 5 und 9' },
+      { t: 'Kompetenzen im Beruf', tab: [['Kompetenz', 'Bedeutung', 'Beispiel'],
+        ['**Fachkompetenz**', 'Wissen und Können', 'Asthmaanfall behandeln'],
+        ['**Methodenkompetenz**', 'planvoll vorgehen', 'ABCDE, SAMPLER anwenden'],
+        ['**Sozialkompetenz**', 'Umgang mit anderen', 'Angehörige beruhigen, Teamarbeit'],
+        ['**Personalkompetenz**', 'Umgang mit sich selbst', 'eigene Grenzen erkennen, Stress bewältigen']
+      ], q: 'Notfallsanitäter Heute, Kap. 3.2; § 4 Abs. 1 NotSanG' },
+      { t: 'Lebenslanges Lernen', p: [
+        '**Warum?** Leitlinien, Medikamente, Geräte und Gesetze ändern sich; seltene Fertigkeiten verlernt man; Patientensicherheit und eigene Rechtssicherheit; **Pflicht**: in NRW mindestens **30 Stunden** im Jahr',
+        '**Lernplan**: Stand ehrlich einschätzen → **konkretes, überprüfbares Ziel mit Termin** → passende Wege (SAA/BPR, Karten, Simulation, Kurs, Hospitation) → feste kleine Schritte → **Feedback einholen**, anpassen'
+      ], q: '§ 5 RettG NRW (Stand 23.12.2026); NotSan-APrV Anlage 1, Nr. 9 c; Notfallsanitäter Heute, PDF-S. 76' },
+      { t: 'Wissen prüfen: Erfahrung und Evidenz', p: [
+        '**Evidenzbasiert** = beste Studien + eigene **Erfahrung** + **Wille des Patienten**. Erfahrung ist wertvoll, beruht aber auf Einzelfällen; den weiteren Verlauf sieht man oft nicht',
+        'Im Dienst verbindlich: aktuelle **SAA/BPR**',
+        '**Quelle prüfen**: Wer schreibt? Wie alt? Belege? Interessen (Werbung)? Passt es zu SAA/BPR und Leitlinien?'
+      ], q: 'Notfallsanitäter Heute, Kap. 4.1; SAA/BPR 2025, PDF-S. 9' },
+      { t: 'Weiterbildung und Karriere', p: [
+        '**Möglichkeiten**: Praxisanleitung · Leitstelle · Wachleitung, Organisatorischer Leiter · Hygiene, Medizinprodukte, Qualitätsmanagement · Luftrettung, Intensivtransport, Gemeindenotfallsanitäter · Studium, Lehre',
+        '**Beruf als Studium?** Dafür: eigene Forschung, Ansehen, Vergleichbarkeit mit anderen Ländern. Dagegen: Zugang ohne Hochschulreife, Personalmangel, weniger Praxis, Kosten'
+      ], q: 'Notfallsanitäter Heute, Kap. 3; Grundlagenwissen' },
+      { t: 'Berufsverband und Gewerkschaft', p: [
+        '**Berufsverband** (DBRD, BVRD): vertritt den **Beruf** fachlich und politisch – Ausbildung, Befugnisse, Standards',
+        '**Gewerkschaft** (ver.di, komba): vertritt **Arbeitnehmer** – Lohn, Arbeitszeit, **Tarifverträge**; nur sie darf zum **Streik** aufrufen',
+        'Mitglied kann man in beiden sein'
+      ], q: 'Notfallsanitäter Heute, PDF-S. 90–91; Art. 9 Abs. 3 GG' }
+    ],
+    merke: [
+      'Eigenverantwortlich = du entscheidest; Mitwirkung = Arzt oder ÄLRD gibt vor, du führst eigenständig durch.',
+      'Erkennbar falsche Anordnung nie einfach ausführen.',
+      '1977 – 1989 – 2014 – 2021: Rettungssanitäter, Rettungsassistent, Notfallsanitäter, § 2a.',
+      'Berufsverband für den Beruf, Gewerkschaft für Lohn und Arbeitszeit.'
+    ],
+    fallen: [
+      'Mitwirkung mit bloßem Helfen verwechseln: Du bist für die Durchführung verantwortlich.',
+      '„Das haben wir immer so gemacht“ als Beweis nehmen.',
+      'Berufsverband und Gewerkschaft gleichsetzen.'
+    ],
+    links: [['sz', 'englisch'], ['sz', 'medizinprodukte']],
+    quellen: ['NotSanG, RettG NRW (Stand 23.12.2026)', 'Notfallsanitäter Heute (2020), Kap. 3–5, 9, 12', 'SAA/BPR 2025: Verantwortung, Medikationssicherheit']
+  },
+  {
     sub: 'tf10-hyg', stand: '10.12.2026',
     kurz: 'Hygiene schützt Patient und Team: **Händedesinfektion** nach den 5 WHO-Momenten, **PSA nach BPR Basismaßnahmen** (bei biologischen Gefahren FFP2 / FFP3, doppelte Handschuhe), richtige Desinfektion je Erreger. Dazu die Grundlagen des **Immunsystems**, das **IfSG** und die **BPR Sepsis**.',
     abschnitte: [
@@ -820,6 +1060,26 @@ window.ET_LERN.fragen.push(
   ['tf10-qm', 'Eine Patientin verlangt, dass ihr Einsatzprotokoll sofort gelöscht wird. Was gilt?', ['die Aufbewahrungspflicht von zehn Jahren geht vor', 'falsche Angaben werden als erkennbarer Nachtrag berichtigt', 'das Protokoll muss sofort gelöscht werden', 'sie hat kein Recht, eine Kopie zu bekommen'], [0, 1], 'Eine Kopie steht ihr zu, die erste ist kostenlos.', '§§ 630f, 630g BGB; Art. 16, 17 DSGVO'],
   ['tf10-qm', 'Wer darf das Einsatzprotokoll eines Patienten lesen?', ['die weiterbehandelnde Klinik', 'die Ärztliche Leitung Rettungsdienst, soweit es für die Qualitätssicherung nötig ist', 'ein unbeteiligter Kollege, der den Patienten kennt', 'der Arbeitgeber des Patienten'], [0, 1], 'Entscheidend ist, ob jemand die Daten für seine Aufgabe braucht.', 'Art. 5, 9 DSGVO; § 7a RettG NRW; § 203 StGB'],
   ['tf10-qm', 'Was unterscheidet ein externes von einem internen Audit?', ['es wird von einer unabhängigen Zertifizierungsstelle durchgeführt', 'davon hängt ab, ob das Zertifikat erteilt wird oder bestehen bleibt', 'eigene Mitarbeiter führen es durch', 'es dient nur der Vorbereitung'], [0, 1], 'Interne Audits führen eigene, geschulte Mitarbeiter durch und bereiten auf das externe vor.', 'Prüfungswissen, PDF-S. 388'],
+  // 1.168.0: Wirtschaft & Ökologie (Klausur 3)
+  ['tf10-wirt', 'Welche Kosten gehören im Rettungsdienst zu den Vorhaltekosten?', ['Personal', 'Fahrzeug und Rettungswache', 'Kraftstoff für einen Einsatz', 'verbrauchtes Verbandmaterial'], [0, 1], 'Vorhaltekosten fallen unabhängig von der Zahl der Einsätze an und machen etwa 75–80 % aus.', 'Notfallsanitäter Heute, PDF-S. 1339'],
+  ['tf10-wirt', 'Eine Wache hat 600.000 € Vorhaltekosten im Jahr, 2.000 Einsätze und 100 € variable Kosten je Einsatz. Was kostet ein Einsatz?', ['400 €', '300 €', '100 €', '700 €'], [0], '600.000 € ÷ 2.000 = 300 €, dazu 100 € variable Kosten.', 'Rechenbeispiel nach Notfallsanitäter Heute, PDF-S. 1339'],
+  ['tf10-wirt', 'Was gilt seit Dezember 2026 für die Notfallrettung in der gesetzlichen Krankenversicherung?', ['sie ist eine eigene Leistung nach § 30 SGB V', 'auch die Versorgung vor Ort ohne Transport gehört dazu', 'sie wird nur bezahlt, wenn transportiert wird', 'sie gehört nicht mehr zu den Leistungen der Kassen'], [0, 1], 'Vorher war sie nur als Fahrkosten geregelt. Ältere Lehrbücher beschreiben noch diese Rechtslage.', '§ 30 SGB V; BGBl. 2026 I Nr. 383'],
+  ['tf10-wirt', 'Ein gesetzlich Versicherter wird bei einem Notfall versorgt und in die Klinik gebracht. Was zahlt er zu?', ['einmal 15 €', 'die Krankenkasse zieht den Betrag ein', '30 €, weil Versorgung und Transport getrennt zählen', 'den Betrag bar an das Team'], [0, 1], 'Folgt der Transport direkt auf die Versorgung, fällt die Zuzahlung nur einmal an.', '§ 30 Abs. 6, § 61 SGB V'],
+  ['tf10-wirt', 'Bei welchen Einsätzen ist die gesetzliche Unfallversicherung Kostenträger?', ['Sturz eines Dachdeckers bei der Arbeit', 'Unfall einer Schülerin auf dem Schulweg', 'Herzinfarkt eines Rentners zu Hause', 'Sportunfall in der Freizeit'], [0, 1], 'Deshalb gehört die Unfallart immer ins Protokoll.', '§§ 2, 8 SGB VII'],
+  ['tf10-wirt', 'Wie lautet die Abfallhierarchie nach dem Kreislaufwirtschaftsgesetz ab der ersten Stufe?', ['vermeiden – zur Wiederverwendung vorbereiten – recyceln – sonst verwerten – beseitigen', 'recyceln – vermeiden – beseitigen – sonst verwerten – zur Wiederverwendung vorbereiten', 'beseitigen – sonst verwerten – recyceln – zur Wiederverwendung vorbereiten – vermeiden', 'zur Wiederverwendung vorbereiten – beseitigen – vermeiden – recyceln – sonst verwerten'], [0], 'Der beste Abfall ist der, der gar nicht entsteht.', '§ 6 KrWG'],
+  // 1.168.0: Gesundheitssystem & Rettungsdienst im Vergleich (Klausur 3)
+  ['tf10-gesund', 'Welche Zweige gehören zur Sozialversicherung?', ['Kranken- und Pflegeversicherung', 'Renten- und Arbeitslosenversicherung', 'Unfallversicherung', 'Haftpflichtversicherung'], [0, 1, 2], 'Die private Haftpflicht gehört nicht dazu.', '§ 4 SGB I; Notfallsanitäter Heute, Kap. 49.1.3'],
+  ['tf10-gesund', 'Woraus besteht ein Integriertes Notfallzentrum?', ['Notaufnahme eines Krankenhauses', 'Notdienstpraxis der Kassenärztlichen Vereinigung', 'gemeinsame Ersteinschätzungsstelle', 'Rettungswache'], [0, 1, 2], 'Die Ersteinschätzung entscheidet nach Dringlichkeit, wer wohin geht.', '§ 123 SGB V'],
+  ['tf10-gesund', 'Wofür ist die Kassenärztliche Vereinigung zuständig?', ['ambulante ärztliche Versorgung', 'ärztlicher Bereitschaftsdienst 116 117', 'Bezahlung der Krankenhausbehandlung', 'Rettungsdienst'], [0, 1], 'Bezahlt wird die Behandlung von den Krankenkassen, Träger des Rettungsdienstes sind die Kommunen.', '§ 75 SGB V'],
+  ['tf10-gesund', 'Was regelt der Bund, was das Land im Rettungsdienst?', ['Bund: Beruf und Ausbildung (NotSanG)', 'Land: Organisation im Rettungsdienstgesetz', 'Bund: Standorte der Rettungswachen', 'Land: Ausbildungsdauer der Notfallsanitäter'], [0, 1], 'Die Standorte legt der Träger im Bedarfsplan fest.', 'Art. 30, 70, 74 GG; NotSanG; RettG NRW'],
+  ['tf10-gesund', 'Wer arbeitet in den Niederlanden bodengebunden auf dem Rettungswagen?', ['eine spezialisierte Pflegefachkraft mit weitreichenden Befugnissen', 'ein speziell ausgebildeter Fahrer', 'immer ein Notarzt', 'überwiegend Ehrenamtliche'], [0, 1], 'Notärzte gibt es dort nur auf den Rettungshubschraubern (Lehrbuch, Stand 2020).', 'Notfallsanitäter Heute, Kap. 51.5'],
+  ['tf10-gesund', 'Welche Grenzen hat ein Telenotarzt?', ['er kann vor Ort nicht selbst Hand anlegen', 'er ist auf Netz und übermittelte Befunde angewiesen', 'er darf keine Medikamente anordnen', 'er darf nur bei Transportverweigerung helfen'], [0, 1], 'Er kann beraten und Medikamente anordnen. So bleibt der Notarzt für andere Einsätze frei.', '§ 30 Abs. 4 SGB V; SAA/BPR 2025'],
+  // 1.168.0: Beruf, Zusammenarbeit & lebenslanges Lernen (Klausur 3)
+  ['tf10-beruf', 'Welche Aufgaben führt ein Notfallsanitäter nach § 4 NotSanG eigenverantwortlich aus?', ['Gesundheitszustand beurteilen und Notarzt nachfordern', 'geeignetes Transportziel auswählen', 'Patienten übergeben und dokumentieren', 'Assistenz bei der ärztlichen Versorgung'], [0, 1, 2], 'Die Assistenz gehört zur Mitwirkung (§ 4 Abs. 2 Nr. 2).', '§ 4 Abs. 2 NotSanG'],
+  ['tf10-beruf', 'Die Notärztin ordnet ein Medikament an, gegen das der Patient allergisch ist. Was tust du?', ['nicht ausführen und sofort klar ansprechen', 'nach der Korrektur die neue Anordnung wiederholen und dokumentieren', 'ausführen, die Ärztin trägt ja die Verantwortung', 'schweigend ein anderes Medikament aufziehen'], [0, 1], 'Du trägst die Durchführungsverantwortung.', '§ 4 NotSanG; SAA/BPR 2025, PDF-S. 9 und 40–41'],
+  ['tf10-beruf', 'Welche Voraussetzungen hat die Erlaubnis, sich Notfallsanitäter zu nennen?', ['bestandene staatliche Prüfung', 'Zuverlässigkeit und gesundheitliche Eignung', 'nötige Deutschkenntnisse', 'Mitgliedschaft in einem Berufsverband'], [0, 1, 2], 'Die Mitgliedschaft in Verband oder Gewerkschaft ist freiwillig.', '§ 2 NotSanG'],
+  ['tf10-beruf', 'Was macht eine Gewerkschaft im Unterschied zum Berufsverband?', ['sie schließt Tarifverträge ab', 'sie darf zum Streik aufrufen', 'sie nimmt die staatliche Prüfung ab', 'sie gibt SAA und BPR heraus'], [0, 1], 'Der Berufsverband vertritt den Beruf fachlich und politisch.', 'Notfallsanitäter Heute, PDF-S. 90–91'],
+  ['tf10-beruf', 'Was gehört zu evidenzbasiertem Handeln?', ['beste verfügbare Studien', 'eigene Erfahrung', 'Wille des Patienten', 'Gewohnheit der Wache'], [0, 1, 2], 'Im Dienst sind die aktuellen SAA/BPR verbindlich.', 'Notfallsanitäter Heute, Kap. 4.1'],
   // ---------- tf10-org ----------
   ['tf10-org', 'Wofür steht AAAA-C-EEEE im BPR Basismaßnahmen?', ['Atemgifte, Ausbreitung, Atomare Gefahren, Angstreaktion', 'Chemische / biologische Gefahrstoffe', 'Explosion, Erkrankung / Verletzung, Elektrizität, Einsturz', 'Alarmierung, Anfahrt, Ankunft, Abfahrt'], [0, 1, 2], 'Dazu allgemeine Gefahren: Wasser, Wetter, Verkehr, Dunkelheit.', 'SAA/BPR 2025, PDF-S. 73'],
   ['tf10-org', 'Wo stellst du den ersten RTW an einer Unfallstelle auf (BPR Basismaßnahmen)?', ['bei nötiger Verkehrsabsicherung in Fahrtrichtung vor die Einsatzstelle', 'sonst hinter die Einsatzstelle (sichere Abfahrt)', 'außerhalb von Aufstellflächen für Drehleiter oder RTH', 'möglichst mitten in die Gefahrenzone'], [0, 1, 2], 'Gleiche Rettungsmittel gesammelt aufstellen, nicht verteilt.', 'SAA/BPR 2025, PDF-S. 74'],
@@ -895,6 +1155,15 @@ window.ET_LERN.karten.push(
   ['tf10-qm', 'Wofür brauchst du ein vollständiges Einsatzprotokoll (vier Aufgaben)?', ['Weiterbehandlung in der Klinik', 'Beweis', 'Abrechnung', 'Qualitätssicherung'], '§§ 630f, 630h BGB; § 7a RettG NRW'],
   ['tf10-qm', 'Welche Grundsätze der DSGVO gelten für Patientendaten?', ['rechtmäßig und transparent', 'zweckgebunden und so wenig wie nötig', 'richtig und nur so lange wie nötig', 'vor Verlust und fremdem Zugriff geschützt'], 'Art. 5 DSGVO'],
   ['tf10-qm', 'Was ist der Unterschied zwischen Verfahrensanweisung und Checkliste?', ['Verfahrensanweisung (SOP): beschreibt den Ablauf genau, z. B. SAA oder Desinfektion', 'Checkliste: hilft beim Abarbeiten, z. B. Fahrzeugcheck'], 'Prüfungswissen, PDF-S. 396–398'],
+  // 1.168.0: Klausur 3
+  ['tf10-wirt', 'Wie berechnest du die Kosten eines Einsatzes?', ['Vorhaltekosten im Jahr ÷ Zahl der Einsätze', '+ variable Kosten je Einsatz', 'auf dem Land höher, weil sich die Vorhaltung auf weniger Einsätze verteilt'], 'Notfallsanitäter Heute, PDF-S. 1339'],
+  ['tf10-wirt', 'Aus welchen drei Teilen besteht die medizinische Notfallrettung nach § 30 SGB V?', ['Notfallmanagement (Notruf, Vermittlung, telefonische Anleitung)', 'notfallmedizinische Versorgung vor Ort und unterwegs', 'Notfalltransport'], '§ 30 SGB V (seit 18.12.2026)'],
+  ['tf10-wirt', 'Effektivität und Effizienz: Was ist der Unterschied?', ['Effektivität: Wird das Ziel erreicht?', 'Effizienz: Wie viel Aufwand braucht das Ergebnis?'], 'Notfallsanitäter Heute, PDF-S. 1339'],
+  ['tf10-gesund', 'Wann 112, wann 116 117?', ['112: Lebensgefahr oder drohende schwere Schäden', '116 117: ärztlicher Bereitschaftsdienst, wenn es nicht lebensbedrohlich ist, aber nicht bis zur Sprechstunde warten kann'], '§§ 30, 75 SGB V'],
+  ['tf10-gesund', 'Was unterscheidet die gesetzliche von der privaten Krankenversicherung?', ['Beitrag: gesetzlich nach Einkommen, privat nach Alter, Gesundheit und Tarif', 'Familie: gesetzlich oft beitragsfrei, privat zahlt jede Person', 'Abrechnung: gesetzlich direkt mit der Kasse, privat Rechnung an den Patienten'], 'SGB V; § 192 VVG'],
+  ['tf10-gesund', 'Notarztsystem und Paramedic-System: Was sind die Vor- und Nachteile?', ['Notarzt: ärztliches Können vor Ort, aber teuer und knapp', 'Paramedic: schnell und selbstständig, braucht lange Ausbildung und medizinische Aufsicht'], 'Notfallsanitäter Heute, Kap. 51 (Stand 2020)'],
+  ['tf10-beruf', 'Wie hat sich der Beruf entwickelt (1977, 1989, 2014, 2021)?', ['1977: Rettungssanitäter, 520 Stunden', '1989: Rettungsassistent, zwei Jahre', '2014: Notfallsanitäter, drei Jahre', '2021: § 2a NotSanG'], 'Notfallsanitäter Heute, PDF-S. 99–101; NotSanG'],
+  ['tf10-beruf', 'Welche vier Kompetenzen brauchst du im Beruf?', ['Fachkompetenz: Wissen und Können', 'Methodenkompetenz: planvoll vorgehen', 'Sozialkompetenz: Umgang mit anderen', 'Personalkompetenz: Umgang mit sich selbst'], 'Notfallsanitäter Heute, Kap. 3.2'],
   // ---------- tf10-org ----------
   ['tf10-org', 'BPR Basismaßnahmen – Gefahren?', ['dynamisch beurteilen: Anfahrt, 50 m, Aufstellung, Einsatz', 'AAAA-C-EEEE + Wasser, Wetter, Verkehr, Dunkelheit', 'Ursache bekämpfen / Wirkung unterbrechen / Objekt entfernen', 'unkalkulierbar → Rückzug'], 'SAA/BPR 2025, PDF-S. 73–74'],
   ['tf10-org', 'Lagerung – wer wie?', ['Dyspnoe / Lungenödem: OK hoch', 'Volumenmangel: Beine hoch – außer 5 B', 'Schwangere: Linksseitenlage 15–30°', 'arterieller Verschluss tief, Thrombose hoch'], 'TF10'],
