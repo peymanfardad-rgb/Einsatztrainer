@@ -29,8 +29,8 @@ window.ET_PRUEF = {
     // ---------- Klausur 2 (Themenbereich 7)
     'k2-herz': { t: 'Herz, Kreislauf & EKG', kurz: 'ACS, Rhythmusstörungen, Schock, Sepsis', lern: ['tf4-ekg', 'tf4-rhythm', 'tf4-acs', 'tf4-schock'], dat: 'k2-herz', pre: 'k2h', n: 24, p: 99, mehr: [['#/ekg', '📈', 'EKG-Trainer', 'Rhythmus und STEMI erkennen']] },
     'k2-atmung': { t: 'Atmung', kurz: 'Asthma, COPD, Lungenödem, Lungenembolie', lern: ['tf3-krank', 'tf3-beat'], dat: 'k2-atmung', pre: 'k2l', n: 23, p: 100 },
-    'k2-neuro': { t: 'Neuro, Stoffwechsel, Abdomen, Vergiftung', kurz: 'Schlaganfall, Krampf, Blutzucker, Bauch, Anaphylaxie', lern: ['tf6-neuro', 'tf6-endo', 'tf6-abd', 'tf6-tox', 'tf6-spez'] },
-    'k2-trauma': { t: 'Trauma & Umwelt', kurz: 'Polytrauma, SHT, Verbrennung, Unterkühlung', lern: ['tf7-poly', 'tf7-spez', 'tf7-umwelt'] },
+    'k2-neuro': { t: 'Neuro, Stoffwechsel, Abdomen, Vergiftung', kurz: 'Schlaganfall, Krampf, Blutzucker, Bauch, Anaphylaxie', lern: ['tf6-neuro', 'tf6-endo', 'tf6-abd', 'tf6-tox', 'tf6-spez'], dat: 'k2-neuro', pre: 'k2n', n: 32, p: 136 },
+    'k2-trauma': { t: 'Trauma & Umwelt', kurz: 'Polytrauma, SHT, Verbrennung, Unterkühlung', lern: ['tf7-poly', 'tf7-spez', 'tf7-umwelt'], dat: 'k2-trauma', pre: 'k2t', n: 32, p: 134 },
     'k2-gruppen': { t: 'Kinder, Geburt, Psychiatrie', kurz: 'Besondere Patientengruppen', lern: ['tf8-kind', 'tf8-gyn', 'tf8-psych'] },
     'k2-pharma': { t: 'Medikamente & Analgesie', kurz: 'Wirkung, Dosis, Kontraindikation nach SAA', lern: ['tf9-allg', 'tf9-analg', 'tf9-saa', 'tf9-gerin'], mehr: [['#/einsatz', '💊', 'Medikamente & Dosisrechner', 'Jede Anwendung nach SAA/BPR 2025']] },
     'k2-grundlagen': { t: 'Anatomie & Physiologie', kurz: 'Die Grundlagen für jede Begründung', lern: ['tf1-term', 'tf1-zell', 'tf1-vns', 'tf1-anat', 'tf1-herz', 'tf1-atm'] },

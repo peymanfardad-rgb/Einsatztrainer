@@ -10190,13 +10190,13 @@ window.ET_LERN.themen.push(
     kurz: 'Schlaganfall und Krampfanfall: **Time is Brain**. Bei jedem neurologischen Defizit wird der **Blutzucker** gemessen, der Symptombeginn (**Last-Seen-Well**) gesichert und der Blutdruck nach festen BPR-Grenzen behandelt – nicht nach Gefühl.',
     abschnitte: [
       { t: 'Schlaganfall: Formen und Penumbra', p: [
-        '**Ischämisch** ca. 80–85 %, **intrazerebrale Blutung (ICB)** ca. 15 %, **Subarachnoidalblutung (SAB)** ca. 5 % – präklinisch **nicht sicher unterscheidbar** (nur CT / MRT).',
+        '**Ischämisch** ca. 80–85 % (Gerinnsel, z. B. aus dem Herzen bei **Vorhofflimmern**, oder verkalkte Gefäße), **intrazerebrale Blutung (ICB)** ca. 15 %, **Subarachnoidalblutung (SAB)** ca. 5 % – präklinisch **nicht sicher unterscheidbar** (nur CT / MRT).',
         'Die **TIA** wird präklinisch wie ein Infarkt behandelt: Ein erneuter Verschluss droht jederzeit.',
         '**Infarktkern** (Hirndurchblutung < 10–12 ml/100 g/min): ATP-Mangel, Na⁺/K⁺-ATPase versagt → zytotoxisches Ödem, Zelltod (~1,9 Mio. Neurone pro Minute).',
         '**Penumbra** (12–22 ml/100 g/min): Funktion erloschen, Struktur noch erhalten – **rettbares Gewebe**. Die Autoregulation ist gelähmt, die Durchblutung hängt passiv vom Blutdruck ab (**Erfordernishochdruck**).',
         'Bei Blutungen steigt der Hirndruck (Monro-Kellie): **CPP = MAP − ICP**. Drohende Einklemmung: **Cushing-Trias** (Hypertonie, Bradykardie, pathologische Atmung) und einseitig weite Pupille.'
       ], q: 'Themenfeld-6-Kompendium, PDF-S. 4' },
-      { t: 'Leitsymptome nach Stromgebiet', tab: [['Gebiet', 'Typische Zeichen'],
+      { t: 'Leitsymptome nach Stromgebiet', p: ['Die Bahnen für Bewegung und Gefühl **kreuzen**: Ist die **linke** Hirnhälfte betroffen, zeigt sich die Lähmung **rechts**. Das Sprachzentrum liegt meist **links**.'], tab: [['Gebiet', 'Typische Zeichen'],
         ['vorne (A. cerebri media)', 'kontralaterale, arm- / gesichtsbetonte Hemiparese, Fazialisparese, Sensibilitätsstörung; links **Aphasie**, rechts **Neglect**'],
         ['hinten (vertebrobasilär)', 'Drehschwindel, **Ataxie**, Doppelbilder, Hemianopsie, Dysarthrie, rasche Vigilanzminderung'],
         ['SAB', 'perakuter **Vernichtungskopfschmerz**, Meningismus, Übelkeit / Erbrechen, Bewusstseinstrübung']
@@ -10229,13 +10229,15 @@ window.ET_LERN.themen.push(
         'Grand mal: Sturz, **tonische Phase** (Initialschrei, Streckkrampf, Apnoe, Zyanose), **klonische Phase** (rhythmische Zuckungen, Schaum, lateraler Zungenbiss, Einnässen), danach **postiktal** (Terminalschlaf, Verwirrtheit, ggf. Todd’sche Parese).',
         'Ursachen: **metabolisch** (Hypoglykämie!, Hyponatriämie), **hypoxisch**, **strukturell / infektiös** (SHT, Blutung, Tumor, Meningitis), **toxisch / Entzug** (Alkohol, Benzodiazepine, Kokain), Eklampsie, Fieber beim Kind.',
         'Immer: **BZ messen**, Temperatur, Verletzungen, Zungenbiss, Anamnese (Epilepsie? Medikamente eingenommen? Laienmedikation?).',
-        'Anfall beendet → Seitenlage, Atemweg, O₂ nach Bedarf, **keine prophylaktischen Benzodiazepine**.'
-      ], q: 'SAA/BPR 2025, PDF-S. 145; Themenfeld-6-Kompendium, PDF-S. 7' },
+        'Während des Anfalls: Gegenstände wegräumen, Kopf polstern, **nicht festhalten**, **keinen Beißkeil** einführen, O₂, Monitor, Uhrzeit festhalten; sobald möglich Seitenlage oder Oberkörper ≥ 30° hoch.',
+        'Anfall beendet → Seitenlage, Atemweg, O₂ nach Bedarf, **keine prophylaktischen Benzodiazepine** (sie dämpfen die Atmung). Schläfrigkeit und Verwirrtheit sind normal; wird der Patient nicht wacher, nach anderen Ursachen suchen.'
+      ], q: 'SAA/BPR 2025, PDF-S. 145–146; Themenfeld-6-Kompendium, PDF-S. 7' },
       { t: 'Midazolam beim Krampfanfall (SAA)', tab: [['Weg', 'Dosis', 'Repetition'],
         ['i.v. (BPR: erste Wahl, wenn Zugang möglich)', '0,1 mg/kgKG', 'einmal, max. 20 mg'],
         ['i.m. (Erwachsene)', '10 mg', 'einmal, max. 20 mg'],
         ['nasal (MAD, nach Gewicht)', '≤ 10 kg 2,5 mg · 10–20 kg 5 mg · > 20 kg 10 mg', '≤ 10 kg **keine** Repetition'],
         ['buccal (Buccolam®, nach Alter)', '3–11 Mon. 2,5 mg · 1–4 J. 5 mg · 5–9 J. 7,5 mg · ab 10 J. 10 mg', 'unter 5 J. **keine** Repetition'],
+        ['Lösung', 'i.v. **1 mg/ml**; nasal / i.m. **5 mg/ml** (10 mg = 2 ml, 1 ml je Nasenloch)', 'nicht titrieren, gleich die volle Dosis'],
         ['Kontraindikation', 'Überempfindlichkeit, **primär hypoxischer Krampfanfall**', 'keine Gabe unter 3 Monaten']
       ], q: 'SAA/BPR 2025, PDF-S. 61, 145, 147' },
       { t: 'Was ist es sonst? (DD Krampfanfall)', tab: [['DD', 'Woran erkennen'],
@@ -10286,8 +10288,8 @@ window.ET_LERN.themen.push(
       { t: 'BPR Hypoglykämie (BZ < 60 mg/dl)', p: [
         '**Wach und schluckfähig** → Glucose **oral** (Traubenzucker, Saft), BZ-Kontrolle nach ca. **10 min**.',
         '**Nicht wach / nicht schluckfähig** → i.v.-Zugang, **Glucose i.v.**: Erwachsene und Kinder > 30 kgKG **8–10 g**, Kinder 0,2 g/kgKG; **max. 20 %ig** (auf dem RTW **Glucose 10 % = 80–100 ml**, Kinder 2 ml/kgKG; Glucose 5 % nur Trägerlösung), in eine **laufende VEL**, sichere intravasale Lage; BZ-Kontrolle nach ca. **5 min**.',
-        'Kein Zugang → **Glucagon**: > 25 kgKG 1 mg i.m., < 25 kgKG 0,5 mg i.m., ab 4 Jahren 3 mg nasal.',
-        'Ziel: **BZ > 90 mg/dl** (> 5 mmol/l), danach regelmäßig nachmessen; wird der Patient nicht wach → weitere (notärztliche) Versorgung.'
+        'Kein Zugang → **Glucagon**: > 25 kgKG 1 mg i.m., < 25 kgKG 0,5 mg i.m., ab 4 Jahren 3 mg nasal. Es setzt den Zucker aus der Leber frei und wirkt deshalb nicht bei **leeren Glykogenspeichern** (schwere Lebererkrankung, Alkoholmissbrauch).',
+        'Ziel: **BZ > 90 mg/dl** (> 5 mmol/l), danach regelmäßig nachmessen; eine **Insulinpumpe** stoppen oder abkoppeln, sonst läuft weiter Insulin; wird der Patient nicht wach → weitere (notärztliche) Versorgung.'
       ], q: 'SAA/BPR 2025, PDF-S. 133, 53 (Glucagon), 54 (Glucose)' },
       { t: 'BPR Hyperglykämie', p: [
         'Kritisch: **Erwachsene > 250 mg/dl**, **Kinder > 200 mg/dl** plus Allgemeinsymptome, ggf. Vigilanzminderung bis Koma.',
@@ -10351,13 +10353,14 @@ window.ET_LERN.themen.push(
       { t: 'Therapie nach SAA/BPR', p: [
         'Lagerung: Knierolle, Oberkörper leicht hoch (Bauchdecke entspannt); bei Schock flach. Nichts essen, trinken, rauchen.',
         '**BPR Schmerzen**: ab **NRS ≥ 3** Paracetamol oder Ibuprofen, bei **Koliken ggf. Butylscopolamin**, ab **NRS ≥ 6** Opioid (Morphin, Nalbuphin, Fentanyl) oder Esketamin / Midazolam; bei NRS ≥ 9 darf das Opioid zuerst kommen.',
-        '**Butylscopolamin**: 0,3 mg/kgKG langsam i.v., Repetition nach 5 min, max. 20 mg; nicht < 12 Jahre; KI u.a. Tachykardie / Tachyarrhythmie, Engwinkelglaukom, **Ileus**, Schwangerschaft.',
+        'Dosen für Erwachsene (> 50 kg): **Paracetamol 1.000 mg** als Kurzinfusion über 15 min **oder Ibuprofen 600 mg** i.v.; **Morphin 2 mg** langsam i.v. alle 3–4 min, max. 10 mg. Vorher aufklären und Allergien erfragen, danach Atemfrequenz, SpO₂ und RR überwachen.',
+        '**Butylscopolamin**: 0,3 mg/kgKG langsam i.v., Repetition nach 5 min, max. 20 mg; nicht < 12 Jahre; KI u.a. Tachykardie / Tachyarrhythmie, Engwinkelglaukom, **Ileus**, Schwangerschaft. Laut SAA bei **Nierenkoliken nicht mehr angezeigt** (Leitlinie).',
         'Übelkeit: **Dimenhydrinat** (> 14 J. 62 mg i.v.; 6–14 J. 40 mg i.v. oder rektal; < 6 J. 40 mg rektal).',
         '**Nalbuphin** nicht bei Opioid-Dauertherapie oder Substitution (löst Entzug aus).',
         'Innere Blutung (Ruptur, GI-Blutung): Volumen zurückhaltend, **permissive Hypotonie** (RRsys um 80–90 mmHg). **Aortensyndrom ohne Schock**: ab RRsys > 140 mmHg Urapidil, Ziel 100–120 mmHg.'
-      ], q: 'SAA/BPR 2025, PDF-S. 104 (Schmerzen), 114 (Aortensyndrom), 46 (Butylscopolamin), 47 (Dimenhydrinat)' },
+      ], q: 'SAA/BPR 2025, PDF-S. 104 (Schmerzen), 114 (Aortensyndrom), 46 (Butylscopolamin), 47 (Dimenhydrinat), 57 (Ibuprofen), 62 (Morphin), 65 (Paracetamol)' },
       { t: 'Urologische Notfälle', p: [
-        '**Nierenkolik**: wellenförmiger Flankenschmerz mit Ausstrahlung in Leiste / Genitale, Unruhe, oft Blut im Urin → Analgesie, ggf. Butylscopolamin, Urologie.',
+        '**Nierenkolik**: wellenförmiger Flankenschmerz mit Ausstrahlung in Leiste / Genitale, Unruhe, oft Blut im Urin → Analgesie nach BPR Schmerzen, Urologie. **Butylscopolamin**: Der BPR nennt es „ggf.“ bei kolikartigen Bauchschmerzen, die SAA merkt an: bei **Nierenkoliken** laut Leitlinie **nicht mehr angezeigt** (bei der Gallenkolik weiter möglich).',
         '**Hodentorsion**: plötzlicher Hodenschmerz, oft Jugendliche, Übelkeit – nach etwa **6 Stunden** droht der Verlust des Hodens → sofort Urologie.',
         '**Harnverhalt**: pralle, schmerzhafte Blase (oft Prostatavergrößerung, Medikamente) → Urologie.',
         '**Akutes Nierenversagen**: wenig oder kein Urin; Gefahr von Überwässerung, Azidose und **Hyperkaliämie** (EKG!).'
@@ -10405,7 +10408,8 @@ window.ET_LERN.themen.push(
         '1. **Kommandoatmung** – 2. bei SpO₂-Abfall **Sauerstoff** (Esmarch) – 3. **Beutel-Masken-Beatmung** – 4. erst dann **Naloxon titrieren**.',
         'Naloxon: Erwachsene **0,1 mg** langsam i.v. alle 2 min (z.B. 0,4 mg auf 4 ml verdünnt = 0,1 mg/ml), Kinder 0,01 mg/kgKG.',
         'Ziel: **ausreichende Spontanatmung und Schutzreflexe** – nicht „hellwach“: ein Bolus löst Entzug, Erbrechen, Aggression und Lungenödem aus.',
-        'Naloxon wirkt **kürzer** als viele Opioide → erneute Atemdepression möglich: **Überwachung zwingend**, Transport dringend empfehlen. Lehnt ein einwilligungsfähiger Patient ab: ausführlich aufklären, Notarzt, dokumentieren.'
+        'Naloxon wirkt **kürzer** als viele Opioide → erneute Atemdepression möglich: **Überwachung zwingend**, Transport dringend empfehlen. Lehnt ein einwilligungsfähiger Patient ab: ausführlich aufklären, Notarzt, dokumentieren.',
+        '**Fentanylpflaster**: am ganzen Körper suchen, **alle entfernen** (Handschuhe), Haut abwischen. Aus dem Vorrat in der Haut gelangt noch **stundenlang** Fentanyl ins Blut.'
       ], q: 'SAA/BPR 2025, PDF-S. 64 (Naloxon), 141' },
       { t: 'CO und Alkylphosphate', p: [
         'CO bindet etwa **200-fach stärker** an Hämoglobin als O₂ und blockiert die Zellatmung – Zellhypoxie **ohne Zyanose**.',
@@ -10443,6 +10447,7 @@ window.ET_LERN.themen.push(
         'Kreislaufreaktion auch **ohne** Hautzeichen möglich.',
         '**Epinephrin i.m. zuerst** – Antihistaminikum und Kortison wirken erst nach 15–30 min und sind Zweitlinie.',
         'Biphasischer Verlauf in 5–20 % nach Stunden → **immer Klinik** zur Überwachung.',
+        '**Epinephrin** wirkt an allen Stellen zugleich: Gefäße verengen sich (RR steigt) und werden dichter (Schwellung geht zurück), Bronchien erweitern sich, das Herz schlägt kräftiger, es wird weniger Histamin frei. Die Wirkung hält nur **kurz** an.',
         'DD: vasovagale Synkope (Bradykardie, blass), Asthmaanfall, ACE-Hemmer-Angioödem (ohne Urtikaria, ohne Juckreiz).'
       ], q: 'Themenfeld-6-Kompendium, PDF-S. 19–20' }
     ],
@@ -10547,6 +10552,7 @@ window.ET_LERN.fragen.push(
   ['tf6-neuro', 'Ein Patient mit akuter Hemiparese hat RR 105/70 mmHg. Was sieht das BPR Schlaganfall vor?', ['500 ml VEL i.v. (RRsys < 120 mmHg)', 'Urapidil 5 mg i.v.', 'nichts, niedriger Druck schützt vor Blutung', 'Oberkörper 90° hochlagern'], [0], 'Die Penumbra braucht Druck. Cave Herzinsuffizienz.', 'SAA/BPR 2025, PDF-S. 155–156'],
   ['tf6-neuro', 'Welche Befunde sind beim Schlaganfall laut BPR eine Instabilität mit Notarzt-Nachforderung?', ['GCS < 11', 'starker Kopfschmerz', 'epileptischer Anfall', 'RR 175/95 mmHg'], [0, 1, 2], 'Auch RRsys > 220 oder < 120 mmHg, kritische SpO₂, relevante Tachy- / Bradykardie, Hypo- / kritische Hyperglykämie, relevante Verletzungen.', 'SAA/BPR 2025, PDF-S. 155–156'],
   ['tf6-neuro', 'Was gehört in die Voranmeldung an die Stroke Unit?', ['Symptombeginn bzw. Last-Seen-Well', 'Antikoagulation (DOAK, Marcumar)', 'Telefonnummer von Angehörigen', 'die Versichertennummer'], [0, 1, 2], 'Dazu BE-FAST-Befund, Vorerkrankungen, Alter.', 'SAA/BPR 2025, PDF-S. 155–156'],
+  ['tf6-neuro', 'Was machst du, während ein Erwachsener krampft?', ['Gegenstände wegräumen, Kopf polstern', 'Sauerstoff geben, Uhrzeit festhalten', 'Blutzucker messen', 'Arme und Beine festhalten und einen Beißkeil einführen'], [0, 1, 2], 'Festhalten und Beißkeil verletzen den Patienten. Ab 5 Minuten: Status epilepticus → Midazolam.', 'SAA/BPR 2025, PDF-S. 145–146'],
   ['tf6-neuro', 'Welche Zeichen bilden die Cushing-Trias bei drohender Einklemmung?', ['Hypertonie', 'Bradykardie', 'pathologische Atmung (z.B. Cheyne-Stokes)', 'Tachykardie mit Hypotonie'], [0, 1, 2], 'Oft mit einseitig weiter Pupille (Okulomotoriuskompression).', 'TF6'],
   ['tf6-neuro', 'Ein 3-jähriges Kind krampft seit 6 Minuten. Wie viel Midazolam buccal gibst du nach SAA?', ['5 mg, keine Repetition', '2,5 mg, einmal Repetition', '7,5 mg', '10 mg wie bei Erwachsenen'], [0], 'Buccal nach Alter: 1–4 Jahre 5 mg; unter 5 Jahren keine Repetition.', 'SAA/BPR 2025, PDF-S. 61'],
   ['tf6-neuro', 'Welcher Weg für Midazolam steht im BPR Krampfanfall Erwachsene an erster Stelle?', ['i.v., wenn ein Zugang möglich ist', 'rektal', 'oral', 's.c.'], [0], 'Alternativ nasal, buccal oder i.m. – wenn der Zugang Zeit kostet, nicht warten.', 'SAA/BPR 2025, PDF-S. 145'],
@@ -10650,6 +10656,7 @@ window.ET_LERN.karten.push(
   ['tf6-abd', 'Bauchschmerz – welche Diagnostik ist Pflicht?', ['12-Kanal-EKG (Hinterwandinfarkt)', 'BZ (Ketoazidose)', 'Temperatur (Sepsis)', 'RR an beiden Armen bei V.a. Aorta', 'Auskultation vor Palpation'], 'TF6'],
   ['tf6-abd', 'BPR Schmerzen – Stufen?', ['NRS ≥ 3: Paracetamol oder Ibuprofen', 'Kolik: ggf. Butylscopolamin', 'NRS ≥ 6: Opioid oder Esketamin / Midazolam', 'NRS ≥ 9: Opioid darf zuerst', 'O₂ prüfen, Atemfrequenz überwachen'], 'SAA/BPR 2025, PDF-S. 104'],
   ['tf6-abd', 'Butylscopolamin – Dosis und KI (SAA)?', ['0,3 mg/kgKG langsam i.v., Repetition nach 5 min, max. 20 mg', 'nicht < 12 Jahre', 'KI: Tachykardie / Tachyarrhythmie, Engwinkelglaukom, Ileus, Stenosen im Magen-Darm-Trakt, Myasthenie, Schwangerschaft'], 'SAA/BPR 2025, PDF-S. 46'],
+  ['tf6-abd', 'Butylscopolamin bei Nierenkolik – was gilt?', ['BPR Schmerzen: „ggf.“ bei kolikartigen Bauchschmerzen', 'SAA: bei Nierenkoliken laut Leitlinie nicht mehr angezeigt', '→ Paracetamol oder Ibuprofen, ab NRS 6 Opioid', 'Gallenkolik: weiter möglich'], 'SAA/BPR 2025, PDF-S. 46, 104'],
   ['tf6-abd', 'Blutdruckziele bei Bauch- / Gefäßnotfall?', ['innere Blutung / Ruptur: permissive Hypotonie, RRsys um 80–90 mmHg', 'Aortensyndrom ohne Schock: ab > 140 mmHg Urapidil, Ziel 100–120 mmHg', 'kein ASS, kein Heparin, kein Ibuprofen'], 'SAA/BPR 2025, PDF-S. 114'],
   ['tf6-abd', 'Hodentorsion?', ['plötzlicher Hodenschmerz, oft Jugendliche', 'Übelkeit, Erbrechen', 'nach etwa 6 h Hodenverlust', '→ sofort Urologie'], 'TF6'],
   ['tf6-abd', 'Akutes Nierenversagen – Gefahren?', ['Hyperkaliämie (EKG!)', 'Überwässerung, Lungenödem', 'metabolische Azidose', 'Ursachen: prärenal (Schock), renal, postrenal (Abflussstörung)'], 'TF6'],
@@ -10658,6 +10665,7 @@ window.ET_LERN.karten.push(
   ['tf6-tox', 'BPR Intoxikation – Ablauf?', ['Eigenschutz: Rückzug, Feuerwehr, Schutzkleidung', 'Giftexposition beenden', 'Basismaßnahmen, Zugang', 'Opioid → Naloxon; CO → FiO₂ 1,0', 'asservieren, Giftnotruf ohne Verzögerung der Versorgung'], 'SAA/BPR 2025, PDF-S. 141'],
   ['tf6-tox', 'Opioides Toxidrom?', ['Miosis (Stecknadelkopf)', 'Bradypnoe bis Apnoe', 'Bewusstseinsstörung', 'Hypotonie, Bradykardie', 'Einstichstellen, Opiatpflaster'], 'SAA/BPR 2025, PDF-S. 141'],
   ['tf6-tox', 'Naloxon nach SAA?', ['erst Kommandoatmung, O₂, Beutel-Maske', 'Erw. 0,1 mg langsam i.v. alle 2 min', 'Kind 0,01 mg/kgKG', 'Ziel: Spontanatmung + Schutzreflexe', 'kürzer wirksam als Opioide → überwachen'], 'SAA/BPR 2025, PDF-S. 64'],
+  ['tf6-tox', 'Überdosis durch Fentanylpflaster – was zusätzlich zum Naloxon?', ['am ganzen Körper nach Pflastern suchen', 'alle entfernen (Handschuhe), Haut abwischen', 'Vorrat in der Haut wirkt noch Stunden nach', '→ lückenlos überwachen, Klinik'], 'SAA/BPR 2025, PDF-S. 64, 141'],
   ['tf6-tox', 'Cholinerges Toxidrom (SLUDGE)?', ['Salivation (Speichel)', 'Lacrimation (Tränen)', 'Urination, Defäkation', 'GI-Krämpfe, Emesis', 'Bronchorrhoe, Miosis, Bradykardie'], 'TF6'],
   ['tf6-tox', 'Anticholinerges Toxidrom?', ['weite Pupillen', 'trockene, heiße, rote Haut', 'Tachykardie, Fieber', 'Delir, Harnverhalt'], 'TF6'],
   ['tf6-tox', 'CO-Vergiftung – worauf achten?', ['Eigenschutz, CO-Warner, Feuerwehr', 'SpO₂ falsch normal', 'Kopfschmerz, Schwindel, Übelkeit, Verwirrtheit', '15 l/min über Reservoirmaske (FiO₂ 1,0)', 'schwere Fälle: Druckkammer prüfen'], 'SAA/BPR 2025, PDF-S. 68, 141'],
@@ -10762,7 +10770,7 @@ window.ET_LERN.themen.push(
         ['Blutdruck mit SHT', '**keine permissive Hypotonie** – RRsys **≥ 90–100 mmHg** (CPP = MAP − ICP)'],
         ['VEL', '> 12 J.: **500–1.000 ml**, ≤ 12 J.: **10 ml/kgKG**, Repetition möglich – titriert, nach Blutstillung'],
         ['Tranexamsäure', '**15 mg/kgKG** (max. **1 g**) als Kurzinfusion über **15 min**, nur **≤ 3 h** nach Trauma; KI Schwangerschaft, keine Anwendung < 6 J.; nicht beim isolierten SHT'],
-        ['Analgesie', 'BPR Schmerzen: **Esketamin + Midazolam** ist im Schock kreislaufstabiler als Opioide; Morphin / Fentanyl senken den Blutdruck (UAW)']
+        ['Analgesie', 'BPR Schmerzen: **Esketamin + Midazolam** ist im Schock kreislaufstabiler als Opioide; Morphin / Fentanyl senken den Blutdruck (UAW). Esketamin 0,125 mg/kgKG i.v.; laut SAA **Vorsicht bei RRsys < 100 mmHg** im Volumenmangelschock']
       ], q: 'SAA/BPR 2025, PDF-S. 69, 71, 98–99; Themenfeld-7-Kompendium, PDF-S. 5' },
       { t: 'Einsatztaktik und Schock-Differenzialdiagnosen', p: [
         '**Load-and-Go:** On-Scene-Time möglichst kurz (Kompendium: 15–20 min), Zugänge und TXA **rollend im RTW**; Ziel: Traumazentrum mit Schockraum, Voranmeldung (z. B. ATMIST).',
@@ -10805,6 +10813,18 @@ window.ET_LERN.themen.push(
         '**CPP = MAP − ICP** (Ziel ca. 60–70 mmHg). Hypotonie oder hoher Hirndruck → Minderdurchblutung.',
         'Drohende Einklemmung: **Cushing-Trias** (Hypertonie, Bradykardie, pathologische Atmung) und **einseitig weite, lichtstarre Pupille** (N. oculomotorius).'
       ], q: 'SAA/BPR 2025, PDF-S. 77; Themenfeld-7-Kompendium, PDF-S. 10' },
+      { t: 'GCS beim SHT: Punkte vergeben', p: [
+        '**Augen öffnen (1–4):** 4 von selbst · 3 auf Ansprache · 2 auf Schmerz · 1 gar nicht.',
+        '**Sprache (1–5):** 5 orientiert · 4 verwirrt · 3 einzelne, unpassende Wörter · 2 unverständliche Laute · 1 keine.',
+        '**Bewegung (1–6):** 6 befolgt Aufforderungen · 5 wehrt Schmerz gezielt ab · 4 zieht ungezielt weg · 3 beugt krampfhaft · 2 streckt krampfhaft · 1 keine.',
+        'Es zählt die **beste** Reaktion. Summe **3–15**: 13–15 leichtes, 9–12 mittelschweres, 3–8 schweres SHT. Bei höchstens 8 Punkten sind die Schutzreflexe gefährdet. Immer die drei Teilwerte nennen und im Verlauf wiederholen.'
+      ], q: 'Schemata & Scores (GCS); SAA/BPR 2025, PDF-S. 77' },
+      { t: 'MAP und CPP berechnen', p: [
+        '**Mittlerer Blutdruck (MAP)** = RRdia + (RRsys − RRdia) ÷ 3. Beispiel 120/75: 75 + 45 ÷ 3 = **90 mmHg**.',
+        '**Perfusionsdruck des Gehirns: CPP = MAP − ICP** (Hirndruck). Bei einem ICP von 10 mmHg: 90 − 10 = **80 mmHg**, Ziel etwa 60–70 mmHg.',
+        'Bei hohem Hirndruck hält nur ein hoher MAP die Durchblutung aufrecht. Darum steigt der Blutdruck beim SHT (**Cushing-Reflex**); die Druckfühler (Barorezeptoren) bremsen dabei das Herz, Druck auf den Hirnstamm stört die Atmung.',
+        'Folge für den Einsatz: hohen Blutdruck beim SHT **nicht senken**, einen Abfall sofort behandeln. Den ICP kann der Rettungsdienst nicht messen, die Rechnung zeigt nur das Prinzip.'
+      ], q: 'Themenfeld-7-Kompendium, PDF-S. 10–11; Rechenbeispiel: Grundlagenwissen' },
       { t: 'Intrakranielle Blutungen', tab: [['Blutung', 'Lage / Quelle', 'Typisch'],
         ['Epiduralhämatom', 'zwischen Schädel und Dura, **arteriell** (A. meningea media)', 'oft Jüngere, Temporalfraktur; **freies Intervall** (bewusstlos → wach → erneute Eintrübung)'],
         ['Subduralhämatom', 'zwischen Dura und Arachnoidea, **venös** (Brückenvenen)', 'akut nach schwerem Trauma; **chronisch** bei Senioren / Antikoagulation nach Bagatellsturz'],
@@ -10889,11 +10909,17 @@ window.ET_LERN.themen.push(
         ['III', 'gesamte Dermis', 'grau-weiß bis schwarz, **lederartig**', '**keiner** (Rezeptoren zerstört)'],
         ['IV', 'Faszie, Muskel, Knochen', 'Verkohlung', 'keiner']
       ], q: 'Themenfeld-7-Kompendium, PDF-S. 16–17' },
+      { t: 'VKOF berechnen: Handflächen- und Neunerregel', p: [
+        '**Handflächenregel** (BPR): Hand des Patienten mit Fingern = **1 %**. Gut für kleine, verstreute Flächen und für Kinder.',
+        '**Neunerregel** (Erwachsene): Kopf **9 %**, jeder Arm **9 %**, Rumpf vorne **18 %**, Rücken **18 %**, jedes Bein **18 %**, Genitale **1 %**. Bei Säuglingen und Kleinkindern passt sie so nicht, der Kopf ist größer.',
+        'Nur Grad **II bis IV** zählen, reine Rötung (Grad I) nicht. Beispiel: ein Bein rundum und der Rücken = 18 + 18 = **36 %**.',
+        'Folgen: ab **30 %** Notarzt (BPR), über **20 % und Grad ≥ 2b** Schockraum; Verbrennungszentrum nach regionalem Konzept.'
+      ], q: 'SAA/BPR 2025, PDF-S. 154, 161; Notfallsanitäter Heute, Kap. 42, PDF-S. 1064–1065' },
       { t: 'BPR Thermische Verletzungen', p: [
         '**Keine aktive Kühlung** durch den Rettungsdienst, eine **laufende Kühlung beenden** – Hypothermie verschlechtert die Prognose.',
         'VKOF mit der **Handflächenregel**: Handfläche des Patienten = 1 % KOF (Grad I nicht mitzählen).',
         'Wunden **steril, trocken, nicht verklebend** abdecken; keine Gele, Salben, Puder, nassen Tücher; verklebte Kleidung umschneiden.',
-        'Zugang vorzugsweise in **unverbrannter** Haut, ggf. i.o.; **angewärmte VEL**: Erwachsene **max. 1 l/h**, Kinder **max. 10 ml/kgKG/h**.',
+        'Zugang vorzugsweise in **unverbrannter** Haut, ggf. i.o.; **angewärmte VEL**: Erwachsene **max. 1 l/h**, Kinder **max. 10 ml/kgKG/h**. Mehr verstärkt die Schwellungen, denn die Gefäße sind nach großen Verbrennungen undicht.',
         '**Keine Cortison-Gabe** in jeglicher Form; Wärmeerhalt (Fahrzeug vorheizen, Wärmedecken, kurze Versorgungszeit), Ziel **> 36 °C**.',
         'Analgesie früh i.v.; sterile Verbände senken den Schmerz (keine Zugluft). Ab Grad III geringerer Analgetikabedarf.',
         'Notarzt-Hinweise im BPR: **Inhalationstrauma** und **ab 30 % VKOF**.'
@@ -10919,6 +10945,11 @@ window.ET_LERN.themen.push(
         'Ist kontinuierliche CPR nicht möglich: bei KKT < 28 °C **5 min CPR im Wechsel mit ≤ 5 min ohne CPR**.',
         '„**Niemand ist tot, ehe er nicht warm und tot ist.**“'
       ], q: 'SAA/BPR 2025, PDF-S. 136' },
+      { t: 'Hypothermie: Risikofaktoren und Wärmeerhalt', p: [
+        'Leicht unterkühlen: **alte Menschen**, Neugeborene und Säuglinge, **Unbewegliche** in Kälte oder Wind, Menschen in **kaltem Wasser**, unter **Alkohol oder Drogen**, **Schwerverletzte**.',
+        '**Wärmeerhalt:** nasse Kleidung weg, vorsichtig abtrocknen, vom Boden isolieren, zudecken, RTW vorheizen. Bei jedem Notfallpatienten, beim Trauma wegen der **Gerinnung** besonders wichtig.',
+        '**Nicht reiben, nicht gehen lassen.** Warme Getränke nur in **Stadium I** (wach, zittert).'
+      ], q: 'SAA/BPR 2025, PDF-S. 135–136' },
       { t: 'Hitzenotfälle und Erfrierungen', tab: [['Bild', 'Kennzeichen', 'Maßnahmen'],
         ['Hitzeerschöpfung', 'Volumenmangel, kaltschweißig, KKT < 40 °C', 'Schatten, Flachlagerung, Beine hoch, Flüssigkeit oral oder VEL'],
         ['Hitzschlag', 'KKT **> 40 °C** mit **ZNS-Störung** (Verwirrtheit, Krampf, Koma), anfangs heiße, trockene Haut', '**aktiv kühlen** (Verdunstung, Kältepacks geschützt an Leiste / Achsel / Nacken) bis ca. 38–39 °C, VEL, Notarzt; Antipyretika wirken nicht'],
@@ -10988,6 +11019,7 @@ window.ET_LERN.fragen.push(
   ['tf7-spez', 'Schweres SHT, der Patient wird vom Notarzt beatmet. Welches etCO₂ ist das Ziel?', ['35–40 mmHg', '25–30 mmHg', '45–55 mmHg', 'so niedrig wie möglich'], [0], 'Hyperventilation verengt die Hirngefäße (Ischämie) – nur kurz bei Einklemmungszeichen, ärztlich.', 'TF7'],
   ['tf7-spez', 'Warum ist Esketamin beim SHT mit Hirndruckzeichen für dich nicht erlaubt?', ['gesteigerter Hirndruck ist eine SAA-Kontraindikation', 'Esketamin wirkt beim SHT nicht analgetisch', 'Esketamin ist nur für Kinder zugelassen', 'Esketamin senkt den Blutdruck zu stark'], [0], 'Weitere SAA-KI: Sopor / Koma, Intoxikation, ACS, RR > 180/100, Schwangerschaft.', 'SAA/BPR 2025, PDF-S. 50'],
   ['tf7-spez', 'Was gilt für Tranexamsäure beim isolierten SHT?', ['nach SAA nicht empfohlen', 'immer 1 g als Bolus', 'nur bei GCS 15', 'Mittel der ersten Wahl'], [0], 'TXA ist für Blutungen nach schwerem Trauma im hämorrhagischen Schock gedacht.', 'SAA/BPR 2025, PDF-S. 69'],
+  ['tf7-spez', 'SHT, RR 150/90 mmHg, angenommener Hirndruck 30 mmHg: Wie hoch ist der CPP?', ['80 mmHg', '110 mmHg', '120 mmHg', '60 mmHg'], [0], 'MAP = 90 + 60 ÷ 3 = 110 mmHg; CPP = 110 − 30 = 80 mmHg.', 'TF7'],
   ['tf7-spez', 'Ein Mann ist nach einem Treppensturz alkoholisiert, GCS 15, ohne Nackenschmerz. Musst du die HWS immobilisieren?', ['ja – Intoxikation erfüllt ein NEXUS-Kriterium nicht', 'nein – ohne Nackenschmerz nie', 'nein – GCS 15 reicht', 'nur wenn er es wünscht'], [0], 'Nur wenn alle 5 NEXUS-Kriterien erfüllt sind, darf auf die Immobilisation verzichtet werden.', 'Schemata & Scores (SAA/BPR 2025): NEXUS'],
   ['tf7-spez', 'Welche Zeichen sprechen für eine Schädelbasisfraktur?', ['Brillen- / Monokelhämatom', 'Blut- oder Liquoraustritt aus Nase oder Ohr', 'Battle-Zeichen hinter dem Ohr', 'beidseits enge Pupillen'], [0, 1, 2], 'Enge Pupillen passen eher zu Opioiden oder Pons-Schäden.', 'TF7; Grundlagenwissen'],
   ['tf7-spez', 'Welche Aussagen zum Kompartmentsyndrom stimmen?', ['starker Schmerz bei passiver Dehnung der Muskeln ist ein Frühzeichen', 'ein tastbarer Puls schließt es nicht aus', 'enge Verbände / Schienen öffnen und auf Herzhöhe lagern', 'Hochlagern und Kühlen verbessern die Durchblutung'], [0, 1, 2], 'Hochlagern und Kühlen senken die Perfusion in der Loge zusätzlich.', 'TF7'],
@@ -11028,6 +11060,7 @@ window.ET_LERN.karten.push(
   ['tf7-poly', 'Neurogener vs. hämorrhagischer Schock?', ['neurogen: Hypotonie + relative Bradykardie, warme trockene Haut', 'hämorrhagisch: Tachykardie, kaltschweißig, blass', 'neurogen: keine Volumenflut'], 'TF7'],
   // ---- tf7-spez
   ['tf7-spez', 'SHT – Einteilung nach GCS (SAA)?', ['leicht 15–13', 'mittelschwer 12–9', 'schwer 8–3'], 'SAA/BPR 2025, PDF-S. 77'],
+  ['tf7-spez', 'Wie berechnest du den mittleren Blutdruck (MAP)?', ['MAP = RRdia + (RRsys − RRdia) ÷ 3', 'Beispiel 120/75: 75 + 15 = 90 mmHg', 'CPP = MAP − ICP'], 'TF7'],
   ['tf7-spez', 'SHT – deine Zielwerte?', ['SpO₂ nie < 90 %', 'RRsys ≥ 90–100 mmHg', 'etCO₂ 35–40 mmHg (beatmet)', 'Oberkörper 30°, Kopf neutral (wenn kein Schock)'], 'TF7'],
   ['tf7-spez', 'Epidural- vs. Subduralhämatom?', ['EDH: arteriell (A. meningea media), freies Intervall', 'SDH: venös (Brückenvenen)', 'chronisches SDH: Senioren, Antikoagulation, Bagatellsturz'], 'TF7'],
   ['tf7-spez', 'Monro-Kellie-Doktrin?', ['starre Schädelkapsel: Hirn ~80 %, Blut ~10 %, Liquor ~10 %', 'Volumenzunahme wird kurz gepuffert', 'dann steiler Hirndruckanstieg', 'CPP = MAP − ICP'], 'TF7'],
@@ -11044,6 +11077,7 @@ window.ET_LERN.karten.push(
   ['tf7-umwelt', 'Verbrennungsgrade – woran erkennst du sie?', ['I: Rötung, keine Blasen (zählt nicht)', 'IIa: intakte Blasen, roter feuchter Grund, sehr schmerzhaft', 'IIb: blasser Grund, weniger Schmerz', 'III: lederartig, weiß-schwarz, schmerzlos'], 'TF7'],
   ['tf7-umwelt', 'Hinweise auf ein Inhalationstrauma (BPR)?', ['geschlossener Raum, Bewusstlosigkeit', 'Gesichtsverbrennung, versengte Haare', 'Ruß in Gesicht / Sputum', 'Stridor, Ödem, Atemgeräusche', 'immer CO mitbedenken'], 'SAA/BPR 2025, PDF-S. 162'],
   ['tf7-umwelt', 'Schweizer Hypothermie-Stadien?', ['I 35–32 °C: wach, zittert', 'II 32–28 °C: Bewusstsein beeinträchtigt, kein Zittern', 'III 28–24 °C: bewusstlos', 'IV < 24 °C: keine Vitalzeichen'], 'SAA/BPR 2025, PDF-S. 135–136'],
+  ['tf7-umwelt', 'Wer unterkühlt besonders leicht (BPR)?', ['alte Menschen, Neugeborene, Säuglinge', 'Unbewegliche in Kälte oder Wind', 'Menschen in kaltem Wasser', 'unter Alkohol oder Drogen', 'Schwerverletzte'], 'SAA/BPR 2025, PDF-S. 136'],
   ['tf7-umwelt', 'Afterdrop / Bergungstod – Mechanismus und Schutz?', ['Bewegung schwemmt kaltes, saures Blut zum Herzen', '→ Kammerflimmern', 'Schutz: flach, ruhig, immobilisieren, Kleidung aufschneiden, Extremitäten nicht reiben'], 'SAA/BPR 2025, PDF-S. 136'],
   ['tf7-umwelt', 'Reanimation bei Hypothermie (BPR)?', ['< 30 °C: keine Medikamente, max. 3 Defibrillationen', '30–35 °C: doppeltes Medikamentenintervall', '< 28 °C notfalls 5 min CPR / ≤ 5 min Pause', 'ECLS-Zentrum', '„Niemand ist tot, ehe er nicht warm und tot ist.“'], 'SAA/BPR 2025, PDF-S. 136'],
   ['tf7-umwelt', 'Hypotherm → direkt in ein ECLS-Zentrum, wenn …?', ['Kerntemperatur < 30 °C', 'ventrikuläre Arrhythmie', 'RRsys < 90 mmHg', 'Kreislaufstillstand'], 'SAA/BPR 2025, PDF-S. 136'],
@@ -35496,8 +35530,8 @@ window.ET_PRUEF = {
     // ---------- Klausur 2 (Themenbereich 7)
     'k2-herz': { t: 'Herz, Kreislauf & EKG', kurz: 'ACS, Rhythmusstörungen, Schock, Sepsis', lern: ['tf4-ekg', 'tf4-rhythm', 'tf4-acs', 'tf4-schock'], dat: 'k2-herz', pre: 'k2h', n: 24, p: 99, mehr: [['#/ekg', '📈', 'EKG-Trainer', 'Rhythmus und STEMI erkennen']] },
     'k2-atmung': { t: 'Atmung', kurz: 'Asthma, COPD, Lungenödem, Lungenembolie', lern: ['tf3-krank', 'tf3-beat'], dat: 'k2-atmung', pre: 'k2l', n: 23, p: 100 },
-    'k2-neuro': { t: 'Neuro, Stoffwechsel, Abdomen, Vergiftung', kurz: 'Schlaganfall, Krampf, Blutzucker, Bauch, Anaphylaxie', lern: ['tf6-neuro', 'tf6-endo', 'tf6-abd', 'tf6-tox', 'tf6-spez'] },
-    'k2-trauma': { t: 'Trauma & Umwelt', kurz: 'Polytrauma, SHT, Verbrennung, Unterkühlung', lern: ['tf7-poly', 'tf7-spez', 'tf7-umwelt'] },
+    'k2-neuro': { t: 'Neuro, Stoffwechsel, Abdomen, Vergiftung', kurz: 'Schlaganfall, Krampf, Blutzucker, Bauch, Anaphylaxie', lern: ['tf6-neuro', 'tf6-endo', 'tf6-abd', 'tf6-tox', 'tf6-spez'], dat: 'k2-neuro', pre: 'k2n', n: 32, p: 136 },
+    'k2-trauma': { t: 'Trauma & Umwelt', kurz: 'Polytrauma, SHT, Verbrennung, Unterkühlung', lern: ['tf7-poly', 'tf7-spez', 'tf7-umwelt'], dat: 'k2-trauma', pre: 'k2t', n: 32, p: 134 },
     'k2-gruppen': { t: 'Kinder, Geburt, Psychiatrie', kurz: 'Besondere Patientengruppen', lern: ['tf8-kind', 'tf8-gyn', 'tf8-psych'] },
     'k2-pharma': { t: 'Medikamente & Analgesie', kurz: 'Wirkung, Dosis, Kontraindikation nach SAA', lern: ['tf9-allg', 'tf9-analg', 'tf9-saa', 'tf9-gerin'], mehr: [['#/einsatz', '💊', 'Medikamente & Dosisrechner', 'Jede Anwendung nach SAA/BPR 2025']] },
     'k2-grundlagen': { t: 'Anatomie & Physiologie', kurz: 'Die Grundlagen für jede Begründung', lern: ['tf1-term', 'tf1-zell', 'tf1-vns', 'tf1-anat', 'tf1-herz', 'tf1-atm'] },
@@ -36254,7 +36288,7 @@ window.ET_ANLEITUNG = {
           ['Meine Begriffe', 'deine eigenen Erklärungen und Notizen zu Medikamenten']
         ] },
         { name: 'Prüfung', href: '#/pruefung', icon: '🎓', text: 'Vorbereitung nach dem Aufbau des Staatsexamens. Trag deinen Prüfungstermin ein und wähle, wie viel Zeit du hast: 5, 15, 45 oder 120 Minuten. Du beantwortest offene Aufgaben – in der App oder auf Papier – und vergleichst sie mit Kernpunkten und Musterlösung. Unterbrichst du, bleibt alles erhalten; bei 45 und 120 Minuten läuft die Zeit weiter. Neu im Thema? Bei 5 und 15 Minuten zeigt dir „Erst kurz lesen“ vorher die passenden Abschnitte.', items: [
-          ['Klausur 1, Klausur 2, Klausur 3', 'je Prüfungsteil Module mit Lernseiten, Quiz und Karten; offene Prüfungsaufgaben gibt es für alle acht Module von Klausur 3 und für zwei Module von Klausur 2 (Herz und Kreislauf, Atmung), die übrigen folgen. Bei 120 Minuten wählst du, welche Klausur du schreibst'],
+          ['Klausur 1, Klausur 2, Klausur 3', 'je Prüfungsteil Module mit Lernseiten, Quiz und Karten; offene Prüfungsaufgaben gibt es für alle acht Module von Klausur 3 und für vier Module von Klausur 2 (Herz und Kreislauf, Atmung, Neuro und Stoffwechsel, Trauma), die übrigen folgen. Bei 120 Minuten wählst du, welche Klausur du schreibst'],
           ['Mündliche Prüfung und Praktische Prüfung', 'was geprüft wird und womit du es in der App übst'],
           ['Prüfungssimulation', 'Fall, 30 Fragen und Megacode mit Bericht']
         ] },

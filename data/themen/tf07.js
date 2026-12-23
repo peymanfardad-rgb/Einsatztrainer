@@ -73,7 +73,7 @@ window.ET_LERN.themen.push(
         ['Blutdruck mit SHT', '**keine permissive Hypotonie** – RRsys **≥ 90–100 mmHg** (CPP = MAP − ICP)'],
         ['VEL', '> 12 J.: **500–1.000 ml**, ≤ 12 J.: **10 ml/kgKG**, Repetition möglich – titriert, nach Blutstillung'],
         ['Tranexamsäure', '**15 mg/kgKG** (max. **1 g**) als Kurzinfusion über **15 min**, nur **≤ 3 h** nach Trauma; KI Schwangerschaft, keine Anwendung < 6 J.; nicht beim isolierten SHT'],
-        ['Analgesie', 'BPR Schmerzen: **Esketamin + Midazolam** ist im Schock kreislaufstabiler als Opioide; Morphin / Fentanyl senken den Blutdruck (UAW)']
+        ['Analgesie', 'BPR Schmerzen: **Esketamin + Midazolam** ist im Schock kreislaufstabiler als Opioide; Morphin / Fentanyl senken den Blutdruck (UAW). Esketamin 0,125 mg/kgKG i.v.; laut SAA **Vorsicht bei RRsys < 100 mmHg** im Volumenmangelschock']
       ], q: 'SAA/BPR 2025, PDF-S. 69, 71, 98–99; Themenfeld-7-Kompendium, PDF-S. 5' },
       { t: 'Einsatztaktik und Schock-Differenzialdiagnosen', p: [
         '**Load-and-Go:** On-Scene-Time möglichst kurz (Kompendium: 15–20 min), Zugänge und TXA **rollend im RTW**; Ziel: Traumazentrum mit Schockraum, Voranmeldung (z. B. ATMIST).',
@@ -116,6 +116,18 @@ window.ET_LERN.themen.push(
         '**CPP = MAP − ICP** (Ziel ca. 60–70 mmHg). Hypotonie oder hoher Hirndruck → Minderdurchblutung.',
         'Drohende Einklemmung: **Cushing-Trias** (Hypertonie, Bradykardie, pathologische Atmung) und **einseitig weite, lichtstarre Pupille** (N. oculomotorius).'
       ], q: 'SAA/BPR 2025, PDF-S. 77; Themenfeld-7-Kompendium, PDF-S. 10' },
+      { t: 'GCS beim SHT: Punkte vergeben', p: [
+        '**Augen öffnen (1–4):** 4 von selbst · 3 auf Ansprache · 2 auf Schmerz · 1 gar nicht.',
+        '**Sprache (1–5):** 5 orientiert · 4 verwirrt · 3 einzelne, unpassende Wörter · 2 unverständliche Laute · 1 keine.',
+        '**Bewegung (1–6):** 6 befolgt Aufforderungen · 5 wehrt Schmerz gezielt ab · 4 zieht ungezielt weg · 3 beugt krampfhaft · 2 streckt krampfhaft · 1 keine.',
+        'Es zählt die **beste** Reaktion. Summe **3–15**: 13–15 leichtes, 9–12 mittelschweres, 3–8 schweres SHT. Bei höchstens 8 Punkten sind die Schutzreflexe gefährdet. Immer die drei Teilwerte nennen und im Verlauf wiederholen.'
+      ], q: 'Schemata & Scores (GCS); SAA/BPR 2025, PDF-S. 77' },
+      { t: 'MAP und CPP berechnen', p: [
+        '**Mittlerer Blutdruck (MAP)** = RRdia + (RRsys − RRdia) ÷ 3. Beispiel 120/75: 75 + 45 ÷ 3 = **90 mmHg**.',
+        '**Perfusionsdruck des Gehirns: CPP = MAP − ICP** (Hirndruck). Bei einem ICP von 10 mmHg: 90 − 10 = **80 mmHg**, Ziel etwa 60–70 mmHg.',
+        'Bei hohem Hirndruck hält nur ein hoher MAP die Durchblutung aufrecht. Darum steigt der Blutdruck beim SHT (**Cushing-Reflex**); die Druckfühler (Barorezeptoren) bremsen dabei das Herz, Druck auf den Hirnstamm stört die Atmung.',
+        'Folge für den Einsatz: hohen Blutdruck beim SHT **nicht senken**, einen Abfall sofort behandeln. Den ICP kann der Rettungsdienst nicht messen, die Rechnung zeigt nur das Prinzip.'
+      ], q: 'Themenfeld-7-Kompendium, PDF-S. 10–11; Rechenbeispiel: Grundlagenwissen' },
       { t: 'Intrakranielle Blutungen', tab: [['Blutung', 'Lage / Quelle', 'Typisch'],
         ['Epiduralhämatom', 'zwischen Schädel und Dura, **arteriell** (A. meningea media)', 'oft Jüngere, Temporalfraktur; **freies Intervall** (bewusstlos → wach → erneute Eintrübung)'],
         ['Subduralhämatom', 'zwischen Dura und Arachnoidea, **venös** (Brückenvenen)', 'akut nach schwerem Trauma; **chronisch** bei Senioren / Antikoagulation nach Bagatellsturz'],
@@ -200,11 +212,17 @@ window.ET_LERN.themen.push(
         ['III', 'gesamte Dermis', 'grau-weiß bis schwarz, **lederartig**', '**keiner** (Rezeptoren zerstört)'],
         ['IV', 'Faszie, Muskel, Knochen', 'Verkohlung', 'keiner']
       ], q: 'Themenfeld-7-Kompendium, PDF-S. 16–17' },
+      { t: 'VKOF berechnen: Handflächen- und Neunerregel', p: [
+        '**Handflächenregel** (BPR): Hand des Patienten mit Fingern = **1 %**. Gut für kleine, verstreute Flächen und für Kinder.',
+        '**Neunerregel** (Erwachsene): Kopf **9 %**, jeder Arm **9 %**, Rumpf vorne **18 %**, Rücken **18 %**, jedes Bein **18 %**, Genitale **1 %**. Bei Säuglingen und Kleinkindern passt sie so nicht, der Kopf ist größer.',
+        'Nur Grad **II bis IV** zählen, reine Rötung (Grad I) nicht. Beispiel: ein Bein rundum und der Rücken = 18 + 18 = **36 %**.',
+        'Folgen: ab **30 %** Notarzt (BPR), über **20 % und Grad ≥ 2b** Schockraum; Verbrennungszentrum nach regionalem Konzept.'
+      ], q: 'SAA/BPR 2025, PDF-S. 154, 161; Notfallsanitäter Heute, Kap. 42, PDF-S. 1064–1065' },
       { t: 'BPR Thermische Verletzungen', p: [
         '**Keine aktive Kühlung** durch den Rettungsdienst, eine **laufende Kühlung beenden** – Hypothermie verschlechtert die Prognose.',
         'VKOF mit der **Handflächenregel**: Handfläche des Patienten = 1 % KOF (Grad I nicht mitzählen).',
         'Wunden **steril, trocken, nicht verklebend** abdecken; keine Gele, Salben, Puder, nassen Tücher; verklebte Kleidung umschneiden.',
-        'Zugang vorzugsweise in **unverbrannter** Haut, ggf. i.o.; **angewärmte VEL**: Erwachsene **max. 1 l/h**, Kinder **max. 10 ml/kgKG/h**.',
+        'Zugang vorzugsweise in **unverbrannter** Haut, ggf. i.o.; **angewärmte VEL**: Erwachsene **max. 1 l/h**, Kinder **max. 10 ml/kgKG/h**. Mehr verstärkt die Schwellungen, denn die Gefäße sind nach großen Verbrennungen undicht.',
         '**Keine Cortison-Gabe** in jeglicher Form; Wärmeerhalt (Fahrzeug vorheizen, Wärmedecken, kurze Versorgungszeit), Ziel **> 36 °C**.',
         'Analgesie früh i.v.; sterile Verbände senken den Schmerz (keine Zugluft). Ab Grad III geringerer Analgetikabedarf.',
         'Notarzt-Hinweise im BPR: **Inhalationstrauma** und **ab 30 % VKOF**.'
@@ -230,6 +248,11 @@ window.ET_LERN.themen.push(
         'Ist kontinuierliche CPR nicht möglich: bei KKT < 28 °C **5 min CPR im Wechsel mit ≤ 5 min ohne CPR**.',
         '„**Niemand ist tot, ehe er nicht warm und tot ist.**“'
       ], q: 'SAA/BPR 2025, PDF-S. 136' },
+      { t: 'Hypothermie: Risikofaktoren und Wärmeerhalt', p: [
+        'Leicht unterkühlen: **alte Menschen**, Neugeborene und Säuglinge, **Unbewegliche** in Kälte oder Wind, Menschen in **kaltem Wasser**, unter **Alkohol oder Drogen**, **Schwerverletzte**.',
+        '**Wärmeerhalt:** nasse Kleidung weg, vorsichtig abtrocknen, vom Boden isolieren, zudecken, RTW vorheizen. Bei jedem Notfallpatienten, beim Trauma wegen der **Gerinnung** besonders wichtig.',
+        '**Nicht reiben, nicht gehen lassen.** Warme Getränke nur in **Stadium I** (wach, zittert).'
+      ], q: 'SAA/BPR 2025, PDF-S. 135–136' },
       { t: 'Hitzenotfälle und Erfrierungen', tab: [['Bild', 'Kennzeichen', 'Maßnahmen'],
         ['Hitzeerschöpfung', 'Volumenmangel, kaltschweißig, KKT < 40 °C', 'Schatten, Flachlagerung, Beine hoch, Flüssigkeit oral oder VEL'],
         ['Hitzschlag', 'KKT **> 40 °C** mit **ZNS-Störung** (Verwirrtheit, Krampf, Koma), anfangs heiße, trockene Haut', '**aktiv kühlen** (Verdunstung, Kältepacks geschützt an Leiste / Achsel / Nacken) bis ca. 38–39 °C, VEL, Notarzt; Antipyretika wirken nicht'],
@@ -299,6 +322,7 @@ window.ET_LERN.fragen.push(
   ['tf7-spez', 'Schweres SHT, der Patient wird vom Notarzt beatmet. Welches etCO₂ ist das Ziel?', ['35–40 mmHg', '25–30 mmHg', '45–55 mmHg', 'so niedrig wie möglich'], [0], 'Hyperventilation verengt die Hirngefäße (Ischämie) – nur kurz bei Einklemmungszeichen, ärztlich.', 'TF7'],
   ['tf7-spez', 'Warum ist Esketamin beim SHT mit Hirndruckzeichen für dich nicht erlaubt?', ['gesteigerter Hirndruck ist eine SAA-Kontraindikation', 'Esketamin wirkt beim SHT nicht analgetisch', 'Esketamin ist nur für Kinder zugelassen', 'Esketamin senkt den Blutdruck zu stark'], [0], 'Weitere SAA-KI: Sopor / Koma, Intoxikation, ACS, RR > 180/100, Schwangerschaft.', 'SAA/BPR 2025, PDF-S. 50'],
   ['tf7-spez', 'Was gilt für Tranexamsäure beim isolierten SHT?', ['nach SAA nicht empfohlen', 'immer 1 g als Bolus', 'nur bei GCS 15', 'Mittel der ersten Wahl'], [0], 'TXA ist für Blutungen nach schwerem Trauma im hämorrhagischen Schock gedacht.', 'SAA/BPR 2025, PDF-S. 69'],
+  ['tf7-spez', 'SHT, RR 150/90 mmHg, angenommener Hirndruck 30 mmHg: Wie hoch ist der CPP?', ['80 mmHg', '110 mmHg', '120 mmHg', '60 mmHg'], [0], 'MAP = 90 + 60 ÷ 3 = 110 mmHg; CPP = 110 − 30 = 80 mmHg.', 'TF7'],
   ['tf7-spez', 'Ein Mann ist nach einem Treppensturz alkoholisiert, GCS 15, ohne Nackenschmerz. Musst du die HWS immobilisieren?', ['ja – Intoxikation erfüllt ein NEXUS-Kriterium nicht', 'nein – ohne Nackenschmerz nie', 'nein – GCS 15 reicht', 'nur wenn er es wünscht'], [0], 'Nur wenn alle 5 NEXUS-Kriterien erfüllt sind, darf auf die Immobilisation verzichtet werden.', 'Schemata & Scores (SAA/BPR 2025): NEXUS'],
   ['tf7-spez', 'Welche Zeichen sprechen für eine Schädelbasisfraktur?', ['Brillen- / Monokelhämatom', 'Blut- oder Liquoraustritt aus Nase oder Ohr', 'Battle-Zeichen hinter dem Ohr', 'beidseits enge Pupillen'], [0, 1, 2], 'Enge Pupillen passen eher zu Opioiden oder Pons-Schäden.', 'TF7; Grundlagenwissen'],
   ['tf7-spez', 'Welche Aussagen zum Kompartmentsyndrom stimmen?', ['starker Schmerz bei passiver Dehnung der Muskeln ist ein Frühzeichen', 'ein tastbarer Puls schließt es nicht aus', 'enge Verbände / Schienen öffnen und auf Herzhöhe lagern', 'Hochlagern und Kühlen verbessern die Durchblutung'], [0, 1, 2], 'Hochlagern und Kühlen senken die Perfusion in der Loge zusätzlich.', 'TF7'],
@@ -339,6 +363,7 @@ window.ET_LERN.karten.push(
   ['tf7-poly', 'Neurogener vs. hämorrhagischer Schock?', ['neurogen: Hypotonie + relative Bradykardie, warme trockene Haut', 'hämorrhagisch: Tachykardie, kaltschweißig, blass', 'neurogen: keine Volumenflut'], 'TF7'],
   // ---- tf7-spez
   ['tf7-spez', 'SHT – Einteilung nach GCS (SAA)?', ['leicht 15–13', 'mittelschwer 12–9', 'schwer 8–3'], 'SAA/BPR 2025, PDF-S. 77'],
+  ['tf7-spez', 'Wie berechnest du den mittleren Blutdruck (MAP)?', ['MAP = RRdia + (RRsys − RRdia) ÷ 3', 'Beispiel 120/75: 75 + 15 = 90 mmHg', 'CPP = MAP − ICP'], 'TF7'],
   ['tf7-spez', 'SHT – deine Zielwerte?', ['SpO₂ nie < 90 %', 'RRsys ≥ 90–100 mmHg', 'etCO₂ 35–40 mmHg (beatmet)', 'Oberkörper 30°, Kopf neutral (wenn kein Schock)'], 'TF7'],
   ['tf7-spez', 'Epidural- vs. Subduralhämatom?', ['EDH: arteriell (A. meningea media), freies Intervall', 'SDH: venös (Brückenvenen)', 'chronisches SDH: Senioren, Antikoagulation, Bagatellsturz'], 'TF7'],
   ['tf7-spez', 'Monro-Kellie-Doktrin?', ['starre Schädelkapsel: Hirn ~80 %, Blut ~10 %, Liquor ~10 %', 'Volumenzunahme wird kurz gepuffert', 'dann steiler Hirndruckanstieg', 'CPP = MAP − ICP'], 'TF7'],
@@ -355,6 +380,7 @@ window.ET_LERN.karten.push(
   ['tf7-umwelt', 'Verbrennungsgrade – woran erkennst du sie?', ['I: Rötung, keine Blasen (zählt nicht)', 'IIa: intakte Blasen, roter feuchter Grund, sehr schmerzhaft', 'IIb: blasser Grund, weniger Schmerz', 'III: lederartig, weiß-schwarz, schmerzlos'], 'TF7'],
   ['tf7-umwelt', 'Hinweise auf ein Inhalationstrauma (BPR)?', ['geschlossener Raum, Bewusstlosigkeit', 'Gesichtsverbrennung, versengte Haare', 'Ruß in Gesicht / Sputum', 'Stridor, Ödem, Atemgeräusche', 'immer CO mitbedenken'], 'SAA/BPR 2025, PDF-S. 162'],
   ['tf7-umwelt', 'Schweizer Hypothermie-Stadien?', ['I 35–32 °C: wach, zittert', 'II 32–28 °C: Bewusstsein beeinträchtigt, kein Zittern', 'III 28–24 °C: bewusstlos', 'IV < 24 °C: keine Vitalzeichen'], 'SAA/BPR 2025, PDF-S. 135–136'],
+  ['tf7-umwelt', 'Wer unterkühlt besonders leicht (BPR)?', ['alte Menschen, Neugeborene, Säuglinge', 'Unbewegliche in Kälte oder Wind', 'Menschen in kaltem Wasser', 'unter Alkohol oder Drogen', 'Schwerverletzte'], 'SAA/BPR 2025, PDF-S. 136'],
   ['tf7-umwelt', 'Afterdrop / Bergungstod – Mechanismus und Schutz?', ['Bewegung schwemmt kaltes, saures Blut zum Herzen', '→ Kammerflimmern', 'Schutz: flach, ruhig, immobilisieren, Kleidung aufschneiden, Extremitäten nicht reiben'], 'SAA/BPR 2025, PDF-S. 136'],
   ['tf7-umwelt', 'Reanimation bei Hypothermie (BPR)?', ['< 30 °C: keine Medikamente, max. 3 Defibrillationen', '30–35 °C: doppeltes Medikamentenintervall', '< 28 °C notfalls 5 min CPR / ≤ 5 min Pause', 'ECLS-Zentrum', '„Niemand ist tot, ehe er nicht warm und tot ist.“'], 'SAA/BPR 2025, PDF-S. 136'],
   ['tf7-umwelt', 'Hypotherm → direkt in ein ECLS-Zentrum, wenn …?', ['Kerntemperatur < 30 °C', 'ventrikuläre Arrhythmie', 'RRsys < 90 mmHg', 'Kreislaufstillstand'], 'SAA/BPR 2025, PDF-S. 136'],
