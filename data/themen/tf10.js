@@ -305,6 +305,200 @@ window.ET_LERN.themen.push(
     quellen: ['RettG NRW (Fassung ab 01.01.2016), BHKG NRW (Fassung ab 01.07.2021) – recht.nrw.de, abgerufen 23.12.2026', 'Grundgesetz, ZSKG, THWG (Stand 23.12.2026)', 'Änderung in Arbeit: Landtag NRW, Drucksache 18/21621 (06.10.2026)', 'Notfallsanitäter Heute (2020), Kap. 46 und 50']
   },
   {
+    sub: 'tf10-arbeit', stand: '23.12.2026',
+    kurz: 'Deine Rechte und Pflichten im Beruf: **Arbeitszeit und Ruhezeit**, Vertrag, Krankheit, **Abmahnung und Kündigung**, Mutterschutz, Haftung am Arbeitsplatz. Dazu der **Arbeitsschutz**: Gefährdungsbeurteilung, **TOP-Prinzip**, Nadelstich, **Arbeitsunfall**. Grundlage sind Bundesgesetze; **Tarifverträge** weichen oft ab, vor allem bei der Arbeitszeit.',
+    abschnitte: [
+      { t: 'Arbeitszeit, Pausen, Ruhezeit', tab: [['', 'Gesetz (ArbZG)', 'Ausnahme'],
+        ['Arbeitszeit', '**8 Stunden** am Werktag; **10 Stunden**, wenn der Schnitt über 6 Monate / 24 Wochen 8 Stunden beträgt (§ 3)', '12-Stunden-Schichten nur durch **Tarifvertrag** bzw. Vereinbarung darauf, wenn regelmäßig und erheblich **Arbeitsbereitschaft** anfällt; Gesundheit muss geschützt sein (§ 7)'],
+        ['Pause', '**30 Minuten** bei mehr als 6 Stunden, **45 Minuten** bei mehr als 9 Stunden; nie länger als **6 Stunden** ohne Pause (§ 4)', 'Pause = im Voraus festgelegt und **frei von Arbeit**; der Arbeitgeber muss sie möglich machen'],
+        ['Ruhezeit', '**11 Stunden** ohne Unterbrechung (§ 5)', 'kürzer nur in engen Grenzen und mit Ausgleich; nach mehr als **12 Stunden Arbeit** sind 11 Stunden **zwingend** (§ 7 Abs. 9)'],
+        ['Notfall (§ 14)', 'vorübergehende, unvorhersehbare Lagen', 'eine **Lücke im Dienstplan** ist kein Notfall']
+      ], q: '§§ 3–5, 7, 14 ArbZG (gesetze-im-internet.de, Stand 23.12.2026)' },
+      { t: 'Nacht-, Sonn- und Feiertagsarbeit', p: [
+        'Rettungsdienste dürfen **sonn- und feiertags** arbeiten (§ 10 ArbZG)',
+        'Mindestens **15 freie Sonntage** im Jahr; **Ersatzruhetag** für einen Sonntag innerhalb von **2 Wochen**, für einen Feiertag am Werktag innerhalb von **8 Wochen** (§ 11)',
+        '**Nachtzeit** ist 23–6 Uhr; wer regelmäßig nachts arbeitet, darf sich arbeitsmedizinisch untersuchen lassen (§§ 2, 6)'
+      ], q: '§§ 2, 6, 9–11 ArbZG (Stand 23.12.2026)' },
+      { t: 'Arbeitsbereitschaft, Bereitschaftsdienst, Rufbereitschaft', tab: [['', 'Wo bist du?', 'Arbeitszeit?'],
+        ['**Arbeitsbereitschaft**', 'am Arbeitsplatz, wach und sofort bereit', 'ja'],
+        ['**Bereitschaftsdienst**', 'an einem vom Arbeitgeber bestimmten Ort, ausruhen erlaubt', 'ja, vollständig'],
+        ['**Rufbereitschaft**', 'Ort frei wählbar, nur erreichbar', 'nein, nur der **Einsatz selbst** (anders, wenn die Vorgaben die Freizeit stark einschränken)']
+      ], q: 'ArbZG; Abgrenzung nach der Rechtsprechung (EuGH, BAG): Grundlagenwissen' },
+      { t: 'Arbeitsvertrag: Rechte und Pflichten', p: [
+        '**Arbeitnehmer**: Arbeitsleistung persönlich, pünktlich und nach Weisung (§ 611a BGB); **Treue und Verschwiegenheit**, sorgfältiger Umgang mit Material',
+        '**Arbeitgeber**: **Vergütung**; **Fürsorge**: Schutz von Leben und Gesundheit (§ 618 BGB), Urlaub, Gleichbehandlung',
+        '**Maßregelungsverbot (§ 612a BGB)**: Wer zulässig seine Rechte nutzt, darf dafür nicht benachteiligt werden'
+      ], q: '§§ 241, 611a, 612a, 618 BGB (Stand 23.12.2026)' },
+      { t: 'Krankheit und Urlaub', p: [
+        '**Unverzüglich** melden: krank und wie lange voraussichtlich. Die **Diagnose** geht den Arbeitgeber nichts an',
+        'Länger als **3 Kalendertage**: spätestens am folgenden Arbeitstag **ärztlich feststellen** lassen; der Arbeitgeber darf es früher verlangen',
+        'Gesetzlich Versicherte: Krankmeldung **elektronisch** an die Krankenkasse, der Arbeitgeber ruft sie ab',
+        '**Entgeltfortzahlung 6 Wochen**, danach **Krankengeld** der Krankenkasse',
+        'Mindesturlaub **24 Werktage** (bei einer 6-Tage-Woche); nachgewiesene Krankheitstage zählen nicht als Urlaub'
+      ], q: '§§ 3, 5 EntgFG; § 109 SGB IV; § 44 SGB V; §§ 3, 9 BUrlG (Stand 23.12.2026)' },
+      { t: 'Abmahnung und Kündigung', p: [
+        '**Abmahnung**: Verhalten **genau beschreiben** (was, wann), **rügen** und zu richtigem Verhalten auffordern, **Kündigung androhen**. Sie gibt die Chance zur Änderung; **Gegendarstellung** zur Personalakte ist möglich',
+        'Kündigung nur **schriftlich mit Unterschrift** (§ 623 BGB); Nachricht oder E-Mail ist unwirksam. **Betriebsrat vorher anhören** (§ 102 BetrVG)',
+        '**Fristlos** nur bei **wichtigem Grund**, innerhalb von **2 Wochen** nach Kenntnis (§ 626 BGB)',
+        '**Kündigungsschutzgesetz**: nach mehr als **6 Monaten** in Betrieben mit in der Regel mehr als **10** Beschäftigten; Gründe in Person, Verhalten oder Betrieb',
+        '**Klage innerhalb von 3 Wochen** nach Zugang der schriftlichen Kündigung beim Arbeitsgericht – auch wenn sie offensichtlich unwirksam ist',
+        'Fristen (§ 622 BGB): Probezeit **2 Wochen**; danach **4 Wochen** zum 15. oder Monatsende; für den Arbeitgeber länger, z. B. nach 2 Jahren **1 Monat**, nach 5 Jahren **2 Monate** zum Monatsende'
+      ], q: '§§ 622, 623, 626 BGB; §§ 1, 4, 23 KSchG; §§ 83, 102 BetrVG (Stand 23.12.2026); Abmahnung: Rechtsprechung, Grundlagenwissen' },
+      { t: 'Schaden am Arbeitsplatz: Arbeitnehmerhaftung', tab: [['Verschulden', 'Haftung gegenüber dem Arbeitgeber'],
+        ['leichteste Fahrlässigkeit', '**keine**'],
+        ['mittlere Fahrlässigkeit', '**anteilig**'],
+        ['grobe Fahrlässigkeit, Vorsatz', 'in der Regel **voll**; z. B. kann Rückwärtsfahren ohne Einweiser grob fahrlässig sein'],
+        ['Beweis', 'der **Arbeitgeber** muss das Verschulden beweisen (§ 619a BGB); es zählt der Einzelfall']
+      ], q: '§§ 276, 619a BGB; Abstufung: Rechtsprechung des BAG; Notfallsanitäter Heute, PDF-S. 1360, 1377' },
+      { t: 'Mutterschutz und Ausbildung', p: [
+        'Schwangerschaft **mitteilen**, sobald bekannt (Soll-Vorschrift) – dann greift der Schutz',
+        'Verboten: Arbeit von **20 bis 6 Uhr** (bis 22 Uhr nur mit Zustimmung und Genehmigung) und Tätigkeiten mit **unverantwortbarer Gefährdung**: Infektionen, regelmäßig mehr als **5 kg**, gelegentlich mehr als **10 kg** heben. RTW-Dienst ist damit in der Regel nicht möglich',
+        'Reihenfolge: Arbeitsplatz **umgestalten → versetzen → Beschäftigungsverbot** (§ 13); das Einkommen bleibt (**Mutterschutzlohn**)',
+        'Schutzfristen: **6 Wochen vor**, **8 Wochen nach** der Geburt. **Kündigungsverbot** bis mindestens **4 Monate** nach der Entbindung; Mitteilung noch 2 Wochen nach der Kündigung möglich',
+        '**Ausbildung (NotSanG)**: schriftlicher Vertrag, Probezeit **4 Monate**, nur Aufgaben, die dem **Ausbildungszweck und -stand** entsprechen'
+      ], q: '§§ 3, 5, 11, 13, 15, 17, 18 MuSchG; §§ 12, 13, 16 NotSanG (Stand 23.12.2026)' },
+      { t: 'Betriebsrat', p: [
+        '**Bestimmt mit** bei Beginn und Ende der Arbeitszeit, **Pausen**, Verteilung auf die Tage und vorübergehender **Verlängerung** (Überstunden) (§ 87 BetrVG)',
+        '**Überwacht**, dass Gesetze, Tarifverträge und Vereinbarungen eingehalten werden; nimmt **Beschwerden** entgegen',
+        'Muss **vor jeder Kündigung** gehört werden; unterschreibt die **Unfallanzeige** mit',
+        'Öffentlicher Dienst: **Personalrat**; kirchliche Träger: **Mitarbeitervertretung**'
+      ], q: '§§ 80, 85, 87, 102, 118 BetrVG; § 193 SGB VII (Stand 23.12.2026)' },
+      { t: 'Arbeitsschutz: Wer macht was?', tab: [['Wer', 'Aufgabe'],
+        ['**Arbeitgeber**', 'Gefährdungsbeurteilung, Schutzmaßnahmen, **Unterweisung** (bei Einstellung, Änderungen, regelmäßig, in der Arbeitszeit), Schutzausrüstung kostenlos, Vorsorge und Impfungen anbieten'],
+        ['**Beschäftigte**', 'auf sich **und andere** achten, Schutzausrüstung richtig benutzen, Gefahren und Defekte **sofort melden**; nicht übermüdet fahren (Übernahmeverschulden)'],
+        ['**Betriebsarzt**', 'berät den Arbeitgeber, Vorsorge, Impfungen'],
+        ['**Fachkraft für Arbeitssicherheit**', 'berät den Arbeitgeber, hilft bei der Gefährdungsbeurteilung'],
+        ['**Sicherheitsbeauftragter**', 'Kollege, der auf Mängel hinweist, ohne Weisungsrecht'],
+        ['**Berufsgenossenschaft / Unfallkasse**', 'versichert, zahlt, erlässt und überwacht **Unfallverhütungsvorschriften**'],
+        ['**Durchgangsarzt (D-Arzt)**', 'behandelt nach Arbeitsunfällen']
+      ], q: '§§ 3–6, 12, 15, 16 ArbSchG; ASiG; §§ 15, 22 SGB VII (Stand 23.12.2026)' },
+      { t: 'Gefährdungsbeurteilung und TOP-Prinzip', p: [
+        '**Gefährdungsbeurteilung (§ 5 ArbSchG)**: Gefahren ermitteln, Maßnahmen festlegen, Wirkung prüfen, dokumentieren und anpassen – auch **psychische Belastung**',
+        '**T**echnisch: Sicherheitskanülen, stichfeste Abwurfbehälter, elektrohydraulische Trage',
+        '**O**rganisatorisch: Unterweisung, Dienstplan, Kanülen nie zurückstecken, Behälter rechtzeitig tauschen',
+        '**P**ersönlich: Handschuhe, Sicherheitsschuhe, Impfung',
+        'Die **Reihenfolge** gilt: Gefahr an der Quelle bekämpfen, persönliche Maßnahmen sind **nachrangig** (§ 4 ArbSchG)'
+      ], q: '§§ 4–6 ArbSchG; § 11 BioStoffV (Stand 23.12.2026); TOP und Beispiele: Grundlagenwissen' },
+      { t: 'Nadelstich und Biostoffe', p: [
+        '**Vorbeugen (§ 11 BioStoffV)**: sichere Instrumente, soweit technisch möglich; Kanülen **nicht in die Kappe zurückstecken**; sofort in **stich- und bruchfeste Behälter** entsorgen',
+        '**Nach dem Stich**: Blutung anregen, desinfizieren, Arbeit unterbrechen, melden, **sofort zum D-Arzt**; HIV-Vorbeugung (PEP) möglichst binnen **2 Stunden**, nach 72 Stunden nicht mehr',
+        'Infektionsstatus des Patienten mit seiner **Einwilligung** klären, eigenen Hepatitis-B-Impfschutz prüfen, **Blutkontrollen** im Verlauf',
+        'Immer **dokumentieren** – eine Infektion zeigt sich oft erst später'
+      ], q: '§ 11 BioStoffV (Stand 23.12.2026); Themenfeld-10-Kompendium, PDF-S. 11' },
+      { t: 'Arbeitsunfall, Wegeunfall, Berufskrankheit', p: [
+        '**Arbeitsunfall (§ 8 SGB VII)**: zeitlich begrenztes Ereignis von außen, bei der versicherten Tätigkeit, mit Gesundheitsschaden. **Wegeunfall** auf dem direkten Weg zählt dazu; ein Regelverstoß schließt den Schutz nicht aus',
+        '**Berufskrankheit (§ 9)**: Krankheit aus der amtlichen Liste durch die Tätigkeit, z. B. Infektionskrankheit im Gesundheitsdienst (auch nach einem einzelnen Nadelstich möglich)',
+        'Versichert sind Beschäftigte und **Auszubildende**; Beiträge zahlt **allein der Arbeitgeber**; die Unfallversicherung zahlt Behandlung, Rehabilitation und Geldleistungen',
+        '**Unfallanzeige** durch den Arbeitgeber bei **mehr als 3 Tagen** Arbeitsunfähigkeit, innerhalb von **3 Tagen** nach Kenntnis (§ 193); jeden Unfall ins Verbandbuch',
+        '**Haftungsausschluss (§§ 104, 105)**: kein Schmerzensgeld von Arbeitgeber oder Kollegen, außer bei **Vorsatz** oder Wegeunfall; die Unfallversicherung kann bei Vorsatz und grober Fahrlässigkeit Rückgriff nehmen (§ 110)'
+      ], q: '§§ 2, 7–9, 104, 105, 110, 150, 193 SGB VII (Stand 23.12.2026)' }
+    ],
+    merke: [
+      '8 (10) Stunden Arbeit, 30 / 45 Minuten Pause, 11 Stunden Ruhezeit – mehr als 10 Stunden nur mit Tarifvertrag.',
+      'Kündigung: schriftlich, Betriebsrat gehört, Klage binnen 3 Wochen.',
+      'TOP: technisch vor organisatorisch vor persönlich.',
+      'Unfallanzeige: mehr als 3 Tage arbeitsunfähig, binnen 3 Tagen.',
+      'Kollegen haften bei Arbeitsunfällen für Personenschäden nur bei Vorsatz.'
+    ],
+    fallen: [
+      'Rufbereitschaft und Bereitschaftsdienst verwechseln.',
+      'Handschuhe für die wichtigste Schutzmaßnahme gegen Nadelstiche halten.',
+      'Eine unwirksame Kündigung einfach ignorieren und die Drei-Wochen-Frist verpassen.',
+      'Regeln aus dem Tarifvertrag für das Gesetz halten.'
+    ],
+    links: [['sz', 'arbeitsunfall']],
+    quellen: ['ArbZG, ArbSchG, ASiG, BioStoffV, SGB VII, EntgFG, BUrlG, BGB, KSchG, BetrVG, MuSchG, NotSanG (Stand 23.12.2026)', 'Notfallsanitäter Heute (2020), Kap. 55 und 57', 'SAA/BPR 2025: keine Regelung']
+  },
+  {
+    sub: 'tf10-qm', stand: '23.12.2026',
+    kurz: 'Wie ein Rettungsdienst **besser** wird und wie du mit **Daten** richtig umgehst: Struktur-, Prozess- und Ergebnisqualität, **PDCA**, Audit, Checklisten, **CIRS**, Beschwerden, **Datenschutz** und das Einsatzprotokoll.',
+    abschnitte: [
+      { t: 'Qualität: Struktur, Prozess, Ergebnis', tab: [['', 'Frage', 'Beispiele', 'Kennzahlen'],
+        ['**Strukturqualität**', 'Welche Voraussetzungen gibt es?', 'Personal, Ausbildung, Fahrzeuge, Geräte, Organisation', 'Fortbildungsstunden, Ausstattung'],
+        ['**Prozessqualität**', 'Wie wird gearbeitet?', 'Fahrzeugcheck, Versorgung nach SAA/BPR, Übergabe', '**Eintreffzeit**, Prähospitalzeit, Blutzucker bei Bewusstseinsstörung, vollständige Protokolle'],
+        ['**Ergebnisqualität**', 'Was kommt dabei heraus?', 'Zustand bei Übergabe, Überleben, Zufriedenheit', 'ROSC-Rate, Schmerzlinderung, Beschwerden']
+      ], q: 'Prüfungswissen, PDF-S. 385–386; Notfallsanitäter Heute, PDF-S. 88 und 1331' },
+      { t: 'PDCA-Zyklus', p: [
+        '**Plan**: Problem, Ursache und Ziel festlegen, Maßnahme planen',
+        '**Do**: umsetzen, schulen, zuerst im Kleinen testen',
+        '**Check**: mit Zahlen prüfen, ob es wirkt',
+        '**Act**: als Standard einführen oder nachbessern – dann beginnt der Kreis **von vorn**',
+        'Auch **Deming-Kreis** genannt; Grundlage des kontinuierlichen Verbesserungsprozesses'
+      ], q: 'Prüfungswissen, PDF-S. 389; Notfallsanitäter Heute, PDF-S. 1330–1331' },
+      { t: 'QM-System, Zertifikat, Audit', p: [
+        '**Nutzen**: einheitliche Abläufe, klare Zuständigkeiten, leichtere Einarbeitung, mehr Sicherheit, oft Voraussetzung bei **Ausschreibungen**. **Nachteil**: Zeit, Geld, Dokumentation',
+        'Häufigste Norm: **DIN EN ISO 9001**; daneben z. B. KTQ. Zuständig vor Ort: **Qualitätsmanagementbeauftragte (QMB)**',
+        '**Internes Audit**: eigene geschulte Mitarbeiter, findet Schwachstellen, bereitet vor, keine direkte Folge für das Zertifikat',
+        '**Externes Audit**: unabhängige Zertifizierungsstelle (z. B. TÜV), prüft die Norm; Zertifikat wird **erteilt, bestätigt oder entzogen**',
+        '**RettG NRW**: Träger sorgen für QM-Strukturen und werten Struktur, Prozess und Ergebnis aus (§ 7a Abs. 2); die **ÄLRD** leitet und überwacht das QM (§ 7 Abs. 3). Eine Norm schreibt das Gesetz nicht vor',
+        'Dein Beitrag: Qualitätszirkel, Fehler melden, Standards einhalten, vollständig dokumentieren, fortbilden, neue Kollegen anleiten'
+      ], q: 'Prüfungswissen, PDF-S. 382–388; §§ 7, 7a RettG NRW (Stand 23.12.2026)' },
+      { t: 'Dokumente, Verfahrensanweisung, Checkliste', p: [
+        '**Verfahrensanweisung (SOP)**: beschreibt einen Ablauf genau – wer, was, wann, wie. Beispiele: SAA/BPR, Desinfektion des RTW',
+        '**Checkliste**: hilft beim Abarbeiten, damit nichts vergessen wird. Beispiel: Fahrzeugcheck',
+        'Gute Checkliste: **kurz** (möglichst eine Seite), logische Reihenfolge, Felder für **Werte statt nur Haken**, Name und Datum',
+        '**Dokumentenlenkung**: Nur die **gültige Fassung** ist im Umlauf; jedes Dokument hat Version, Datum, **Freigabe**; alte Fassungen sofort entfernen, Änderungen bekannt machen'
+      ], q: 'Prüfungswissen, PDF-S. 394–398' },
+      { t: 'Wie Fehler entstehen', p: [
+        '**Schweizer-Käse-Modell**: Ein Schaden entsteht meist erst, wenn **mehrere Lücken** zusammentreffen',
+        'Typische Lücken: Zeitdruck, fehlende Übergabe, Check nur abgehakt, unklare Regeln, niemand fragt nach',
+        'Gegenmittel: Kurzcheck lebenswichtiger Geräte vor dem ersten Einsatz, strukturierte Schichtübergabe, Werte statt Haken, Vier-Augen-Prinzip, Rückmeldung ans Team'
+      ], q: 'Themenfeld-10-Kompendium, PDF-S. 3–5; Prüfungswissen, PDF-S. 396–397' },
+      { t: 'Fehlerkultur und CIRS', p: [
+        '**Systemsicht** fragt „Warum konnte das passieren?“ statt „Wer war es?“. Angst führt dazu, dass Fehler verschwiegen werden und sich wiederholen',
+        '**CIRS** (Critical Incident Reporting System): Meldesystem für **kritische Ereignisse und Beinahefehler**; **anonym**, freiwillig, ohne Patientendaten, **ohne Strafe** für die Meldung; Auswertung mit Rückmeldung',
+        'Grenze: **Vorsatz und grobe Pflichtverletzung** haben weiter Folgen',
+        'Nach einem Fehler: Patient versorgen, im **Protokoll** und bei der **Übergabe** nennen, Vorgesetzte informieren. Den Patienten auf **Nachfrage** oder zur **Abwehr von Gesundheitsgefahren** über einen Behandlungsfehler informieren (§ 630c Abs. 2 BGB)'
+      ], q: 'Notfallsanitäter Heute, PDF-S. 186; Notfallsanitäter Retten, PDF-S. 242, 245; § 630c BGB (Stand 23.12.2026)' },
+      { t: 'Beschwerden bearbeiten', p: [
+        '**Ernst nehmen**, schnell bestätigen, einheitlich **erfassen**',
+        'Sachverhalt klären: Team anhören, Protokoll ansehen, **nicht vorverurteilen**',
+        '**Persönlich antworten** innerhalb einer festen Frist, wenn nötig entschuldigen',
+        'An Angehörige nur mit **Einwilligung** des Patienten Auskunft geben (Schweigepflicht)',
+        '**Auswerten** und Maßnahmen ableiten'
+      ], q: 'Prüfungswissen, PDF-S. 397; § 203 StGB' },
+      { t: 'Datenschutz: Grundsätze', p: [
+        '**Gesundheitsdaten** sind besonders geschützt (**Art. 9 DSGVO**): Verarbeitung grundsätzlich verboten, erlaubt u. a. für **Behandlung** durch Personen mit Schweigepflicht; in NRW nach § 7a RettG für Einsatz, Versorgung, Abrechnung',
+        '**Grundsätze (Art. 5)**: Rechtmäßigkeit und Transparenz · Zweckbindung · Datenminimierung · Richtigkeit · Speicherbegrenzung · Vertraulichkeit',
+        '**Zugriff nur, wenn die Aufgabe es verlangt**: beteiligtes Team, weiterbehandelnde Klinik; **ÄLRD** zur Qualitätssicherung (§ 7a Abs. 7 RettG). Neugier ist ein Verstoß'
+      ], q: 'Art. 4, 5, 9 DSGVO; § 22 BDSG; § 7a RettG NRW (Stand 23.12.2026)' },
+      { t: 'Datenpanne', p: [
+        'Verlust, Diebstahl oder fremder Zugriff: **sofort** Vorgesetzte und **Datenschutzbeauftragte** informieren, Gerät orten, sperren, löschen lassen',
+        'Der Verantwortliche meldet an die **Aufsichtsbehörde** unverzüglich, möglichst binnen **72 Stunden** (Art. 33)',
+        '**Betroffene** benachrichtigen, wenn voraussichtlich ein **hohes Risiko** besteht (Art. 34); alles dokumentieren',
+        '**Vorbeugen**: Bildschirmsperre, persönliche Zugänge, Verschlüsselung, fester Platz im Fahrzeug, Aktenvernichter, Schulung'
+      ], q: 'Art. 32–34 DSGVO (Stand 23.12.2026)' },
+      { t: 'Rechte der Patienten an ihren Daten', p: [
+        '**Einsicht und Kopie**: unverzüglich, erste Abschrift **kostenlos** (§ 630g BGB, Art. 15 DSGVO); Identität prüfen, über die zuständige Stelle des Trägers; Ablehnung nur ausnahmsweise mit Begründung',
+        '**Berichtigung** falscher Angaben (Art. 16): als **Nachtrag** mit Zeitpunkt, der alte Inhalt bleibt erkennbar (§ 630f Abs. 1)',
+        '**Löschung**: erst nach Ablauf der Aufbewahrung – **10 Jahre** nach Abschluss der Behandlung (§ 630f Abs. 3); diese Pflicht geht vor (Art. 17 Abs. 3)'
+      ], q: '§§ 630f, 630g BGB; Art. 15–17 DSGVO (Stand 23.12.2026)' },
+      { t: 'Das Einsatzprotokoll', p: [
+        'Vier Aufgaben: **Weiterbehandlung** · **Beweis** · **Abrechnung** · **Qualitätssicherung**',
+        'Sachlich, vollständig, lesbar, zeitnah; Befunde und Maßnahmen mit Uhrzeit, keine Wertungen',
+        'Fehlt eine wichtige Maßnahme, wird **vermutet**, dass sie nicht erfolgt ist (§ 630h Abs. 3 BGB)'
+      ], q: '§§ 630f, 630h BGB; § 7a RettG NRW (Stand 23.12.2026); Prüfungswissen, PDF-S. 392–393' }
+    ],
+    merke: [
+      'Struktur = Voraussetzungen, Prozess = Ablauf, Ergebnis = Wirkung.',
+      'PDCA: planen, tun, prüfen, handeln – und wieder von vorn.',
+      'CIRS lebt davon, dass niemand für eine Meldung bestraft wird.',
+      'Datenpanne sofort melden: 72 Stunden laufen ab Kenntnis.',
+      'Patientendaten nur öffnen, wenn deine Aufgabe es verlangt.'
+    ],
+    fallen: [
+      'Protokolle auf Wunsch des Patienten vor Ablauf von zehn Jahren löschen.',
+      'Einen falschen Eintrag überschreiben statt als Nachtrag berichtigen.',
+      'Internes und externes Audit verwechseln.',
+      'Beim CIRS Patientendaten oder Namen von Kollegen angeben.'
+    ],
+    abw: [
+      { gilt: 'Seit 2018 gelten die **DSGVO** und das neue **BDSG**.', lb: 'Datenschutz „im BDSG vom 14.8.2009“ (Prüfungswissen)' }
+    ],
+    links: [['sz', 'doku'], ['sz', 'beschwerde'], ['sz', 'medizinprodukte']],
+    quellen: ['DSGVO, BDSG, BGB §§ 630c–h, RettG NRW §§ 7, 7a (Stand 23.12.2026)', 'Prüfungswissen Notfallsanitäter, Kap. 14', 'Notfallsanitäter Heute (2020), Kap. 9 und 55; Retten, Kap. 12', 'SAA/BPR 2025: keine Regelung zum QM-System']
+  },
+  {
     sub: 'tf10-hyg', stand: '10.12.2026',
     kurz: 'Hygiene schützt Patient und Team: **Händedesinfektion** nach den 5 WHO-Momenten, **PSA nach BPR Basismaßnahmen** (bei biologischen Gefahren FFP2 / FFP3, doppelte Handschuhe), richtige Desinfektion je Erreger. Dazu die Grundlagen des **Immunsystems**, das **IfSG** und die **BPR Sepsis**.',
     abschnitte: [
@@ -609,6 +803,23 @@ window.ET_LERN.fragen.push(
   ['tf10-rdrecht', 'Was kennzeichnet eine Katastrophe nach dem BHKG NRW?', ['Gefährdung vieler Menschen oder ihrer lebensnotwendigen Versorgung in ungewöhnlichem Ausmaß', 'nur unter einheitlicher Gesamtleitung der Katastrophenschutzbehörde zu bewältigen', 'jeder Einsatz mit mehr als zehn Verletzten', 'jeder Einsatz mit mehr als einem Notarzt'], [0, 1], 'Feste Zahlen nennt das Gesetz nicht. Entscheidend ist, wer die Lage noch bewältigen kann.', '§ 1 Abs. 2 BHKG NRW'],
   ['tf10-rdrecht', 'Welche Aufgaben hat der Krisenstab des Kreises?', ['administrativ-organisatorische Maßnahmen', 'eine großflächige Evakuierung vorbereiten und Notunterkünfte organisieren', 'die taktische Führung der Kräfte vor Ort', 'die Sichtung der Verletzten'], [0, 1], 'Die Kräfte vor Ort führt die Einsatzleitung (operativ-taktisch), gesichtet wird unter Leitung des LNA.', '§§ 36, 37 BHKG NRW'],
   ['tf10-rdrecht', 'Wofür ist der Bund im Bevölkerungsschutz zuständig?', ['Zivilschutz, also Schutz vor Kriegseinwirkungen', 'Technisches Hilfswerk (THW)', 'örtlicher Brandschutz', 'Bedarfsplan für den Rettungsdienst'], [0, 1], 'Brandschutz ist Aufgabe der Gemeinden, Katastrophenschutz und Rettungsdienst sind Ländersache.', 'Art. 73 GG; § 1 ZSKG; § 2 BHKG NRW'],
+  // 1.167.0: Arbeitsrecht & Arbeitsschutz (Klausur 3)
+  ['tf10-arbeit', 'Welche Ruhezeit schreibt das Arbeitszeitgesetz nach Dienstende grundsätzlich vor?', ['mindestens 11 Stunden ohne Unterbrechung', 'mindestens 8 Stunden ohne Unterbrechung', 'mindestens 6 Stunden, wenn Personal fehlt', 'gar keine, das regelt der Dienstplan'], [0], 'Kürzer ist nur in engen Grenzen und mit Ausgleich möglich. Eine Lücke im Dienstplan ist kein Notfall im Sinne des Gesetzes.', '§§ 5, 14 ArbZG'],
+  ['tf10-arbeit', 'Unter welchen Voraussetzungen sind Zwölf-Stunden-Schichten im Rettungsdienst erlaubt?', ['ein Tarifvertrag lässt sie zu', 'in die Arbeitszeit fällt regelmäßig und in erheblichem Umfang Arbeitsbereitschaft', 'das Team ist einverstanden, mehr braucht es nicht', 'sie sind immer erlaubt, weil Rettungsdienst wichtig ist'], [0, 1], 'Beides muss zusammenkommen. Ohne solche Regelung sind höchstens zehn Stunden am Tag erlaubt.', '§§ 3, 7 ArbZG'],
+  ['tf10-arbeit', 'Welche Zeiten zählen vollständig als Arbeitszeit?', ['Arbeitsbereitschaft auf der Wache', 'Bereitschaftsdienst an einem vom Arbeitgeber bestimmten Ort', 'Rufbereitschaft zu Hause ohne Einsatz', 'der Weg von zu Hause zur Wache'], [0, 1], 'Bei der Rufbereitschaft zählt nur der Einsatz selbst als Arbeitszeit.', 'ArbZG; Rechtsprechung EuGH, BAG'],
+  ['tf10-arbeit', 'In einem Betrieb mit Betriebsrat kündigt der Chef einem Kollegen per Kurznachricht. Wie ist das rechtlich zu bewerten, und was sollte der Kollege tun?', ['die Kündigung ist unwirksam, sie muss schriftlich mit Unterschrift erfolgen', 'der Betriebsrat muss vorher angehört werden', 'der Kollege sollte vorsorglich innerhalb von drei Wochen klagen', 'die Kündigung gilt, sobald er die Nachricht gelesen hat'], [0, 1, 2], 'Eine fristlose Kündigung braucht außerdem einen wichtigen Grund.', '§§ 623, 626 BGB; § 102 BetrVG; § 4 KSchG'],
+  ['tf10-arbeit', 'Was bedeutet das TOP-Prinzip im Arbeitsschutz?', ['technische vor organisatorischen vor persönlichen Maßnahmen', 'die Gefahr wird zuerst an der Quelle bekämpft', 'Handschuhe sind die wichtigste Maßnahme', 'jeder wählt selbst, welche Maßnahme ihm gefällt'], [0, 1], 'Beispiel Nadelstich: Sicherheitskanüle vor Unterweisung vor Handschuhen.', '§ 4 ArbSchG'],
+  ['tf10-arbeit', 'Wann muss der Arbeitgeber einen Arbeitsunfall beim Unfallversicherungsträger anzeigen?', ['bei mehr als drei Tagen Arbeitsunfähigkeit', 'innerhalb von drei Tagen, nachdem er davon erfahren hat', 'nur bei bleibenden Schäden', 'erst nach sechs Wochen'], [0, 1], 'Kleinere Unfälle gehören trotzdem ins Verbandbuch.', '§ 193 SGB VII'],
+  ['tf10-arbeit', 'Eine Notfallsanitäterin ist schwanger und teilt es dem Arbeitgeber mit. Was gilt?', ['grundsätzlich kein Einsatz zwischen 20 und 6 Uhr', 'RTW-Dienst ist wegen Infektionsgefahr und schwerem Heben in der Regel nicht möglich', 'der Arbeitgeber darf ihr deshalb kündigen', 'sie verliert ihr Einkommen, wenn sie nicht eingesetzt werden kann'], [0, 1], 'Der Arbeitgeber gestaltet zuerst den Arbeitsplatz um, versetzt sie dann oder spricht ein Beschäftigungsverbot aus. Ihr Einkommen bleibt gesichert.', '§§ 5, 11, 13, 17, 18 MuSchG'],
+  ['tf10-arbeit', 'Ein Kollege verursacht leichtsinnig deinen Arbeitsunfall. Wer kommt für die Folgen auf?', ['die gesetzliche Unfallversicherung zahlt die Behandlung', 'Schmerzensgeld vom Kollegen gibt es nur bei Vorsatz', 'der Kollege zahlt alle Behandlungskosten selbst', 'deine private Haftpflicht zahlt die Behandlung'], [0, 1], 'Die Beiträge zur Unfallversicherung zahlt allein der Arbeitgeber.', '§§ 26, 105, 150 SGB VII'],
+  // 1.167.0: Qualitätsmanagement, CIRS & Datenschutz (Klausur 3)
+  ['tf10-qm', 'Was gehört zur Prozessqualität im Rettungsdienst?', ['der Fahrzeugcheck wird richtig durchgeführt', 'die Versorgung folgt den SAA/BPR', 'die Zahl der Rettungswagen auf der Wache', 'die Überlebensrate nach Reanimation'], [0, 1], 'Fahrzeuge gehören zur Strukturqualität, die Überlebensrate zur Ergebnisqualität.', 'Prüfungswissen, PDF-S. 385–386'],
+  ['tf10-qm', 'In welcher Reihenfolge läuft der PDCA-Zyklus ab?', ['planen – umsetzen – prüfen – handeln', 'umsetzen – planen – handeln – prüfen', 'planen – handeln – prüfen – umsetzen', 'planen – prüfen – umsetzen – handeln'], [0], 'Danach beginnt der Kreis von vorn.', 'Prüfungswissen, PDF-S. 389'],
+  ['tf10-qm', 'Was kennzeichnet ein gut funktionierendes CIRS?', ['Meldungen sind anonym und ohne Patientendaten', 'niemand wird für eine Meldung bestraft', 'Meldungen werden ausgewertet und das Team bekommt Rückmeldung', 'nur Fehler mit Schaden dürfen gemeldet werden'], [0, 1, 2], 'Gerade Beinahefehler sind wertvoll, weil man daraus lernt, bevor etwas passiert.', 'Notfallsanitäter Retten, PDF-S. 242'],
+  ['tf10-qm', 'Ein ungesperrtes Einsatz-Tablet mit Protokollen ist verschwunden. Was ist jetzt zu tun?', ['sofort Vorgesetzte und Datenschutzbeauftragte informieren', 'der Verantwortliche meldet es möglichst binnen 72 Stunden der Aufsichtsbehörde', 'bei hohem Risiko werden die betroffenen Patienten benachrichtigt', 'erst eine Woche selbst suchen, dann melden'], [0, 1, 2], 'Außerdem lässt man das Gerät orten, sperren oder löschen und dokumentiert den Vorfall.', 'Art. 33, 34 DSGVO'],
+  ['tf10-qm', 'Eine Patientin verlangt, dass ihr Einsatzprotokoll sofort gelöscht wird. Was gilt?', ['die Aufbewahrungspflicht von zehn Jahren geht vor', 'falsche Angaben werden als erkennbarer Nachtrag berichtigt', 'das Protokoll muss sofort gelöscht werden', 'sie hat kein Recht, eine Kopie zu bekommen'], [0, 1], 'Eine Kopie steht ihr zu, die erste ist kostenlos.', '§§ 630f, 630g BGB; Art. 16, 17 DSGVO'],
+  ['tf10-qm', 'Wer darf das Einsatzprotokoll eines Patienten lesen?', ['die weiterbehandelnde Klinik', 'die Ärztliche Leitung Rettungsdienst, soweit es für die Qualitätssicherung nötig ist', 'ein unbeteiligter Kollege, der den Patienten kennt', 'der Arbeitgeber des Patienten'], [0, 1], 'Entscheidend ist, ob jemand die Daten für seine Aufgabe braucht.', 'Art. 5, 9 DSGVO; § 7a RettG NRW; § 203 StGB'],
+  ['tf10-qm', 'Was unterscheidet ein externes von einem internen Audit?', ['es wird von einer unabhängigen Zertifizierungsstelle durchgeführt', 'davon hängt ab, ob das Zertifikat erteilt wird oder bestehen bleibt', 'eigene Mitarbeiter führen es durch', 'es dient nur der Vorbereitung'], [0, 1], 'Interne Audits führen eigene, geschulte Mitarbeiter durch und bereiten auf das externe vor.', 'Prüfungswissen, PDF-S. 388'],
   // ---------- tf10-org ----------
   ['tf10-org', 'Wofür steht AAAA-C-EEEE im BPR Basismaßnahmen?', ['Atemgifte, Ausbreitung, Atomare Gefahren, Angstreaktion', 'Chemische / biologische Gefahrstoffe', 'Explosion, Erkrankung / Verletzung, Elektrizität, Einsturz', 'Alarmierung, Anfahrt, Ankunft, Abfahrt'], [0, 1, 2], 'Dazu allgemeine Gefahren: Wasser, Wetter, Verkehr, Dunkelheit.', 'SAA/BPR 2025, PDF-S. 73'],
   ['tf10-org', 'Wo stellst du den ersten RTW an einer Unfallstelle auf (BPR Basismaßnahmen)?', ['bei nötiger Verkehrsabsicherung in Fahrtrichtung vor die Einsatzstelle', 'sonst hinter die Einsatzstelle (sichere Abfahrt)', 'außerhalb von Aufstellflächen für Drehleiter oder RTH', 'möglichst mitten in die Gefahrenzone'], [0, 1, 2], 'Gleiche Rettungsmittel gesammelt aufstellen, nicht verteilt.', 'SAA/BPR 2025, PDF-S. 74'],
@@ -675,6 +886,15 @@ window.ET_LERN.karten.push(
   ['tf10-rdrecht', 'Was ist der Unterschied zwischen Krisenstab und Einsatzleitung?', ['Krisenstab: administrativ-organisatorisch (z. B. Räumung, Notunterkünfte, Information)', 'Einsatzleitung: operativ-taktisch (Kräfte vor Ort führen)', 'beide unter Führung von Landrat bzw. Oberbürgermeister'], '§§ 35–37 BHKG NRW'],
   ['tf10-rdrecht', 'Was ist der Unterschied zwischen Katastrophenschutz und Zivilschutz?', ['Katastrophenschutz: große Schadenslagen im Frieden, Ländersache (NRW: Kreise und kreisfreie Städte)', 'Zivilschutz: Schutz vor Kriegseinwirkungen, Aufgabe des Bundes'], '§ 1 BHKG NRW; § 1 ZSKG; Art. 73 GG'],
   ['tf10-rdrecht', 'Welche Aufgaben hat die Leitstelle nach dem RettG NRW?', ['nimmt den Notruf 112 an und lenkt die Einsätze', 'führt den Nachweis freier Behandlungskapazitäten', 'fordert Hilfe bei Nachbarkreisen an und leistet sie'], '§ 8 RettG NRW; § 28 BHKG NRW'],
+  // 1.167.0: Klausur 3
+  ['tf10-arbeit', 'Welche Pausen und welche Höchstarbeitszeit nennt das Arbeitszeitgesetz?', ['8 Stunden am Werktag, 10 mit Ausgleich', 'Pause: 30 Minuten bei mehr als 6, 45 Minuten bei mehr als 9 Stunden', 'nie länger als 6 Stunden ohne Pause'], '§§ 3, 4 ArbZG'],
+  ['tf10-arbeit', 'Welche drei Bestandteile braucht eine Abmahnung?', ['Fehlverhalten genau beschreiben (was, wann, wo)', 'rügen und zu richtigem Verhalten auffordern', 'Kündigung im Wiederholungsfall androhen'], 'Rechtsprechung; Grundlagenwissen'],
+  ['tf10-arbeit', 'Wie haftet ein Arbeitnehmer gegenüber dem Arbeitgeber für einen Schaden, z. B. am RTW?', ['leichteste Fahrlässigkeit: gar nicht', 'mittlere: anteilig', 'grobe Fahrlässigkeit oder Vorsatz: in der Regel voll'], 'BAG-Rechtsprechung; § 619a BGB'],
+  ['tf10-arbeit', 'Was musst du bei einer Krankmeldung beachten?', ['Arbeitgeber unverzüglich informieren, auch über die voraussichtliche Dauer', 'länger als 3 Kalendertage: spätestens am folgenden Arbeitstag ärztlich feststellen lassen', 'Entgelt läuft bis zu 6 Wochen weiter'], '§§ 3, 5 EntgFG'],
+  ['tf10-qm', 'Was bedeuten Struktur-, Prozess- und Ergebnisqualität?', ['Struktur: Voraussetzungen (Personal, Fahrzeuge, Geräte)', 'Prozess: wie gearbeitet wird (Abläufe, SAA/BPR)', 'Ergebnis: was dabei herauskommt (Zustand, Überleben, Zufriedenheit)'], 'Prüfungswissen, PDF-S. 385–386'],
+  ['tf10-qm', 'Wofür brauchst du ein vollständiges Einsatzprotokoll (vier Aufgaben)?', ['Weiterbehandlung in der Klinik', 'Beweis', 'Abrechnung', 'Qualitätssicherung'], '§§ 630f, 630h BGB; § 7a RettG NRW'],
+  ['tf10-qm', 'Welche Grundsätze der DSGVO gelten für Patientendaten?', ['rechtmäßig und transparent', 'zweckgebunden und so wenig wie nötig', 'richtig und nur so lange wie nötig', 'vor Verlust und fremdem Zugriff geschützt'], 'Art. 5 DSGVO'],
+  ['tf10-qm', 'Was ist der Unterschied zwischen Verfahrensanweisung und Checkliste?', ['Verfahrensanweisung (SOP): beschreibt den Ablauf genau, z. B. SAA oder Desinfektion', 'Checkliste: hilft beim Abarbeiten, z. B. Fahrzeugcheck'], 'Prüfungswissen, PDF-S. 396–398'],
   // ---------- tf10-org ----------
   ['tf10-org', 'BPR Basismaßnahmen – Gefahren?', ['dynamisch beurteilen: Anfahrt, 50 m, Aufstellung, Einsatz', 'AAAA-C-EEEE + Wasser, Wetter, Verkehr, Dunkelheit', 'Ursache bekämpfen / Wirkung unterbrechen / Objekt entfernen', 'unkalkulierbar → Rückzug'], 'SAA/BPR 2025, PDF-S. 73–74'],
   ['tf10-org', 'Lagerung – wer wie?', ['Dyspnoe / Lungenödem: OK hoch', 'Volumenmangel: Beine hoch – außer 5 B', 'Schwangere: Linksseitenlage 15–30°', 'arterieller Verschluss tief, Thrombose hoch'], 'TF10'],
