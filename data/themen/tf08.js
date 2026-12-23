@@ -28,7 +28,7 @@ window.ET_LERN.quellen.TF8 = 'Themenfeld-8-Kompendium (Sources/Themenfelder)';
 
 window.ET_LERN.themen.push(
   {
-    sub: 'tf8-kind', stand: '20.12.2026',
+    sub: 'tf8-kind', stand: '23.12.2026',
     kurz: 'Kinder sind keine kleinen Erwachsenen: wenig Reserve (kleine FRK, hoher O₂-Verbrauch), **Hypoxie → Bradykardie**, Schock wird lange kompensiert und kippt dann abrupt. Dazu die obere Atemwegsobstruktion (**Pseudokrupp vs. Epiglottitis**) nach BPR und die **Medikamentensicherheit** mit den SAA-Alters- und Gewichtsgrenzen.',
     abschnitte: [
       { t: 'Physiologische Besonderheiten', p: [
@@ -45,6 +45,11 @@ window.ET_LERN.themen.push(
         'Minimaler systolischer RR (1–10 J.): **70 + 2 × Alter** mmHg',
         'Bradykardie beim Kind ist ein **Hypoxiezeichen** → zuerst oxygenieren / beatmen'
       ], q: 'Themenfeld-8-Kompendium, PDF-S. 4 und 7 (Lehrbuchformeln)' },
+      { t: 'Wenn dem Kind die Kraft ausgeht', p: [
+        '**Warnzeichen der Erschöpfung** bei Atemnot: das Kind wird **schlapp** und reagiert kaum, Stridor oder Atemgeräusch werden **leiser** (es strömt kaum noch Luft), die Sättigung fällt, der Puls wird **langsamer**. Das ist keine Beruhigung, sondern der Schritt vor dem Kreislaufstillstand.',
+        'Sofort mit **Beutel und Maske und hochdosiertem Sauerstoff** beatmen, **Notarzt**. Herzfrequenz **< 60/min** durch Sauerstoffmangel mit schlechter Durchblutung → **Reanimation**, auch wenn noch ein Puls tastbar ist (BPR PLS).',
+        'Nach einer Besserung durch vernebeltes Epinephrin trotzdem in die **Kinderklinik**: Epinephrin hat eine **sehr kurze Halbwertszeit**, die Schwellung kann wiederkommen; Prednisolon wirkt erst **verzögert**.'
+      ], q: 'Themenfeld-8-Kompendium, PDF-S. 4; SAA/BPR 2025, PDF-S. 87–88 (PLS), 49, 66, 151' },
       { t: 'Pseudokrupp oder Epiglottitis?', tab: [
         ['Merkmal', 'Pseudokrupp (Laryngotracheobronchitis)', 'Epiglottitis'],
         ['Ursache / Alter', 'viral, ca. 6 Monate – 3 (5) Jahre', 'bakteriell (HiB), ca. 2–7 Jahre'],
@@ -78,6 +83,14 @@ window.ET_LERN.themen.push(
         ['Epinephrin Reanimation / Naloxon', '0,01 mg/kgKG / 0,01 mg/kgKG alle 2 min'],
         ['Krampfanfall Kind', 'BPR-Rahmen: Benzodiazepin nasal, buccal, i.m. oder rektal; > 10 kgKG max. 1 Repetition, < 10 kgKG keine. Dazu SAA Midazolam je Weg: buccal 3 Mon.–4 J. keine Repetition (ab 5 J. einmalig), nasal (MAD) Repetition erst > 10 kgKG']
       ], q: 'SAA/BPR 2025, PDF-S. 43–71, 147' },
+      { t: 'Fieberkrampf und BPR Krampfanfall Kind', p: [
+        '**Fieberkrampf**: Alter etwa **6 Monate bis 5 Jahre**, ausgelöst durch den **schnellen Fieberanstieg** bei einem Infekt, nicht durch die Höhe des Fiebers. **Einfach**: ganzer Körper, wenige Minuten, hört von selbst auf. **Kompliziert**: länger als 15 Minuten, nur ein Körperteil betroffen oder mehrere Anfälle.',
+        'Er ist eine **Ausschlussdiagnose**. Andere Ursachen: Hirnhautentzündung, Unterzuckerung, Schädel-Hirn-Trauma oder Blutung, Epilepsie, Vergiftung, Sauerstoffmangel, Elektrolytstörung → **Blutzucker** und **Temperatur** messen, Haut auf Petechien ansehen, immer in die Kinderklinik.',
+        '**Status epilepticus** (BPR): Anfall **> 5 min** oder mehrere Anfälle ohne Erwachen → Benzodiazepin nasal, buccal, i.m. oder rektal; vor Verletzungen schützen, kein Beißkeil.',
+        '**Midazolam nach SAA:** nasal (Zerstäuber) ab dem 3. Lebensmonat bis 10 kg **2,5 mg**, 10–20 kg **5 mg**, > 20 kg **10 mg**, Wiederholung erst > 10 kg. Buccal 3–11 Monate 2,5 mg, 1–4 Jahre 5 mg (beide **ohne** Wiederholung), 5–9 Jahre 7,5 mg, ab 10 Jahren 10 mg (einmal wiederholen).',
+        'Nasal immer die **stärkste Lösung (5 mg/ml)**: höchstens **1 ml je Nasenloch**. Beispiel 11 kg: 5 mg = 1 ml, also 0,5 ml je Seite. Mit 1 mg/ml wären es 5 ml, das meiste liefe in den Rachen.',
+        '**Nach dem Anfall:** kein Midazolam vorbeugend, Seitenlage oder Oberkörper hoch, Überwachung. Ab 38,5 °C Paracetamol oder Ibuprofen, aber nur, **wenn die Eltern noch nichts gegeben haben** (Abstand > 6 Stunden).'
+      ], q: 'SAA/BPR 2025, PDF-S. 147–148, 38, 57, 61, 65; Notfallsanitäter Heute, Kap. 35.7' },
       { t: 'Fieber mit Petechien: Meningokokkensepsis / Waterhouse-Friderichsen', p: [
         'Erreger **Neisseria meningitidis** (Tröpfchen), betroffen vor allem **Kinder und Jugendliche**. Verlauf **perakut** – innerhalb von Stunden vom „Infekt“ zum Schock.',
         'Zeichen: hohes Fieber, Kopfschmerz, Meningismus, Lichtscheu, Bewusstseinstrübung, kalte Akren / Schock – und **nicht wegdrückbare Petechien** bis flächige Einblutungen (**Glastest**: die Flecken verblassen unter Druck nicht).',
@@ -110,7 +123,7 @@ window.ET_LERN.themen.push(
     quellen: ['Themenfeld-8-Kompendium, PDF-S. 4–9', 'SAA/BPR 2025, PDF-S. 43–71, 147–148, 151–152, 157–158 (Sepsis)', 'Themenabschnitt 3.2, Block 6 (Meningokokkensepsis / Waterhouse-Friderichsen)']
   },
   {
-    sub: 'tf8-gyn', stand: '20.12.2026',
+    sub: 'tf8-gyn', stand: '23.12.2026',
     kurz: 'Schwangere: **Linksseitenlage**, Blutung in der Spätschwangerschaft **nie vaginal tasten**, viele SAA-Medikamente sind in der Schwangerschaft kontraindiziert. Geburt nach **BPR Geburtsbegleitung** in 5 Schritten, Neugeborenes nach **BPR Erstversorgung / NLS**, dazu die Komplikationen (Atonie, Nabelschnurvorfall, Schulterdystokie).',
     abschnitte: [
       { t: 'Schwangerschaft – was ändert sich?', p: [
@@ -155,6 +168,14 @@ window.ET_LERN.themen.push(
         '**HF < 60/min** trotz Beatmung: Thoraxkompression **3 : 1**, 2-Daumen-Technik, 1/3 Thoraxtiefe, dann FiO₂ 1,0; Epinephrin **0,01 mg/kgKG**, Zugang i.o. erwägen',
         'Akzeptable präduktale SpO₂ (rechte Hand): 2 min 60 %, 3 min 70 %, 4 min 80 %, 5 min 85 %, 10 min 90 %; APGAR nach 1, 5, 10 min (7–10 / 4–6 / 0–3)'
       ], q: 'SAA/BPR 2025, PDF-S. 89–92' },
+      { t: 'APGAR: Punkte vergeben', tab: [
+        ['Zeichen', '0 Punkte', '1 Punkt', '2 Punkte'],
+        ['Atmung', 'fehlt', 'unregelmäßig', 'regelmäßig, kräftiges Schreien'],
+        ['Puls', 'fehlt', '< 100/min', '> 100/min'],
+        ['Grundtonus', 'schlaff', 'Arme und Beine leicht gebeugt', 'aktive Bewegung'],
+        ['Aussehen', 'blass oder blau', 'Körper rosig, Hände und Füße blau', 'ganz rosig'],
+        ['Reflexe', 'keine', 'verzieht das Gesicht', 'schreit kräftig, niest, hustet']
+      ], p: ['Bestimmen nach **1, 5 und 10 Minuten**. **7–10** normal · **4–6** mäßige Depression · **0–3** schwere Depression.', 'Die Entscheidung zur Beatmung wartet nicht auf den APGAR: Schnappatmung, schlaffer Muskeltonus oder HF < 100/min → sofort handeln.'], q: 'SAA/BPR 2025, PDF-S. 89' },
       { t: 'Geburtskomplikationen', tab: [
         ['Komplikation', 'Erkennen', 'Maßnahmen'],
         ['Postpartale Blutung', '≥ 500 ml; Ursachen 4 T: Tonus (am häufigsten), Trauma, Tissue (Plazentareste), Thrombin', 'Kind anlegen, Blase entleeren, Uterus halten und anreiben, VEL, Notarzt (Oxytocin, TXA ärztlich)'],
@@ -186,7 +207,7 @@ window.ET_LERN.themen.push(
     quellen: ['Themenfeld-8-Kompendium, PDF-S. 10–14', 'SAA/BPR 2025, PDF-S. 89–92, 127–128', 'Notfallsanitäter Heute, Kap. 34 (Adnexitis, Stieldrehung, Fehlgeburt)']
   },
   {
-    sub: 'tf8-psych', stand: '10.12.2026',
+    sub: 'tf8-psych', stand: '23.12.2026',
     kurz: 'Psychiatrische Notfälle machen rund jeden zehnten Einsatz aus. Erst **Eigenschutz**, dann **organische Ursachen ausschließen** (BZ, SpO₂, Temperatur, EKG), dann deeskalieren. Dazu die Rechtslage nach **BPR Einwilligungsfähigkeit / Transportverweigerung** und PsychKG sowie Grundlagen zu **Delir und Sedierung** (S3-DAS).',
     abschnitte: [
       { t: 'Begriffe', p: [
@@ -222,6 +243,24 @@ window.ET_LERN.themen.push(
         'Verweigerung bei hoher Behandlungspflichtigkeit: verschärfte Aufklärung, Notarzt / TNA hinzuziehen; nicht einwilligungsfähig → gesetzlichen Vertreter einbeziehen, Notarzt, Angehörige einbeziehen; Dokumentation',
         '**PsychKG** (Landesrecht): psychische Störung + akute erhebliche Eigen- oder Fremdgefährdung + nicht anders abwendbar; Anordnung durch die zuständige Stelle / Arzt, Zwang durch die Polizei, richterliche Entscheidung zeitnah. NotSan wenden Zwang nur im Rahmen von **Notwehr (§ 32 StGB)** oder **Notstand (§ 34 StGB)** an'
       ], q: 'SAA/BPR 2025, PDF-S. 16–17; Themenfeld-8-Kompendium, PDF-S. 16 (PsychKG = Landesrecht)' },
+      { t: 'Entzugsdelir und Abgrenzung zur Demenz', p: [
+        '**Alkoholentzugsdelir (Delirium tremens):** Wer lange viel getrunken hat und plötzlich aufhört (z. B. wegen Krankheit oder Klinikaufenthalt), kann nach **Stunden bis Tagen** ein Delir bekommen. Es ist **lebensbedrohlich**. Auch der Entzug von Benzodiazepinen kann ein Delir und Krampfanfälle auslösen.',
+        'Zeichen: **desorientiert**, unruhig, **optische Halluzinationen** (oft kleine Tiere), Nesteln, **grobes Zittern**, dazu Schwitzen, schneller Puls, hoher Blutdruck und Fieber; nachts schlimmer. Gefahr: **Krampfanfälle**, Rhythmusstörungen.',
+        'Vorgehen: Eigenschutz, reizarme Umgebung, Monitor, **Blutzucker**, Temperatur, EKG, Sturz erfragen (Hirnblutung?), Zugang wenn möglich, **Notarzt**, Transport in eine Klinik mit Intensivstation. Kein Entzug zu Hause.'
+      ], tab: [
+        ['Merkmal', 'Delir', 'Demenz'],
+        ['Beginn', 'plötzlich, Stunden bis Tage', 'schleichend, Monate bis Jahre'],
+        ['Verlauf', 'schwankend, nachts schlimmer, kann sich zurückbilden', 'langsam zunehmend, meist nicht umkehrbar'],
+        ['Bewusstsein', 'getrübt, Aufmerksamkeit gestört', 'klar; Gedächtnis und Denken gestört'],
+        ['Körperliche Zeichen', 'oft Zittern, Schwitzen, schneller Puls, Fieber', 'meist keine']
+      ], q: 'Retten – Notfallsanitäter, Kap. 37.7.1; Notfallsanitäter Heute, Kap. 39.3; Themenfeld-8-Kompendium, PDF-S. 15–16' },
+      { t: 'Suizidalität: das Gespräch führen', p: [
+        '**Direkt fragen**, ob der Patient daran denkt, sich das Leben zu nehmen. Die Frage bringt niemanden auf die Idee, sie entlastet meist. Danach nach einem **konkreten Plan** und nach **früheren Versuchen** fragen. Je konkreter der Plan, desto höher die Gefahr.',
+        '**Zuhören und ernst nehmen**: nicht verharmlosen („Das wird schon wieder“), keine Vorwürfe, keine schnellen Ratschläge, nichts versprechen, was du nicht halten kannst.',
+        '**Nicht allein lassen**, auch nicht auf der Toilette; gefährliche Gegenstände entfernen.',
+        '**Plötzliche Ruhe oder Heiterkeit** nach großer Verzweiflung ist ein **Warnzeichen**: Der Entschluss kann gefallen sein.',
+        'Suizidalität kann nach BPR die **Einwilligungsfähigkeit** aufheben: nicht mit einer Unterschrift zurücklassen. Notarzt, psychiatrische Untersuchung; bei Weigerung zuständige Stelle nach **PsychKG** und Polizei. Aussagen **wörtlich** dokumentieren und übergeben.'
+      ], q: 'Themenfeld-8-Kompendium, PDF-S. 16; Notfallsanitäter Heute, Kap. 9 und 39.5; SAA/BPR 2025, PDF-S. 16–17; Frage nach Suizidgedanken löst keine aus: Grundlagenwissen' },
       { t: 'Delir und Sedierung (S3-DAS, Grundlagen)', p: [
         'Ziel der Leitlinie: Patienten **wach, aufmerksam, schmerz-, angst- und delirfrei**; Ziel-RASS **0 bis −1**',
         '**RASS**: +4 streitlustig … 0 wach und ruhig … −3 Bewegung auf Ansprache ohne Blickkontakt … −5 nicht erweckbar',
@@ -301,7 +340,10 @@ window.ET_LERN.fragen.push(
   ['tf8-psych', 'Welche Voraussetzungen hat eine Unterbringung nach PsychKG (Grundsatz)?', ['psychische Erkrankung', 'akute erhebliche Eigen- oder Fremdgefährdung', 'Gefahr nicht anders abwendbar', 'Wunsch der Angehörigen'], [0, 1, 2], 'Anordnung durch die zuständige Stelle / Arzt, Zwang durch die Polizei, richterliche Entscheidung – Details regelt das Landesrecht.', 'TF8'],
   ['tf8-psych', 'Darf der NotSan einem erregten, nicht krampfenden Patienten Midazolam zur Beruhigung geben?', ['nein – keine SAA-Indikation; Notarzt nachfordern', 'ja, 10 mg nasal', 'ja, 2 mg i.v.', 'ja, wenn die Polizei zustimmt'], [0], 'SAA Midazolam: Krampfanfall und Analgosedierung mit Esketamin.', 'SAA/BPR 2025, PDF-S. 61'],
   ['tf8-psych', 'Welcher RASS-Bereich ist laut S3-DAS das Regelziel der Sedierung?', ['0 bis −1', '−3 bis −4', '+1 bis +2', '−5'], [0], 'Wach, aufmerksam, kooperativ. Tiefe Sedierung nur bei strenger Indikation.', 'TF8'],
-  ['tf8-psych', 'Ein unruhiger älterer Patient wirkt delirant. Woran denkst du zuerst?', ['Schmerz', 'Hypoxie', 'Harnverhalt / Hypoglykämie', 'ein Benzodiazepin zur Beruhigung'], [0, 1, 2], 'Benzodiazepine fördern bei Älteren ein Delir (Ausnahme: Alkoholentzugsdelir, ärztlich).', 'TF8']
+  ['tf8-psych', 'Ein unruhiger älterer Patient wirkt delirant. Woran denkst du zuerst?', ['Schmerz', 'Hypoxie', 'Harnverhalt / Hypoglykämie', 'ein Benzodiazepin zur Beruhigung'], [0, 1, 2], 'Benzodiazepine fördern bei Älteren ein Delir (Ausnahme: Alkoholentzugsdelir, ärztlich).', 'TF8'],
+  // ---------- Klausur 2 (23.12.2026) ----------
+  ['tf8-kind', 'Welche Merkmale machen einen Fieberkrampf zu einem komplizierten Fieberkrampf?', ['Dauer über 15 Minuten', 'nur ein Körperteil krampft', 'mehrere Anfälle nacheinander', 'Fieber über 39 °C'], [0, 1, 2], 'Die Höhe des Fiebers zählt nicht. Behandelt wird nach BPR schon ab 5 Minuten (Status epilepticus).', 'Notfallsanitäter Heute, Kap. 35.7.1'],
+  ['tf8-psych', 'Was spricht bei einer verwirrten Seniorin für ein Delir und gegen eine reine Demenz?', ['Beginn innerhalb von Stunden bis Tagen', 'gestörte Aufmerksamkeit und getrübtes Bewusstsein', 'stark schwankender Verlauf, nachts schlimmer', 'über Jahre langsam zunehmende Vergesslichkeit'], [0, 1, 2], 'Ein Delir kann zu einer Demenz hinzukommen – dann nach der körperlichen Ursache suchen.', 'Notfallsanitäter Heute, Kap. 39.3']
 );
 
 window.ET_LERN.karten.push(
@@ -343,5 +385,9 @@ window.ET_LERN.karten.push(
   ['tf8-psych', 'Suizidalität – Verhalten?', ['direkt und offen ansprechen', 'nicht allein lassen (auch Toilette)', 'gefährliche Gegenstände entfernen', 'plötzliche Ruhe = Warnsignal'], 'TF8'],
   ['tf8-psych', 'PsychKG und Zwang?', ['psychische Störung + akute erhebliche Gefährdung + nicht anders abwendbar', 'Anordnung zuständige Stelle / Arzt, Zwang durch Polizei, Richter', 'NotSan: nur Notwehr § 32 / Notstand § 34 StGB'], 'TF8'],
   ['tf8-psych', 'RASS und CAM-ICU (S3-DAS)?', ['Ziel-RASS 0 bis −1', 'CAM-ICU nur ab RASS ≥ −3', 'CAM-ICU: akut / fluktuierend + Unaufmerksamkeit + (Bewusstsein verändert oder Denken unorganisiert)'], 'TF8'],
-  ['tf8-psych', 'Delir vorbeugen – ohne Medikamente?', ['Reorientierung, Uhr, Tageslicht', 'Brille / Hörgerät mitgeben', 'Schmerz, Hypoxie, Harnverhalt behandeln', 'Benzodiazepine bei Älteren meiden'], 'TF8']
+  ['tf8-psych', 'Delir vorbeugen – ohne Medikamente?', ['Reorientierung, Uhr, Tageslicht', 'Brille / Hörgerät mitgeben', 'Schmerz, Hypoxie, Harnverhalt behandeln', 'Benzodiazepine bei Älteren meiden'], 'TF8'],
+  // ---------- Klausur 2 (23.12.2026) ----------
+  ['tf8-kind', 'Woran erkennst du, dass ein Kind mit Atemnot erschöpft ist, und was tust du sofort?', ['wird schlapp, reagiert kaum', 'Stridor / Atemgeräusch wird leiser, SpO₂ fällt', 'Puls wird langsamer', 'sofort Beutel-Masken-Beatmung mit viel Sauerstoff, Notarzt', 'HF < 60/min mit schlechter Durchblutung → Reanimation'], 'TF8; SAA/BPR 2025, PDF-S. 87–88'],
+  ['tf8-kind', 'Warum nimmst du für die nasale Midazolam-Gabe beim Kind immer die Lösung mit 5 mg/ml?', ['höchstens 1 ml je Nasenloch', 'Beispiel 5 mg: 1 ml statt 5 ml mit 1 mg/ml', 'der Rest läuft in den Rachen: zu wenig Wirkung, Aspirationsgefahr'], 'SAA/BPR 2025, PDF-S. 38, 61, 148'],
+  ['tf8-psych', 'Welche Zeichen sprechen für ein Alkoholentzugsdelir?', ['plötzlicher Trinkstopp vor Stunden bis Tagen', 'desorientiert, unruhig, optische Halluzinationen (kleine Tiere)', 'grobes Zittern', 'Schwitzen, schneller Puls, hoher Blutdruck, Fieber', 'Gefahr: Krampfanfälle'], 'Retten – Notfallsanitäter, Kap. 37.7.1; TF8']
 );

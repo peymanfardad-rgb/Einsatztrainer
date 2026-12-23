@@ -97,7 +97,7 @@ window.ET_LERN.themen.push(
     quellen: ['Themenfeld-9-Kompendium, PDF-S. 5–7 und 22–24', 'SAA/BPR 2025, PDF-S. 8–9, 41–42']
   },
   {
-    sub: 'tf9-analg', stand: '10.12.2026',
+    sub: 'tf9-analg', stand: '23.12.2026',
     kurz: 'Schmerz erkennen, messen und nach **BPR Schmerzen** stufengerecht behandeln: Nicht-Opioide ab **NRS ≥ 3**, Opioid oder Esketamin / Midazolam ab **NRS ≥ 6**, bei **NRS ≥ 9** sofort Opioid bzw. Esketamin zuerst. Dazu Abgrenzung Analgesie / Analgosedierung / Narkose und die typischen Fallen (Konzentrationen, Nalbuphin bei Opioid-Dauertherapie, Re-Narkotisierung nach Naloxon).',
     abschnitte: [
       { t: 'Schmerz – Definition und Folgen', p: [
@@ -127,6 +127,29 @@ window.ET_LERN.themen.push(
         '**NRS ≥ 9**: Opioid bzw. Esketamin / Midazolam sofort zuerst',
         'Bereitstellen vor Analgosedierung: Beutel-Masken-Beatmung, Guedel, Absaugung, etCO₂-Monitoring'
       ], q: 'SAA/BPR 2025, PDF-S. 104 (BPR Schmerzen); Themenfeld-9-Kompendium, PDF-S. 9–10' },
+      { t: 'Esketamin und Midazolam: rechnen und überwachen', p: [
+        '**Esketamin i.v.:** 0,125 mg/kg, einmal wiederholen, höchstens 0,25 mg/kg. Beispiel **72 kg**: 9 mg = **1,8 ml** (5 mg/ml), höchstens 18 mg. Dieselben 1,8 ml aus der Ampulle mit **25 mg/ml** wären **45 mg** – das **Fünffache**.',
+        '**Midazolam dazu** (1 mg/ml): Erwachsene und Jugendliche > 50 kg **2 mg** = 2 ml langsam i.v.; über 60 Jahre, < 50 kg oder mit einschränkenden Krankheiten **1 mg**; Kinder > 10 kg 1 mg.',
+        '**Wirkung:** Esketamin blockiert den **NMDA-Rezeptor** und entkoppelt die Wahrnehmung. Blutdruck und Puls **steigen**. Morphin aktiviert dagegen den **µ-Rezeptor**, Blutdruck und Puls können **fallen**. Die Atmung können beide dämpfen, Morphin stärker.',
+        '**Keine Anwendung (SAA):** ACS / Herzinfarkt, dekompensierte Herzinsuffizienz, RR **> 180/100 mmHg**, gesteigerter Hirndruck, Schwangerschaft, Sopor / Koma, Vergiftung mit Alkohol, Opioiden oder psychoaktiven Stoffen, unbehandelte Hyperthyreose, Theophyllin, < 10 kg.',
+        '**Typisch und kein Alarm:** abwesender Blick, Doppelbilder, Augenzittern, Speichelfluss, schnellerer Puls → ruhige Umgebung, wenig Licht und Lärm, Angehörige aufklären, Speichel absaugen.',
+        '**Alarm:** Schnarchen, langsame Atmung, SpO₂ fällt → Atemweg freimachen, ansprechen, Sauerstoff, Beutel-Masken-Beatmung, Notarzt. **Naloxon hilft nicht** (kein Opioid); Flumazenil gegen Midazolam ist ärztliche Maßnahme.'
+      ], q: 'SAA/BPR 2025, PDF-S. 50, 61, 62, 64; Themenfeld-9-Kompendium, PDF-S. 9–11' },
+      { t: 'Schmerztherapie beim Kind: rechnen nach SAA', p: [
+        '**Zuerst ohne Medikamente:** Bezugsperson, altersgerecht erklären, ablenken, Arm oder Bein ruhigstellen und lagern, bei Trauma vorsichtig kühlen. Notarzt früh hinzuziehen (BPR).',
+        '**Paracetamol:** 15–50 kg **15 mg/kg** als Kurzinfusion über 15 Minuten. Beispiel **28 kg**: 420 mg = 42 ml (10 mg/ml); aus der 50-ml-Flasche vorher **8 ml verwerfen**. Rektal: 7–12 kg 125 mg, 13–25 kg 250 mg, 26–43 kg 500 mg.',
+        '**Esketamin nasal** (ab 10 kg): **1 mg/kg**. Beispiel 28 kg: 28 mg = **1,12 ml mit 25 mg/ml**, also 0,56 ml je Nasenloch. Mit 5 mg/ml wären es 5,6 ml – zu viel (höchstens 1 ml je Nasenloch).',
+        '**Opioide erst ab 21 kg** (etwa 6 Jahre). Morphin i.v. **0,05 mg/kg** alle 3–4 Minuten: bei 28 kg 1,4 mg. Fentanyl nasal 2 µg/kg. Gefahr: **Atemdepression** → überwachen, Beatmungsbeutel bereit.',
+        '**Gegen Zehnerpotenz-Fehler:** Gewicht laut nennen und aufschreiben, Tabelle oder Rechner nutzen, zweite Person rechnet selbst nach, Wirkstoff, Konzentration, mg und ml laut wiederholen, kleine beschriftete Spritzen.',
+        '**Einwilligung:** Kinder unter 14 Jahren gelten als nicht einwilligungsfähig (Anhaltswert BPR), es entscheiden die **Sorgeberechtigten**, auch mündlich am Telefon. Erklären: Grund, Nutzen, Risiken, Alternativen. Nicht erreichbar: nach dem mutmaßlichen Willen behandeln und dokumentieren. Das Kind altersgerecht einbeziehen.'
+      ], q: 'SAA/BPR 2025, PDF-S. 14–16, 38, 50–51, 62, 65, 104–105; Themenfeld-8-Kompendium, PDF-S. 7–8' },
+      { t: 'Butylscopolamin und Dimenhydrinat', p: [
+        '**Butylscopolamin** besetzt den **Muskarinrezeptor (M3)** und verdrängt **Acetylcholin**: Die glatte Muskulatur von Darm und Gallenwegen entspannt sich. Als quartäre Verbindung kommt es nicht ins Gehirn, Atropin schon.',
+        '**Dosis (SAA):** 0,3 mg/kg langsam i.v., höchstens **20 mg** (1 Ampulle = 1 ml). Ab etwa 67 kg ist die Höchstdosis mit der ersten Gabe erreicht, dann keine Wiederholung. Bei Nierenkoliken nicht mehr angezeigt.',
+        '**Keine Anwendung:** schneller Puls, Engwinkelglaukom, Ileus, Engstelle im Magen-Darm-Trakt, Myasthenia gravis, Schwangerschaft und Stillzeit, < 12 Jahre.',
+        '**Unerwünscht** (Parasympathikus gehemmt): schneller Puls, weite Pupille und unscharfes Sehen, trockener Mund, erschwertes Wasserlassen, Verstopfung.',
+        '**Dimenhydrinat** gegen Übelkeit: Erwachsene und ab 14 Jahren 62 mg langsam i.v. **Keine Anwendung:** Long-QT-Syndrom, Engwinkelglaukom, Krampfanfälle, akute Bronchialobstruktion, Phäochromozytom, Porphyrie, MAO-Hemmer. Alternative: Oberkörper hoch, frische Luft, Schmerz behandeln, Opioid langsam geben.'
+      ], q: 'SAA/BPR 2025, PDF-S. 46, 47, 62; Themenfeld-9-Kompendium, PDF-S. 5–6; Retten – Notfallsanitäter, Kap. 21' },
       { t: 'Die Wirkstoffe im Vergleich', tab: [
         ['Wirkstoff', 'Wirkprinzip', 'Prüfungsrelevante Besonderheit (SAA)'],
         ['Paracetamol', 'zentrale COX-Hemmung, antipyretisch, keine Gerinnungshemmung', '> 50 kg 1.000 mg als Kurzinfusion über 15 min, keine Repetition; KI Leberschaden, G6PD-Mangel; > 6 h Abstand'],
@@ -284,7 +307,7 @@ window.ET_LERN.themen.push(
     quellen: ['SAA/BPR 2025, PDF-S. 20–22, 37–38, 86, 88, 92', 'Themenfeld-9-Kompendium, PDF-S. 19–21 und 29–30']
   },
   {
-    sub: 'tf9-gerin', stand: '20.12.2026',
+    sub: 'tf9-gerin', stand: '23.12.2026',
     kurz: 'Wie Blutstillung funktioniert (**primäre** und **sekundäre Hämostase**, **Fibrinolyse**), wo ASS, Heparin, Tranexamsäure, Vitamin-K-Antagonisten und DOAK angreifen – und welche **Dauermedikation** im Einsatz gefährlich wird (Antikoagulanzien, Antidiabetika, CYP-Interaktionen). Grundlage für die SAA-Kontraindikationen von ASS, Heparin und Tranexamsäure.',
     abschnitte: [
       { t: 'Thrombozyten und primäre Hämostase', p: [
@@ -324,16 +347,24 @@ window.ET_LERN.themen.push(
         ['Dabigatran', 'direkter Thrombinhemmer (DOAK)', 'Antidot (Klinik): Idarucizumab'],
         ['Tranexamsäure', 'Hemmung der Fibrinolyse', 'SAA: Trauma mit hämorrhagischem Schock']
       ], q: 'Modul Hämostase & Notfallpharmakologie, Übersicht; Themenabschnitt 3.4, Block 5; SAA/BPR 2025 (SAA ASS, Heparin, Tranexamsäure)' },
+      { t: 'Dauermedikation: Wirkung kurz erklärt', tab: [
+        ['Gruppe', 'Beispiele', 'Wirkung'],
+        ['Direkte Faktor-Xa-Hemmer (DOAK)', 'Apixaban, Rivaroxaban, Edoxaban', 'hemmen Gerinnungsfaktor Xa'],
+        ['Betablocker', 'Bisoprolol, Metoprolol', 'blockieren β1-Rezeptoren am Herzen: Puls und Blutdruck sinken'],
+        ['Sulfonylharnstoffe', 'Glimepirid, Glibenclamid', 'Bauchspeicheldrüse schüttet mehr Insulin aus → Unterzuckerung möglich'],
+        ['Biguanide', 'Metformin', 'Leber bildet weniger Zucker, Gewebe nimmt mehr auf; allein keine Unterzuckerung']
+      ], q: 'Retten – Notfallsanitäter, Kap. 21; Modul Hämostase & Notfallpharmakologie, Übersicht' },
       { t: 'Dauermedikation mit Notfallpotenzial', p: [
-        '**Antikoagulanzien** (OAK, ASS + P2Y12-Hemmer, Triple-Therapie): schon nach Bagatelltrauma **ICB** oder schwere Blutung möglich – Wirkstoff und **letzte Einnahme** erfragen und an die Klinik weitergeben.',
-        '**Betablocker / Calciumantagonisten** verhindern den kompensatorischen Pulsanstieg bzw. die Vasokonstriktion – ein normaler Puls schließt einen Schock dann nicht aus.',
-        '**Metformin:** bei Exsikkose, Sepsis, Hypoxie oder Niereninsuffizienz **Laktatazidose** (Kußmaul-Atmung ohne Acetongeruch, Schock unabhängig vom BZ).',
+        '**Antikoagulanzien** (OAK, ASS + P2Y12-Hemmer, Triple-Therapie): schon nach Bagatelltrauma **ICB** oder schwere Blutung möglich – Wirkstoff und **letzte Einnahme** erfragen und an die Klinik (mit CT) weitergeben, GCS und Pupillen wiederholt prüfen. Tranexamsäure wird bei alleiniger Kopfverletzung laut SAA nicht empfohlen.',
+        '**Betablocker / Calciumantagonisten** verhindern den kompensatorischen Pulsanstieg bzw. die Vasokonstriktion – ein normaler Puls schließt einen Schock dann nicht aus. Auch Herzrasen und Zittern bei einer **Unterzuckerung** können fehlen.',
+        '**Metformin:** bei Exsikkose, Sepsis, Hypoxie oder Niereninsuffizienz **Laktatazidose** (Kußmaul-Atmung ohne Acetongeruch, Schock unabhängig vom BZ). Grund: Bei Flüssigkeitsmangel arbeiten die Nieren schlechter, Metformin sammelt sich an.',
         '**Sulfonylharnstoffe** (Glibenclamid, Glimepirid): lang wirksam, **Hypoglykämie kann über 24 h und länger wiederkehren** → nach Glucose trotzdem Transport; bei Kleinkindern kann schon eine Tablette gefährlich sein.',
         '**SGLT2-Hemmer** (-gliflozin): **euglykämische Ketoazidose** – Kußmaul-Atmung und Azidose bei nur mäßig erhöhtem BZ (< 250 mg/dl); außerdem Exsikkose durch Glukosurie.',
         '**CYP3A4-Interaktionen:** Hemmer (Amiodaron, Makrolide, Grapefruitsaft) erhöhen Spiegel anderer Medikamente, Induktoren (Carbamazepin, Rifampicin, Johanniskraut) senken sie. **Polypharmazie** = ab 5 Dauermedikamenten.'
       ], q: 'Themenabschnitt 3.4, Block 5–6' },
       { t: 'Kinetik 1. und 0. Ordnung', p: [
         '**1. Ordnung** (die meisten Notfallmedikamente): pro Zeiteinheit wird ein **konstanter Anteil** eliminiert, die Halbwertszeit bleibt gleich; nach **4–5 Halbwertszeiten** ist der Stoff weitgehend ausgeschieden.',
+        '**Rechnen:** Nach jeder Halbwertszeit bleibt die Hälfte: 50 % → 25 % → 12,5 % → rund 6 %. Bei 12 Stunden Halbwertszeit sind nach 24 Stunden noch 25 % da, weitgehend ausgeschieden ist der Stoff nach 48–60 Stunden.',
         '**0. Ordnung** (z. B. **Ethanol**): Die abbauenden Enzyme sind gesättigt, pro Zeiteinheit wird nur eine **konstante Menge** abgebaut – lineare Abnahme, hohes Kumulationsrisiko.'
       ], q: 'Themenabschnitt 3.4, Block 1' }
     ],
@@ -390,6 +421,7 @@ window.ET_LERN.fragen.push(
   ['tf9-analg', 'Warum muss ein Patient nach erfolgreicher Naloxongabe weiter überwacht und transportiert werden?', ['Naloxon wirkt kürzer als viele Opioide', 'erneute Opioidwirkung (Re-Narkotisierung) ist möglich', 'Naloxon kann ein Entzugssyndrom auslösen', 'Naloxon verstärkt die Opioidwirkung nach 2 h'], [0, 1, 2], 'SAA: fortgesetzte Überwachung zwingend erforderlich.', 'SAA/BPR 2025, PDF-S. 64'],
   ['tf9-analg', 'Welche Aussagen zu Paracetamol nach SAA stimmen?', ['> 50 kgKG: 1.000 mg i.v. als Kurzinfusion über 15 min', 'keine Repetition', 'KI: schwere Leberfunktionsstörung', 'hemmt die Thrombozytenfunktion stark'], [0, 1, 2], 'Paracetamol hat keine relevante Gerinnungshemmung – Vorteil gegenüber NSAR.', 'SAA/BPR 2025, PDF-S. 65'],
   ['tf9-analg', 'Was gehört vor einer Analgosedierung bereitgelegt?', ['Beutel-Masken-Beatmung', 'Absaugung', 'etCO₂-Monitoring', 'Thoraxdrainage'], [0, 1, 2], 'Atemdepression ist die gefährlichste UAW von Opioiden und Midazolam.', 'TF9'],
+  ['tf9-analg', 'Ein Kind (28 kg) soll nach SAA Paracetamol als Kurzinfusion bekommen (Flasche 500 mg / 50 ml). Wie gehst du vor?', ['420 mg (15 mg/kg) = 42 ml', '8 ml vor der Gabe abziehen und verwerfen', 'über 15 Minuten einlaufen lassen', 'die ganze Flasche geben, 500 mg sind ab 20 kg erlaubt'], [0, 1, 2], 'i.v. gelten von 15 bis 50 kg 15 mg/kg. 500 mg sind die rektale Dosis bei 26–43 kg.', 'SAA/BPR 2025, PDF-S. 65'],
 
   // ---------- tf9-saa ----------
   ['tf9-saa', 'Bei welchen SAA-Medikamenten gibt es Ampullen in zwei Konzentrationen (Verwechslungsgefahr)?', ['Esketamin', 'Midazolam', 'Heparin', 'Glyceroltrinitrat'], [0, 1, 2], 'GTN ist ein Spray (1 Hub = 0,4 mg). Morphin gibt es ebenfalls als 10 und 20 mg/ml.', 'SAA/BPR 2025, PDF-S. 50, 56, 61'],
@@ -429,7 +461,8 @@ window.ET_LERN.fragen.push(
   ['tf9-gerin', 'Was kennzeichnet eine Eliminationskinetik 0. Ordnung?', ['pro Zeiteinheit wird eine konstante Menge abgebaut', 'typisches Beispiel ist Ethanol', 'die Halbwertszeit bleibt konstant', 'nach 4–5 Halbwertszeiten ist der Stoff sicher eliminiert'], [0, 1], 'Konstante Halbwertszeit und die 4–5-HWZ-Regel gelten für die Kinetik 1. Ordnung.', 'Themenabschnitt 3.4, Block 1'],
   ['tf9-gerin', 'Ein Diabetiker unter Empagliflozin hat Kußmaul-Atmung, Erbrechen und einen BZ von 210 mg/dl. Woran musst du denken?', ['euglykämische Ketoazidose unter SGLT2-Hemmer', 'harmlose Hyperventilation, weil der BZ kaum erhöht ist', 'Hypoglykämie', 'Sulfonylharnstoff-Überdosierung'], [0], 'SGLT2-Hemmer können eine Ketoazidose bei nur mäßig erhöhtem BZ (< 250 mg/dl) auslösen.', 'Themenabschnitt 3.4, Block 5'],
   ['tf9-gerin', 'Warum transportierst du einen Patienten mit Hypoglykämie unter Glibenclamid auch dann, wenn er nach Glucose wieder wach ist?', ['Sulfonylharnstoffe wirken lange – die Hypoglykämie kann über 24 h und länger wiederkehren', 'Glucose wirkt nur 5 Minuten', 'Glibenclamid erhöht den Blutdruck', 'nach Glucose ist immer ein CT nötig'], [0], 'Rebound-Hypoglykämie: stationäre Überwachung nötig.', 'Themenabschnitt 3.4, Block 5'],
-  ['tf9-gerin', 'Welche Stoffe hemmen CYP3A4 und können so die Spiegel anderer Medikamente erhöhen?', ['Amiodaron', 'Makrolid-Antibiotika (z. B. Clarithromycin)', 'Grapefruitsaft', 'Johanniskraut'], [0, 1, 2], 'Johanniskraut, Carbamazepin und Rifampicin sind Induktoren – sie senken Spiegel.', 'Themenabschnitt 3.4, Block 6']
+  ['tf9-gerin', 'Welche Stoffe hemmen CYP3A4 und können so die Spiegel anderer Medikamente erhöhen?', ['Amiodaron', 'Makrolid-Antibiotika (z. B. Clarithromycin)', 'Grapefruitsaft', 'Johanniskraut'], [0, 1, 2], 'Johanniskraut, Carbamazepin und Rifampicin sind Induktoren – sie senken Spiegel.', 'Themenabschnitt 3.4, Block 6'],
+  ['tf9-gerin', 'Ein Mittel hat eine Halbwertszeit von 12 Stunden (Kinetik 1. Ordnung). Wie viel Prozent einer Dosis sind nach 24 Stunden noch im Körper?', ['25 %', '50 %', '0 %', '12,5 %'], [0], '24 Stunden sind zwei Halbwertszeiten: 50 % → 25 %. Weitgehend ausgeschieden erst nach 4–5 Halbwertszeiten.', 'Themenabschnitt 3.4, Block 1']
 );
 
 window.ET_LERN.karten.push(
@@ -455,6 +488,9 @@ window.ET_LERN.karten.push(
   ['tf9-analg', 'Naloxon nach SAA-Notfallkarte?', ['zuerst Kommandoatmung, O₂, Beutel-Masken-Beatmung', '0,4 mg + 3 ml NaCl = 0,1 mg/ml', '0,1 mg langsam i.v. alle 2 min (Kind 0,01 mg/kgKG)', 'Ziel: Spontanatmung + Schutzreflexe; danach weiter überwachen'], 'SAA/BPR 2025, PDF-S. 42, 64'],
   ['tf9-analg', 'Schmerz-Angst-Kreislauf?', ['Schmerz + Angst → Sympathikus ↑', 'HF, RR und myokardialer O₂-Bedarf ↑', 'Gefahr Ischämie / Arrhythmie', 'Analgesie bricht den Kreislauf'], 'TF9'],
   ['tf9-analg', 'Vorbereitung vor Analgosedierung?', ['Beutel-Masken-Beatmung, Guedel', 'Absaugbereitschaft', 'etCO₂-Monitoring', 'bei Esketamin Licht- und Lärmschutz'], 'TF9'],
+  ['tf9-analg', 'Esketamin nasal beim Kind mit 28 kg: Dosis, Ampulle und Volumen nach SAA?', ['1 mg/kgKG = 28 mg', 'Ampulle 25 mg/ml: 1,12 ml', 'aufteilen: 0,56 ml je Nasenloch (höchstens 1 ml)', 'mit 5 mg/ml wären es 5,6 ml – zu viel'], 'SAA/BPR 2025, PDF-S. 38, 50'],
+  ['tf9-analg', 'Welche Wirkungen von Esketamin sind typisch und noch kein Alarmzeichen?', ['abwesender Blick, Doppelbilder, Augenzittern', 'Speichelfluss', 'Blutdruck und Puls steigen', 'Alarm erst bei Schnarchen, langsamer Atmung, fallender SpO₂'], 'SAA/BPR 2025, PDF-S. 50'],
+  ['tf9-analg', 'Bei welchen Vorerkrankungen darfst du nach SAA kein Dimenhydrinat geben?', ['Long-QT-Syndrom', 'Engwinkelglaukom', 'Krampfanfälle (Epilepsie, Eklampsie)', 'akute Bronchialobstruktion (Asthma / COPD)', 'Phäochromozytom, Porphyrie, MAO-Hemmer'], 'SAA/BPR 2025, PDF-S. 47'],
 
   // ---------- tf9-saa ----------
   ['tf9-saa', 'SAA-Medikamente mit zwei Konzentrationen?', ['Esketamin 5 und 25 mg/ml', 'Midazolam 1 und 5 mg/ml', 'Heparin 25.000 und 5.000 I.E./ml', 'Morphin 10 und 20 mg/ml'], 'SAA/BPR 2025, PDF-S. 50, 56, 61, 62'],

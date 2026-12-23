@@ -11120,7 +11120,7 @@ window.ET_LERN.quellen.TF8 = 'Themenfeld-8-Kompendium (Sources/Themenfelder)';
 
 window.ET_LERN.themen.push(
   {
-    sub: 'tf8-kind', stand: '20.12.2026',
+    sub: 'tf8-kind', stand: '23.12.2026',
     kurz: 'Kinder sind keine kleinen Erwachsenen: wenig Reserve (kleine FRK, hoher O₂-Verbrauch), **Hypoxie → Bradykardie**, Schock wird lange kompensiert und kippt dann abrupt. Dazu die obere Atemwegsobstruktion (**Pseudokrupp vs. Epiglottitis**) nach BPR und die **Medikamentensicherheit** mit den SAA-Alters- und Gewichtsgrenzen.',
     abschnitte: [
       { t: 'Physiologische Besonderheiten', p: [
@@ -11137,6 +11137,11 @@ window.ET_LERN.themen.push(
         'Minimaler systolischer RR (1–10 J.): **70 + 2 × Alter** mmHg',
         'Bradykardie beim Kind ist ein **Hypoxiezeichen** → zuerst oxygenieren / beatmen'
       ], q: 'Themenfeld-8-Kompendium, PDF-S. 4 und 7 (Lehrbuchformeln)' },
+      { t: 'Wenn dem Kind die Kraft ausgeht', p: [
+        '**Warnzeichen der Erschöpfung** bei Atemnot: das Kind wird **schlapp** und reagiert kaum, Stridor oder Atemgeräusch werden **leiser** (es strömt kaum noch Luft), die Sättigung fällt, der Puls wird **langsamer**. Das ist keine Beruhigung, sondern der Schritt vor dem Kreislaufstillstand.',
+        'Sofort mit **Beutel und Maske und hochdosiertem Sauerstoff** beatmen, **Notarzt**. Herzfrequenz **< 60/min** durch Sauerstoffmangel mit schlechter Durchblutung → **Reanimation**, auch wenn noch ein Puls tastbar ist (BPR PLS).',
+        'Nach einer Besserung durch vernebeltes Epinephrin trotzdem in die **Kinderklinik**: Epinephrin hat eine **sehr kurze Halbwertszeit**, die Schwellung kann wiederkommen; Prednisolon wirkt erst **verzögert**.'
+      ], q: 'Themenfeld-8-Kompendium, PDF-S. 4; SAA/BPR 2025, PDF-S. 87–88 (PLS), 49, 66, 151' },
       { t: 'Pseudokrupp oder Epiglottitis?', tab: [
         ['Merkmal', 'Pseudokrupp (Laryngotracheobronchitis)', 'Epiglottitis'],
         ['Ursache / Alter', 'viral, ca. 6 Monate – 3 (5) Jahre', 'bakteriell (HiB), ca. 2–7 Jahre'],
@@ -11170,6 +11175,14 @@ window.ET_LERN.themen.push(
         ['Epinephrin Reanimation / Naloxon', '0,01 mg/kgKG / 0,01 mg/kgKG alle 2 min'],
         ['Krampfanfall Kind', 'BPR-Rahmen: Benzodiazepin nasal, buccal, i.m. oder rektal; > 10 kgKG max. 1 Repetition, < 10 kgKG keine. Dazu SAA Midazolam je Weg: buccal 3 Mon.–4 J. keine Repetition (ab 5 J. einmalig), nasal (MAD) Repetition erst > 10 kgKG']
       ], q: 'SAA/BPR 2025, PDF-S. 43–71, 147' },
+      { t: 'Fieberkrampf und BPR Krampfanfall Kind', p: [
+        '**Fieberkrampf**: Alter etwa **6 Monate bis 5 Jahre**, ausgelöst durch den **schnellen Fieberanstieg** bei einem Infekt, nicht durch die Höhe des Fiebers. **Einfach**: ganzer Körper, wenige Minuten, hört von selbst auf. **Kompliziert**: länger als 15 Minuten, nur ein Körperteil betroffen oder mehrere Anfälle.',
+        'Er ist eine **Ausschlussdiagnose**. Andere Ursachen: Hirnhautentzündung, Unterzuckerung, Schädel-Hirn-Trauma oder Blutung, Epilepsie, Vergiftung, Sauerstoffmangel, Elektrolytstörung → **Blutzucker** und **Temperatur** messen, Haut auf Petechien ansehen, immer in die Kinderklinik.',
+        '**Status epilepticus** (BPR): Anfall **> 5 min** oder mehrere Anfälle ohne Erwachen → Benzodiazepin nasal, buccal, i.m. oder rektal; vor Verletzungen schützen, kein Beißkeil.',
+        '**Midazolam nach SAA:** nasal (Zerstäuber) ab dem 3. Lebensmonat bis 10 kg **2,5 mg**, 10–20 kg **5 mg**, > 20 kg **10 mg**, Wiederholung erst > 10 kg. Buccal 3–11 Monate 2,5 mg, 1–4 Jahre 5 mg (beide **ohne** Wiederholung), 5–9 Jahre 7,5 mg, ab 10 Jahren 10 mg (einmal wiederholen).',
+        'Nasal immer die **stärkste Lösung (5 mg/ml)**: höchstens **1 ml je Nasenloch**. Beispiel 11 kg: 5 mg = 1 ml, also 0,5 ml je Seite. Mit 1 mg/ml wären es 5 ml, das meiste liefe in den Rachen.',
+        '**Nach dem Anfall:** kein Midazolam vorbeugend, Seitenlage oder Oberkörper hoch, Überwachung. Ab 38,5 °C Paracetamol oder Ibuprofen, aber nur, **wenn die Eltern noch nichts gegeben haben** (Abstand > 6 Stunden).'
+      ], q: 'SAA/BPR 2025, PDF-S. 147–148, 38, 57, 61, 65; Notfallsanitäter Heute, Kap. 35.7' },
       { t: 'Fieber mit Petechien: Meningokokkensepsis / Waterhouse-Friderichsen', p: [
         'Erreger **Neisseria meningitidis** (Tröpfchen), betroffen vor allem **Kinder und Jugendliche**. Verlauf **perakut** – innerhalb von Stunden vom „Infekt“ zum Schock.',
         'Zeichen: hohes Fieber, Kopfschmerz, Meningismus, Lichtscheu, Bewusstseinstrübung, kalte Akren / Schock – und **nicht wegdrückbare Petechien** bis flächige Einblutungen (**Glastest**: die Flecken verblassen unter Druck nicht).',
@@ -11202,7 +11215,7 @@ window.ET_LERN.themen.push(
     quellen: ['Themenfeld-8-Kompendium, PDF-S. 4–9', 'SAA/BPR 2025, PDF-S. 43–71, 147–148, 151–152, 157–158 (Sepsis)', 'Themenabschnitt 3.2, Block 6 (Meningokokkensepsis / Waterhouse-Friderichsen)']
   },
   {
-    sub: 'tf8-gyn', stand: '20.12.2026',
+    sub: 'tf8-gyn', stand: '23.12.2026',
     kurz: 'Schwangere: **Linksseitenlage**, Blutung in der Spätschwangerschaft **nie vaginal tasten**, viele SAA-Medikamente sind in der Schwangerschaft kontraindiziert. Geburt nach **BPR Geburtsbegleitung** in 5 Schritten, Neugeborenes nach **BPR Erstversorgung / NLS**, dazu die Komplikationen (Atonie, Nabelschnurvorfall, Schulterdystokie).',
     abschnitte: [
       { t: 'Schwangerschaft – was ändert sich?', p: [
@@ -11247,6 +11260,14 @@ window.ET_LERN.themen.push(
         '**HF < 60/min** trotz Beatmung: Thoraxkompression **3 : 1**, 2-Daumen-Technik, 1/3 Thoraxtiefe, dann FiO₂ 1,0; Epinephrin **0,01 mg/kgKG**, Zugang i.o. erwägen',
         'Akzeptable präduktale SpO₂ (rechte Hand): 2 min 60 %, 3 min 70 %, 4 min 80 %, 5 min 85 %, 10 min 90 %; APGAR nach 1, 5, 10 min (7–10 / 4–6 / 0–3)'
       ], q: 'SAA/BPR 2025, PDF-S. 89–92' },
+      { t: 'APGAR: Punkte vergeben', tab: [
+        ['Zeichen', '0 Punkte', '1 Punkt', '2 Punkte'],
+        ['Atmung', 'fehlt', 'unregelmäßig', 'regelmäßig, kräftiges Schreien'],
+        ['Puls', 'fehlt', '< 100/min', '> 100/min'],
+        ['Grundtonus', 'schlaff', 'Arme und Beine leicht gebeugt', 'aktive Bewegung'],
+        ['Aussehen', 'blass oder blau', 'Körper rosig, Hände und Füße blau', 'ganz rosig'],
+        ['Reflexe', 'keine', 'verzieht das Gesicht', 'schreit kräftig, niest, hustet']
+      ], p: ['Bestimmen nach **1, 5 und 10 Minuten**. **7–10** normal · **4–6** mäßige Depression · **0–3** schwere Depression.', 'Die Entscheidung zur Beatmung wartet nicht auf den APGAR: Schnappatmung, schlaffer Muskeltonus oder HF < 100/min → sofort handeln.'], q: 'SAA/BPR 2025, PDF-S. 89' },
       { t: 'Geburtskomplikationen', tab: [
         ['Komplikation', 'Erkennen', 'Maßnahmen'],
         ['Postpartale Blutung', '≥ 500 ml; Ursachen 4 T: Tonus (am häufigsten), Trauma, Tissue (Plazentareste), Thrombin', 'Kind anlegen, Blase entleeren, Uterus halten und anreiben, VEL, Notarzt (Oxytocin, TXA ärztlich)'],
@@ -11278,7 +11299,7 @@ window.ET_LERN.themen.push(
     quellen: ['Themenfeld-8-Kompendium, PDF-S. 10–14', 'SAA/BPR 2025, PDF-S. 89–92, 127–128', 'Notfallsanitäter Heute, Kap. 34 (Adnexitis, Stieldrehung, Fehlgeburt)']
   },
   {
-    sub: 'tf8-psych', stand: '10.12.2026',
+    sub: 'tf8-psych', stand: '23.12.2026',
     kurz: 'Psychiatrische Notfälle machen rund jeden zehnten Einsatz aus. Erst **Eigenschutz**, dann **organische Ursachen ausschließen** (BZ, SpO₂, Temperatur, EKG), dann deeskalieren. Dazu die Rechtslage nach **BPR Einwilligungsfähigkeit / Transportverweigerung** und PsychKG sowie Grundlagen zu **Delir und Sedierung** (S3-DAS).',
     abschnitte: [
       { t: 'Begriffe', p: [
@@ -11314,6 +11335,24 @@ window.ET_LERN.themen.push(
         'Verweigerung bei hoher Behandlungspflichtigkeit: verschärfte Aufklärung, Notarzt / TNA hinzuziehen; nicht einwilligungsfähig → gesetzlichen Vertreter einbeziehen, Notarzt, Angehörige einbeziehen; Dokumentation',
         '**PsychKG** (Landesrecht): psychische Störung + akute erhebliche Eigen- oder Fremdgefährdung + nicht anders abwendbar; Anordnung durch die zuständige Stelle / Arzt, Zwang durch die Polizei, richterliche Entscheidung zeitnah. NotSan wenden Zwang nur im Rahmen von **Notwehr (§ 32 StGB)** oder **Notstand (§ 34 StGB)** an'
       ], q: 'SAA/BPR 2025, PDF-S. 16–17; Themenfeld-8-Kompendium, PDF-S. 16 (PsychKG = Landesrecht)' },
+      { t: 'Entzugsdelir und Abgrenzung zur Demenz', p: [
+        '**Alkoholentzugsdelir (Delirium tremens):** Wer lange viel getrunken hat und plötzlich aufhört (z. B. wegen Krankheit oder Klinikaufenthalt), kann nach **Stunden bis Tagen** ein Delir bekommen. Es ist **lebensbedrohlich**. Auch der Entzug von Benzodiazepinen kann ein Delir und Krampfanfälle auslösen.',
+        'Zeichen: **desorientiert**, unruhig, **optische Halluzinationen** (oft kleine Tiere), Nesteln, **grobes Zittern**, dazu Schwitzen, schneller Puls, hoher Blutdruck und Fieber; nachts schlimmer. Gefahr: **Krampfanfälle**, Rhythmusstörungen.',
+        'Vorgehen: Eigenschutz, reizarme Umgebung, Monitor, **Blutzucker**, Temperatur, EKG, Sturz erfragen (Hirnblutung?), Zugang wenn möglich, **Notarzt**, Transport in eine Klinik mit Intensivstation. Kein Entzug zu Hause.'
+      ], tab: [
+        ['Merkmal', 'Delir', 'Demenz'],
+        ['Beginn', 'plötzlich, Stunden bis Tage', 'schleichend, Monate bis Jahre'],
+        ['Verlauf', 'schwankend, nachts schlimmer, kann sich zurückbilden', 'langsam zunehmend, meist nicht umkehrbar'],
+        ['Bewusstsein', 'getrübt, Aufmerksamkeit gestört', 'klar; Gedächtnis und Denken gestört'],
+        ['Körperliche Zeichen', 'oft Zittern, Schwitzen, schneller Puls, Fieber', 'meist keine']
+      ], q: 'Retten – Notfallsanitäter, Kap. 37.7.1; Notfallsanitäter Heute, Kap. 39.3; Themenfeld-8-Kompendium, PDF-S. 15–16' },
+      { t: 'Suizidalität: das Gespräch führen', p: [
+        '**Direkt fragen**, ob der Patient daran denkt, sich das Leben zu nehmen. Die Frage bringt niemanden auf die Idee, sie entlastet meist. Danach nach einem **konkreten Plan** und nach **früheren Versuchen** fragen. Je konkreter der Plan, desto höher die Gefahr.',
+        '**Zuhören und ernst nehmen**: nicht verharmlosen („Das wird schon wieder“), keine Vorwürfe, keine schnellen Ratschläge, nichts versprechen, was du nicht halten kannst.',
+        '**Nicht allein lassen**, auch nicht auf der Toilette; gefährliche Gegenstände entfernen.',
+        '**Plötzliche Ruhe oder Heiterkeit** nach großer Verzweiflung ist ein **Warnzeichen**: Der Entschluss kann gefallen sein.',
+        'Suizidalität kann nach BPR die **Einwilligungsfähigkeit** aufheben: nicht mit einer Unterschrift zurücklassen. Notarzt, psychiatrische Untersuchung; bei Weigerung zuständige Stelle nach **PsychKG** und Polizei. Aussagen **wörtlich** dokumentieren und übergeben.'
+      ], q: 'Themenfeld-8-Kompendium, PDF-S. 16; Notfallsanitäter Heute, Kap. 9 und 39.5; SAA/BPR 2025, PDF-S. 16–17; Frage nach Suizidgedanken löst keine aus: Grundlagenwissen' },
       { t: 'Delir und Sedierung (S3-DAS, Grundlagen)', p: [
         'Ziel der Leitlinie: Patienten **wach, aufmerksam, schmerz-, angst- und delirfrei**; Ziel-RASS **0 bis −1**',
         '**RASS**: +4 streitlustig … 0 wach und ruhig … −3 Bewegung auf Ansprache ohne Blickkontakt … −5 nicht erweckbar',
@@ -11393,7 +11432,10 @@ window.ET_LERN.fragen.push(
   ['tf8-psych', 'Welche Voraussetzungen hat eine Unterbringung nach PsychKG (Grundsatz)?', ['psychische Erkrankung', 'akute erhebliche Eigen- oder Fremdgefährdung', 'Gefahr nicht anders abwendbar', 'Wunsch der Angehörigen'], [0, 1, 2], 'Anordnung durch die zuständige Stelle / Arzt, Zwang durch die Polizei, richterliche Entscheidung – Details regelt das Landesrecht.', 'TF8'],
   ['tf8-psych', 'Darf der NotSan einem erregten, nicht krampfenden Patienten Midazolam zur Beruhigung geben?', ['nein – keine SAA-Indikation; Notarzt nachfordern', 'ja, 10 mg nasal', 'ja, 2 mg i.v.', 'ja, wenn die Polizei zustimmt'], [0], 'SAA Midazolam: Krampfanfall und Analgosedierung mit Esketamin.', 'SAA/BPR 2025, PDF-S. 61'],
   ['tf8-psych', 'Welcher RASS-Bereich ist laut S3-DAS das Regelziel der Sedierung?', ['0 bis −1', '−3 bis −4', '+1 bis +2', '−5'], [0], 'Wach, aufmerksam, kooperativ. Tiefe Sedierung nur bei strenger Indikation.', 'TF8'],
-  ['tf8-psych', 'Ein unruhiger älterer Patient wirkt delirant. Woran denkst du zuerst?', ['Schmerz', 'Hypoxie', 'Harnverhalt / Hypoglykämie', 'ein Benzodiazepin zur Beruhigung'], [0, 1, 2], 'Benzodiazepine fördern bei Älteren ein Delir (Ausnahme: Alkoholentzugsdelir, ärztlich).', 'TF8']
+  ['tf8-psych', 'Ein unruhiger älterer Patient wirkt delirant. Woran denkst du zuerst?', ['Schmerz', 'Hypoxie', 'Harnverhalt / Hypoglykämie', 'ein Benzodiazepin zur Beruhigung'], [0, 1, 2], 'Benzodiazepine fördern bei Älteren ein Delir (Ausnahme: Alkoholentzugsdelir, ärztlich).', 'TF8'],
+  // ---------- Klausur 2 (23.12.2026) ----------
+  ['tf8-kind', 'Welche Merkmale machen einen Fieberkrampf zu einem komplizierten Fieberkrampf?', ['Dauer über 15 Minuten', 'nur ein Körperteil krampft', 'mehrere Anfälle nacheinander', 'Fieber über 39 °C'], [0, 1, 2], 'Die Höhe des Fiebers zählt nicht. Behandelt wird nach BPR schon ab 5 Minuten (Status epilepticus).', 'Notfallsanitäter Heute, Kap. 35.7.1'],
+  ['tf8-psych', 'Was spricht bei einer verwirrten Seniorin für ein Delir und gegen eine reine Demenz?', ['Beginn innerhalb von Stunden bis Tagen', 'gestörte Aufmerksamkeit und getrübtes Bewusstsein', 'stark schwankender Verlauf, nachts schlimmer', 'über Jahre langsam zunehmende Vergesslichkeit'], [0, 1, 2], 'Ein Delir kann zu einer Demenz hinzukommen – dann nach der körperlichen Ursache suchen.', 'Notfallsanitäter Heute, Kap. 39.3']
 );
 
 window.ET_LERN.karten.push(
@@ -11435,7 +11477,11 @@ window.ET_LERN.karten.push(
   ['tf8-psych', 'Suizidalität – Verhalten?', ['direkt und offen ansprechen', 'nicht allein lassen (auch Toilette)', 'gefährliche Gegenstände entfernen', 'plötzliche Ruhe = Warnsignal'], 'TF8'],
   ['tf8-psych', 'PsychKG und Zwang?', ['psychische Störung + akute erhebliche Gefährdung + nicht anders abwendbar', 'Anordnung zuständige Stelle / Arzt, Zwang durch Polizei, Richter', 'NotSan: nur Notwehr § 32 / Notstand § 34 StGB'], 'TF8'],
   ['tf8-psych', 'RASS und CAM-ICU (S3-DAS)?', ['Ziel-RASS 0 bis −1', 'CAM-ICU nur ab RASS ≥ −3', 'CAM-ICU: akut / fluktuierend + Unaufmerksamkeit + (Bewusstsein verändert oder Denken unorganisiert)'], 'TF8'],
-  ['tf8-psych', 'Delir vorbeugen – ohne Medikamente?', ['Reorientierung, Uhr, Tageslicht', 'Brille / Hörgerät mitgeben', 'Schmerz, Hypoxie, Harnverhalt behandeln', 'Benzodiazepine bei Älteren meiden'], 'TF8']
+  ['tf8-psych', 'Delir vorbeugen – ohne Medikamente?', ['Reorientierung, Uhr, Tageslicht', 'Brille / Hörgerät mitgeben', 'Schmerz, Hypoxie, Harnverhalt behandeln', 'Benzodiazepine bei Älteren meiden'], 'TF8'],
+  // ---------- Klausur 2 (23.12.2026) ----------
+  ['tf8-kind', 'Woran erkennst du, dass ein Kind mit Atemnot erschöpft ist, und was tust du sofort?', ['wird schlapp, reagiert kaum', 'Stridor / Atemgeräusch wird leiser, SpO₂ fällt', 'Puls wird langsamer', 'sofort Beutel-Masken-Beatmung mit viel Sauerstoff, Notarzt', 'HF < 60/min mit schlechter Durchblutung → Reanimation'], 'TF8; SAA/BPR 2025, PDF-S. 87–88'],
+  ['tf8-kind', 'Warum nimmst du für die nasale Midazolam-Gabe beim Kind immer die Lösung mit 5 mg/ml?', ['höchstens 1 ml je Nasenloch', 'Beispiel 5 mg: 1 ml statt 5 ml mit 1 mg/ml', 'der Rest läuft in den Rachen: zu wenig Wirkung, Aspirationsgefahr'], 'SAA/BPR 2025, PDF-S. 38, 61, 148'],
+  ['tf8-psych', 'Welche Zeichen sprechen für ein Alkoholentzugsdelir?', ['plötzlicher Trinkstopp vor Stunden bis Tagen', 'desorientiert, unruhig, optische Halluzinationen (kleine Tiere)', 'grobes Zittern', 'Schwitzen, schneller Puls, hoher Blutdruck, Fieber', 'Gefahr: Krampfanfälle'], 'Retten – Notfallsanitäter, Kap. 37.7.1; TF8']
 );
 
 
@@ -11539,7 +11585,7 @@ window.ET_LERN.themen.push(
     quellen: ['Themenfeld-9-Kompendium, PDF-S. 5–7 und 22–24', 'SAA/BPR 2025, PDF-S. 8–9, 41–42']
   },
   {
-    sub: 'tf9-analg', stand: '10.12.2026',
+    sub: 'tf9-analg', stand: '23.12.2026',
     kurz: 'Schmerz erkennen, messen und nach **BPR Schmerzen** stufengerecht behandeln: Nicht-Opioide ab **NRS ≥ 3**, Opioid oder Esketamin / Midazolam ab **NRS ≥ 6**, bei **NRS ≥ 9** sofort Opioid bzw. Esketamin zuerst. Dazu Abgrenzung Analgesie / Analgosedierung / Narkose und die typischen Fallen (Konzentrationen, Nalbuphin bei Opioid-Dauertherapie, Re-Narkotisierung nach Naloxon).',
     abschnitte: [
       { t: 'Schmerz – Definition und Folgen', p: [
@@ -11569,6 +11615,29 @@ window.ET_LERN.themen.push(
         '**NRS ≥ 9**: Opioid bzw. Esketamin / Midazolam sofort zuerst',
         'Bereitstellen vor Analgosedierung: Beutel-Masken-Beatmung, Guedel, Absaugung, etCO₂-Monitoring'
       ], q: 'SAA/BPR 2025, PDF-S. 104 (BPR Schmerzen); Themenfeld-9-Kompendium, PDF-S. 9–10' },
+      { t: 'Esketamin und Midazolam: rechnen und überwachen', p: [
+        '**Esketamin i.v.:** 0,125 mg/kg, einmal wiederholen, höchstens 0,25 mg/kg. Beispiel **72 kg**: 9 mg = **1,8 ml** (5 mg/ml), höchstens 18 mg. Dieselben 1,8 ml aus der Ampulle mit **25 mg/ml** wären **45 mg** – das **Fünffache**.',
+        '**Midazolam dazu** (1 mg/ml): Erwachsene und Jugendliche > 50 kg **2 mg** = 2 ml langsam i.v.; über 60 Jahre, < 50 kg oder mit einschränkenden Krankheiten **1 mg**; Kinder > 10 kg 1 mg.',
+        '**Wirkung:** Esketamin blockiert den **NMDA-Rezeptor** und entkoppelt die Wahrnehmung. Blutdruck und Puls **steigen**. Morphin aktiviert dagegen den **µ-Rezeptor**, Blutdruck und Puls können **fallen**. Die Atmung können beide dämpfen, Morphin stärker.',
+        '**Keine Anwendung (SAA):** ACS / Herzinfarkt, dekompensierte Herzinsuffizienz, RR **> 180/100 mmHg**, gesteigerter Hirndruck, Schwangerschaft, Sopor / Koma, Vergiftung mit Alkohol, Opioiden oder psychoaktiven Stoffen, unbehandelte Hyperthyreose, Theophyllin, < 10 kg.',
+        '**Typisch und kein Alarm:** abwesender Blick, Doppelbilder, Augenzittern, Speichelfluss, schnellerer Puls → ruhige Umgebung, wenig Licht und Lärm, Angehörige aufklären, Speichel absaugen.',
+        '**Alarm:** Schnarchen, langsame Atmung, SpO₂ fällt → Atemweg freimachen, ansprechen, Sauerstoff, Beutel-Masken-Beatmung, Notarzt. **Naloxon hilft nicht** (kein Opioid); Flumazenil gegen Midazolam ist ärztliche Maßnahme.'
+      ], q: 'SAA/BPR 2025, PDF-S. 50, 61, 62, 64; Themenfeld-9-Kompendium, PDF-S. 9–11' },
+      { t: 'Schmerztherapie beim Kind: rechnen nach SAA', p: [
+        '**Zuerst ohne Medikamente:** Bezugsperson, altersgerecht erklären, ablenken, Arm oder Bein ruhigstellen und lagern, bei Trauma vorsichtig kühlen. Notarzt früh hinzuziehen (BPR).',
+        '**Paracetamol:** 15–50 kg **15 mg/kg** als Kurzinfusion über 15 Minuten. Beispiel **28 kg**: 420 mg = 42 ml (10 mg/ml); aus der 50-ml-Flasche vorher **8 ml verwerfen**. Rektal: 7–12 kg 125 mg, 13–25 kg 250 mg, 26–43 kg 500 mg.',
+        '**Esketamin nasal** (ab 10 kg): **1 mg/kg**. Beispiel 28 kg: 28 mg = **1,12 ml mit 25 mg/ml**, also 0,56 ml je Nasenloch. Mit 5 mg/ml wären es 5,6 ml – zu viel (höchstens 1 ml je Nasenloch).',
+        '**Opioide erst ab 21 kg** (etwa 6 Jahre). Morphin i.v. **0,05 mg/kg** alle 3–4 Minuten: bei 28 kg 1,4 mg. Fentanyl nasal 2 µg/kg. Gefahr: **Atemdepression** → überwachen, Beatmungsbeutel bereit.',
+        '**Gegen Zehnerpotenz-Fehler:** Gewicht laut nennen und aufschreiben, Tabelle oder Rechner nutzen, zweite Person rechnet selbst nach, Wirkstoff, Konzentration, mg und ml laut wiederholen, kleine beschriftete Spritzen.',
+        '**Einwilligung:** Kinder unter 14 Jahren gelten als nicht einwilligungsfähig (Anhaltswert BPR), es entscheiden die **Sorgeberechtigten**, auch mündlich am Telefon. Erklären: Grund, Nutzen, Risiken, Alternativen. Nicht erreichbar: nach dem mutmaßlichen Willen behandeln und dokumentieren. Das Kind altersgerecht einbeziehen.'
+      ], q: 'SAA/BPR 2025, PDF-S. 14–16, 38, 50–51, 62, 65, 104–105; Themenfeld-8-Kompendium, PDF-S. 7–8' },
+      { t: 'Butylscopolamin und Dimenhydrinat', p: [
+        '**Butylscopolamin** besetzt den **Muskarinrezeptor (M3)** und verdrängt **Acetylcholin**: Die glatte Muskulatur von Darm und Gallenwegen entspannt sich. Als quartäre Verbindung kommt es nicht ins Gehirn, Atropin schon.',
+        '**Dosis (SAA):** 0,3 mg/kg langsam i.v., höchstens **20 mg** (1 Ampulle = 1 ml). Ab etwa 67 kg ist die Höchstdosis mit der ersten Gabe erreicht, dann keine Wiederholung. Bei Nierenkoliken nicht mehr angezeigt.',
+        '**Keine Anwendung:** schneller Puls, Engwinkelglaukom, Ileus, Engstelle im Magen-Darm-Trakt, Myasthenia gravis, Schwangerschaft und Stillzeit, < 12 Jahre.',
+        '**Unerwünscht** (Parasympathikus gehemmt): schneller Puls, weite Pupille und unscharfes Sehen, trockener Mund, erschwertes Wasserlassen, Verstopfung.',
+        '**Dimenhydrinat** gegen Übelkeit: Erwachsene und ab 14 Jahren 62 mg langsam i.v. **Keine Anwendung:** Long-QT-Syndrom, Engwinkelglaukom, Krampfanfälle, akute Bronchialobstruktion, Phäochromozytom, Porphyrie, MAO-Hemmer. Alternative: Oberkörper hoch, frische Luft, Schmerz behandeln, Opioid langsam geben.'
+      ], q: 'SAA/BPR 2025, PDF-S. 46, 47, 62; Themenfeld-9-Kompendium, PDF-S. 5–6; Retten – Notfallsanitäter, Kap. 21' },
       { t: 'Die Wirkstoffe im Vergleich', tab: [
         ['Wirkstoff', 'Wirkprinzip', 'Prüfungsrelevante Besonderheit (SAA)'],
         ['Paracetamol', 'zentrale COX-Hemmung, antipyretisch, keine Gerinnungshemmung', '> 50 kg 1.000 mg als Kurzinfusion über 15 min, keine Repetition; KI Leberschaden, G6PD-Mangel; > 6 h Abstand'],
@@ -11726,7 +11795,7 @@ window.ET_LERN.themen.push(
     quellen: ['SAA/BPR 2025, PDF-S. 20–22, 37–38, 86, 88, 92', 'Themenfeld-9-Kompendium, PDF-S. 19–21 und 29–30']
   },
   {
-    sub: 'tf9-gerin', stand: '20.12.2026',
+    sub: 'tf9-gerin', stand: '23.12.2026',
     kurz: 'Wie Blutstillung funktioniert (**primäre** und **sekundäre Hämostase**, **Fibrinolyse**), wo ASS, Heparin, Tranexamsäure, Vitamin-K-Antagonisten und DOAK angreifen – und welche **Dauermedikation** im Einsatz gefährlich wird (Antikoagulanzien, Antidiabetika, CYP-Interaktionen). Grundlage für die SAA-Kontraindikationen von ASS, Heparin und Tranexamsäure.',
     abschnitte: [
       { t: 'Thrombozyten und primäre Hämostase', p: [
@@ -11766,16 +11835,24 @@ window.ET_LERN.themen.push(
         ['Dabigatran', 'direkter Thrombinhemmer (DOAK)', 'Antidot (Klinik): Idarucizumab'],
         ['Tranexamsäure', 'Hemmung der Fibrinolyse', 'SAA: Trauma mit hämorrhagischem Schock']
       ], q: 'Modul Hämostase & Notfallpharmakologie, Übersicht; Themenabschnitt 3.4, Block 5; SAA/BPR 2025 (SAA ASS, Heparin, Tranexamsäure)' },
+      { t: 'Dauermedikation: Wirkung kurz erklärt', tab: [
+        ['Gruppe', 'Beispiele', 'Wirkung'],
+        ['Direkte Faktor-Xa-Hemmer (DOAK)', 'Apixaban, Rivaroxaban, Edoxaban', 'hemmen Gerinnungsfaktor Xa'],
+        ['Betablocker', 'Bisoprolol, Metoprolol', 'blockieren β1-Rezeptoren am Herzen: Puls und Blutdruck sinken'],
+        ['Sulfonylharnstoffe', 'Glimepirid, Glibenclamid', 'Bauchspeicheldrüse schüttet mehr Insulin aus → Unterzuckerung möglich'],
+        ['Biguanide', 'Metformin', 'Leber bildet weniger Zucker, Gewebe nimmt mehr auf; allein keine Unterzuckerung']
+      ], q: 'Retten – Notfallsanitäter, Kap. 21; Modul Hämostase & Notfallpharmakologie, Übersicht' },
       { t: 'Dauermedikation mit Notfallpotenzial', p: [
-        '**Antikoagulanzien** (OAK, ASS + P2Y12-Hemmer, Triple-Therapie): schon nach Bagatelltrauma **ICB** oder schwere Blutung möglich – Wirkstoff und **letzte Einnahme** erfragen und an die Klinik weitergeben.',
-        '**Betablocker / Calciumantagonisten** verhindern den kompensatorischen Pulsanstieg bzw. die Vasokonstriktion – ein normaler Puls schließt einen Schock dann nicht aus.',
-        '**Metformin:** bei Exsikkose, Sepsis, Hypoxie oder Niereninsuffizienz **Laktatazidose** (Kußmaul-Atmung ohne Acetongeruch, Schock unabhängig vom BZ).',
+        '**Antikoagulanzien** (OAK, ASS + P2Y12-Hemmer, Triple-Therapie): schon nach Bagatelltrauma **ICB** oder schwere Blutung möglich – Wirkstoff und **letzte Einnahme** erfragen und an die Klinik (mit CT) weitergeben, GCS und Pupillen wiederholt prüfen. Tranexamsäure wird bei alleiniger Kopfverletzung laut SAA nicht empfohlen.',
+        '**Betablocker / Calciumantagonisten** verhindern den kompensatorischen Pulsanstieg bzw. die Vasokonstriktion – ein normaler Puls schließt einen Schock dann nicht aus. Auch Herzrasen und Zittern bei einer **Unterzuckerung** können fehlen.',
+        '**Metformin:** bei Exsikkose, Sepsis, Hypoxie oder Niereninsuffizienz **Laktatazidose** (Kußmaul-Atmung ohne Acetongeruch, Schock unabhängig vom BZ). Grund: Bei Flüssigkeitsmangel arbeiten die Nieren schlechter, Metformin sammelt sich an.',
         '**Sulfonylharnstoffe** (Glibenclamid, Glimepirid): lang wirksam, **Hypoglykämie kann über 24 h und länger wiederkehren** → nach Glucose trotzdem Transport; bei Kleinkindern kann schon eine Tablette gefährlich sein.',
         '**SGLT2-Hemmer** (-gliflozin): **euglykämische Ketoazidose** – Kußmaul-Atmung und Azidose bei nur mäßig erhöhtem BZ (< 250 mg/dl); außerdem Exsikkose durch Glukosurie.',
         '**CYP3A4-Interaktionen:** Hemmer (Amiodaron, Makrolide, Grapefruitsaft) erhöhen Spiegel anderer Medikamente, Induktoren (Carbamazepin, Rifampicin, Johanniskraut) senken sie. **Polypharmazie** = ab 5 Dauermedikamenten.'
       ], q: 'Themenabschnitt 3.4, Block 5–6' },
       { t: 'Kinetik 1. und 0. Ordnung', p: [
         '**1. Ordnung** (die meisten Notfallmedikamente): pro Zeiteinheit wird ein **konstanter Anteil** eliminiert, die Halbwertszeit bleibt gleich; nach **4–5 Halbwertszeiten** ist der Stoff weitgehend ausgeschieden.',
+        '**Rechnen:** Nach jeder Halbwertszeit bleibt die Hälfte: 50 % → 25 % → 12,5 % → rund 6 %. Bei 12 Stunden Halbwertszeit sind nach 24 Stunden noch 25 % da, weitgehend ausgeschieden ist der Stoff nach 48–60 Stunden.',
         '**0. Ordnung** (z. B. **Ethanol**): Die abbauenden Enzyme sind gesättigt, pro Zeiteinheit wird nur eine **konstante Menge** abgebaut – lineare Abnahme, hohes Kumulationsrisiko.'
       ], q: 'Themenabschnitt 3.4, Block 1' }
     ],
@@ -11832,6 +11909,7 @@ window.ET_LERN.fragen.push(
   ['tf9-analg', 'Warum muss ein Patient nach erfolgreicher Naloxongabe weiter überwacht und transportiert werden?', ['Naloxon wirkt kürzer als viele Opioide', 'erneute Opioidwirkung (Re-Narkotisierung) ist möglich', 'Naloxon kann ein Entzugssyndrom auslösen', 'Naloxon verstärkt die Opioidwirkung nach 2 h'], [0, 1, 2], 'SAA: fortgesetzte Überwachung zwingend erforderlich.', 'SAA/BPR 2025, PDF-S. 64'],
   ['tf9-analg', 'Welche Aussagen zu Paracetamol nach SAA stimmen?', ['> 50 kgKG: 1.000 mg i.v. als Kurzinfusion über 15 min', 'keine Repetition', 'KI: schwere Leberfunktionsstörung', 'hemmt die Thrombozytenfunktion stark'], [0, 1, 2], 'Paracetamol hat keine relevante Gerinnungshemmung – Vorteil gegenüber NSAR.', 'SAA/BPR 2025, PDF-S. 65'],
   ['tf9-analg', 'Was gehört vor einer Analgosedierung bereitgelegt?', ['Beutel-Masken-Beatmung', 'Absaugung', 'etCO₂-Monitoring', 'Thoraxdrainage'], [0, 1, 2], 'Atemdepression ist die gefährlichste UAW von Opioiden und Midazolam.', 'TF9'],
+  ['tf9-analg', 'Ein Kind (28 kg) soll nach SAA Paracetamol als Kurzinfusion bekommen (Flasche 500 mg / 50 ml). Wie gehst du vor?', ['420 mg (15 mg/kg) = 42 ml', '8 ml vor der Gabe abziehen und verwerfen', 'über 15 Minuten einlaufen lassen', 'die ganze Flasche geben, 500 mg sind ab 20 kg erlaubt'], [0, 1, 2], 'i.v. gelten von 15 bis 50 kg 15 mg/kg. 500 mg sind die rektale Dosis bei 26–43 kg.', 'SAA/BPR 2025, PDF-S. 65'],
 
   // ---------- tf9-saa ----------
   ['tf9-saa', 'Bei welchen SAA-Medikamenten gibt es Ampullen in zwei Konzentrationen (Verwechslungsgefahr)?', ['Esketamin', 'Midazolam', 'Heparin', 'Glyceroltrinitrat'], [0, 1, 2], 'GTN ist ein Spray (1 Hub = 0,4 mg). Morphin gibt es ebenfalls als 10 und 20 mg/ml.', 'SAA/BPR 2025, PDF-S. 50, 56, 61'],
@@ -11871,7 +11949,8 @@ window.ET_LERN.fragen.push(
   ['tf9-gerin', 'Was kennzeichnet eine Eliminationskinetik 0. Ordnung?', ['pro Zeiteinheit wird eine konstante Menge abgebaut', 'typisches Beispiel ist Ethanol', 'die Halbwertszeit bleibt konstant', 'nach 4–5 Halbwertszeiten ist der Stoff sicher eliminiert'], [0, 1], 'Konstante Halbwertszeit und die 4–5-HWZ-Regel gelten für die Kinetik 1. Ordnung.', 'Themenabschnitt 3.4, Block 1'],
   ['tf9-gerin', 'Ein Diabetiker unter Empagliflozin hat Kußmaul-Atmung, Erbrechen und einen BZ von 210 mg/dl. Woran musst du denken?', ['euglykämische Ketoazidose unter SGLT2-Hemmer', 'harmlose Hyperventilation, weil der BZ kaum erhöht ist', 'Hypoglykämie', 'Sulfonylharnstoff-Überdosierung'], [0], 'SGLT2-Hemmer können eine Ketoazidose bei nur mäßig erhöhtem BZ (< 250 mg/dl) auslösen.', 'Themenabschnitt 3.4, Block 5'],
   ['tf9-gerin', 'Warum transportierst du einen Patienten mit Hypoglykämie unter Glibenclamid auch dann, wenn er nach Glucose wieder wach ist?', ['Sulfonylharnstoffe wirken lange – die Hypoglykämie kann über 24 h und länger wiederkehren', 'Glucose wirkt nur 5 Minuten', 'Glibenclamid erhöht den Blutdruck', 'nach Glucose ist immer ein CT nötig'], [0], 'Rebound-Hypoglykämie: stationäre Überwachung nötig.', 'Themenabschnitt 3.4, Block 5'],
-  ['tf9-gerin', 'Welche Stoffe hemmen CYP3A4 und können so die Spiegel anderer Medikamente erhöhen?', ['Amiodaron', 'Makrolid-Antibiotika (z. B. Clarithromycin)', 'Grapefruitsaft', 'Johanniskraut'], [0, 1, 2], 'Johanniskraut, Carbamazepin und Rifampicin sind Induktoren – sie senken Spiegel.', 'Themenabschnitt 3.4, Block 6']
+  ['tf9-gerin', 'Welche Stoffe hemmen CYP3A4 und können so die Spiegel anderer Medikamente erhöhen?', ['Amiodaron', 'Makrolid-Antibiotika (z. B. Clarithromycin)', 'Grapefruitsaft', 'Johanniskraut'], [0, 1, 2], 'Johanniskraut, Carbamazepin und Rifampicin sind Induktoren – sie senken Spiegel.', 'Themenabschnitt 3.4, Block 6'],
+  ['tf9-gerin', 'Ein Mittel hat eine Halbwertszeit von 12 Stunden (Kinetik 1. Ordnung). Wie viel Prozent einer Dosis sind nach 24 Stunden noch im Körper?', ['25 %', '50 %', '0 %', '12,5 %'], [0], '24 Stunden sind zwei Halbwertszeiten: 50 % → 25 %. Weitgehend ausgeschieden erst nach 4–5 Halbwertszeiten.', 'Themenabschnitt 3.4, Block 1']
 );
 
 window.ET_LERN.karten.push(
@@ -11897,6 +11976,9 @@ window.ET_LERN.karten.push(
   ['tf9-analg', 'Naloxon nach SAA-Notfallkarte?', ['zuerst Kommandoatmung, O₂, Beutel-Masken-Beatmung', '0,4 mg + 3 ml NaCl = 0,1 mg/ml', '0,1 mg langsam i.v. alle 2 min (Kind 0,01 mg/kgKG)', 'Ziel: Spontanatmung + Schutzreflexe; danach weiter überwachen'], 'SAA/BPR 2025, PDF-S. 42, 64'],
   ['tf9-analg', 'Schmerz-Angst-Kreislauf?', ['Schmerz + Angst → Sympathikus ↑', 'HF, RR und myokardialer O₂-Bedarf ↑', 'Gefahr Ischämie / Arrhythmie', 'Analgesie bricht den Kreislauf'], 'TF9'],
   ['tf9-analg', 'Vorbereitung vor Analgosedierung?', ['Beutel-Masken-Beatmung, Guedel', 'Absaugbereitschaft', 'etCO₂-Monitoring', 'bei Esketamin Licht- und Lärmschutz'], 'TF9'],
+  ['tf9-analg', 'Esketamin nasal beim Kind mit 28 kg: Dosis, Ampulle und Volumen nach SAA?', ['1 mg/kgKG = 28 mg', 'Ampulle 25 mg/ml: 1,12 ml', 'aufteilen: 0,56 ml je Nasenloch (höchstens 1 ml)', 'mit 5 mg/ml wären es 5,6 ml – zu viel'], 'SAA/BPR 2025, PDF-S. 38, 50'],
+  ['tf9-analg', 'Welche Wirkungen von Esketamin sind typisch und noch kein Alarmzeichen?', ['abwesender Blick, Doppelbilder, Augenzittern', 'Speichelfluss', 'Blutdruck und Puls steigen', 'Alarm erst bei Schnarchen, langsamer Atmung, fallender SpO₂'], 'SAA/BPR 2025, PDF-S. 50'],
+  ['tf9-analg', 'Bei welchen Vorerkrankungen darfst du nach SAA kein Dimenhydrinat geben?', ['Long-QT-Syndrom', 'Engwinkelglaukom', 'Krampfanfälle (Epilepsie, Eklampsie)', 'akute Bronchialobstruktion (Asthma / COPD)', 'Phäochromozytom, Porphyrie, MAO-Hemmer'], 'SAA/BPR 2025, PDF-S. 47'],
 
   // ---------- tf9-saa ----------
   ['tf9-saa', 'SAA-Medikamente mit zwei Konzentrationen?', ['Esketamin 5 und 25 mg/ml', 'Midazolam 1 und 5 mg/ml', 'Heparin 25.000 und 5.000 I.E./ml', 'Morphin 10 und 20 mg/ml'], 'SAA/BPR 2025, PDF-S. 50, 56, 61, 62'],
@@ -35532,8 +35614,8 @@ window.ET_PRUEF = {
     'k2-atmung': { t: 'Atmung', kurz: 'Asthma, COPD, Lungenödem, Lungenembolie', lern: ['tf3-krank', 'tf3-beat'], dat: 'k2-atmung', pre: 'k2l', n: 23, p: 100 },
     'k2-neuro': { t: 'Neuro, Stoffwechsel, Abdomen, Vergiftung', kurz: 'Schlaganfall, Krampf, Blutzucker, Bauch, Anaphylaxie', lern: ['tf6-neuro', 'tf6-endo', 'tf6-abd', 'tf6-tox', 'tf6-spez'], dat: 'k2-neuro', pre: 'k2n', n: 32, p: 136 },
     'k2-trauma': { t: 'Trauma & Umwelt', kurz: 'Polytrauma, SHT, Verbrennung, Unterkühlung', lern: ['tf7-poly', 'tf7-spez', 'tf7-umwelt'], dat: 'k2-trauma', pre: 'k2t', n: 32, p: 134 },
-    'k2-gruppen': { t: 'Kinder, Geburt, Psychiatrie', kurz: 'Besondere Patientengruppen', lern: ['tf8-kind', 'tf8-gyn', 'tf8-psych'] },
-    'k2-pharma': { t: 'Medikamente & Analgesie', kurz: 'Wirkung, Dosis, Kontraindikation nach SAA', lern: ['tf9-allg', 'tf9-analg', 'tf9-saa', 'tf9-gerin'], mehr: [['#/einsatz', '💊', 'Medikamente & Dosisrechner', 'Jede Anwendung nach SAA/BPR 2025']] },
+    'k2-gruppen': { t: 'Kinder, Geburt, Psychiatrie', kurz: 'Besondere Patientengruppen', lern: ['tf8-kind', 'tf8-gyn', 'tf8-psych'], dat: 'k2-gruppen', pre: 'k2g', n: 32, p: 137 },
+    'k2-pharma': { t: 'Medikamente & Analgesie', kurz: 'Wirkung, Dosis, Kontraindikation nach SAA', lern: ['tf9-allg', 'tf9-analg', 'tf9-saa', 'tf9-gerin'], dat: 'k2-pharma', pre: 'k2p', n: 32, p: 133, mehr: [['#/einsatz', '💊', 'Medikamente & Dosisrechner', 'Jede Anwendung nach SAA/BPR 2025']] },
     'k2-grundlagen': { t: 'Anatomie & Physiologie', kurz: 'Die Grundlagen für jede Begründung', lern: ['tf1-term', 'tf1-zell', 'tf1-vns', 'tf1-anat', 'tf1-herz', 'tf1-atm'] },
     // ---------- Klausur 3 (Themenbereiche 6 und 9)
     'k3-rd': { t: 'Rettungsdienst- & Katastrophenschutzrecht', kurz: 'Wer organisiert, wer plant, wer führt', aprv: ['6a'], lern: ['tf10-rdrecht', 'tf10-org'], dat: 'k3-rd', pre: 'k3r', n: 24, p: 100 },
@@ -36288,7 +36370,7 @@ window.ET_ANLEITUNG = {
           ['Meine Begriffe', 'deine eigenen Erklärungen und Notizen zu Medikamenten']
         ] },
         { name: 'Prüfung', href: '#/pruefung', icon: '🎓', text: 'Vorbereitung nach dem Aufbau des Staatsexamens. Trag deinen Prüfungstermin ein und wähle, wie viel Zeit du hast: 5, 15, 45 oder 120 Minuten. Du beantwortest offene Aufgaben – in der App oder auf Papier – und vergleichst sie mit Kernpunkten und Musterlösung. Unterbrichst du, bleibt alles erhalten; bei 45 und 120 Minuten läuft die Zeit weiter. Neu im Thema? Bei 5 und 15 Minuten zeigt dir „Erst kurz lesen“ vorher die passenden Abschnitte.', items: [
-          ['Klausur 1, Klausur 2, Klausur 3', 'je Prüfungsteil Module mit Lernseiten, Quiz und Karten; offene Prüfungsaufgaben gibt es für alle acht Module von Klausur 3 und für vier Module von Klausur 2 (Herz und Kreislauf, Atmung, Neuro und Stoffwechsel, Trauma), die übrigen folgen. Bei 120 Minuten wählst du, welche Klausur du schreibst'],
+          ['Klausur 1, Klausur 2, Klausur 3', 'je Prüfungsteil Module mit Lernseiten, Quiz und Karten; offene Prüfungsaufgaben gibt es für alle acht Module von Klausur 3 und für sechs Module von Klausur 2 (Herz und Kreislauf, Atmung, Neuro und Stoffwechsel, Trauma, Kinder / Geburt / Psychiatrie, Medikamente), die übrigen folgen. Bei 120 Minuten wählst du, welche Klausur du schreibst'],
           ['Mündliche Prüfung und Praktische Prüfung', 'was geprüft wird und womit du es in der App übst'],
           ['Prüfungssimulation', 'Fall, 30 Fragen und Megacode mit Bericht']
         ] },
