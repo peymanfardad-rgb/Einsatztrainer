@@ -8005,7 +8005,7 @@ window.ET_LERN.fragen.push(
 window.ET_LERN.quellen.TF1 = 'Themenfeld-1-Kompendium (Sources/Themenfelder)';
 window.ET_LERN.themen.push(
   {
-    sub: 'tf1-term', stand: '22.11.2026',
+    sub: 'tf1-term', stand: '23.12.2026',
     kurz: 'Fachsprache sorgt für **eindeutige Kommunikation** im Team und in der Dokumentation. Alle Lagebezeichnungen beziehen sich auf die **anatomische Normalposition** – und auf die Seite des Patienten, nicht des Retters.',
     abschnitte: [
       { t: 'Ebenen und Richtungen', tab: [['Begriff', 'Bedeutung'],
@@ -8025,6 +8025,11 @@ window.ET_LERN.themen.push(
       { t: 'Entzündung: die 5 Kardinalsymptome', tab: [['Symptom', 'Entstehung'],
         ['Rubor (Rötung)', 'Vasodilatation, Mehrdurchblutung'], ['Calor (Wärme)', 'vermehrter Zustrom von warmem Blut'], ['Tumor (Schwellung)', 'gesteigerte Gefäßdurchlässigkeit, Exsudat ins Gewebe'],
         ['Dolor (Schmerz)', 'Reizung der Nozizeptoren durch Bradykinin, Prostaglandine, Gewebsdruck'], ['Functio laesa', 'Funktionseinschränkung durch Schwellung und Schmerz']], q: 'Themenfeld-1-Kompendium, PDF-S. 4–5' },
+      { t: 'Entzündung: örtlich oder Sepsis?', p: [
+        '**Örtliche Entzündung:** Die 5 Zeichen bleiben auf die Stelle begrenzt, Kreislauf, Atmung und Bewusstsein sind normal.',
+        '**Sepsis:** Der Körper reagiert so stark, dass Organe versagen. **qSOFA** (BPR Sepsis), je 1 Punkt: Atemfrequenz **≥ 22/min**, systolischer Blutdruck **≤ 100 mmHg**, **verändertes Bewusstsein**. Ab **2 Punkten** hohes Risiko.',
+        'Auch bei 0 Punkten gehört eine entzündete Wunde am selben Tag ärztlich angesehen. **Warnzeichen** erklären: Fieber, Schüttelfrost, Verwirrtheit, schnelle Atmung, sich ausbreitende Rötung → 112.'
+      ], q: 'SAA/BPR 2025, PDF-S. 157–158; Themenfeld-1-Kompendium, PDF-S. 4–5; Verhalten bei Warnzeichen: Grundlagenwissen' },
       { t: 'Tumoren', p: ['**benigne:** wachsen verdrängend, oft mit Kapsel, **keine Metastasen**', '**maligne:** wachsen infiltrierend-zerstörend, metastasieren lymphogen und hämatogen; Karzinom (Epithel) vs. Sarkom (Binde- / Stützgewebe)'], q: 'Themenfeld-1-Kompendium, PDF-S. 1, 5' }
     ],
     merke: ['Lageangaben immer aus Sicht des **Patienten** (rechts = rechte Körperseite des Patienten).', 'Lokale Entzündung bleibt begrenzt – Fieber, Hypotonie und Tachypnoe deuten auf eine **Sepsis** (qSOFA).', 'Unklare Eigen-Abkürzungen vermeiden („HWI“ = Harnwegsinfekt oder Hinterwandinfarkt?).'],
@@ -8033,7 +8038,7 @@ window.ET_LERN.themen.push(
     quellen: ['Themenfeld-1-Kompendium (Sources/Themenfelder/Themenfeld_1_.pdf), PDF-S. 1–7']
   },
   {
-    sub: 'tf1-zell', stand: '22.11.2026',
+    sub: 'tf1-zell', stand: '23.12.2026',
     kurz: 'Die Zelle gewinnt Energie (ATP) fast nur **aerob** in den Mitochondrien. Fehlt Sauerstoff, entstehen Laktat und Azidose. Das **Ruhemembranpotenzial** und das **Aktionspotenzial** erklären, warum Kalium und Hypoxie das Herz so gefährden.',
     abschnitte: [
       { t: 'Zelle und Energie', p: [
@@ -8057,7 +8062,19 @@ window.ET_LERN.themen.push(
         '**absolute Refraktärzeit:** keine neue Erregung möglich – schützt vor Dauerkontraktion',
         '**relative Refraktärzeit** (Ende Phase 3): starke Reize können erregen → **R-auf-T** kann Kammerflimmern auslösen',
         'Sinusknoten hat **kein stabiles Ruhepotenzial**: langsame diastolische Depolarisation (Funny Current), Phase 0 durch Ca²⁺'], q: 'Themenfeld-1-Kompendium, PDF-S. 9' },
-      { t: 'Kalium und EKG', tab: [['Störung', 'Mechanismus und EKG'],
+      { t: 'Niere: Aufgaben und was bei Nierenversagen fehlt', tab: [['Aufgabe', 'Folge beim Ausfall'],
+        ['Kalium ausscheiden', 'Hyperkaliämie: Muskelschwäche, Rhythmusstörungen'],
+        ['Wasser und Natrium regeln', 'Ödeme an den Beinen, Lungenödem'],
+        ['Säure ausscheiden', 'metabolische Azidose, tiefe Atmung (Kussmaul)'],
+        ['Abfallstoffe ausscheiden (z. B. Harnstoff)', 'Urämie: Müdigkeit, Übelkeit, Verwirrtheit, Uringeruch in der Atemluft'],
+        ['Renin bilden', 'gestörter Blutdruck'],
+        ['Erythropoetin bilden', 'Blutarmut (Anämie)'],
+        ['Vitamin D aktivieren', 'gestörter Calciumhaushalt, brüchige Knochen']], q: 'Retten – Notfallsanitäter, Kap. 33.5.1; Notfallsanitäter Heute, Kap. 17' },
+      { t: 'Kalium und EKG', p: [
+        'Zu viel Kalium außerhalb der Zelle macht den Unterschied zwischen innen und außen kleiner. Das Ruhepotenzial wird **weniger negativ**, viele **Natriumkanäle bleiben inaktiv**, die Erregung läuft langsamer.',
+        '**Calcium** (ärztliche Maßnahme) senkt das Kalium **nicht**. Es schützt die Herzmuskelzelle schnell, aber nur kurz. Wirklich sinkt das Kalium, wenn es **in die Zellen** verschoben (Insulin mit Glucose, Salbutamol – hier ärztlich) oder durch **Dialyse** entfernt wird.',
+        'Schwere EKG-Zeichen (P-Wellen fehlen, QRS breit): Elektroden für **Defibrillator / Schrittmacher** kleben, Zugang, Notarzt, Klinik mit Dialyse.'
+      ], tab: [['Störung', 'Mechanismus und EKG'],
         ['Hyperkaliämie (> 5,5 mmol/l)', 'Ruhepotenzial weniger negativ, Na⁺-Kanäle inaktiv: zeltförmige T-Wellen → P-Verlust, PQ-Verlängerung → breiter QRS → Sinuswelle → Asystolie / PEA / VF'],
         ['Hypokaliämie (< 3,5 mmol/l)', 'verzögerte Repolarisation, QT-Verlängerung → Torsade de pointes, Kammerflimmern'],
         ['Ursachen Hyperkaliämie', 'Nierenversagen / Dialyse, Rhabdomyolyse (Crush), Azidose, ACE-Hemmer, Sartane, Spironolacton']], q: 'Themenfeld-1-Kompendium, PDF-S. 9' }
@@ -8105,7 +8122,7 @@ window.ET_LERN.themen.push(
     quellen: ['Themenfeld-1-Kompendium, PDF-S. 1, 12–16']
   },
   {
-    sub: 'tf1-anat', stand: '22.11.2026',
+    sub: 'tf1-anat', stand: '23.12.2026',
     kurz: 'Knochen, Wirbelsäule, Schädel und Hirnhäute erklären die typischen Traumafolgen. Im starren Schädel gilt die **Monro-Kellie-Doktrin**: Jede Raumforderung erhöht den Hirndruck und senkt den **zerebralen Perfusionsdruck**.',
     abschnitte: [
       { t: 'Knochen und Gelenke', p: [
@@ -8113,10 +8130,22 @@ window.ET_LERN.themen.push(
         'Baueinheit der Kompakta: **Osteon** (Havers-System); Osteoblasten bauen auf, Osteoklasten bauen ab',
         'echte Gelenke: hyaliner Knorpel (ohne Gefäße, Ernährung über die Gelenkflüssigkeit), Gelenkkapsel, Gelenkspalt'], q: 'Themenfeld-1-Kompendium, PDF-S. 17' },
       { t: 'Wirbelsäule und Hirnhäute', p: [
+        'Abschnitte: **7 Halswirbel** (C), **12 Brustwirbel** (Th), **5 Lendenwirbel** (L), Kreuzbein (5 verschmolzene Wirbel), Steißbein. Das Rückenmark endet beim Erwachsenen etwa auf Höhe **L1/L2**.',
         'Krümmungen: Hals- und Lendenlordose, Brust- und Sakralkyphose (federn Stauchungen ab)',
         '**Atlas (C1)** ohne Wirbelkörper; **Axis (C2)** mit Dens; zwischen C1 und C2 **keine Bandscheibe**',
         'Hirnhäute: Dura mater, Arachnoidea, Pia mater',
         '**Epiduralhämatom:** meist arteriell (A. meningea media), oft freies Intervall; **Subduralhämatom:** Brückenvenen; **Subarachnoidalblutung:** meist Aneurysma'], q: 'Themenfeld-1-Kompendium, PDF-S. 17' },
+      { t: 'Rückenmark: Höhe und Ausfall', p: [
+        'Unterhalb der Verletzung fallen Bewegung, Gefühl und die Steuerung der Gefäße aus. Die erhaltenen Bewegungen zeigen die **Höhe**.',
+        '**Atmung:** Das Zwerchfell wird vom **N. phrenicus (C3–C5)** versorgt, die Zwischenrippenmuskeln aus dem **Brustmark**. Bei einer tiefen Halsverletzung bleibt nur die **Bauchatmung**: flach, schwacher Hustenstoß. Schwillt das Rückenmark nach oben an, droht der **Atemstillstand** → ständig beobachten, Beatmung bereithalten.',
+        '**Kreislauf:** Der Sympathikus entspringt aus **Th1–L2**. Eine Verletzung oberhalb von **Th6** trennt ihn weitgehend vom Gehirn → Gefäße weit, Blutdruck fällt, Haut **warm und rosig**. Der **Vagus** kommt direkt aus dem Hirnstamm und wirkt ohne Gegenspieler → **langsamer Puls** (neurogener Schock).',
+        '**Folgen für die Behandlung:** instabile Bradykardie nach BPR: **Atropin 0,5 mg i.v.** (blockiert den Vagus), wirkungslos → Epinephrin, dann Schrittmacher. Volumen vorsichtig: Es fehlt kein Blut, zu viel Infusion macht ein **Lungenödem**. Trotzdem immer nach einer Blutung suchen.'
+      ], tab: [['Ausfall', 'Höhe etwa'],
+        ['Atmung (Zwerchfell)', 'C2–C4'],
+        ['Schultern heben', 'C3–C6'],
+        ['Arme heben', 'C4–C7'],
+        ['Ellenbogen strecken, Hände bewegen', 'C6–C7'],
+        ['nur die Beine', 'unterhalb Th1']], q: 'Notfallsanitäter Heute, Kap. 31.7 (Tab. 31.3) und 32.8; Themenfeld-1-Kompendium, PDF-S. 12–15; SAA/BPR 2025, PDF-S. 45, 137' },
       { t: 'Monro-Kellie und CPP', p: [
         'Schädelinhalt konstant: Hirngewebe (ca. 80 %) + Blut (10 %) + Liquor (10 %)',
         'Raumforderung verdrängt zuerst Liquor und venöses Blut, danach steigt der Hirndruck (ICP, Norm 5–15 mmHg) steil an',
@@ -8142,7 +8171,7 @@ window.ET_LERN.themen.push(
     quellen: ['Themenfeld-1-Kompendium, PDF-S. 2, 17–20', 'SAA/BPR 2025, PDF-S. 77 (GCS-Einteilung)']
   },
   {
-    sub: 'tf1-herz', stand: '22.11.2026',
+    sub: 'tf1-herz', stand: '23.12.2026',
     kurz: 'Aufbau, Erregungsleitung und Mechanik des Herzens, die Blutgerinnung und die Atherosklerose sind die Grundlage für ACS, Rhythmusstörungen, Lungenödem und hypertensiven Notfall.',
     abschnitte: [
       { t: 'Herzwand und Koronarien', p: [
@@ -8158,6 +8187,13 @@ window.ET_LERN.themen.push(
         '**Vorlast** = Füllung (venöser Rückstrom), **Nachlast** = Widerstand beim Auswurf',
         '**Frank-Starling:** mehr Füllung → kräftigere Kontraktion',
         'Barorezeptoren (Karotissinus, Aortenbogen) dämpfen bei Hochdruck den Sympathikus'], q: 'Themenfeld-1-Kompendium, PDF-S. 22' },
+      { t: 'Blutverlust: rechnen und Gegenregulation', p: [
+        '**Blutvolumen** Erwachsene etwa **70 ml/kg**. Beispiel 80 kg: 5,6 l. Verlust 1,4 l = **25 %** → Schockklasse II nach ATLS (I < 15 %, II 15–30 %, III 30–40 %, IV > 40 %).',
+        '**Herzzeitvolumen = Schlagvolumen × Herzfrequenz.** Sinkt das Schlagvolumen von 70 auf 40 ml, hält ein Puls von 116/min das Herzzeitvolumen fast normal (4,6 statt 4,9 l/min). Bei Puls 70 wären es nur 2,8 l/min. Den schnellen Puls deshalb nicht bremsen.',
+        '**In Sekunden:** Barorezeptoren (Halsschlagader, Aortenbogen) melden den Druckabfall → **Sympathikus** und Adrenalin aus dem Nebennierenmark → Herz schneller und kräftiger, Gefäße in Haut, Muskel und Darm eng (**Zentralisation**): blass, kalt, lange Rekapillarisierungszeit.',
+        '**In Stunden:** Die Niere hält mit dem **Renin-Angiotensin-Aldosteron-System** Natrium und Wasser zurück, **ADH** verringert die Urinmenge, Flüssigkeit strömt aus dem Gewebe nach.',
+        'Der Blutdruck fällt erst, wenn diese Mechanismen nicht mehr reichen (ab etwa 30 % Verlust).'
+      ], q: 'Retten – Notfallsanitäter, Kap. 24.2.3; Themenfeld-1-Kompendium, PDF-S. 12–13 und 22; Themenfeld-7-Kompendium, PDF-S. 4' },
       { t: 'Blutgerinnung', tab: [['Stufe', 'Ablauf'],
         ['primäre Hämostase', 'Gefäßverengung, Plättchen haften (vWF) und verklumpen (Thromboxan A₂, GPIIb/IIIa) → **weißer Thrombus**'],
         ['sekundäre Hämostase', 'Gerinnungskaskade: Tissue Factor → Faktor Xa → Thrombin → Fibrin → **roter Thrombus**'],
@@ -8174,14 +8210,32 @@ window.ET_LERN.themen.push(
     quellen: ['Themenfeld-1-Kompendium, PDF-S. 2, 21–24']
   },
   {
-    sub: 'tf1-atm', stand: '22.11.2026',
+    sub: 'tf1-atm', stand: '23.12.2026',
     kurz: 'Atemwege, Pleura, Surfactant und Gasaustausch erklären Asthma, COPD, Lungenödem, Pneumothorax und die Ziele der Sauerstoffgabe.',
     abschnitte: [
       { t: 'Atemwege', p: [
+        '**Weg der Luft:** Nase / Mund → Rachen → **Kehlkopf** → **Luftröhre** → rechter und linker **Hauptbronchus** → Bronchien und Bronchiolen → **Lungenbläschen** (Alveolen).',
         'obere Atemwege: Nase (erwärmen, anfeuchten, reinigen), Rachen; untere: Kehlkopf, Trachea (10–12 cm, Knorpelspangen), Bronchien',
         '**Carina** auf Höhe Th4/5; **rechter Hauptbronchus** steiler, kürzer, weiter → Fremdkörper und zu tiefe Tubuslage meist rechts',
         'Notfall-Zugang am Kehlkopf: Lig. cricothyroideum (conicum)',
         'leitende Zone = **anatomischer Totraum ca. 150 ml**; Gasaustausch in den Alveolen (100–140 m²)'], q: 'Themenfeld-1-Kompendium, PDF-S. 25' },
+      { t: 'Einatmen und Ausatmen', p: [
+        '**Einatmen** (aktiv): Das **Zwerchfell** zieht sich zusammen und senkt sich, die **äußeren Zwischenrippenmuskeln** heben die Rippen. Der Brustraum wird größer, die Lunge folgt, in ihr entsteht ein leichter **Unterdruck** → Luft strömt ein.',
+        '**Ausatmen** (in Ruhe **passiv**): Die Muskeln erschlaffen, die elastische Lunge zieht sich zusammen. Nur bei Anstrengung oder Enge helfen innere Zwischenrippen- und Bauchmuskeln.',
+        'Bei Atemnot hilft die **Atemhilfsmuskulatur** an Hals und Brust, am besten mit aufgestützten Armen.'
+      ], q: 'Retten – Notfallsanitäter, Kap. 20 und 23; Themenfeld-1-Kompendium, PDF-S. 25' },
+      { t: 'Atemminutenvolumen und Totraum berechnen', p: [
+        '**Atemminutenvolumen = Atemzugvolumen × Atemfrequenz**, normal etwa 7–8 l/min.',
+        'Vom Atemzug bleiben etwa **150 ml** (2 ml/kg) im **Totraum**, also in den leitenden Atemwegen. Nur der Rest erreicht die Lungenbläschen: **(Atemzugvolumen − Totraum) × Atemfrequenz**.',
+        'Beispiel ruhig: 500 ml × 14 = 7 l/min, davon (500 − 150) × 14 = **4,9 l/min** in den Lungenbläschen. Schnell und flach: 250 ml × 28 = ebenfalls 7 l/min, aber nur (250 − 150) × 28 = **2,8 l/min**.',
+        'Folge: Eine **schnelle, flache Atmung** kann zu wenig sein. Immer auch auf die **Tiefe** achten; beim Beatmen sichtbar den Brustkorb heben.'
+      ], q: 'Notfallsanitäter Heute, Kap. 18.4; Retten – Notfallsanitäter, Kap. 23' },
+      { t: 'Vom Pneumothorax zum Spannungspneumothorax', p: [
+        'Der **Pleuraspalt** liegt zwischen Lungenfell und Rippenfell und enthält wenige ml Flüssigkeit. Dort herrscht immer **Unterdruck**; er hält die Lunge an der Brustwand.',
+        '**Pneumothorax:** Luft dringt in den Spalt (geplatztes Lungenbläschen, Verletzung), der Unterdruck geht verloren, die elastische Lunge zieht sich zusammen. Zeichen: Atemgeräusch einseitig leise, Klopfschall lauter und hohler. Blut fließt weiter durch die schlecht belüftete Lunge → **SpO₂ fällt**, das CO₂ atmet die andere Lunge noch ab.',
+        '**Spannungspneumothorax:** Die Stelle wirkt wie ein **Ventil**, Luft kommt hinein, aber nicht heraus. Der Druck schiebt Herz und Gefäße zur anderen Seite und engt die großen **Venen** ein → weniger Blut zum Herzen, gestaute Halsvenen, **obstruktiver Schock**.',
+        '**Entlastung nach SAA:** **2. Zwischenrippenraum, Medioklavikularlinie** (Monaldi) oder **4. Zwischenrippenraum, vordere Axillarlinie** (Bülau), am **Oberrand der Rippe** – am Unterrand verlaufen Vene, Arterie und Nerv.'
+      ], q: 'Themenfeld-1-Kompendium, PDF-S. 25; SAA/BPR 2025, PDF-S. 32; Verlauf am Rippenunterrand: Grundlagenwissen' },
       { t: 'Atemmechanik und Surfactant', p: [
         'Pleuraspalt mit wenigen ml Flüssigkeit; Druck dort **immer negativ** (ca. −5 cmH₂O, bei Einatmung −8 bis −10) – Luft im Spalt = Pneumothorax',
         '**Laplace:** kleine Alveolen hätten höheren Kollapsdruck (P = 2γ/r)',
@@ -8257,6 +8311,7 @@ window.ET_LERN.fragen.push(
   ['tf1-atm', 'Wo liegt ein inspiratorischer Stridor anatomisch?', ['Enge der oberen, extrathorakalen Atemwege', 'Enge der kleinen Bronchien', 'Flüssigkeit in den Alveolen', 'Luft im Pleuraspalt'], [0], 'Exspiratorisch pfeifend = untere Atemwege (Asthma).', 'TF1'],
   ['tf1-atm', 'Was bewirkt der Euler-Liljestrand-Mechanismus?', ['schlecht belüftete Alveolen werden weniger durchblutet', 'gut belüftete Alveolen werden enger', 'die Atemfrequenz steigt bei Fieber', 'die Bronchien erweitern sich bei Hypoxie'], [0], 'Optimiert das Verhältnis von Belüftung und Durchblutung.', 'TF1'],
   ['tf1-atm', 'Welcher Tiffeneau-Wert spricht für eine Obstruktion?', ['FEV1/FVC < 70 %', 'FEV1/FVC 85 %', 'FEV1/FVC 100 %', 'FEV1/FVC 80 %'], [0], 'Normal ≥ 70–80 %.', 'TF1'],
+  ['tf1-atm', 'Warum fällt bei einem Spannungspneumothorax der Blutdruck?', ['Die großen Venen werden eingeengt, es kommt weniger Blut zum Herzen', 'Das Herz wird zur gesunden Seite gedrückt', 'Der Sympathikus fällt aus', 'Die Gefäße werden wie bei einer Sepsis weit'], [0, 1], 'Obstruktiver Schock: Die Füllung des Herzens ist behindert, die Halsvenen stauen sich.', 'Themenfeld-1-Kompendium, PDF-S. 25; TF7'],
   ['tf1-atm', 'Was bedeutet eine „Silent Chest“ beim Asthmaanfall?', ['lebensbedrohliche Erschöpfung mit kaum noch Luftfluss', 'Besserung des Anfalls', 'Lungenödem', 'normaler Befund'], [0], 'Sofort Notarzt, Eskalation.', 'TF1']
 );
 window.ET_LERN.karten.push(
@@ -8277,6 +8332,11 @@ window.ET_LERN.karten.push(
   ['tf1-herz', 'Gerinnung in 3 Stufen?', ['primär: Plättchen → weißer Thrombus', 'sekundär: Kaskade → Fibrin → roter Thrombus', 'Fibrinolyse: Plasmin → D-Dimere'], 'TF1'],
   ['tf1-atm', 'Lungenvolumina (Erwachsener)?', ['AZV 500 ml', 'IRV 3.000 ml', 'ERV 1.500 ml', 'RV 1.200 ml', 'VK 5.000 ml', 'TLC 6.200 ml'], 'TF1'],
   ['tf1-atm', 'Stridor inspiratorisch vs. exspiratorisch?', ['inspiratorisch: obere Atemwege (Pseudokrupp, Larynxödem, Fremdkörper)', 'exspiratorisch: untere Atemwege (Asthma, Bronchiolitis)'], 'TF1'],
+  // ---------- Klausur 2 (23.12.2026) ----------
+  ['tf1-zell', 'Welche Aufgaben hat die Niere, und was folgt jeweils beim Nierenversagen?', ['Kalium ausscheiden → Hyperkaliämie, Rhythmusstörungen', 'Wasser regeln → Ödeme, Lungenödem', 'Säure ausscheiden → Azidose, Kussmaul-Atmung', 'Abfallstoffe → Urämie', 'Renin, Erythropoetin → Blutdruck, Blutarmut'], 'Retten – Notfallsanitäter, Kap. 33.5.1'],
+  ['tf1-anat', 'Warum atmet ein Patient mit Querschnitt an der unteren Halswirbelsäule nur noch mit dem Bauch?', ['Zwerchfell: N. phrenicus aus C3–C5, arbeitet noch', 'Zwischenrippenmuskeln: aus dem Brustmark, ausgefallen', 'Atmung flach, schwacher Hustenstoß', 'Schwellung nach oben → Atemstillstand droht'], 'Notfallsanitäter Heute, Kap. 31.7'],
+  ['tf1-herz', 'Wie steuert der Körper bei einem Blutverlust gegen – in Sekunden und in Stunden?', ['Barorezeptoren melden den Druckabfall', 'Sekunden: Sympathikus, Adrenalin → Puls ↑, Zentralisation', 'Stunden: Renin-Angiotensin-Aldosteron-System, ADH → Salz und Wasser bleiben im Körper'], 'Retten – Notfallsanitäter, Kap. 24.2.3'],
+  ['tf1-atm', 'Warum ist eine schnelle, flache Atmung schlechter als eine ruhige, tiefe?', ['pro Atemzug bleiben etwa 150 ml im Totraum', '500 ml × 14/min: 4,9 l/min erreichen die Lungenbläschen', '250 ml × 28/min: nur 2,8 l/min', 'das Atemminutenvolumen ist in beiden Fällen 7 l/min'], 'Notfallsanitäter Heute, Kap. 18.4'],
   ['tf1-atm', 'Atemantrieb?', ['zentral: CO₂ / pH im Liquor (stärkster Reiz)', 'peripher: Sauerstoffmangel (Glomus caroticum)', 'COPD: O₂ titrieren, Ziel-SpO₂ 88–92 %'], 'TF1']
 );
 
@@ -35616,7 +35676,7 @@ window.ET_PRUEF = {
     'k2-trauma': { t: 'Trauma & Umwelt', kurz: 'Polytrauma, SHT, Verbrennung, Unterkühlung', lern: ['tf7-poly', 'tf7-spez', 'tf7-umwelt'], dat: 'k2-trauma', pre: 'k2t', n: 32, p: 134 },
     'k2-gruppen': { t: 'Kinder, Geburt, Psychiatrie', kurz: 'Besondere Patientengruppen', lern: ['tf8-kind', 'tf8-gyn', 'tf8-psych'], dat: 'k2-gruppen', pre: 'k2g', n: 32, p: 137 },
     'k2-pharma': { t: 'Medikamente & Analgesie', kurz: 'Wirkung, Dosis, Kontraindikation nach SAA', lern: ['tf9-allg', 'tf9-analg', 'tf9-saa', 'tf9-gerin'], dat: 'k2-pharma', pre: 'k2p', n: 32, p: 133, mehr: [['#/einsatz', '💊', 'Medikamente & Dosisrechner', 'Jede Anwendung nach SAA/BPR 2025']] },
-    'k2-grundlagen': { t: 'Anatomie & Physiologie', kurz: 'Die Grundlagen für jede Begründung', lern: ['tf1-term', 'tf1-zell', 'tf1-vns', 'tf1-anat', 'tf1-herz', 'tf1-atm'] },
+    'k2-grundlagen': { t: 'Anatomie & Physiologie', kurz: 'Die Grundlagen für jede Begründung', lern: ['tf1-term', 'tf1-zell', 'tf1-vns', 'tf1-anat', 'tf1-herz', 'tf1-atm'], dat: 'k2-grundlagen', pre: 'k2b', n: 32, p: 135 },
     // ---------- Klausur 3 (Themenbereiche 6 und 9)
     'k3-rd': { t: 'Rettungsdienst- & Katastrophenschutzrecht', kurz: 'Wer organisiert, wer plant, wer führt', aprv: ['6a'], lern: ['tf10-rdrecht', 'tf10-org'], dat: 'k3-rd', pre: 'k3r', n: 24, p: 100 },
     'k3-behandlung': { t: 'Recht bei der Behandlung', kurz: 'Einwilligung, Vertretung, BtM, Medizinprodukte, PsychKG', aprv: ['6b'], lern: ['tf10-recht'], dat: 'k3-behandlung', pre: 'k3b', n: 32, p: 133,
@@ -36370,7 +36430,7 @@ window.ET_ANLEITUNG = {
           ['Meine Begriffe', 'deine eigenen Erklärungen und Notizen zu Medikamenten']
         ] },
         { name: 'Prüfung', href: '#/pruefung', icon: '🎓', text: 'Vorbereitung nach dem Aufbau des Staatsexamens. Trag deinen Prüfungstermin ein und wähle, wie viel Zeit du hast: 5, 15, 45 oder 120 Minuten. Du beantwortest offene Aufgaben – in der App oder auf Papier – und vergleichst sie mit Kernpunkten und Musterlösung. Unterbrichst du, bleibt alles erhalten; bei 45 und 120 Minuten läuft die Zeit weiter. Neu im Thema? Bei 5 und 15 Minuten zeigt dir „Erst kurz lesen“ vorher die passenden Abschnitte.', items: [
-          ['Klausur 1, Klausur 2, Klausur 3', 'je Prüfungsteil Module mit Lernseiten, Quiz und Karten; offene Prüfungsaufgaben gibt es für alle acht Module von Klausur 3 und für sechs Module von Klausur 2 (Herz und Kreislauf, Atmung, Neuro und Stoffwechsel, Trauma, Kinder / Geburt / Psychiatrie, Medikamente), die übrigen folgen. Bei 120 Minuten wählst du, welche Klausur du schreibst'],
+          ['Klausur 1, Klausur 2, Klausur 3', 'je Prüfungsteil Module mit Lernseiten, Quiz und Karten; offene Prüfungsaufgaben gibt es für alle Module von Klausur 2 und Klausur 3, Klausur 1 folgt. Bei 120 Minuten wählst du, welche Klausur du schreibst'],
           ['Mündliche Prüfung und Praktische Prüfung', 'was geprüft wird und womit du es in der App übst'],
           ['Prüfungssimulation', 'Fall, 30 Fragen und Megacode mit Bericht']
         ] },
