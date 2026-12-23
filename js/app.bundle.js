@@ -30506,7 +30506,7 @@ window.ET = window.ET || {};
     return best;
   }
   // Kritik 9, F3: Seiten, die aus zwei Tabs erreichbar sind, behalten den Tab, aus dem man kam (sonst Standard nach tabOf)
-  const SHARED = [['/lernen/quiz', ['training', 'wissen', 'pruefung']], ['/lernen/thema', ['wissen', 'pruefung']], ['/lernen/karten', ['wissen', 'pruefung']], ['/szenario', ['training', 'pruefung']], ['/karten', ['heute', 'wissen']], ['/luecken', ['heute', 'wissen']], ['/herangehensweise/abcde', ['wissen', 'einsatz']]];   // Schritt 36.2: <c>ABCDE auch aus Einsatz → Scores & Schemata
+  const SHARED = [['/lernen/quiz', ['training', 'wissen', 'pruefung']], ['/lernen/thema', ['wissen', 'pruefung']], ['/lernen/karten', ['wissen', 'pruefung']], ['/szenario', ['training', 'pruefung']], ['/karten', ['heute', 'wissen']], ['/luecken', ['heute', 'wissen']], ['/herangehensweise/abcde', ['wissen', 'einsatz']], ['/wissen/begriffe', ['wissen', 'pruefung']]];   // Schritt 36.2: <c>ABCDE auch aus Einsatz → Scores & Schemata
   let curTab = null;
   function tabFor(path) {
     const sh = SHARED.find(([p]) => path === p || path.startsWith(p + '/'));
@@ -35358,7 +35358,7 @@ window.ET = window.ET || {};
 
 
 ;// ---- js/begriffe.js ----
-/* EinsatzTrainer – „Meine Begriffe“ (Fahrplan Schritt 30, ENTSCHIEDEN 06.12.2026): eigenes Glossar auf den Wissen-Seiten.
+/* EinsatzTrainer – „Meine Begriffe“ (Fahrplan Schritt 30, ENTSCHIEDEN 06.12.2026): eigenes Glossar auf den Wissen-Seiten, seit 1.176.0 auch im Tab Prüfung.
  * Text auswählen → schwebender Knopf „📝 Notiz“ → Bottom-Sheet (Begriff + Notiz). Eine Notiz je Begriff, markiert auf ALLEN
  * Wissen-Seiten (Wortanfang + beliebige Endung, Groß/klein egal, < 3 Buchstaben nur exakt, längster Treffer gewinnt).
  * Markierung antippen → kleines Info-Fenster am Wort (Bearbeiten / Löschen), schließt bei Tippen woanders oder Scrollen.
@@ -35377,11 +35377,13 @@ window.ET = window.ET || {};
   const all = () => Object.values(NOTES()).sort((a, b) => a.t.localeCompare(b.t, 'de'));
   const nl2br = (s) => esc(s).replace(/\n/g, '<br>');
 
-  // Seiten mit Markierung: Lernseiten, Krankheitsbilder, Herangehensweise, EKG-Lexikon, Prüfungsfallen (nicht: Hubs, Karteikarten, Übersicht)
-  const ON = [/^\/lernen\/thema\/[\w-]+(\/ls-[\w-]+)?$/, /^\/krankheitsbilder(\/zeige\/[\w-]+)?$/, /^\/herangehensweise(\/[\w-]+){0,2}$/, /^\/ekg\/lex$/, /^\/wissen\/pruefungsfallen$/];
+  // Seiten mit Markierung: Lernseiten, Krankheitsbilder, Herangehensweise, EKG-Lexikon, Prüfungsfallen, Tab Prüfung mit den offenen Aufgaben (nicht: Hubs, Karteikarten, Übersicht, Prüfungssimulation)
+  const ON = [/^\/lernen\/thema\/[\w-]+(\/ls-[\w-]+)?$/, /^\/krankheitsbilder(\/zeige\/[\w-]+)?$/, /^\/herangehensweise(\/[\w-]+){0,2}$/, /^\/ekg\/lex$/, /^\/wissen\/pruefungsfallen$/,
+    /^\/pruefung(\/teil\/\w+|\/modul\/[\w-]+|\/lauf|\/ergebnis)?$/];
   const path = () => (location.hash || '#/').slice(1) || '/';
   const active = () => ON.some(re => re.test(path()));
-  const SKIP = 'a,button,summary,input,textarea,select,label,option,svg,canvas,script,style,mark,.ueben,.ubpop,.ubsheet';
+  const exam = () => /^\/pruefung/.test(path());
+  const SKIP = 'a,button,summary,input,textarea,select,label:not(.fqp),option,svg,canvas,script,style,mark,.ueben,.ubpop,.ubsheet';
 
   // ---------- Treffer-Regel ----------
   const W = '[\\p{L}\\p{N}]';
@@ -35413,7 +35415,7 @@ window.ET = window.ET || {};
     return hits;
   }
   // MutationObserver: jede neue Seite / jedes Neuzeichnen markieren (während des Markierens abgeschaltet → keine Schleife)
-  const obs = new MutationObserver(() => run());
+  const obs = new MutationObserver((ms) => { if (ms.some(m => m.target.id !== 'clk')) run(); });   // die Prüfungsuhr (#clk) tickt jede Sekunde – kein Grund, neu zu markieren
   const watch = () => { const el = app(); if (el) obs.observe(el, { childList: true, subtree: true }); };
   function run() {
     obs.disconnect();
@@ -35427,13 +35429,19 @@ window.ET = window.ET || {};
     b.type = 'button'; b.className = 'btn ghost sm ubadd'; b.textContent = '+ Eigene Notiz zu einem Begriff';   // Kritik 12, F20: Zweck im Namen
     b.title = 'Tipp: Wort auf der Seite markieren, dann „Notiz“ tippen';
     b.onclick = () => openSheet('');
-    const row = document.createElement('p'); row.className = 'ubaddrow'; row.append(b); el.append(row);
+    const row = document.createElement('p'); row.className = 'ubaddrow'; row.append(b);
+    if (exam()) {   // 1.176.0: im Tab Prüfung mit Hinweis auf die Geste; Weg zur Übersicht nur, wenn keine Übung läuft
+      const n = Object.keys(NOTES()).length;
+      if (n && path() !== '/pruefung/lauf') { const a = document.createElement('a'); a.className = 'btn ghost sm'; a.href = '#/wissen/begriffe'; a.textContent = `Meine Begriffe (${n})`; row.append(a); }
+      const h = document.createElement('span'); h.className = 'note'; h.textContent = 'Fachwort unklar? Wort markieren (am Handy gedrückt halten), dann „Notiz“ tippen.'; row.append(h);
+    }
+    el.append(row);
   }
   // Begriffe geändert → alle Markierungen neu
   function remark() {
     obs.disconnect();
     const el = app();
-    if (el) { el.querySelectorAll('mark.ub').forEach(m => m.replaceWith(document.createTextNode(m.textContent))); el.normalize(); }
+    if (el) { el.querySelectorAll('mark.ub').forEach(m => m.replaceWith(document.createTextNode(m.textContent))); el.normalize(); el.querySelectorAll('.ubaddrow').forEach(x => x.remove()); }
     build(); run();
   }
   function changed() { save(); hidePop(); if (path() === '/wissen/begriffe') ET.render(); else remark(); }
@@ -35473,7 +35481,7 @@ window.ET = window.ET || {};
     d.innerHTML = `<form method="dialog"><h3>${ex ? 'Notiz bearbeiten' : 'Neue Notiz'}</h3>
       <label class="ubf">Begriff<input id="ubT" maxlength="60" autocomplete="off" autocapitalize="off" spellcheck="false" value="${esc(ex ? ex.t : term || '')}"></label>
       <label class="ubf">Notiz<textarea id="ubN" rows="4" maxlength="500" placeholder="Erklärung oder Definition …">${esc(ex ? ex.n : '')}</textarea></label>
-      <p class="note" id="ubMsg">${ex || Object.keys(NOTES()).length ? '' : 'Deine eigene Erklärung zu einem Fachwort. Das Wort wird danach auf allen Wissen-Seiten markiert – antippen zeigt deine Notiz. '}Gilt auch mit Endungen („Katecholamin“ findet „Katecholamine“).</p>
+      <p class="note" id="ubMsg">${ex || Object.keys(NOTES()).length ? '' : 'Deine eigene Erklärung zu einem Fachwort. Das Wort wird danach auf den Wissen-Seiten und im Tab Prüfung markiert – antippen zeigt deine Notiz. '}Gilt auch mit Endungen („Katecholamin“ findet „Katecholamine“).</p>
       <div class="row end"><button type="button" class="btn ghost" id="ubX">Abbrechen</button><button type="submit" class="btn primary" id="ubOk">Speichern</button></div></form>`;
     document.body.appendChild(d); d.showModal();
     const T = d.querySelector('#ubT'), N = d.querySelector('#ubN'), msg = d.querySelector('#ubMsg');
@@ -35516,6 +35524,8 @@ window.ET = window.ET || {};
   }
   document.addEventListener('click', (e) => {
     const mk = e.target.closest && e.target.closest('mark.ub');
+    // Kernpunkte im Tab Prüfung sind Ankreuzfelder: Wort markieren hakt nicht an
+    if (active() && e.target.closest && e.target.closest('.fqp') && !e.target.matches('input')) { const s = window.getSelection(); if (s && !s.isCollapsed) { e.preventDefault(); return; } }
     if (mk && app().contains(mk)) { const s = window.getSelection(); if (s && !s.isCollapsed) return; e.preventDefault(); showPop(mk); return; }
     if (!pop.hidden && !pop.contains(e.target)) hidePop();
   });
@@ -35529,14 +35539,14 @@ window.ET = window.ET || {};
 
   // ---------- Übersicht ----------
   route(/^\/wissen\/begriffe$/, () => {
-    app().innerHTML = `<div class="pagehead"><h1>Meine Begriffe</h1><p>Deine eigenen Erklärungen. Auf den Wissen-Seiten (Lernseiten, Krankheitsbilder, Herangehensweise, Prüfungsfallen, EKG-Lexikon) ist jeder Begriff markiert – antippen zeigt die Notiz. Neuer Begriff: Wort markieren, dann „Notiz“ tippen.</p></div>
+    app().innerHTML = `<div class="pagehead"><h1>Meine Begriffe</h1><p>Deine eigenen Erklärungen. Auf den Wissen-Seiten (Lernseiten, Krankheitsbilder, Herangehensweise, Prüfungsfallen, EKG-Lexikon) und in den Aufgaben im Tab Prüfung ist jeder Begriff markiert – antippen zeigt die Notiz. Neuer Begriff: Wort markieren, dann „Notiz“ tippen.</p></div>
       <div class="row"><input class="search" id="ubq" type="search" placeholder="Begriffe durchsuchen" aria-label="Begriffe durchsuchen"><button type="button" class="btn primary" id="ubAdd">+ Begriff hinzufügen</button></div>
       <div id="ubl"></div>`;
     const draw = () => {
       const q = fold($('#ubq').value.trim()), xs = all().filter(x => !q || fold(x.t + ' ' + x.n).includes(q));
       $('#ubl').innerHTML = xs.length ? `<ul class="ublist">${xs.map((x, i) => `<li class="panel"><b>${esc(x.t)}</b><p>${nl2br(x.n)}</p>
           <div class="row"><button type="button" class="btn sm" data-e="${i}">Bearbeiten</button><button type="button" class="btn sm ghost" data-d="${i}">Löschen</button></div></li>`).join('')}</ul>`
-        : `<p class="empty">${all().length ? 'Nichts gefunden.' : 'Noch keine Begriffe. Wähle auf einer Wissen-Seite ein Wort aus und tippe auf „Notiz“ – oder füge oben einen Begriff hinzu.'}</p>`;
+        : `<p class="empty">${all().length ? 'Nichts gefunden.' : 'Noch keine Begriffe. Wähle auf einer Wissen-Seite oder in einer Prüfungsaufgabe ein Wort aus und tippe auf „Notiz“ – oder füge oben einen Begriff hinzu.'}</p>`;
       // Schritt 33: eigene Notizen zu Medikamenten (bearbeiten im Medikament, Tab Einsatz)
       const dn = Object.entries(P.drugNotes || {}).map(([id, x]) => ({ id, n: x.n || '', name: (ET.DRUGS.find(d => d.id === id) || {}).name }))
         .filter(x => x.name && x.n && (!q || fold(x.name + ' ' + x.n).includes(q))).sort((a, b) => a.name.localeCompare(b.name, 'de'));
@@ -36753,6 +36763,7 @@ window.ET_ANLEITUNG = {
         { name: 'Prüfung', href: '#/pruefung', icon: '🎓', text: 'Vorbereitung nach dem Aufbau des Staatsexamens. Trag deinen Prüfungstermin ein und wähle, wie viel Zeit du hast: 5, 15, 45 oder 120 Minuten. Du beantwortest offene Aufgaben – in der App oder auf Papier – und vergleichst sie mit Kernpunkten und Musterlösung. Unterbrichst du, bleibt alles erhalten; bei 45 und 120 Minuten läuft die Zeit weiter. Neu im Thema? Bei 5 und 15 Minuten zeigt dir „Erst kurz lesen“ vorher die passenden Abschnitte.', items: [
           ['Klausur 1, Klausur 2, Klausur 3', 'je Prüfungsteil Module mit Lernseiten, Quiz und Karten; offene Prüfungsaufgaben gibt es für alle Module von Klausur 2 und Klausur 3, bei Klausur 1 schon für Atemweg & Beatmung, Reanimation, invasive Maßnahmen und Hygiene. Bei 120 Minuten wählst du, welche Klausur du schreibst'],
           ['Mündliche Prüfung und Praktische Prüfung', 'was geprüft wird und womit du es in der App übst'],
+          ['Eigene Notizen zu Fachwörtern', 'in Falltext, Frage, Kernpunkten und Musterlösung ein Wort markieren und „Notiz“ tippen; alle Notizen stehen unter Wissen → „Meine Begriffe“'],
           ['Prüfungssimulation', 'Fall, 30 Fragen und Megacode mit Bericht']
         ] },
         { name: 'Einsatz', href: '#/einsatz-ordner', icon: '💊', text: 'Schnell nachschlagen im Dienst. Die Suche oben findet Medikamente, Scores, Algorithmen und Maßnahmen; bei einem Tippfehler schlägt sie vor, was du meintest („Meintest du: …“). Jede Suche merkt sich deinen Begriff, solange die App offen ist: Treffer öffnen, zurück – Begriff und Treffer stehen noch da. Antippen markiert ihn, Tippen ersetzt ihn.', items: [
@@ -36776,7 +36787,7 @@ window.ET_ANLEITUNG = {
         '**XP und Level:** Für Fälle, Quiz und Karten gibt es XP. Level, Abzeichen und deine Lernserie (Flamme = Tage in Folge – nur Tage, an denen du wirklich gelernt hast) siehst du im Profil.'
       ],
       p: [
-        '**Meine Begriffe:** Auf einer Wissen-Seite „+ Begriff notieren“ tippen (oder ein Wort markieren → „Notiz“) → eigene Erklärung schreiben. Das Wort ist danach überall markiert; antippen zeigt deine Notiz.',
+        '**Meine Begriffe:** Auf einer Wissen-Seite oder in einer Prüfungsaufgabe ein Wort markieren (am Handy gedrückt halten) → „Notiz“ → eigene Erklärung schreiben. Oder unten „+ Eigene Notiz zu einem Begriff“ tippen. Das Wort ist danach auf den Wissen-Seiten und im Tab Prüfung markiert; antippen zeigt deine Notiz.',
         '**Meine Notiz:** Im Medikament (Tab Einsatz) direkt unter der Dosis kannst du eigene Hinweise speichern – z. B. wo es auf deiner Wache liegt. Die Suche findet sie wieder.'
       ],
       links: [['#/faelle', '🚑 Zu den Fällen'], ['#/luecken', '🧩 Wissenslücke'], ['#/karten/lernen', '🃏 Karteikarten lernen']]

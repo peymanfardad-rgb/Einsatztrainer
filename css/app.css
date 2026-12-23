@@ -1705,7 +1705,8 @@ details.adv[open]>summary::after{transform:rotate(180deg)}
 .gchip[aria-current]{background:var(--accent);color:var(--accent-ink)}
 .gchip[aria-current] .gl{color:var(--accent-ink)}
 /* F18: Notiz-Knopf am Seitenende */
-.ubaddrow{margin:20px 0 0}
+.ubaddrow{margin:20px 0 0;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}
+.ubaddrow .note{flex:1 1 100%;margin:0}
 
 /* ===== Kritik 13, Schritt 3: Nachschlagen + Namen ===== */
 /* F17: „Kind“ als Schalter-Chip wie sonst in der App; Altersgrenze als Hinweis */

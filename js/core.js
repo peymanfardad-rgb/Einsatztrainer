@@ -103,7 +103,7 @@ window.ET = window.ET || {};
     return best;
   }
   // Kritik 9, F3: Seiten, die aus zwei Tabs erreichbar sind, behalten den Tab, aus dem man kam (sonst Standard nach tabOf)
-  const SHARED = [['/lernen/quiz', ['training', 'wissen', 'pruefung']], ['/lernen/thema', ['wissen', 'pruefung']], ['/lernen/karten', ['wissen', 'pruefung']], ['/szenario', ['training', 'pruefung']], ['/karten', ['heute', 'wissen']], ['/luecken', ['heute', 'wissen']], ['/herangehensweise/abcde', ['wissen', 'einsatz']]];   // Schritt 36.2: <c>ABCDE auch aus Einsatz → Scores & Schemata
+  const SHARED = [['/lernen/quiz', ['training', 'wissen', 'pruefung']], ['/lernen/thema', ['wissen', 'pruefung']], ['/lernen/karten', ['wissen', 'pruefung']], ['/szenario', ['training', 'pruefung']], ['/karten', ['heute', 'wissen']], ['/luecken', ['heute', 'wissen']], ['/herangehensweise/abcde', ['wissen', 'einsatz']], ['/wissen/begriffe', ['wissen', 'pruefung']]];   // Schritt 36.2: <c>ABCDE auch aus Einsatz → Scores & Schemata
   let curTab = null;
   function tabFor(path) {
     const sh = SHARED.find(([p]) => path === p || path.startsWith(p + '/'));
