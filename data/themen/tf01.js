@@ -8,6 +8,10 @@ window.ET_LERN.themen.push(
     sub: 'tf1-term', stand: '23.12.2026',
     kurz: 'Fachsprache sorgt für **eindeutige Kommunikation** im Team und in der Dokumentation. Alle Lagebezeichnungen beziehen sich auf die **anatomische Normalposition** – und auf die Seite des Patienten, nicht des Retters.',
     abschnitte: [
+      { t: 'Körperachsen', tab: [['Achse', 'Verlauf'],
+        ['Longitudinalachse (Längsachse)', 'von Kopf nach Fuß'],
+        ['Transversalachse (Querachse, Horizontalachse)', 'von links nach rechts'],
+        ['Sagittalachse (Pfeilachse)', 'von vorn nach hinten']], p: ['Drei Achsen stehen senkrecht aufeinander. Je **zwei** davon spannen eine **Ebene** auf: Längs- und Querachse die Frontalebene, Längs- und Sagittalachse die Sagittalebene, Quer- und Sagittalachse die Transversalebene.'], q: 'Mensch Körper Krankheit für den Rettungsdienst, PDF-S. 20' },
       { t: 'Ebenen und Richtungen', tab: [['Begriff', 'Bedeutung'],
         ['Sagittalebene (Median)', 'von vorn nach hinten, teilt in rechte und linke Hälfte'], ['Frontalebene', 'parallel zur Stirn, teilt in vorn und hinten'], ['Transversalebene', 'horizontal, teilt in oben und unten'],
         ['medial / lateral', 'zur Mitte hin / von der Mitte weg'], ['ventral (anterior) / dorsal (posterior)', 'bauchwärts / rückenwärts'], ['kranial / kaudal', 'kopfwärts / steißwärts'],
@@ -41,6 +45,34 @@ window.ET_LERN.themen.push(
     sub: 'tf1-zell', stand: '23.12.2026',
     kurz: 'Die Zelle gewinnt Energie (ATP) fast nur **aerob** in den Mitochondrien. Fehlt Sauerstoff, entstehen Laktat und Azidose. Das **Ruhemembranpotenzial** und das **Aktionspotenzial** erklären, warum Kalium und Hypoxie das Herz so gefährden.',
     abschnitte: [
+      { t: 'Aufbau der Zelle', p: [
+        'Drei Grundbestandteile: **Zellmembran** (Hülle), **Zytoplasma** (Zellflüssigkeit mit den Organellen) und **Zellkern** (Erbgut in 46 Chromosomen, Steuerzentrale). Reife rote Blutkörperchen und Blutplättchen haben keinen Kern.',
+        '**Zellmembran:** doppelte Schicht aus **Phospholipiden**. Die wasserliebenden (hydrophilen) Köpfe zeigen nach außen und innen, die wasserabweisenden (hydrophoben) Schwänze liegen dazwischen. **Cholesterin** stabilisiert, **Proteine** dienen als Kanal, Transporter, Rezeptor oder Enzym.',
+        'Die Membran ist **selektiv durchlässig**: Sauerstoff, Kohlendioxid und fettlösliche Stoffe kommen direkt durch, Ionen und Glucose brauchen ein Protein.'
+      ], tab: [['Organell', 'Aufgabe'],
+        ['Mitochondrien', 'Energie (ATP) mit Sauerstoff'],
+        ['Ribosomen', 'Eiweiße bauen'],
+        ['raues endoplasmatisches Retikulum', 'Eiweiße bilden und weiterleiten (mit Ribosomen besetzt)'],
+        ['glattes endoplasmatisches Retikulum', 'Fette bilden, Calcium speichern (Muskel)'],
+        ['Golgi-Apparat', 'Eiweiße verpacken und versenden'],
+        ['Lysosomen', 'abbauen und verdauen']], q: 'Mensch Körper Krankheit für den Rettungsdienst, PDF-S. 55–58; Themenfeld-1-Kompendium, PDF-S. 8' },
+      { t: 'Stofftransport: Diffusion, Osmose, aktiver Transport', p: [
+        '**Osmose:** Wasser strömt durch eine halbdurchlässige Membran dorthin, wo **mehr gelöste Teilchen** sind. Der Druck, der diesen Strom gerade aufhält, heißt **osmotischer Druck**. Er hängt von der Teilchenzahl ab, nicht vom Blutdruck.',
+        '**Isotone** Lösung: gleiche Teilchenzahl wie das Plasma (etwa 0,3 osmol/l), die Zelle bleibt gleich. **Hypotone** Lösung (weniger Teilchen): Wasser strömt ein, die Zelle **schwillt** und kann platzen. **Hypertone** Lösung (mehr Teilchen): Wasser strömt aus, die Zelle **schrumpft**.',
+        'Im Einsatz: Als Infusion gibt es deshalb die isotone **Vollelektrolytlösung**. Hypotone Lösungen verstärken ein Hirnödem.'
+      ], tab: [['Vorgang', 'So funktioniert er', 'Energie', 'Beispiel'],
+        ['Diffusion', 'Teilchen wandern von viel nach wenig', 'nein', 'Sauerstoff aus den Lungenbläschen ins Blut'],
+        ['erleichterte Diffusion', 'von viel nach wenig, durch ein Protein', 'nein', 'Glucose in die Zelle'],
+        ['Osmose', 'Wasser wandert zu mehr gelösten Teilchen', 'nein', 'rote Blutkörperchen in hypotoner Lösung'],
+        ['primär aktiver Transport', 'Pumpe arbeitet gegen das Gefälle', 'ATP', 'Natrium-Kalium-Pumpe'],
+        ['sekundär aktiver Transport', 'nutzt das Natriumgefälle der Pumpe', 'indirekt', 'Glucose mit Natrium im Darm'],
+        ['Endozytose / Exozytose', 'Zelle nimmt Stoffe in Bläschen auf / gibt sie ab', 'ATP', 'Bakterien fressen / Botenstoffe an der Synapse']], q: 'Mensch Körper Krankheit für den Rettungsdienst, PDF-S. 60–64; Hirnödem: Grundlagenwissen' },
+      { t: 'Zellteilung und Enzyme', p: [
+        '**Mitose:** Aus einer Körperzelle entstehen **zwei genetisch gleiche** Tochterzellen (je 46 Chromosomen). Sie dient Wachstum und Wundheilung. Vorher wird das Erbgut verdoppelt.',
+        '**Meiose:** Bildung von **Ei- und Samenzellen** mit **halbem** Chromosomensatz (23). Bei der Befruchtung entstehen wieder 46.',
+        '**Enzyme** sind meist Eiweiße. Sie **beschleunigen** Reaktionen, weil sie die nötige **Aktivierungsenergie senken**, und werden dabei **nicht verbraucht**. Jedes passt nur zu seinem Stoff (**Schlüssel-Schloss-Prinzip**).',
+        'Sie arbeiten nur bei passender **Temperatur** und passendem **pH-Wert** gut. Fieber über 41 °C zerstört ihre Form, bei Unterkühlung und Azidose arbeiten sie schlechter – deshalb gerinnt dann auch das Blut schlechter.'
+      ], q: 'Mensch Körper Krankheit für den Rettungsdienst, PDF-S. 49 und 68–70; Gerinnung bei Hypothermie / Azidose: Themenfeld-7-Kompendium (tödliche Trias)' },
       { t: 'Zelle und Energie', p: [
         '**Mitochondrien:** Zitratzyklus in der Matrix, Atmungskette an den Cristae',
         '**aerob** ca. 30–36 ATP pro Glucose, **anaerob** nur **2 ATP** plus **Laktat** → Laktatazidose im Schock (Laktat > 2 mmol/l)',
@@ -49,8 +81,18 @@ window.ET_LERN.themen.push(
       { t: 'pH-Wert und Puffer', p: [
         'Norm **pH 7,35–7,45**; Azidose < 7,35, Alkalose > 7,45',
         '**Bikarbonatpuffer** (ca. 75 % der Pufferkapazität): CO₂ + H₂O ⇌ H₂CO₃ ⇌ HCO₃⁻ + H⁺',
+        '**Woher kommt Bikarbonat?** Es entsteht aus dem CO₂ des Stoffwechsels, vor allem in den **roten Blutkörperchen**; rund 70 % des CO₂ reisen so zur Lunge. Die **Niere** gewinnt Bikarbonat zurück und bildet es neu. Es **bindet Säure**, daraus wird CO₂, und das wird abgeatmet.',
         'respiratorische Kompensation in Minuten (**Kussmaul-Atmung** bei metabolischer Azidose, z. B. Ketoazidose), renale Kompensation über Tage',
         'respiratorische Azidose: Hypoventilation (COPD, Opioide); respiratorische Alkalose: Hyperventilation → weniger freies Calcium → **Pfötchenstellung, Kribbeln**'], q: 'Themenfeld-1-Kompendium, PDF-S. 8–9' },
+      { t: 'Metabolisch oder respiratorisch? Azidose und Alkalose', p: [
+        'Zuerst den **pH-Wert** ansehen: unter 7,35 Azidose, über 7,45 Alkalose. Dann fragen: Liegt es an der **Atmung** (CO₂) oder am **Stoffwechsel** (Bikarbonat)?',
+        '**Atmung ist die Ursache** → respiratorisch. **Atmung gleicht aus** → metabolisch: Bei einer metabolischen Azidose atmet der Patient tief und schnell, um CO₂ loszuwerden.',
+        'Eine Azidose treibt **Kalium** aus den Zellen ins Blut (Hyperkaliämie), eine Alkalose hinein.'
+      ], tab: [['Störung', 'Was ist verändert?', 'Ursachen', 'Atmung'],
+        ['respiratorische Azidose', 'CO₂ zu hoch', 'Opioide, erschöpfte COPD, verlegter Atemweg', 'zu wenig = Ursache'],
+        ['metabolische Azidose', 'Bikarbonat zu niedrig', 'Ketoazidose, Schock (Laktat), Nierenversagen, Durchfall', 'tief und schnell = Ausgleich'],
+        ['respiratorische Alkalose', 'CO₂ zu niedrig', 'Hyperventilation (Angst, Höhe)', 'zu viel = Ursache'],
+        ['metabolische Alkalose', 'Bikarbonat zu hoch', 'starkes Erbrechen (Magensäure fehlt), Diuretika', 'eher flach = Ausgleich']], q: 'Mensch Körper Krankheit für den Rettungsdienst, PDF-S. 283–284; Themenfeld-1-Kompendium, PDF-S. 8–9' },
       { t: 'Ruhemembranpotenzial', p: [
         'entsteht durch das **K⁺-Diffusionspotenzial** und die **Na⁺/K⁺-ATPase** (3 Na⁺ hinaus, 2 K⁺ hinein, verbraucht ATP)',
         'K⁺ innen ca. 140–150 mmol/l, außen 3,5–5,0 mmol/l; Na⁺ außen 135–145 mmol/l',
@@ -174,6 +216,20 @@ window.ET_LERN.themen.push(
     sub: 'tf1-herz', stand: '23.12.2026',
     kurz: 'Aufbau, Erregungsleitung und Mechanik des Herzens, die Blutgerinnung und die Atherosklerose sind die Grundlage für ACS, Rhythmusstörungen, Lungenödem und hypertensiven Notfall.',
     abschnitte: [
+      { t: 'Weg des Blutes und Herzklappen', p: [
+        '**Körperkreislauf → Lunge:** Hohlvenen → rechter Vorhof → **Trikuspidalklappe** → rechte Kammer → **Pulmonalklappe** → Lungenarterie → Lunge.',
+        '**Lunge → Körper:** Lungenvenen → linker Vorhof → **Mitralklappe** (Bikuspidalklappe) → linke Kammer → **Aortenklappe** → Aorta.',
+        '**Segelklappen** (Trikuspidal, Mitral) liegen zwischen Vorhof und Kammer. Sehnenfäden und Papillarmuskeln verhindern, dass sie in der Systole zurückschlagen. **Taschenklappen** (Pulmonal, Aorten) liegen am Ausgang der Kammern.',
+        '**Systole:** Segelklappen zu, Taschenklappen auf. **Diastole:** Segelklappen auf, Taschenklappen zu. Klappen sind Ventile, sie lassen das Blut nur in eine Richtung.',
+        '**Stenose** = Klappe zu eng, das Herz pumpt gegen Widerstand. **Insuffizienz** = Klappe schließt nicht dicht, Blut fließt zurück.'
+      ], q: 'Mensch Körper Krankheit für den Rettungsdienst, PDF-S. 304–307 und Retten – Notfallsanitäter, Kap. 24.2' },
+      { t: 'Arterien, Venen und Windkessel', p: [
+        'Gefäßwand von innen nach außen: **Intima** (glatte Innenhaut), **Media** (Muskel und elastische Fasern), **Adventitia** / Externa (Bindegewebe). Arterien haben eine dicke Media, Venen eine dünne Wand und **Klappen**.',
+        '**Arterien** führen vom Herzen weg, **Venen** zum Herzen hin – unabhängig davon, wie viel Sauerstoff das Blut enthält. Die **Lungenarterie** führt sauerstoffarmes Blut.',
+        '**Windkesselfunktion:** Die Aorta und die großen herznahen Arterien sind elastisch. In der **Systole** dehnen sie sich und speichern einen Teil des Blutes, in der **Diastole** ziehen sie sich zusammen und schieben es weiter. So fließt das Blut **gleichmäßig**, und es gibt einen **diastolischen Blutdruck**.',
+        'Im Alter wird die Aorta steifer: Der systolische Wert steigt, der diastolische sinkt.',
+        'Kleine muskelstarke Arterien und Arteriolen regeln den **Widerstand** (α1-Rezeptoren) und verteilen das Blut auf die Organe.'
+      ], q: 'Mensch Körper Krankheit für den Rettungsdienst, PDF-S. 332–333; steife Aorta im Alter: Grundlagenwissen' },
       { t: 'Herzwand und Koronarien', p: [
         'Endokard – Myokard – Perikard (15–30 ml Flüssigkeit im Herzbeutel)',
         'Wanddicke **linker Ventrikel 8–12 mm**, rechter 3–5 mm',
@@ -215,6 +271,7 @@ window.ET_LERN.themen.push(
     abschnitte: [
       { t: 'Atemwege', p: [
         '**Weg der Luft:** Nase / Mund → Rachen → **Kehlkopf** → **Luftröhre** → rechter und linker **Hauptbronchus** → Bronchien und Bronchiolen → **Lungenbläschen** (Alveolen).',
+        'Die **Nase** wärmt, befeuchtet und filtert die Luft. Der **Kehldeckel (Epiglottis)** legt sich beim Schlucken über den Kehlkopfeingang und schützt die Lunge. Der **Kehlkopf** bildet außerdem die Stimme.',
         'obere Atemwege: Nase (erwärmen, anfeuchten, reinigen), Rachen; untere: Kehlkopf, Trachea (10–12 cm, Knorpelspangen), Bronchien',
         '**Carina** auf Höhe Th4/5; **rechter Hauptbronchus** steiler, kürzer, weiter → Fremdkörper und zu tiefe Tubuslage meist rechts',
         'Notfall-Zugang am Kehlkopf: Lig. cricothyroideum (conicum)',
@@ -248,6 +305,13 @@ window.ET_LERN.themen.push(
         '**Euler-Liljestrand:** schlecht belüftete Alveolen werden weniger durchblutet',
         'stärkster Atemantrieb ist **CO₂** (zentrale Chemorezeptoren); periphere Rezeptoren reagieren auf Sauerstoffmangel',
         'bei chronischer Hyperkapnie (COPD) Sauerstoff **titrieren** – Ziel-SpO₂ laut SAA 88–92 %'], q: 'Themenfeld-1-Kompendium, PDF-S. 25, 28; SAA Sauerstoff' },
+      { t: 'Sauerstoffbindungskurve', p: [
+        'Die Kurve zeigt, wie viel **Hämoglobin** bei welchem Sauerstoffdruck (pO₂) beladen ist, also die **Sauerstoffsättigung**. Sie ist **S-förmig**.',
+        '**Oben flach (Lunge, pO₂ etwa 95 mmHg):** Fällt der Druck etwas, bleibt die Sättigung hoch. Das ist eine Reserve – und eine Falle: Bei 90 % SpO₂ (pO₂ etwa 60 mmHg) beginnt der **steile Teil**, danach fällt die Sättigung schnell.',
+        '**Unten steil (Gewebe, pO₂ etwa 40 mmHg):** Schon ein kleiner Druckabfall setzt viel Sauerstoff frei.',
+        '**Rechtsverschiebung** = Sauerstoff wird **leichter abgegeben**: hohes CO₂, Azidose, Fieber. Sinnvoll im arbeitenden Muskel. Merke: **r**echts = **r**aus ins Gewebe.',
+        '**Linksverschiebung** = Sauerstoff wird **fester gehalten**: niedriges CO₂, Alkalose, Unterkühlung, **Kohlenmonoxid**. Trotz guter Sättigung kommt im Gewebe weniger an.'
+      ], q: 'Mensch Körper Krankheit für den Rettungsdienst, PDF-S. 283; Retten – Notfallsanitäter, Kap. 25 und 40; Themenfeld-6-Kompendium, PDF-S. 25 (CO); pO₂ 60 mmHg ≈ 90 %: Grundlagenwissen' },
       { t: 'Auskultation und Kapnografie', tab: [['Befund', 'typisch bei'],
         ['Giemen, Pfeifen', 'Asthma, COPD'], ['feinblasige RG', 'beginnendes Lungenödem, Pneumonie'], ['grobblasige RG', 'ausgeprägtes Lungenödem'],
         ['inspiratorischer Stridor', 'Enge oberhalb des Thorax: Pseudokrupp, Larynxödem, Fremdkörper'], ['Silent Chest', 'schwerster Asthmaanfall – Lebensgefahr'],
@@ -311,6 +375,19 @@ window.ET_LERN.fragen.push(
   ['tf1-atm', 'Wo liegt ein inspiratorischer Stridor anatomisch?', ['Enge der oberen, extrathorakalen Atemwege', 'Enge der kleinen Bronchien', 'Flüssigkeit in den Alveolen', 'Luft im Pleuraspalt'], [0], 'Exspiratorisch pfeifend = untere Atemwege (Asthma).', 'TF1'],
   ['tf1-atm', 'Was bewirkt der Euler-Liljestrand-Mechanismus?', ['schlecht belüftete Alveolen werden weniger durchblutet', 'gut belüftete Alveolen werden enger', 'die Atemfrequenz steigt bei Fieber', 'die Bronchien erweitern sich bei Hypoxie'], [0], 'Optimiert das Verhältnis von Belüftung und Durchblutung.', 'TF1'],
   ['tf1-atm', 'Welcher Tiffeneau-Wert spricht für eine Obstruktion?', ['FEV1/FVC < 70 %', 'FEV1/FVC 85 %', 'FEV1/FVC 100 %', 'FEV1/FVC 80 %'], [0], 'Normal ≥ 70–80 %.', 'TF1'],
+  // ---------- Grundlagen aus dem Unterricht (23.12.2026) ----------
+  ['tf1-term', 'Welche Körperachse verläuft von vorn nach hinten durch den Körper?', ['Sagittalachse', 'Longitudinalachse', 'Transversalachse', 'Frontalebene'], [0], 'Longitudinalachse: Kopf bis Fuß. Transversalachse (Querachse): links nach rechts. Die Frontalebene ist eine Ebene, keine Achse.', 'Mensch Körper Krankheit für den Rettungsdienst, PDF-S. 20'],
+  ['tf1-zell', 'Woraus besteht die Zellmembran einer menschlichen Zelle?', ['doppelte Schicht aus Phospholipiden', 'eingelagerte Proteine', 'Cholesterin', 'feste Zellwand aus Zellulose'], [0, 1, 2], 'Eine Zellwand aus Zellulose haben nur Pflanzen.', 'Mensch Körper Krankheit für den Rettungsdienst, PDF-S. 56'],
+  ['tf1-zell', 'Was passiert bei der Osmose?', ['Wasser strömt durch eine halbdurchlässige Membran zur Seite mit mehr gelösten Teilchen', 'Eine Pumpe bringt Natrium unter ATP-Verbrauch aus der Zelle', 'Sauerstoff wandert von hoher zu niedriger Konzentration', 'Der Blutdruck presst Plasma aus den Kapillaren'], [0], 'Bei der Osmose bewegt sich das Wasser, nicht der gelöste Stoff.', 'Mensch Körper Krankheit für den Rettungsdienst, PDF-S. 61–62'],
+  ['tf1-zell', 'Ein rotes Blutkörperchen gerät in eine stark hypertone Lösung. Was passiert?', ['Wasser tritt aus, die Zelle schrumpft', 'Wasser strömt ein, die Zelle platzt', 'Die Zelle bleibt unverändert', 'Die Zelle beginnt sich zu teilen'], [0], 'Hyperton = außen mehr Teilchen. In hypotoner Lösung schwillt die Zelle dagegen an.', 'Mensch Körper Krankheit für den Rettungsdienst, PDF-S. 62'],
+  ['tf1-zell', 'Welche Transportvorgänge verbrauchen Energie (ATP)?', ['Natrium-Kalium-Pumpe', 'Endozytose', 'Diffusion von Sauerstoff', 'erleichterte Diffusion von Glucose'], [0, 1], 'Diffusion und erleichterte Diffusion laufen von selbst von viel nach wenig.', 'Mensch Körper Krankheit für den Rettungsdienst, PDF-S. 61–64'],
+  ['tf1-zell', 'Wie unterscheiden sich Mitose und Meiose?', ['Mitose: zwei genetisch gleiche Körperzellen', 'Meiose: Keimzellen mit halbem Chromosomensatz', 'Mitose: halbiert den Chromosomensatz', 'Meiose: dient der Wundheilung'], [0, 1], 'Wundheilung und Wachstum brauchen gleiche Zellen, also Mitose.', 'Mensch Körper Krankheit für den Rettungsdienst, PDF-S. 68–70'],
+  ['tf1-zell', 'Wie wirken Enzyme im Körper?', ['Sie senken die nötige Aktivierungsenergie', 'Sie beschleunigen chemische Reaktionen', 'Sie werden bei jeder Reaktion verbraucht', 'Sie arbeiten bei jeder Temperatur gleich gut'], [0, 1], 'Enzyme bleiben erhalten. Temperatur und pH-Wert beeinflussen sie stark.', 'Mensch Körper Krankheit für den Rettungsdienst, PDF-S. 49'],
+  ['tf1-zell', 'Nach einer Opioid-Überdosis atmet ein Patient 5-mal pro Minute. Blutgas: pH 7,20, pCO₂ 75 mmHg. Welche Störung liegt vor?', ['respiratorische Azidose', 'metabolische Azidose', 'respiratorische Alkalose', 'metabolische Alkalose'], [0], 'Das CO₂ wird nicht abgeatmet: Die Atmung ist die Ursache.', 'Mensch Körper Krankheit für den Rettungsdienst, PDF-S. 284'],
+  ['tf1-herz', 'Durch welche Klappe fließt das Blut vom linken Vorhof in die linke Kammer?', ['Mitralklappe', 'Trikuspidalklappe', 'Aortenklappe', 'Pulmonalklappe'], [0], 'Die Mitralklappe heißt auch Bikuspidalklappe. Rechts liegt die Trikuspidalklappe.', 'Mensch Körper Krankheit für den Rettungsdienst, PDF-S. 306'],
+  ['tf1-herz', 'Was bewirkt die Windkesselfunktion der Aorta?', ['Das Blut fließt auch in der Diastole weiter', 'Der Blutdruck fällt in der Diastole nicht auf null', 'Das Herz schlägt schneller', 'Die Venen pumpen Blut zum Herzen'], [0, 1], 'Die elastische Wand speichert Blut in der Systole und gibt es in der Diastole weiter.', 'Mensch Körper Krankheit für den Rettungsdienst, PDF-S. 332–333'],
+  ['tf1-atm', 'Wodurch gibt das Hämoglobin den Sauerstoff leichter ans Gewebe ab (Rechtsverschiebung der Bindungskurve)?', ['Fieber', 'Azidose', 'erhöhtes CO₂', 'Unterkühlung'], [0, 1, 2], 'Unterkühlung, Alkalose und Kohlenmonoxid verschieben die Kurve nach links.', 'Mensch Körper Krankheit für den Rettungsdienst, PDF-S. 283'],
+  ['tf1-atm', 'Welche Aufgaben hat die Nase bei der Einatmung?', ['Luft anwärmen', 'Luft befeuchten', 'Luft filtern', 'Surfactant bilden'], [0, 1, 2], 'Surfactant bilden die Pneumozyten Typ II in den Lungenbläschen.', 'Mensch Körper Krankheit für den Rettungsdienst, PDF-S. 370; Themenfeld-1-Kompendium, PDF-S. 25'],
   ['tf1-atm', 'Warum fällt bei einem Spannungspneumothorax der Blutdruck?', ['Die großen Venen werden eingeengt, es kommt weniger Blut zum Herzen', 'Das Herz wird zur gesunden Seite gedrückt', 'Der Sympathikus fällt aus', 'Die Gefäße werden wie bei einer Sepsis weit'], [0, 1], 'Obstruktiver Schock: Die Füllung des Herzens ist behindert, die Halsvenen stauen sich.', 'Themenfeld-1-Kompendium, PDF-S. 25; TF7'],
   ['tf1-atm', 'Was bedeutet eine „Silent Chest“ beim Asthmaanfall?', ['lebensbedrohliche Erschöpfung mit kaum noch Luftfluss', 'Besserung des Anfalls', 'Lungenödem', 'normaler Befund'], [0], 'Sofort Notarzt, Eskalation.', 'TF1']
 );
@@ -333,6 +410,10 @@ window.ET_LERN.karten.push(
   ['tf1-atm', 'Lungenvolumina (Erwachsener)?', ['AZV 500 ml', 'IRV 3.000 ml', 'ERV 1.500 ml', 'RV 1.200 ml', 'VK 5.000 ml', 'TLC 6.200 ml'], 'TF1'],
   ['tf1-atm', 'Stridor inspiratorisch vs. exspiratorisch?', ['inspiratorisch: obere Atemwege (Pseudokrupp, Larynxödem, Fremdkörper)', 'exspiratorisch: untere Atemwege (Asthma, Bronchiolitis)'], 'TF1'],
   // ---------- Klausur 2 (23.12.2026) ----------
+  ['tf1-zell', 'Azidose: Woran unterscheidest du eine metabolische von einer respiratorischen?', ['respiratorisch: CO₂ zu hoch, Atmung ist die Ursache (Opioide, COPD)', 'metabolisch: Bikarbonat zu niedrig (Ketoazidose, Schock, Niere)', 'metabolisch: tiefe, schnelle Atmung = Ausgleich'], 'Mensch Körper Krankheit für den Rettungsdienst, PDF-S. 284'],
+  ['tf1-zell', 'Woraus entsteht das Bikarbonat im Blut, und welche Aufgabe hat es?', ['aus CO₂ und Wasser, vor allem in den roten Blutkörperchen', 'auch die Niere bildet es neu und gewinnt es zurück', 'bindet Säure (Puffer) → CO₂ wird abgeatmet', 'transportiert rund 70 % des CO₂'], 'Mensch Körper Krankheit für den Rettungsdienst, PDF-S. 283'],
+  ['tf1-herz', 'Nenne den Weg des Blutes durch das Herz mit allen vier Klappen.', ['Hohlvenen → rechter Vorhof → Trikuspidalklappe → rechte Kammer', '→ Pulmonalklappe → Lunge', '→ linker Vorhof → Mitralklappe → linke Kammer', '→ Aortenklappe → Aorta'], 'Mensch Körper Krankheit für den Rettungsdienst, PDF-S. 304–306'],
+  ['tf1-atm', 'Sauerstoffbindungskurve: Was bedeutet eine Linksverschiebung, und wodurch entsteht sie?', ['Hämoglobin hält den Sauerstoff fester', 'im Gewebe kommt trotz guter Sättigung weniger an', 'Ursachen: niedriges CO₂, Alkalose, Unterkühlung, Kohlenmonoxid'], 'Mensch Körper Krankheit für den Rettungsdienst, PDF-S. 283; TF6'],
   ['tf1-zell', 'Welche Aufgaben hat die Niere, und was folgt jeweils beim Nierenversagen?', ['Kalium ausscheiden → Hyperkaliämie, Rhythmusstörungen', 'Wasser regeln → Ödeme, Lungenödem', 'Säure ausscheiden → Azidose, Kussmaul-Atmung', 'Abfallstoffe → Urämie', 'Renin, Erythropoetin → Blutdruck, Blutarmut'], 'Retten – Notfallsanitäter, Kap. 33.5.1'],
   ['tf1-anat', 'Warum atmet ein Patient mit Querschnitt an der unteren Halswirbelsäule nur noch mit dem Bauch?', ['Zwerchfell: N. phrenicus aus C3–C5, arbeitet noch', 'Zwischenrippenmuskeln: aus dem Brustmark, ausgefallen', 'Atmung flach, schwacher Hustenstoß', 'Schwellung nach oben → Atemstillstand droht'], 'Notfallsanitäter Heute, Kap. 31.7'],
   ['tf1-herz', 'Wie steuert der Körper bei einem Blutverlust gegen – in Sekunden und in Stunden?', ['Barorezeptoren melden den Druckabfall', 'Sekunden: Sympathikus, Adrenalin → Puls ↑, Zentralisation', 'Stunden: Renin-Angiotensin-Aldosteron-System, ADH → Salz und Wasser bleiben im Körper'], 'Retten – Notfallsanitäter, Kap. 24.2.3'],

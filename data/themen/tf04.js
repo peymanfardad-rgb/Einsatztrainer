@@ -21,7 +21,7 @@ window.ET_LERN.quellen.TF4 = 'Themenfeld-4-Kompendium (Sources/Themenfelder)';
 window.ET_LERN.themen.push(
   // ======================= 4.1 Systematische EKG-Befundung =======================
   {
-    sub: 'tf4-ekg', stand: '10.12.2026',
+    sub: 'tf4-ekg', stand: '23.12.2026',
     kurz: 'Ein EKG wird **immer in derselben Reihenfolge** befundet, damit nichts übersehen wird. Im Einsatz zählt vor allem: Rhythmus und Frequenz sicher erkennen, **Ischämie- und Infarktzeichen** finden und das 12-Kanal-EKG beim Brustschmerz **innerhalb von 10 Minuten** schreiben und an die PCI-Klinik übertragen.',
     abschnitte: [
       { t: 'Checkliste: in dieser Reihenfolge befunden', p: [
@@ -38,6 +38,20 @@ window.ET_LERN.themen.push(
         '**OMI (okklusiver Myokardinfarkt):** alle EKG-Bilder, die einen akuten Koronarverschluss zeigen – neben ST-Hebungen z.B. **De-Winter-T-Wellen**, **Wellens-Syndrom** und modifizierte **Sgarbossa-Zeichen** im kompletten LSB. Behandlung wie STEMI.',
         '**Neu aufgetretener Schenkelblock** bei Brustschmerz ist ein ACS-Hinweis.'
       ], q: 'SAA/BPR 2025, BPR ACS, PDF-S. 116–117; Die 50 wichtigsten Fälle EKG, PDF-S. 66' },
+      { t: 'EKG kleben: 12-Kanal, rechts und hinten', tab: [
+        ['Elektrode', 'Position'],
+        ['Extremitäten', 'rot rechter Arm · gelb linker Arm · grün linkes Bein · schwarz rechtes Bein'],
+        ['V1 / V2', '4. Zwischenrippenraum, rechts / links direkt neben dem Brustbein'],
+        ['V4', '5. Zwischenrippenraum, linke Medioklavikularlinie'],
+        ['V3', 'genau zwischen V2 und V4'],
+        ['V5 / V6', 'auf Höhe von V4: vordere / mittlere Axillarlinie'],
+        ['V7 / V8 / V9 (hinten)', 'auf Höhe von V4: hintere Axillarlinie / Mitte des Schulterblatts / neben der Wirbelsäule'],
+        ['V4R / V3R (rechts)', '5. Zwischenrippenraum, **rechte** Medioklavikularlinie / zwischen V1 und V4R']
+      ], p: [
+        'Zuerst **V1, V2 und V4** kleben, danach ergeben sich die anderen. Häufiger Fehler: V1 und V2 zu hoch.',
+        '**Hinterwandinfarkt:** ST-Hebung in II, III, aVF → **rechts** kleben (rechter Ventrikel betroffen?). ST-Senkung in V2–V4 → **hinten** kleben (V7–V9). Dafür die Kabel von V4–V6 umstecken und die Ableitungen **auf dem Ausdruck von Hand umbenennen**.',
+        '**Benachbarte Ableitungen** sehen dieselbe Herzwand: II, III, aVF = unten; I, aVL, V5, V6 = Seite; V1–V4 = vorn und Septum.'
+      ], q: 'Notfallsanitäter Heute, Kap. 17 und 27.2, PDF-S. 392 und 689; BPR ACS, PDF-S. 117' },
       { t: 'Erweiterte Ableitungen (BPR ACS)', tab: [
         ['Befund im 12-Kanal-EKG', 'Zusätzlich ableiten', 'Gesucht'],
         ['ST-Senkungen in V2–V4', 'V7–V9', 'posteriorer (Hinterwand-)Infarkt'],
@@ -103,7 +117,7 @@ window.ET_LERN.themen.push(
   },
   // ======================= 4.2 Rhythmusstörungen & Elektrotherapie =======================
   {
-    sub: 'tf4-rhythm', stand: '10.12.2026',
+    sub: 'tf4-rhythm', stand: '23.12.2026',
     kurz: 'Entscheidend ist nicht die Frequenz allein, sondern ob der Patient **instabil** ist. Instabile Bradykardie: **Atropin → Epinephrin → Schrittmacher**. Instabile Tachykardie mit Bewusstlosigkeit: **synchronisierte Kardioversion**. Medikamente gegen Tachykardien gibt nur der Notarzt.',
     abschnitte: [
       { t: 'Instabilitätszeichen (BPR Brady- und Tachykardie)', p: [
@@ -143,8 +157,8 @@ window.ET_LERN.themen.push(
         ['Rhythmus', 'EKG', 'Bedeutung'],
         ['Sinusbradykardie', 'P vor jedem QRS, PQ normal', 'oft vagal / Sportler, selten instabil'],
         ['AV-Block I°', 'PQ > 200 ms, jede P-Welle übergeleitet', 'meist harmlos'],
-        ['AV-Block II° Wenckebach', 'PQ wird länger, bis ein QRS ausfällt', 'im AV-Knoten, meist gutartig'],
-        ['AV-Block II° Mobitz', 'PQ konstant, plötzlich fällt ein QRS aus', 'unterhalb des AV-Knotens – **Asystoliegefahr (BPR)**'],
+        ['AV-Block II° Wenckebach (Mobitz I)', 'PQ wird länger, bis ein QRS ausfällt', 'im AV-Knoten, meist gutartig; **Atropin wirkt meist**'],
+        ['AV-Block II° Mobitz (Mobitz II)', 'PQ konstant, plötzlich fällt ein QRS aus', 'unterhalb des AV-Knotens – **Asystoliegefahr (BPR)**; **Atropin wirkt meist nicht**: Der Vagus erreicht den Block dort kaum. Der BPR beginnt trotzdem mit Atropin; ohne Wirkung nicht wiederholen, sofort Epinephrin'],
         ['AV-Block III°, schmaler Ersatz', 'P und QRS unabhängig, HF ca. 40–50/min', 'Ersatz im AV-Knoten/His, Atropin kann wirken'],
         ['AV-Block III°, breiter Ersatz', 'P und QRS unabhängig, QRS breit, HF < 40/min', 'unterhalb His: **Atropin oft wirkungslos**, Asystoliegefahr → Epinephrin, Schrittmacher']
       ], q: 'Themenfeld-4-Kompendium, PDF-S. 12, 14; BPR Instabile Bradykardie, PDF-S. 137–138' },
@@ -501,6 +515,8 @@ window.ET_LERN.karten.push(
   ['tf4-ekg', 'Rechts- vs. Linksschenkelblock im EKG?', ['Beide: QRS ≥ 120 ms', 'RSB: rSR’ (M-Form) in V1/V2, breites S in I und V6', 'LSB: breites, gekerbtes R in I, aVL, V5/V6; tiefes QS/rS in V1–V3', 'LSB: ST-Strecke sekundär verändert → modifizierte Sgarbossa-Zeichen'], 'TF4'],
   ['tf4-ekg', 'Modifizierte Sgarbossa-Zeichen (LSB oder Schrittmacher)?', ['Konkordante ST-Hebung ≥ 1 mm bei positivem QRS', 'Konkordante ST-Senkung ≥ 1 mm in V1–V3', 'Diskordante ST-Hebung ≥ 25 % der S-Zacke', 'Ein Zeichen reicht → OMI, behandeln wie STEMI (BPR ACS)'], 'SAA/BPR 2025, PDF-S. 117; TF4'],
   ['tf4-ekg', 'Schrittmacher-Fehlfunktionen: Exit-Block, Undersensing, Oversensing?', ['Exit-Block: Spike ohne Herzaktion (Hyperkaliämie, Ischämie, Dislokation, Batterie)', 'Undersensing: Spikes in Eigenaktionen, Spike auf T → Kammerflimmern möglich', 'Oversensing: Fremdsignale hemmen den Schrittmacher → Pausen, Asystolie', 'Immer Puls und Klinik prüfen'], 'TF4'],
+  ['tf4-ekg', 'Wo klebst du beim 12-Kanal-EKG die Brustwandelektroden V1 bis V6?', ['V1 / V2: 4. ICR rechts / links neben dem Brustbein', 'V4: 5. ICR, linke Medioklavikularlinie; V3 zwischen V2 und V4', 'V5 / V6: auf Höhe V4, vordere / mittlere Axillarlinie'], 'Notfallsanitäter Heute, PDF-S. 689'],
+  ['tf4-ekg', 'Wo klebst du V7, V8 und V9 und wo V3R und V4R?', ['V7–V9 auf Höhe V4: hintere Axillarlinie, Mitte Schulterblatt, neben der Wirbelsäule', 'V4R: 5. ICR, rechte Medioklavikularlinie; V3R zwischen V1 und V4R', 'Ableitungen auf dem Ausdruck von Hand umbenennen'], 'Notfallsanitäter Heute, PDF-S. 689'],
   ['tf4-ekg', 'Typische Fehlerquellen beim EKG-Schreiben?', ['Rot/Gelb vertauscht: Ableitung I negativ, falscher Rechtstyp', 'V1/V2 zu hoch geklebt: falsches Schenkelblock-/Brugada-Bild', 'Kältezittern: Pseudo-Vorhofflimmern; Heizdecke: 50-Hz-Artefakt', 'Vorschub: 50 mm/s → 1 mm = 0,02 s; 25 mm/s → 1 mm = 0,04 s'], 'TF4'],
   ['tf4-ekg', 'ST-Hebung, aber kein STEMI – welche Imitatoren kennst du?', ['Perikarditis: diffus, muldenförmig, PQ-Senkung, keine Spiegelbilder (außer aVR)', 'Aortendissektion Typ A: verlegter RCA-Abgang → inferiore Hebung – kein ASS/Heparin', 'Schrittmacher-Stimulation und LSB: sekundäre ST-Veränderungen'], 'TF4; SAA/BPR 2025, PDF-S. 114'],
 

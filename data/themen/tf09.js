@@ -32,7 +32,7 @@ window.ET_LERN.quellen.TF9 = 'Themenfeld-9-Kompendium (Sources/Themenfelder)';
 
 window.ET_LERN.themen.push(
   {
-    sub: 'tf9-allg', stand: '10.12.2026',
+    sub: 'tf9-allg', stand: '23.12.2026',
     kurz: 'Wie wirkt ein Medikament (**Pharmakodynamik**), was macht der Körper damit (**Pharmakokinetik, LADME**), welche Rezeptoren sprechen Sympathomimetika und Parasympatholytika an – und das **verbindliche Standardvorgehen bei Medikamentengabe** nach SAA mit 6-R-Regel. Grundlage für jede Dosis und jede Kontraindikation.',
     abschnitte: [
       { t: 'Pharmakodynamik – was macht das Arzneimittel mit dem Körper?', p: [
@@ -74,10 +74,11 @@ window.ET_LERN.themen.push(
       { t: 'Standardvorgehen bei Medikamentengabe (SAA)', p: [
         'Indikation bestätigt? → Alternativen laut BPR? → **Kontraindikationen ausgeschlossen** (für NotSan ohne NA / TNA absolut) → Aufklärung → Einwilligung (oder mutmaßlicher Wille)',
         '**6-R-Regel, 6-mal mit „ja“ bestätigt**: richtiger **Patient**, richtiges **Medikament**, richtige **Dosierung**, richtiger **Zeitpunkt**, richtige **Konzentration**, richtige **Applikationsart**',
+        '**8-R-Regel (Lehrbuch):** richtiges Medikament, richtiger Patient, richtige Menge, Konzentration und Applikationsart – dazu **richtige Lagerung** (verschlossen, kein Frostschaden), **richtige Temperatur** (Infusionen) und **richtige Vorbereitung** (gelöst, gemischt). Der Zeitpunkt aus der SAA fehlt dort. Für den Einsatz gilt die **6-R-Regel der SAA**; fragt die Schule nach 8 R, nenne die des Lehrbuchs.',
         'Medikationssicherheit: Spritze mit **DIVI-ISO-Aufkleber**, **4-Augen-Prinzip**, **gesicherte Kommunikation** (Read-back von Präparat und Dosis)',
         'danach Durchführung, Verlaufskontrolle, Folgemaßnahmen und Dokumentation',
         'Recht: **§ 2a NotSanG** (in der Ausbildung erlernt, sicher beherrscht, Abwendung von Lebensgefahr / wesentlichen Folgeschäden, Arzt nicht rechtzeitig verfügbar); BtM-Gabe durch NotSan nur auf Grundlage standardisierter schriftlicher ärztlicher Vorgaben (**§ 13 Abs. 1b BtMG**, Ende 2023)'
-      ], q: 'SAA/BPR 2025, PDF-S. 41 (Standardvorgehen Medikamentengabe) und PDF-S. 8–9 (Vorwort)' }
+      ], q: 'SAA/BPR 2025, PDF-S. 41 (Standardvorgehen Medikamentengabe) und PDF-S. 8–9 (Vorwort); 8-R-Regel: Notfallsanitäter Heute, Kap. 20, PDF-S. 506' }
     ],
     merke: [
       'Kompetitiver Antagonist verdrängt (Naloxon, Atropin) – nicht-kompetitiver senkt den Maximaleffekt (Esketamin am NMDA-Rezeptor).',
@@ -474,6 +475,7 @@ window.ET_LERN.karten.push(
   ['tf9-allg', 'QISSS – Kopplung der Adrenozeptoren?', ['α1 = Gq (Vasokonstriktion)', 'α2 = Gi (präsynaptische Hemmung)', 'β1 / β2 = Gs (cAMP ↑)'], 'TF9'],
   ['tf9-allg', 'Tertiäre vs. quartäre Parasympatholytika?', ['tertiär, ZNS-gängig: Atropin', 'quartär, nicht ZNS-gängig: Butylscopolamin, Ipratropiumbromid'], 'TF9'],
   ['tf9-allg', 'Anticholinerges vs. sympathomimetisches Toxidrom?', ['anticholinerg: „heiß & trocken“, Mydriasis, Harnverhalt, Delir', 'sympathomimetisch: „heiß & feucht“, Tachykardie, Hypertonie, Agitation', 'opioid: Atemdepression, Bewusstseinsstörung, Miosis'], 'TF9'],
+  ['tf9-allg', 'Nenne die acht Punkte der 8-R-Regel (Notfallsanitäter Heute).', ['richtiges Medikament, richtiger Patient', 'richtige Menge, Konzentration und Applikationsart', 'richtige Lagerung, Temperatur und Vorbereitung', 'im Einsatz gilt die 6-R-Regel der SAA – dort zusätzlich der Zeitpunkt'], 'Notfallsanitäter Heute, PDF-S. 506'],
   ['tf9-allg', '6-R-Regel nach SAA?', ['Patient', 'Medikament', 'Dosierung', 'Zeitpunkt', 'Konzentration', 'Applikationsart'], 'SAA/BPR 2025, PDF-S. 41'],
   ['tf9-allg', 'Standardvorgehen Medikamentengabe (SAA) – Ablauf?', ['Indikation → Alternativen laut BPR? → KI ausgeschlossen?', 'Aufklärung → Einwilligung', 'DIVI-ISO-Aufkleber, 4-Augen-Prinzip, gesicherte Kommunikation', '6-R 6-mal mit „ja“ → Durchführung → Verlauf / Folgemaßnahmen'], 'SAA/BPR 2025, PDF-S. 41'],
   ['tf9-allg', '§ 2a NotSanG – die 4 Voraussetzungen?', ['in der Ausbildung erlernt', 'sicher beherrscht', 'zur Abwendung von Lebensgefahr / wesentlichen Folgeschäden erforderlich', 'Arzt nicht rechtzeitig verfügbar'], 'TF9'],
