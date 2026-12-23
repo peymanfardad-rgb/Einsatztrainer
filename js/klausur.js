@@ -94,6 +94,7 @@ window.ET = window.ET || {};
   }
   const withTasks = () => Object.entries(PR.module).filter(([, m]) => m.dat);
   const MODES = { 5: ['5 Minuten', 'Eine Aufgabe'], 15: ['15 Minuten', 'Drei Aufgaben'], 45: ['45 Minuten', 'Ein ganzer Prüfungsfall'], 120: ['120 Minuten', 'Klausur mit drei Fällen'] };
+  const klTeile = () => PR.teile.filter(t => t.art === 'Schriftlich' && t.module.some(m => PR.module[m].dat));   // Klausuren mit offenen Aufgaben
   const lauf = () => K().lauf;
   const resumeHTML = () => { const L = lauf(); if (!L) return ''; const m = PR.module[L.mod];
     return `<div class="row"><a class="btn primary big" href="#/pruefung/lauf" id="presume">Weitermachen: ${esc(m ? m.t : 'Klausur')} · Aufgabe ${L.i + 1} von ${L.ids.length}</a></div>`; };
@@ -101,17 +102,19 @@ window.ET = window.ET || {};
     return ['#/pruefung/teil/' + t.id, t.icon, t.n, `${t.t} · ${t.dauer}${any ? ` · ${any} von ${t.module.length} Modulen begonnen` : ''}`]; };
 
   route(/^\/pruefung$/, () => {
-    const g = (a) => PR.teile.filter(t => t.art === a).map(partRow), src = PR.teile.flatMap(t => { const d = t.module.filter(m => PR.module[m].dat); return !d.length ? [] : d.length === t.module.length ? [t.n + ' (alle Module)'] : d.map(m => PR.module[m].t); });
+    const g = (a) => PR.teile.filter(t => t.art === a).map(partRow), src = PR.teile.flatMap(t => { const d = t.module.filter(m => PR.module[m].dat); return !d.length ? [] : [`${t.n} (${d.length === t.module.length ? 'alle Module' : `${d.length} von ${t.module.length} Modulen`})`]; });
     app().innerHTML = `<div class="pagehead"><h1>Prüfung</h1><p>Vorbereitung nach dem Aufbau des Staatsexamens (NotSan-APrV).</p></div>
       ${resumeHTML()}${countdown()}
       <section class="hubg"><h2 class="tileh">Wie viel Zeit hast du?</h2>
         <div class="ptimes">${Object.entries(MODES).map(([m, [t, s]]) => `<button type="button" class="btn ptime" data-min="${m}"><b>${t}</b><span>${s}</span></button>`).join('')}</div>
+        <div id="pkl" hidden><p>Welche Klausur?</p><div class="row">${klTeile().map(t => `<button type="button" class="btn" data-teil="${t.id}">${esc(t.n)}</button>`).join('')}</div></div>
         <p class="note">Offene Prüfungsaufgaben, bisher aus: ${src.map(esc).join(', ')}. Nur ein paar Karten? <a href="#/karten/lernen">Fällige Karten lernen</a></p></section>
       ${ET.hubGroup('Schriftliche Prüfung', g('Schriftlich'))}
       ${ET.hubGroup('Mündliche und praktische Prüfung', [...g('Mündlich'), ...g('Praktisch')])}
       ${ET.hubGroup('Alles auf einmal', [['#/pruefung/simulation', '🎯', 'Prüfungssimulation', P.exam ? 'Läuft – zur Übersicht der Stationen' : 'Fall, 30 Fragen und Megacode mit Bericht']])}
       <p class="note">Bestanden ist die Prüfung nur, wenn jede Klausur, jeder mündliche Themenbereich und jedes Fallbeispiel mindestens „ausreichend“ ist. Jede nicht bestandene Klausur, die mündliche Prüfung und jedes Fallbeispiel kannst du einmal wiederholen (§§ 9, 15–17 NotSan-APrV).</p>`;
-    $$('.ptime').forEach(b => { b.onclick = () => begin(+b.dataset.min); });
+    $$('.ptime').forEach(b => { b.onclick = () => { if (+b.dataset.min !== 120 || klTeile().length < 2) return begin(+b.dataset.min); $('#pkl').hidden = false; $('#pkl button').focus(); }; });
+    $$('#pkl [data-teil]').forEach(b => { b.onclick = () => begin(120, null, null, b.dataset.teil); });
     $('#pdok').onclick = () => { const v = $('#pd').value; if (!v) return $('#pd').focus(); K().datum = v; save(false); render(); };
     if ($('#pdno')) $('#pdno').onclick = () => { delete K().datum; save(false); render(); };
   });
@@ -120,8 +123,10 @@ window.ET = window.ET || {};
     const t = PR.teile.find(x => x.id === id); if (!t) { location.replace('#/pruefung'); return; }
     app().innerHTML = `<div class="pagehead"><a class="btn ghost sm" href="#/pruefung">← Prüfung</a><h1>${esc(t.n)}</h1><p>${esc(t.t)}</p></div>
       <section class="panel"><dl class="facts pfacts"><dt>Dauer</dt><dd>${esc(t.dauer)}</dd><dt>${/\d/.test(t.tb) ? 'Themenbereiche' : 'Inhalt'}</dt><dd>${esc(t.tb)}</dd><dt>Grundlage</dt><dd>${esc(t.par)} NotSan-APrV</dd></dl><p class="note">${esc(t.wie)}</p></section>
+      ${klTeile().includes(t) ? '<div class="row"><button type="button" class="btn primary" id="pkgo">Klausur schreiben · 120 Minuten</button></div>' : ''}
       ${ET.hubGroup('Module', t.module.map(m => { const M = PR.module[m], s = modState(m); return ['#/pruefung/modul/' + m, M.dat ? '📝' : '📖', plain(M.t), `${plain(M.kurz)}${s.any ? ' · ' + stateLine(s) : ''}`, null, M.dat ? 'hl' : '']; }))}
-      ${t.module.every(m => PR.module[m].dat) ? '<p class="note">Zu jedem Modul gibt es eine Lernseite und offene Prüfungsaufgaben. Die Klausur mit 120 Minuten startest du auf der Übersicht.</p>' : t.module.some(m => PR.module[m].dat) ? '<p class="note">Hervorgehoben: Module mit offenen Prüfungsaufgaben. Die übrigen verlinken vorerst, was die App dazu schon hat.</p>' : '<p class="note">Diese Module verlinken, was die App schon hat. Offene Prüfungsaufgaben kommen nach und nach dazu.</p>'}`;
+      ${t.module.every(m => PR.module[m].dat) ? '<p class="note">Zu jedem Modul gibt es eine Lernseite und offene Prüfungsaufgaben.</p>' : t.module.some(m => PR.module[m].dat) ? '<p class="note">Hervorgehoben: Module mit offenen Prüfungsaufgaben. Die übrigen verlinken vorerst, was die App dazu schon hat.</p>' : '<p class="note">Diese Module verlinken, was die App schon hat. Offene Prüfungsaufgaben kommen nach und nach dazu.</p>'}`;
+    if ($('#pkgo')) $('#pkgo').onclick = () => begin(120, null, null, t.id);
   });
 
   route(/^\/pruefung\/modul\/([\w-]+)$/, (id) => {
@@ -140,7 +145,7 @@ window.ET = window.ET || {};
     const hash = location.hash;
     load(m.dat).then(D => { if (location.hash !== hash) return;
       $('#pfaelle').innerHTML = `<ul class="pcases">${D.faelle.map(f => { const n = f.aufgaben.length, p = f.aufgaben.reduce((x, a) => x + a.p, 0), d = f.aufgaben.filter(a => T()[a.id]), av = d.length === n ? Math.round(d.reduce((x, a) => x + T()[a.id].l * a.p, 0) / p) : null;
-        return `<li><button type="button" class="hrow" data-fall="${f.id}"><span class="ti" aria-hidden="true">${ET.ico('📝')}</span><span class="ht"><b>${esc(f.titel)}</b><span class="why">${n} Aufgaben · ${p} Punkte · etwa 45 Minuten${av != null ? ` · zuletzt ${av} %` : d.length ? ` · ${d.length} geübt` : ''}</span></span><span class="go" aria-hidden="true">›</span></button></li>`; }).join('')}</ul><p class="note">Ein Fall ist wie ein Teil der Klausur: alle Aufgaben mit Zeit, Auswertung am Ende. Stand der Rechtslage: ${esc(D.stand)}.</p>`;
+        return `<li><button type="button" class="hrow" data-fall="${f.id}"><span class="ti" aria-hidden="true">${ET.ico('📝')}</span><span class="ht"><b>${esc(f.titel)}</b><span class="why">${n} Aufgaben · ${p} Punkte · etwa 45 Minuten${av != null ? ` · zuletzt ${av} %` : d.length ? ` · ${d.length} geübt` : ''}</span></span><span class="go" aria-hidden="true">›</span></button></li>`; }).join('')}</ul><p class="note">Ein Fall ist wie ein Teil der Klausur: alle Aufgaben mit Zeit, Auswertung am Ende. Stand: ${esc(D.stand)}.</p>`;
       $$('[data-fall]').forEach(b => { b.onclick = () => begin(45, id, b.dataset.fall); });
     }).catch(err => { if (location.hash === hash) $('#pfaelle').innerHTML = `<p class="empty">${esc(err.message)}</p>`; });
   });
@@ -148,10 +153,10 @@ window.ET = window.ET || {};
   // ---------- Übung starten ----------
   // Auswahl: ungeübte Aufgaben zuerst, dann die schwächsten, dann die am längsten nicht geübten
   const prio = (list) => shuffle(list).sort((x, y) => { const a = T()[x.a.id], b = T()[y.a.id]; return (a ? 1 : 0) - (b ? 1 : 0) || (a && b ? (a.l >= ZIEL) - (b.l >= ZIEL) || a.at - b.at : 0); });
-  async function begin(min, mod, fall) {
+  async function begin(min, mod, fall, teil) {
     const L = lauf();
     if (L && !(await ET.ask('Du hast eine angefangene Übung. Verwerfen und neu beginnen?', 'Neu beginnen', 'Behalten'))) { location.hash = '#/pruefung/lauf'; return; }
-    const pool = withTasks(); if (min === 120 && !mod) return klausur();
+    const pool = withTasks(); if (min === 120 && !mod) return klausur(teil);
     mod = mod || pick(pool);
     const m = PR.module[mod]; let D; try { D = await load(m.dat); } catch (err) { await ET.ask(err.message, 'OK', 'Zurück'); return; }
     let ids;
@@ -161,9 +166,9 @@ window.ET = window.ET || {};
     K().lauf = { min, mod, dat: m.dat, ids, i: 0, t0: Date.now(), ph: 'w', txt: {}, chk: {} }; save(false);
     if (location.hash === '#/pruefung/lauf') render(); else location.hash = '#/pruefung/lauf';
   }
-  // 120 Minuten: drei Fälle aus möglichst verschiedenen Modulen eines Prüfungsteils (dem mit den meisten fertigen Modulen); wenig geübte Fälle zuerst
-  async function klausur() {
-    const t = PR.teile.slice().sort((a, b) => b.module.filter(m => PR.module[m].dat).length - a.module.filter(m => PR.module[m].dat).length)[0], mods = t.module.filter(m => PR.module[m].dat);
+  // 120 Minuten: drei Fälle aus möglichst verschiedenen Modulen einer Klausur (gewählt; sonst die mit den meisten fertigen Modulen); wenig geübte Fälle zuerst
+  async function klausur(teil) {
+    const t = klTeile().find(x => x.id === teil) || klTeile().sort((a, b) => b.module.filter(m => PR.module[m].dat).length - a.module.filter(m => PR.module[m].dat).length)[0], mods = t.module.filter(m => PR.module[m].dat);
     let Ds; try { Ds = await Promise.all(mods.map(m => load(PR.module[m].dat))); } catch (err) { await ET.ask(err.message, 'OK', 'Zurück'); return; }
     const seen = (f) => f.aufgaben.filter(a => T()[a.id]).length, q = shuffle(Ds.map(D => shuffle(D.faelle.slice()).sort((a, b) => seen(a) - seen(b)))).sort((a, b) => seen(a[0]) - seen(b[0])), fs = [];
     for (let r = 0; fs.length < 3 && r < 9; r++) q.forEach(l => { if (fs.length < 3 && l[r]) fs.push(l[r]); });

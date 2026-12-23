@@ -234,7 +234,14 @@ window.ET_LERN.themen.push(
         '**Stanford A** (Aorta ascendens, ca. 2/3): Notfall-OP; Tamponade, Koronarverlegung (inferiorer STEMI möglich). **Stanford B** (nur distal der linken A. subclavia): meist konservativ. Für beide: **kein ASS, kein Heparin**.',
         '**Arterieller Verschluss:** Ischämietoleranz Nerven ca. 2–4 h, Muskel ca. 6 h. An der betroffenen Extremität **keine RR-Messung, Punktion oder i.m.-Injektion**, keine Wärme/Kälte – Watte polstert und hält warm. Bei Wiedereröffnung nach langer Ischämie: Hyperkaliämie, Azidose, Myoglobin (Reperfusionssyndrom).',
         '**Hypertonie ohne Symptome** (> 220 mmHg, aber keine Organzeichen): BPR → **keine RR-Senkung**; bei verordneter Dauertherapie ggf. Vorziehen der Medikation.'
-      ], q: 'Themenfeld-4-Kompendium, PDF-S. 24, 27–29; SAA/BPR 2025, PDF-S. 55, 114–117, 120, 131–132' }
+      ], q: 'Themenfeld-4-Kompendium, PDF-S. 24, 27–29; SAA/BPR 2025, PDF-S. 55, 114–117, 120, 131–132' },
+      { t: 'Wie ein Herzinfarkt entsteht', p: [
+        '**Ablauf:** Eine Ablagerung (Plaque) in einer Herzkranzarterie reißt ein → Blutplättchen lagern sich an → ein Gerinnsel (Thrombus) verschließt das Gefäß.',
+        '**Folge:** Der Herzmuskel dahinter bekommt keinen Sauerstoff (Ischämie). Dauert das an, sterben Zellen ab (Nekrose) – zuerst innen, dann durch die ganze Wand. „Zeit ist Muskel.“',
+        '**Gefahren:** Kammerflimmern (besonders in der ersten Stunde), AV-Blöcke, Lungenödem, kardiogener Schock.',
+        '**Darum wirken die Medikamente:** ASS hemmt die Blutplättchen, Heparin hemmt die Gerinnung – beide verhindern, dass das Gerinnsel wächst. Auflösen oder öffnen können es nur Lyse und Herzkatheter.',
+        '**Gefäß und Ort:** Vorderwand (V1–V4) meist vorderer absteigender Ast der linken Herzkranzarterie (RIVA / LAD); Hinterwand unten (II, III, aVF) meist rechte Herzkranzarterie (RCA).'
+      ], q: 'Grundlagenwissen; Themenfeld-4-Kompendium; SAA Acetylsalicylsäure und Heparin, SAA/BPR 2025, PDF-S. 43, 56' }
     ],
     merke: [
       'ACS-Basis: ASS 250 mg i.v. + Heparin 5.000 I.E. i.v. + Morphin bei NRS ≥ 6, PCI-Klinik.',

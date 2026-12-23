@@ -8863,7 +8863,19 @@ window.ET_LERN.themen.push(
         ['P – Pneumothorax', 'Spannungspneu unter Überdruck', 'Auskultation, Entlastung'],
         ['E – Equipment', 'Sauerstoff leer, Gerät defekt', 'auf Beutel umsteigen'],
         ['S – Stacked breaths', 'Auto-PEEP bei Obstruktion', 'diskonnektieren, Ausatmen verlängern']
-      ], q: 'Themenfeld-3-Kompendium, PDF-S. 17' }
+      ], q: 'Themenfeld-3-Kompendium, PDF-S. 17' },
+      { t: 'CPAP und NIV: Startwerte nach BPR', tab: [['', 'Kardiales Lungenödem (Sauerstoffmangel führt)', 'Asthma / COPD (CO₂-Anstieg führt)'],
+        ['Start', 'FiO₂ 1,0 · PEEP 5 mbar · PS 0 mbar (= CPAP)', 'FiO₂ 0,4–1,0 angepasst · PEEP 3 mbar · PS 5 mbar (= NIV)'],
+        ['Steigern', 'zuerst PEEP bis 10 mbar, dann PS 5, ggf. 8–12 mbar', 'PS auf 8–12 mbar, PEEP auf 5–7 mbar'],
+        ['Warum', 'PEEP hält die Lungenbläschen offen: mehr Fläche für den Gasaustausch, weniger Atemarbeit, weniger Rückstrom zum Herzen (Vorlast ↓)', 'PS unterstützt das Einatmen: mehr Luft wird bewegt, CO₂ kann abgeatmet werden'],
+        ['Unterschied SAA / BPR', 'gleich', 'SAA CPAP/NIV: Start mit PEEP 0 bei führender Hyperkapnie. **Für Asthma / COPD gilt der BPR: PEEP 3**']
+      ], q: 'BPR Kardiales Lungenödem S. 144, BPR Bronchialobstruktion S. 124, SAA CPAP/NIV S. 28 (SAA/BPR 2025)' },
+      { t: 'Sauerstoffvorrat berechnen', p: [
+        '**Vorrat (Liter) = Flascheninhalt (Liter) × Druck (bar).** Beispiel: 2-Liter-Flasche mit 200 bar = 400 Liter.',
+        '**Dauer (Minuten) = Vorrat ÷ Flow (l/min).** 400 l bei 10 l/min = 40 Minuten.',
+        '**Reserve abziehen:** Rechne nicht bis null. Mit 20 bar Rest: 2 l × (200 − 20) bar = 360 Liter.',
+        'Zeit für Umlagern und Verzögerungen einplanen; im RTW auf den Fahrzeugvorrat umstecken. Bei Beatmung verbraucht auch das Gerät Sauerstoff.'
+      ], q: 'Grundlagenwissen (Volumen × Druck)' }
     ],
     merke: [
       'Überdruckbeatmung senkt den venösen Rückstrom – im Schock vorsichtig, beim Lungenödem hilfreich.',
@@ -8908,7 +8920,20 @@ window.ET_LERN.themen.push(
         'Der rechte Ventrikel überdehnt, drückt das Septum nach links → **obstruktiver Schock**.',
         'Volumen nur vorsichtig in kleinen Boli – zu viel verschlechtert die Rechtsherzfunktion.',
         'Heparin durch den NotSan nur bei **Wells ≥ 5 UND sPESI ≥ 1**, nach Ausschluss einer Aortendissektion.'
-      ], q: 'Themenfeld-3-Kompendium, PDF-S. 22–23; SAA Heparin (App-Daten)' }
+      ], q: 'Themenfeld-3-Kompendium, PDF-S. 22–23; SAA Heparin (App-Daten)' },
+      { t: 'Atemnot einteilen (BPR Dyspnoe)', tab: [['Was führt?', 'Beispiele', 'Behandlung'],
+        ['Sauerstoffmangel (Oxygenierungsproblem)', 'kardiales Lungenödem, Lungenembolie', 'hochdosierter Sauerstoff, ggf. CPAP'],
+        ['CO₂-Anstieg (Ventilationsproblem)', 'COPD-Exazerbation, Asthma', 'angepasster Sauerstoff, ggf. NIV'],
+        ['Mischform', 'Pneumonie', 'hochdosierter Sauerstoff, ggf. NIV'],
+        ['Erschöpfung erkennen', 'schläfrig oder verwirrt, Atemfrequenz fällt ohne Besserung, flache Atmung, „stille Lunge“, Zyanose, Schaukelatmung, einzelne Wörter', 'Atmung unterstützen, Notarzt']
+      ], q: 'BPR Dyspnoe, SAA/BPR 2025, PDF-S. 96–97; Themenfeld-3-Kompendium, PDF-S. 18–19' },
+      { t: 'Wells und sPESI (BPR Lungenarterienembolie)', tab: [['Score', 'Punkte', 'Bedeutung'],
+        ['Wells', 'Zeichen einer tiefen Venenthrombose 3 · andere Diagnose unwahrscheinlicher 3 · HF > 100/min 1,5 · frische OP oder Immobilisation 1,5 · frühere Thrombose / Embolie 1,5 · Tumor 1 · Bluthusten 1', '**≥ 5 = Lungenembolie wahrscheinlich**'],
+        ['sPESI', 'je 1: Alter > 80 · Krebs · HF ≥ 110/min · RRsys < 100 mmHg · SpO₂ < 90 % · chronische Herz- oder Lungenerkrankung', '**≥ 1 = erhöhtes Risiko** für einen schweren Verlauf'],
+        ['beide erfüllt', 'Heparin 5.000 I.E. i.v., einmalig', 'vorher Kontraindikationen prüfen'],
+        ['Heparin nicht bei', 'HIT, aktiver Blutung, Magengeschwür, V.a. Schlaganfall, Aortensyndrom, großer OP / schwerem Trauma sowie Eingriff an ZNS oder Auge in den letzten 4 Wochen, unkontrollierter schwerer Hypertonie, therapeutischer Antikoagulation', 'Ausnahme Antikoagulation: nur beim ACS'],
+        ['EKG', 'Rechtslagetyp, S-I-Q-III, P-pulmonale, negative T in V1–V3', 'nicht beweisend']
+      ], q: 'BPR Lungenarterienembolie S. 149–150, SAA Heparin S. 56 (SAA/BPR 2025)' }
     ],
     merke: [
       'Silent Chest beim Asthma = lebensbedrohlich, nicht „besser“.',
@@ -8929,6 +8954,7 @@ window.ET_LERN.themen.push(
   }
 );
 window.ET_LERN.fragen.push(
+  ['tf3-beat', 'Eine 2-Liter-Flasche zeigt 170 bar. Wie lange reicht sie bei 10 l/min, wenn 20 bar als Reserve bleiben?', ['30 Minuten', '34 Minuten', '17 Minuten', '60 Minuten'], [0], '2 l × 150 bar = 300 l; 300 l ÷ 10 l/min = 30 Minuten. 34 Minuten wären es ohne Reserve.', 'Grundlagenwissen'],
   // ---- tf3-a
   ['tf3-a', 'Ein Erwachsener hat sich verschluckt, hustet aber kräftig und spricht. Was tust du?', ['zum Husten ermutigen und beobachten', 'sofort Heimlich-Manöver', 'Rückenschläge', 'Laryngoskopie'], [0], 'Wirksamer Husten ist die beste Behandlung.', 'TF3'],
   ['tf3-a', 'Was ist bei unwirksamem Husten eines wachen Erwachsenen richtig?', ['5 Rückenschläge im Wechsel mit 5 Oberbauchkompressionen', 'nur Oberbauchkompressionen', 'sofort Thoraxkompressionen', 'blind mit dem Finger austasten'], [0], 'ERC/BPR: Rückenschläge und Heimlich im Wechsel.', 'TF3'],
@@ -8981,6 +9007,9 @@ window.ET_LERN.fragen.push(
   ['tf3-krank', 'Kann ein Lungenödem Giemen verursachen?', ['ja – „Asthma cardiale“', 'nein, nie', 'nur bei Kindern', 'nur mit Fieber'], [0], 'Vorgeschichte und Blutdruck helfen bei der Abgrenzung.', 'TF3']
 );
 window.ET_LERN.karten.push(
+  ['tf3-krank', 'Lungenembolie: Welche beiden Scores müssen vor der Heparingabe erfüllt sein?', ['Wells-Score ≥ 5 Punkte (Embolie wahrscheinlich)', 'sPESI-Score ≥ 1 Punkt (Risiko für schweren Verlauf)', 'danach Kontraindikationen prüfen, Heparin 5.000 I.E. i.v.'], 'BPR Lungenarterienembolie S. 149'],
+  ['tf3-beat', 'NIV bei COPD: Startwerte nach BPR – und was nennt die SAA?', ['BPR Bronchialobstruktion: PEEP 3 mbar, PS 5 mbar, FiO₂ 0,4–1,0', 'SAA CPAP/NIV bei führender Hyperkapnie: PEEP 0, PS 5 mbar', 'für die COPD gilt der BPR'], 'BPR S. 124, SAA S. 28'],
+  ['tf3-beat', 'Wie berechnest du, wie lange eine Sauerstoffflasche reicht?', ['Flascheninhalt (l) × Druck (bar) = Vorrat in Litern', 'Vorrat ÷ Flow (l/min) = Minuten', 'vorher eine Reserve abziehen, z. B. 20 bar'], 'Grundlagenwissen'],
   // ---- tf3-a
   ['tf3-a', 'Fremdkörper Erwachsener – Vorgehen?', ['Husten wirksam: ermutigen', 'unwirksam: 5 Rückenschläge / 5 Oberbauchkompressionen', 'bewusstlos: CPR 30:2, Laryngoskopie + Magill unter Sicht', 'nach Heimlich ärztlich abklären'], 'TF3'],
   ['tf3-a', 'Fremdkörper Säugling (< 1 Jahr)?', ['5 Rückenschläge in Kopftieflage', '5 Thoraxkompressionen', 'im Wechsel', 'kein Heimlich!'], 'TF3'],
@@ -9250,7 +9279,14 @@ window.ET_LERN.themen.push(
         '**Stanford A** (Aorta ascendens, ca. 2/3): Notfall-OP; Tamponade, Koronarverlegung (inferiorer STEMI möglich). **Stanford B** (nur distal der linken A. subclavia): meist konservativ. Für beide: **kein ASS, kein Heparin**.',
         '**Arterieller Verschluss:** Ischämietoleranz Nerven ca. 2–4 h, Muskel ca. 6 h. An der betroffenen Extremität **keine RR-Messung, Punktion oder i.m.-Injektion**, keine Wärme/Kälte – Watte polstert und hält warm. Bei Wiedereröffnung nach langer Ischämie: Hyperkaliämie, Azidose, Myoglobin (Reperfusionssyndrom).',
         '**Hypertonie ohne Symptome** (> 220 mmHg, aber keine Organzeichen): BPR → **keine RR-Senkung**; bei verordneter Dauertherapie ggf. Vorziehen der Medikation.'
-      ], q: 'Themenfeld-4-Kompendium, PDF-S. 24, 27–29; SAA/BPR 2025, PDF-S. 55, 114–117, 120, 131–132' }
+      ], q: 'Themenfeld-4-Kompendium, PDF-S. 24, 27–29; SAA/BPR 2025, PDF-S. 55, 114–117, 120, 131–132' },
+      { t: 'Wie ein Herzinfarkt entsteht', p: [
+        '**Ablauf:** Eine Ablagerung (Plaque) in einer Herzkranzarterie reißt ein → Blutplättchen lagern sich an → ein Gerinnsel (Thrombus) verschließt das Gefäß.',
+        '**Folge:** Der Herzmuskel dahinter bekommt keinen Sauerstoff (Ischämie). Dauert das an, sterben Zellen ab (Nekrose) – zuerst innen, dann durch die ganze Wand. „Zeit ist Muskel.“',
+        '**Gefahren:** Kammerflimmern (besonders in der ersten Stunde), AV-Blöcke, Lungenödem, kardiogener Schock.',
+        '**Darum wirken die Medikamente:** ASS hemmt die Blutplättchen, Heparin hemmt die Gerinnung – beide verhindern, dass das Gerinnsel wächst. Auflösen oder öffnen können es nur Lyse und Herzkatheter.',
+        '**Gefäß und Ort:** Vorderwand (V1–V4) meist vorderer absteigender Ast der linken Herzkranzarterie (RIVA / LAD); Hinterwand unten (II, III, aVF) meist rechte Herzkranzarterie (RCA).'
+      ], q: 'Grundlagenwissen; Themenfeld-4-Kompendium; SAA Acetylsalicylsäure und Heparin, SAA/BPR 2025, PDF-S. 43, 56' }
     ],
     merke: [
       'ACS-Basis: ASS 250 mg i.v. + Heparin 5.000 I.E. i.v. + Morphin bei NRS ≥ 6, PCI-Klinik.',
@@ -35458,8 +35494,8 @@ window.ET_PRUEF = {
     'k1-hygiene': { t: 'Hygiene & Infektionsschutz', kurz: 'Desinfektion, Schutzausrüstung, Infektionstransport', lern: ['tf10-hyg'] },
     'k1-konzept': { t: 'Algorithmen & Einsatzkonzepte', kurz: 'SAA / BPR anwenden, Großschadenslage', lern: ['tf2-ls', 'tf10-org'], mehr: [['#/leitsymptome', '🩺', 'Leitsymptome', 'Behandlungspfade nach BPR']] },
     // ---------- Klausur 2 (Themenbereich 7)
-    'k2-herz': { t: 'Herz, Kreislauf & EKG', kurz: 'ACS, Rhythmusstörungen, Schock, Sepsis', lern: ['tf4-ekg', 'tf4-rhythm', 'tf4-acs', 'tf4-schock'], mehr: [['#/ekg', '📈', 'EKG-Trainer', 'Rhythmus und STEMI erkennen']] },
-    'k2-atmung': { t: 'Atmung', kurz: 'Asthma, COPD, Lungenödem, Lungenembolie', lern: ['tf3-krank'] },
+    'k2-herz': { t: 'Herz, Kreislauf & EKG', kurz: 'ACS, Rhythmusstörungen, Schock, Sepsis', lern: ['tf4-ekg', 'tf4-rhythm', 'tf4-acs', 'tf4-schock'], dat: 'k2-herz', pre: 'k2h', n: 24, p: 99, mehr: [['#/ekg', '📈', 'EKG-Trainer', 'Rhythmus und STEMI erkennen']] },
+    'k2-atmung': { t: 'Atmung', kurz: 'Asthma, COPD, Lungenödem, Lungenembolie', lern: ['tf3-krank', 'tf3-beat'], dat: 'k2-atmung', pre: 'k2l', n: 23, p: 100 },
     'k2-neuro': { t: 'Neuro, Stoffwechsel, Abdomen, Vergiftung', kurz: 'Schlaganfall, Krampf, Blutzucker, Bauch, Anaphylaxie', lern: ['tf6-neuro', 'tf6-endo', 'tf6-abd', 'tf6-tox', 'tf6-spez'] },
     'k2-trauma': { t: 'Trauma & Umwelt', kurz: 'Polytrauma, SHT, Verbrennung, Unterkühlung', lern: ['tf7-poly', 'tf7-spez', 'tf7-umwelt'] },
     'k2-gruppen': { t: 'Kinder, Geburt, Psychiatrie', kurz: 'Besondere Patientengruppen', lern: ['tf8-kind', 'tf8-gyn', 'tf8-psych'] },
@@ -35736,6 +35772,7 @@ window.ET = window.ET || {};
   }
   const withTasks = () => Object.entries(PR.module).filter(([, m]) => m.dat);
   const MODES = { 5: ['5 Minuten', 'Eine Aufgabe'], 15: ['15 Minuten', 'Drei Aufgaben'], 45: ['45 Minuten', 'Ein ganzer Prüfungsfall'], 120: ['120 Minuten', 'Klausur mit drei Fällen'] };
+  const klTeile = () => PR.teile.filter(t => t.art === 'Schriftlich' && t.module.some(m => PR.module[m].dat));   // Klausuren mit offenen Aufgaben
   const lauf = () => K().lauf;
   const resumeHTML = () => { const L = lauf(); if (!L) return ''; const m = PR.module[L.mod];
     return `<div class="row"><a class="btn primary big" href="#/pruefung/lauf" id="presume">Weitermachen: ${esc(m ? m.t : 'Klausur')} · Aufgabe ${L.i + 1} von ${L.ids.length}</a></div>`; };
@@ -35743,17 +35780,19 @@ window.ET = window.ET || {};
     return ['#/pruefung/teil/' + t.id, t.icon, t.n, `${t.t} · ${t.dauer}${any ? ` · ${any} von ${t.module.length} Modulen begonnen` : ''}`]; };
 
   route(/^\/pruefung$/, () => {
-    const g = (a) => PR.teile.filter(t => t.art === a).map(partRow), src = PR.teile.flatMap(t => { const d = t.module.filter(m => PR.module[m].dat); return !d.length ? [] : d.length === t.module.length ? [t.n + ' (alle Module)'] : d.map(m => PR.module[m].t); });
+    const g = (a) => PR.teile.filter(t => t.art === a).map(partRow), src = PR.teile.flatMap(t => { const d = t.module.filter(m => PR.module[m].dat); return !d.length ? [] : [`${t.n} (${d.length === t.module.length ? 'alle Module' : `${d.length} von ${t.module.length} Modulen`})`]; });
     app().innerHTML = `<div class="pagehead"><h1>Prüfung</h1><p>Vorbereitung nach dem Aufbau des Staatsexamens (NotSan-APrV).</p></div>
       ${resumeHTML()}${countdown()}
       <section class="hubg"><h2 class="tileh">Wie viel Zeit hast du?</h2>
         <div class="ptimes">${Object.entries(MODES).map(([m, [t, s]]) => `<button type="button" class="btn ptime" data-min="${m}"><b>${t}</b><span>${s}</span></button>`).join('')}</div>
+        <div id="pkl" hidden><p>Welche Klausur?</p><div class="row">${klTeile().map(t => `<button type="button" class="btn" data-teil="${t.id}">${esc(t.n)}</button>`).join('')}</div></div>
         <p class="note">Offene Prüfungsaufgaben, bisher aus: ${src.map(esc).join(', ')}. Nur ein paar Karten? <a href="#/karten/lernen">Fällige Karten lernen</a></p></section>
       ${ET.hubGroup('Schriftliche Prüfung', g('Schriftlich'))}
       ${ET.hubGroup('Mündliche und praktische Prüfung', [...g('Mündlich'), ...g('Praktisch')])}
       ${ET.hubGroup('Alles auf einmal', [['#/pruefung/simulation', '🎯', 'Prüfungssimulation', P.exam ? 'Läuft – zur Übersicht der Stationen' : 'Fall, 30 Fragen und Megacode mit Bericht']])}
       <p class="note">Bestanden ist die Prüfung nur, wenn jede Klausur, jeder mündliche Themenbereich und jedes Fallbeispiel mindestens „ausreichend“ ist. Jede nicht bestandene Klausur, die mündliche Prüfung und jedes Fallbeispiel kannst du einmal wiederholen (§§ 9, 15–17 NotSan-APrV).</p>`;
-    $$('.ptime').forEach(b => { b.onclick = () => begin(+b.dataset.min); });
+    $$('.ptime').forEach(b => { b.onclick = () => { if (+b.dataset.min !== 120 || klTeile().length < 2) return begin(+b.dataset.min); $('#pkl').hidden = false; $('#pkl button').focus(); }; });
+    $$('#pkl [data-teil]').forEach(b => { b.onclick = () => begin(120, null, null, b.dataset.teil); });
     $('#pdok').onclick = () => { const v = $('#pd').value; if (!v) return $('#pd').focus(); K().datum = v; save(false); render(); };
     if ($('#pdno')) $('#pdno').onclick = () => { delete K().datum; save(false); render(); };
   });
@@ -35762,8 +35801,10 @@ window.ET = window.ET || {};
     const t = PR.teile.find(x => x.id === id); if (!t) { location.replace('#/pruefung'); return; }
     app().innerHTML = `<div class="pagehead"><a class="btn ghost sm" href="#/pruefung">← Prüfung</a><h1>${esc(t.n)}</h1><p>${esc(t.t)}</p></div>
       <section class="panel"><dl class="facts pfacts"><dt>Dauer</dt><dd>${esc(t.dauer)}</dd><dt>${/\d/.test(t.tb) ? 'Themenbereiche' : 'Inhalt'}</dt><dd>${esc(t.tb)}</dd><dt>Grundlage</dt><dd>${esc(t.par)} NotSan-APrV</dd></dl><p class="note">${esc(t.wie)}</p></section>
+      ${klTeile().includes(t) ? '<div class="row"><button type="button" class="btn primary" id="pkgo">Klausur schreiben · 120 Minuten</button></div>' : ''}
       ${ET.hubGroup('Module', t.module.map(m => { const M = PR.module[m], s = modState(m); return ['#/pruefung/modul/' + m, M.dat ? '📝' : '📖', plain(M.t), `${plain(M.kurz)}${s.any ? ' · ' + stateLine(s) : ''}`, null, M.dat ? 'hl' : '']; }))}
-      ${t.module.every(m => PR.module[m].dat) ? '<p class="note">Zu jedem Modul gibt es eine Lernseite und offene Prüfungsaufgaben. Die Klausur mit 120 Minuten startest du auf der Übersicht.</p>' : t.module.some(m => PR.module[m].dat) ? '<p class="note">Hervorgehoben: Module mit offenen Prüfungsaufgaben. Die übrigen verlinken vorerst, was die App dazu schon hat.</p>' : '<p class="note">Diese Module verlinken, was die App schon hat. Offene Prüfungsaufgaben kommen nach und nach dazu.</p>'}`;
+      ${t.module.every(m => PR.module[m].dat) ? '<p class="note">Zu jedem Modul gibt es eine Lernseite und offene Prüfungsaufgaben.</p>' : t.module.some(m => PR.module[m].dat) ? '<p class="note">Hervorgehoben: Module mit offenen Prüfungsaufgaben. Die übrigen verlinken vorerst, was die App dazu schon hat.</p>' : '<p class="note">Diese Module verlinken, was die App schon hat. Offene Prüfungsaufgaben kommen nach und nach dazu.</p>'}`;
+    if ($('#pkgo')) $('#pkgo').onclick = () => begin(120, null, null, t.id);
   });
 
   route(/^\/pruefung\/modul\/([\w-]+)$/, (id) => {
@@ -35782,7 +35823,7 @@ window.ET = window.ET || {};
     const hash = location.hash;
     load(m.dat).then(D => { if (location.hash !== hash) return;
       $('#pfaelle').innerHTML = `<ul class="pcases">${D.faelle.map(f => { const n = f.aufgaben.length, p = f.aufgaben.reduce((x, a) => x + a.p, 0), d = f.aufgaben.filter(a => T()[a.id]), av = d.length === n ? Math.round(d.reduce((x, a) => x + T()[a.id].l * a.p, 0) / p) : null;
-        return `<li><button type="button" class="hrow" data-fall="${f.id}"><span class="ti" aria-hidden="true">${ET.ico('📝')}</span><span class="ht"><b>${esc(f.titel)}</b><span class="why">${n} Aufgaben · ${p} Punkte · etwa 45 Minuten${av != null ? ` · zuletzt ${av} %` : d.length ? ` · ${d.length} geübt` : ''}</span></span><span class="go" aria-hidden="true">›</span></button></li>`; }).join('')}</ul><p class="note">Ein Fall ist wie ein Teil der Klausur: alle Aufgaben mit Zeit, Auswertung am Ende. Stand der Rechtslage: ${esc(D.stand)}.</p>`;
+        return `<li><button type="button" class="hrow" data-fall="${f.id}"><span class="ti" aria-hidden="true">${ET.ico('📝')}</span><span class="ht"><b>${esc(f.titel)}</b><span class="why">${n} Aufgaben · ${p} Punkte · etwa 45 Minuten${av != null ? ` · zuletzt ${av} %` : d.length ? ` · ${d.length} geübt` : ''}</span></span><span class="go" aria-hidden="true">›</span></button></li>`; }).join('')}</ul><p class="note">Ein Fall ist wie ein Teil der Klausur: alle Aufgaben mit Zeit, Auswertung am Ende. Stand: ${esc(D.stand)}.</p>`;
       $$('[data-fall]').forEach(b => { b.onclick = () => begin(45, id, b.dataset.fall); });
     }).catch(err => { if (location.hash === hash) $('#pfaelle').innerHTML = `<p class="empty">${esc(err.message)}</p>`; });
   });
@@ -35790,10 +35831,10 @@ window.ET = window.ET || {};
   // ---------- Übung starten ----------
   // Auswahl: ungeübte Aufgaben zuerst, dann die schwächsten, dann die am längsten nicht geübten
   const prio = (list) => shuffle(list).sort((x, y) => { const a = T()[x.a.id], b = T()[y.a.id]; return (a ? 1 : 0) - (b ? 1 : 0) || (a && b ? (a.l >= ZIEL) - (b.l >= ZIEL) || a.at - b.at : 0); });
-  async function begin(min, mod, fall) {
+  async function begin(min, mod, fall, teil) {
     const L = lauf();
     if (L && !(await ET.ask('Du hast eine angefangene Übung. Verwerfen und neu beginnen?', 'Neu beginnen', 'Behalten'))) { location.hash = '#/pruefung/lauf'; return; }
-    const pool = withTasks(); if (min === 120 && !mod) return klausur();
+    const pool = withTasks(); if (min === 120 && !mod) return klausur(teil);
     mod = mod || pick(pool);
     const m = PR.module[mod]; let D; try { D = await load(m.dat); } catch (err) { await ET.ask(err.message, 'OK', 'Zurück'); return; }
     let ids;
@@ -35803,9 +35844,9 @@ window.ET = window.ET || {};
     K().lauf = { min, mod, dat: m.dat, ids, i: 0, t0: Date.now(), ph: 'w', txt: {}, chk: {} }; save(false);
     if (location.hash === '#/pruefung/lauf') render(); else location.hash = '#/pruefung/lauf';
   }
-  // 120 Minuten: drei Fälle aus möglichst verschiedenen Modulen eines Prüfungsteils (dem mit den meisten fertigen Modulen); wenig geübte Fälle zuerst
-  async function klausur() {
-    const t = PR.teile.slice().sort((a, b) => b.module.filter(m => PR.module[m].dat).length - a.module.filter(m => PR.module[m].dat).length)[0], mods = t.module.filter(m => PR.module[m].dat);
+  // 120 Minuten: drei Fälle aus möglichst verschiedenen Modulen einer Klausur (gewählt; sonst die mit den meisten fertigen Modulen); wenig geübte Fälle zuerst
+  async function klausur(teil) {
+    const t = klTeile().find(x => x.id === teil) || klTeile().sort((a, b) => b.module.filter(m => PR.module[m].dat).length - a.module.filter(m => PR.module[m].dat).length)[0], mods = t.module.filter(m => PR.module[m].dat);
     let Ds; try { Ds = await Promise.all(mods.map(m => load(PR.module[m].dat))); } catch (err) { await ET.ask(err.message, 'OK', 'Zurück'); return; }
     const seen = (f) => f.aufgaben.filter(a => T()[a.id]).length, q = shuffle(Ds.map(D => shuffle(D.faelle.slice()).sort((a, b) => seen(a) - seen(b)))).sort((a, b) => seen(a[0]) - seen(b[0])), fs = [];
     for (let r = 0; fs.length < 3 && r < 9; r++) q.forEach(l => { if (fs.length < 3 && l[r]) fs.push(l[r]); });
@@ -36213,7 +36254,7 @@ window.ET_ANLEITUNG = {
           ['Meine Begriffe', 'deine eigenen Erklärungen und Notizen zu Medikamenten']
         ] },
         { name: 'Prüfung', href: '#/pruefung', icon: '🎓', text: 'Vorbereitung nach dem Aufbau des Staatsexamens. Trag deinen Prüfungstermin ein und wähle, wie viel Zeit du hast: 5, 15, 45 oder 120 Minuten. Du beantwortest offene Aufgaben – in der App oder auf Papier – und vergleichst sie mit Kernpunkten und Musterlösung. Unterbrichst du, bleibt alles erhalten; bei 45 und 120 Minuten läuft die Zeit weiter. Neu im Thema? Bei 5 und 15 Minuten zeigt dir „Erst kurz lesen“ vorher die passenden Abschnitte.', items: [
-          ['Klausur 1, Klausur 2, Klausur 3', 'je Prüfungsteil Module mit Lernseiten, Quiz und Karten; offene Prüfungsaufgaben gibt es für alle acht Module von Klausur 3, Klausur 1 und 2 folgen'],
+          ['Klausur 1, Klausur 2, Klausur 3', 'je Prüfungsteil Module mit Lernseiten, Quiz und Karten; offene Prüfungsaufgaben gibt es für alle acht Module von Klausur 3 und für zwei Module von Klausur 2 (Herz und Kreislauf, Atmung), die übrigen folgen. Bei 120 Minuten wählst du, welche Klausur du schreibst'],
           ['Mündliche Prüfung und Praktische Prüfung', 'was geprüft wird und womit du es in der App übst'],
           ['Prüfungssimulation', 'Fall, 30 Fragen und Megacode mit Bericht']
         ] },

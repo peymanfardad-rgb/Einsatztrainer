@@ -141,7 +141,19 @@ window.ET_LERN.themen.push(
         ['P – Pneumothorax', 'Spannungspneu unter Überdruck', 'Auskultation, Entlastung'],
         ['E – Equipment', 'Sauerstoff leer, Gerät defekt', 'auf Beutel umsteigen'],
         ['S – Stacked breaths', 'Auto-PEEP bei Obstruktion', 'diskonnektieren, Ausatmen verlängern']
-      ], q: 'Themenfeld-3-Kompendium, PDF-S. 17' }
+      ], q: 'Themenfeld-3-Kompendium, PDF-S. 17' },
+      { t: 'CPAP und NIV: Startwerte nach BPR', tab: [['', 'Kardiales Lungenödem (Sauerstoffmangel führt)', 'Asthma / COPD (CO₂-Anstieg führt)'],
+        ['Start', 'FiO₂ 1,0 · PEEP 5 mbar · PS 0 mbar (= CPAP)', 'FiO₂ 0,4–1,0 angepasst · PEEP 3 mbar · PS 5 mbar (= NIV)'],
+        ['Steigern', 'zuerst PEEP bis 10 mbar, dann PS 5, ggf. 8–12 mbar', 'PS auf 8–12 mbar, PEEP auf 5–7 mbar'],
+        ['Warum', 'PEEP hält die Lungenbläschen offen: mehr Fläche für den Gasaustausch, weniger Atemarbeit, weniger Rückstrom zum Herzen (Vorlast ↓)', 'PS unterstützt das Einatmen: mehr Luft wird bewegt, CO₂ kann abgeatmet werden'],
+        ['Unterschied SAA / BPR', 'gleich', 'SAA CPAP/NIV: Start mit PEEP 0 bei führender Hyperkapnie. **Für Asthma / COPD gilt der BPR: PEEP 3**']
+      ], q: 'BPR Kardiales Lungenödem S. 144, BPR Bronchialobstruktion S. 124, SAA CPAP/NIV S. 28 (SAA/BPR 2025)' },
+      { t: 'Sauerstoffvorrat berechnen', p: [
+        '**Vorrat (Liter) = Flascheninhalt (Liter) × Druck (bar).** Beispiel: 2-Liter-Flasche mit 200 bar = 400 Liter.',
+        '**Dauer (Minuten) = Vorrat ÷ Flow (l/min).** 400 l bei 10 l/min = 40 Minuten.',
+        '**Reserve abziehen:** Rechne nicht bis null. Mit 20 bar Rest: 2 l × (200 − 20) bar = 360 Liter.',
+        'Zeit für Umlagern und Verzögerungen einplanen; im RTW auf den Fahrzeugvorrat umstecken. Bei Beatmung verbraucht auch das Gerät Sauerstoff.'
+      ], q: 'Grundlagenwissen (Volumen × Druck)' }
     ],
     merke: [
       'Überdruckbeatmung senkt den venösen Rückstrom – im Schock vorsichtig, beim Lungenödem hilfreich.',
@@ -186,7 +198,20 @@ window.ET_LERN.themen.push(
         'Der rechte Ventrikel überdehnt, drückt das Septum nach links → **obstruktiver Schock**.',
         'Volumen nur vorsichtig in kleinen Boli – zu viel verschlechtert die Rechtsherzfunktion.',
         'Heparin durch den NotSan nur bei **Wells ≥ 5 UND sPESI ≥ 1**, nach Ausschluss einer Aortendissektion.'
-      ], q: 'Themenfeld-3-Kompendium, PDF-S. 22–23; SAA Heparin (App-Daten)' }
+      ], q: 'Themenfeld-3-Kompendium, PDF-S. 22–23; SAA Heparin (App-Daten)' },
+      { t: 'Atemnot einteilen (BPR Dyspnoe)', tab: [['Was führt?', 'Beispiele', 'Behandlung'],
+        ['Sauerstoffmangel (Oxygenierungsproblem)', 'kardiales Lungenödem, Lungenembolie', 'hochdosierter Sauerstoff, ggf. CPAP'],
+        ['CO₂-Anstieg (Ventilationsproblem)', 'COPD-Exazerbation, Asthma', 'angepasster Sauerstoff, ggf. NIV'],
+        ['Mischform', 'Pneumonie', 'hochdosierter Sauerstoff, ggf. NIV'],
+        ['Erschöpfung erkennen', 'schläfrig oder verwirrt, Atemfrequenz fällt ohne Besserung, flache Atmung, „stille Lunge“, Zyanose, Schaukelatmung, einzelne Wörter', 'Atmung unterstützen, Notarzt']
+      ], q: 'BPR Dyspnoe, SAA/BPR 2025, PDF-S. 96–97; Themenfeld-3-Kompendium, PDF-S. 18–19' },
+      { t: 'Wells und sPESI (BPR Lungenarterienembolie)', tab: [['Score', 'Punkte', 'Bedeutung'],
+        ['Wells', 'Zeichen einer tiefen Venenthrombose 3 · andere Diagnose unwahrscheinlicher 3 · HF > 100/min 1,5 · frische OP oder Immobilisation 1,5 · frühere Thrombose / Embolie 1,5 · Tumor 1 · Bluthusten 1', '**≥ 5 = Lungenembolie wahrscheinlich**'],
+        ['sPESI', 'je 1: Alter > 80 · Krebs · HF ≥ 110/min · RRsys < 100 mmHg · SpO₂ < 90 % · chronische Herz- oder Lungenerkrankung', '**≥ 1 = erhöhtes Risiko** für einen schweren Verlauf'],
+        ['beide erfüllt', 'Heparin 5.000 I.E. i.v., einmalig', 'vorher Kontraindikationen prüfen'],
+        ['Heparin nicht bei', 'HIT, aktiver Blutung, Magengeschwür, V.a. Schlaganfall, Aortensyndrom, großer OP / schwerem Trauma sowie Eingriff an ZNS oder Auge in den letzten 4 Wochen, unkontrollierter schwerer Hypertonie, therapeutischer Antikoagulation', 'Ausnahme Antikoagulation: nur beim ACS'],
+        ['EKG', 'Rechtslagetyp, S-I-Q-III, P-pulmonale, negative T in V1–V3', 'nicht beweisend']
+      ], q: 'BPR Lungenarterienembolie S. 149–150, SAA Heparin S. 56 (SAA/BPR 2025)' }
     ],
     merke: [
       'Silent Chest beim Asthma = lebensbedrohlich, nicht „besser“.',
@@ -207,6 +232,7 @@ window.ET_LERN.themen.push(
   }
 );
 window.ET_LERN.fragen.push(
+  ['tf3-beat', 'Eine 2-Liter-Flasche zeigt 170 bar. Wie lange reicht sie bei 10 l/min, wenn 20 bar als Reserve bleiben?', ['30 Minuten', '34 Minuten', '17 Minuten', '60 Minuten'], [0], '2 l × 150 bar = 300 l; 300 l ÷ 10 l/min = 30 Minuten. 34 Minuten wären es ohne Reserve.', 'Grundlagenwissen'],
   // ---- tf3-a
   ['tf3-a', 'Ein Erwachsener hat sich verschluckt, hustet aber kräftig und spricht. Was tust du?', ['zum Husten ermutigen und beobachten', 'sofort Heimlich-Manöver', 'Rückenschläge', 'Laryngoskopie'], [0], 'Wirksamer Husten ist die beste Behandlung.', 'TF3'],
   ['tf3-a', 'Was ist bei unwirksamem Husten eines wachen Erwachsenen richtig?', ['5 Rückenschläge im Wechsel mit 5 Oberbauchkompressionen', 'nur Oberbauchkompressionen', 'sofort Thoraxkompressionen', 'blind mit dem Finger austasten'], [0], 'ERC/BPR: Rückenschläge und Heimlich im Wechsel.', 'TF3'],
@@ -259,6 +285,9 @@ window.ET_LERN.fragen.push(
   ['tf3-krank', 'Kann ein Lungenödem Giemen verursachen?', ['ja – „Asthma cardiale“', 'nein, nie', 'nur bei Kindern', 'nur mit Fieber'], [0], 'Vorgeschichte und Blutdruck helfen bei der Abgrenzung.', 'TF3']
 );
 window.ET_LERN.karten.push(
+  ['tf3-krank', 'Lungenembolie: Welche beiden Scores müssen vor der Heparingabe erfüllt sein?', ['Wells-Score ≥ 5 Punkte (Embolie wahrscheinlich)', 'sPESI-Score ≥ 1 Punkt (Risiko für schweren Verlauf)', 'danach Kontraindikationen prüfen, Heparin 5.000 I.E. i.v.'], 'BPR Lungenarterienembolie S. 149'],
+  ['tf3-beat', 'NIV bei COPD: Startwerte nach BPR – und was nennt die SAA?', ['BPR Bronchialobstruktion: PEEP 3 mbar, PS 5 mbar, FiO₂ 0,4–1,0', 'SAA CPAP/NIV bei führender Hyperkapnie: PEEP 0, PS 5 mbar', 'für die COPD gilt der BPR'], 'BPR S. 124, SAA S. 28'],
+  ['tf3-beat', 'Wie berechnest du, wie lange eine Sauerstoffflasche reicht?', ['Flascheninhalt (l) × Druck (bar) = Vorrat in Litern', 'Vorrat ÷ Flow (l/min) = Minuten', 'vorher eine Reserve abziehen, z. B. 20 bar'], 'Grundlagenwissen'],
   // ---- tf3-a
   ['tf3-a', 'Fremdkörper Erwachsener – Vorgehen?', ['Husten wirksam: ermutigen', 'unwirksam: 5 Rückenschläge / 5 Oberbauchkompressionen', 'bewusstlos: CPR 30:2, Laryngoskopie + Magill unter Sicht', 'nach Heimlich ärztlich abklären'], 'TF3'],
   ['tf3-a', 'Fremdkörper Säugling (< 1 Jahr)?', ['5 Rückenschläge in Kopftieflage', '5 Thoraxkompressionen', 'im Wechsel', 'kein Heimlich!'], 'TF3'],
