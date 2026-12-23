@@ -8871,22 +8871,22 @@ window.ET_LERN.karten.push(
 window.ET_LERN.quellen.TF3 = 'Themenfeld-3-Kompendium (Sources/Themenfelder)';
 window.ET_LERN.themen.push(
   {
-    sub: 'tf3-a', stand: '23.11.2026',
+    sub: 'tf3-a', stand: '23.12.2026',
     kurz: 'A-Probleme töten in Minuten. Entscheidend ist, **wo** die Verlegung sitzt und **wie gut der Patient noch hustet**: Fremdkörper, Schwellung (Pseudokrupp, Epiglottitis, Anaphylaxie) oder ein verlegtes Tracheostoma brauchen jeweils ein eigenes Vorgehen.',
     abschnitte: [
       { t: 'Fremdkörper beim Erwachsenen', tab: [['Lage', 'Vorgehen'],
-        ['Husten wirksam (spricht, hustet kräftig)', 'zum Husten ermutigen, nichts weiter tun, beobachten'],
-        ['Husten unwirksam, bei Bewusstsein', '**5 Rückenschläge** im Wechsel mit **5 Oberbauchkompressionen** (Heimlich)'],
-        ['bewusstlos', 'hinlegen, **CPR 30:2**; vor dem Beatmen **Laryngoskopie + Magill-Zange unter Sicht**'],
-        ['nach Heimlich', 'immer ärztlich abklären lassen (Verletzung innerer Organe möglich)']
-      ], q: 'Themenfeld-3-Kompendium, PDF-S. 3–5; SAA Laryngoskopie (S. 27)' },
+        ['leicht: antwortet, hustet laut, kann vor dem Husten einatmen', 'zum Husten auffordern, beobachten'],
+        ['schwer: kann nicht antworten, schwerste Atemnot, inspiratorischer Stridor, inverse Atmung (Brust und Bauch bewegen sich gegenläufig)', 'nach vorne beugen: bis zu **5 Schläge** mit der Handwurzel zwischen die Schulterblätter; hilft das nicht: bis zu **5 Oberbauchkompressionen** (Faust zwischen Nabel und Brustkorb, ruckartig nach innen und oben), dann im Wechsel'],
+        ['bewusstlos', 'hinlegen, sofort **Reanimation mit 30 Kompressionen** beginnen; ohne Zeitverlust **Laryngoskopie** und den Fremdkörper mit der Magillzange unter Sicht entfernen, Flüssiges absaugen'],
+        ['danach, auch bei Erfolg', '**immer Transport**: Ein Rest kann in den Atemwegen geblieben sein; nach Oberbauchkompressionen sind auch innere Verletzungen möglich']
+      ], q: 'BPR A-Problem bei Fremdkörperaspiration, SAA/BPR 2025 S. 111–112; SAA Laryngoskopie (S. 27); innere Verletzungen: Themenfeld-3-Kompendium, PDF-S. 3–5' },
       { t: 'Kinder sind anders gebaut', p: [
         'Großer Hinterkopf (Kopf kippt nach vorn – Schulter unterpolstern), große Zunge, Kehlkopf höher.',
         'Engste Stelle bis etwa zum 8.–10. Lebensjahr ist der **Ringknorpel** unterhalb der Stimmritze.',
         'Widerstand ~ 1/r⁴ (Hagen-Poiseuille): **1 mm Schwellung** beim Säugling halbiert den Durchmesser → **16-facher Widerstand**.',
         'Säugling < 1 Jahr: 5 Rückenschläge + **5 Thoraxkompressionen** in Kopftieflage – **keine Oberbauchkompressionen** (Leber!). Kind > 1 Jahr: Rückenschläge + Heimlich.',
-        'Bewusstlos: 5 initiale Beatmungen, dann Reanimation 15:2. Fremdkörper nur entfernen, wenn sichtbar – **kein blindes Austasten**.'
-      ], q: 'Themenfeld-3-Kompendium, PDF-S. 6–7' },
+        'Bewusstlos: **Atemweg öffnen, 5 Beatmungsversuche**, dann Reanimation 15:2 (Erwachsene beginnen dagegen mit 30 Kompressionen). Fremdkörper nur entfernen, wenn sichtbar – **kein blindes Austasten**.'
+      ], q: 'Themenfeld-3-Kompendium, PDF-S. 6–7; BPR A-Problem bei Fremdkörperaspiration, SAA/BPR 2025 S. 112' },
       { t: 'Pseudokrupp oder Epiglottitis?', tab: [['', 'Pseudokrupp', 'Epiglottitis'],
         ['Ursache / Alter', 'viral, meist 6 Mon.–3 J.', 'bakteriell, jedes Alter (ungeimpft)'],
         ['Beginn / Fieber', 'nachts, aus Infekt, leichtes Fieber', 'sehr schnell, hohes Fieber, schwer krank'],
@@ -8898,15 +8898,27 @@ window.ET_LERN.themen.push(
       { t: 'Pseudokrupp behandeln (SAA)', p: [
         'Kind beim Elternteil lassen, beruhigen, Sauerstoff nur vorhalten.',
         'Bei Ruhestridor/Atemnot: **Adrenalin 4 mg vernebeln** (SAA Epinephrin; Repetition nach 10 min möglich).',
-        '**Prednisolon 100 mg rektal** (SAA, Kleinkinder) – wirkt erst nach 30–60 Minuten.',
+        '**Prednisolon 100 mg rektal** (SAA, Kleinkinder) – wirkt verzögert (SAA: erste, unspezifische Effekte nach 10–20 Minuten), darum zuerst vernebeln.',
         'Nach dem Vernebeln kann die Schwellung zurückkommen (**Rebound**) – darum immer in die Kinderklinik.',
         'Epiglottitis: **Hands off** – nichts erzwingen (kein Spatel, kein Zugang am wachen Kind), aufrecht bei den Eltern, Notarzt, Voranmeldung.'
       ], q: 'SAA Epinephrin und Prednisolon (App-Daten); Themenfeld-3-Kompendium, PDF-S. 7' },
       { t: 'Verlegtes Tracheostoma', p: [
-        '**Tracheotomie:** Kehlkopf vorhanden – Mund/Nase und Luftröhre sind noch verbunden.',
-        '**Laryngektomie:** Kehlkopf entfernt – Luftröhre und Rachen **getrennt**. Beatmung **nur über das Halsstoma**.',
-        'Stufen: **Innenkanüle** entfernen → **absaugen** (SAA Endobronchiales Absaugen) → **Cuff entblocken** → **Kanüle ganz entfernen** → Stoma absaugen, neue Kanüle/Tubus → Notfallbeatmung über das Stoma (Kindermaske/Larynxmaske).'
-      ], q: 'Themenfeld-3-Kompendium, PDF-S. 8; SAA Endobronchiales Absaugen (S. 36)' }
+        '**Tracheotomie, Kehlkopf durchgängig** (z. B. nach Langzeitbeatmung): Mund/Nase und Luftröhre sind verbunden, meist **mit** Kanüle. Sauerstoff über das Tracheostoma und zusätzlich über Mund und Nase.',
+        '**Laryngektomie, Kehlkopf verschlossen:** Luftröhre und Rachen sind **getrennt**, meist **ohne** Kanüle. Sauerstoff und Beatmung **nur über das Halsstoma**.',
+        '**Unklar?** Behandeln wie einen verschlossenen Kehlkopf: Sauerstoff über das Tracheostoma. Dieser Weg führt bei beiden in die Lunge.'
+      ], q: 'BPR Atemnot durch verlegtes Tracheostoma, SAA/BPR 2025 S. 121–122' },
+      { t: 'Verlegtes Tracheostoma: Schritte nach BPR', tab: [['Schritt', 'Kehlkopf durchgängig', 'Kehlkopf verschlossen oder unklar'],
+        ['1', 'Aufsätze (z. B. feuchte Nase, Sprechventil) und **Innenkanüle** entfernen', 'gleich'],
+        ['2', 'Absaugkatheter einführen, **endobronchial absaugen**', 'gleich'],
+        ['3 (keine Besserung)', 'Mund und Rachen absaugen, dann geblockte Kanüle **entblocken**', '–'],
+        ['4 (keine Besserung)', '**Kanüle entfernen**', '**Kanüle entfernen**'],
+        ['5 (keine Besserung)', '**Beutel-Masken-Beatmung**, dabei das Tracheostoma mit der Hand verschließen', '**Beutel-Tracheostoma-Beatmung**'],
+        ['6 (keine Besserung)', '**Beutel-Tracheostoma-Beatmung**, dabei Mund und Nase verschließen', '–']
+      ], p: [
+        'Eine verlegte Kanüle, die nicht frei wird, muss bei einem erstickenden Patienten **immer** heraus: Sie ist kein Atemweg mehr, sondern der Verschluss.',
+        'Für die Beatmung am Hals passt eine **Säuglingsmaske** am besten. Kapnografie nutzen: Ausgeatmetes CO₂ zeigt sicher, dass Luft bewegt wird.',
+        'Ziel ist eine ausreichende Atmung **ohne neue Kanüle**. Ein Wechsel ist im Notfall in der Regel nicht nötig, die Intubation über das Tracheostoma ist Aufgabe des Notarztes.'
+      ], q: 'BPR Atemnot durch verlegtes Tracheostoma, SAA/BPR 2025 S. 121–122' }
     ],
     merke: [
       'Solange der Patient wirksam hustet: nur ermutigen und beobachten.',
@@ -8926,7 +8938,7 @@ window.ET_LERN.themen.push(
     quellen: ['Themenfeld-3-Kompendium (Sources/Themenfelder/Themenfeld_3_.pdf), PDF-S. 3–8', 'SAA Laryngoskopie (S. 27), Endobronchiales Absaugen (S. 36)', 'SAA Epinephrin, Prednisolon (App-Daten)']
   },
   {
-    sub: 'tf3-tech', stand: '23.11.2026',
+    sub: 'tf3-tech', stand: '23.12.2026',
     kurz: 'Atemwegssicherung geht **stufenweise**: Kopf und Kiefer richtig lagern, Hilfsmittel (Guedel, Wendl), Beutel-Masken-Beatmung, dann der **extraglottische Atemweg**. Die Intubation ist Aufgabe des Notarztes – der NotSan assistiert und kontrolliert die Lage mit der **Kapnografie**.',
     abschnitte: [
       { t: 'Warum der Atemweg zufällt', p: [
@@ -8958,7 +8970,41 @@ window.ET_LERN.themen.push(
         'Schwierigen Atemweg früh erkennen (z. B. **LEMON**: Look, Evaluate 3-3-2, Mallampati, Obstruktion, Neck).',
         'Kann man weder intubieren noch oxygenieren: **Koniotomie** durch den Arzt (Skalpell – Bougie – Tubus).',
         'Bolus-Suche bei Atemwegsverlegung: **Laryngoskopie + Magill-Zange** ist auch NotSan-Maßnahme (SAA).'
-      ], q: 'Themenfeld-3-Kompendium, PDF-S. 12–14; SAA Laryngoskopie (S. 27)' }
+      ], q: 'Themenfeld-3-Kompendium, PDF-S. 12–14; SAA Laryngoskopie (S. 27)' },
+      { t: 'Atemwegsmanagement Schritt für Schritt (BPR)', p: [
+        '**Atmung reicht nicht**, wenn: SpO₂ unter **90 %**, Zyanose, Atemfrequenz unter **8** oder über **30**/min, Brustkorb bewegt sich auffällig.',
+        '1. **Fremdkörper?** Dann BPR A-Problem bei Fremdkörperaspiration.',
+        '2. **Einfache Maßnahmen:** Sauerstoff, Kopf nach hinten neigen (nicht bei Verdacht auf HWS-Verletzung), Esmarch-Handgriff, Mund absaugen, ggf. Wendltubus; bei Stridor Epinephrin vernebeln.',
+        '3. Reicht nicht: **Beutel-Masken-Beatmung** mit hochdosiertem Sauerstoff, ggf. Guedel- oder Wendltubus, von Anfang an mit **Kapnografie**.',
+        '4. Geht nicht: **optimieren** – Kopf besser lagern, Maske mit zwei Händen halten (doppelter C-Griff), Guedel / Wendl, technische Fehler suchen.',
+        '5. Geht immer noch nicht und **keine Schutzreflexe**: extraglottischer Atemweg. Sind Schutzreflexe da, weiter die Maskenbeatmung optimieren.',
+        'Klappt eine Stufe, dort bleiben: Die Beatmung wird fortgesetzt, bis der Notarzt da ist. Hilft auch der EGA nicht, zurück zur Maske.',
+        'Erfolg heißt: Brustkorb hebt sich seitengleich, typische Kapnografie-Kurve, niedriger Beatmungsdruck, SpO₂ steigt.'
+      ], q: 'BPR Atemwegsmanagement, SAA/BPR 2025 S. 80–81' },
+      { t: 'i-gel einlegen (SAA)', p: [
+        '**Größe** nach Gewicht (Verpackung prüfen): Größe 3 = 30–60 kg, 4 = 50–90 kg, 5 = über 90 kg. Sicht- und Funktionskontrolle, Gleitmittel auf Wasserbasis.',
+        'Kopf **leicht überstrecken**, Kinn herunterdrücken, Erbrochenes entfernen. Die Finger bleiben aus dem Mund.',
+        'Mit gleichmäßigem, sanftem Druck **am harten Gaumen entlang** bis zum spürbaren Widerstand schieben.',
+        'Beatmen, **Lage prüfen**, mit Pflaster fixieren. Beatmungsdruck höchstens **40 mbar**.',
+        'Magensonde über den Absaugkanal einführen und absaugen.',
+        'Passt es nicht: Tiefe prüfen, Kopf lagern, neu platzieren, andere Größe, sonst zurück zur Maske.'
+      ], q: 'SAA Extraglottischer Atemweg – i-gel®, SAA/BPR 2025 S. 26; Größen: Herstellerangabe Intersurgical' },
+      { t: 'Laryngoskopie bei Fremdkörper (SAA)', p: [
+        'Wann: Verdacht auf Verlegung durch einen Fremdkörper, Kreislaufstillstand unklarer Ursache. Nicht, wenn der Patient sich mit **Schutzreflexen** wehrt (Erbrechen, Laryngospasmus).',
+        'Bereitlegen: Macintosh-Spatel, möglichst **Videolaryngoskop**, Magillzange, **Absaugung**, Beutel mit Sauerstoff.',
+        'Kopf lagern (Vorsicht bei HWS-Verletzung), Mund öffnen, Sichtbares entfernen.',
+        'Vom **rechten Mundwinkel** einführen, Zunge **nach links** schieben, nur unter Sicht vorgehen, keinen Kontakt zu den Zähnen.',
+        'Ist der Kehldeckel sichtbar: **in Richtung des Griffs ziehen**, nicht hebeln. Fremdkörper mit der Magillzange fassen, danach noch einmal schauen.',
+        'Risiken: Verletzung von Mund und Rachen, Zahnschäden, Aspiration, Laryngospasmus, **langsamer Puls** durch Reizung des Vagus.'
+      ], q: 'SAA Laryngoskopie, SAA/BPR 2025 S. 27' },
+      { t: 'Endobronchial absaugen (SAA)', p: [
+        'Wann: Sekret, Blut oder Eiter verlegt die Atemwege **und** der Patient ist dadurch in Atemnot. Bei guter Sättigung und ruhiger Atmung verzichten.',
+        'Vorher: jeden Schritt erklären, **Sauerstoff geben**, Monitor anlegen, Mund und Rachen absaugen. **Steril arbeiten**: Hände desinfizieren, sterile Handschuhe, steriler Katheter.',
+        'Beim **Einatmen ohne Sog** vorschieben, bei leichtem Widerstand etwa **1 cm zurück**. Husten ist ein gutes Zeichen: Der Katheter liegt richtig.',
+        'Dann Sog aufbauen und den Katheter **langsam zurückziehen**. Zum Wiederholen einen neuen sterilen Katheter nehmen.',
+        '**Abbrechen** oder pausieren bei langsamem Puls (Reizung des Vagus, ggf. Atropin) und bei einem Krampf der Bronchien.',
+        'Geht genauso über ein Tracheostoma oder einen Tubus.'
+      ], q: 'SAA Endobronchiales Absaugen, SAA/BPR 2025 S. 36' }
     ],
     merke: [
       'Beutel-Masken-Beatmung langsam und mit wenig Druck – sonst wird der Magen beatmet.',
@@ -8977,7 +9023,7 @@ window.ET_LERN.themen.push(
     quellen: ['Themenfeld-3-Kompendium, PDF-S. 9–14', 'SAA Invasive Maßnahmen S. 23–27 (App-Daten)']
   },
   {
-    sub: 'tf3-beat', stand: '23.11.2026',
+    sub: 'tf3-beat', stand: '23.12.2026',
     kurz: 'Beatmung mit **Überdruck** kehrt die normale Atmung um: Sie verbessert den Gasaustausch, senkt aber den venösen Rückstrom. **CPAP/NIV** hält die Alveolen offen und entlastet die Atemmuskulatur – beim kooperativen, spontan atmenden Patienten ohne Schock.',
     abschnitte: [
       { t: 'Spontanatmung und Überdruck', p: [
@@ -8996,15 +9042,27 @@ window.ET_LERN.themen.push(
       { t: 'Maschinelle Beatmung', p: [
         '**Lungenschonend:** Atemzugvolumen ca. **6 ml/kg ideales Körpergewicht** (aus der Körpergröße, nicht dem tatsächlichen Gewicht).',
         'Atemzeitverhältnis normal **1:2**; bei Asthma/COPD **längere Ausatmung** (1:3 bis 1:4), damit die Luft entweichen kann.',
-        '**Auto-PEEP:** Bei Obstruktion bleibt Luft gefangen → Druck steigt, Blutdruck fällt. Abhilfe: Beatmung kurz **diskonnektieren** und ausatmen lassen.'
-      ], q: 'Themenfeld-3-Kompendium, PDF-S. 16' },
+        '**Auto-PEEP:** Bei Obstruktion bleibt Luft gefangen → Druck steigt, Blutdruck fällt. Abhilfe: Beatmung kurz **diskonnektieren** und ausatmen lassen.',
+        '**Damit es nicht wiederkommt:** niedrigere Atemfrequenz, kleines Atemzugvolumen, lange Ausatmung. Der nächste Atemzug kommt erst, wenn die Ausatmung beendet ist.',
+        '**Rechnen:** Atemzugvolumen = 6 ml × ideales Gewicht; Atemminutenvolumen = Atemzugvolumen × Atemfrequenz. Beispiel 60 kg, 12/min: 360 ml × 12 = **4,3 l/min**.'
+      ], q: 'Themenfeld-3-Kompendium, PDF-S. 16; Rechenweg: Grundlagenwissen' },
+      { t: 'Kapnografie lesen', tab: [['Was du siehst', 'Was es bedeutet', 'Was du tust'],
+        ['Rechteck, Wert 35–45 mmHg', 'Atemweg liegt richtig, Beatmung passt', 'weiter überwachen'],
+        ['Kurve ist plötzlich weg (Null)', 'Schlauch ab, Atemweg verrutscht oder verlegt, Atemstillstand, Kreislaufstillstand', 'sofort Patient, Atemweg und Puls prüfen'],
+        ['schräger Anstieg („Haifischflosse“)', 'Luft kommt nur langsam heraus: enge Bronchien', 'Ausatmung verlängern, Bronchien erweitern'],
+        ['Wert steigt langsam', 'es wird zu wenig beatmet', 'Atemminutenvolumen erhöhen'],
+        ['Wert ist zu niedrig oder fällt', 'zu viel beatmet **oder** wenig Blut kommt in der Lunge an (Schock, Lungenembolie)', 'Frequenz **und** Kreislauf prüfen']
+      ], q: 'BPR Atemwegsmanagement S. 81 und Post-ROSC S. 94 (Normwerte), SAA/BPR 2025; Kurvenformen: Themenfeld-1-Kompendium, PDF-S. 26, und Grundlagenwissen' },
       { t: 'Problem unter Beatmung: DOPES', tab: [['Buchstabe', 'Ursache', 'prüfen / tun'],
         ['D – Dislokation', 'Tubus/EGA verrutscht', 'Kapnografie, Lage'],
         ['O – Obstruktion', 'Sekret, Abknicken, Beißen', 'absaugen, Schlauch prüfen'],
         ['P – Pneumothorax', 'Spannungspneu unter Überdruck', 'Auskultation, Entlastung'],
         ['E – Equipment', 'Sauerstoff leer, Gerät defekt', 'auf Beutel umsteigen'],
         ['S – Stacked breaths', 'Auto-PEEP bei Obstruktion', 'diskonnektieren, Ausatmen verlängern']
-      ], q: 'Themenfeld-3-Kompendium, PDF-S. 17' },
+      ], p: [
+        'Zuerst den **Patienten** ansehen, nicht das Gerät. Im Zweifel vom Gerät trennen und mit Beutel und 100 % Sauerstoff weiterbeatmen: Wird es sofort besser, lag es am Gerät oder an gefangener Luft.',
+        'Vorbeugen: Beutel, Maske und Absaugung liegen **immer griffbereit**. Vor der Fahrt Sauerstoffvorrat berechnen, Schläuche sichern, nach **jedem Umlagern** Kapnografie und Atemgeräusche prüfen.'
+      ], q: 'Themenfeld-3-Kompendium, PDF-S. 17; Vorbeugen: Grundlagenwissen' },
       { t: 'CPAP und NIV: Startwerte nach BPR', tab: [['', 'Kardiales Lungenödem (Sauerstoffmangel führt)', 'Asthma / COPD (CO₂-Anstieg führt)'],
         ['Start', 'FiO₂ 1,0 · PEEP 5 mbar · PS 0 mbar (= CPAP)', 'FiO₂ 0,4–1,0 angepasst · PEEP 3 mbar · PS 5 mbar (= NIV)'],
         ['Steigern', 'zuerst PEEP bis 10 mbar, dann PS 5, ggf. 8–12 mbar', 'PS auf 8–12 mbar, PEEP auf 5–7 mbar'],
@@ -9109,8 +9167,13 @@ window.ET_LERN.fragen.push(
   ['tf3-a', 'Welche Prednisolon-Gabe nennt die SAA beim Pseudokrupp des Kleinkinds?', ['100 mg rektal', '2 mg/kg i.v., max. 80 mg', '250 mg i.v.', '1 g i.v.'], [0], '2 mg/kg i.v. (max. 80 mg) gilt bei Bronchialobstruktion ≤ 12 J.', 'SAA Prednisolon'],
   ['tf3-a', 'Warum muss ein Pseudokrupp-Kind nach erfolgreicher Inhalation in die Klinik?', ['Die Schwellung kann nach Abklingen des Adrenalins zurückkehren (Rebound)', 'Weil Adrenalin süchtig macht', 'Nur zur Dokumentation', 'Es muss nicht in die Klinik'], [0], 'Rebound-Phänomen.', 'TF3'],
   ['tf3-a', 'Wie wird ein Patient nach Laryngektomie beatmet?', ['nur über das Halsstoma', 'über Mund und Nase', 'über Mund und Stoma gleichzeitig', 'gar nicht'], [0], 'Rachen und Luftröhre sind getrennt.', 'TF3'],
-  ['tf3-a', 'In welcher Reihenfolge gehst du bei einem verlegten Tracheostoma vor?', ['Innenkanüle entfernen – absaugen – Cuff entblocken – Kanüle entfernen', 'Kanüle entfernen – absaugen – Innenkanüle entfernen', 'sofort Mund-zu-Mund-Beatmung', 'Cuff stärker blocken'], [0], 'Stufenweise, danach Notfallbeatmung über das Stoma.', 'TF3'],
+  ['tf3-a', 'In welcher Reihenfolge gehst du bei einem verlegten Tracheostoma vor?', ['Innenkanüle entfernen – absaugen – Cuff entblocken – Kanüle entfernen', 'Kanüle entfernen – absaugen – Innenkanüle entfernen', 'sofort Mund-zu-Mund-Beatmung', 'Cuff stärker blocken'], [0], 'Stufenweise, bis es besser wird. Danach beatmen: bei durchgängigem Kehlkopf zuerst mit der Maske (Stoma zuhalten), sonst über das Stoma.', 'BPR Tracheostoma, SAA/BPR 2025 S. 121'],
+  ['tf3-a', 'Bei einem Patienten mit verlegtem Tracheostoma weiß niemand, ob der Kehlkopf entfernt wurde. Wie gibst du nach dem BPR Sauerstoff?', ['über das Tracheostoma', 'nur über Mund und Nase', 'erst nach einem Anruf beim Hausarzt', 'gar nicht, bis die Kanüle gewechselt ist'], [0], 'Unklar = behandeln wie bei verschlossenem Kehlkopf. Das Tracheostoma führt in jedem Fall in die Lunge.', 'BPR Tracheostoma, SAA/BPR 2025 S. 121'],
+  ['tf3-a', 'Ein Erwachsener hat sich verschluckt. Welche Zeichen sprechen für eine schwere Atemwegsverlegung?', ['er kann nicht antworten', 'inspiratorischer Stridor', 'inverse Atmung', 'lautes, kräftiges Husten'], [0, 1, 2], 'Lautes Husten und Antworten sprechen für eine leichte Verlegung.', 'BPR Fremdkörperaspiration, SAA/BPR 2025 S. 111'],
   // ---- tf3-tech
+  ['tf3-tech', 'Maskenbeatmung gelingt trotz Optimierung nicht, der Patient würgt aber beim Guedeltubus. Was sagt der BPR Atemwegsmanagement?', ['Maskenbeatmung weiter optimieren', 'keinen extraglottischen Atemweg einlegen', 'sofort einen Larynxtubus einlegen', 'mit der Beatmung warten, bis die Reflexe weg sind'], [0, 1], 'Schutzreflexe sind eine Kontraindikation: Gefahr von Erbrechen und Laryngospasmus.', 'BPR Atemwegsmanagement S. 80; SAA EGA S. 23 (SAA/BPR 2025)'],
+  ['tf3-tech', 'Wie führst du das Laryngoskop nach SAA?', ['vom rechten Mundwinkel, die Zunge wird nach links verlagert', 'unter Sicht vorschieben, nie blind', 'am Griff in dessen Achse ziehen, ohne die Zähne zu berühren', 'an den oberen Schneidezähnen abstützen und hebeln'], [0, 1, 2], 'Hebeln bricht Zähne ab.', 'SAA Laryngoskopie, SAA/BPR 2025 S. 27'],
+  ['tf3-tech', 'Beim endobronchialen Absaugen fällt die Herzfrequenz von 95 auf 40/min. Was tust du?', ['Absaugen sofort unterbrechen', 'Sauerstoff geben und beobachten, ggf. Atropin', 'schneller weitersaugen', 'den Katheter tiefer schieben'], [0, 1], 'Der Katheter reizt den Vagus (Reflexbradykardie).', 'SAA Endobronchiales Absaugen, SAA/BPR 2025 S. 36'],
   ['tf3-tech', 'Warum fällt beim Bewusstlosen der Atemweg zu?', ['Zunge und Weichteile erschlaffen und fallen nach hinten', 'Der Kehlkopf verkrampft immer', 'Die Lunge kollabiert', 'Weil der Puls zu langsam ist'], [0], 'Muskeltonusverlust – Esmarch, Hilfsmittel.', 'TF3'],
   ['tf3-tech', 'Wie öffnest du den Atemweg bei Verdacht auf HWS-Verletzung?', ['Kiefer vorziehen ohne Überstrecken, HWS manuell stabilisieren', 'Kopf stark überstrecken', 'Kopf zur Seite drehen', 'Kopf beugen'], [0], 'Manuelle In-line-Stabilisierung.', 'TF3'],
   ['tf3-tech', 'Was verhindert Luft im Magen bei der Beutel-Masken-Beatmung?', ['langsam und mit wenig Druck beatmen', 'schnell und kräftig beatmen', 'möglichst große Volumina', 'Maske locker halten'], [0], 'Zu hoher Druck öffnet die Speiseröhre.', 'TF3'],
@@ -9133,6 +9196,8 @@ window.ET_LERN.fragen.push(
   ['tf3-beat', 'Welches Atemzugvolumen gilt als lungenschonend?', ['ca. 6 ml/kg ideales Körpergewicht', '10–12 ml/kg tatsächliches Gewicht', '500 ml bei jedem Erwachsenen', '3 ml/kg'], [0], 'Ideales Gewicht aus der Körpergröße.', 'TF3'],
   ['tf3-beat', 'Warum braucht ein Asthmatiker unter Beatmung eine lange Ausatmung?', ['damit die gefangene Luft entweichen kann (Auto-PEEP vermeiden)', 'weil er mehr Sauerstoff braucht', 'damit der Puls sinkt', 'weil die Einatmung schwerer ist'], [0], 'I:E bei Obstruktion etwa 1:3 bis 1:4.', 'TF3'],
   ['tf3-beat', 'Ein beatmeter COPD-Patient wird plötzlich hypoton, die Drücke steigen. Was hilft bei Auto-PEEP?', ['kurz diskonnektieren und ausatmen lassen', 'Frequenz erhöhen', 'größere Volumina', 'mehr PEEP'], [0], 'Danach langsamer beatmen.', 'TF3'],
+  ['tf3-beat', 'Beatmeter Patient, ideales Körpergewicht 65 kg, 6 ml/kg, Atemfrequenz 12/min. Wie groß ist das Atemminutenvolumen?', ['etwa 4,7 Liter', 'etwa 3,9 Liter', 'etwa 7,8 Liter', 'etwa 0,4 Liter'], [0], '65 × 6 ml = 390 ml; 390 ml × 12 = 4.680 ml.', 'Grundlagenwissen'],
+  ['tf3-beat', 'Die Kapnografie zeigt einen schrägen Anstieg wie eine Haifischflosse. Was bedeutet das?', ['Die Bronchien sind eng, Luft kommt langsam heraus', 'Der Tubus liegt in der Speiseröhre', 'Der Schlauch hat sich gelöst', 'Es wird zu viel beatmet'], [0], 'Ausatmung verlängern und Bronchien erweitern.', 'Themenfeld-1-Kompendium, PDF-S. 26'],
   ['tf3-beat', 'Wofür steht P im DOPES-Schema?', ['Pneumothorax', 'Pulslosigkeit', 'PEEP', 'Pupillen'], [0], 'D Dislokation, O Obstruktion, P Pneumothorax, E Equipment, S Stacked breaths.', 'TF3'],
   // ---- tf3-krank
   ['tf3-krank', 'Was bedeutet eine „Silent Chest“ beim schweren Asthma?', ['kaum noch Luftbewegung – lebensbedrohlich', 'Besserung des Anfalls', 'Lungenödem', 'Pneumothorax'], [0], 'Erschöpfung droht – Notarzt.', 'TF3'],
@@ -9157,17 +9222,22 @@ window.ET_LERN.karten.push(
   ['tf3-a', 'Pseudokrupp vs. Epiglottitis – Kernunterschied?', ['Pseudokrupp: bellender Husten, heiser, langsam, wenig Fieber', 'Epiglottitis: kaum Husten, Speichelfluss, hohes Fieber, schnell', 'Epiglottitis: Rachen nicht inspizieren'], 'TF3'],
   ['tf3-a', 'Pseudokrupp – Therapie nach SAA?', ['beruhigen, beim Elternteil lassen', 'Adrenalin 4 mg vernebeln', 'Prednisolon 100 mg rektal (Kleinkinder)', 'immer Transport (Rebound)'], 'SAA Epinephrin, Prednisolon'],
   ['tf3-a', 'Kindlicher Atemweg – Besonderheiten?', ['großer Hinterkopf', 'große Zunge, hoher Kehlkopf', 'engste Stelle: Ringknorpel', 'kleine Schwellung = großer Widerstand (1/r⁴)'], 'TF3'],
+  ['tf3-a', 'Tracheostoma verlegt, aber du weißt nicht, ob der Kehlkopf durchgängig ist. Was gilt nach dem BPR?', ['behandeln wie einen verschlossenen Kehlkopf', 'Sauerstoff über das Tracheostoma', 'Grund: dieser Weg führt bei beiden Formen in die Lunge'], 'BPR Tracheostoma, SAA/BPR 2025 S. 121'],
   ['tf3-a', 'Tracheotomie vs. Laryngektomie?', ['Tracheotomie: Kehlkopf da, Verbindung Mund/Nase–Trachea besteht', 'Laryngektomie: Kehlkopf weg, nur Halsatmung', 'Laryngektomie: nur über das Stoma beatmen'], 'TF3'],
-  ['tf3-a', 'Verlegtes Tracheostoma – Stufen?', ['Innenkanüle entfernen', 'absaugen', 'Cuff entblocken', 'Kanüle entfernen', 'Stoma absaugen, neue Kanüle/Tubus', 'über das Stoma beatmen'], 'TF3'],
+  ['tf3-a', 'Verlegtes Tracheostoma – Stufen?', ['Innenkanüle entfernen', 'absaugen', 'Cuff entblocken (Kehlkopf durchgängig)', 'Kanüle entfernen', 'beatmen – keine neue Kanüle nötig'], 'BPR Tracheostoma, SAA/BPR 2025 S. 121–122'],
   // ---- tf3-tech
   ['tf3-tech', 'Guedel vs. Wendl?', ['Guedel: Mundwinkel–Ohrläppchen, nur ohne Schutzreflexe', 'Wendl: Nasenspitze–Ohrläppchen, besser toleriert', 'Wendl nicht bei Schädelbasisbruch'], 'TF3'],
   ['tf3-tech', 'Extraglottischer Atemweg – Indikation und Kontraindikation (SAA)?', ['Indikation: Kreislaufstillstand; Bewusstlosigkeit ohne Schutzreflexe mit Ateminsuffizienz', 'KI: erhaltene Schutzreflexe, komplette obere Verlegung'], 'SAA Extraglottischer Atemweg'],
   ['tf3-tech', 'Lagekontrolle – sicher und unsicher?', ['sicher: Kapnografie-Kurve über mehrere Atemzüge', 'unsicher: Thoraxheben, Auskultation, Beschlag, SpO₂', 'nach jeder Umlagerung neu prüfen'], 'TF3'],
   ['tf3-tech', 'Beutel-Masken-Beatmung – worauf achten?', ['C-Griff, ggf. beidhändig', 'Atemweg offen (Esmarch, Guedel)', 'langsam und mit wenig Druck', 'Thoraxheben beobachten'], 'TF3'],
+  ['tf3-tech', 'BPR Atemwegsmanagement: Wann reicht die Atmung nicht aus?', ['SpO₂ unter 90 %', 'Zyanose', 'Atemfrequenz unter 8 oder über 30/min', 'Brustkorb bewegt sich auffällig'], 'BPR Atemwegsmanagement, SAA/BPR 2025 S. 80'],
+  ['tf3-tech', 'Maskenbeatmung klappt nicht – was verbesserst du, bevor du einen extraglottischen Atemweg einlegst?', ['Kopf besser lagern', 'Maske mit zwei Händen halten (doppelter C-Griff)', 'Guedel- oder Wendltubus', 'technische Fehler ausschließen'], 'BPR Atemwegsmanagement, SAA/BPR 2025 S. 80'],
+  ['tf3-tech', 'Endobronchiales Absaugen: Wann mit Sog, wann ohne?', ['vorschieben beim Einatmen ohne Sog', 'bei leichtem Widerstand etwa 1 cm zurück', 'nur beim langsamen Zurückziehen mit Sog'], 'SAA Endobronchiales Absaugen, SAA/BPR 2025 S. 36'],
   ['tf3-tech', 'LEMON?', ['Look – äußerer Eindruck', 'Evaluate 3-3-2', 'Mallampati', 'Obstruktion', 'Neck – HWS-Beweglichkeit'], 'TF3'],
   ['tf3-tech', 'Atemwegsmaßnahmen – wer macht was?', ['NotSan: Lagerung, Hilfsmittel, BMB, EGA, Laryngoskopie + Magill (Bolus)', 'Notarzt: Narkose-Intubation, Koniotomie'], 'SAA Invasive Maßnahmen'],
   // ---- tf3-beat
   ['tf3-beat', 'CPAP/NIV – Kontraindikationen (SAA)?', ['bewusstlos / unkooperativ', 'keine Spontanatmung', 'Spannungspneumothorax', 'Erbrechen, Verlegung, GI-Blutung, Ileus', 'Gesichtsverletzung', 'Schock: RRsys < 90 mmHg'], 'SAA CPAP/NIV'],
+  ['tf3-beat', 'Kapnografie: Die Kurve ist plötzlich weg. Woran denkst du?', ['Schlauch hat sich gelöst', 'Atemweg verrutscht oder verlegt', 'Atemstillstand oder Kreislaufstillstand', 'also: sofort Patient, Atemweg und Puls prüfen'], 'Grundlagenwissen'],
   ['tf3-beat', 'CPAP vs. NIV?', ['CPAP: kontinuierlicher Druck, Patient atmet selbst', 'NIV: zusätzlich Druckunterstützung beim Einatmen'], 'TF3'],
   ['tf3-beat', 'Überdruckbeatmung – Wirkung auf den Kreislauf?', ['venöser Rückstrom ↓ (Vorlast ↓)', 'Blutdruck kann fallen', 'beim Lungenödem erwünscht'], 'TF3'],
   ['tf3-beat', 'Lungenschonende Beatmung?', ['ca. 6 ml/kg ideales Körpergewicht', 'I:E 1:2, bei Obstruktion 1:3–1:4', 'PEEP'], 'TF3'],
@@ -9917,10 +9987,24 @@ window.ET_LERN.themen.push(
         '5 Initialbeatmungen mit **ca. 1 s** Inspirationszeit und **FiO₂ 1,0**, AZV **6–8 ml/kg ideales KG**; Beutel-Maske primär (ggf. 2-Helfer-Technik), i-gel erwägen',
         'Kopf: Säugling Neutralposition, Kleinkind leichte Reklination; Pulskontrolle (A. brachialis) max. 10 s – im Zweifel starten',
         'i.o. (proximale Tibia), wenn i.v. nach **2 Versuchen in höchstens 5 min** nicht gelingt; nach jeder Gabe nachspülen',
+        '**i.o. richtig setzen:** Schienbein oben, auf der **Innenseite neben der Tuberositas tibiae**, senkrecht zum Knochen. Nicht bei Bruch dieses Knochens, früherer Punktion am selben Knochen, Infektion oder schwerer Weichteilverletzung dort. Danach mit etwa **10 ml** Vollelektrolytlösung spülen, Lidocain gibt hier nicht der NotSan (SAA)',
         'Defibrillation **4 J/kgKG ab dem 1. Schock** (z. B. 11 kg → 44 J, nächste Gerätestufe), Kinder-Pads beim Kleinkind anterior-posterior',
         '**Amiodaron nicht unter 3 Jahren** (Benzylalkohol) → **Lidocain 1 mg/kgKG** nach dem 3., **0,5 mg/kgKG** nach dem 5. Schock (keine Altersgrenze)',
         'Epinephrin 1 mg auf 10 ml (0,1 mg/ml) → **0,1 ml/kg** = 0,01 mg/kg; VEL **10 ml/kgKG** (Wdh. möglich)',
         '4 Hs inkl. **Hypoglykämie**: BZ messen, besonders nach Brechdurchfall'], q: 'SAA/BPR 2025, PDF-S. 22, 44, 49, 59, 71, 87–88; Kompendium A3 Reanimation Pädiatrie, PDF-S. 2, 8–9' },
+      { t: 'Rechenbeispiel: Kind mit 15 kg', tab: [['Maßnahme', 'Regel', 'bei 15 kg'],
+        ['Defibrillation', '4 J/kgKG', '**60 J** (sonst nächste Gerätestufe)'],
+        ['Epinephrin', '0,01 mg/kgKG', '**0,15 mg** = 1,5 ml der Verdünnung 1 mg auf 10 ml'],
+        ['Vollelektrolytlösung', '10 ml/kgKG', '**150 ml**'],
+        ['Lidocain nach dem 3. Schock', '1 mg/kgKG', '**15 mg**; nach dem 5. Schock 0,5 mg/kgKG = 7,5 mg'],
+        ['Amiodaron nach dem 3. Schock', '5 mg/kgKG, erst ab 3 Jahren', '**75 mg** (Kind ist 3 Jahre oder älter)']
+      ], q: 'SAA/BPR 2025, PDF-S. 44, 49, 59, 71, 87–88; Verdünnung: Kompendium A3 Reanimation Pädiatrie, PDF-S. 8–9' },
+      { t: 'Eltern bei der Kinderreanimation', p: [
+        'Eine Person aus dem Team kümmert sich **nur um die Eltern**. Sie dürfen dabeibleiben, wenn sie das möchten und die Arbeit nicht behindern.',
+        'Kurze, ehrliche Sätze: „Ihr Kind atmet nicht selbst. Wir beatmen es und drücken auf das Herz.“ **Keine falschen Versprechen** und keine Schuldzuweisung.',
+        'Früh **PSNV / Kriseninterventionsteam** nachfordern und klären, wie die Eltern in die Klinik kommen (nicht selbst fahren).',
+        'Wichtiges nebenbei erfragen: Was ist passiert, wie lange, Vorerkrankungen, Gewicht.'
+      ], q: 'GRC/ERC Reanimation 2025 – Leitlinien kompakt, PDF-S. 202, 222 (Anwesenheit ermöglichen); Gespräch: Grundlagenwissen' },
       { t: 'Frühgeborene, Mimics, Abbruch, SIDS', p: [
         '**Frühgeborene (< 37+0 SSW): nicht abtrocknen**, direkt in Wärmefolie (silberne Seite zum Kind), Kopf bedecken, RTW **> 25 °C**',
         'APGAR bei Frühgeborenen nicht anwenden (Kompendium); APGAR 7–10 normal, 4–6 mäßige, 0–3 schwere Depression',
@@ -10135,6 +10219,7 @@ window.ET_LERN.fragen.push(
   ['tf5-pls', 'Kind mit refraktärem VF nach mehr als 6 Schocks: Was erlaubt der BPR?', ['schrittweise Erhöhung der Energie bis max. 8 J/kgKG', 'sofort 360 J unabhängig vom Gewicht', 'Defibrillation einstellen', 'Energie auf 2 J/kgKG senken'], [0], 'Standard 4 J/kgKG biphasisch.', 'SAA/BPR 2025, PDF-S. 88'],
   ['tf5-pls', 'Welche Beatmungsfrequenz nach Intubation gilt beim Kind von 1–8 Jahren?', ['20/min', '10/min', '25/min', '40/min'], [0], 'Säugling 25, 8–12 J. 15, > 12 J. 10/min.', 'SAA/BPR 2025, PDF-S. 88'],
   ['tf5-pls', 'Wann legst du beim Kind unter Reanimation einen i.o.-Zugang?', ['wenn i.v. nach zwei Versuchen in höchstens 5 min nicht gelingt', 'wenn i.v. ohne Erfolgsaussicht ist', 'nur nach Rücksprache mit dem Kinderarzt', 'nie bei Kindern unter 6 Jahren'], [0, 1], 'Beim Neugeborenen ist i.o. sogar der primäre Zugang.', 'SAA/BPR 2025, PDF-S. 88, 92'],
+  ['tf5-pls', 'Kind mit 20 kg und Kammerflimmern: Mit wie viel Joule defibrillierst du, und wie viel Epinephrin bekommt es i.v. / i.o. pro Gabe?', ['80 J und 0,2 mg', '80 J und 2 mg', '40 J und 0,2 mg', '40 J und 1 mg'], [0], '4 J/kgKG und 0,01 mg/kgKG.', 'SAA/BPR 2025 S. 49, 87–88'],
   ['tf5-pls', 'Welche zusätzlichen reversiblen Ursachen nennt der PLS-BPR gegenüber ALS?', ['Hypoglykämie', 'Hyperthermie', 'Hypertonie', 'Hyperventilation'], [0, 1], 'Außerdem 4 Hs und HITS wie beim Erwachsenen.', 'SAA/BPR 2025, PDF-S. 88'],
   ['tf5-pls', 'Erstversorgung: Wann wird ein Neugeborenes sofort abgenabelt?', ['wenn es nicht atmet oder nicht schreit', 'bei Schnappatmung / schwachem Tonus / HF < 100', 'immer nach genau 60 Sekunden', 'nie vor der Plazentageburt'], [0, 1], 'Sonst bis zu 60 Sekunden abwarten.', 'SAA/BPR 2025, PDF-S. 89–90'],
   ['tf5-pls', 'Welche Zielwerte gelten für die präduktale SpO₂ des Neugeborenen?', ['2 min 60 %', '5 min 85 %', '10 min 90 %', '2 min 95 %'], [0, 1, 2], '3 min 70 %, 4 min 80 %.', 'SAA/BPR 2025, PDF-S. 89'],
@@ -10313,6 +10398,7 @@ window.ET_LERN.karten.push(
   ['tf5-als', 'Feines Kammerflimmern oder Asystolie?', ['Feinflimmern kann wie eine Nulllinie aussehen', 'Gain erhöhen, Elektroden/Kabel prüfen, 2. Ableitung', 'Kein Schock auf Verdacht', 'Im Zweifel ohne Schock weiter drücken'], 'TF5'],
   ['tf5-als', 'Ende eines CPR-Zyklus im Team (High-Performance-CPR)?', ['~1:30 Medikament vorbereiten', '~1:45 Defi unter laufender CPR vorladen', '2:00 kurze Analyse, ggf. Schock', 'Sofort weiterdrücken, Helferwechsel, Medikament + VEL'], 'TF5; SAA/BPR 2025, PDF-S. 85–86'],
   ['tf5-als', 'Kompendium Themenfeld 5 vs. SAA bei Erwachsenen?', ['Defi-Energie: laut Herstellerangabe (nicht pauschal 150–200 J bis 360 J)', 'Calcium/Bicarbonat bei Hyperkaliämie: keine SAA – Notarzt', 'Nachspülen mit VEL (SAA ohne Mengenangabe)'], 'SAA/BPR 2025, PDF-S. 33, 49'],
+  ['tf5-pls', 'i.o.-Zugang am Schienbein: Wo stichst du, und wann nicht?', ['proximale Tibia, innen neben der Tuberositas tibiae', 'senkrecht zum Knochen', 'nicht: Bruch oder frühere Punktion an diesem Knochen, Infektion, schwerer Weichteilschaden', 'danach mit etwa 10 ml spülen'], 'SAA i.o.-Zugang, SAA/BPR 2025 S. 22'],
   ['tf5-pls', 'Pädiatrisches Beurteilungsdreieck (PAT)?', ['Aussehen – TICLS: Tonus, Interaktion, Tröstbarkeit, Blick, Sprechen/Schreien', 'Atemarbeit: Einziehungen, Stridor, Stöhnen, Nasenflügeln', 'Hautdurchblutung: Blässe, Marmorierung, Zyanose', 'Gewicht: Notfallband oder (Alter + 4) × 2 kg'], 'TF5'],
   ['tf5-pls', 'Primäre vs. sekundäre Apnoe beim Neugeborenen?', ['Primär: HF fällt, Stimulation und freie Atemwege reichen oft', 'Nach Schnappatmung: sekundäre Apnoe mit Bradykardie und RR-Abfall', 'Dann hilft nur Beatmung (5 Blähhübe, dann AF 30/min)'], 'TF5; SAA/BPR 2025, PDF-S. 92'],
   ['tf5-pls', 'Kompendium Themenfeld 5 vs. BPR bei Kindern und Neugeborenen?', ['i.o.: nach 2 Versuchen in ≤ 5 min (nicht „nach 60 s“)', 'NLS: i.o. primär, Nabelvenenkatheter nur durch Ausgebildete', 'Jedes Frühgeborene (< 37 + 0) ohne Abtrocknen in Folie (nicht nur < 32 SSW)', 'Abnabeln: Klemmen 15–20 cm vom Nabel'], 'SAA/BPR 2025, PDF-S. 88, 90, 92'],
@@ -35763,8 +35849,8 @@ window.ET_PRUEF = {
   module: {
     // ---------- Klausur 1 (Themenbereiche 2 und 4)
     'k1-basis': { t: 'Basismaßnahmen & Gefahrenabwehr', kurz: 'Eigenschutz, <c>ABCDE, Lagerung und Transport', lern: ['tf2-abcde', 'tf10-org'], mehr: [['#/herangehensweise', '🧭', 'Herangehensweise', 'Von der Einsatzstelle bis zur Übergabe']] },
-    'k1-atemweg': { t: 'Atemweg & Beatmung', kurz: 'Hilfsmittel, Techniken, CPAP / NIV', lern: ['tf3-a', 'tf3-tech', 'tf3-beat'], mehr: [['#/invasiv', '💉', 'Invasive Maßnahmen', 'Schritt für Schritt nach SAA']] },
-    'k1-rea': { t: 'Reanimation', kurz: 'ALS, PLS, NLS und die Phase danach', lern: ['tf5-als', 'tf5-pls', 'tf5-rosc', 'tf5-bes'], mehr: [['#/reanimation/megacode', '⚡', 'Megacode', 'Szenarien nach ALS und PLS']] },
+    'k1-atemweg': { t: 'Atemweg & Beatmung', kurz: 'Hilfsmittel, Techniken, CPAP / NIV', lern: ['tf3-a', 'tf3-tech', 'tf3-beat'], dat: 'k1-atemweg', pre: 'k1a', n: 32, p: 136, mehr: [['#/invasiv', '💉', 'Invasive Maßnahmen', 'Schritt für Schritt nach SAA']] },
+    'k1-rea': { t: 'Reanimation', kurz: 'ALS, PLS, NLS und die Phase danach', lern: ['tf5-als', 'tf5-pls', 'tf5-rosc', 'tf5-bes'], dat: 'k1-rea', pre: 'k1r', n: 40, p: 169, mehr: [['#/reanimation/megacode', '⚡', 'Megacode', 'Szenarien nach ALS und PLS']] },
     'k1-technik': { t: 'Zugänge & invasive Maßnahmen', kurz: 'i.v., i.o., Tourniquet, Beckenschlinge, Entlastungspunktion', lern: ['tf9-inv'], mehr: [['#/skills', '🖐️', 'Skill-Trainer', 'Maßnahmen in der richtigen Reihenfolge']] },
     'k1-hygiene': { t: 'Hygiene & Infektionsschutz', kurz: 'Desinfektion, Schutzausrüstung, Infektionstransport', lern: ['tf10-hyg'] },
     'k1-konzept': { t: 'Algorithmen & Einsatzkonzepte', kurz: 'SAA / BPR anwenden, Großschadenslage', lern: ['tf2-ls', 'tf10-org'], mehr: [['#/leitsymptome', '🩺', 'Leitsymptome', 'Behandlungspfade nach BPR']] },
@@ -36529,7 +36615,7 @@ window.ET_ANLEITUNG = {
           ['Meine Begriffe', 'deine eigenen Erklärungen und Notizen zu Medikamenten']
         ] },
         { name: 'Prüfung', href: '#/pruefung', icon: '🎓', text: 'Vorbereitung nach dem Aufbau des Staatsexamens. Trag deinen Prüfungstermin ein und wähle, wie viel Zeit du hast: 5, 15, 45 oder 120 Minuten. Du beantwortest offene Aufgaben – in der App oder auf Papier – und vergleichst sie mit Kernpunkten und Musterlösung. Unterbrichst du, bleibt alles erhalten; bei 45 und 120 Minuten läuft die Zeit weiter. Neu im Thema? Bei 5 und 15 Minuten zeigt dir „Erst kurz lesen“ vorher die passenden Abschnitte.', items: [
-          ['Klausur 1, Klausur 2, Klausur 3', 'je Prüfungsteil Module mit Lernseiten, Quiz und Karten; offene Prüfungsaufgaben gibt es für alle Module von Klausur 2 und Klausur 3, Klausur 1 folgt. Bei 120 Minuten wählst du, welche Klausur du schreibst'],
+          ['Klausur 1, Klausur 2, Klausur 3', 'je Prüfungsteil Module mit Lernseiten, Quiz und Karten; offene Prüfungsaufgaben gibt es für alle Module von Klausur 2 und Klausur 3, bei Klausur 1 schon für Atemweg & Beatmung und Reanimation. Bei 120 Minuten wählst du, welche Klausur du schreibst'],
           ['Mündliche Prüfung und Praktische Prüfung', 'was geprüft wird und womit du es in der App übst'],
           ['Prüfungssimulation', 'Fall, 30 Fragen und Megacode mit Bericht']
         ] },
