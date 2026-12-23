@@ -25,7 +25,17 @@ window.ET = window.ET || {};
       document.head.appendChild(s);
     });
   }
+  // Klausur mit Fällen aus mehreren Modulen: Dateien zusammenführen
+  const loadAll = (dat) => Array.isArray(dat) ? Promise.all(dat.map(load)).then(a => ({ faelle: a.flatMap(d => d.faelle) })) : load(dat);
+  const modOf = (id) => Object.keys(PR.module).find(k => PR.module[k].pre && id.startsWith(PR.module[k].pre + '-'));
   const tasksOf = (D) => D.faelle.flatMap(f => f.aufgaben.map(a => ({ f, a })));
+  // „Erst kurz lesen“ (1.166.0): Abschnitte der Lernseiten, die zu den Aufgaben gehören (Feld les = Titel des Abschnitts in einer Lernseite des Moduls)
+  function lesen(mod, D, ids) {
+    const out = [];
+    ids.forEach(id => { const x = find(D, id), t = x && x.a.les; if (!t || out.some(o => o.a.t === t)) return;
+      for (const sub of PR.module[mod].lern || []) { const i = ((THEMEN[sub] || {}).abschnitte || []).findIndex(a => a.t === t); if (i >= 0) { out.push({ sub, i, a: THEMEN[sub].abschnitte[i] }); break; } } });
+    return out;
+  }
   const find = (D, id) => tasksOf(D).find(x => x.a.id === id);
   const maxP = (a) => a.p;
   const ticked = (a, idx) => Math.min(a.p, (idx || []).reduce((s, i) => s + (a.punkte[i] ? a.punkte[i].p : 0), 0));
@@ -48,6 +58,7 @@ window.ET = window.ET || {};
       });
     });
     if (mod) { const all = tasksOf(D); if (mod.n !== all.length || mod.p !== all.reduce((s, x) => s + x.a.p, 0)) e(`n / p in _index.js passen nicht (${all.length} Aufgaben, ${all.reduce((s, x) => s + x.a.p, 0)} Punkte)`);
+      const mid = Object.keys(PR.module).find(k => PR.module[k] === mod); all.forEach(x => { if (!lesen(mid, D, [x.a.id]).length) e(`${x.a.id}: Abschnitt „${x.a.les || '–'}“ (les) steht in keiner Lernseite des Moduls`); });
       if (all.some(x => !x.a.id.startsWith(mod.pre + '-'))) e('Aufgaben-ids passen nicht zu pre'); }
     return bad;
   }
@@ -82,10 +93,10 @@ window.ET = window.ET || {};
       <div class="row"><label class="field">Erster Prüfungstag <input type="date" id="pd" value="${d || ''}"></label><button type="button" class="btn primary" id="pdok">Speichern</button>${d ? '<button type="button" class="btn ghost" id="pdno">Entfernen</button>' : ''}</div></details>`;
   }
   const withTasks = () => Object.entries(PR.module).filter(([, m]) => m.dat);
-  const MODES = { 5: ['5 Minuten', 'Eine Aufgabe'], 15: ['15 Minuten', 'Drei Aufgaben'], 45: ['45 Minuten', 'Ein ganzer Prüfungsfall'], 120: ['120 Minuten', 'Klausur mit Zeit'] };
+  const MODES = { 5: ['5 Minuten', 'Eine Aufgabe'], 15: ['15 Minuten', 'Drei Aufgaben'], 45: ['45 Minuten', 'Ein ganzer Prüfungsfall'], 120: ['120 Minuten', 'Klausur mit drei Fällen'] };
   const lauf = () => K().lauf;
   const resumeHTML = () => { const L = lauf(); if (!L) return ''; const m = PR.module[L.mod];
-    return `<div class="row"><a class="btn primary big" href="#/pruefung/lauf" id="presume">Weitermachen: ${esc(m ? m.t : 'Übung')} · Aufgabe ${L.i + 1} von ${L.ids.length}</a></div>`; };
+    return `<div class="row"><a class="btn primary big" href="#/pruefung/lauf" id="presume">Weitermachen: ${esc(m ? m.t : 'Klausur')} · Aufgabe ${L.i + 1} von ${L.ids.length}</a></div>`; };
   const partRow = (t) => { const st = t.module.map(modState), any = st.filter(s => s.any).length;
     return ['#/pruefung/teil/' + t.id, t.icon, t.n, `${t.t} · ${t.dauer}${any ? ` · ${any} von ${t.module.length} Modulen begonnen` : ''}`]; };
 
@@ -140,13 +151,23 @@ window.ET = window.ET || {};
   async function begin(min, mod, fall) {
     const L = lauf();
     if (L && !(await ET.ask('Du hast eine angefangene Übung. Verwerfen und neu beginnen?', 'Neu beginnen', 'Behalten'))) { location.hash = '#/pruefung/lauf'; return; }
-    const pool = withTasks(); mod = mod || pick(pool);
+    const pool = withTasks(); if (min === 120 && !mod) return klausur();
+    mod = mod || pick(pool);
     const m = PR.module[mod]; let D; try { D = await load(m.dat); } catch (err) { await ET.ask(err.message, 'OK', 'Zurück'); return; }
     let ids;
     if (fall) ids = D.faelle.find(f => f.id === fall).aufgaben.map(a => a.id);
     else if (min >= 45) { const seen = (f) => f.aufgaben.filter(a => T()[a.id]).length, fs = shuffle(D.faelle.slice()).sort((a, b) => seen(a) - seen(b)).slice(0, min === 120 ? 3 : 1); ids = fs.flatMap(f => f.aufgaben.map(a => a.id)); }
     else ids = prio(tasksOf(D)).slice(0, min === 5 ? 1 : 3).map(x => x.a.id);
     K().lauf = { min, mod, dat: m.dat, ids, i: 0, t0: Date.now(), ph: 'w', txt: {}, chk: {} }; save(false);
+    if (location.hash === '#/pruefung/lauf') render(); else location.hash = '#/pruefung/lauf';
+  }
+  // 120 Minuten: drei Fälle aus möglichst verschiedenen Modulen eines Prüfungsteils (dem mit den meisten fertigen Modulen); wenig geübte Fälle zuerst
+  async function klausur() {
+    const t = PR.teile.slice().sort((a, b) => b.module.filter(m => PR.module[m].dat).length - a.module.filter(m => PR.module[m].dat).length)[0], mods = t.module.filter(m => PR.module[m].dat);
+    let Ds; try { Ds = await Promise.all(mods.map(m => load(PR.module[m].dat))); } catch (err) { await ET.ask(err.message, 'OK', 'Zurück'); return; }
+    const seen = (f) => f.aufgaben.filter(a => T()[a.id]).length, q = shuffle(Ds.map(D => shuffle(D.faelle.slice()).sort((a, b) => seen(a) - seen(b)))).sort((a, b) => seen(a[0]) - seen(b[0])), fs = [];
+    for (let r = 0; fs.length < 3 && r < 9; r++) q.forEach(l => { if (fs.length < 3 && l[r]) fs.push(l[r]); });
+    K().lauf = { min: 120, mod: null, teil: t.id, dat: mods.map(m => PR.module[m].dat), ids: fs.flatMap(f => f.aufgaben.map(a => a.id)), i: 0, t0: Date.now(), ph: 'w', txt: {}, chk: {} }; save(false);
     if (location.hash === '#/pruefung/lauf') render(); else location.hash = '#/pruefung/lauf';
   }
   // Modul mit den meisten noch nicht sicheren Aufgaben zuerst
@@ -159,15 +180,15 @@ window.ET = window.ET || {};
     const L = lauf(); if (!L) { location.replace('#/pruefung'); return; }
     const hash = location.hash;
     app().innerHTML = '<p class="note">Lädt …</p>';
-    load(L.dat).then(D => { if (location.hash === hash && lauf() === L) run(L, D); }).catch(err => { app().innerHTML = `<div class="pagehead"><a class="btn ghost sm" href="#/pruefung">← Prüfung</a><h1>Übung</h1></div><p class="empty">${esc(err.message)}</p>`; });
+    loadAll(L.dat).then(D => { if (location.hash === hash && lauf() === L) run(L, D); }).catch(err => { app().innerHTML = `<div class="pagehead"><a class="btn ghost sm" href="#/pruefung">← Prüfung</a><h1>Übung</h1></div><p class="empty">${esc(err.message)}</p>`; });
   });
   function run(L, D) {
-    const exam = L.min >= 45, m = PR.module[L.mod], LIM = L.min * 60; let timer = null, sv = null, openLage = null;
+    const exam = L.min >= 45, LIM = L.min * 60; let timer = null, sv = null, openLage = null;
     L.ids = L.ids.filter(id => find(D, id)); if (!L.ids.length) { delete K().lauf; save(false); location.replace('#/pruefung'); return; }
     L.i = Math.min(L.i, L.ids.length - 1);
     const left = () => Math.max(0, LIM - Math.round((Date.now() - L.t0) / 1000));
     const keep = () => { clearTimeout(sv); sv = null; save(false); };
-    const head = (sub) => `<div class="pagehead"><a class="btn ghost sm" href="#/pruefung/modul/${L.mod}">← Unterbrechen</a><h1>${L.min === 120 ? 'Klausur' : L.min === 45 ? 'Prüfungsfall' : 'Prüfungsaufgaben'}</h1></div>
+    const head = (sub) => `<div class="pagehead"><a class="btn ghost sm" href="${L.mod ? '#/pruefung/modul/' + L.mod : '#/pruefung'}">← Unterbrechen</a><h1>${L.min === 120 ? 'Klausur' : L.min === 45 ? 'Prüfungsfall' : 'Prüfungsaufgaben'}</h1></div>
       <div class="qsticky"><p class="qclk">${exam && L.ph === 'w' ? `<b id="clk">${mmss(left())}</b> verbleibend · ` : ''}${sub}</p><div class="qprog"><i style="width:${(L.i + (L.ph === 'k' ? 1 : 0)) / L.ids.length * 100}%"></i></div></div>`;
     const lageHTML = (f, open) => `<details class="panel klage" ${open ? 'open' : ''}><summary><b>${esc(f.titel)}</b><span class="scsum">Falltext</span></summary>${f.lage.map(x => `<p>${esc(x)}</p>`).join('')}</details>`;
     const sit = (a) => a.sit ? `<p class="ksit">${esc(a.sit)}</p>` : '';
@@ -178,6 +199,7 @@ window.ET = window.ET || {};
       const { f, a } = find(D, L.ids[L.i]), prev = L.i ? find(D, L.ids[L.i - 1]).f : null, last = L.i + 1 === L.ids.length;
       if (prev !== f) openLage = null;
       app().innerHTML = head(`Aufgabe ${L.i + 1} von ${L.ids.length}${exam ? ` · ${L.ids.filter(id => (L.txt[id] || '').trim() || (L.pap || {})[id]).length} beantwortet` : ''}`) + lageHTML(f, openLage == null ? prev !== f || !exam : openLage) + `
+        ${!exam && !L.i && lesen(L.mod, D, L.ids).length ? `<p class="kles"><button type="button" class="btn" id="kles">Erst kurz lesen</button><span class="why">Neu im Thema? Lies vorher, was du für ${L.ids.length === 1 ? 'diese Aufgabe' : 'die Aufgaben'} brauchst.</span></p>` : ''}
         <section class="panel quiz ktask">${sit(a)}${qHead(a)}<p class="note">${esc(OPS[a.op])}</p>
           <div class="kmode" role="group" aria-label="Wie antwortest du?"><button type="button" class="chip${K().papier ? '' : ' on'}" aria-pressed="${!K().papier}" data-pap="0">In der App</button><button type="button" class="chip${K().papier ? ' on' : ''}" aria-pressed="${!!K().papier}" data-pap="1">Auf Papier</button></div>
           ${K().papier ? '<p class="kpap">Schreib deine Antwort von Hand, wie in der Prüfung. Danach vergleichst du sie mit den Kernpunkten.</p>' : `<label class="sr-only" for="ktxt">Deine Antwort</label><textarea id="ktxt" rows="7" placeholder="Deine Antwort …">${esc(L.txt[a.id] || '')}</textarea>`}
@@ -186,6 +208,7 @@ window.ET = window.ET || {};
       const tx = $('#ktxt'); if (tx) tx.oninput = () => { L.txt[a.id] = tx.value; clearTimeout(sv); sv = setTimeout(keep, 800); };
       $$('.kmode [data-pap]').forEach(b => { b.onclick = () => { K().papier = b.dataset.pap === '1'; keep(); write(); }; });
       const seen = () => { if (K().papier) (L.pap = L.pap || {})[a.id] = 1; };
+      if ($('#kles')) $('#kles').onclick = () => { keep(); read(); };
       if ($('#show')) $('#show').onclick = () => { seen(); L.ph = 'k'; keep(); check(); up(); };
       if ($('#prev')) $('#prev').onclick = () => { L.i--; keep(); write(); up(); };
       if ($('#next')) $('#next').onclick = async () => { seen();
@@ -193,6 +216,15 @@ window.ET = window.ET || {};
         const open = L.ids.filter(id => !(L.txt[id] || '').trim() && !(L.pap || {})[id]).length;
         if (open && !(await ET.ask(`${open} ${open === 1 ? 'Aufgabe ist' : 'Aufgaben sind'} noch leer. Trotzdem abgeben?`, 'Abgeben', 'Weiterschreiben'))) return;
         submit(); };
+    }
+    // Lesen vor den Aufgaben: nur die passenden Abschnitte, danach zurück zur ersten Aufgabe
+    function read() {
+      const ls = lesen(L.mod, D, L.ids);
+      app().innerHTML = `<div class="pagehead"><h1 tabindex="-1">Erst kurz lesen</h1><p>${ls.length === 1 ? 'Ein Abschnitt' : ls.length + ' Abschnitte'} zu ${L.ids.length === 1 ? 'deiner Aufgabe' : 'deinen Aufgaben'}. Danach antwortest du, ohne nachzusehen.</p></div>
+        <div class="stack">${ls.map(o => ET.lernAbschnitt(o.a)).join('')}</div>
+        <div class="row"><button type="button" class="btn primary" id="klgo">Zu den Aufgaben</button></div>`;
+      $('#klgo').onclick = () => { write(); up(); };
+      scrollTo(0, 0); ET.softFocus(null, $('#app h1'));
     }
     function submit(timeUp) { clearInterval(timer); L.sec = Math.min(LIM, Math.round((Date.now() - L.t0) / 1000)); L.ph = 'k'; L.i = 0; if (timeUp) L.up = 1; keep(); openLage = null; check(); up(); }
 
@@ -220,13 +252,13 @@ window.ET = window.ET || {};
       const { f, a } = find(D, id), pct = Math.round(ticked(a, L.chk[id]) / a.p * 100), o = T()[id] || { n: 0, b: 0, g: [] }, day = SRS.dayKey();
       const g = pct >= ZIEL ? [...new Set([...(o.g || []), day])].slice(0, 2) : (o.g || []);
       T()[id] = { b: Math.max(o.b, pct), l: pct, n: o.n + 1, at: Date.now(), g };
-      if (pct < LUECKE) gapAdd('kw:' + id, { src: `Prüfung: ${m.t}`, top: `${teilOf(L.mod).n} · ${f.titel}`, front: `${f.kurz} ${a.sit ? a.sit + ' ' : ''}– ${a.q}`, back: `<ul>${a.punkte.map(x => `<li>${rt(x.t)}</li>`).join('')}</ul><p>${esc(a.muster)}</p><p class="note">${esc(a.src)}</p>` });
+      if (pct < LUECKE) gapAdd('kw:' + id, { src: `Prüfung: ${PR.module[modOf(id)].t}`, top: `${teilOf(modOf(id)).n} · ${f.titel}`, front: `${f.kurz} ${a.sit ? a.sit + ' ' : ''}– ${a.q}`, back: `<ul>${a.punkte.map(x => `<li>${rt(x.t)}</li>`).join('')}</ul><p>${esc(a.muster)}</p><p class="note">${esc(a.src)}</p>` });
       save();
     }
     function finish() {
       if (exam) L.ids.forEach(id => grade(L, D, id));
       const rows = L.ids.map(id => { const { f, a } = find(D, id); return { id, titel: f.titel, q: a.q, p: ticked(a, L.chk[id]), max: maxP(a) }; });
-      LAST = { min: L.min, mod: L.mod, rows, sec: exam ? L.sec : null, up: L.up };
+      LAST = { min: L.min, mod: L.mod, teil: L.teil, rows, sec: exam ? L.sec : null, up: L.up };
       K().runs = [...(K().runs || []), { at: Date.now(), min: L.min, mod: L.mod, p: rows.reduce((s, r) => s + r.p, 0), max: rows.reduce((s, r) => s + r.max, 0), ...(exam ? { sec: L.sec } : {}) }].slice(-30);
       delete K().lauf; save(); ET.runCleanup();
       history.replaceState(null, '', '#/pruefung/ergebnis'); result(LAST); if (ET.pageChanged) ET.pageChanged(); scrollTo(0, 0);
@@ -241,15 +273,15 @@ window.ET = window.ET || {};
   route(/^\/pruefung\/ergebnis$/, () => { if (LAST) result(LAST); else location.replace('#/pruefung'); });
   function result(R) {
     const p = R.rows.reduce((s, r) => s + r.p, 0), max = R.rows.reduce((s, r) => s + r.max, 0), pct = Math.round(p / max * 100), weak = R.rows.filter(r => r.p / r.max * 100 < LUECKE).length, m = PR.module[R.mod];
-    app().innerHTML = `<div class="pagehead"><a class="btn ghost sm" href="#/pruefung/modul/${R.mod}">← ${esc(m.t)}</a><h1>Ergebnis</h1></div>
+    app().innerHTML = `<div class="pagehead"><a class="btn ghost sm" href="${m ? '#/pruefung/modul/' + R.mod : '#/pruefung'}">← ${m ? esc(m.t) : 'Prüfung'}</a><h1>Ergebnis</h1></div>
       <div class="stack"><section class="panel center"><div class="score">${pct}<small> %</small></div><div class="meter"><i class="${pct >= ZIEL ? 'good' : pct >= 50 ? 'warn' : 'bad'}" style="width:${pct}%"></i></div>
         <p class="verdict">${p} von ${max} Punkten${R.sec ? ` in ${R.sec < 90 ? '1 Minute' : Math.round(R.sec / 60) + ' Minuten'}` : ''} – ${pct >= ZIEL ? 'Trainingsziel erreicht.' : `Trainingsziel: ${ZIEL} %.`}</p>
         <p class="note">Deine eigene Einschätzung. Die Prüfungsordnung kennt nur Noten; ab wie viel Prozent eine Klausur bestanden ist, legt deine Schule fest.</p>
         <div class="row center"><button type="button" class="btn primary" id="again">${R.min >= 45 ? 'Drei Aufgaben üben' : 'Weitere Aufgaben üben'}</button><a class="btn" href="#/pruefung">Zur Übersicht</a></div></section>
       <section class="panel"><h2 class="sh">Aufgaben</h2><ul class="checks">${R.rows.map(r => { const q = r.p / r.max * 100, c = q >= ZIEL ? 'ok' : q >= LUECKE ? 'part' : 'no'; return `<li class="${c}"><span class="ic" aria-hidden="true">${c === 'ok' ? '✓' : c === 'part' ? '◐' : '✗'}</span><span>${esc(r.q)}<span class="why">${esc(r.titel)}</span></span><span class="pts">${r.p}/${r.max}</span></li>`; }).join('')}</ul>
         ${weak ? `<p class="note">${weak === 1 ? 'Eine Aufgabe liegt' : weak + ' Aufgaben liegen'} jetzt in deiner <a href="#/luecken">Wissenslücke</a> und ${weak === 1 ? 'kommt' : 'kommen'} wieder.</p>` : ''}</section></div>`;
-    $('#again').onclick = () => begin(R.min >= 45 ? 15 : R.min, R.mod);
+    $('#again').onclick = () => begin(R.min >= 45 ? 15 : R.min, R.mod || undefined);
   }
 
-  Object.assign(ET, { klLoad: load, klValidate: validate, klState: modState, klBegin: begin, klDaysLeft: daysLeft, PRUEF: PR });
+  Object.assign(ET, { klLoad: load, klValidate: validate, klState: modState, klLesen: lesen, klBegin: begin, klDaysLeft: daysLeft, PRUEF: PR });
 })(window.ET);

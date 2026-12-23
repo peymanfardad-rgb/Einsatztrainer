@@ -55,6 +55,12 @@ window.ET_LERN.themen.push(
         'Bewusstlos / nicht einwilligungsfähig → **mutmaßlicher Wille**; Ablehnung indizierter Maßnahmen oder nicht entscheidungsfähig → **NA / TNA** hinzuziehen',
         'Ablehnung von Maßnahmen durch nichtärztliches Personal ist zu **akzeptieren**; fehlende Befund- / Dokumentationspflicht kann zur **Beweislastumkehr** führen'
       ], q: 'SAA/BPR 2025, PDF-S. 14–15' },
+      { t: 'Einwilligungsfähigkeit nach BPR', p: [
+        'Vier Fähigkeiten: Informationen **verstehen**, **verarbeiten**, **bewerten** und den **eigenen Willen bestimmen**',
+        '**Psychische Ursachen** für fehlende Einwilligungsfähigkeit: Störung der Orientierung (Delir, Demenz), des Denkens (Wahn), der Affektivität (Manie), des Antriebs (Depression), des Verhaltens – und **Suizidalität**',
+        '**Somatische Ursachen**: **GCS < 15**, desorientiert, erhebliche Beeinträchtigung durch **Alkohol, Drogen, Arzneimittel**, direkt nach Krampfanfall oder Hypoglykämie',
+        '„Wach und orientiert“ allein beweist die Einwilligungsfähigkeit nicht; bei **nein / unklar** Notarzt oder TNA'
+      ], q: 'SAA/BPR 2025, PDF-S. 16–17' },
       { t: 'BPR Behandlungs- und Transportverweigerung', tab: [
         ['Lage', 'Vorgehen'],
         ['Hohe Behandlungspflichtigkeit (manifeste ABCDE-Problematik oder nicht sicher auszuschließen) + einwilligungsfähig', 'NA hinzuziehen, verschärfte Aufklärung („in sehr klaren Worten“); bleibt die Ablehnung: Formblatt, Zeugen, Kopie beim Pat., angemessene Hilfe sichern (112, 116 117, Hausarzt)'],
@@ -67,7 +73,7 @@ window.ET_LERN.themen.push(
         'Gegen den erklärten Willen festhalten, fixieren, sedieren oder transportieren = **Freiheitsberaubung (§ 239)** / **Nötigung (§ 240 StGB)**; Ausnahmen: Notwehr (§ 32), Notstand (§ 34), PsychKG',
         '**Garantenstellung (§ 13 StGB)**: Unterlassen indizierter Maßnahmen ist wie aktives Tun strafbar; **§ 323c** gilt für jeden',
         '**§ 2a NotSanG** (eigenverantwortlich, 4 Voraussetzungen, NotSan trägt Anordnungs- und Durchführungsverantwortung) vs. **§ 4 Abs. 2 Nr. 2c** (SAA, ÄLRD trägt Anordnungs-, NotSan Durchführungsverantwortung)',
-        '**Patientenrechtegesetz** §§ 630c–h BGB: Aufklärung (630e), Einwilligung (630d), Dokumentation (630f, mind. 10 Jahre), Einsicht (630g), Beweislast (630h)',
+        '**Patientenrechtegesetz** §§ 630c–h BGB: Aufklärung (630e), Einwilligung (630d), Dokumentation (630f: Anamnese, Diagnosen, Untersuchungen und Ergebnisse, Therapien, Eingriffe, Aufklärung und Einwilligung; mind. 10 Jahre), Einsicht (630g), Beweislast (630h)',
         '**§ 203 StGB** gilt gegenüber **jedem** (auch Polizei, Angehörige) und über den Tod hinaus; Bruch nur bei Einwilligung, gesetzlicher Meldepflicht oder § 34 StGB',
         'Gesetzliche Vertreter: Eltern (§ 1626), Betreuer, Vorsorgebevollmächtigte; seit 2023 zusätzlich **Ehegatten-Notvertretungsrecht § 1358 BGB** (Gesundheitssorge, max. 6 Monate)'
       ], q: 'Themenfeld-10-Kompendium, PDF-S. 6–8; SAA/BPR 2025, PDF-S. 17–18; § 1358 BGB: Grundlagenwissen (nicht in deinen Quellen)' },
@@ -126,6 +132,177 @@ window.ET_LERN.themen.push(
     ],
     links: [['score', 'fallen'], ['inv', 'standard'], ['mega', 'vf'], ['fall', 'hypervent'], ['fall', 'hypo'], ['sz', 'verweigerung'], ['sz', 'psych'], ['sz', 'beschwerde'], ['sz', 'doku'], ['sz', 'sonderrechte'], ['sz', 'medizinprodukte'], ['sz', 'englisch']],
     quellen: ['Themenfeld-10-Kompendium, PDF-S. 3–12', 'SAA/BPR 2025, PDF-S. 14–18, 40–41']
+  },
+  {
+    sub: 'tf10-haft', stand: '23.12.2026',
+    kurz: 'Was dir rechtlich passieren kann und wie du es vermeidest: **Schweigepflicht**, Fotos und Videos, der Unterschied zwischen **Straf- und Zivilrecht**, **Fahrlässigkeit**, **Garantenstellung**, die **Amtshaftung** im Rettungsdienst, **Sonder- und Wegerecht** und der Schutz bei Gewalt im Einsatz. Die SAA/BPR 2025 regeln das nicht, Grundlage ist das geltende Recht.',
+    abschnitte: [
+      { t: 'Schweigepflicht (§ 203 StGB)', p: [
+        'Gilt für **Heilberufe mit staatlich geregelter Ausbildung**, also auch für Notfallsanitäter; Auszubildende und Mitwirkende sind mit erfasst',
+        'Geschützt ist **alles, was dir im Beruf anvertraut oder bekannt wird**, auch nicht medizinische Beobachtungen – gegenüber Polizei, Angehörigen, unbeteiligten Kollegen und **nach dem Tod**',
+        '**Weitergeben darfst du**: mit Einwilligung · bei mutmaßlicher Einwilligung · an Mitbehandelnde und Mitwirkende, soweit nötig · bei gesetzlicher Meldepflicht oder Befugnis (IfSG, § 4 KKG) · im Notstand (§ 34 StGB)',
+        '**§ 138 StGB** verpflichtet zur Anzeige nur bei bestimmten **geplanten schweren Straftaten** (z. B. Mord, Totschlag, Raub), von denen du **glaubhaft** erfährst – nicht bei begangenen Taten oder vagen Andeutungen',
+        'Alltag: Übergabe ohne Mithörer, Protokoll und Tablet sichern, keine Namen im Funk, Fallbesprechung nur anonym'
+      ], q: '§§ 34, 138, 203 StGB; § 4 KKG (gesetze-im-internet.de, Stand 23.12.2026)' },
+      { t: 'Fotos, Videos, soziale Medien', p: [
+        '**§ 201a StGB**: Strafbar ist schon die **Aufnahme**, wenn sie die **Hilflosigkeit** einer Person zur Schau stellt oder in einem gegen Einblick geschützten Raum entsteht – und jede **Weitergabe**, auch im privaten Chat',
+        'Dazu kommt die Schweigepflicht (§ 203 StGB) und der Datenschutz',
+        'Du siehst so ein Video: **nicht weiterleiten**, löschen lassen, **Vorgesetzte** informieren, dokumentieren',
+        'Datenpanne: Der Träger prüft mit dem Datenschutzbeauftragten die **Meldung an die Aufsichtsbehörde binnen 72 Stunden** (Art. 33 DSGVO)'
+      ], q: '§§ 201a, 203 StGB; Art. 33 DSGVO (Stand 23.12.2026)' },
+      { t: 'Strafrecht: Aufbau und Begriffe', p: [
+        'Strafbar ist eine Tat nur, wenn drei Stufen erfüllt sind: **Tatbestand** (passt auf ein Gesetz) → **Rechtswidrigkeit** (kein Rechtfertigungsgrund) → **Schuld** (persönlich vorwerfbar)',
+        'Rechtfertigungsgründe: **Einwilligung** (§ 228 StGB, § 630d BGB), **Notwehr** (§ 32), **Notstand** (§ 34)',
+        'Fahrlässiges Handeln ist nur strafbar, wenn das Gesetz es **ausdrücklich** sagt (§ 15), z. B. fahrlässige Körperverletzung (§ 229) oder Tötung (§ 222)',
+        '**Strafantrag**: Manche Taten werden grundsätzlich nur auf Antrag des Verletzten verfolgt (z. B. § 203); Frist **drei Monate** ab Kenntnis von Tat und Täter. Bei § 201a geht es bei besonderem öffentlichem Interesse auch ohne Antrag'
+      ], q: '§§ 15, 32, 34, 77, 77b, 205, 222, 229 StGB (Stand 23.12.2026)' },
+      { t: 'Als Zeuge oder Beschuldigter', p: [
+        '**Zeuge**: zuerst auf die Schweigepflicht hinweisen, mit Arbeitgeber / Rechtsberatung klären; wer sich selbst oder Angehörige belasten würde, darf die Auskunft verweigern (**§ 55 StPO**)',
+        'Ein eigenes **Zeugnisverweigerungsrecht** wie für Ärzte nennt **§ 53 StPO** für Notfallsanitäter **nicht**; bei Mitwirkung an ärztlicher Tätigkeit kann **§ 53a** gelten',
+        '**Beschuldigter**: Recht zu **schweigen** und jederzeit einen **Verteidiger** zu befragen (§ 136 StPO)'
+      ], q: '§§ 53, 53a, 55, 136 StPO (Stand 23.12.2026)' },
+      { t: 'Strafrecht und Zivilrecht im Vergleich', tab: [['', 'Strafrecht', 'Zivilrecht'],
+        ['Wer gegen wen?', 'Staat (Staatsanwaltschaft) gegen Beschuldigten', 'Geschädigter (Kläger) gegen Beklagten'],
+        ['Ziel', 'Unrecht **bestrafen**', 'Schaden **ausgleichen**'],
+        ['Folge', '**Geld- oder Freiheitsstrafe**, immer für die Person selbst', '**Schadensersatz, Schmerzensgeld** – auch durch Träger oder Versicherung'],
+        ['Beispiel', '§ 229 StGB fahrlässige Körperverletzung', '§§ 823, 839, 253 BGB']
+      ], q: 'StGB, BGB (Stand 23.12.2026); Notfallsanitäter Heute, Kap. 57' },
+      { t: 'Fahrlässigkeit und Sorgfalt', p: [
+        '**Fahrlässig** handelt, wer die im Verkehr **erforderliche Sorgfalt** außer Acht lässt (§ 276 BGB). Maßstab: Was hätte ein **besonnener Notfallsanitäter** getan?',
+        '**Einfach**: Sorgfalt verletzt, kein besonders schwerer Vorwurf. **Grob**: naheliegende Überlegungen nicht angestellt, was jedem hätte einleuchten müssen',
+        '**Befunderhebungsfehler**: nötige Untersuchung unterlassen, z. B. kein Blutzucker bei Bewusstseinsstörung (nach BPR gehört er zu „D“)',
+        '**Übernahmeverschulden**: eine Aufgabe übernehmen, die man nicht beherrscht',
+        'Schutz: Schema, Verdachtsdiagnose im Team prüfen, früh Notarzt / TNA, lückenlos dokumentieren, Fortbildung, CIRS'
+      ], q: '§ 276 BGB; Notfallsanitäter Heute, PDF-S. 1377–1378; SAA/BPR 2025, PDF-S. 75' },
+      { t: 'Garantenstellung und Unterlassen', p: [
+        'Mit der Übernahme der Behandlung bist du **Garant**: Du musst Schaden abwenden. **Unterlassen** ist dann strafbar wie aktives Tun (**§ 13 StGB**)',
+        'Voraussetzung: Die unterlassene Maßnahme **hätte den Schaden verhindert** (Kausalität)',
+        '**§ 323c Abs. 1 StGB** (unterlassene Hilfeleistung) gilt dagegen für **jeden** bei Unglücksfällen, soweit Hilfe nötig und zumutbar ist'
+      ], q: '§§ 13, 323c StGB (Stand 23.12.2026)' },
+      { t: 'Haftung im Rettungsdienst (Amtshaftung)', p: [
+        'In NRW ist der Rettungsdienst eine **öffentliche Aufgabe**. Deshalb haftet gegenüber dem Patienten der **Träger** (Kreis / kreisfreie Stadt), nicht der Mitarbeiter: **§ 839 BGB mit Art. 34 GG**',
+        'Das gilt auch, wenn eine **Hilfsorganisation** oder ein Unternehmen im Auftrag fährt',
+        '**Regress**: Der Träger kann bei **Vorsatz oder grober Fahrlässigkeit** Geld vom Mitarbeiter zurückverlangen',
+        'Das **Strafrecht** trifft dich trotzdem persönlich, dazu kommen arbeitsrechtliche Folgen',
+        '**Verjährung**: 3 Jahre ab Ende des Jahres, in dem Schaden und Verantwortlicher bekannt sind; bei Gesundheitsschäden höchstens **30 Jahre**'
+      ], q: '§§ 195, 199, 839 BGB, Art. 34 GG (Stand 23.12.2026); Notfallsanitäter Heute, PDF-S. 1377' },
+      { t: 'Sonderrechte und Wegerecht', tab: [['', '§ 35 StVO Sonderrechte', '§ 38 StVO Wegerecht'],
+        ['Wirkung', 'dein Fahrzeug ist von den Vorschriften der StVO **befreit** (Abs. 5a)', '**die anderen** müssen sofort **freie Bahn** schaffen'],
+        ['Voraussetzung', '**höchste Eile**, um Menschenleben zu retten oder schwere Gesundheitsschäden abzuwenden', 'höchste Eile **und Blaulicht zusammen mit Einsatzhorn**'],
+        ['Grenze', 'nur unter **gebührender Berücksichtigung der öffentlichen Sicherheit** (Abs. 8)', 'erst nutzen, wenn erkennbar ist, dass die anderen Platz machen'],
+        ['Blaulicht allein', 'Sonderrechte bei höchster Eile möglich, besondere Vorsicht', '**kein Wegerecht**; nur Warnung an Einsatzstellen, auf Einsatzfahrten, bei Begleitung (Abs. 2)'],
+        ['Rückfahrt zur Wache', 'keine höchste Eile → keine Sonderrechte', 'keine höchste Eile → kein Blaulicht mit Horn']
+      ], q: '§§ 35, 38 StVO (Stand 23.12.2026)' },
+      { t: 'Rettungsgasse und Gurtpflicht', p: [
+        '**Rettungsgasse (§ 11 Abs. 2 StVO)**: auf Autobahnen und Außerortsstraßen mit mindestens zwei Streifen je Richtung, **sobald der Verkehr Schritt fährt oder steht** – zwischen dem linken und dem Streifen rechts daneben',
+        '**Gurtpflicht (§ 21a StVO)** gilt grundsätzlich auch im RTW: Team, Begleitperson, Patient auf der Trage mit allen Gurten, Kinder im passenden Rückhaltesystem (§ 21), Geräte in Halterungen',
+        'Maßnahme im Stehen nötig → **anhalten lassen**',
+        'Wird jemand verletzt, weil er nicht gesichert war: Verletzung der **Sorgfaltspflicht**, es drohen Schadensersatz und Strafverfahren'
+      ], q: '§§ 11, 21, 21a, 22 StVO (Stand 23.12.2026); Notfallsanitäter Heute, PDF-S. 1378' },
+      { t: 'Gewalt und Behinderung im Einsatz', p: [
+        '**§ 115 Abs. 3 StGB** schützt Hilfeleistende des Rettungsdienstes wie Vollstreckungsbeamte: Behindern mit Gewalt oder Drohung → § 113, **tätlicher Angriff → § 114 (mindestens drei Monate Freiheitsstrafe)**',
+        '**§ 323c Abs. 2 StGB**: Wer Helfer bei einem Unglücksfall **behindert**, macht sich strafbar – auch ohne Gewalt',
+        'Vorgehen: Eigenschutz und Abstand, Polizei über die Leitstelle, ruhig und kurz sprechen, Sichtschutz, weiter versorgen, sobald es sicher ist',
+        'Danach: Kennzeichen, Zeugen, Ablauf dokumentieren, Vorgesetzte informieren, Verletzung als **Arbeitsunfall** melden'
+      ], q: '§§ 113–115, 323c StGB (Stand 23.12.2026); BPR Basismaßnahmen, SAA/BPR 2025, PDF-S. 73' }
+    ],
+    merke: [
+      'Schweigepflicht gilt gegenüber jedem, auch gegenüber der Polizei und nach dem Tod.',
+      'Strafrecht trifft immer dich persönlich; Schadensersatz zahlt in NRW zuerst der Träger.',
+      'Regress nur bei Vorsatz oder grober Fahrlässigkeit.',
+      'Wegerecht nur mit Blaulicht und Einsatzhorn – und nie auf Kosten anderer.',
+      'Bei jeder Bewusstseinsstörung den Blutzucker messen und dokumentieren.'
+    ],
+    fallen: [
+      '§ 138 StGB als allgemeine Anzeigepflicht verstehen – er gilt nur für bestimmte geplante schwere Taten.',
+      'Glauben, im privaten Chat dürfe man Einsatzbilder teilen.',
+      '§ 35 und § 38 StVO verwechseln: § 35 befreit dich, § 38 verpflichtet die anderen.',
+      'Garantenpflicht (§ 13) und unterlassene Hilfeleistung (§ 323c) gleichsetzen.'
+    ],
+    links: [['sz', 'sonderrechte'], ['sz', 'beschwerde'], ['sz', 'doku'], ['fall', 'hypo']],
+    quellen: ['StGB, BGB, GG, StPO, StVO, DSGVO (Stand 23.12.2026)', 'Notfallsanitäter Heute (2020), Kap. 57', 'SAA/BPR 2025: BPR Basismaßnahmen (Eigenschutz, Blutzucker bei „D“)']
+  },
+  {
+    sub: 'tf10-rdrecht', stand: '23.12.2026',
+    kurz: 'Wer organisiert, plant und führt den **Rettungsdienst** und den **Katastrophenschutz**? Grundlage sind Landesgesetze, hier **Nordrhein-Westfalen**: RettG NRW und BHKG NRW. **Achtung:** Beide Gesetze werden gerade geändert (RettG: Entwurf im Landtag seit Oktober 2026, vor allem Finanzierung und Befugnisse). Diese Seite zeigt den Stand vom 23.12.2026.',
+    abschnitte: [
+      { t: 'Wer ist wofür zuständig?', p: [
+        'Rettungsdienst ist **Ländersache** (Art. 30, 70 GG) – jedes Land hat ein eigenes Rettungsdienstgesetz. Bundesweit gilt z. B. das **Notfallsanitätergesetz**',
+        '**Träger** in NRW: **Kreise und kreisfreie Städte**; sie müssen die Versorgung **bedarfsgerecht und flächendeckend** sicherstellen. Große (und teils mittlere) kreisangehörige Städte sind Träger von **Rettungswachen**',
+        'Drei Aufgaben: **Notfallrettung**, **Krankentransport**, Versorgung einer **größeren Anzahl Verletzter oder Kranker**'
+      ], q: 'Art. 30, 70 GG; §§ 2, 6 RettG NRW (Stand 23.12.2026)' },
+      { t: 'Notfallrettung und Krankentransport', p: [
+        '**Notfallpatient**: in **Lebensgefahr** oder es drohen **schwere gesundheitliche Schäden**, wenn er nicht **unverzüglich** Hilfe bekommt',
+        '**Notfallrettung**: lebensrettende Maßnahmen, Transportfähigkeit herstellen und erhalten, Beförderung in ein **geeignetes Krankenhaus**',
+        '**Krankentransport**: Kranke, Verletzte und Hilfsbedürftige, die keine Notfallpatienten sind, mit **fachgerechter Hilfe und Betreuung** befördern',
+        '**Notfallpatienten haben Vorrang**'
+      ], q: '§ 2 RettG NRW (Stand 23.12.2026)' },
+      { t: 'Bedarfsplan und Beauftragung', p: [
+        'Der **Bedarfsplan** des Trägers legt Zahl und **Standorte der Rettungswachen**, Zahl der Fahrzeuge, Qualitätsanforderungen und die Vorbereitung auf den Massenanfall fest',
+        'Beteiligt werden u. a. **Krankenkassen, Hilfsorganisationen, Träger der Rettungswachen**; Änderung bei Bedarf, **spätestens alle fünf Jahre**',
+        'Der Träger kann die **Durchführung** durch schriftlichen **öffentlich-rechtlichen Vertrag** auf Hilfsorganisationen und andere übertragen: höchstens **fünf Jahre**, Luftrettung **zehn** – er **bleibt Träger**. Der Vertrag regelt z. B. Betriebszeiten, Eintreffzeiten, Ausstattung, Fortbildung, Hygiene und Vergütung'
+      ], q: '§§ 12, 13 RettG NRW (Stand 23.12.2026)' },
+      { t: 'Personal, ÄLRD und Fortbildung', p: [
+        'RTW und KTW: **mindestens zwei** geeignete Personen. Notfallrettung: Betreuung durch **Notfallsanitäter** (Rettungsassistenten nach dem Gesetz nur noch bis 31.12.2026), Fahrer mindestens **Rettungssanitäter**',
+        'Gesundheitliche Eignung: ärztliches Zeugnis vor Beginn, dann alle **drei Jahre**; **30 Stunden Fortbildung** im Jahr; kein Alkohol im Dienst und in der Dienstbereitschaft',
+        '**ÄLRD**: leitet und überwacht den Rettungsdienst **medizinisch** und im **Qualitätsmanagement**, gibt SAA/BPR vor (Anordnungsverantwortung, § 4 Abs. 2 Nr. 2c NotSanG)'
+      ], q: '§§ 4, 5, 7 RettG NRW (Stand 23.12.2026); SAA/BPR 2025, PDF-S. 9' },
+      { t: 'Leitstelle', p: [
+        '**Einheitliche Leitstelle** für Feuerwehr, Katastrophenschutz und Rettungsdienst: ständig besetzt, Notruf **112**, lenkt alle Einsätze',
+        'Führt den **Nachweis freier Behandlungskapazitäten** und arbeitet mit Kliniken, Polizei, Feuerwehr und ärztlichem Notdienst zusammen',
+        '**Nachbarliche Hilfe** auf Anforderung, soweit eigene Aufgaben nicht wesentlich leiden',
+        'Notrufe und Funk werden **aufgezeichnet** (Einsatz, Beweis, Beschwerden)'
+      ], q: '§§ 7, 7a, 8 RettG NRW; § 28 BHKG NRW (Stand 23.12.2026)' },
+      { t: 'Massenanfall: LNA, OrgL und Einsatzleitung', tab: [['Rolle', 'Aufgabe', 'Merke'],
+        ['Erstes Rettungsmittel', 'Eigenschutz, **erste Rückmeldung** (Ort, Art, Zahl, Gefahren, Nachforderung), Überblick, Vorsichtung', 'führt, bis LNA / OrgL da sind; keine Einzelbehandlung'],
+        ['**LNA** (Leitender Notarzt)', 'führt **medizinisch**: Sichtung, Behandlungs- und Transportreihenfolge', 'vom Träger bestellt; darf Ärzten in medizinisch-organisatorischen Fragen Weisungen geben'],
+        ['**OrgL** (Organisatorischer Leiter)', 'führt **organisatorisch**: Fahrzeuge, Personal, Raum, Funk', 'arbeitet eng mit dem LNA; Bestellung ist in NRW freiwillig (Kann-Regel)'],
+        ['**Einsatzleitung** (Feuerwehr)', 'leitet den **Gesamteinsatz**, fordert Kräfte an, darf sperren, räumen, wegschicken', 'von der Gemeinde bestellt; bis dahin der zuerst eintreffende **Einheitsführer**']
+      ], q: '§ 7 RettG NRW; §§ 33, 34 BHKG NRW (Stand 23.12.2026); Notfallsanitäter Heute, PDF-S. 1146' },
+      { t: 'Großeinsatzlage und Katastrophe', tab: [['', 'Großeinsatzlage', 'Katastrophe'],
+        ['Definition', 'Leben oder Gesundheit **zahlreicher** Menschen gefährdet, **erheblicher Koordinierungsbedarf**, die kreisangehörige Gemeinde schafft die rückwärtige Unterstützung nicht mehr', 'Gefährdung in **ungewöhnlichem Ausmaß** (auch lebensnotwendige Versorgung), nur unter **einheitlicher Gesamtleitung der Katastrophenschutzbehörde** zu bewältigen'],
+        ['Leitung', 'Kreis bzw. kreisfreie Stadt; Gemeinden wirken mit', 'Kreis bzw. kreisfreie Stadt; Gemeinden wirken mit'],
+        ['Beispiel', 'großer Busunfall, der die Gemeinde überfordert', 'Hochwasser mit Ausfall von Strom und Trinkwasser']
+      ], q: '§§ 1, 35 BHKG NRW (Stand 23.12.2026); Beispiele: Grundlagenwissen' },
+      { t: 'Krisenstab und Einsatzleitung', p: [
+        '**Krisenstab**: **administrativ-organisatorisch** – Räumung anordnen, Notunterkünfte, Information der Bevölkerung, Meldewesen',
+        '**Einsatzleitung**: **operativ-taktisch** – Kräfte führen, Abschnitte bilden, Gefahren abwehren',
+        'Getrennte Stäbe, die sich zuarbeiten, unter Führung von **Landrat / Landrätin** bzw. **Oberbürgermeister / Oberbürgermeisterin**'
+      ], q: '§§ 35–37 BHKG NRW (Stand 23.12.2026)' },
+      { t: 'Wer macht was im Bevölkerungsschutz?', tab: [['Ebene', 'Aufgabe'],
+        ['Gemeinden', '**Brandschutz und Hilfeleistung**, unterhalten die Feuerwehr'],
+        ['Kreise und kreisfreie Städte', '**Katastrophenschutz** (große Schadenslagen im Frieden), Leitstelle, Katastrophenschutzpläne'],
+        ['Land', 'zentrale Aufgaben: landesweite Hilfe, zentrale Ausbildung, Krisenstab der Landesregierung'],
+        ['Bund', '**Zivilschutz**: Schutz der Bevölkerung vor Kriegseinwirkungen (Art. 73 GG, ZSKG); stellt seine Mittel den Ländern auch für Katastrophen bereit, **THW**']
+      ], q: '§§ 2–5 BHKG NRW; §§ 1, 11, 12 ZSKG; Art. 73 GG (Stand 23.12.2026)' },
+      { t: 'Hilfsorganisationen und Ehrenamt', p: [
+        'Anerkannte Hilfsorganisationen (**ASB, DLRG, DRK, JUH, MHD**) stellen **einsatzbereite Einheiten**, üben und bilden aus; Kreise und kreisfreie Städte überwachen das',
+        'Alarmierung **über die Leitstelle**; im angeordneten Einsatz sind sie **Verwaltungshelfer** der Behörde',
+        '**Freistellung (§§ 20, 21 BHKG)**: Wer auf Anforderung hilft, muss in dieser Zeit nicht arbeiten, bekommt sein Entgelt weiter und darf keine Nachteile haben; private Arbeitgeber erhalten es auf Antrag ersetzt',
+        '**Räumung eines Pflegeheims**: nach Transportart einteilen, Medikamente und Unterlagen mitgeben, **registrieren**, mit Leitstelle / Krisenstab / Zielheim abstimmen, vertraute Pflegekräfte einbinden, Notfallrettung aufrechterhalten',
+        '**Auskunftsstelle** (§ 38 BHKG): Suche nach Vermissten, Zusammenführung von Familien'
+      ], q: '§§ 18, 20, 21, 38 BHKG NRW; § 26 ZSKG (Stand 23.12.2026); Räumung: Grundlagenwissen' },
+      { t: 'Hilfe von außen', p: [
+        '**Amtshilfe (Art. 35 GG)**: Behörden von Bund und Ländern helfen einander, grundsätzlich **auf Anforderung**; bei Naturkatastrophen und besonders schweren Unglücksfällen auch die **Bundeswehr**. Vor Ort gilt die Weisung der **Einsatzleitung**',
+        '**THW**: Bundesanstalt, technische Hilfe auf Ersuchen der zuständigen Stellen',
+        'Massenanfall: Nachbarleitstellen, Einheiten der Hilfsorganisationen, Luftrettung, Verteilung auf mehrere Kliniken',
+        '**Bevölkerung**: Volljährige können auf Anordnung der Einsatzleitung zur Hilfe verpflichtet, dringend benötigte Fahrzeuge und Geräte angefordert werden – ohne erhebliche eigene Gefahr',
+        '**Schaulustige**: dürfen nicht stören und müssen Platzverweise sofort befolgen (§ 43 Abs. 5 BHKG), die Polizei setzt sie durch'
+      ], q: 'Art. 35 GG; §§ 34, 37, 39, 43 BHKG NRW; § 1 THWG; § 8 RettG NRW (Stand 23.12.2026)' }
+    ],
+    merke: [
+      'Träger des Rettungsdienstes in NRW: Kreise und kreisfreie Städte – auch wenn eine Hilfsorganisation fährt.',
+      'LNA führt medizinisch, OrgL organisatorisch, die Einsatzleitung den Gesamteinsatz.',
+      'Krisenstab = Verwaltung, Einsatzleitung = Taktik.',
+      'Katastrophenschutz ist Ländersache, Zivilschutz Sache des Bundes.'
+    ],
+    fallen: [
+      'Massenanfall, Großeinsatzlage und Katastrophe gleichsetzen – entscheidend ist, wer die Lage noch bewältigen kann.',
+      'Die Hilfsorganisation für den Träger halten.',
+      'Regeln anderer Bundesländer übernehmen: Zuständigkeiten und Fristen sind dort anders.'
+    ],
+    links: [['sz', 'doku']],
+    quellen: ['RettG NRW (Fassung ab 01.01.2016), BHKG NRW (Fassung ab 01.07.2021) – recht.nrw.de, abgerufen 23.12.2026', 'Grundgesetz, ZSKG, THWG (Stand 23.12.2026)', 'Änderung in Arbeit: Landtag NRW, Drucksache 18/21621 (06.10.2026)', 'Notfallsanitäter Heute (2020), Kap. 46 und 50']
   },
   {
     sub: 'tf10-hyg', stand: '10.12.2026',
@@ -415,6 +592,23 @@ window.ET_LERN.fragen.push(
   ['tf10-recht', 'Was sagt der BPR zur Einwilligungsfähigkeit von Minderjährigen?', ['es gibt keine feste Altersgrenze, geprüft wird im Einzelfall', 'Anhaltswert: unter 14 Jahren nicht einwilligungsfähig', 'Anhaltswert: über 16 Jahren oft schon einwilligungsfähig', 'ab 12 Jahren immer einwilligungsfähig'], [0, 1, 2], 'Es zählen Alter, Reife, Art und Schwere der Erkrankung im Einzelfall.', 'SAA/BPR 2025, PDF-S. 16'],
   ['tf10-recht', 'Du siehst bei einem Kind gewichtige Anhaltspunkte für eine Misshandlung und eine dringende Gefahr. Was gilt nach § 4 KKG?', ['du sollst das Jugendamt unverzüglich informieren', 'die Schweigepflicht steht dem nicht entgegen', 'die Eltern müssen vorher zustimmen', 'nur Ärzte dürfen das Jugendamt informieren'], [0, 1], '§ 4 KKG gilt für alle Heilberufe mit staatlich geregelter Ausbildung. Die Betroffenen werden vorher informiert, außer das gefährdet den Schutz des Kindes.', '§ 4 Abs. 1 und 3 KKG'],
   ['tf10-recht', 'Wer nimmt in Nordrhein-Westfalen eine sofortige Unterbringung nach § 14 PsychKG vor?', ['die örtliche Ordnungsbehörde', 'der Notfallsanitäter', 'die Angehörigen', 'der Ärztliche Leiter Rettungsdienst'], [0], 'Sie braucht ein aktuelles ärztliches Zeugnis und beantragt danach unverzüglich die Entscheidung des Amtsgerichts.', '§ 14 PsychKG NRW (Fassung ab 01.07.2025)'],
+  // 1.166.0: Schweigepflicht, Haftung & Verkehrsrecht (Klausur 3)
+  ['tf10-haft', 'Ein verletzter Patient sagt im RTW: „Ich weiß, wer das war, das regle ich selbst.“ Was gilt für dich?', ['ohne Einwilligung sagst du der Polizei hier nichts', 'die vage Andeutung löst keine Anzeigepflicht nach § 138 StGB aus', 'du musst jede begangene Straftat anzeigen', 'gegenüber der Polizei gilt keine Schweigepflicht'], [0, 1], 'Anzuzeigen sind nur bestimmte geplante schwere Straftaten, von denen du glaubhaft erfährst, z. B. eine konkret angekündigte Tötung.', '§§ 138, 203 StGB'],
+  ['tf10-haft', 'Ein Praktikant filmt einen hilflosen Patienten im RTW und schickt das Video in einen privaten Chat. Was ist strafbar?', ['schon die Aufnahme (§ 201a StGB)', 'das Verschicken im Chat', 'nichts, solange der Chat privat ist', 'nur eine Veröffentlichung im Internet'], [0, 1], 'Dazu kommt die Schweigepflicht, die auch für Auszubildende und Praktikanten gilt.', '§§ 201a, 203 StGB'],
+  ['tf10-haft', 'Wer haftet in NRW gegenüber dem Patienten für einen Behandlungsfehler in der Notfallrettung?', ['der Träger des Rettungsdienstes (Amtshaftung)', 'der Notfallsanitäter unmittelbar persönlich', 'die Krankenkasse des Patienten', 'die Leitstelle'], [0], '§ 839 BGB mit Art. 34 GG. Das gilt auch, wenn eine Hilfsorganisation im Auftrag fährt.', '§ 839 BGB, Art. 34 GG; Notfallsanitäter Heute, PDF-S. 1377'],
+  ['tf10-haft', 'Wann kann der Träger nach einer Amtshaftung Geld vom Mitarbeiter zurückverlangen (Art. 34 GG)?', ['bei Vorsatz', 'bei grober Fahrlässigkeit', 'bei einfacher Fahrlässigkeit', 'auch ohne Verschulden'], [0, 1], 'Grob fahrlässig handelt, wer nicht beachtet, was jedem hätte einleuchten müssen. Strafrechtlich verantwortlich bleibt man unabhängig davon.', 'Art. 34 GG'],
+  ['tf10-haft', 'Was unterscheidet das Zivilrecht vom Strafrecht?', ['es geht um den Ausgleich eines Schadens', 'Geschädigter und Beklagter stehen sich gegenüber', 'am Ende steht eine Freiheitsstrafe', 'die Staatsanwaltschaft erhebt die Klage'], [0, 1], 'Freiheitsstrafe und Staatsanwaltschaft gehören zum Strafrecht. Beide Verfahren können nebeneinander laufen.', 'StGB, BGB'],
+  ['tf10-haft', 'Wann muss auf der Autobahn eine Rettungsgasse gebildet werden?', ['sobald der Verkehr nur noch Schritt fährt', 'sobald der Verkehr steht', 'erst wenn ein Einsatzfahrzeug zu sehen ist', 'nur bei Blaulicht mit Einsatzhorn'], [0, 1], 'Das gilt auch auf Außerortsstraßen mit mindestens zwei Fahrstreifen je Richtung. Die Gasse liegt zwischen dem linken Fahrstreifen und dem Streifen rechts daneben.', '§ 11 Abs. 2 StVO'],
+  ['tf10-haft', 'Ein Schaulustiger stößt dich bei einem Verkehrsunfall weg. Welche Strafvorschriften kommen in Betracht?', ['tätlicher Angriff auf Hilfeleistende (§§ 114, 115 StGB)', 'Behinderung von Hilfeleistenden (§ 323c Abs. 2 StGB)', 'Körperverletzung (§ 223 StGB)', 'keine, weil du kein Polizist bist'], [0, 1, 2], '§ 115 Abs. 3 StGB schützt Hilfeleistende des Rettungsdienstes wie Vollstreckungsbeamte.', '§§ 114, 115, 223, 323c StGB'],
+  ['tf10-haft', 'Welche Rechte hast du, wenn du nach einem Einsatz als Beschuldigter vernommen wirst?', ['du darfst schweigen', 'du darfst vorher einen Verteidiger befragen', 'du musst alle Fragen beantworten', 'du musst zuerst den Patienten um Erlaubnis bitten'], [0, 1], 'Als Zeuge darfst du Antworten verweigern, mit denen du dich selbst belasten würdest (§ 55 StPO).', '§§ 55, 136 StPO'],
+  // 1.166.0: Rettungsdienst- & Katastrophenschutzrecht NRW (Klausur 3)
+  ['tf10-rdrecht', 'Wer ist in Nordrhein-Westfalen Träger des Rettungsdienstes?', ['die Kreise', 'die kreisfreien Städte', 'die Hilfsorganisationen', 'die Krankenkassen'], [0, 1], 'Hilfsorganisationen können mit der Durchführung beauftragt werden, Träger bleibt der Kreis oder die kreisfreie Stadt. Große kreisangehörige Städte sind Träger von Rettungswachen.', '§§ 6, 13 RettG NRW'],
+  ['tf10-rdrecht', 'Was legt der Bedarfsplan nach dem RettG NRW fest?', ['Zahl und Standorte der Rettungswachen', 'Zahl der nötigen Fahrzeuge', 'Vorbereitung auf eine größere Anzahl Verletzter', 'die Dosierung der Medikamente'], [0, 1, 2], 'Medikamentengaben regeln SAA und BPR. Der Bedarfsplan wird spätestens alle fünf Jahre geändert.', '§ 12 RettG NRW'],
+  ['tf10-rdrecht', 'Wer ist Notfallpatient nach dem RettG NRW?', ['wer in Lebensgefahr ist', 'wem ohne unverzügliche Hilfe schwere Gesundheitsschäden drohen', 'jeder, der liegend transportiert wird', 'jeder, der den Notruf 112 wählt'], [0, 1], 'Alle anderen, die fachgerechte Betreuung brauchen, gehören zum Krankentransport. Notfallpatienten haben Vorrang.', '§ 2 RettG NRW'],
+  ['tf10-rdrecht', 'Welche Aufgabe hat der Leitende Notarzt (LNA) beim Massenanfall?', ['er führt den medizinischen Einsatz (Sichtung, Reihenfolge)', 'er darf anderen Ärzten in medizinisch-organisatorischen Fragen Weisungen geben', 'er leitet den Gesamteinsatz einschließlich Feuerwehr', 'er teilt die Einsatzfahrzeuge der Feuerwehr ein'], [0, 1], 'Den Gesamteinsatz leitet die Einsatzleitung (Feuerwehr). Fahrzeuge und Personal des Rettungsdienstes organisiert der OrgL.', '§ 7 Abs. 4 RettG NRW; § 33 BHKG NRW'],
+  ['tf10-rdrecht', 'Was kennzeichnet eine Katastrophe nach dem BHKG NRW?', ['Gefährdung vieler Menschen oder ihrer lebensnotwendigen Versorgung in ungewöhnlichem Ausmaß', 'nur unter einheitlicher Gesamtleitung der Katastrophenschutzbehörde zu bewältigen', 'jeder Einsatz mit mehr als zehn Verletzten', 'jeder Einsatz mit mehr als einem Notarzt'], [0, 1], 'Feste Zahlen nennt das Gesetz nicht. Entscheidend ist, wer die Lage noch bewältigen kann.', '§ 1 Abs. 2 BHKG NRW'],
+  ['tf10-rdrecht', 'Welche Aufgaben hat der Krisenstab des Kreises?', ['administrativ-organisatorische Maßnahmen', 'eine großflächige Evakuierung vorbereiten und Notunterkünfte organisieren', 'die taktische Führung der Kräfte vor Ort', 'die Sichtung der Verletzten'], [0, 1], 'Die Kräfte vor Ort führt die Einsatzleitung (operativ-taktisch), gesichtet wird unter Leitung des LNA.', '§§ 36, 37 BHKG NRW'],
+  ['tf10-rdrecht', 'Wofür ist der Bund im Bevölkerungsschutz zuständig?', ['Zivilschutz, also Schutz vor Kriegseinwirkungen', 'Technisches Hilfswerk (THW)', 'örtlicher Brandschutz', 'Bedarfsplan für den Rettungsdienst'], [0, 1], 'Brandschutz ist Aufgabe der Gemeinden, Katastrophenschutz und Rettungsdienst sind Ländersache.', 'Art. 73 GG; § 1 ZSKG; § 2 BHKG NRW'],
   // ---------- tf10-org ----------
   ['tf10-org', 'Wofür steht AAAA-C-EEEE im BPR Basismaßnahmen?', ['Atemgifte, Ausbreitung, Atomare Gefahren, Angstreaktion', 'Chemische / biologische Gefahrstoffe', 'Explosion, Erkrankung / Verletzung, Elektrizität, Einsturz', 'Alarmierung, Anfahrt, Ankunft, Abfahrt'], [0, 1, 2], 'Dazu allgemeine Gefahren: Wasser, Wetter, Verkehr, Dunkelheit.', 'SAA/BPR 2025, PDF-S. 73'],
   ['tf10-org', 'Wo stellst du den ersten RTW an einer Unfallstelle auf (BPR Basismaßnahmen)?', ['bei nötiger Verkehrsabsicherung in Fahrtrichtung vor die Einsatzstelle', 'sonst hinter die Einsatzstelle (sichere Abfahrt)', 'außerhalb von Aufstellflächen für Drehleiter oder RTH', 'möglichst mitten in die Gefahrenzone'], [0, 1, 2], 'Gleiche Rettungsmittel gesammelt aufstellen, nicht verteilt.', 'SAA/BPR 2025, PDF-S. 74'],
@@ -472,6 +666,15 @@ window.ET_LERN.karten.push(
   ['tf10-recht', 'Rechtfertigender Notstand (§ 34 StGB): Welche vier Voraussetzungen?', ['gegenwärtige Gefahr für ein Rechtsgut (z. B. Leben)', 'nicht anders abwendbar', 'geschütztes Interesse überwiegt wesentlich', 'Tat ist ein angemessenes Mittel'], '§ 34 StGB'],
   ['tf10-recht', 'PsychKG NRW: Voraussetzungen einer Unterbringung gegen den Willen (§ 11)?', ['krankheitsbedingtes Verhalten', 'gegenwärtige, erhebliche Selbst- oder Fremdgefährdung', 'nicht anders abwendbar', 'fehlende Behandlungsbereitschaft allein genügt nicht'], '§ 11 PsychKG NRW (Fassung ab 01.07.2025)'],
   ['tf10-recht', 'Beweislast nach § 630h BGB: Was passiert bei fehlender Dokumentation?', ['nicht dokumentierte gebotene Maßnahme: es wird vermutet, dass sie unterblieben ist', 'Aufklärung und Einwilligung muss die Behandlungsseite beweisen', 'Dokumentation 10 Jahre aufbewahren (§ 630f)'], '§§ 630f, 630h BGB'],
+  // 1.166.0: Klausur 3
+  ['tf10-haft', 'Wann darfst du Patientendaten trotz Schweigepflicht weitergeben (Beispiele)?', ['Einwilligung oder mutmaßliche Einwilligung', 'an Mitbehandelnde, soweit nötig', 'gesetzliche Meldepflicht oder Befugnis (IfSG, § 4 KKG)', 'Notstand (§ 34 StGB)'], '§§ 34, 203 StGB; § 4 KKG'],
+  ['tf10-haft', 'In welchen drei Stufen wird geprüft, ob eine Tat strafbar ist?', ['Tatbestand: passt auf ein Strafgesetz', 'Rechtswidrigkeit: kein Rechtfertigungsgrund (Einwilligung, Notwehr, Notstand)', 'Schuld: persönlich vorwerfbar'], 'StGB; Grundlagenwissen'],
+  ['tf10-haft', 'Einfache und grobe Fahrlässigkeit: Was ist der Unterschied?', ['einfach: erforderliche Sorgfalt verletzt, kein besonders schwerer Vorwurf', 'grob: naheliegende Überlegungen nicht angestellt, die jedem hätten einleuchten müssen', 'Folge: Regress nach Art. 34 GG nur bei Vorsatz oder grober Fahrlässigkeit'], '§ 276 BGB; Art. 34 GG; Notfallsanitäter Heute, PDF-S. 1377'],
+  ['tf10-haft', 'Wie lange kann ein Patient wegen eines Gesundheitsschadens Schadensersatz verlangen?', ['3 Jahre ab Ende des Jahres, in dem er Schaden und Verantwortlichen kennt', 'höchstens 30 Jahre nach dem Ereignis'], '§§ 195, 199 BGB'],
+  ['tf10-rdrecht', 'Massenanfall: Wer führt medizinisch, wer organisatorisch, wer den Gesamteinsatz?', ['LNA: medizinisch (Sichtung, Reihenfolge)', 'OrgL: organisatorisch (Fahrzeuge, Personal, Raum)', 'Einsatzleitung der Feuerwehr: Gesamteinsatz'], '§ 7 RettG NRW; § 33 BHKG NRW'],
+  ['tf10-rdrecht', 'Was ist der Unterschied zwischen Krisenstab und Einsatzleitung?', ['Krisenstab: administrativ-organisatorisch (z. B. Räumung, Notunterkünfte, Information)', 'Einsatzleitung: operativ-taktisch (Kräfte vor Ort führen)', 'beide unter Führung von Landrat bzw. Oberbürgermeister'], '§§ 35–37 BHKG NRW'],
+  ['tf10-rdrecht', 'Was ist der Unterschied zwischen Katastrophenschutz und Zivilschutz?', ['Katastrophenschutz: große Schadenslagen im Frieden, Ländersache (NRW: Kreise und kreisfreie Städte)', 'Zivilschutz: Schutz vor Kriegseinwirkungen, Aufgabe des Bundes'], '§ 1 BHKG NRW; § 1 ZSKG; Art. 73 GG'],
+  ['tf10-rdrecht', 'Welche Aufgaben hat die Leitstelle nach dem RettG NRW?', ['nimmt den Notruf 112 an und lenkt die Einsätze', 'führt den Nachweis freier Behandlungskapazitäten', 'fordert Hilfe bei Nachbarkreisen an und leistet sie'], '§ 8 RettG NRW; § 28 BHKG NRW'],
   // ---------- tf10-org ----------
   ['tf10-org', 'BPR Basismaßnahmen – Gefahren?', ['dynamisch beurteilen: Anfahrt, 50 m, Aufstellung, Einsatz', 'AAAA-C-EEEE + Wasser, Wetter, Verkehr, Dunkelheit', 'Ursache bekämpfen / Wirkung unterbrechen / Objekt entfernen', 'unkalkulierbar → Rückzug'], 'SAA/BPR 2025, PDF-S. 73–74'],
   ['tf10-org', 'Lagerung – wer wie?', ['Dyspnoe / Lungenödem: OK hoch', 'Volumenmangel: Beine hoch – außer 5 B', 'Schwangere: Linksseitenlage 15–30°', 'arterieller Verschluss tief, Thrombose hoch'], 'TF10'],

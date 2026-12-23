@@ -35,10 +35,10 @@ window.ET_PRUEF = {
     'k2-pharma': { t: 'Medikamente & Analgesie', kurz: 'Wirkung, Dosis, Kontraindikation nach SAA', lern: ['tf9-allg', 'tf9-analg', 'tf9-saa', 'tf9-gerin'], mehr: [['#/einsatz', '💊', 'Medikamente & Dosisrechner', 'Jede Anwendung nach SAA/BPR 2025']] },
     'k2-grundlagen': { t: 'Anatomie & Physiologie', kurz: 'Die Grundlagen für jede Begründung', lern: ['tf1-term', 'tf1-zell', 'tf1-vns', 'tf1-anat', 'tf1-herz', 'tf1-atm'] },
     // ---------- Klausur 3 (Themenbereiche 6 und 9)
-    'k3-rd': { t: 'Rettungsdienst- & Katastrophenschutzrecht', kurz: 'Wer organisiert, wer bezahlt, wer führt', aprv: ['6a'], lern: ['tf10-org'] },
+    'k3-rd': { t: 'Rettungsdienst- & Katastrophenschutzrecht', kurz: 'Wer organisiert, wer plant, wer führt', aprv: ['6a'], lern: ['tf10-rdrecht', 'tf10-org'], dat: 'k3-rd', pre: 'k3r', n: 24, p: 100 },
     'k3-behandlung': { t: 'Recht bei der Behandlung', kurz: 'Einwilligung, Vertretung, BtM, Medizinprodukte, PsychKG', aprv: ['6b'], lern: ['tf10-recht'], dat: 'k3-behandlung', pre: 'k3b', n: 32, p: 133,
       links: [['sz', 'verweigerung'], ['sz', 'psych'], ['sz', 'beschwerde'], ['sz', 'medizinprodukte']] },
-    'k3-straf': { t: 'Straf-, Zivil- & Straßenverkehrsrecht', kurz: 'Schweigepflicht, Haftung, Sonder- und Wegerecht', aprv: ['6c'], lern: ['tf10-recht'], links: [['sz', 'sonderrechte'], ['sz', 'beschwerde']] },
+    'k3-straf': { t: 'Straf-, Zivil- & Straßenverkehrsrecht', kurz: 'Schweigepflicht, Haftung, Sonder- und Wegerecht', aprv: ['6c'], lern: ['tf10-haft', 'tf10-recht'], dat: 'k3-straf', pre: 'k3s', n: 24, p: 99, links: [['sz', 'sonderrechte'], ['sz', 'beschwerde']] },
     'k3-arbeit': { t: 'Arbeits- & Arbeitsschutzrecht', kurz: 'Arbeitszeit, Unfallversicherung, Gefährdungsbeurteilung', aprv: ['6c'], lern: ['tf10-recht'], links: [['sz', 'arbeitsunfall']] },
     'k3-qm': { t: 'Qualitätsmanagement & Dokumentation', kurz: 'PDCA, CIRS, Beschwerden, Datenschutz', aprv: ['6d'], lern: ['tf10-recht'], links: [['sz', 'doku'], ['sz', 'beschwerde']] },
     'k3-wirt': { t: 'Wirtschaft & Ökologie', kurz: 'Finanzierung, Vergabe, Nachhaltigkeit', aprv: ['6'], lern: [] },
