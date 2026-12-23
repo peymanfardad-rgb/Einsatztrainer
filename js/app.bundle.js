@@ -11979,7 +11979,7 @@ window.ET_LERN.themen.push(
     quellen: ['SAA/BPR 2025, PDF-S. 41–71', 'Themenfeld-9-Kompendium, PDF-S. 1–4 und 12–18']
   },
   {
-    sub: 'tf9-inv', stand: '10.12.2026',
+    sub: 'tf9-inv', stand: '23.12.2026',
     kurz: 'Die vier Applikationswege des NotSan nach SAA: **i.v.**, **i.o.**, **i.m.** und **intranasal** – Indikationen, absolute Kontraindikationen, Technik und Erfolgskontrolle, eingebettet in das **Standardvorgehen bei invasiven Maßnahmen**.',
     abschnitte: [
       { t: 'Standardvorgehen bei invasiven Maßnahmen (SAA)', p: [
@@ -12005,6 +12005,26 @@ window.ET_LERN.themen.push(
         ['22 G', 'blau', '36'],
         ['24 G', 'gelb', '22']
       ], q: 'SAA/BPR 2025, PDF-S. 21 (Durchfluss); Farben: Grundlagenwissen (nicht in deinen Quellen)' },
+      { t: 'Venenzugang Schritt für Schritt (SAA)', p: [
+        '**Stelle suchen**: von der Hand Richtung Körper, Ellenbeuge möglichst meiden. So bleibt nach einem Fehlversuch weiter oben noch eine Vene.',
+        'Haut reinigen und **desinfizieren**, Vene **stauen**, erneut desinfizieren, Einwirkzeit abwarten (Lehrbuch: mindestens 30 Sekunden, am behaarten Bein 60). Danach die Stelle nicht mehr berühren.',
+        '**Punktieren**, bis Blut in der Kammer erscheint. Dann die **Kunststoffkanüle vorschieben**, der Stahlmandrin bleibt dabei liegen.',
+        '**Stauung lösen**, Mandrin herausziehen und sofort in den **stichfesten Behälter**, nie in die Kappe zurückstecken.',
+        'Infusion anschließen oder Probeinjektion, **fixieren**, dokumentieren.'
+      ], q: 'SAA i.v.-Zugang, SAA/BPR 2025 S. 21; Einwirkzeit: Notfallsanitäter – Retten, PDF-S. 516–517; Kanülen entsorgen: TRBA 250 (11/2025) Nr. 4.2.5' },
+      { t: 'Liegt der Zugang richtig?', tab: [['Befund', 'Bedeutung', 'Was du tust'],
+        ['Infusion läuft frei, keine Schwellung, Rücklaufprobe positiv', 'Kanüle liegt in der Vene', 'nutzen, weiter beobachten'],
+        ['Schwellung, Schmerz, Infusion läuft langsam', '**Paravasat**: Flüssigkeit läuft ins Gewebe', 'sofort stoppen, nichts mehr spritzen, Kanüle entfernen, abdrücken, neu punktieren (anderer Arm oder weiter oben)'],
+        ['hellrotes Blut, das pulsiert', '**Arterie** getroffen', 'Kanüle nicht nutzen, entfernen, mehrere Minuten fest drücken'],
+        ['stechender Schmerz, Kribbeln in der Hand', '**Nerv** gereizt', 'Nadel sofort zurück, andere Stelle, dokumentieren']
+      ], p: [
+        'Ein Paravasat ist bei manchen Mitteln gefährlich, z. B. bei hochprozentiger Glucose: Gewebe kann absterben.'
+      ], q: 'SAA i.v.-Zugang, SAA/BPR 2025 S. 21; SAA Glucose S. 54; arterielle Punktion, Nervenreizung: Grundlagenwissen' },
+      { t: 'Infusionsdauer berechnen', p: [
+        '**Dauer = Volumen ÷ Durchfluss.** Beispiel 1.000 ml: über 14 G (343 ml/min) etwa 3 Minuten, über 22 G (36 ml/min) etwa 28 Minuten.',
+        'Diese Werte gelten im Labor mit frei laufender Flüssigkeit. Beim Patienten dauert es **länger** (Gegendruck der Vene, Höhe des Beutels, Schlauch).',
+        'Für schnellen Durchfluss: **kurz und dick**. Deshalb bei großem Blutverlust eine möglichst große Kanüle oder zwei Zugänge.'
+      ], q: 'SAA i.v.-Zugang, SAA/BPR 2025 S. 21 (Durchflussraten); Rechenweg: Grundlagenwissen' },
       { t: 'i.o.-Zugang', p: [
         'Physiologie: metaphysärer Markraum mit weiten Sinusoiden, Abfluss über Emissarvenen; kollabiert im Schock nicht → **Dosis wie i.v.**',
         'Wann: ALS – i.v. nach **zwei Versuchen** nicht möglich oder primär ohne Erfolgsaussicht; PLS – nach zwei Versuchen in **höchstens 5 min**; NLS – **primärer** rettungsdienstlicher Zugang',
@@ -12018,7 +12038,39 @@ window.ET_LERN.themen.push(
         '**i.n.**: höchstkonzentrierte Lösung, kleinstes Volumen, MAD auf Luer-Lock, Luft eliminieren, Hinterkopf halten, zügig sprühen (Stempel nach oben / zur Seite)',
         'Mehr als **1 ml pro Nasenloch** läuft in den Rachen, wird geschluckt und unterliegt dem First-Pass-Effekt → Wirkverlust; über Brennen aufklären',
         'Beispiel: Midazolam 10 mg (5 mg/ml) = 2 ml → **1 ml je Nasenloch**'
-      ], q: 'SAA/BPR 2025, PDF-S. 37–38; Themenfeld-9-Kompendium, PDF-S. 20–21' }
+      ], q: 'SAA/BPR 2025, PDF-S. 37–38; Themenfeld-9-Kompendium, PDF-S. 20–21' },
+      { t: 'Kein Zugang möglich: Welcher Weg passt?', tab: [['Weg', 'Vorteil', 'Grenze'],
+        ['i.v.', 'wirkt am schnellsten, gut zu steuern', 'braucht eine Vene und einen ruhigen Arm'],
+        ['i.m.', 'schnell gemacht, auch beim zuckenden Patienten', 'nicht bei Gerinnungshemmern oder Schock (Ausnahme: Epinephrin bei Anaphylaxie)'],
+        ['nasal', 'keine Nadel, keine Stichgefahr', 'nicht bei Nasenbluten, Verletzung, viel Schleim; höchstens 1 ml pro Nasenloch'],
+        ['bukkal (Wangentasche)', 'keine Nadel, auch bei Nasenbluten', 'ein Teil kann geschluckt werden oder herauslaufen'],
+        ['i.o.', 'gelingt auch bei leeren Venen, Dosis wie i.v.', 'nur bei Lebensgefahr, wenn ein Zugang zwingend ist']
+      ], p: [
+        '**Midazolam beim Krampfanfall, Erwachsene (SAA):** 0,1 mg/kg i.v. **oder** 10 mg i.m. **oder** 10 mg nasal **oder** 10 mg bukkal. Einmal wiederholen, höchstens 20 mg.',
+        '**Konzentration beachten:** 1 mg/ml ist für die Vene, 5 mg/ml für nasal und i.m.',
+        'Danach überwachen: **Atmung**, SpO₂, Bewusstsein, Blutdruck. Beatmungsbeutel bereitlegen, Blutzucker messen.'
+      ], q: 'SAA/BPR 2025 S. 21, 22, 37, 38 und SAA Midazolam S. 61; Vor- und Nachteile: Grundlagenwissen' },
+      { t: 'Thoraxentlastung: Ablauf, Erfolg, Fehler (SAA)', p: [
+        '**Wann:** Spannungspneumothorax, wenn Kreislauf **und** Atmung rasch schlechter werden. Nicht bei jedem Pneumothorax und nicht „zur Sicherheit“.',
+        '**Wo:** 2. Zwischenrippenraum in der Mitte des Schlüsselbeins (Monaldi) **oder** 4. Zwischenrippenraum an der vorderen Achsellinie (Bülau). Kanüle **länger als 8 cm**, möglichst dick.',
+        '**Wie:** desinfizieren, Spritze halb mit NaCl füllen und aufsetzen, senkrecht am **Oberrand der Rippe** einstechen, dabei ziehen. Steigen Luftblasen auf, ist der Pleuraspalt erreicht. Kunststoffkanüle vorschieben, Mandrin entfernen, gegen Knicken sichern.',
+        '**Warum der Oberrand?** Am Unterrand jeder Rippe laufen Gefäße und Nerv.',
+        '**Gefahren:** zu weit innen die A. thoracica interna, zu weit unten Leber oder Milz.',
+        '**Erfolg:** Luft entweicht, Blutdruck steigt, Halsvenen fallen zusammen, Atmung und SpO₂ werden besser.',
+        '**Wird es wieder schlechter:** Kanüle geknickt, verstopft oder verrutscht. **Zweite Punktion**, ggf. an der anderen Stelle. Die Kanüle überbrückt nur bis zur **Thoraxdrainage** durch den Arzt.'
+      ], q: 'SAA Thoraxentlastungspunktion, SAA/BPR 2025 S. 32; Lage der Gefäße: Grundlagenwissen' },
+      { t: 'Kardioversion oder Defibrillation?', tab: [['', 'Kardioversion', 'Defibrillation'],
+        ['Patient', 'bewusstlos, instabil, **Puls vorhanden**', 'Kreislaufstillstand, **kein Puls**'],
+        ['Rhythmus', 'schnelle Tachykardie vom Herzen (keine Sinustachykardie)', 'Kammerflimmern, pulslose Kammertachykardie'],
+        ['Modus', '**synchronisiert** auf die R-Zacke', 'nicht synchronisiert'],
+        ['Energie Erwachsene', '**150 J**, bis zu zweimal wiederholen', 'nach Angabe des Herstellers'],
+        ['Danach', '**Rhythmus und Puls prüfen**', 'sofort 2 Minuten weiterdrücken']
+      ], p: [
+        'Warum synchronisiert? Ein Schock in die **T-Welle** kann Kammerflimmern auslösen. Das Gerät wartet deshalb auf die nächste R-Zacke, der Schock kommt mit kurzer Verzögerung: Taste gedrückt halten.',
+        'Nach jedem Schock prüfen, ob der **Sync-Modus noch an ist**; manche Geräte schalten ihn aus.',
+        'Wird der Patient pulslos: **BPR Reanimation**, Sync aus (ohne R-Zacke löst das Gerät nicht aus), defibrillieren.',
+        '**Sicherheit bei jedem Schock:** laut warnen, niemand berührt Patient oder Trage. Sauerstoff mit Abstand ablegen. Brustkorb trocken, Elektroden dicht auf haarfreie Haut, Abstand zu einem implantierten Schrittmacher oder ICD.'
+      ], q: 'SAA Kardioversion S. 34, SAA Manuelle Defibrillation S. 33, SAA Externe Schrittmacheranlage S. 35 (SAA/BPR 2025); T-Welle, Sync-Modus nach dem Schock: Grundlagenwissen' }
     ],
     merke: [
       'Standardvorgehen: Indikation – KI – Aufklärung – Einwilligung – Durchführung – Erfolg – Verlauf – Dokumentation.',
@@ -12181,6 +12233,9 @@ window.ET_LERN.fragen.push(
   ['tf9-inv', 'Welche Kanülen nennt die SAA für die i.m.-Injektion?', ['18–22 G, Länge 25–70 mm', '14 G, 50 mm', '24 G, 19 mm', '26 G, 10 mm (s.c.-Nadel)'], [0], 'SAA i.m.: 18 G / 19 G / 21 G / 22 G, 25–70 mm.', 'SAA/BPR 2025, PDF-S. 37'],
   ['tf9-inv', 'Du gibst 10 mg Midazolam (5 mg/ml) intranasal. Wie verteilst du das Volumen?', ['1 ml pro Nasenloch', '2 ml in ein Nasenloch', '0,5 ml pro Nasenloch', 'in 4 Portionen à 0,5 ml in ein Nasenloch'], [0], 'Max. 1 ml pro Nasenloch – mehr läuft in den Rachen und verliert durch den First-Pass-Effekt an Wirkung.', 'SAA/BPR 2025, PDF-S. 38, 61'],
   ['tf9-inv', 'Welche Komplikation ist beim i.o.-Zugang unter Druckinfusion besonders gefürchtet?', ['Paravasat mit Kompartmentsyndrom', 'Luftembolie über die Lunge', 'Hypoglykämie', 'Pneumothorax'], [0], 'Wade regelmäßig auf Schwellung tasten.', 'TF9'],
+  ['tf9-inv', 'Nach einer Thoraxentlastungspunktion ging es dem Patienten besser, nach 10 Minuten fällt der Blutdruck wieder und die SpO₂ sinkt. Woran denkst du, und was tust du?', ['Kanüle geknickt, verstopft oder verrutscht', 'erneute Punktion, ggf. an der anderen Stelle', 'abwarten, die Kanüle liegt ja noch', 'die Kanüle mit Luft durchblasen'], [0, 1], 'Eine liegende Kanüle garantiert keine dauerhafte Entlastung.', 'SAA Thoraxentlastungspunktion, SAA/BPR 2025 S. 32'],
+  ['tf9-inv', 'Ein krampfender Erwachsener hat Nasenbluten und nimmt Phenprocoumon. Ein Venenzugang gelingt nicht. Welcher Weg passt nach SAA für Midazolam?', ['bukkal, 10 mg', 'nasal, 10 mg', 'i.m., 10 mg', 'i.m., 5 mg'], [0], 'Nasenbluten spricht gegen nasal, Gerinnungshemmer sprechen gegen i.m.', 'SAA/BPR 2025 S. 37, 38, 61'],
+  ['tf9-inv', 'Warum wird bei der Kardioversion synchronisiert?', ['Der Schock soll nicht in die T-Welle fallen', 'Sonst droht Kammerflimmern', 'Damit der Patient keine Schmerzen hat', 'Damit das Gerät weniger Strom braucht'], [0, 1], 'Das Gerät gibt den Schock mit der R-Zacke ab, deshalb kommt er leicht verzögert.', 'SAA Kardioversion, SAA/BPR 2025 S. 34'],
   ['tf9-inv', 'Was muss nach SAA immer dokumentiert werden?', ['die durchgeführte invasive Maßnahme im Einsatzprotokoll', 'Gründe für ausbleibenden Erfolg', 'die Einwilligung (bzw. mutmaßlicher Wille)', 'nur Maßnahmen mit Komplikation'], [0, 1, 2], 'Ein schriftliches Einverständnis ist nicht erforderlich, die Dokumentation schon.', 'SAA/BPR 2025, PDF-S. 20–22'],
   // ---------- tf9-gerin (Schritt 39.5a, 20.12.2026) ----------
   ['tf9-gerin', 'Welcher Faktor verbindet bei der Thrombozytenadhäsion das freigelegte Kollagen mit dem GPIb-Rezeptor der Thrombozyten?', ['von-Willebrand-Faktor', 'Fibrinogen', 'Thrombin', 'Antithrombin III'], [0], 'Fibrinogen verknüpft erst bei der Aggregation die Plättchen über GPIIb/IIIa.', 'Modul Hämostase, Block 1'],
@@ -12245,6 +12300,9 @@ window.ET_LERN.karten.push(
   ['tf9-inv', 'i.m.-Injektion – Ort und Material?', ['mittleres Drittel lateraler Oberschenkel (ggf. Oberarm)', '18–22 G, 25–70 mm', 'Haut spannen, senkrecht, langsam injizieren'], 'SAA/BPR 2025, PDF-S. 37'],
   ['tf9-inv', 'Intranasale Gabe – Regeln?', ['KI: Nasenverletzung, Nasenbluten, viel Schleim', 'höchste Konzentration, kleinstes Volumen', 'MAD auf Luer-Lock, Hinterkopf halten, zügig sprühen', 'max. 1 ml pro Nasenloch'], 'SAA/BPR 2025, PDF-S. 38'],
   ['tf9-inv', 'Venenverweilkanülen – Durchfluss (SAA)?', ['14 G 343 ml/min', '16 G 196', '17 G 128', '18 G 96', '20 G 61', '22 G 36', '24 G 22'], 'SAA/BPR 2025, PDF-S. 21'],
+  ['tf9-inv', 'Paravasat am Venenzugang – woran erkennst du es, was tust du?', ['Schwellung, Schmerz, Infusion läuft langsam', 'sofort stoppen, nichts mehr spritzen', 'Kanüle entfernen, abdrücken, neu punktieren'], 'SAA i.v.-Zugang, SAA/BPR 2025 S. 21'],
+  ['tf9-inv', 'Thoraxentlastungspunktion: Warum stichst du am Oberrand der Rippe ein?', ['am Unterrand laufen Gefäße und Nerv', 'so sinkt die Gefahr einer Blutung'], 'SAA Thoraxentlastungspunktion, SAA/BPR 2025 S. 32'],
+  ['tf9-inv', 'Kardioversion und Defibrillation – was sind die Unterschiede?', ['Kardioversion: Puls vorhanden, bewusstlos, synchronisiert, 150 J', 'Defibrillation: kein Puls, nicht synchronisiert, Energie nach Hersteller', 'danach: Rhythmus und Puls prüfen bzw. sofort weiterdrücken'], 'SAA/BPR 2025 S. 33–34'],
   ['tf9-inv', 'EZ-IO-Nadeln (Lehrbuch)?', ['rosa 15 mm: 3–39 kg', 'blau 25 mm: ≥ 40 kg', 'gelb 45 mm: Adipositas / Humerus'], 'TF9'],
   // ---------- tf9-gerin (Schritt 39.5a, 20.12.2026) ----------
   ['tf9-gerin', 'Nenne die vier Teilschritte der primären Hämostase – von der Gefäßreaktion bis zum weißen Thrombus.', ['vaskuläre Phase: Vasokonstriktion', 'Adhäsion: von-Willebrand-Faktor verbindet Kollagen mit GPIb', 'Aktivierung: Formwandel, ADP (P2Y12), Thromboxan A2, Serotonin', 'Aggregation: GPIIb/IIIa + Fibrinogen → weißer Thrombus'], 'Modul Hämostase, Block 1'],
@@ -13000,7 +13058,7 @@ window.ET_LERN.themen.push(
     quellen: ['NotSanG, RettG NRW (Stand 23.12.2026)', 'Notfallsanitäter Heute (2020), Kap. 3–5, 9, 12', 'SAA/BPR 2025: Verantwortung, Medikationssicherheit']
   },
   {
-    sub: 'tf10-hyg', stand: '10.12.2026',
+    sub: 'tf10-hyg', stand: '23.12.2026',
     kurz: 'Hygiene schützt Patient und Team: **Händedesinfektion** nach den 5 WHO-Momenten, **PSA nach BPR Basismaßnahmen** (bei biologischen Gefahren FFP2 / FFP3, doppelte Handschuhe), richtige Desinfektion je Erreger. Dazu die Grundlagen des **Immunsystems**, das **IfSG** und die **BPR Sepsis**.',
     abschnitte: [
       { t: 'Immunsystem', tab: [
@@ -13028,7 +13086,7 @@ window.ET_LERN.themen.push(
         ['Offene Lungen-Tbc, Masern, Varizellen', 'aerogen', 'Personal FFP2, Patient MNS **ohne Ausatemventil**'],
         ['Meningokokken, Influenza, COVID-19', 'Tröpfchen', 'MNS / FFP2, Patient MNS; Meningokokken: Umgebungsprophylaxe klären'],
         ['MRSA, 3MRGN / 4MRGN', 'Kontakt (Haut, Wunden)', 'Basishygiene + Schutzkittel, Handschuhe, Wischdesinfektion; kein Vollschutzanzug bei abgedeckter Wunde'],
-        ['Noroviren', 'fäkal-oral, Aerosol beim Erbrechen', 'Kittel, Handschuhe, MNS / FFP2, Brille; **viruzides** Mittel'],
+        ['Noroviren', 'fäkal-oral, Aerosol beim Erbrechen', 'Kittel, Handschuhe, MNS / FFP2, Brille; Mittel **begrenzt viruzid PLUS oder viruzid**'],
         ['Clostridioides difficile', 'fäkal-oral, **Sporen**', 'nach der Desinfektion Hände **zusätzlich waschen** – Sporen sind alkoholresistent'],
         ['Ebola / Marburg (VHF)', 'Blut, Körperflüssigkeiten', 'Rückzug auf Abstand, FFP3-Vollschutz, Leitstelle / Gesundheitsamt']
       ], q: 'Themenfeld-10-Kompendium, PDF-S. 13–15 (Lehrbuch)' },
@@ -13036,8 +13094,80 @@ window.ET_LERN.themen.push(
         '**Reinigung vor Desinfektion vor Sterilisation**; Sinner-Kreis: Chemie, Temperatur, Mechanik, Zeit',
         'Patientennahe Flächen nach **jedem** Einsatz wischdesinfizieren; bei Problemkeimen die volle Einwirkzeit abwarten',
         '**IfSG**: § 6 / § 7 Meldepflicht; **§ 8**: der RD ist befreit, wenn der Patient unverzüglich in eine ärztlich geleitete Einrichtung kommt – **bei Transportverweigerung greift die Meldepflicht**',
-        '§§ 23, 36 IfSG: Hygienepläne, Überwachung durch das Gesundheitsamt'
-      ], q: 'Themenfeld-10-Kompendium, PDF-S. 14 (Lehrbuch)' },
+        '**§ 23 Abs. 5 und 6 IfSG**: Auch Rettungsdienste brauchen einen **Hygieneplan** und werden vom **Gesundheitsamt** überwacht. Verantwortlich ist die Leitung.'
+      ], q: 'IfSG §§ 6–8, 23 (Stand 23.12.2026); Themenfeld-10-Kompendium, PDF-S. 14 (Lehrbuch)' },
+      { t: 'Übertragungswege', tab: [['Weg', 'Was passiert', 'Beispiel', 'Was schützt'],
+        ['Kontakt', 'Hände, Haut, Gegenstände', 'MRSA', 'Händedesinfektion, Handschuhe, Kittel'],
+        ['Tröpfchen', 'große Tropfen beim Husten und Niesen, fliegen etwa 1–2 m', 'Meningokokken, Influenza', 'Maske, Abstand, Maske für den Patienten'],
+        ['aerogen (Luft)', 'winzige Teilchen schweben lange im Raum', 'offene Lungentuberkulose, Masern, Windpocken', '**FFP2** für dich, Mund-Nasen-Schutz für den Patienten, lüften'],
+        ['fäkal-oral', 'über Stuhl oder Erbrochenes an die Hände und in den Mund', 'Norovirus, C. difficile', 'Handschuhe, Kittel, passendes Desinfektionsmittel'],
+        ['Blut', 'Nadelstich, Spritzer auf Schleimhaut', 'Hepatitis B und C, HIV', 'sichere Kanülen, Abwurfbehälter, Schutzbrille, Impfung (Hepatitis B)']
+      ], q: 'TRBA 250 (Ausgabe 11/2025) Nr. 3 und 4; Beispiele: Notfallsanitäter – Retten Kap. 22' },
+      { t: 'Masken: Wer trägt was?', p: [
+        '**Mund-Nasen-Schutz (OP-Maske)** schützt vor allem **die anderen** vor deinen Tröpfchen. Er ist **kein Atemschutz**.',
+        '**FFP2 / FFP3** schützen **dich**, weil sie die Luft filtern. Entscheidend ist der **dichte Sitz**; ein Bart macht die Maske undicht.',
+        'Bei Masern, Windpocken, offener Tuberkulose und bei Maßnahmen mit viel Aerosol (z. B. Notfallintubation) mindestens **FFP2**. FFP3 bei besonders gefährlichen Erregern, z. B. multiresistenter Tuberkulose oder Verdacht auf Ebola.',
+        'Der **Patient** trägt einen Mund-Nasen-Schutz, wenn er ihn verträgt. Nie eine Maske **mit Ausatemventil**: Die Ausatemluft käme ungefiltert heraus. Braucht er Sauerstoff oder hat Atemnot, geht das vor.',
+        'Durchfeuchtete oder benutzte FFP-Masken entsorgen.'
+      ], q: 'TRBA 250 (Ausgabe 11/2025) Nr. 4.2.10 und Anhang 4; BPR Basismaßnahmen, SAA/BPR 2025 S. 74; FFP3 bei multiresistenter Tuberkulose: Universitätsmedizin Rostock, Krankenhaushygiene' },
+      { t: 'Schutzkleidung an- und ablegen', tab: [['Schritt', 'Anlegen', 'Ablegen'],
+        ['1', 'Hände desinfizieren', '**Handschuhe** (außen am stärksten verschmutzt), Hände desinfizieren'],
+        ['2', 'Schutzkittel', '**Schutzkittel** von innen nach außen rollen, Hände desinfizieren'],
+        ['3', 'Maske, Sitz prüfen', '**Schutzbrille** an den Bügeln nach vorne, Hände desinfizieren'],
+        ['4', 'Schutzbrille', '**Maske zuletzt**, an den Bändern, außerhalb des Bereichs'],
+        ['5', 'Handschuhe über die Bündchen', 'noch einmal **Hände desinfizieren**']
+      ], p: [
+        'Beim Ablegen stecken sich Helfer am ehesten an. Deshalb: in Ruhe, zu zweit (**Buddy-Check**), Außenseiten nicht berühren.',
+        'Warum desinfizieren trotz Handschuhen? Handschuhe können kleine Löcher haben, und beim Ausziehen berührt man leicht die Außenseite.'
+      ], q: 'Universitätsmedizin Rostock, An- und Ablegen der PSA (09/2025); TRBA 250 (Ausgabe 11/2025) Nr. 4.2.8; bei anderen Schutzstufen gilt der Hygieneplan' },
+      { t: 'Reinigen, desinfizieren, sterilisieren', tab: [['Risikostufe', 'Kontakt mit', 'Beispiel', 'Aufbereitung'],
+        ['unkritisch', 'gesunder Haut', 'Blutdruckmanschette, SpO₂-Clip, Stethoskop', 'reinigen und desinfizieren'],
+        ['semikritisch', 'Schleimhaut oder kranker Haut', 'Laryngoskopspatel', 'reinigen und desinfizieren, bevorzugt mit Hitze'],
+        ['kritisch', 'Blut, innerem Gewebe, durchdringt die Haut', 'Schere, Pinzette, Klemme', 'reinigen, desinfizieren **und sterilisieren**']
+      ], p: [
+        '**Reinigen** entfernt sichtbaren Schmutz und einen Teil der Keime. **Desinfizieren** senkt die Keimzahl so weit, dass keine Ansteckung mehr droht. **Sterilisieren** tötet alle vermehrungsfähigen Keime, auch **Sporen**.',
+        'Schmutz muss zuerst weg: Eiweiß und Blut machen das Desinfektionsmittel schwächer (Eiweißfehler).',
+        'Einmalprodukte werden nicht aufbereitet, sondern entsorgt.',
+        '**Kanülen:** sofort in den stich- und bruchfesten Behälter, nie in die Kappe zurückstecken, nie biegen. Box **rechtzeitig wechseln**, nie hineindrücken.',
+        '**Sinner-Kreis:** Chemie, Temperatur, Mechanik, Zeit. Wird ein Faktor kleiner, muss ein anderer größer werden: kaltes Wasser → länger einwirken lassen oder kräftiger wischen.'
+      ], q: 'Notfallsanitäter – Retten Kap. 22.2 und 22.3.7 (nach KRINKO/BfArM 2012); TRBA 250 (Ausgabe 11/2025) Nr. 4.2.5; Sinner-Kreis: Themenfeld-10-Kompendium, PDF-S. 14; Eiweißfehler: Grundlagenwissen' },
+      { t: 'Haut und RTW desinfizieren', p: [
+        '**Haut vor einer Punktion:** vollständig benetzen, mit sterilem Tupfer in eine Richtung wischen, Einwirkzeit abwarten (mindestens 30 Sekunden), danach nicht mehr tasten.',
+        '**Nach jedem Einsatz**: alles abwischen, was Patient oder Team berührt haben – Trage, Griffe, Kabel, Monitor, Arbeitsfläche. Frische Wäsche. Sichtbares Blut oder Erbrochenes **sofort**.',
+        'Ablauf: Schutzhandschuhe und Schürze an, **grobe Verschmutzung** mit getränktem Tuch aufnehmen und entsorgen, frische Handschuhe, dann alles **nass wischen**: von oben nach unten und von vorne nach hinten.',
+        'Konzentration und Einwirkzeit stehen im **Hygieneplan**. Lösung mit kühlem Wasser ansetzen: **erst Wasser, dann Konzentrat**.',
+        '**Wischen statt sprühen**: Sprühnebel reizt die Atemwege, erreicht nicht jede Stelle, und große Mengen Alkohol sind eine Brandgefahr. Sprühen nur auf kleine Flächen.',
+        'Das Mittel muss zum Erreger passen: Norovirus **begrenzt viruzid PLUS oder viruzid**, C. difficile **sporizid**, Tuberkulose **tuberkulozid**.'
+      ], q: 'Notfallsanitäter – Retten Kap. 22.3.6; RKI-Ratgeber Noroviren (29.11.2019); Wirkbereich sporizid: Merkblatt Desinfektionsmittel NLGA 2025' },
+      { t: 'Infektionstransport: fünf Kategorien', tab: [['Kategorie', 'Patient', 'Beispiel', 'Maßnahmen'],
+        ['A', 'kein Hinweis auf Infektion', 'Knochenbruch', 'Standardhygiene'],
+        ['B', 'Infektion, die beim Transport nicht übertragen wird', 'HIV, Virushepatitis, geschlossene Tuberkulose', 'Standardhygiene'],
+        ['C1', 'ansteckende Krankheit, auch als Verdacht', 'offene Lungentuberkulose, Meningokokken, Windpocken', 'Schutzkleidung nach Risiko, Fahrerraum getrennt, Klinik informieren'],
+        ['C2', 'besonders gefährlicher Erreger, auch als Verdacht', 'Ebola, Pest, Lungenmilzbrand', 'Gesundheitsamt, Spezialfahrzeug, höchste Schutzstufe'],
+        ['D', 'Patient ist selbst stark gefährdet', 'große Verbrennung, schwere Abwehrschwäche', 'frisch desinfizierter RTW, Kittel, Haube, Maske, Handschuhe: **Schutz des Patienten**']
+      ], q: 'Notfallsanitäter – Retten Tab. 22.7 (nach AWMF S1 „Hygienemaßnahmen beim Patiententransport“, 2019)' },
+      { t: 'Infektionstransport: vorher, während, nachher', p: [
+        '**Vorher:** Erreger und Übertragungsweg erfragen, Team und Zielklinik informieren (**Zugang und Ansprechpartner absprechen**). Nicht benötigtes Material ausräumen oder in geschlossene Schränke. Zwischenfenster zu, Schutzkleidung an.',
+        '**Beim Patienten:** Maßnahmen erklären, Hände desinfizieren lassen, Mund-Nasen-Schutz geben. Freundlich bleiben, niemanden bloßstellen.',
+        '**Während:** Nur eine Person betreut den Patienten. Wer fährt, bleibt vorne getrennt und legt die Schutzkleidung **vor dem Fahren** ab. Wenige Flächen berühren, Verschmutzungen sofort entfernen. Lüftung nach Hygieneplan; vermeiden, dass Luft vom Patientenraum in den Fahrerraum strömt.',
+        '**Nachher:** Schutzkleidung ablegen, Abfall nach Hygieneplan, alle Flächen wischen, Einwirkzeit abwarten, Wäsche getrennt. Erst dann wieder einsatzbereit melden, dokumentieren.',
+        '**Stellt sich die Infektion erst später heraus:** Wache, Leitstelle und Betriebsarzt informieren, Kontakt dokumentieren, Vorbeugung (z. B. bei Meningokokken) klären, Fahrzeug desinfizieren.'
+      ], q: 'Notfallsanitäter – Retten Kap. 22.4; TRBA 250 (Ausgabe 11/2025) Nr. 3.1.5 (Information der aufnehmenden Einrichtung)' },
+      { t: 'Meldepflicht im Rettungsdienst (IfSG)', p: [
+        '**§ 6:** Bestimmte Krankheiten werden mit **Namen** gemeldet, viele schon beim **Verdacht**, z. B. Masern, Meningokokken-Meningitis, Windpocken, Keuchhusten, hämorrhagisches Fieber. Bei behandlungsbedürftiger **Tuberkulose** Erkrankung und Tod.',
+        '**Magen-Darm-Infektion:** meldepflichtig, wenn **zwei oder mehr** ähnliche Fälle wahrscheinlich zusammenhängen oder wenn jemand betroffen ist, der mit Lebensmitteln arbeitet.',
+        '**Wer meldet (§ 8)?** Zuerst der **Arzt**, der die Krankheit feststellt. Auch Angehörige anderer Heilberufe, aber nur, wenn **kein Arzt** hinzugezogen wurde.',
+        '**Rettungsdienst (§ 8 Abs. 2):** keine Meldepflicht, wenn der Patient **unverzüglich in eine ärztlich geleitete Einrichtung** gebracht wurde. Bleibt er zu Hause und kein Arzt ist beteiligt, musst **du** melden.',
+        '**Wie (§ 9)?** Unverzüglich, spätestens nach **24 Stunden**, an das **Gesundheitsamt** am Aufenthaltsort. Fehlende Angaben dürfen die Meldung nicht verzögern.'
+      ], q: 'IfSG §§ 6, 8, 9 (gesetze-im-internet.de, Stand 23.12.2026)' },
+      { t: 'Verdacht auf hochansteckende Krankheit (z. B. Ebola)', p: [
+        '**Daran denken bei:** Fieber **und** Aufenthalt in einem betroffenen Gebiet in den letzten **21 Tagen**, Kontakt zu Erkrankten oder Verstorbenen, später Blutungen, Erbrechen, Durchfall.',
+        '**Sofort:** Abstand, möglichst nur **eine** Person beim Patienten, FFP3-Maske, Schutzbrille, Schutzanzug, doppelte Handschuhe. Hat man die Ausrüstung nicht: **zurückziehen**.',
+        '**Melden:** Leitstelle, Notarzt, Gesundheitsamt. Es entscheidet mit dem **Kompetenzzentrum**, wie transportiert wird: Spezialfahrzeug, Sonderisolierstation.',
+        '**Patient bleibt, wo er ist.** Kontaktpersonen namentlich aufschreiben, niemand geht weg oder kommt dazu. Nur das Nötigste tun, Nadeln möglichst vermeiden.',
+        '**§ 30 IfSG:** Wer an übertragbarem hämorrhagischem Fieber oder Lungenpest erkrankt oder verdächtig ist, **muss** im Krankenhaus abgesondert werden. Das ordnet die Behörde an.',
+        'Team und Fahrzeug bleiben **außer Dienst**, bis das Gesundheitsamt sie freigibt.'
+      ], q: 'IfSG §§ 6, 30 (Stand 23.12.2026); BPR Basismaßnahmen S. 74; Notfallsanitäter – Retten Kap. 22.4; Inkubationszeit bis 21 Tage: Grundlagenwissen (RKI)' },
       { t: 'BPR Sepsis', p: [
         'Verdacht auf Infektion + **qSOFA ≥ 2** (AF **≥ 22/min**, RRsys **≤ 100 mmHg**, akute Vigilanzminderung GCS < 15; Flowchart S. 157: „> 22“ / „< 100“) **und / oder NEWS2 ≥ 5**',
         'Vorher prüfen: Sepsis wahrscheinlichste Ursache? **Dehydratation** unwahrscheinlich? (sonst BPR Dehydratation)',
@@ -13274,6 +13404,9 @@ window.ET_LERN.fragen.push(
   ['tf10-hyg', 'Was ist bei Clostridioides difficile besonders?', ['Sporen sind alkoholresistent', 'nach der Desinfektion Hände zusätzlich mit Wasser und Seife waschen', 'Übertragung fäkal-oral', 'Übertragung vor allem aerogen'], [0, 1, 2], 'Waschen entfernt die Sporen mechanisch.', 'TF10'],
   ['tf10-hyg', 'Ein Patient mit V. a. Meningokokken-Meningitis lehnt den Transport ab. Was gilt nach IfSG?', ['Meldepflicht nach § 6 IfSG', '§ 8 IfSG befreit den RD nur, wenn der Patient unverzüglich in eine Klinik kommt', 'hier muss die Meldung ans Gesundheitsamt sichergestellt werden', 'keine Meldung, weil kein Arzt vor Ort war'], [0, 1, 2], 'Zusätzlich NA / TNA nach BPR Verweigerung, Kontaktpersonen klären.', 'TF10'],
   ['tf10-hyg', 'Was bedeutet 4MRGN?', ['multiresistente gramnegative Erreger', 'resistent gegen alle 4 Antibiotikagruppen der Einteilung', 'Kontaktübertragung', 'Erreger mit 4 Sporen'], [0, 1, 2], '3MRGN = resistent gegen 3 der 4 Gruppen.', 'TF10'],
+  ['tf10-hyg', 'Worin unterscheiden sich Mund-Nasen-Schutz und FFP2-Maske?', ['Der Mund-Nasen-Schutz schützt vor allem andere', 'Die FFP2-Maske filtert die Luft für den, der sie trägt', 'Der Mund-Nasen-Schutz gilt als Atemschutz', 'Die FFP2-Maske schützt auch dann voll, wenn sie undicht sitzt'], [0, 1], 'Ein Mund-Nasen-Schutz ist kein Atemschutz. Bei der FFP-Maske entscheidet der dichte Sitz.', 'TRBA 250 (11/2025) Anhang 4'],
+  ['tf10-hyg', 'In einem Pflegeheim erbrechen mehrere Bewohner. Eine Patientin mit denselben Beschwerden lehnt den Transport ab, ein Arzt ist nicht beteiligt. Was gilt nach dem IfSG?', ['zwei oder mehr zusammenhängende Fälle sind meldepflichtig', 'der Rettungsdienst muss melden, weil kein Arzt beteiligt ist und kein Transport stattfindet', 'Durchfall ist nie meldepflichtig', 'der Rettungsdienst ist immer von der Meldepflicht befreit'], [0, 1], 'Die Befreiung nach § 8 Abs. 2 gilt nur, wenn der Patient unverzüglich in eine ärztlich geleitete Einrichtung kommt.', 'IfSG §§ 6, 8 (Stand 23.12.2026)'],
+  ['tf10-hyg', 'Welches Desinfektionsmittel passt nach einem Transport mit Norovirus-Verdacht?', ['begrenzt viruzid PLUS', 'viruzid', 'nur bakterizid', 'nur gegen Pilze wirksam'], [0, 1], 'Noroviren haben keine Hülle und sind deshalb widerstandsfähiger.', 'RKI-Ratgeber Noroviren (2019)'],
   ['tf10-hyg', 'Welche Kriterien hat der qSOFA im BPR Sepsis?', ['AF ≥ 22/min', 'RRsys ≤ 100 mmHg', 'akute Vigilanzminderung (GCS < 15)', 'Temperatur > 38,5 °C'], [0, 1, 2], 'Je 1 Punkt; ab 2 Punkten (und / oder NEWS2 ≥ 5) Sepsis-Pfad. Fieber ist nicht zwingend. Das Flowchart (S. 157) schreibt „> 22“ / „< 100“, die Erläuterung (S. 158) „≥ 22“ / „≤ 100“.', 'SAA/BPR 2025, PDF-S. 157–158'],
   ['tf10-hyg', 'Welche Zielwerte nennt der BPR Sepsis?', ['Ziel-SpO₂ 92–96 %', 'Ziel-MAP ≥ 65 mmHg', 'angepasste Volumengabe mit VEL', 'RRsys ≥ 160 mmHg'], [0, 1, 2], 'Vorher prüfen: Dehydratation unwahrscheinlich, Sepsis wahrscheinlichste Ursache.', 'SAA/BPR 2025, PDF-S. 157'],
   ['tf10-hyg', 'Welche Aussage zur Kontamination stimmt?', ['Verunreinigung mit Erregern ohne deren Vermehrung', 'Erreger dringt ein und vermehrt sich', 'immer meldepflichtig', 'nur bei Viren möglich'], [0], 'Die zweite Aussage beschreibt eine Infektion.', 'TF10'],
@@ -13392,6 +13525,9 @@ window.ET_LERN.karten.push(
   ['tf10-hyg', 'PSA bei biologischen Gefahren (BPR)?', ['Infektionsschutzanzug / Schutzkittel nach Hygienekonzept', 'FFP2 / FFP3, Schutzbrille, doppelte Handschuhe', 'Symptome mit Abstand abfragen, Kontakt minimieren', 'Klinik mit Angabe der Gefahr voranmelden'], 'SAA/BPR 2025, PDF-S. 73–74'],
   ['tf10-hyg', 'Erreger und Schutz – die Klassiker?', ['Tbc: FFP2, Patient MNS ohne Ventil', 'MRSA: Basishygiene + Kittel', 'Noro: viruzid, Kittel, Brille, Maske', 'C. difficile: desinfizieren + waschen'], 'TF10'],
   ['tf10-hyg', 'IfSG für den Rettungsdienst?', ['§ 6 / 7: Meldepflicht', '§ 8: RD befreit bei unverzüglichem Kliniktransport', 'Verweigerung → Meldung sicherstellen', '§§ 23, 36: Hygieneplan, Gesundheitsamt'], 'TF10'],
+  ['tf10-hyg', 'Schutzkleidung ablegen: In welcher Reihenfolge?', ['Handschuhe', 'Schutzkittel', 'Schutzbrille', 'Maske zuletzt', 'nach jedem Schritt Hände desinfizieren'], 'Universitätsmedizin Rostock, PSA an- und ablegen (09/2025)'],
+  ['tf10-hyg', 'Infektionstransport – die Kategorien A, B, C1, C2, D (AWMF)?', ['A: kein Hinweis auf Infektion', 'B: beim Transport nicht übertragbar (z. B. HIV)', 'C1: ansteckend (z. B. offene Tuberkulose)', 'C2: besonders gefährlich (z. B. Ebola)', 'D: Patient selbst stark gefährdet'], 'Notfallsanitäter – Retten Tab. 22.7'],
+  ['tf10-hyg', 'Medizinprodukte: unkritisch, semikritisch, kritisch – je ein Beispiel und die Aufbereitung?', ['unkritisch: Blutdruckmanschette – reinigen, desinfizieren', 'semikritisch: Laryngoskopspatel – reinigen, desinfizieren (Hitze)', 'kritisch: Schere, Pinzette – zusätzlich sterilisieren'], 'Notfallsanitäter – Retten Tab. 22.6'],
   ['tf10-hyg', 'BPR Sepsis – Screening und Ziele?', ['qSOFA: AF ≥ 22, RRsys ≤ 100, GCS < 15 – ab 2 Punkten', 'und / oder NEWS2 ≥ 5', 'Dehydratation abgrenzen', 'O₂ 92–96 %, Zugang, VEL bis MAP ≥ 65, Voranmeldung'], 'SAA/BPR 2025, PDF-S. 157'],
   ['tf10-hyg', 'Sepsis – Pathophysiologie?', ['fehlregulierte Wirtsantwort auf Infektion', 'NO → Vasodilatation (distributiver Schock)', 'Kapillarleck, Mikrothromben', 'Laktat > 2 mmol/l; qSOFA < 2 schließt nichts aus'], 'TF10'],
 
@@ -35851,8 +35987,8 @@ window.ET_PRUEF = {
     'k1-basis': { t: 'Basismaßnahmen & Gefahrenabwehr', kurz: 'Eigenschutz, <c>ABCDE, Lagerung und Transport', lern: ['tf2-abcde', 'tf10-org'], mehr: [['#/herangehensweise', '🧭', 'Herangehensweise', 'Von der Einsatzstelle bis zur Übergabe']] },
     'k1-atemweg': { t: 'Atemweg & Beatmung', kurz: 'Hilfsmittel, Techniken, CPAP / NIV', lern: ['tf3-a', 'tf3-tech', 'tf3-beat'], dat: 'k1-atemweg', pre: 'k1a', n: 32, p: 136, mehr: [['#/invasiv', '💉', 'Invasive Maßnahmen', 'Schritt für Schritt nach SAA']] },
     'k1-rea': { t: 'Reanimation', kurz: 'ALS, PLS, NLS und die Phase danach', lern: ['tf5-als', 'tf5-pls', 'tf5-rosc', 'tf5-bes'], dat: 'k1-rea', pre: 'k1r', n: 40, p: 169, mehr: [['#/reanimation/megacode', '⚡', 'Megacode', 'Szenarien nach ALS und PLS']] },
-    'k1-technik': { t: 'Zugänge & invasive Maßnahmen', kurz: 'i.v., i.o., Tourniquet, Beckenschlinge, Entlastungspunktion', lern: ['tf9-inv'], mehr: [['#/skills', '🖐️', 'Skill-Trainer', 'Maßnahmen in der richtigen Reihenfolge']] },
-    'k1-hygiene': { t: 'Hygiene & Infektionsschutz', kurz: 'Desinfektion, Schutzausrüstung, Infektionstransport', lern: ['tf10-hyg'] },
+    'k1-technik': { t: 'Zugänge & invasive Maßnahmen', kurz: 'i.v., i.o., i.m., nasal, Entlastungspunktion, Kardioversion', lern: ['tf9-inv', 'tf4-rhythm'], dat: 'k1-technik', pre: 'k1t', n: 32, p: 133, mehr: [['#/skills', '🖐️', 'Skill-Trainer', 'Maßnahmen in der richtigen Reihenfolge']] },
+    'k1-hygiene': { t: 'Hygiene & Infektionsschutz', kurz: 'Desinfektion, Schutzausrüstung, Infektionstransport', lern: ['tf10-hyg'], dat: 'k1-hygiene', pre: 'k1y', n: 32, p: 133 },
     'k1-konzept': { t: 'Algorithmen & Einsatzkonzepte', kurz: 'SAA / BPR anwenden, Großschadenslage', lern: ['tf2-ls', 'tf10-org'], mehr: [['#/leitsymptome', '🩺', 'Leitsymptome', 'Behandlungspfade nach BPR']] },
     // ---------- Klausur 2 (Themenbereich 7)
     'k2-herz': { t: 'Herz, Kreislauf & EKG', kurz: 'ACS, Rhythmusstörungen, Schock, Sepsis', lern: ['tf4-ekg', 'tf4-rhythm', 'tf4-acs', 'tf4-schock'], dat: 'k2-herz', pre: 'k2h', n: 24, p: 99, mehr: [['#/ekg', '📈', 'EKG-Trainer', 'Rhythmus und STEMI erkennen']] },
@@ -36615,7 +36751,7 @@ window.ET_ANLEITUNG = {
           ['Meine Begriffe', 'deine eigenen Erklärungen und Notizen zu Medikamenten']
         ] },
         { name: 'Prüfung', href: '#/pruefung', icon: '🎓', text: 'Vorbereitung nach dem Aufbau des Staatsexamens. Trag deinen Prüfungstermin ein und wähle, wie viel Zeit du hast: 5, 15, 45 oder 120 Minuten. Du beantwortest offene Aufgaben – in der App oder auf Papier – und vergleichst sie mit Kernpunkten und Musterlösung. Unterbrichst du, bleibt alles erhalten; bei 45 und 120 Minuten läuft die Zeit weiter. Neu im Thema? Bei 5 und 15 Minuten zeigt dir „Erst kurz lesen“ vorher die passenden Abschnitte.', items: [
-          ['Klausur 1, Klausur 2, Klausur 3', 'je Prüfungsteil Module mit Lernseiten, Quiz und Karten; offene Prüfungsaufgaben gibt es für alle Module von Klausur 2 und Klausur 3, bei Klausur 1 schon für Atemweg & Beatmung und Reanimation. Bei 120 Minuten wählst du, welche Klausur du schreibst'],
+          ['Klausur 1, Klausur 2, Klausur 3', 'je Prüfungsteil Module mit Lernseiten, Quiz und Karten; offene Prüfungsaufgaben gibt es für alle Module von Klausur 2 und Klausur 3, bei Klausur 1 schon für Atemweg & Beatmung, Reanimation, invasive Maßnahmen und Hygiene. Bei 120 Minuten wählst du, welche Klausur du schreibst'],
           ['Mündliche Prüfung und Praktische Prüfung', 'was geprüft wird und womit du es in der App übst'],
           ['Prüfungssimulation', 'Fall, 30 Fragen und Megacode mit Bericht']
         ] },

@@ -739,7 +739,7 @@ window.ET_LERN.themen.push(
     quellen: ['NotSanG, RettG NRW (Stand 23.12.2026)', 'Notfallsanitäter Heute (2020), Kap. 3–5, 9, 12', 'SAA/BPR 2025: Verantwortung, Medikationssicherheit']
   },
   {
-    sub: 'tf10-hyg', stand: '10.12.2026',
+    sub: 'tf10-hyg', stand: '23.12.2026',
     kurz: 'Hygiene schützt Patient und Team: **Händedesinfektion** nach den 5 WHO-Momenten, **PSA nach BPR Basismaßnahmen** (bei biologischen Gefahren FFP2 / FFP3, doppelte Handschuhe), richtige Desinfektion je Erreger. Dazu die Grundlagen des **Immunsystems**, das **IfSG** und die **BPR Sepsis**.',
     abschnitte: [
       { t: 'Immunsystem', tab: [
@@ -767,7 +767,7 @@ window.ET_LERN.themen.push(
         ['Offene Lungen-Tbc, Masern, Varizellen', 'aerogen', 'Personal FFP2, Patient MNS **ohne Ausatemventil**'],
         ['Meningokokken, Influenza, COVID-19', 'Tröpfchen', 'MNS / FFP2, Patient MNS; Meningokokken: Umgebungsprophylaxe klären'],
         ['MRSA, 3MRGN / 4MRGN', 'Kontakt (Haut, Wunden)', 'Basishygiene + Schutzkittel, Handschuhe, Wischdesinfektion; kein Vollschutzanzug bei abgedeckter Wunde'],
-        ['Noroviren', 'fäkal-oral, Aerosol beim Erbrechen', 'Kittel, Handschuhe, MNS / FFP2, Brille; **viruzides** Mittel'],
+        ['Noroviren', 'fäkal-oral, Aerosol beim Erbrechen', 'Kittel, Handschuhe, MNS / FFP2, Brille; Mittel **begrenzt viruzid PLUS oder viruzid**'],
         ['Clostridioides difficile', 'fäkal-oral, **Sporen**', 'nach der Desinfektion Hände **zusätzlich waschen** – Sporen sind alkoholresistent'],
         ['Ebola / Marburg (VHF)', 'Blut, Körperflüssigkeiten', 'Rückzug auf Abstand, FFP3-Vollschutz, Leitstelle / Gesundheitsamt']
       ], q: 'Themenfeld-10-Kompendium, PDF-S. 13–15 (Lehrbuch)' },
@@ -775,8 +775,80 @@ window.ET_LERN.themen.push(
         '**Reinigung vor Desinfektion vor Sterilisation**; Sinner-Kreis: Chemie, Temperatur, Mechanik, Zeit',
         'Patientennahe Flächen nach **jedem** Einsatz wischdesinfizieren; bei Problemkeimen die volle Einwirkzeit abwarten',
         '**IfSG**: § 6 / § 7 Meldepflicht; **§ 8**: der RD ist befreit, wenn der Patient unverzüglich in eine ärztlich geleitete Einrichtung kommt – **bei Transportverweigerung greift die Meldepflicht**',
-        '§§ 23, 36 IfSG: Hygienepläne, Überwachung durch das Gesundheitsamt'
-      ], q: 'Themenfeld-10-Kompendium, PDF-S. 14 (Lehrbuch)' },
+        '**§ 23 Abs. 5 und 6 IfSG**: Auch Rettungsdienste brauchen einen **Hygieneplan** und werden vom **Gesundheitsamt** überwacht. Verantwortlich ist die Leitung.'
+      ], q: 'IfSG §§ 6–8, 23 (Stand 23.12.2026); Themenfeld-10-Kompendium, PDF-S. 14 (Lehrbuch)' },
+      { t: 'Übertragungswege', tab: [['Weg', 'Was passiert', 'Beispiel', 'Was schützt'],
+        ['Kontakt', 'Hände, Haut, Gegenstände', 'MRSA', 'Händedesinfektion, Handschuhe, Kittel'],
+        ['Tröpfchen', 'große Tropfen beim Husten und Niesen, fliegen etwa 1–2 m', 'Meningokokken, Influenza', 'Maske, Abstand, Maske für den Patienten'],
+        ['aerogen (Luft)', 'winzige Teilchen schweben lange im Raum', 'offene Lungentuberkulose, Masern, Windpocken', '**FFP2** für dich, Mund-Nasen-Schutz für den Patienten, lüften'],
+        ['fäkal-oral', 'über Stuhl oder Erbrochenes an die Hände und in den Mund', 'Norovirus, C. difficile', 'Handschuhe, Kittel, passendes Desinfektionsmittel'],
+        ['Blut', 'Nadelstich, Spritzer auf Schleimhaut', 'Hepatitis B und C, HIV', 'sichere Kanülen, Abwurfbehälter, Schutzbrille, Impfung (Hepatitis B)']
+      ], q: 'TRBA 250 (Ausgabe 11/2025) Nr. 3 und 4; Beispiele: Notfallsanitäter – Retten Kap. 22' },
+      { t: 'Masken: Wer trägt was?', p: [
+        '**Mund-Nasen-Schutz (OP-Maske)** schützt vor allem **die anderen** vor deinen Tröpfchen. Er ist **kein Atemschutz**.',
+        '**FFP2 / FFP3** schützen **dich**, weil sie die Luft filtern. Entscheidend ist der **dichte Sitz**; ein Bart macht die Maske undicht.',
+        'Bei Masern, Windpocken, offener Tuberkulose und bei Maßnahmen mit viel Aerosol (z. B. Notfallintubation) mindestens **FFP2**. FFP3 bei besonders gefährlichen Erregern, z. B. multiresistenter Tuberkulose oder Verdacht auf Ebola.',
+        'Der **Patient** trägt einen Mund-Nasen-Schutz, wenn er ihn verträgt. Nie eine Maske **mit Ausatemventil**: Die Ausatemluft käme ungefiltert heraus. Braucht er Sauerstoff oder hat Atemnot, geht das vor.',
+        'Durchfeuchtete oder benutzte FFP-Masken entsorgen.'
+      ], q: 'TRBA 250 (Ausgabe 11/2025) Nr. 4.2.10 und Anhang 4; BPR Basismaßnahmen, SAA/BPR 2025 S. 74; FFP3 bei multiresistenter Tuberkulose: Universitätsmedizin Rostock, Krankenhaushygiene' },
+      { t: 'Schutzkleidung an- und ablegen', tab: [['Schritt', 'Anlegen', 'Ablegen'],
+        ['1', 'Hände desinfizieren', '**Handschuhe** (außen am stärksten verschmutzt), Hände desinfizieren'],
+        ['2', 'Schutzkittel', '**Schutzkittel** von innen nach außen rollen, Hände desinfizieren'],
+        ['3', 'Maske, Sitz prüfen', '**Schutzbrille** an den Bügeln nach vorne, Hände desinfizieren'],
+        ['4', 'Schutzbrille', '**Maske zuletzt**, an den Bändern, außerhalb des Bereichs'],
+        ['5', 'Handschuhe über die Bündchen', 'noch einmal **Hände desinfizieren**']
+      ], p: [
+        'Beim Ablegen stecken sich Helfer am ehesten an. Deshalb: in Ruhe, zu zweit (**Buddy-Check**), Außenseiten nicht berühren.',
+        'Warum desinfizieren trotz Handschuhen? Handschuhe können kleine Löcher haben, und beim Ausziehen berührt man leicht die Außenseite.'
+      ], q: 'Universitätsmedizin Rostock, An- und Ablegen der PSA (09/2025); TRBA 250 (Ausgabe 11/2025) Nr. 4.2.8; bei anderen Schutzstufen gilt der Hygieneplan' },
+      { t: 'Reinigen, desinfizieren, sterilisieren', tab: [['Risikostufe', 'Kontakt mit', 'Beispiel', 'Aufbereitung'],
+        ['unkritisch', 'gesunder Haut', 'Blutdruckmanschette, SpO₂-Clip, Stethoskop', 'reinigen und desinfizieren'],
+        ['semikritisch', 'Schleimhaut oder kranker Haut', 'Laryngoskopspatel', 'reinigen und desinfizieren, bevorzugt mit Hitze'],
+        ['kritisch', 'Blut, innerem Gewebe, durchdringt die Haut', 'Schere, Pinzette, Klemme', 'reinigen, desinfizieren **und sterilisieren**']
+      ], p: [
+        '**Reinigen** entfernt sichtbaren Schmutz und einen Teil der Keime. **Desinfizieren** senkt die Keimzahl so weit, dass keine Ansteckung mehr droht. **Sterilisieren** tötet alle vermehrungsfähigen Keime, auch **Sporen**.',
+        'Schmutz muss zuerst weg: Eiweiß und Blut machen das Desinfektionsmittel schwächer (Eiweißfehler).',
+        'Einmalprodukte werden nicht aufbereitet, sondern entsorgt.',
+        '**Kanülen:** sofort in den stich- und bruchfesten Behälter, nie in die Kappe zurückstecken, nie biegen. Box **rechtzeitig wechseln**, nie hineindrücken.',
+        '**Sinner-Kreis:** Chemie, Temperatur, Mechanik, Zeit. Wird ein Faktor kleiner, muss ein anderer größer werden: kaltes Wasser → länger einwirken lassen oder kräftiger wischen.'
+      ], q: 'Notfallsanitäter – Retten Kap. 22.2 und 22.3.7 (nach KRINKO/BfArM 2012); TRBA 250 (Ausgabe 11/2025) Nr. 4.2.5; Sinner-Kreis: Themenfeld-10-Kompendium, PDF-S. 14; Eiweißfehler: Grundlagenwissen' },
+      { t: 'Haut und RTW desinfizieren', p: [
+        '**Haut vor einer Punktion:** vollständig benetzen, mit sterilem Tupfer in eine Richtung wischen, Einwirkzeit abwarten (mindestens 30 Sekunden), danach nicht mehr tasten.',
+        '**Nach jedem Einsatz**: alles abwischen, was Patient oder Team berührt haben – Trage, Griffe, Kabel, Monitor, Arbeitsfläche. Frische Wäsche. Sichtbares Blut oder Erbrochenes **sofort**.',
+        'Ablauf: Schutzhandschuhe und Schürze an, **grobe Verschmutzung** mit getränktem Tuch aufnehmen und entsorgen, frische Handschuhe, dann alles **nass wischen**: von oben nach unten und von vorne nach hinten.',
+        'Konzentration und Einwirkzeit stehen im **Hygieneplan**. Lösung mit kühlem Wasser ansetzen: **erst Wasser, dann Konzentrat**.',
+        '**Wischen statt sprühen**: Sprühnebel reizt die Atemwege, erreicht nicht jede Stelle, und große Mengen Alkohol sind eine Brandgefahr. Sprühen nur auf kleine Flächen.',
+        'Das Mittel muss zum Erreger passen: Norovirus **begrenzt viruzid PLUS oder viruzid**, C. difficile **sporizid**, Tuberkulose **tuberkulozid**.'
+      ], q: 'Notfallsanitäter – Retten Kap. 22.3.6; RKI-Ratgeber Noroviren (29.11.2019); Wirkbereich sporizid: Merkblatt Desinfektionsmittel NLGA 2025' },
+      { t: 'Infektionstransport: fünf Kategorien', tab: [['Kategorie', 'Patient', 'Beispiel', 'Maßnahmen'],
+        ['A', 'kein Hinweis auf Infektion', 'Knochenbruch', 'Standardhygiene'],
+        ['B', 'Infektion, die beim Transport nicht übertragen wird', 'HIV, Virushepatitis, geschlossene Tuberkulose', 'Standardhygiene'],
+        ['C1', 'ansteckende Krankheit, auch als Verdacht', 'offene Lungentuberkulose, Meningokokken, Windpocken', 'Schutzkleidung nach Risiko, Fahrerraum getrennt, Klinik informieren'],
+        ['C2', 'besonders gefährlicher Erreger, auch als Verdacht', 'Ebola, Pest, Lungenmilzbrand', 'Gesundheitsamt, Spezialfahrzeug, höchste Schutzstufe'],
+        ['D', 'Patient ist selbst stark gefährdet', 'große Verbrennung, schwere Abwehrschwäche', 'frisch desinfizierter RTW, Kittel, Haube, Maske, Handschuhe: **Schutz des Patienten**']
+      ], q: 'Notfallsanitäter – Retten Tab. 22.7 (nach AWMF S1 „Hygienemaßnahmen beim Patiententransport“, 2019)' },
+      { t: 'Infektionstransport: vorher, während, nachher', p: [
+        '**Vorher:** Erreger und Übertragungsweg erfragen, Team und Zielklinik informieren (**Zugang und Ansprechpartner absprechen**). Nicht benötigtes Material ausräumen oder in geschlossene Schränke. Zwischenfenster zu, Schutzkleidung an.',
+        '**Beim Patienten:** Maßnahmen erklären, Hände desinfizieren lassen, Mund-Nasen-Schutz geben. Freundlich bleiben, niemanden bloßstellen.',
+        '**Während:** Nur eine Person betreut den Patienten. Wer fährt, bleibt vorne getrennt und legt die Schutzkleidung **vor dem Fahren** ab. Wenige Flächen berühren, Verschmutzungen sofort entfernen. Lüftung nach Hygieneplan; vermeiden, dass Luft vom Patientenraum in den Fahrerraum strömt.',
+        '**Nachher:** Schutzkleidung ablegen, Abfall nach Hygieneplan, alle Flächen wischen, Einwirkzeit abwarten, Wäsche getrennt. Erst dann wieder einsatzbereit melden, dokumentieren.',
+        '**Stellt sich die Infektion erst später heraus:** Wache, Leitstelle und Betriebsarzt informieren, Kontakt dokumentieren, Vorbeugung (z. B. bei Meningokokken) klären, Fahrzeug desinfizieren.'
+      ], q: 'Notfallsanitäter – Retten Kap. 22.4; TRBA 250 (Ausgabe 11/2025) Nr. 3.1.5 (Information der aufnehmenden Einrichtung)' },
+      { t: 'Meldepflicht im Rettungsdienst (IfSG)', p: [
+        '**§ 6:** Bestimmte Krankheiten werden mit **Namen** gemeldet, viele schon beim **Verdacht**, z. B. Masern, Meningokokken-Meningitis, Windpocken, Keuchhusten, hämorrhagisches Fieber. Bei behandlungsbedürftiger **Tuberkulose** Erkrankung und Tod.',
+        '**Magen-Darm-Infektion:** meldepflichtig, wenn **zwei oder mehr** ähnliche Fälle wahrscheinlich zusammenhängen oder wenn jemand betroffen ist, der mit Lebensmitteln arbeitet.',
+        '**Wer meldet (§ 8)?** Zuerst der **Arzt**, der die Krankheit feststellt. Auch Angehörige anderer Heilberufe, aber nur, wenn **kein Arzt** hinzugezogen wurde.',
+        '**Rettungsdienst (§ 8 Abs. 2):** keine Meldepflicht, wenn der Patient **unverzüglich in eine ärztlich geleitete Einrichtung** gebracht wurde. Bleibt er zu Hause und kein Arzt ist beteiligt, musst **du** melden.',
+        '**Wie (§ 9)?** Unverzüglich, spätestens nach **24 Stunden**, an das **Gesundheitsamt** am Aufenthaltsort. Fehlende Angaben dürfen die Meldung nicht verzögern.'
+      ], q: 'IfSG §§ 6, 8, 9 (gesetze-im-internet.de, Stand 23.12.2026)' },
+      { t: 'Verdacht auf hochansteckende Krankheit (z. B. Ebola)', p: [
+        '**Daran denken bei:** Fieber **und** Aufenthalt in einem betroffenen Gebiet in den letzten **21 Tagen**, Kontakt zu Erkrankten oder Verstorbenen, später Blutungen, Erbrechen, Durchfall.',
+        '**Sofort:** Abstand, möglichst nur **eine** Person beim Patienten, FFP3-Maske, Schutzbrille, Schutzanzug, doppelte Handschuhe. Hat man die Ausrüstung nicht: **zurückziehen**.',
+        '**Melden:** Leitstelle, Notarzt, Gesundheitsamt. Es entscheidet mit dem **Kompetenzzentrum**, wie transportiert wird: Spezialfahrzeug, Sonderisolierstation.',
+        '**Patient bleibt, wo er ist.** Kontaktpersonen namentlich aufschreiben, niemand geht weg oder kommt dazu. Nur das Nötigste tun, Nadeln möglichst vermeiden.',
+        '**§ 30 IfSG:** Wer an übertragbarem hämorrhagischem Fieber oder Lungenpest erkrankt oder verdächtig ist, **muss** im Krankenhaus abgesondert werden. Das ordnet die Behörde an.',
+        'Team und Fahrzeug bleiben **außer Dienst**, bis das Gesundheitsamt sie freigibt.'
+      ], q: 'IfSG §§ 6, 30 (Stand 23.12.2026); BPR Basismaßnahmen S. 74; Notfallsanitäter – Retten Kap. 22.4; Inkubationszeit bis 21 Tage: Grundlagenwissen (RKI)' },
       { t: 'BPR Sepsis', p: [
         'Verdacht auf Infektion + **qSOFA ≥ 2** (AF **≥ 22/min**, RRsys **≤ 100 mmHg**, akute Vigilanzminderung GCS < 15; Flowchart S. 157: „> 22“ / „< 100“) **und / oder NEWS2 ≥ 5**',
         'Vorher prüfen: Sepsis wahrscheinlichste Ursache? **Dehydratation** unwahrscheinlich? (sonst BPR Dehydratation)',
@@ -1013,6 +1085,9 @@ window.ET_LERN.fragen.push(
   ['tf10-hyg', 'Was ist bei Clostridioides difficile besonders?', ['Sporen sind alkoholresistent', 'nach der Desinfektion Hände zusätzlich mit Wasser und Seife waschen', 'Übertragung fäkal-oral', 'Übertragung vor allem aerogen'], [0, 1, 2], 'Waschen entfernt die Sporen mechanisch.', 'TF10'],
   ['tf10-hyg', 'Ein Patient mit V. a. Meningokokken-Meningitis lehnt den Transport ab. Was gilt nach IfSG?', ['Meldepflicht nach § 6 IfSG', '§ 8 IfSG befreit den RD nur, wenn der Patient unverzüglich in eine Klinik kommt', 'hier muss die Meldung ans Gesundheitsamt sichergestellt werden', 'keine Meldung, weil kein Arzt vor Ort war'], [0, 1, 2], 'Zusätzlich NA / TNA nach BPR Verweigerung, Kontaktpersonen klären.', 'TF10'],
   ['tf10-hyg', 'Was bedeutet 4MRGN?', ['multiresistente gramnegative Erreger', 'resistent gegen alle 4 Antibiotikagruppen der Einteilung', 'Kontaktübertragung', 'Erreger mit 4 Sporen'], [0, 1, 2], '3MRGN = resistent gegen 3 der 4 Gruppen.', 'TF10'],
+  ['tf10-hyg', 'Worin unterscheiden sich Mund-Nasen-Schutz und FFP2-Maske?', ['Der Mund-Nasen-Schutz schützt vor allem andere', 'Die FFP2-Maske filtert die Luft für den, der sie trägt', 'Der Mund-Nasen-Schutz gilt als Atemschutz', 'Die FFP2-Maske schützt auch dann voll, wenn sie undicht sitzt'], [0, 1], 'Ein Mund-Nasen-Schutz ist kein Atemschutz. Bei der FFP-Maske entscheidet der dichte Sitz.', 'TRBA 250 (11/2025) Anhang 4'],
+  ['tf10-hyg', 'In einem Pflegeheim erbrechen mehrere Bewohner. Eine Patientin mit denselben Beschwerden lehnt den Transport ab, ein Arzt ist nicht beteiligt. Was gilt nach dem IfSG?', ['zwei oder mehr zusammenhängende Fälle sind meldepflichtig', 'der Rettungsdienst muss melden, weil kein Arzt beteiligt ist und kein Transport stattfindet', 'Durchfall ist nie meldepflichtig', 'der Rettungsdienst ist immer von der Meldepflicht befreit'], [0, 1], 'Die Befreiung nach § 8 Abs. 2 gilt nur, wenn der Patient unverzüglich in eine ärztlich geleitete Einrichtung kommt.', 'IfSG §§ 6, 8 (Stand 23.12.2026)'],
+  ['tf10-hyg', 'Welches Desinfektionsmittel passt nach einem Transport mit Norovirus-Verdacht?', ['begrenzt viruzid PLUS', 'viruzid', 'nur bakterizid', 'nur gegen Pilze wirksam'], [0, 1], 'Noroviren haben keine Hülle und sind deshalb widerstandsfähiger.', 'RKI-Ratgeber Noroviren (2019)'],
   ['tf10-hyg', 'Welche Kriterien hat der qSOFA im BPR Sepsis?', ['AF ≥ 22/min', 'RRsys ≤ 100 mmHg', 'akute Vigilanzminderung (GCS < 15)', 'Temperatur > 38,5 °C'], [0, 1, 2], 'Je 1 Punkt; ab 2 Punkten (und / oder NEWS2 ≥ 5) Sepsis-Pfad. Fieber ist nicht zwingend. Das Flowchart (S. 157) schreibt „> 22“ / „< 100“, die Erläuterung (S. 158) „≥ 22“ / „≤ 100“.', 'SAA/BPR 2025, PDF-S. 157–158'],
   ['tf10-hyg', 'Welche Zielwerte nennt der BPR Sepsis?', ['Ziel-SpO₂ 92–96 %', 'Ziel-MAP ≥ 65 mmHg', 'angepasste Volumengabe mit VEL', 'RRsys ≥ 160 mmHg'], [0, 1, 2], 'Vorher prüfen: Dehydratation unwahrscheinlich, Sepsis wahrscheinlichste Ursache.', 'SAA/BPR 2025, PDF-S. 157'],
   ['tf10-hyg', 'Welche Aussage zur Kontamination stimmt?', ['Verunreinigung mit Erregern ohne deren Vermehrung', 'Erreger dringt ein und vermehrt sich', 'immer meldepflichtig', 'nur bei Viren möglich'], [0], 'Die zweite Aussage beschreibt eine Infektion.', 'TF10'],
@@ -1131,6 +1206,9 @@ window.ET_LERN.karten.push(
   ['tf10-hyg', 'PSA bei biologischen Gefahren (BPR)?', ['Infektionsschutzanzug / Schutzkittel nach Hygienekonzept', 'FFP2 / FFP3, Schutzbrille, doppelte Handschuhe', 'Symptome mit Abstand abfragen, Kontakt minimieren', 'Klinik mit Angabe der Gefahr voranmelden'], 'SAA/BPR 2025, PDF-S. 73–74'],
   ['tf10-hyg', 'Erreger und Schutz – die Klassiker?', ['Tbc: FFP2, Patient MNS ohne Ventil', 'MRSA: Basishygiene + Kittel', 'Noro: viruzid, Kittel, Brille, Maske', 'C. difficile: desinfizieren + waschen'], 'TF10'],
   ['tf10-hyg', 'IfSG für den Rettungsdienst?', ['§ 6 / 7: Meldepflicht', '§ 8: RD befreit bei unverzüglichem Kliniktransport', 'Verweigerung → Meldung sicherstellen', '§§ 23, 36: Hygieneplan, Gesundheitsamt'], 'TF10'],
+  ['tf10-hyg', 'Schutzkleidung ablegen: In welcher Reihenfolge?', ['Handschuhe', 'Schutzkittel', 'Schutzbrille', 'Maske zuletzt', 'nach jedem Schritt Hände desinfizieren'], 'Universitätsmedizin Rostock, PSA an- und ablegen (09/2025)'],
+  ['tf10-hyg', 'Infektionstransport – die Kategorien A, B, C1, C2, D (AWMF)?', ['A: kein Hinweis auf Infektion', 'B: beim Transport nicht übertragbar (z. B. HIV)', 'C1: ansteckend (z. B. offene Tuberkulose)', 'C2: besonders gefährlich (z. B. Ebola)', 'D: Patient selbst stark gefährdet'], 'Notfallsanitäter – Retten Tab. 22.7'],
+  ['tf10-hyg', 'Medizinprodukte: unkritisch, semikritisch, kritisch – je ein Beispiel und die Aufbereitung?', ['unkritisch: Blutdruckmanschette – reinigen, desinfizieren', 'semikritisch: Laryngoskopspatel – reinigen, desinfizieren (Hitze)', 'kritisch: Schere, Pinzette – zusätzlich sterilisieren'], 'Notfallsanitäter – Retten Tab. 22.6'],
   ['tf10-hyg', 'BPR Sepsis – Screening und Ziele?', ['qSOFA: AF ≥ 22, RRsys ≤ 100, GCS < 15 – ab 2 Punkten', 'und / oder NEWS2 ≥ 5', 'Dehydratation abgrenzen', 'O₂ 92–96 %, Zugang, VEL bis MAP ≥ 65, Voranmeldung'], 'SAA/BPR 2025, PDF-S. 157'],
   ['tf10-hyg', 'Sepsis – Pathophysiologie?', ['fehlregulierte Wirtsantwort auf Infektion', 'NO → Vasodilatation (distributiver Schock)', 'Kapillarleck, Mikrothromben', 'Laktat > 2 mmol/l; qSOFA < 2 schließt nichts aus'], 'TF10'],
 

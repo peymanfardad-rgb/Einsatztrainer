@@ -248,7 +248,7 @@ window.ET_LERN.themen.push(
     quellen: ['SAA/BPR 2025, PDF-S. 41–71', 'Themenfeld-9-Kompendium, PDF-S. 1–4 und 12–18']
   },
   {
-    sub: 'tf9-inv', stand: '10.12.2026',
+    sub: 'tf9-inv', stand: '23.12.2026',
     kurz: 'Die vier Applikationswege des NotSan nach SAA: **i.v.**, **i.o.**, **i.m.** und **intranasal** – Indikationen, absolute Kontraindikationen, Technik und Erfolgskontrolle, eingebettet in das **Standardvorgehen bei invasiven Maßnahmen**.',
     abschnitte: [
       { t: 'Standardvorgehen bei invasiven Maßnahmen (SAA)', p: [
@@ -274,6 +274,26 @@ window.ET_LERN.themen.push(
         ['22 G', 'blau', '36'],
         ['24 G', 'gelb', '22']
       ], q: 'SAA/BPR 2025, PDF-S. 21 (Durchfluss); Farben: Grundlagenwissen (nicht in deinen Quellen)' },
+      { t: 'Venenzugang Schritt für Schritt (SAA)', p: [
+        '**Stelle suchen**: von der Hand Richtung Körper, Ellenbeuge möglichst meiden. So bleibt nach einem Fehlversuch weiter oben noch eine Vene.',
+        'Haut reinigen und **desinfizieren**, Vene **stauen**, erneut desinfizieren, Einwirkzeit abwarten (Lehrbuch: mindestens 30 Sekunden, am behaarten Bein 60). Danach die Stelle nicht mehr berühren.',
+        '**Punktieren**, bis Blut in der Kammer erscheint. Dann die **Kunststoffkanüle vorschieben**, der Stahlmandrin bleibt dabei liegen.',
+        '**Stauung lösen**, Mandrin herausziehen und sofort in den **stichfesten Behälter**, nie in die Kappe zurückstecken.',
+        'Infusion anschließen oder Probeinjektion, **fixieren**, dokumentieren.'
+      ], q: 'SAA i.v.-Zugang, SAA/BPR 2025 S. 21; Einwirkzeit: Notfallsanitäter – Retten, PDF-S. 516–517; Kanülen entsorgen: TRBA 250 (11/2025) Nr. 4.2.5' },
+      { t: 'Liegt der Zugang richtig?', tab: [['Befund', 'Bedeutung', 'Was du tust'],
+        ['Infusion läuft frei, keine Schwellung, Rücklaufprobe positiv', 'Kanüle liegt in der Vene', 'nutzen, weiter beobachten'],
+        ['Schwellung, Schmerz, Infusion läuft langsam', '**Paravasat**: Flüssigkeit läuft ins Gewebe', 'sofort stoppen, nichts mehr spritzen, Kanüle entfernen, abdrücken, neu punktieren (anderer Arm oder weiter oben)'],
+        ['hellrotes Blut, das pulsiert', '**Arterie** getroffen', 'Kanüle nicht nutzen, entfernen, mehrere Minuten fest drücken'],
+        ['stechender Schmerz, Kribbeln in der Hand', '**Nerv** gereizt', 'Nadel sofort zurück, andere Stelle, dokumentieren']
+      ], p: [
+        'Ein Paravasat ist bei manchen Mitteln gefährlich, z. B. bei hochprozentiger Glucose: Gewebe kann absterben.'
+      ], q: 'SAA i.v.-Zugang, SAA/BPR 2025 S. 21; SAA Glucose S. 54; arterielle Punktion, Nervenreizung: Grundlagenwissen' },
+      { t: 'Infusionsdauer berechnen', p: [
+        '**Dauer = Volumen ÷ Durchfluss.** Beispiel 1.000 ml: über 14 G (343 ml/min) etwa 3 Minuten, über 22 G (36 ml/min) etwa 28 Minuten.',
+        'Diese Werte gelten im Labor mit frei laufender Flüssigkeit. Beim Patienten dauert es **länger** (Gegendruck der Vene, Höhe des Beutels, Schlauch).',
+        'Für schnellen Durchfluss: **kurz und dick**. Deshalb bei großem Blutverlust eine möglichst große Kanüle oder zwei Zugänge.'
+      ], q: 'SAA i.v.-Zugang, SAA/BPR 2025 S. 21 (Durchflussraten); Rechenweg: Grundlagenwissen' },
       { t: 'i.o.-Zugang', p: [
         'Physiologie: metaphysärer Markraum mit weiten Sinusoiden, Abfluss über Emissarvenen; kollabiert im Schock nicht → **Dosis wie i.v.**',
         'Wann: ALS – i.v. nach **zwei Versuchen** nicht möglich oder primär ohne Erfolgsaussicht; PLS – nach zwei Versuchen in **höchstens 5 min**; NLS – **primärer** rettungsdienstlicher Zugang',
@@ -287,7 +307,39 @@ window.ET_LERN.themen.push(
         '**i.n.**: höchstkonzentrierte Lösung, kleinstes Volumen, MAD auf Luer-Lock, Luft eliminieren, Hinterkopf halten, zügig sprühen (Stempel nach oben / zur Seite)',
         'Mehr als **1 ml pro Nasenloch** läuft in den Rachen, wird geschluckt und unterliegt dem First-Pass-Effekt → Wirkverlust; über Brennen aufklären',
         'Beispiel: Midazolam 10 mg (5 mg/ml) = 2 ml → **1 ml je Nasenloch**'
-      ], q: 'SAA/BPR 2025, PDF-S. 37–38; Themenfeld-9-Kompendium, PDF-S. 20–21' }
+      ], q: 'SAA/BPR 2025, PDF-S. 37–38; Themenfeld-9-Kompendium, PDF-S. 20–21' },
+      { t: 'Kein Zugang möglich: Welcher Weg passt?', tab: [['Weg', 'Vorteil', 'Grenze'],
+        ['i.v.', 'wirkt am schnellsten, gut zu steuern', 'braucht eine Vene und einen ruhigen Arm'],
+        ['i.m.', 'schnell gemacht, auch beim zuckenden Patienten', 'nicht bei Gerinnungshemmern oder Schock (Ausnahme: Epinephrin bei Anaphylaxie)'],
+        ['nasal', 'keine Nadel, keine Stichgefahr', 'nicht bei Nasenbluten, Verletzung, viel Schleim; höchstens 1 ml pro Nasenloch'],
+        ['bukkal (Wangentasche)', 'keine Nadel, auch bei Nasenbluten', 'ein Teil kann geschluckt werden oder herauslaufen'],
+        ['i.o.', 'gelingt auch bei leeren Venen, Dosis wie i.v.', 'nur bei Lebensgefahr, wenn ein Zugang zwingend ist']
+      ], p: [
+        '**Midazolam beim Krampfanfall, Erwachsene (SAA):** 0,1 mg/kg i.v. **oder** 10 mg i.m. **oder** 10 mg nasal **oder** 10 mg bukkal. Einmal wiederholen, höchstens 20 mg.',
+        '**Konzentration beachten:** 1 mg/ml ist für die Vene, 5 mg/ml für nasal und i.m.',
+        'Danach überwachen: **Atmung**, SpO₂, Bewusstsein, Blutdruck. Beatmungsbeutel bereitlegen, Blutzucker messen.'
+      ], q: 'SAA/BPR 2025 S. 21, 22, 37, 38 und SAA Midazolam S. 61; Vor- und Nachteile: Grundlagenwissen' },
+      { t: 'Thoraxentlastung: Ablauf, Erfolg, Fehler (SAA)', p: [
+        '**Wann:** Spannungspneumothorax, wenn Kreislauf **und** Atmung rasch schlechter werden. Nicht bei jedem Pneumothorax und nicht „zur Sicherheit“.',
+        '**Wo:** 2. Zwischenrippenraum in der Mitte des Schlüsselbeins (Monaldi) **oder** 4. Zwischenrippenraum an der vorderen Achsellinie (Bülau). Kanüle **länger als 8 cm**, möglichst dick.',
+        '**Wie:** desinfizieren, Spritze halb mit NaCl füllen und aufsetzen, senkrecht am **Oberrand der Rippe** einstechen, dabei ziehen. Steigen Luftblasen auf, ist der Pleuraspalt erreicht. Kunststoffkanüle vorschieben, Mandrin entfernen, gegen Knicken sichern.',
+        '**Warum der Oberrand?** Am Unterrand jeder Rippe laufen Gefäße und Nerv.',
+        '**Gefahren:** zu weit innen die A. thoracica interna, zu weit unten Leber oder Milz.',
+        '**Erfolg:** Luft entweicht, Blutdruck steigt, Halsvenen fallen zusammen, Atmung und SpO₂ werden besser.',
+        '**Wird es wieder schlechter:** Kanüle geknickt, verstopft oder verrutscht. **Zweite Punktion**, ggf. an der anderen Stelle. Die Kanüle überbrückt nur bis zur **Thoraxdrainage** durch den Arzt.'
+      ], q: 'SAA Thoraxentlastungspunktion, SAA/BPR 2025 S. 32; Lage der Gefäße: Grundlagenwissen' },
+      { t: 'Kardioversion oder Defibrillation?', tab: [['', 'Kardioversion', 'Defibrillation'],
+        ['Patient', 'bewusstlos, instabil, **Puls vorhanden**', 'Kreislaufstillstand, **kein Puls**'],
+        ['Rhythmus', 'schnelle Tachykardie vom Herzen (keine Sinustachykardie)', 'Kammerflimmern, pulslose Kammertachykardie'],
+        ['Modus', '**synchronisiert** auf die R-Zacke', 'nicht synchronisiert'],
+        ['Energie Erwachsene', '**150 J**, bis zu zweimal wiederholen', 'nach Angabe des Herstellers'],
+        ['Danach', '**Rhythmus und Puls prüfen**', 'sofort 2 Minuten weiterdrücken']
+      ], p: [
+        'Warum synchronisiert? Ein Schock in die **T-Welle** kann Kammerflimmern auslösen. Das Gerät wartet deshalb auf die nächste R-Zacke, der Schock kommt mit kurzer Verzögerung: Taste gedrückt halten.',
+        'Nach jedem Schock prüfen, ob der **Sync-Modus noch an ist**; manche Geräte schalten ihn aus.',
+        'Wird der Patient pulslos: **BPR Reanimation**, Sync aus (ohne R-Zacke löst das Gerät nicht aus), defibrillieren.',
+        '**Sicherheit bei jedem Schock:** laut warnen, niemand berührt Patient oder Trage. Sauerstoff mit Abstand ablegen. Brustkorb trocken, Elektroden dicht auf haarfreie Haut, Abstand zu einem implantierten Schrittmacher oder ICD.'
+      ], q: 'SAA Kardioversion S. 34, SAA Manuelle Defibrillation S. 33, SAA Externe Schrittmacheranlage S. 35 (SAA/BPR 2025); T-Welle, Sync-Modus nach dem Schock: Grundlagenwissen' }
     ],
     merke: [
       'Standardvorgehen: Indikation – KI – Aufklärung – Einwilligung – Durchführung – Erfolg – Verlauf – Dokumentation.',
@@ -450,6 +502,9 @@ window.ET_LERN.fragen.push(
   ['tf9-inv', 'Welche Kanülen nennt die SAA für die i.m.-Injektion?', ['18–22 G, Länge 25–70 mm', '14 G, 50 mm', '24 G, 19 mm', '26 G, 10 mm (s.c.-Nadel)'], [0], 'SAA i.m.: 18 G / 19 G / 21 G / 22 G, 25–70 mm.', 'SAA/BPR 2025, PDF-S. 37'],
   ['tf9-inv', 'Du gibst 10 mg Midazolam (5 mg/ml) intranasal. Wie verteilst du das Volumen?', ['1 ml pro Nasenloch', '2 ml in ein Nasenloch', '0,5 ml pro Nasenloch', 'in 4 Portionen à 0,5 ml in ein Nasenloch'], [0], 'Max. 1 ml pro Nasenloch – mehr läuft in den Rachen und verliert durch den First-Pass-Effekt an Wirkung.', 'SAA/BPR 2025, PDF-S. 38, 61'],
   ['tf9-inv', 'Welche Komplikation ist beim i.o.-Zugang unter Druckinfusion besonders gefürchtet?', ['Paravasat mit Kompartmentsyndrom', 'Luftembolie über die Lunge', 'Hypoglykämie', 'Pneumothorax'], [0], 'Wade regelmäßig auf Schwellung tasten.', 'TF9'],
+  ['tf9-inv', 'Nach einer Thoraxentlastungspunktion ging es dem Patienten besser, nach 10 Minuten fällt der Blutdruck wieder und die SpO₂ sinkt. Woran denkst du, und was tust du?', ['Kanüle geknickt, verstopft oder verrutscht', 'erneute Punktion, ggf. an der anderen Stelle', 'abwarten, die Kanüle liegt ja noch', 'die Kanüle mit Luft durchblasen'], [0, 1], 'Eine liegende Kanüle garantiert keine dauerhafte Entlastung.', 'SAA Thoraxentlastungspunktion, SAA/BPR 2025 S. 32'],
+  ['tf9-inv', 'Ein krampfender Erwachsener hat Nasenbluten und nimmt Phenprocoumon. Ein Venenzugang gelingt nicht. Welcher Weg passt nach SAA für Midazolam?', ['bukkal, 10 mg', 'nasal, 10 mg', 'i.m., 10 mg', 'i.m., 5 mg'], [0], 'Nasenbluten spricht gegen nasal, Gerinnungshemmer sprechen gegen i.m.', 'SAA/BPR 2025 S. 37, 38, 61'],
+  ['tf9-inv', 'Warum wird bei der Kardioversion synchronisiert?', ['Der Schock soll nicht in die T-Welle fallen', 'Sonst droht Kammerflimmern', 'Damit der Patient keine Schmerzen hat', 'Damit das Gerät weniger Strom braucht'], [0, 1], 'Das Gerät gibt den Schock mit der R-Zacke ab, deshalb kommt er leicht verzögert.', 'SAA Kardioversion, SAA/BPR 2025 S. 34'],
   ['tf9-inv', 'Was muss nach SAA immer dokumentiert werden?', ['die durchgeführte invasive Maßnahme im Einsatzprotokoll', 'Gründe für ausbleibenden Erfolg', 'die Einwilligung (bzw. mutmaßlicher Wille)', 'nur Maßnahmen mit Komplikation'], [0, 1, 2], 'Ein schriftliches Einverständnis ist nicht erforderlich, die Dokumentation schon.', 'SAA/BPR 2025, PDF-S. 20–22'],
   // ---------- tf9-gerin (Schritt 39.5a, 20.12.2026) ----------
   ['tf9-gerin', 'Welcher Faktor verbindet bei der Thrombozytenadhäsion das freigelegte Kollagen mit dem GPIb-Rezeptor der Thrombozyten?', ['von-Willebrand-Faktor', 'Fibrinogen', 'Thrombin', 'Antithrombin III'], [0], 'Fibrinogen verknüpft erst bei der Aggregation die Plättchen über GPIIb/IIIa.', 'Modul Hämostase, Block 1'],
@@ -514,6 +569,9 @@ window.ET_LERN.karten.push(
   ['tf9-inv', 'i.m.-Injektion – Ort und Material?', ['mittleres Drittel lateraler Oberschenkel (ggf. Oberarm)', '18–22 G, 25–70 mm', 'Haut spannen, senkrecht, langsam injizieren'], 'SAA/BPR 2025, PDF-S. 37'],
   ['tf9-inv', 'Intranasale Gabe – Regeln?', ['KI: Nasenverletzung, Nasenbluten, viel Schleim', 'höchste Konzentration, kleinstes Volumen', 'MAD auf Luer-Lock, Hinterkopf halten, zügig sprühen', 'max. 1 ml pro Nasenloch'], 'SAA/BPR 2025, PDF-S. 38'],
   ['tf9-inv', 'Venenverweilkanülen – Durchfluss (SAA)?', ['14 G 343 ml/min', '16 G 196', '17 G 128', '18 G 96', '20 G 61', '22 G 36', '24 G 22'], 'SAA/BPR 2025, PDF-S. 21'],
+  ['tf9-inv', 'Paravasat am Venenzugang – woran erkennst du es, was tust du?', ['Schwellung, Schmerz, Infusion läuft langsam', 'sofort stoppen, nichts mehr spritzen', 'Kanüle entfernen, abdrücken, neu punktieren'], 'SAA i.v.-Zugang, SAA/BPR 2025 S. 21'],
+  ['tf9-inv', 'Thoraxentlastungspunktion: Warum stichst du am Oberrand der Rippe ein?', ['am Unterrand laufen Gefäße und Nerv', 'so sinkt die Gefahr einer Blutung'], 'SAA Thoraxentlastungspunktion, SAA/BPR 2025 S. 32'],
+  ['tf9-inv', 'Kardioversion und Defibrillation – was sind die Unterschiede?', ['Kardioversion: Puls vorhanden, bewusstlos, synchronisiert, 150 J', 'Defibrillation: kein Puls, nicht synchronisiert, Energie nach Hersteller', 'danach: Rhythmus und Puls prüfen bzw. sofort weiterdrücken'], 'SAA/BPR 2025 S. 33–34'],
   ['tf9-inv', 'EZ-IO-Nadeln (Lehrbuch)?', ['rosa 15 mm: 3–39 kg', 'blau 25 mm: ≥ 40 kg', 'gelb 45 mm: Adipositas / Humerus'], 'TF9'],
   // ---------- tf9-gerin (Schritt 39.5a, 20.12.2026) ----------
   ['tf9-gerin', 'Nenne die vier Teilschritte der primären Hämostase – von der Gefäßreaktion bis zum weißen Thrombus.', ['vaskuläre Phase: Vasokonstriktion', 'Adhäsion: von-Willebrand-Faktor verbindet Kollagen mit GPIb', 'Aktivierung: Formwandel, ADP (P2Y12), Thromboxan A2, Serotonin', 'Aggregation: GPIIb/IIIa + Fibrinogen → weißer Thrombus'], 'Modul Hämostase, Block 1'],
