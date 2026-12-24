@@ -115,7 +115,7 @@ window.ET = window.ET || {};
         <p class="note">Schriftliche Aufgaben aus den drei Klausuren. Das Prüfungsgespräch übst du weiter unten bei der mündlichen Prüfung. Nur ein paar Karten? <a href="#/karten/lernen">Fällige Karten lernen</a></p></section>
       ${ET.hubGroup('Schriftliche Prüfung', g('Schriftlich'))}
       ${ET.hubGroup('Mündliche und praktische Prüfung', [...g('Mündlich'), ...g('Praktisch')])}
-      ${ET.hubGroup('Alles auf einmal', [['#/pruefung/simulation', '🎯', 'Prüfungssimulation', P.exam ? 'Läuft – zur Übersicht der Stationen' : 'Fall, 30 Fragen und Megacode mit Bericht']])}
+      ${ET.hubGroup('Alles auf einmal', [['#/pruefung/praxis', '🚑', 'Praktischer Prüfungstag', K().praxis ? 'Läuft – zur Übersicht der Fälle' : '4 Fälle, jeder mit Fachgespräch'], ['#/pruefung/simulation', '🎯', 'Prüfungssimulation', P.exam ? 'Läuft – zur Übersicht der Stationen' : 'Fall, 30 Fragen und Megacode mit Bericht']])}
       <p class="note">Bestanden ist die Prüfung nur, wenn jede Klausur, jeder mündliche Themenbereich und jedes Fallbeispiel mindestens „ausreichend“ ist. Jede nicht bestandene Klausur, die mündliche Prüfung und jedes Fallbeispiel kannst du einmal wiederholen (§§ 9, 15–17 NotSan-APrV).</p>`;
     $$('.ptime').forEach(b => { b.onclick = () => { if (+b.dataset.min !== 120 || klTeile().length < 2) return begin(+b.dataset.min); $('#pkl').hidden = false; $('#pkl button').focus(); }; });
     $$('#pkl [data-teil]').forEach(b => { b.onclick = () => begin(120, null, null, b.dataset.teil); });
@@ -129,9 +129,10 @@ window.ET = window.ET || {};
       <section class="panel"><dl class="facts pfacts"><dt>Dauer</dt><dd>${esc(t.dauer)}</dd><dt>${/\d/.test(t.tb) ? 'Themenbereiche' : 'Inhalt'}</dt><dd>${esc(t.tb)}</dd><dt>Grundlage</dt><dd>${esc(t.par)} NotSan-APrV</dd></dl><p class="note">${esc(t.wie)}</p></section>
       ${klTeile().includes(t) ? '<div class="row"><button type="button" class="btn primary" id="pkgo">Klausur schreiben · 120 Minuten</button></div>' : ''}
       ${t.art === 'Mündlich' && t.module.every(m => PR.module[m].dat) ? '<div class="row"><button type="button" class="btn primary" id="pmgo">Ganze mündliche Prüfung üben · etwa 45 Minuten</button></div>' : ''}
+      ${t.art === 'Praktisch' ? `<div class="row"><a class="btn primary" href="#/pruefung/praxis">${K().praxis ? 'Weitermachen: praktische Prüfung' : 'Prüfungstag · 4 Fälle mit Fachgespräch'}</a></div>` : ''}
       ${ET.hubGroup('Module', t.module.map(m => { const M = PR.module[m], s = modState(m); return ['#/pruefung/modul/' + m, M.dat ? '📝' : '📖', plain(M.t), `${plain(M.kurz)}${s.any ? ' · ' + stateLine(s) : ''}`, null, M.dat ? 'hl' : '']; }))}
-      ${t.tipps ? `<section class="panel"><h2 class="sh">So überzeugst du im Gespräch</h2><ul class="teach">${t.tipps.map(x => `<li>${rt(x)}</li>`).join('')}</ul></section>` : ''}
-      ${t.module.every(m => PR.module[m].dat) ? `<p class="note">Zu jedem Modul gibt es ${t.art === 'Mündlich' ? 'Lernseiten und Prüfungsgespräche' : 'eine Lernseite und offene Prüfungsaufgaben'}.</p>` : t.module.some(m => PR.module[m].dat) ? '<p class="note">Hervorgehoben: Module mit offenen Prüfungsaufgaben. Die übrigen verlinken vorerst, was die App dazu schon hat.</p>' : '<p class="note">Diese Module verlinken, was die App schon hat. Offene Prüfungsaufgaben kommen nach und nach dazu.</p>'}`;
+      ${t.tipps ? `<section class="panel"><h2 class="sh">${t.art === 'Mündlich' ? 'So überzeugst du im Gespräch' : 'So überzeugst du in der Prüfung'}</h2><ul class="teach">${t.tipps.map(x => `<li>${rt(x)}</li>`).join('')}</ul></section>` : ''}
+      ${t.module.every(m => PR.module[m].dat) ? `<p class="note">Zu jedem Modul gibt es ${t.art === 'Mündlich' ? 'Lernseiten und Prüfungsgespräche' : 'eine Lernseite und offene Prüfungsaufgaben'}.</p>` : t.module.some(m => PR.module[m].dat) ? '<p class="note">Hervorgehoben: Module mit offenen Prüfungsaufgaben. Die übrigen verlinken vorerst, was die App dazu schon hat.</p>' : '<p class="note">In jedem Modul kannst du auch nur einen Fall mit Fachgespräch üben.</p>'}`;
     if ($('#pkgo')) $('#pkgo').onclick = () => begin(120, null, null, t.id);
     if ($('#pmgo')) $('#pmgo').onclick = () => gespraech();
   });
@@ -143,10 +144,12 @@ window.ET = window.ET || {};
     app().innerHTML = `<div class="pagehead"><a class="btn ghost sm" href="#/pruefung/teil/${t.id}">← ${esc(t.n)}</a><h1>${esc(m.t)}</h1><p>${esc(m.kurz)}${m.aprv ? ` · Themenbereich ${m.aprv.join(', ')}` : ''}</p></div>
       ${s.subs || s.tn ? `<ul class="pstate">${s.subs ? chip(s.gelesen, 'Ausgearbeitet', `${s.read} von ${s.subs} Lernseiten gelesen`) : ''}${s.n ? chip(s.geuebt, 'Wiederholt', `${Math.round(s.a / s.n * 100)} % der Fragen und Karten geübt (Ziel: die Hälfte)`) : ''}${s.tn ? chip(s.reif, 'Prüfungsreif', `${s.sich} von ${s.tn} Aufgaben an zwei Tagen ab ${ZIEL} %`) : ''}</ul>` : ''}
       ${m.dat ? `<section class="hubg" id="ptasks"><h2 class="tileh">${isM(id) ? 'Prüfungsgespräche' : 'Offene Prüfungsaufgaben'}</h2><div class="row pgo"><button type="button" class="btn primary" data-min="15">${isM(id) ? 'Drei Fragen' : 'Drei Aufgaben'} üben</button><button type="button" class="btn" data-min="5">Eine ${isM(id) ? 'Frage' : 'Aufgabe'}</button></div><div id="pfaelle"><p class="note">Lädt …</p></div></section>`
+        : m.px ? '<section class="panel"><p><b>Ein Fall wie in der Prüfung:</b> Du versorgst den Patienten, danach erklärst und begründest du dein Vorgehen im Fachgespräch. Zusammen etwa 20 Minuten.</p><div class="row"><button type="button" class="btn primary" id="pxone">Fall mit Fachgespräch starten</button></div></section>'
         : `<section class="panel"><p><b>Offene Prüfungsaufgaben folgen.</b> Bis dahin lernst du mit dem, was die App zu diesem Thema schon hat.</p></section>`}
       ${lern.length ? ET.hubGroup('Lernen', lern.flatMap(x => { const q = mastery(x); return [['#/lernen/thema/' + x, '📖', plain(SUBS[x].name), `Lernseite${(P.lernSeen || {})[x] ? ' · gelesen ✓' : ''} · ${q.q} Fragen · ${q.c} Karten`]]; })) : ''}
       ${m.mehr ? ET.hubGroup('Üben', m.mehr) : ''}
       ${links.length ? `<section class="panel"><h2 class="sh">Passt dazu in der App</h2><div class="chips llinks">${links.map(([l, h]) => `<a class="chip" href="${h}">${esc(l.replace(/^(Fall|Megacode|Score): /, ''))}</a>`).join('')}</div></section>` : ''}`;
+    if ($('#pxone')) $('#pxone').onclick = () => ET.praxisStart([m.px]);
     if (!m.dat) return;
     $$('.pgo [data-min]').forEach(b => { b.onclick = () => begin(+b.dataset.min, id); });
     const hash = location.hash;

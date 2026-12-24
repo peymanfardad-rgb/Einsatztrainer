@@ -1,6 +1,7 @@
 /* Tab „Prüfung“: Aufbau des Staatsexamens nach NotSan-APrV (§§ 15–17, Anlage 1) mit Modulen
  * teile:  die Prüfungsteile, je Teil eine Liste von Modul-ids. par = Paragraf, tb = Themenbereiche der Anlage 1
  * module: id → { t, kurz, aprv: ['6b'], lern: [Unterthemen mit Lernseite], links: [[Art, id]] wie in data/themen, mehr: [[hash, icon, Titel, Text]],
+ *           px: 'innere' = Fallart der praktischen Prüfung (js/praxis.js),
  *           dat: 'k3-behandlung' = Datei mit offenen Prüfungsaufgaben (data/pruefung/<dat>.js, wird erst beim Üben geladen), pre = Anfang der Aufgaben-ids, n / p = Aufgaben / Punkte darin }
  * Inhalte bleiben, wo sie sind (Lernseiten, Quiz, Karten, Fälle); ein Modul verlinkt sie nur. Neu sind allein die offenen Aufgaben.
  * Ohne dat zeigt die App „Offene Prüfungsaufgaben folgen“. Aufbau der Aufgaben: .claude/skills/klausur/SKILL.md. */
@@ -17,7 +18,8 @@ window.ET_PRUEF = {
       wie: 'Drei Abschnitte mit je zwei Fachprüfern. Im Abschnitt Diagnostik und Therapie prüft eine Ärztin oder ein Arzt mit.', module: ['m-lage', 'm-komm', 'm-medizin'],
       tipps: ['**Fall in Ruhe lesen**, Stichworte machen, dann erst sprechen.', '**Zuerst der Kern, dann die Begründung:** „Ich vermute …, weil …“', 'Laut denken: Sag, **welche Gefahr** du zuerst ausschließt und warum.', 'Frage nicht verstanden? **Nachfragen** ist erlaubt. Lücke? Sag, was du sicher weißt und wo du nachsehen würdest.', 'Ruhig sprechen, Prüfer ansehen, keine Abkürzung ohne Erklärung.', 'Eine **Nachfrage ist kein schlechtes Zeichen**: Oft führt sie dich zur nächsten Punktzahl.'] },
     { id: 'p', art: 'Praktisch', n: 'Praktische Prüfung', t: '4 Fallbeispiele mit Fachgespräch', icon: '🚑', tb: 'Notfallversorgung', par: '§ 17', dauer: 'je 20–40 Minuten',
-      wie: 'Vier Fälle: internistisch, traumatologisch, Kreislaufstillstand mit Reanimation und ein weiterer. Mindestens einmal gehören Zielklinik, Leitstelle, Anmeldung und Übergabe dazu. Nach jedem Fall folgt ein Fachgespräch.', module: ['p-innere', 'p-trauma', 'p-rea', 'p-vier'] }
+      wie: 'Vier Fälle: internistisch, traumatologisch, Kreislaufstillstand mit Reanimation und ein weiterer. Mindestens einmal gehören Zielklinik, Leitstelle, Anmeldung und Übergabe dazu. Nach jedem Fall folgt ein Fachgespräch.', module: ['p-innere', 'p-trauma', 'p-rea', 'p-vier'],
+      tipps: ['**Laut mitsprechen**, was du siehst, tust und warum. Prüfer können nur werten, was sie hören oder sehen.', '**Erst Sicherheit, dann <c>ABCDE** – und nach jeder Maßnahme neu beurteilen.', 'Teampartner **mit Namen und klarem Auftrag** ansprechen, Medikamente wiederholen lassen.', 'Fehler bemerkt? **Laut korrigieren und weitermachen.** Das zählt mehr als ein perfekter Ablauf.', 'Im Fachgespräch **nicht verteidigen, sondern begründen**: Was, warum, was wäre die Alternative?'] }
   ],
   module: {
     // ---------- Klausur 1 (Themenbereiche 2 und 4)
@@ -50,10 +52,10 @@ window.ET_PRUEF = {
     'm-komm': { t: 'Kommunikation & Team', kurz: 'Themenbereiche 3 und 10: Gespräch, CRM, Übergabe', lern: ['tf10-komm', 'tf2-anam', 'tf10-recht', 'tf10-haft', 'tf10-psych', 'tf10-engl'], dat: 'm-komm', pre: 'mko', n: 24, p: 97, links: [['sz', 'psych'], ['sz', 'beschwerde'], ['sz', 'englisch']] },
     'm-medizin': { t: 'Diagnostik & Therapie begründen', kurz: 'Themenbereich 7: „Warum machen Sie das?“', lern: ['tf4-acs', 'tf3-krank', 'tf7-poly', 'tf7-spez', 'tf6-neuro', 'tf9-saa'], dat: 'm-medizin', pre: 'mme', n: 18, p: 74, mehr: [['#/krankheitsbilder', '📚', 'Krankheitsbilder', 'Prüfungsfragen mit Musterlösung'], ['#/faelle', '🚑', 'Fachwissen-Quiz nach dem Fall', 'Mit Warum-Fragen wie im Prüfungsgespräch']] },
     // ---------- Praktisch (§ 17)
-    'p-innere': { t: 'Internistischer Notfall', kurz: 'Fallbeispiel mit Übergabe nach SINNHAFT', lern: [], links: [['fall', 'stemi'], ['fall', 'lungenoedem'], ['fall', 'asthma'], ['fall', 'sepsis'], ['fall', 'lae']] },
-    'p-trauma': { t: 'Traumatologischer Notfall', kurz: '<c>ABCDE, Blutung, Immobilisation', lern: [], links: [['fall', 'trauma'], ['fall', 'becken'], ['fall', 'spannungspneu'], ['fall', 'leiter'], ['fall', 'beifahrerin']] },
-    'p-rea': { t: 'Kreislaufstillstand mit Reanimation', kurz: 'Megacode Erwachsene und Kinder', lern: [], mehr: [['#/reanimation/megacode', '⚡', 'Megacode', 'Szenarien nach ALS und PLS']] },
-    'p-vier': { t: 'Das vierte Fallbeispiel', kurz: 'Der Prüfungsausschuss wählt frei – übe quer durch', lern: [], mehr: [['#/fall/zufall', '🚨', 'Zufallsfall', 'Ohne Titel und Diagnose, wie eine echte Alarmierung'], ['#/skills', '🖐️', 'Skill-Trainer', 'Einzelne Maßnahmen im Prüfungsmodus']] }
+    'p-innere': { px: 'innere', t: 'Internistischer Notfall', kurz: 'Fallbeispiel mit Übergabe nach SINNHAFT', lern: [], links: [['fall', 'stemi'], ['fall', 'lungenoedem'], ['fall', 'asthma'], ['fall', 'sepsis'], ['fall', 'lae']] },
+    'p-trauma': { px: 'trauma', t: 'Traumatologischer Notfall', kurz: '<c>ABCDE, Blutung, Immobilisation', lern: [], links: [['fall', 'trauma'], ['fall', 'becken'], ['fall', 'spannungspneu'], ['fall', 'leiter'], ['fall', 'beifahrerin']] },
+    'p-rea': { px: 'rea', t: 'Kreislaufstillstand mit Reanimation', kurz: 'Megacode Erwachsene und Kinder', lern: [], mehr: [['#/reanimation/megacode', '⚡', 'Megacode', 'Szenarien nach ALS und PLS']] },
+    'p-vier': { px: 'vier', t: 'Das vierte Fallbeispiel', kurz: 'Der Prüfungsausschuss wählt frei – übe quer durch', lern: [], mehr: [['#/fall/zufall', '🚨', 'Zufallsfall', 'Ohne Titel und Diagnose, wie eine echte Alarmierung'], ['#/skills', '🖐️', 'Skill-Trainer', 'Einzelne Maßnahmen im Prüfungsmodus']] }
   },
   data: {}   // wird von data/pruefung/<dat>.js gefüllt
 };

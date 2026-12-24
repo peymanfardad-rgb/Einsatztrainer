@@ -161,7 +161,7 @@ window.ET = window.ET || {};
       let saved = '';
       if (exam) {
         const r = rec(s.id) || { best: 0, ok: false, n: 0 }, nb = !P.skills[s.id] || pct > r.best;
-        P.skills[s.id] = { best: Math.max(r.best, pct), ok: r.ok || passed, n: r.n + 1 };
+        P.skills[s.id] = { best: Math.max(r.best, pct), ok: r.ok || passed, n: r.n + 1, l: pct, at: Date.now() };   // l / at: letzter Versuch (praktische Prüfung, js/praxis.js)
         const src = 'Skill-Trainer: ' + s.name, top = 'Skill: ' + s.name;
         st.miss.forEach(e => {
           const prev = e > 0 ? s.steps[e - 1].t : null, q = prev ? `${s.name}: Was kommt nach „${prev}“?` : `${s.name}: Was ist der erste Schritt?`;

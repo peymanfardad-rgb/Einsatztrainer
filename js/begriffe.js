@@ -19,7 +19,7 @@ window.ET = window.ET || {};
 
   // Seiten mit Markierung: Lernseiten, Krankheitsbilder, Herangehensweise, EKG-Lexikon, Prüfungsfallen, Tab Prüfung mit den offenen Aufgaben (nicht: Hubs, Karteikarten, Übersicht, Prüfungssimulation)
   const ON = [/^\/lernen\/thema\/[\w-]+(\/ls-[\w-]+)?$/, /^\/krankheitsbilder(\/zeige\/[\w-]+)?$/, /^\/herangehensweise(\/[\w-]+){0,2}$/, /^\/ekg\/lex$/, /^\/wissen\/pruefungsfallen$/,
-    /^\/pruefung(\/teil\/\w+|\/modul\/[\w-]+|\/lauf|\/ergebnis)?$/];
+    /^\/pruefung(\/teil\/\w+|\/modul\/[\w-]+|\/lauf|\/ergebnis|\/praxis\/gespraech\/\w+)?$/];
   const path = () => (location.hash || '#/').slice(1) || '/';
   const active = () => ON.some(re => re.test(path()));
   const exam = () => /^\/pruefung/.test(path());

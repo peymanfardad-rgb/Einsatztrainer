@@ -23,8 +23,8 @@ window.ET = window.ET || {};
       hits: 'Ursache: Hypoxie durch Ertrinken. Beim Kind entsteht der Kreislaufstillstand meist durch Hypoxie: 5 initiale Beatmungen und effektive Beatmung sind entscheidend.' },
     { id: 'saeugling', mode: 'pls', title: 'Säugling auf dem Wickeltisch', lvl: 3, kg: 7, rh: 'asys', cause: 'hypovol', ivFail: true,
       alarm: 'RTW + NEF (Anfahrt 12 min): Wohnung, Säugling 6 Monate, Kreislaufstillstand.',
-      scene: 'Ein rauchender Vater öffnet gefasst. Im kargen Kinderzimmer liegt der Säugling (ca. 7 kg) blau-blass auf dem Wickeltisch, die Augen halb offen, keine Atmung. Die Mutter weint und zieht sich in eine Ecke zurück.',
-      hits: 'Beim Entkleiden: Hämatome an den Innenseiten beider Oberarme (Griffspuren), stehende Hautfalten am Bauch, verschmutzter Strampler. Vater: „Er ist vom Wickeltisch gefallen.“ → Exsikkose / Hypovolämie (4 H): Volumen 20 ml/kg, Blutzucker messen. Verdacht auf Misshandlung: nichts vorwerfen, sachlich dokumentieren, Notarzt später ohne Eltern informieren.' }
+      scene: 'Ein rauchender Vater öffnet gefasst. Im kargen Kinderzimmer liegt der Säugling (ca. 7 kg) blau-blass auf dem Wickeltisch, die Augen halb offen, keine Atmung. Totenflecke oder Totenstarre sind nicht zu sehen. Die Mutter weint und zieht sich in eine Ecke zurück.',
+      hits: 'Beim Entkleiden: Hämatome an den Innenseiten beider Oberarme (Griffspuren), stehende Hautfalten am Bauch, verschmutzter Strampler. Vater: „Er ist vom Wickeltisch gefallen.“ → Exsikkose / Hypovolämie (4 H): Volumen 10 ml/kg (SAA VEL, Wiederholung möglich), Blutzucker messen. Verdacht auf Misshandlung: nichts vorwerfen, sachlich dokumentieren, Notarzt später ohne Eltern informieren.' }
   ];
   const mmss = (s) => `${Math.floor(s / 60)}:${pad2(Math.round(s % 60))}`;
   let CR = null, CMON = null;
@@ -129,7 +129,7 @@ window.ET = window.ET || {};
         txt = cprDose(id) + ' als Bolus gegeben, nachgespült.'; (id === 'amio' ? r.amio : r.lido).push({ t: r.t, shocks: r.shocks });
         break;
       }
-      case 'vel': txt = s.mode === 'pls' ? `VEL ${20 * s.kg} ml (20 ml/kg) als Bolus, Wiederholung bis 2× möglich.` : 'VEL läuft.'; break;
+      case 'vel': txt = s.mode === 'pls' ? `VEL ${10 * s.kg} ml (10 ml/kg nach SAA) als Bolus, Wiederholung möglich.` : 'VEL läuft.'; break;
       case 'glu': txt = `Glucose ${fmt((0.2 * s.kg).toFixed(1))} g (0,2 g/kg) = ${fmt((2 * s.kg).toFixed(0))} ml Glucose 10 % gegeben.`; if (r.done.bz == null) cErr('Vor der Glucosegabe den Blutzucker messen.', 'warn'); else if (s.cause !== 'hypovol') cErr('Glucose ohne nachgewiesene Hypoglykämie.'); break;
       case 'hits': txt = s.hits; break;
       case 'entlastung':
@@ -265,7 +265,7 @@ window.ET = window.ET || {};
     }
     add('4 Hs & HITS geprüft', D('hits'), 2, 'Hypoxie, Hypovolämie, Hypo-/Hyperkaliämie, Hypothermie; Herzbeuteltamponade, Intoxikation, Thromboembolie, Spannungspneumothorax.');
     if (s.cause === 'spannung') add('Spannungspneumothorax entlastet', D('entlastung'), 3, 'Reversible Ursache behandeln: Thoraxentlastungspunktion.');
-    if (s.cause === 'hypovol') { add('Volumenbolus 20 ml/kg (Hypovolämie)', D('vel'), 2, 'Stehende Hautfalten = Exsikkose: 20 ml/kg balancierte VEL, bis 2× wiederholen.'); add('Hypoglykämie erkannt und behandelt', D('bz') && D('glu'), 2, 'Säugling: Hypoglykämie < 50 mg/dl. SAA Glucose Kinder: 0,2 g/kg, max. 20 %.'); add('Ursachensuche (4 H / HITS)', D('hits'), 1, 'Hinweise auf Misshandlung sachlich dokumentieren.'); }
+    if (s.cause === 'hypovol') { add('Volumenbolus 10 ml/kg (Hypovolämie)', D('vel'), 2, 'Stehende Hautfalten = Exsikkose: balancierte VEL 10 ml/kg nach SAA, Wiederholung nach Wirkung. Lehrbücher nennen 20 ml/kg.'); add('Hypoglykämie erkannt und behandelt', D('bz') && D('glu'), 2, 'Säugling: Hypoglykämie < 50 mg/dl. SAA Glucose Kinder: 0,2 g/kg, max. 20 %.'); add('Ursachensuche (4 H / HITS)', D('hits'), 1, 'Hinweise auf Misshandlung sachlich dokumentieren.'); }
     if (s.cause === 'hypox') add('Frühe Beatmung (Hypoxie)', (D('bmv') && r.done.bmv <= 120) || (D('ega') && r.done.ega <= 120), 2, 'Bei hypoxischem Kreislaufstillstand ist die frühe Oxygenierung entscheidend.');
     add('Positionswechsel bei den Analysen', r.wechsel > 0, 1, 'Bei Ermüdung bzw. vermehrten Feedback-Hinweisen Drücker wechseln.');
     add('ROSC erreicht', r.roscT != null, 2, '');
@@ -304,6 +304,7 @@ window.ET = window.ET || {};
       <section class="panel log"><h2 class="sh">Protokoll</h2><ol>${r.log.map(l => `<li class="${l.kind === 'good' ? 'info' : l.kind}"><span class="m">${mmss(l.t)}</span><span>${l.b ? `<b>${esc(l.b)}.</b> ` : ''}${esc(l.x)}</span></li>`).join('')}</ol></section>
     </div></div>`;
     $('#cagain').onclick = (e) => { e.preventDefault(); cprStart(s); cprRender(); document.body.classList.add('playing'); };
+    if (ET.examBar) ET.examBar();
     window.scrollTo(0, 0);
   }
   route(/^\/reanimation\/megacode$/, () => {

@@ -1409,7 +1409,7 @@ window.ET = window.ET || {};
     LASTD = { c, r, items, max, errN, pts, pct, newBest, firstTry, fewActs, at, gm: ET.gameCheck ? ET.gameCheck({ quiet: true }) : [] };   // Abzeichen / Level als Zeile im Ergebnis, kein Einblenden über „Beim nächsten Mal zuerst“
     saveDebrief();
     history.replaceState(null, '', '#/fall/' + c.id + '/auswertung');
-    renderDebrief(true); if (ET.pageChanged) ET.pageChanged();
+    renderDebrief(true); if (ET.pageChanged) ET.pageChanged(); if (ET.examBar) ET.examBar();   // Hinweisleiste der Prüfung: „weiter zum Fachgespräch“
   }
   // Kritik 10, F1: Auswertungen gespeichert (et-debriefs, die letzten 12) – übersteht Neuladen, Sperrbildschirm und App-Neustart;
   // „Letzte Fälle“ im Profil öffnet sie über #/fall/<id>/auswertung/<at>

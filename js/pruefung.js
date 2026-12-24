@@ -27,9 +27,12 @@ window.ET = window.ET || {};
   function examBar() {
     let bar = document.getElementById('examBar');
     const path = (location.hash || '#/').slice(1);
-    const show = P.exam && !/^\/pruefung(\/(simulation|quiz|bericht)|$)/.test(path);
+    const px = !P.exam && ET.praxisBar ? ET.praxisBar() : null;   // praktische Prüfung (js/praxis.js)
+    const show = (P.exam || px) && !/^\/pruefung(\/(simulation|quiz|bericht|praxis)|$)/.test(path);
     if (!show) { if (bar) bar.hidden = true; return; }
     if (!bar) { bar = document.createElement('a'); bar.id = 'examBar'; bar.className = 'exambar'; bar.href = '#/pruefung/simulation'; document.body.appendChild(bar); }
+    if (px) { bar.href = px[0]; bar.textContent = px[1]; bar.hidden = false; return; }
+    bar.href = '#/pruefung/simulation';
     const done = stations(P.exam).filter(s => s.pct != null).length;
     bar.textContent = `Prüfungssimulation läuft (${done}/3 Stationen) – zur Übersicht`;
     bar.hidden = false;
