@@ -30916,6 +30916,8 @@ window.ET = window.ET || {};
     '🧮': 'r:4,2,16,20,2|M8 6h8|M8 10h.01|M12 10h.01|M16 10h.01|M8 14h.01|M12 14h.01|M16 14h.01|M8 18h.01|M12 18h4',
     '📈': 'M22 12h-4l-3 9L9 3l-3 9H2',
     '🃏': 'r:3,7,13,14,2|M8 3h11a2 2 0 0 1 2 2v12',
+    '🗣': 'M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z|M8 8h8|M8 12h5',   // mündliche Prüfung
+    '✅': 'c:12,12,10|M8 12.5l2.7 2.7L16 9.5',   // Lernplan: erledigt
     '🔎': 'c:11,11,8|M21 21l-4.3-4.3',
     '📚': 'M16 6l4 14|M12 6v14|M8 8v12|M4 4v16',
     '🎓': 'M21.4 10.9a1 1 0 0 0 0-1.8l-8.6-3.9a2 2 0 0 0-1.6 0L2.6 9.1a1 1 0 0 0 0 1.8l8.6 3.9a2 2 0 0 0 1.6 0Z|M22 10v6|M6 12.5V16a6 3 0 0 0 12 0v-3.5',
@@ -36217,27 +36219,39 @@ window.ET = window.ET || {};
     if (weak) recs.push(noData ? { i: '🎓', t: `Guter Einstieg: Themenfeld ${L.felder[0].n} – ${L.felder[0].name}`, d: 'Noch nichts geübt – 10 Fragen zum Start.', h: `#/lernen/quiz/${L.felder[0].id}/10` }
       : { i: '🎓', t: `Quiz: Themenfeld ${weak.f.n} – ${weak.f.name}`, d: weak.p ? `Dein schwächstes Themenfeld (${Math.round(weak.p * 100)} % sicher gelernt). 10 Fragen.` : 'Hier hast du noch nichts geübt. 10 Fragen.', h: `#/lernen/quiz/${weak.f.id}/10` });   // Kritik 14, F10: nicht „schwächstes (0 %)“ nach den ersten Karten
     const subsOf = new Set(weak ? weak.f.subs.map(x => x[0]) : []);
-    const unplayed = CASES.filter(c => P.best[c.id] == null);
-    const c = unplayed.find(x => subsOf.has(caseSub(x))) || unplayed.sort((a, b) => a.level - b.level)[0]
+    const unplayed = CASES.filter(c => P.best[c.id] == null), cats = new Set(CASES.filter(c => P.best[c.id] != null).map(c => c.cat));
+    const c = unplayed.find(x => subsOf.has(caseSub(x)) && !cats.has(x.cat)) || unplayed.find(x => subsOf.has(caseSub(x))) || unplayed.sort((a, b) => a.level - b.level)[0]
       || CASES.filter(x => P.best[x.id] < 85).sort((a, b) => P.best[a.id] - P.best[b.id])[0];
-    if (c) recs.push({ i: '🚑', t: `Fall: ${c.title}`, d: P.best[c.id] == null ? `Noch nicht gespielt · ${c.cat}` : `Bestwert ${P.best[c.id]} % – nochmal versuchen`, h: `#/fall/${c.id}` });
-    if (P.ekg.rhythm == null || P.ekg.rhythm < 8) recs.push({ i: '💓', t: 'EKG: Rhythmus erkennen', d: P.ekg.rhythm == null ? `${Object.keys(ET.EKG.INFO).length - 1} Rhythmen – noch keine Runde gespielt.` : `Bestwert ${P.ekg.rhythm}/10 – Ziel 8.`, h: '#/ekg/rhythm' });
-    else if (P.ekg.shock == null || P.ekg.shock < 9) recs.push({ i: '⚡', t: 'EKG: Schockbar oder nicht?', d: 'Inklusive feinem Kammerflimmern und Torsade.', h: '#/ekg/shock' });
+    // Schritt 19 (1.180.0): der dritte Platz wechselt täglich – Fall, EKG, Megacode, Lernseite, Skill, Simulation
+    const fest = recs.length, wechsel = []; const vor = (o) => wechsel.push(o);
+    if (c) vor({ i: '🚑', t: `Fall: ${c.title}`, d: P.best[c.id] == null ? `Noch nicht gespielt · ${c.cat}` : `Bestwert ${P.best[c.id]} % – nochmal versuchen`, h: `#/fall/${c.id}` });
+    if (P.ekg.rhythm == null || P.ekg.rhythm < 8) vor({ i: '💓', t: 'EKG: Rhythmus erkennen', d: P.ekg.rhythm == null ? `${Object.keys(ET.EKG.INFO).length - 1} Rhythmen – noch keine Runde gespielt.` : `Bestwert ${P.ekg.rhythm}/10 – Ziel 8.`, h: '#/ekg/rhythm' });
+    else if (P.ekg.shock == null || P.ekg.shock < 9) vor({ i: '⚡', t: 'EKG: Schockbar oder nicht?', d: 'Inklusive feinem Kammerflimmern und Torsade.', h: '#/ekg/shock' });
     const cpr = CPR_SCEN.find(x => P.cpr[x.id] == null) || CPR_SCEN.find(x => P.cpr[x.id] < 85);
-    if (cpr) recs.push({ i: '❤️', t: `Megacode: ${cpr.title}`, d: P.cpr[cpr.id] == null ? 'Noch nicht gespielt.' : `Bestwert ${P.cpr[cpr.id]} %.`, h: `#/reanimation/megacode/${cpr.id}` });
+    if (cpr) vor({ i: '❤️', t: `Megacode: ${cpr.title}`, d: P.cpr[cpr.id] == null ? 'Noch nicht gespielt.' : `Bestwert ${P.cpr[cpr.id]} %.`, h: `#/reanimation/megacode/${cpr.id}` });
     const lastExam = (P.exams || []).slice(-1)[0];
-    if (P.runs.length >= 5 && (!lastExam || Date.now() - lastExam.at > 7 * 864e5)) recs.push({ i: '📝', t: 'Prüfungssimulation', d: lastExam ? 'Letzte Simulation ist über eine Woche her.' : 'Fall, 30 Fragen und Megacode.', h: '#/pruefung/simulation' });
+    if (P.runs.length >= 5 && (!lastExam || Date.now() - lastExam.at > 7 * 864e5)) vor({ i: '📝', t: 'Prüfungssimulation', d: lastExam ? 'Letzte Simulation ist über eine Woche her.' : 'Fall, 30 Fragen und Megacode.', h: '#/pruefung/simulation' });
+    const seite = weak && !noData && weak.f.subs.map(x => x[0]).find(s => ET.THEMEN && ET.THEMEN[s] && !(P.lernSeen || {})[s]);
+    if (seite) vor({ i: '📖', t: `Lesen: ${ET.SUBS[seite].name}`, d: 'Lernseite aus deinem schwächsten Themenfeld, noch ungelesen.', h: '#/lernen/thema/' + seite });
+    const sk = ET.planNextSkill && P.runs.length ? ET.planNextSkill() : null, skAt = sk && ((P.skills || {})[sk.id] || {}).at;
+    if (sk && (!skAt || Date.now() - skAt > 21 * 864e5)) vor({ i: '🖐️', t: `Skill: ${sk.name}`, d: skAt ? 'Über drei Wochen nicht geübt.' : (P.skills || {})[sk.id] ? 'Länger nicht geübt.' : 'Noch nicht geübt.', h: `#/skills/${sk.id}/pruefung` });
+    const tag = Math.floor(DAY0() / 864e5) % Math.max(1, wechsel.length), wahl = P.runs.length ? [...wechsel.slice(tag), ...wechsel.slice(0, tag)] : wechsel;   // ohne ersten Fall: Fall zuerst
+    recs.splice(fest, 0, ...wahl);
     return recs.slice(0, 6);   // Heute zeigt höchstens 3 (Karten / Erster Fall werden dort ausgefiltert)
   }
-  function todayHTML(first, skip) {   // first = erster Besuch: nur eine Empfehlung (Impeccable Kritik 2, F4); skip = Link, der schon als Knopf oben steht
+  let PLAN = null;
+  function todayHTML(first, skip) {   PLAN = null;   // first = erster Besuch: nur eine Empfehlung (Impeccable Kritik 2, F4); skip = Link, der schon als Knopf oben steht
     const t0 = DAY0();
     const runs = P.runs.filter(r => r.at >= t0).length, cpr = (P.cprRuns || []).filter(r => r.at >= t0).length;
     const ans = Object.values(P.lern || {}).filter(x => x.last >= t0).length;
     // fällige Karten und die Wissenslücke stehen unten in „Wiederholen“ (Kritik 10, F12: keine zweite Wissenslücke-Empfehlung mehr)
+    const erl = runs + cpr + ans ? `<p class="note">Heute erledigt: ${runs} ${runs === 1 ? 'Fall' : 'Fälle'} · ${cpr} Megacode · ${ans} ${ans === 1 ? 'Frage / Karte' : 'Fragen / Karten'}</p>` : '';
+    // Lernplan (js/plan.js): eigene Tagesliste statt der Empfehlungen; nach einem schwachen Fall bleibt „Nacharbeiten“ dabei
+    const na = recommendations().find(r => r.x === 'nach'), pl = ET.planToday && ET.planToday(erl, na && [na.h, na.i, na.t, na.d]); if (pl) { PLAN = pl; return pl.html; }
     const recs = recommendations().filter(r => r.h !== '#/karten/lernen' && r.h !== '#/luecken/lernen' && r.h !== skip).slice(0, first ? 1 : 3);
     return `<section class="panel today"><h2>${first ? 'Als Nächstes' : 'Heute empfohlen'}</h2>
-      ${runs + cpr + ans ? `<p class="note">Heute erledigt: ${runs} ${runs === 1 ? 'Fall' : 'Fälle'} · ${cpr} Megacode · ${ans} ${ans === 1 ? 'Frage / Karte' : 'Fragen / Karten'}</p>` : ''}
-      ${recs.length ? `<div class="recs">${ET.hubRows(recs.map(r => [r.h, r.i, r.t, r.d]))}</div>` : '<p class="note">Für heute ist alles erledigt.</p>'}</section>`;
+      ${erl}
+      ${recs.length ? `<div class="recs">${ET.hubRows(recs.map(r => [r.h, r.i, r.t, r.d]))}</div>` : '<p class="note">Für heute ist alles erledigt.</p>'}${first || !ET.planToday ? '' : '<p class="note">Prüfung in Sicht? <a href="#/pruefung/plan">Lernplan erstellen →</a></p>'}</section>`;
   }
   // „Wiederholen“: Wissenslücke zuerst, dann fällige Karten, dann alle Decks als kompakte Liste
   function reviewHTML() {
@@ -36284,6 +36298,7 @@ window.ET = window.ET || {};
     ${reviewHTML()}</div>`}
     ${welcome || !(ET.backupDue && ET.backupDue()) ? '' : `<div class="homeprof">${ET.hubRows([['#/profil', '💾', 'Lernstand sichern', 'Letzte Sicherung fehlt oder ist älter als 7 Tage – eine Datei genügt, z.B. per Messenger an dich selbst.', null, 'hl']])}</div>`}
 `;
+    if (PLAN) PLAN.bind();
     if ($('#heroDice')) $('#heroDice').onclick = () => { if (ET.fcNewBlind) ET.fcNewBlind(); };   // immer ein neuer Zufallsfall
     if ($('#welcomeOk')) $('#welcomeOk').onclick = () => { P.welcomeDone = 1; ET.save(false); render(); };
     if ($('#fsrsOk')) $('#fsrsOk').onclick = () => { delete P.fsrsNotice; ET.save(false); render(); };
@@ -36621,7 +36636,7 @@ window.ET = window.ET || {};
   route(/^\/pruefung$/, () => {
     const g = (a) => PR.teile.filter(t => t.art === a).map(partRow);
     app().innerHTML = `<div class="pagehead"><h1>Prüfung</h1><p>Vorbereitung nach dem Aufbau des Staatsexamens (NotSan-APrV).</p></div>
-      ${resumeHTML()}${countdown()}
+      ${resumeHTML()}${countdown()}${ET.planRow ? ET.hubRows([ET.planRow()]) : ''}
       <section class="hubg"><h2 class="tileh">Wie viel Zeit hast du?</h2>
         <div class="ptimes">${Object.entries(MODES).map(([m, [t, s]]) => `<button type="button" class="btn ptime" data-min="${m}"><b>${t}</b><span>${s}</span></button>`).join('')}</div>
         <div id="pkl" hidden><p>Welche Klausur?</p><div class="row">${klTeile().map(t => `<button type="button" class="btn" data-teil="${t.id}">${esc(t.n)}</button>`).join('')}</div></div>
@@ -36816,7 +36831,7 @@ window.ET = window.ET || {};
       if (exam) L.ids.forEach(id => grade(L, D, id));
       const rows = L.ids.map(id => { const { f, a } = find(D, id); return { id, titel: f.titel, q: a.q, p: ticked(a, L.chk[id]), max: maxP(a) }; });
       LAST = { min: L.min, mod: L.mod, teil: L.teil, rows, sec: exam ? L.sec : null, up: L.up, m: L.m, sp: L.sp };
-      K().runs = [...(K().runs || []), { at: Date.now(), min: L.min, mod: L.mod, p: rows.reduce((s, r) => s + r.p, 0), max: rows.reduce((s, r) => s + r.max, 0), ...(exam ? { sec: L.sec } : oral ? { m: 1, sec: L.sp } : {}) }].slice(-30);
+      K().runs = [...(K().runs || []), { at: Date.now(), min: L.min, mod: L.mod, ...(L.teil ? { teil: L.teil } : {}), p: rows.reduce((s, r) => s + r.p, 0), max: rows.reduce((s, r) => s + r.max, 0), ...(exam ? { sec: L.sec } : oral ? { m: 1, sec: L.sp } : {}) }].slice(-30);
       delete K().lauf; save(); ET.runCleanup();
       history.replaceState(null, '', '#/pruefung/ergebnis'); result(LAST); if (ET.pageChanged) ET.pageChanged(); scrollTo(0, 0);
     }
@@ -37005,7 +37020,7 @@ window.ET = window.ET || {};
   function abschluss() {
     const x = X(), sk = skillRes();
     const st = x.st.map(s => { const f = run(s).pct, g = talk(s); return { k: s.k, id: s.id, kl: s.kl, fall: f, ge: g.pct, sp: g.sp, pct: gesamt(f, g.pct), res: g.res }; });
-    K().praxisH = [...(K().praxisH || []), { at: x.at, one: x.one, st, pass: st.every(s => s.pct >= ZIEL), ...(sk != null ? { skill: x.skill, skp: sk } : {}) }].slice(-10);
+    K().praxisH = [...(K().praxisH || []), { at: x.at, end: Date.now(), one: x.one, st, pass: st.every(s => s.pct >= ZIEL), ...(sk != null ? { skill: x.skill, skp: sk } : {}) }].slice(-10);
     delete K().praxis; save(); if (ET.examBar) ET.examBar();
     location.replace('#/pruefung/praxis/bericht/' + (K().praxisH.length - 1));
   }
@@ -37036,6 +37051,221 @@ window.ET = window.ET || {};
       try { const q = await fragen(s), n = s.k === 'rea' ? 5 : s.kl ? 6 : 4; if (q.length < n || q.some(e => !e.q || !e.src || !(e.muster || e.ue) || e.punkte.length < 3 || /undefined|\*\*/.test(JSON.stringify(e)))) bad.push('Fachgespräch ' + s.id + ': ' + q.length + ' Fragen'); } catch (e) { bad.push('Fachgespräch ' + s.id + ': ' + e.message); } }
     if (keep) K().praxis = keep; else delete K().praxis; return bad; };
   Object.assign(ET, { praxisStart: start });
+})(window.ET);
+
+
+;// ---- js/plan.js ----
+/* EinsatzTrainer – Lernplan nach Prüfungstermin (1.180.0, Fahrplan Schritt 42.5 / 19). Seite #/pruefung/plan, Tagesliste auch auf „Heute“ (js/start.js).
+ * Drei Phasen aus der Zeit zwischen Planbeginn und Prüfung: lernen (Lernseite lesen → Quiz → offene Aufgaben, Modul für Modul) · üben (offene Aufgaben, Gespräche, Fälle, schwächstes zuerst)
+ *   · simulieren (ganze Klausur, mündliche Prüfung, Prüfungstag). Die letzten 2 Tage nur Karten. Ohne Termin läuft die Lernphase ohne Zieldatum.
+ * Geplant wird nach Minuten und Lerntagen pro Woche, nicht nach festen Wochentagen (Schichtdienst). Verpasste Tage zählen nicht als Schuld: Der Plan rechnet jeden Tag aus dem neu, was noch offen ist.
+ * Speicher P.klausur.plan (Sicherung und Zurücksetzen dadurch automatisch): { at, min, tage, day: { d, ph, it: [{ k, ref, t, d, min, n }] } }; Termin bleibt P.klausur.datum.
+ * „Erledigt“ wird nie angekreuzt, sondern aus dem echten Lernstand gelesen (done). */
+window.ET = window.ET || {};
+(function (ET) {
+  'use strict';
+  const { $, $$, esc, app, CASES, P, save, route, render, SUBS, THEMEN, QUIZ, L, mastery } = ET;
+  const PR = window.ET_PRUEF, DAY = 864e5;
+  const K = () => (P.klausur = P.klausur || {});
+  const plan = () => K().plan;
+  const plain = (s) => String(s).replace(/\*\*/g, '');
+  // Reihenfolge der Module in der Lernphase: Klausur 1, 2, 3 und mündlich gemischt, damit kein Prüfungsteil bis zum Schluss liegen bleibt
+  const ORDER = ['k1-basis', 'k2-grundlagen', 'k3-behandlung', 'k1-atemweg', 'k2-atmung', 'k3-straf', 'm-lage', 'k2-herz', 'k3-rd', 'k1-rea', 'k2-neuro', 'm-komm', 'k1-technik', 'k2-trauma', 'k3-arbeit', 'k1-hygiene', 'k2-pharma', 'k3-qm', 'k1-konzept', 'k2-gruppen', 'k3-wirt', 'm-medizin', 'k3-gesund', 'k3-beruf'];
+  const TRY = 6;   // so viele Aufgaben eines Moduls gehören zur Lernphase
+
+  // ---------- Zeit ----------
+  const t0 = () => ET.SRS.dayEnd() - DAY;                                          // Beginn des Lerntags (wie Karteikarten, Nachtdienst zählt zum Vortag)
+  const w0 = () => { const d = new Date(t0() + DAY / 2); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() - (d.getDay() + 6) % 7); return d.getTime(); };   // Montag
+  const left = () => ET.klDaysLeft();
+  const fmt = (t) => new Date(t).toLocaleDateString('de-DE', { day: 'numeric', month: 'long' });
+  // Grenzen der Phasen: Simulieren etwa 15 % der Zeit (3 Tage bis 6 Wochen), Üben etwa 30 %, der Rest Lernen
+  function grenzen() {
+    const p = plan(), n = left(); if (n == null) return null;
+    const end = new Date(K().datum + 'T00:00').getTime(), T = Math.max(1, Math.round((end - p.at) / DAY));
+    const sim = Math.min(T, Math.max(3, Math.min(42, Math.round(T * 0.15)))), ueb = Math.round((T - sim) * 0.35);
+    return { end, ueben: end - (sim + ueb) * DAY, sim: end - sim * DAY };
+  }
+  const PH = { lernen: ['Lernen', 'Modul für Modul: Lernseite lesen, Fragen beantworten, erste Prüfungsaufgaben.'], ueben: ['Üben', 'Offene Aufgaben, Prüfungsgespräche und Fälle. Schwächste Module zuerst.'],
+    sim: ['Simulieren', 'Ganze Klausuren, mündliche Prüfung und Prüfungstag unter echten Bedingungen.'], ruhe: ['Letzte Tage', 'Nichts Neues mehr. Karten wiederholen, gut schlafen, Sachen packen.'], vorbei: ['Termin vorbei', 'Trag einen neuen Termin ein oder beende den Plan.'] };
+  function phase() {
+    const g = grenzen(), n = left(); if (!g) return offen().length ? 'lernen' : 'ueben';
+    if (n < 0) return 'vorbei'; if (n <= 2) return 'ruhe';
+    const now = Date.now(); if (now >= g.sim) return 'sim'; if (now >= g.ueben) return 'ueben';
+    return offen().length ? 'lernen' : 'ueben';                                    // alles gelernt: früher mit dem Üben beginnen
+  }
+
+  // ---------- Stand der Module ----------
+  const tried = (m) => { const pre = PR.module[m].pre + '-'; return Object.keys(K().t || {}).filter(k => k.startsWith(pre)).length; };
+  const unread = (m) => (PR.module[m].lern || []).filter(s => THEMEN[s] && !(P.lernSeen || {})[s]);
+  const fertig = (m) => !unread(m).length && tried(m) >= Math.min(TRY, PR.module[m].n);
+  const offen = () => ORDER.filter(m => !fertig(m));
+  const sicher = (m) => ET.klState(m).sich / PR.module[m].n;
+  const schwach = () => ORDER.slice().sort((a, b) => sicher(a) - sicher(b) || tried(a) - tried(b));
+  // Lesezeit aus der Länge der Lernseite, gelesen wird zum Lernen (langsam)
+  const LEN = {};
+  const lies = (s) => LEN[s] || (LEN[s] = Math.max(5, Math.min(25, Math.round(JSON.stringify([THEMEN[s].kurz, THEMEN[s].abschnitte, THEMEN[s].merke, THEMEN[s].fallen]).length / 600))));
+
+  // ---------- Bausteine ----------
+  const mt = (m) => plain(PR.module[m].t);
+  const teilN = (m) => (PR.teile.find(t => t.module.includes(m)) || {}).n;
+  const mk = {
+    karten: (min) => { const q = ET.SRS.queue(null), due = q.learn.length + q.review.length, n = due + q.fresh.length; if (!n) return null; const m = Math.max(5, Math.min(Math.round(n * 0.25), Math.round(min * 0.4))); return { k: 'karten', t: 'Karteikarten', d: due ? `${due} fällig` : `${q.fresh.length} neue`, min: m, n, z: Math.min(n, m * 4) }; },
+    lesen: (s) => ({ k: 'lesen', ref: s, t: 'Lesen: ' + plain(SUBS[s].name), d: lies(s) > 15 ? 'lange Seite, gern in zwei Teilen' : 'Lernseite', min: lies(s) }),
+    quiz: (s) => ({ k: 'quiz', ref: s, t: 'Quiz: ' + plain(SUBS[s] ? SUBS[s].name : (L.felder.find(f => f.id === s) || {}).name), d: 'bis zu 10 Fragen', min: 5 }),
+    aufgaben: (m) => ({ k: 'aufgaben', ref: m, t: `3 ${m.startsWith('m-') ? 'Prüfungsfragen' : 'Prüfungsaufgaben'}: ${mt(m)}`, d: teilN(m), min: 15 }),
+    pfall: (m) => ({ k: 'pfall', ref: m, t: 'Ganzer Prüfungsfall: ' + mt(m), d: teilN(m), min: 45 }),
+    gespr: (m) => ({ k: 'gespr', ref: m, t: 'Prüfungsgespräch: ' + mt(m), d: 'laut sprechen', min: 15 }),
+    fall: (c) => ({ k: 'fall', ref: c.id, t: 'Fall: ' + c.title, d: P.best[c.id] == null ? 'noch nicht gespielt' : `Bestwert ${P.best[c.id]} %`, min: 10 }),
+    praxis: () => ({ k: 'praxis', t: 'Ein Fall mit Fachgespräch', d: 'wie in der praktischen Prüfung', min: 20 }),
+    mega: (s) => ({ k: 'mega', ref: s.id, t: 'Megacode: ' + s.title, d: 'Reanimation', min: 10 }),
+    skill: (s) => ({ k: 'skill', ref: s.id, t: 'Skill: ' + s.name, d: 'Schritte in der richtigen Reihenfolge', min: 5 }),
+    klausur: (t) => ({ k: 'klausur', ref: t.id, t: `Ganze ${t.n} schreiben`, d: 'mit Zeit, am besten auf Papier', min: 120 }),
+    muendl: () => ({ k: 'muendl', t: 'Ganze mündliche Prüfung', d: 'drei Gespräche', min: 45 }),
+    prtag: () => ({ k: 'prtag', t: 'Praktischer Prüfungstag', d: '4 Fälle mit Fachgespräch, auch verteilt', min: 80 })
+  };
+  const ICON = { karten: '🃏', lesen: '📖', quiz: '🎓', aufgaben: '📝', pfall: '📝', gespr: '🗣️', fall: '🚑', praxis: '🚑', mega: '⚡', skill: '🖐️', klausur: '📝', muendl: '🗣️', prtag: '🚑' };
+  const href = (o) => ({ karten: '#/karten/lernen', lesen: '#/lernen/thema/' + o.ref, quiz: `#/lernen/quiz/${o.ref}/10`, aufgaben: '#/pruefung/modul/' + o.ref, pfall: '#/pruefung/modul/' + o.ref, gespr: '#/pruefung/modul/' + o.ref, fall: '#/fall/' + o.ref,
+    praxis: '#/pruefung/praxis', mega: '#/reanimation/megacode/' + o.ref, skill: `#/skills/${o.ref}/pruefung`, klausur: '#/pruefung/teil/' + o.ref, muendl: '#/pruefung/teil/m', prtag: '#/pruefung/praxis' }[o.k]);
+  // Erledigt? Aus dem Lernstand seit t (Tagesbeginn bzw. Montag) gelesen
+  function done(o, t) {
+    const runs = K().runs || [], since = (x) => (x || 0) >= t;
+    switch (o.k) {
+      case 'karten': { const q = ET.SRS.queue(null); return q.learn.length + q.review.length + q.fresh.length <= Math.max(0, o.n - o.z); }
+      case 'lesen': return since((P.lernSeen || {})[o.ref]);
+      case 'quiz': { const f = QUIZ.filter(q => (q.subs || [q.sub]).some(s => s === o.ref || (SUBS[s] && SUBS[s].tf.id === o.ref))); return f.filter(q => since((P.lern[q.id] || {}).last)).length >= Math.min(5, f.length); }
+      case 'aufgaben': return Object.entries(K().t || {}).filter(([k, v]) => k.startsWith(PR.module[o.ref].pre + '-') && since(v.at)).length >= 3;
+      case 'pfall': return runs.some(r => !r.m && r.min === 45 && since(r.at));
+      case 'gespr': return runs.some(r => r.m && r.mod && r.max >= 15 && since(r.at));
+      case 'fall': return P.runs.some(r => r.id === o.ref && since(r.at));
+      case 'praxis': return (K().praxisH || []).some(e => since(e.end));
+      case 'mega': return (P.cprRuns || []).some(r => r.id === o.ref && since(r.at));
+      case 'skill': return since(((P.skills || {})[o.ref] || {}).at);
+      case 'klausur': return runs.some(r => r.min === 120 && since(r.at));
+      case 'muendl': return runs.some(r => r.m && !r.mod && since(r.at));
+      case 'prtag': return (K().praxisH || []).some(e => !e.one && since(e.end));
+    }
+    return false;
+  }
+  const oldest = (list, at) => list.slice().sort((a, b) => at(a) - at(b))[0];
+  // nächster Fall: zuerst Fachgebiete, aus denen noch kein Fall gespielt wurde, dann ungespielte, dann die schwächsten
+  function naechsterFall() {
+    const cats = new Set(CASES.filter(c => P.best[c.id] != null).map(c => c.cat)), neu = CASES.filter(c => P.best[c.id] == null);
+    return neu.filter(c => !cats.has(c.cat)).sort((a, b) => a.level - b.level)[0] || neu.sort((a, b) => a.level - b.level)[0] || CASES.slice().sort((a, b) => P.best[a.id] - P.best[b.id])[0];
+  }
+  const naechsterSkill = () => oldest(ET.SKILLS, s => ((P.skills || {})[s.id] || {}).at || 0);
+  const naechsterMega = () => oldest(ET.CPR_SCEN, s => Math.max(0, ...(P.cprRuns || []).filter(r => r.id === s.id).map(r => r.at)));
+  // Wochenziele je Phase
+  function woche(ph) {
+    const t = w0(), out = [], add = (o, ok) => out.push({ ...o, ok: ok == null ? done(o, t) : ok });
+    const orals = ORDER.filter(m => m.startsWith('m-')), written = schwach().filter(m => !m.startsWith('m-'));
+    if (ph === 'lernen') { const n = P.runs.filter(r => r.at >= t).length; add({ k: 'fall', ref: naechsterFall().id, t: `Fälle spielen (${Math.min(n, 2)} von 2)`, d: 'damit Wissen zu Handeln wird', min: 10 }, n >= 2); }
+    if (ph === 'ueben') { add(mk.pfall(written[0])); add(mk.gespr(oldest(orals, m => sicher(m) * 1e3 + tried(m)))); add(mk.praxis()); add(mk.mega(naechsterMega()), (P.cprRuns || []).some(r => r.at >= t)); }
+    if (ph === 'sim') { const kt = PR.teile.filter(x => x.art === 'Schriftlich'); add(mk.klausur(oldest(kt, x => Math.max(0, ...(K().runs || []).filter(r => r.min === 120 && r.teil === x.id).map(r => r.at)))));
+      const odd = Math.floor(t / (7 * DAY)) % 2; add(odd ? mk.muendl() : mk.prtag()); }
+    return out;
+  }
+
+  // ---------- Tagesliste ----------
+  function baue(ph, min, skip = []) {
+    const it = []; let rest = min;
+    const has = (o) => [...skip, ...it].some(x => x.k === o.k && x.ref === o.ref);
+    const add = (o) => { if (!o || has(o)) return false; it.push(o); rest -= o.min; return true; };
+    if (!skip.length) add(mk.karten(min));
+    if (ph === 'ruhe' || ph === 'vorbei') return it;
+    const n0 = it.length, neu = () => it.length === n0;   // mindestens ein Baustein neben den Karten, auch bei wenig Zeit
+    const lesen = (s) => { add(mk.lesen(s)); if (rest >= 0 || min > 15) add(mk.quiz(s)); };   // bei 15 Minuten kommt das Quiz am nächsten Lerntag
+    if (ph === 'lernen') {
+      const alt = Object.entries(P.lernSeen || {}).filter(([s, t]) => THEMEN[s] && t < t0() && Date.now() - t < 14 * DAY && !mastery(s).a).sort((a, b) => b[1] - a[1])[0];
+      if (alt) add(mk.quiz(alt[0]));                                                  // gelesen, aber noch keine Frage dazu beantwortet
+      for (const m of offen()) {
+        for (const s of unread(m)) { const o = mk.lesen(s); if (has(o)) continue; if (it.some(x => x.k === 'lesen') && rest < o.min) break; lesen(s); if (rest < 8) break; }
+        if (unread(m).some(s => !has({ k: 'lesen', ref: s }))) break;                 // erst dieses Modul zu Ende lesen
+        if ((rest >= 12 || neu()) && tried(m) < Math.min(TRY, PR.module[m].n)) add(mk.aufgaben(m));
+        if (rest < 10) break;
+      }
+      if (rest >= 8 && P.runs.filter(r => r.at >= w0()).length < 2) add(mk.fall(naechsterFall()));
+    } else {
+      // Üben / Simulieren: offene Wochenziele, die in die Zeit passen (längste zuerst), dann Aufgaben aus dem schwächsten Modul, Quiz und Skill zum Auffüllen
+      woche(ph).filter(o => !o.ok && o.min <= rest - (ph === 'ueben' && ORDER.some(m => unread(m).length) ? 15 : 0)).sort((a, b) => b.min - a.min).slice(0, 1).forEach(({ ok, ...o }) => add(o));
+      const rueck = ph === 'ueben' && ORDER.flatMap(unread)[0]; if (rueck) lesen(rueck);   // was in der Lernphase liegen blieb, wird nachgeholt
+      for (const m of schwach()) { if (rest < 12 && !neu()) break; add(mk.aufgaben(m)); }
+      const tf = L.felder.map(f => { const x = mastery(f.id); return [f.id, x.n ? x.k / x.n : 0]; }).sort((a, b) => a[1] - b[1])[0];
+      if (rest >= 4) add(mk.quiz(tf[0])); if (rest >= 4) add(mk.skill(naechsterSkill()));
+    }
+    return it;
+  }
+  function heute() {
+    const p = plan(), d = ET.SRS.dayKey(), ph = phase();
+    if (!p.day || p.day.d !== d) { p.day = { d, ph, it: baue(ph, p.min) }; save(false); }
+    return p.day.it.map(o => ({ ...o, ok: done(o, t0()) }));
+  }
+  const row = (o) => [href(o), o.ok ? '✅' : ICON[o.k], o.t, o.ok ? 'erledigt' : `${o.d} · etwa ${o.min} Minuten`, null, o.ok ? 'pldone' : ''];
+  // Antippen startet Prüfungsaufgaben direkt (ohne Umweg über die Modulseite)
+  function bind(list, sel) {
+    $$(sel + ' .hrow').forEach((a, i) => { const o = list[i]; if (!o || o.ok) return;
+      const go = { aufgaben: () => ET.klBegin(15, o.ref), klausur: () => ET.klBegin(120, null, null, o.ref), muendl: () => ET.klGespraech(), praxis: () => K().praxis ? null : ET.praxisStart([['innere', 'trauma', 'rea', 'vier'][(K().praxisH || []).length % 4]]) }[o.k];
+      if (go) a.addEventListener('click', (e) => { if (o.k === 'praxis' && K().praxis) return; e.preventDefault(); go(); }); });
+  }
+
+  // ---------- Passt die Zeit? ----------
+  function pruefen() {
+    const p = plan(), g = grenzen(), sub = new Set(offen().flatMap(unread));
+    const need = [...sub].reduce((s, x) => s + lies(x) + 5, 0) + offen().reduce((s, m) => s + Math.ceil(Math.max(0, Math.min(TRY, PR.module[m].n) - tried(m)) / 3) * 15, 0);
+    if (!g || !need) return { need, sub: sub.size };
+    const wk = Math.max(0, (g.ueben - Date.now()) / (7 * DAY)), per = p.tage * 0.6, have = wk * per * p.min;   // bis 40 % der Zeit gehen in fällige Karten (mk.karten), im Selbsttest nachgerechnet
+    return { need, sub: sub.size, wk, have, ok: have >= need, min: wk > 0 ? Math.ceil(need / (wk * per) / 5) * 5 : null, pro: wk > 0.5 ? sub.size / wk : null };
+  }
+  const zeitTxt = () => { const z = pruefen(), p = plan();
+    if (!z.need) return 'Alle Module einmal durchgearbeitet. Jetzt zählt das Üben.';
+    const h = `Noch ${z.sub} ${z.sub === 1 ? 'Lernseite' : 'Lernseiten'} offen, zusammen mit den ersten Aufgaben etwa ${Math.max(1, Math.round(z.need / 60))} Stunden.`;
+    if (z.wk == null) return h + ' Mit einem Prüfungstermin rechnet der Plan aus, ob deine Zeit reicht.';
+    if (z.ok) return `${h} Das passt in deine Lernphase${z.pro ? ` (rund ${Math.max(1, Math.round(z.pro))} Lernseiten pro Woche)` : ''}.`;
+    return z.min && z.min <= 120 ? `${h} Mit ${p.min} Minuten an ${p.tage} Tagen wird es knapp. ${z.min} Minuten pro Lerntag würden reichen.` : `${h} Bis zum Ende der Lernphase ist das nicht mehr ganz zu schaffen. Der Plan nimmt trotzdem das Wichtigste zuerst: Bleib dran und lies bei Zeitmangel nur die Einleitung und „Merke“.`; };
+
+  // ---------- Seite ----------
+  const optM = [15, 30, 45, 60, 90, 120], optT = [2, 3, 4, 5, 6, 7];
+  const form = (p) => `<div class="plform"><label class="field">Erster Prüfungstag <input type="date" id="pld" value="${K().datum || ''}"></label>
+    <label class="field">Zeit pro Lerntag <select id="plm">${optM.map(m => `<option value="${m}"${m === (p ? p.min : 30) ? ' selected' : ''}>${m} Minuten</option>`).join('')}</select></label>
+    <label class="field">Lerntage pro Woche <select id="plt">${optT.map(t => `<option value="${t}"${t === (p ? p.tage : 5) ? ' selected' : ''}>${t} Tage</option>`).join('')}</select></label></div>`;
+  function sichern(neu) {
+    const v = $('#pld').value, alt = plan(); if (v) K().datum = v; else delete K().datum;
+    K().plan = { at: neu || !alt ? Date.now() : alt.at, min: +$('#plm').value, tage: +$('#plt').value }; save(false); render(); scrollTo(0, 0);
+  }
+  route(/^\/pruefung\/plan$/, () => {
+    const p = plan();
+    if (!p) {
+      app().innerHTML = `<div class="pagehead"><a class="btn ghost sm" href="#/pruefung">← Prüfung</a><h1>Lernplan</h1><p>Der Plan sagt dir jeden Tag, was als Nächstes dran ist: erst lernen, dann üben, zum Schluss simulieren.</p></div>
+        <div class="stack"><section class="panel">${form()}<p class="note">Du legst keine festen Wochentage fest, das passt auch zum Schichtdienst. Der Termin darf leer bleiben, wenn du ihn noch nicht kennst.</p>
+          <div class="row"><button type="button" class="btn primary big" id="plgo">Plan erstellen</button></div></section>
+        <section class="panel"><h2 class="sh">So arbeitet der Plan</h2><ul class="teach"><li><b>Lernen:</b> ${PH.lernen[1]}</li><li><b>Üben:</b> ${PH.ueben[1]}</li><li><b>Simulieren:</b> ${PH.sim[1]}</li><li>Was du schon kannst, wird übersprungen. Verpasst du einen Tag, rechnet der Plan einfach neu.</li></ul></section></div>`;
+      $('#plgo').onclick = () => sichern(true); return;
+    }
+    const ph = phase(), g = grenzen(), n = left(), it = heute(), wo = woche(ph), alle = it.every(o => o.ok);
+    const lt = new Set(Object.keys(P.days || {}).filter(k => new Date(k + 'T12:00').getTime() >= w0())).size, dn = ORDER.filter(fertig).length;
+    const pr = !g || n < 0 ? '' : `<ol class="plph">${[['lernen', p.at, g.ueben], ['ueben', g.ueben, g.sim], ['sim', g.sim, g.end]].map(([k, a, b]) => `<li class="${(ph === 'ruhe' ? 'sim' : ph) === k ? 'on' : Date.now() >= b ? 'ab' : ''}"><b>${PH[k][0]}</b><span class="why">bis ${fmt(b)}</span></li>`).join('')}</ol>`;
+    app().innerHTML = `<div class="pagehead"><a class="btn ghost sm" href="#/pruefung">← Prüfung</a><h1>Lernplan</h1><p>${n == null ? 'Noch ohne Prüfungstermin.' : n > 0 ? `Noch ${n} ${n === 1 ? 'Tag' : 'Tage'} bis zur Prüfung.` : n === 0 ? 'Heute ist Prüfung – viel Erfolg!' : 'Der Termin liegt in der Vergangenheit.'}</p></div>
+      <div class="stack"><section class="panel"><p class="eyebrow">Phase</p><h2 class="sh">${PH[ph][0]}</h2><p>${PH[ph][1]}</p>${pr}</section>
+      <section class="panel" id="pltag"><h2 class="sh">Heute</h2>${it.length ? ET.hubRows(it.map(row)) : '<p class="note">Heute ist nichts fällig.</p>'}
+        ${it.length && alle ? '<p class="verdict">✓ Für heute geschafft.</p>' : ''}<div class="row"><button type="button" class="btn sm" id="plmehr">Noch etwas mehr</button><button type="button" class="btn ghost sm" id="plneu">Liste neu erstellen</button></div></section>
+      <section class="panel" id="plwo"><h2 class="sh">Diese Woche</h2><p>${lt} von ${p.tage} Lerntagen${lt >= p.tage ? ' ✓' : ''}</p>${wo.length ? ET.hubRows(wo.map(row)) : ''}</section>
+      <section class="panel"><h2 class="sh">Reicht die Zeit?</h2><p>${zeitTxt()}</p></section>
+      <details class="panel"><summary><b>Module</b><span class="scsum">${dn} von ${ORDER.length} durchgearbeitet</span></summary><ul class="checks">${ORDER.map(m => { const s = ET.klState(m), f = fertig(m), b = s.read || s.done; return `<li class="${f ? 'ok' : b ? 'part' : 'none'}"><span class="ic" aria-hidden="true">${f ? '✓' : b ? '◐' : '○'}</span><span><a href="#/pruefung/modul/${m}">${esc(mt(m))}</a><span class="why">${esc(teilN(m))} · ${s.read}/${s.subs} gelesen · ${s.done} Aufgaben geübt, ${s.sich} sicher</span></span></li>`; }).join('')}</ul></details>
+      <details class="panel" id="plset"><summary><b>Plan ändern</b></summary>${form(p)}<div class="row"><button type="button" class="btn primary" id="plok">Speichern</button><button type="button" class="btn ghost" id="plend">Plan beenden</button></div><p class="note">Dein Lernstand bleibt immer erhalten.</p></details></div>`;
+    bind(it, '#pltag'); bind(wo, '#plwo');
+    $('#plmehr').onclick = () => { const more = baue(ph === 'ruhe' || ph === 'vorbei' ? 'ueben' : ph, 20, p.day.it); p.day.it.push(...more); save(false); render(); };
+    $('#plneu').onclick = () => { delete p.day; save(false); render(); };
+    $('#plok').onclick = () => sichern(false);
+    $('#plend').onclick = async () => { if (!(await ET.ask('Lernplan beenden? Dein Lernstand bleibt erhalten.', 'Beenden', 'Behalten'))) return; delete K().plan; save(false); render(); };
+  });
+
+  // „Heute“: Tagesliste statt der allgemeinen Empfehlungen, sobald es einen Plan gibt
+  ET.planToday = (erledigt, extra) => {   // extra = weitere Zeile, z. B. „Nacharbeiten“ nach einem schwachen Fall
+    if (!plan()) return null; const it = heute(), ph = phase(), n = left(), ok = it.filter(o => o.ok).length;
+    const gross = woche(ph).filter(o => !o.ok && o.min > plan().min && !it.some(x => x.k === o.k));   // passt nicht in einen normalen Lerntag
+    return { html: `<section class="panel today" id="pltag"><h2>Dein Plan für heute</h2><p class="note">${PH[ph][0]}${n > 0 ? ` · noch ${n} ${n === 1 ? 'Tag' : 'Tage'}` : ''} · ${ok} von ${it.length} erledigt</p>${erledigt || ''}
+      ${it.length ? `<div class="recs">${ET.hubRows(it.map(row))}</div>` : '<p class="note">Heute ist nichts fällig.</p>'}${extra ? ET.hubRows([extra]) : ''}${it.length && ok === it.length ? '<p class="verdict">✓ Für heute geschafft.</p>' : ''}${gross.length ? `<p class="note">Diese Woche noch einplanen: ${gross.map(o => `${esc(o.t)} (${o.min} Minuten)`).join(', ')}.</p>` : ''}<p class="note"><a href="#/pruefung/plan">Ganzen Lernplan ansehen →</a></p></section>`, bind: () => bind(it, '#pltag') }; };
+  ET.planRow = () => { const p = plan(); if (!p) return ['#/pruefung/plan', '🗓️', 'Lernplan erstellen', 'Jeden Tag wissen, was als Nächstes dran ist']; const it = heute(); return ['#/pruefung/plan', '🗓️', 'Dein Lernplan', `Phase: ${PH[phase()][0]} · heute ${it.filter(o => o.ok).length} von ${it.length} erledigt`, null, 'hl']; };
+  Object.assign(ET, { planOrder: ORDER, planPhase: phase, planBuild: baue, planDone: done, planWeek: woche, planTime: pruefen, planNextCase: naechsterFall, planNextSkill: naechsterSkill });
 })(window.ET);
 
 
@@ -37323,6 +37553,7 @@ window.ET_ANLEITUNG = {
           ['Meine Begriffe', 'deine eigenen Erklärungen und Notizen zu Medikamenten']
         ] },
         { name: 'Prüfung', href: '#/pruefung', icon: '🎓', text: 'Vorbereitung nach dem Aufbau des Staatsexamens. Trag deinen Prüfungstermin ein und wähle, wie viel Zeit du hast: 5, 15, 45 oder 120 Minuten. Du beantwortest offene Aufgaben – in der App oder auf Papier – und vergleichst sie mit Kernpunkten und Musterlösung. Unterbrichst du, bleibt alles erhalten; bei 45 und 120 Minuten läuft die Zeit weiter. Neu im Thema? Bei 5 und 15 Minuten zeigt dir „Erst kurz lesen“ vorher die passenden Abschnitte.', items: [
+          ['Lernplan', 'Prüfungstermin, Zeit pro Lerntag und Lerntage pro Woche eintragen. Danach zeigt „Heute“ jeden Tag eine kurze Liste: erst lernen, dann üben, zum Schluss simulieren. Erledigtes hakt sich selbst ab, und nach verpassten Tagen rechnet der Plan neu'],
           ['Klausur 1, Klausur 2, Klausur 3', 'je Prüfungsteil Module mit Lernseiten, Quiz und Karten; offene Prüfungsaufgaben gibt es für alle Module der drei Klausuren. Bei 120 Minuten wählst du, welche Klausur du schreibst'],
           ['Mündliche Prüfung', 'Prüfungsgespräche zu den drei Themenbereichen: Fall lesen, jede Frage laut beantworten (die Sprechzeit läuft mit), mit den Kernpunkten vergleichen und auf die Nachfrage der Prüferin antworten. Wer lieber schreibt, wählt „Stichworte schreiben“. „Ganze mündliche Prüfung üben“ nimmt je ein Gespräch aus jedem Bereich'],
           ['Praktische Prüfung', '„Prüfungstag“ mit vier Fällen (internistisch, Trauma, Reanimation, ein weiterer) und Fachgespräch nach jedem Fall; bei einem Fall kommen Zielklinik, Anmeldung und Übergabe dazu. In jedem Modul geht auch nur ein Fall mit Fachgespräch (etwa 20 Minuten)'],

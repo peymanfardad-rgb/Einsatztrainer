@@ -156,7 +156,7 @@ window.ET = window.ET || {};
   function abschluss() {
     const x = X(), sk = skillRes();
     const st = x.st.map(s => { const f = run(s).pct, g = talk(s); return { k: s.k, id: s.id, kl: s.kl, fall: f, ge: g.pct, sp: g.sp, pct: gesamt(f, g.pct), res: g.res }; });
-    K().praxisH = [...(K().praxisH || []), { at: x.at, one: x.one, st, pass: st.every(s => s.pct >= ZIEL), ...(sk != null ? { skill: x.skill, skp: sk } : {}) }].slice(-10);
+    K().praxisH = [...(K().praxisH || []), { at: x.at, end: Date.now(), one: x.one, st, pass: st.every(s => s.pct >= ZIEL), ...(sk != null ? { skill: x.skill, skp: sk } : {}) }].slice(-10);
     delete K().praxis; save(); if (ET.examBar) ET.examBar();
     location.replace('#/pruefung/praxis/bericht/' + (K().praxisH.length - 1));
   }

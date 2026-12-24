@@ -1939,3 +1939,9 @@ details.kbvoll{border:0;border-top:1px solid var(--line);border-radius:0;padding
 .kup{margin:0 0 12px;padding:10px 12px;border-radius:8px;background:var(--warn-soft)}
 #presume{height:auto;padding:10px 22px;line-height:1.3}
 .kles{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:0 0 12px}.kles .why{color:var(--muted);font-size:.86rem;flex:1;min-width:180px}
+
+/* Lernplan (js/plan.js, 1.180.0) */
+.plform{display:grid;gap:6px}.plform .field{justify-content:space-between}.plform input[type=date]{min-height:44px;border-radius:8px;border:1px solid var(--field);background:var(--surface);color:var(--ink);font:inherit;padding:0 10px}
+.plph{list-style:none;margin:12px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.plph li{border-top:4px solid var(--line);padding-top:6px;min-width:0}.plph li.ab{border-color:var(--good)}.plph li.on{border-color:var(--accent)}.plph b{display:block;font-size:.92rem}.plph .why{color:var(--muted);font-size:.82rem}
+.hrow.pldone{background:var(--good-soft);box-shadow:none}.hrow.pldone .ti{color:var(--good)}
