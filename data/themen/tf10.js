@@ -1015,6 +1015,110 @@ window.ET_LERN.themen.push(
     quellen: ['Themenfeld-10-Kompendium, PDF-S. 16–21', 'SAA/BPR 2025, PDF-S. 29–31, 73–74, 154']
   },
   {
+    sub: 'tf10-komm', stand: '24.12.2026',
+    kurz: 'Wie du mit Patienten, Angehörigen und Kollegen sprichst, entscheidet oft über den ganzen Einsatz. Hier lernst du **Gesprächstechniken**, den Umgang mit **Kindern, alten Menschen und Menschen mit Einschränkung**, die **Psychische Erste Hilfe** und das Verhalten bei **Sterben und Tod**. Die SAA/BPR regeln das nicht, die Quellen sind Lehrbücher.',
+    abschnitte: [
+      { t: 'Gut zuhören und klar sprechen', p: [
+        '**Haltung nach Rogers:** sich einfühlen (**Empathie**), den Menschen annehmen (**Wertschätzung**), ehrlich bleiben (**Echtheit**).',
+        '**Der erste Kontakt:** mit Namen und Funktion vorstellen, auf Augenhöhe gehen, Blickkontakt halten, langsam näher kommen, sagen, was du tust und warum.',
+        '**Aktives Zuhören:** ausreden lassen, nicken, nachfragen, das Gehörte **mit eigenen Worten wiederholen** („Habe ich richtig verstanden, dass …?“), **Gefühle ansprechen** („Das macht Ihnen Angst.“).',
+        '**Offene Fragen** lassen erzählen („Was ist passiert?“). **Geschlossene Fragen** passen bei Luftnot oder wenig Zeit („Haben Sie Schmerzen in der Brust?“). **Suggestivfragen** vermeiden („Sie haben doch keine Schmerzen?“).',
+        '**Ich-Botschaft** statt Vorwurf: „Ich brauche kurz Ruhe, damit ich die Lunge abhören kann“ statt „Sie stören“.',
+        'Vermeiden: Fachwörter, falsche Versprechen, Verharmlosen („Ist doch nicht so schlimm“).'
+      ], q: 'Notfallsanitäter – Retten Kap. 11.6 und 12.4.1; Notfallsanitäter Heute Kap. 9' },
+      { t: 'Vier Seiten einer Nachricht', tab: [['Seite', 'Frage dahinter', 'Beispiel: „Das hat ja ewig gedauert!“'],
+        ['Sachinhalt', 'Worum geht es?', 'Ihr wart lange unterwegs.'],
+        ['Selbstoffenbarung', 'Wie geht es dem Sprecher?', 'Ich hatte große Angst.'],
+        ['Beziehung', 'Wie stehen wir zueinander?', 'Ihr habt mich im Stich gelassen.'],
+        ['Appell', 'Was soll ich tun?', 'Helft jetzt schnell!']
+      ], p: [
+        'Modell von **Schulz von Thun**: Missverständnisse entstehen, wenn der Empfänger eine andere Seite hört, als der Sender meint. Unter Stress hören viele zuerst den Vorwurf.',
+        '**Eisbergmodell:** Wichtiger als die Worte (**verbal**) sind Tonfall (**paraverbal**) und Körpersprache (**nonverbal**). Passen alle drei zusammen, ist die Botschaft **kongruent**. Bei Widerspruch glaubt man der Körpersprache.',
+        '**Watzlawick:** „Man kann nicht nicht kommunizieren.“ Wer schweigend sein Protokoll schreibt, sagt damit auch etwas.'
+      ], q: 'Prüfungswissen Kap. 16.2; Notfallsanitäter – Retten Kap. 11 (Prozentzahlen zum Eisberg weichen je nach Buch ab und sind umstritten)' },
+      { t: 'Wut und Konflikt entschärfen', p: [
+        'Hinter Wut steckt oft **Angst oder Hilflosigkeit**. Unter Stress wird das Blickfeld eng, und man hört nur noch Bruchstücke.',
+        '**So sprichst du:** ruhig, langsam, kurze Sätze, klare Bitten. Keine Vorwürfe, keine Drohungen, keine Reizworte.',
+        '**So stehst du:** Abstand, leicht seitlich, Hände offen und sichtbar, **Fluchtweg für beide frei**.',
+        '**Gefühl benennen, dann eine Aufgabe geben:** „Sie machen sich große Sorgen. Können Sie mir bitte die Medikamente holen?“',
+        '**Eine Person** spricht, die andere versorgt den Patienten.',
+        'Wird es bedrohlich: **Rückzug und Polizei**.'
+      ], q: 'Prüfungswissen Kap. 16.3; Notfallsanitäter – Retten Kap. 12.4.2; Stellung und Aufgabenteilung: Grundlagenwissen' },
+      { t: 'Mit Kindern und Eltern sprechen', p: [
+        '**Eine feste Bezugsperson** im Team spricht mit dem Kind. Auf Augenhöhe gehen, mit Vornamen vorstellen, Kuscheltier einbeziehen.',
+        '**Ehrlich bleiben:** „Das piekst kurz.“ Nie „Das tut gar nicht weh“. Keine Babysprache.',
+        '**Schmerzlose Untersuchungen zuerst.** Am Kuscheltier oder an der Mutter vormachen. Kleine Wahlmöglichkeiten geben: „Welcher Finger?“',
+        '**Eltern bleiben dabei**, auch bei einer Reanimation, wenn sie die Versorgung nicht behindern. Eine Person kümmert sich um sie.',
+        '**Magisches Denken:** Kleine Kinder beziehen alles auf sich und glauben leicht, sie seien **schuld** („Weil ich böse war“). Klar sagen: „Du bist nicht schuld.“',
+        'Merkhilfe **KASPERLE**: Kontakt, Ablenkung, Situation erklären, Personen einbeziehen, Entscheidungen lassen, Ruhe, Lieblingstier, Ernst nehmen und ehrlich sein.'
+      ], q: 'Notfallsanitäter – Retten Tab. 12.6; Notfallsanitäter Heute Kap. 9.3; Prüfungswissen Kap. 16.4.1' },
+      { t: 'Alte Menschen und Demenz', p: [
+        '**Nicht alle über einen Kamm scheren:** erst prüfen, ob jemand schlecht hört. Nicht pauschal schreien, nicht „wir“ oder Kindersprache benutzen.',
+        'Mehr Zeit geben, **eine Frage nach der anderen**. Brille, Hörgerät, Zähne und Gehhilfe **mit in die Klinik** nehmen.',
+        '**Demenz:** von vorn ansprechen, Blickkontakt, kurze Sätze, ruhige Stimme, Gesten. Wiederholte Fragen **geduldig** wieder beantworten.',
+        '**Nicht korrigieren und nicht streiten.** Das Gefühl aufnehmen („Sie vermissen Ihren Mann“) und behutsam ablenken.',
+        '**Schmerz erkennen**, wenn jemand ihn nicht sagen kann: Gesicht verziehen, Stöhnen, Abwehr bei Berührung, Schonhaltung, Unruhe.',
+        'Vertraute Person mitnehmen, wenn möglich. Angehörige oder Pflegekräfte fragen: **Wie ist er sonst?**',
+        'Neu verwirrt oder plötzlich anders? Das ist **keine Demenz**, sondern bis zum Beweis des Gegenteils ein **Delir** oder ein anderer Notfall.'
+      ], q: 'Prüfungswissen Kap. 16.4.2; Notfallsanitäter – Retten Kap. 12.4.2; Notfallsanitäter Heute Kap. 9.3; Validierender Umgang: Grundlagenwissen' },
+      { t: 'Hören, Sehen, andere Sprache', tab: [['Situation', 'Das hilft', 'Das schadet'],
+        ['gehörlos', 'im Blickfeld bleiben, Gesicht zeigen, normal sprechen, **aufschreiben**, zeigen, Gebärdensprach-Dolmetscher', 'schreien, übertrieben artikulieren, mit Maske oder abgewandt sprechen'],
+        ['schwerhörig', 'Hörgerät einsetzen, Lärm verringern, langsam und deutlich', 'mehrere sprechen gleichzeitig'],
+        ['blind oder sehbehindert', 'ansprechen, **jede Berührung und jeden Schritt ankündigen**, Hilfe anbieten, Blindenhund und Langstock mitdenken', 'wortlos anfassen oder weggehen'],
+        ['spricht wenig Deutsch', 'einfache, **richtige** Sätze, Gesten, Bildtafel, Übersetzer; **den Patienten anschauen**', '„Du müssen Krankenhaus“']
+      ], p: [
+        '**Angehörige als Übersetzer** sind im Notfall oft die einzige Möglichkeit. Vorsicht: Sie lassen Peinliches weg oder schonen den Patienten. **Kinder** möglichst nicht übersetzen lassen, und nie bei Gewalt oder intimen Fragen.',
+        'Aufklärung und Einwilligung gelten genauso: Der Patient muss verstehen, was du vorhast.'
+      ], q: 'Notfallsanitäter – Retten Kap. 12.4.2; Prüfungswissen Kap. 16.4.3–16.4.4; Kinder als Übersetzer: Grundlagenwissen' },
+      { t: 'Psychische Erste Hilfe: vier Regeln', p: [
+        '**1. Sage, dass du da bist, wer du bist und was geschieht.** „Ich bin Notfallsanitäterin, ich bleibe bei Ihnen.“',
+        '**2. Schirme** den Menschen vor Zuschauern ab.',
+        '**3. Suche vorsichtig Körperkontakt**, zum Beispiel an Hand oder Schulter. Bei Abwehr sofort lassen.',
+        '**4. Sprich und höre zu.** Ruhig, ohne Vorwürfe. Schweigen ist erlaubt.',
+        '**Schockphase:** Betroffene sind wie betäubt oder ganz ruhig. Das ist eine normale Schutzreaktion, keine Kälte. **Nicht allein lassen**, Grundbedürfnisse beachten (Wärme, Wasser), nächste Schritte sagen.',
+        'Weiterführende Hilfe: **PSNV-B** (Kriseninterventionsteam, Notfallseelsorge) über die Leitstelle.'
+      ], q: 'Basisregeln nach Lasogga und Gasch in: Notfallsanitäter Heute Kap. 9.3 und Prüfungstrainer Kap. 10; Krisenphasen: Prüfungswissen Tab. 16.5' },
+      { t: 'Sterben, Tod und Angehörige', p: [
+        '**Sterbephasen nach Kübler-Ross:** Nicht-wahrhaben-Wollen – Zorn – Verhandeln – Depression – Zustimmung. Sie laufen **nicht** immer in dieser Reihenfolge ab.',
+        '**Sterbende begleiten:** nicht allein lassen, ruhige Umgebung, Hand halten, Schmerz und Atemnot lindern, Angehörige dazuholen. Das Gehör bleibt oft lange erhalten: **auf die Worte achten**.',
+        '**Todesnachricht:** Aufgabe des **Notarztes**. Hinsetzen, Ruhe, klar sagen: „Ihr Mann ist gestorben.“ Keine Umschreibungen wie „eingeschlafen“. Pause lassen, Fragen beantworten.',
+        '**Danach (natürlicher Tod):** Angehörige verabschieden lassen, Verstorbenen würdig lagern, Müll wegräumen. Material entfernen, wenn der Arzt es freigibt.',
+        '**Ungeklärter oder nicht natürlicher Tod:** nichts verändern, Tuben und Zugänge **liegen lassen**, Polizei.',
+        '**Niemanden allein zurücklassen:** Verwandte, Nachbarn oder PSNV-B holen.',
+        '**Kinder:** ehrlich und einfach: „Papa ist tot. Sein Herz schlägt nicht mehr.“ Nicht „er schläft“: Das Kind bekommt sonst Angst vor dem Schlafen.'
+      ], q: 'Notfallsanitäter Heute Kap. 45; Notfallsanitäter – Retten Kap. 25.6.2; Prüfungswissen Kap. 16; Wortwahl gegenüber Kindern: Grundlagenwissen' },
+      { t: 'Beraten: Wenn es kein Notfall ist', p: [
+        'Viele Einsätze haben **soziale oder seelische Ursachen**: Einsamkeit, Überforderung bei der Pflege, Sucht, Armut. Zuerst immer den **medizinischen Notfall ausschließen**.',
+        '**So berätst du:** hinsetzen, zuhören, fragen, was die Person selbst als Problem sieht, **Möglichkeiten nennen**, nicht für sie entscheiden.',
+        '**Anlaufstellen kennen:** ärztlicher Bereitschaftsdienst **116 117**, Hausarzt, Pflegeberatung der Pflegekasse, Sozialpsychiatrischer Dienst, Telefonseelsorge, Suchtberatung.',
+        'Verdacht auf Verwahrlosung oder Gewalt: in der Klinik übergeben und dokumentieren, bei akuter Gefahr Polizei oder Ordnungsamt.',
+        'Eigene Grenze: Ob jemand zu Hause bleiben kann, entscheidest du nicht nebenbei. Es gelten Aufklärung und Verweigerung nach **BPR**.'
+      ], q: 'Prüfungswissen Kap. 16.7; Notfallsanitäter Heute Kap. 9.3.7; BPR Aufklärung S. 14–15 und Verweigerung S. 17–18; Anlaufstellen: Grundlagenwissen' },
+      { t: 'Im Team sprechen: Ad-hoc-Teams und Speak-up', p: [
+        'RTW, NEF und Hubschrauber bilden ein **Ad-hoc-Team**: Man kennt sich kaum. Darum am Anfang klären: **Wer führt? Wer macht was?**',
+        '**Speak-up:** Jeder darf und muss Bedenken sagen, auch gegenüber dem Notarzt. Sachlich, knapp, mit Grund.',
+        '**In Stufen steigern:** 1. Beobachtung nennen („Der Blutdruck ist 80.“) – 2. Sorge äußern („Ich habe Bedenken wegen der Dosis.“) – 3. **„Stopp, ich sehe eine Gefahr für den Patienten.“**',
+        '**Wenn du führst:** Bedenken einladen („Übersehen wir etwas?“) und sich bedanken.',
+        'Streit klärst du **nach dem Einsatz**, unter vier Augen, mit Ich-Botschaften.'
+      ], q: 'Notfallsanitäter – Retten Kap. 9 und 12.2–12.3; Prüfungswissen Kap. 16.5; Stufenschema: Grundlagenwissen' }
+    ],
+    merke: [
+      'Hinter Wut steckt oft Angst: erst das Gefühl ansprechen, dann eine Aufgabe geben.',
+      'Kinder nie belügen – und klar sagen: „Du bist nicht schuld.“',
+      'Vier Regeln der Psychischen Ersten Hilfe: da sein, abschirmen, Körperkontakt anbieten, sprechen und zuhören.',
+      'Todesnachricht überbringt der Notarzt, mit dem Wort „gestorben“.',
+      'Speak-up: Bedenken sagt jeder, unabhängig vom Rang.'
+    ],
+    fallen: [
+      'Einen ruhigen Angehörigen für gefühllos halten – Betäubung ist eine normale Schockreaktion.',
+      'Bei jedem alten Menschen laut werden – erst prüfen, ob er schlecht hört.',
+      'Mit dem Übersetzer sprechen statt mit dem Patienten.',
+      'Nach einem unklaren Todesfall Tubus und Zugänge entfernen – alles bleibt liegen, bis die Polizei freigibt.'
+    ],
+    links: [['sz', 'psych'], ['sz', 'beschwerde'], ['sz', 'verweigerung']],
+    quellen: ['Prüfungswissen Kap. 16, PDF-S. 422–445', 'Notfallsanitäter – Retten Kap. 11–12, PDF-S. 215–251, und Kap. 25.6.2, PDF-S. 691', 'Notfallsanitäter Heute Kap. 9, PDF-S. 177–214, und Kap. 45, PDF-S. 1107–1132', 'BPR Aufklärung und Verweigerung, SAA/BPR 2025 S. 14–18']
+  },
+  {
     sub: 'tf10-funk', stand: '23.12.2026',
     kurz: 'Funk verbindet dich mit der **Leitstelle** und mit anderen Einheiten. Du musst die **Statusmeldungen** kennen, ein **Gespräch** richtig führen, einen **Notruf** absetzen können und wissen, was am Funk **geheim** bleibt.',
     abschnitte: [
@@ -1316,6 +1420,12 @@ window.ET_LERN.fragen.push(
   ['tf10-org', 'PRIOR: Ein Patient ist wach, atmet normal, hat einen guten Puls und starke Schmerzen im Bauch. Welche Farbe bekommt er?', ['rot', 'gelb', 'grün', 'blau'], [0], 'Starke Schmerzen am Körperstamm weisen auf eine innere Verletzung hin und führen bei PRIOR zu SK I.', 'PRIOR-Algorithmus, Notfallsanitäter – Retten Abb. 41.4'],
   ['tf10-org', 'Messerangriff mit mehreren Verletzten, der Täter ist noch nicht gefasst. Was gilt für den ersten RTW?', ['außerhalb des Gefahrenbereichs auf die Polizei warten', 'die Polizei führt den Einsatz', 'sofort zum nächsten Verletzten gehen', 'einen Behandlungsplatz direkt am Tatort aufbauen'], [0, 1], 'Im unsicheren Bereich arbeitet nur die Polizei.', 'Notfallsanitäter – Retten Kap. 41.2'],
   ['tf10-org', 'Drei Bewohner einer Wohnung haben Kopfschmerzen und Übelkeit, die SpO₂ ist bei allen 99 %. Was tust du sofort?', ['alle sofort ins Freie bringen', 'die Feuerwehr nachfordern', 'in der Wohnung ein 12-Kanal-EKG schreiben', 'Kohlenmonoxid ausschließen, weil die SpO₂ gut ist'], [0, 1], 'Gleiche Beschwerden bei mehreren Personen: an CO denken. Die SpO₂ täuscht.', 'BPR Basismaßnahmen S. 73; SAA Sauerstoff S. 68'],
+  ['tf10-komm', 'Ein Sohn schreit: „Das hat ja ewig gedauert!“ Welche Antwort entschärft die Lage am besten?', ['„Sie hatten große Angst um Ihre Mutter. Wir sind jetzt da.“', '„Wir sind so schnell gefahren, wie es ging. Beschweren Sie sich woanders.“', '„Beruhigen Sie sich erst einmal.“', '„Dafür ist die Leitstelle zuständig.“'], [0], 'Das Gefühl hinter dem Vorwurf ansprechen und zeigen, dass geholfen wird.', 'Prüfungswissen Kap. 16.2–16.3'],
+  ['tf10-komm', 'Welche Sätze helfen einem fünfjährigen Kind vor dem Blutzuckertest?', ['„Das piekst einmal kurz.“', '„Welchen Finger möchtest du mir geben?“', '„Das tut überhaupt nicht weh.“', '„Große Kinder weinen nicht.“'], [0, 1], 'Ehrlich bleiben und eine kleine Wahl lassen.', 'Notfallsanitäter – Retten Tab. 12.6'],
+  ['tf10-komm', 'Was hilft im Gespräch mit einer gehörlosen Patientin?', ['ihr Gesicht zuwenden und Blickkontakt halten', 'Wichtiges aufschreiben', 'sehr laut sprechen', 'nur mit dem Begleiter reden'], [0, 1], 'Schreien verzerrt das Mundbild. Gesprochen wird immer mit der Patientin.', 'Notfallsanitäter – Retten Kap. 12.4.2'],
+  ['tf10-komm', 'Nach einer erfolglosen Reanimation sitzt die Ehefrau stumm da und zeigt keine Gefühle. Wie deutest du das?', ['als normale Schockreaktion', 'als Zeichen, dass ihr der Tod egal ist', 'als psychiatrischen Notfall', 'als Hinweis auf eine Straftat'], [0], 'Die Betäubung schützt vor überwältigenden Gefühlen. Nicht allein lassen.', 'Notfallsanitäter Heute Kap. 45.1.5'],
+  ['tf10-komm', 'Wie sagt man einem Kind, dass sein Vater gestorben ist?', ['„Papa ist tot. Sein Herz schlägt nicht mehr.“', '„Papa ist eingeschlafen.“', '„Papa ist auf einer langen Reise.“', '„Das erklärt dir später jemand.“'], [0], 'Klare Worte. Umschreibungen wie „eingeschlafen“ machen Angst vor dem Schlafen.', 'Notfallsanitäter Heute Kap. 45; Grundlagenwissen'],
+  ['tf10-komm', 'Der Notarzt ordnet eine Dosis an, die dir zu hoch erscheint. Was tust du?', ['sofort ruhig nachfragen und den Grund nennen', 'bei Gefahr klar „Stopp“ sagen', 'das Medikament geben und nichts sagen', 'erst nach dem Einsatz etwas sagen'], [0, 1], 'Speak-up gilt unabhängig vom Rang.', 'Notfallsanitäter – Retten Kap. 9 und 12.2'],
   ['tf10-funk', 'Welche Statusmeldung passt, wenn du mit dem Patienten in die Klinik losfährst?', ['Status 7', 'Status 3', 'Status 4', 'Status 1'], [0], 'Status 7 = einsatzgebunden, Patient im Fahrzeug. In der Klinik folgt Status 8.', 'Notfallsanitäter – Retten Tab. 15.5'],
   ['tf10-funk', 'Du brauchst für einen bewusstlosen Patienten sofort einen Notarzt, der Funk ist stark belegt. Was drückst du im Digitalfunk?', ['Status 0 (dringender Sprechwunsch)', 'Status 5 (Sprechwunsch)', 'die Notruftaste', 'Status 6'], [0], 'Die Notruftaste ist für Gefahr für die Einsatzkräfte da.', 'Notfallsanitäter – Retten Kap. 15.3.3 und Tab. 15.5'],
   ['tf10-funk', 'Was unterscheidet DMO von TMO?', ['DMO funktioniert direkt von Gerät zu Gerät', 'DMO braucht kein Netz', 'im DMO hört die Leitstelle immer mit', 'DMO hat die größere Reichweite'], [0, 1], 'TMO läuft über Basisstationen, DMO nur auf kurze Entfernung.', 'Notfallsanitäter – Retten Tab. 15.1'],
@@ -1408,6 +1518,13 @@ window.ET_LERN.karten.push(
   ['tf10-org', 'MANV – erstes Rettungsmittel?', ['Eigenschutz, Lage erkunden', 'Lagemeldung: Anzahl, Gefahren, Kräfte, LNA / OrgL', 'Gehfähige sammeln, Vorsichtung, nur Sofortmaßnahmen', 'Raum ordnen, Kräfte einweisen'], 'TF10'],
   ['tf10-org', 'PRIOR: Welche Befunde führen zu „rot“?', ['lebensbedrohende Blutung', 'A: bewusstlos, Atemweg verlegt', 'B: Atemstörung – C: Kreislaufstörung', 'D: Bewusstseinsstörung', 'E: starke Schmerzen am Körperstamm'], 'PRIOR-Algorithmus, Notfallsanitäter – Retten Abb. 41.4'],
   ['tf10-org', 'Amok oder Messerangriff: Welche drei Bereiche gibt es, und wer darf hinein?', ['unsicher (rot): nur Polizei', 'teilsicher (gelb): Rettungsdienst nur auf Weisung der Polizei', 'sicher (grün): Rettungsdienst'], 'Notfallsanitäter – Retten Kap. 41.2.2'],
+  ['tf10-komm', 'Die vier Seiten einer Nachricht nach Schulz von Thun?', ['Sachinhalt', 'Selbstoffenbarung', 'Beziehung', 'Appell'], 'Prüfungswissen Kap. 16.2.3'],
+  ['tf10-komm', 'Vier Basisregeln der Psychischen Ersten Hilfe?', ['sagen, dass du da bist, wer du bist und was geschieht', 'vor Zuschauern abschirmen', 'vorsichtig Körperkontakt suchen', 'sprechen und zuhören'], 'Lasogga und Gasch, in: Notfallsanitäter Heute Kap. 9.3'],
+  ['tf10-komm', 'Womit zeigst du aktives Zuhören?', ['ausreden lassen, Blickkontakt', 'nachfragen', 'mit eigenen Worten wiederholen', 'Gefühle ansprechen'], 'Notfallsanitäter – Retten Kap. 11.6.2'],
+  ['tf10-komm', 'KASPERLE: Wofür stehen die Buchstaben beim Umgang mit Kindern?', ['K: Kontakt aufnehmen – A: Ablenkung', 'S: Situation erklären – P: Personen einbeziehen', 'E: Entscheidungen lassen – R: Ruhe bewahren', 'L: Lieblingstier – E: ernst nehmen, ehrlich bleiben'], 'Notfallsanitäter – Retten Tab. 12.6'],
+  ['tf10-komm', 'Fünf Sterbephasen nach Kübler-Ross?', ['Nicht-wahrhaben-Wollen', 'Zorn', 'Verhandeln', 'Depression', 'Zustimmung'], 'Notfallsanitäter Heute Kap. 45.1.4'],
+  ['tf10-komm', 'Worauf achtest du im Gespräch mit einem Menschen mit Demenz?', ['von vorn ansprechen, Blickkontakt', 'kurze Sätze, eine Frage nach der anderen', 'nicht korrigieren oder streiten, Gefühl aufnehmen', 'Bezugsperson einbeziehen'], 'Prüfungswissen Kap. 16.4.2; Notfallsanitäter Heute Kap. 9.3'],
+  ['tf10-komm', 'Speak-up in drei Stufen?', ['Beobachtung nennen', 'Sorge äußern', '„Stopp, ich sehe eine Gefahr für den Patienten“'], 'Notfallsanitäter – Retten Kap. 9 und 12.2; Grundlagenwissen'],
   ['tf10-funk', 'Statusmeldungen 1 bis 4: Was bedeuten sie?', ['1: einsatzbereit über Funk', '2: einsatzbereit auf der Wache', '3: Einsatz übernommen', '4: am Einsatzort'], 'Notfallsanitäter – Retten Tab. 15.5'],
   ['tf10-funk', 'Statusmeldungen 5 bis 8 und 0: Was bedeuten sie?', ['5: Sprechwunsch', '6: nicht einsatzbereit', '7: einsatzgebunden (Patient im Fahrzeug)', '8: bedingt verfügbar (am Zielort)', '0: dringender Sprechwunsch'], 'Notfallsanitäter – Retten Tab. 15.5'],
   ['tf10-funk', 'TMO und DMO: Wann nutzt du was?', ['TMO: über das Netz, zur Leitstelle', 'DMO: direkt von Gerät zu Gerät, an der Einsatzstelle oder im Funkloch', 'im DMO hört die Leitstelle nicht mit'], 'Notfallsanitäter – Retten Tab. 15.1'],

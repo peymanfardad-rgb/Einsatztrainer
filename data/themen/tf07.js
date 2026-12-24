@@ -106,7 +106,7 @@ window.ET_LERN.themen.push(
   },
   // ======================= 7.2 SHT, Frakturen & Wunden =======================
   {
-    sub: 'tf7-spez', stand: '06.12.2026',
+    sub: 'tf7-spez', stand: '24.12.2026',
     kurz: 'Beim **SHT** ist der Primärschaden passiert – du verhinderst den **Sekundärschaden** durch Hypoxie und Hypotonie. Bei Frakturen und Wunden zählen **pDMS vor und nach jeder Maßnahme**, eine saubere Schienung und keine „Wundpflege“ vor Ort.',
     abschnitte: [
       { t: 'SHT: Einteilung und Pathophysiologie', p: [
@@ -151,9 +151,10 @@ window.ET_LERN.themen.push(
       { t: 'Wirbelsäule und NEXUS', p: [
         'Auf Immobilisation darf nur verzichtet werden, wenn **alle 5 NEXUS-Kriterien** erfüllt sind: kein Druckschmerz über der HWS-Mittellinie, kein fokal-neurologisches Defizit, **normale Vigilanz**, **keine Intoxikation**, keine ablenkende Verletzung.',
         'Schon **ein** „Nein“ oder Bewusstlosigkeit → immobilisieren.',
-        '**Neurogener Schock** bei Läsion oberhalb Th6: Hypotonie + relative Bradykardie + warme Haut.',
+        '**Neurogener Schock** bei Läsion oberhalb Th6: Hypotonie + relative Bradykardie + warme Haut. Der Sympathikus fällt aus: Die Gefäße werden weit, und das Herz kann nicht schneller schlagen.',
+        '**Atmung bei hohem Querschnitt:** Das Zwerchfell wird aus **C3–C5** versorgt, die Zwischenrippenmuskeln aus dem Brustmark. Fällt nur das Brustmark aus, atmet der Patient noch flach mit dem Bauch und kann kaum husten. Liegt die Schädigung höher oder schwillt das Rückenmark an, droht der **Atemstillstand**.',
         'Alkohol verdeckt Hämatome: Bewusstseinsstörung nach Sturz ist ein SHT, bis das Gegenteil bewiesen ist – und immer **BZ** messen.'
-      ], q: 'Schemata & Scores (SAA/BPR 2025): NEXUS; Themenfeld-7-Kompendium, PDF-S. 11–12' },
+      ], q: 'Schemata & Scores (SAA/BPR 2025): NEXUS; Themenfeld-7-Kompendium, PDF-S. 11–12; Nervenversorgung der Atmung: Grundlagenwissen' },
       { t: 'Frakturen, Luxationen, Kompartmentsyndrom', p: [
         '**Sichere Frakturzeichen:** Fehlstellung, Stufe, abnorme Beweglichkeit, Krepitation, sichtbare Knochen. Unsicher: Schmerz, Schwellung, Hämatom, Funktionsverlust.',
         'Verdeckter Blutverlust: Unterschenkel bis 1.000 ml, **Femur bis 2.000 ml**, Becken bis 5.000 ml.',

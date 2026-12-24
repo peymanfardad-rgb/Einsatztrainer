@@ -230,7 +230,7 @@ window.ET_LERN.themen.push(
     quellen: ['Themenfeld-3-Kompendium, PDF-S. 15–17', 'SAA Nichtinvasives CPAP/NIV (S. 28, App-Daten)']
   },
   {
-    sub: 'tf3-krank', stand: '23.11.2026',
+    sub: 'tf3-krank', stand: '24.12.2026',
     kurz: 'Die wichtigsten Atemnot-Krankheitsbilder: **Asthma** und **COPD-Exazerbation** (Obstruktion), **kardiales Lungenödem** und **Lungenembolie**. Sie unterscheiden sich in Auskultation, Vorgeschichte und Therapie – und manche Medikamente schaden beim falschen Bild.',
     abschnitte: [
       { t: 'Asthma und COPD', tab: [['', 'Asthma', 'COPD-Exazerbation'],
@@ -243,9 +243,13 @@ window.ET_LERN.themen.push(
       { t: 'Medikamente bei Bronchialobstruktion (SAA)', tab: [['Medikament', 'Dosis', 'Hinweis'],
         ['Salbutamol (inhalativ)', '> 12 J.: 2,5 mg · 4–12 J.: 1,25 mg', 'einmalige Repetition nach 10 min; nicht unter 4 Jahren'],
         ['Ipratropiumbromid (inhalativ)', '> 12 J.: 0,5 mg · 6–12 J.: 0,25 mg', '**nicht unter 6 Jahren**; Repetition nach 30 min'],
-        ['Prednisolon', '> 12 J.: 80 mg i.v. · ≤ 12 J.: 2 mg/kg i.v. (max. 80 mg) oder 100 mg rektal', 'wirkt verzögert (Stunden)'],
+        ['Prednisolon', '> 12 J.: 80 mg i.v. · ≤ 12 J.: 2 mg/kg i.v. (max. 80 mg) oder 100 mg rektal', 'wirkt verzögert, erste unspezifische Effekte nach 10–20 min; trotzdem früh geben'],
         ['CPAP/NIV', 'bei schwerer Insuffizienz', 'besonders AECOPD mit Erschöpfung']
-      ], q: 'SAA Salbutamol, Ipratropiumbromid, Prednisolon (App-Daten)' },
+      ], p: [
+        '**Reihenfolge (BPR, ab 6 Jahren):** Salbutamol → keine Besserung: Ipratropium → Zugang, Prednisolon → keine Besserung: NIV erwägen. Dazu Sauerstoff: Asthma 2–6 l/min, SpO₂ über 92 %.',
+        '**Schneller Puls:** Er ist bei Atemnot normal und verbietet Salbutamol nicht. Vorsicht bei **symptomatischer Tachykardie**, also schnellem Puls **mit Herzbeschwerden** (Brustenge, Herzschwäche): Dann passt Ipratropium besser.',
+        '**NIV (Start nach BPR):** Druckunterstützung 5 mbar, PEEP 3 mbar, langsam steigern. Die Unterstützung nimmt Atemarbeit ab, der PEEP hält die Bronchien offen. Nur bei wachen, kooperativen Patienten, nicht bei Spannungspneumothorax.'
+      ], q: 'SAA Salbutamol, Ipratropiumbromid, Prednisolon S. 66, CPAP/NIV S. 28; BPR Bronchialobstruktion S. 123–124 (SAA/BPR 2025)' },
       { t: 'Kardiales Lungenödem', p: [
         'Linksherz staut zurück → Flüssigkeit in den Lungenbläschen: **feuchte Rasselgeräusche**, Orthopnoe, schaumiges Sputum, oft hoher Blutdruck.',
         'Kann auch **Giemen** machen („Asthma cardiale“) – Vorgeschichte und Blutdruck helfen bei der Unterscheidung.',
@@ -258,11 +262,13 @@ window.ET_LERN.themen.push(
         'Heparin durch den NotSan nur bei **Wells ≥ 5 UND sPESI ≥ 1**, nach Ausschluss einer Aortendissektion.'
       ], q: 'Themenfeld-3-Kompendium, PDF-S. 22–23; SAA Heparin (App-Daten)' },
       { t: 'Atemnot einteilen (BPR Dyspnoe)', tab: [['Was führt?', 'Beispiele', 'Behandlung'],
-        ['Sauerstoffmangel (Oxygenierungsproblem)', 'kardiales Lungenödem, Lungenembolie', 'hochdosierter Sauerstoff, ggf. CPAP'],
-        ['CO₂-Anstieg (Ventilationsproblem)', 'COPD-Exazerbation, Asthma', 'angepasster Sauerstoff, ggf. NIV'],
+        ['Sauerstoffmangel (Oxygenierungsproblem)', 'kardiales Lungenödem, Lungenembolie, **Asthmaanfall**', 'hochdosierter Sauerstoff, ggf. CPAP'],
+        ['CO₂-Anstieg (Ventilationsproblem)', 'COPD-Exazerbation', 'angepasster Sauerstoff, ggf. NIV'],
         ['Mischform', 'Pneumonie', 'hochdosierter Sauerstoff, ggf. NIV'],
         ['Erschöpfung erkennen', 'schläfrig oder verwirrt, Atemfrequenz fällt ohne Besserung, flache Atmung, „stille Lunge“, Zyanose, Schaukelatmung, einzelne Wörter', 'Atmung unterstützen, Notarzt']
-      ], q: 'BPR Dyspnoe, SAA/BPR 2025, PDF-S. 96–97; Themenfeld-3-Kompendium, PDF-S. 18–19' },
+      ], p: [
+        '**Asthma genau:** Der BPR Dyspnoe ordnet den Anfall beim Sauerstoffmangel ein (hochdosiert, CPAP). Der speziellere **BPR Bronchialobstruktion** nennt 2–6 l/min mit SpO₂ über 92 % und als letzte Stufe NIV. Erschöpft sich der Patient, steigt auch beim Asthma das CO₂.'
+      ], q: 'BPR Dyspnoe S. 96–97 (Zuordnung am Flussdiagramm geprüft), BPR Bronchialobstruktion S. 123–124, SAA/BPR 2025; Themenfeld-3-Kompendium, PDF-S. 18–19' },
       { t: 'Wells und sPESI (BPR Lungenarterienembolie)', tab: [['Score', 'Punkte', 'Bedeutung'],
         ['Wells', 'Zeichen einer tiefen Venenthrombose 3 · andere Diagnose unwahrscheinlicher 3 · HF > 100/min 1,5 · frische OP oder Immobilisation 1,5 · frühere Thrombose / Embolie 1,5 · Tumor 1 · Bluthusten 1', '**≥ 5 = Lungenembolie wahrscheinlich**'],
         ['sPESI', 'je 1: Alter > 80 · Krebs · HF ≥ 110/min · RRsys < 100 mmHg · SpO₂ < 90 % · chronische Herz- oder Lungenerkrankung', '**≥ 1 = erhöhtes Risiko** für einen schweren Verlauf'],

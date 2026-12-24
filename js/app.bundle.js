@@ -7700,7 +7700,7 @@ window.ET_LERN = {
     { id: 'tf9', n: 9, name: 'Pharmakologie, Analgesie & invasive Maßnahmen', subs: [
       ['tf9-allg', 'Allgemeine Pharmakologie'], ['tf9-analg', 'Analgesie & Analgosedierung'], ['tf9-saa', 'SAA-Medikamente'], ['tf9-inv', 'Invasive Maßnahmen & Zugänge'], ['tf9-gerin', 'Gerinnung, Antikoagulanzien & Dauermedikation']] },
     { id: 'tf10', n: 10, name: 'Einsatztaktik, Organisation, Kommunikation, Hygiene & Recht', subs: [
-      ['tf10-recht', 'Kommunikation, CRM & Recht'], ['tf10-haft', 'Schweigepflicht, Haftung & Verkehrsrecht'], ['tf10-rdrecht', 'Rettungsdienst- & Katastrophenschutzrecht'], ['tf10-arbeit', 'Arbeitsrecht & Arbeitsschutz'], ['tf10-qm', 'Qualitätsmanagement, CIRS & Datenschutz'], ['tf10-wirt', 'Wirtschaft, Kosten & Umwelt'], ['tf10-gesund', 'Gesundheitssystem & Rettungsdienst im Vergleich'], ['tf10-beruf', 'Beruf, Zusammenarbeit & lebenslanges Lernen'], ['tf10-hyg', 'Hygiene & Infektionsschutz'], ['tf10-org', 'Einsatzorganisation, MANV & Gefahrenabwehr'], ['tf10-funk', 'Funk, Status & Leitstelle'], ['tf10-psych', 'Belastung, Psychohygiene & Einsatznachsorge'], ['tf10-engl', 'Medizinisches Fachenglisch']] }
+      ['tf10-komm', 'Gespräche führen & Menschen begleiten'], ['tf10-recht', 'Kommunikation, CRM & Recht'], ['tf10-haft', 'Schweigepflicht, Haftung & Verkehrsrecht'], ['tf10-rdrecht', 'Rettungsdienst- & Katastrophenschutzrecht'], ['tf10-arbeit', 'Arbeitsrecht & Arbeitsschutz'], ['tf10-qm', 'Qualitätsmanagement, CIRS & Datenschutz'], ['tf10-wirt', 'Wirtschaft, Kosten & Umwelt'], ['tf10-gesund', 'Gesundheitssystem & Rettungsdienst im Vergleich'], ['tf10-beruf', 'Beruf, Zusammenarbeit & lebenslanges Lernen'], ['tf10-hyg', 'Hygiene & Infektionsschutz'], ['tf10-org', 'Einsatzorganisation, MANV & Gefahrenabwehr'], ['tf10-funk', 'Funk, Status & Leitstelle'], ['tf10-psych', 'Belastung, Psychohygiene & Einsatznachsorge'], ['tf10-engl', 'Medizinisches Fachenglisch']] }
   ],
   fragen: []
 };
@@ -9126,7 +9126,7 @@ window.ET_LERN.themen.push(
     quellen: ['Themenfeld-3-Kompendium, PDF-S. 15–17', 'SAA Nichtinvasives CPAP/NIV (S. 28, App-Daten)']
   },
   {
-    sub: 'tf3-krank', stand: '23.11.2026',
+    sub: 'tf3-krank', stand: '24.12.2026',
     kurz: 'Die wichtigsten Atemnot-Krankheitsbilder: **Asthma** und **COPD-Exazerbation** (Obstruktion), **kardiales Lungenödem** und **Lungenembolie**. Sie unterscheiden sich in Auskultation, Vorgeschichte und Therapie – und manche Medikamente schaden beim falschen Bild.',
     abschnitte: [
       { t: 'Asthma und COPD', tab: [['', 'Asthma', 'COPD-Exazerbation'],
@@ -9139,9 +9139,13 @@ window.ET_LERN.themen.push(
       { t: 'Medikamente bei Bronchialobstruktion (SAA)', tab: [['Medikament', 'Dosis', 'Hinweis'],
         ['Salbutamol (inhalativ)', '> 12 J.: 2,5 mg · 4–12 J.: 1,25 mg', 'einmalige Repetition nach 10 min; nicht unter 4 Jahren'],
         ['Ipratropiumbromid (inhalativ)', '> 12 J.: 0,5 mg · 6–12 J.: 0,25 mg', '**nicht unter 6 Jahren**; Repetition nach 30 min'],
-        ['Prednisolon', '> 12 J.: 80 mg i.v. · ≤ 12 J.: 2 mg/kg i.v. (max. 80 mg) oder 100 mg rektal', 'wirkt verzögert (Stunden)'],
+        ['Prednisolon', '> 12 J.: 80 mg i.v. · ≤ 12 J.: 2 mg/kg i.v. (max. 80 mg) oder 100 mg rektal', 'wirkt verzögert, erste unspezifische Effekte nach 10–20 min; trotzdem früh geben'],
         ['CPAP/NIV', 'bei schwerer Insuffizienz', 'besonders AECOPD mit Erschöpfung']
-      ], q: 'SAA Salbutamol, Ipratropiumbromid, Prednisolon (App-Daten)' },
+      ], p: [
+        '**Reihenfolge (BPR, ab 6 Jahren):** Salbutamol → keine Besserung: Ipratropium → Zugang, Prednisolon → keine Besserung: NIV erwägen. Dazu Sauerstoff: Asthma 2–6 l/min, SpO₂ über 92 %.',
+        '**Schneller Puls:** Er ist bei Atemnot normal und verbietet Salbutamol nicht. Vorsicht bei **symptomatischer Tachykardie**, also schnellem Puls **mit Herzbeschwerden** (Brustenge, Herzschwäche): Dann passt Ipratropium besser.',
+        '**NIV (Start nach BPR):** Druckunterstützung 5 mbar, PEEP 3 mbar, langsam steigern. Die Unterstützung nimmt Atemarbeit ab, der PEEP hält die Bronchien offen. Nur bei wachen, kooperativen Patienten, nicht bei Spannungspneumothorax.'
+      ], q: 'SAA Salbutamol, Ipratropiumbromid, Prednisolon S. 66, CPAP/NIV S. 28; BPR Bronchialobstruktion S. 123–124 (SAA/BPR 2025)' },
       { t: 'Kardiales Lungenödem', p: [
         'Linksherz staut zurück → Flüssigkeit in den Lungenbläschen: **feuchte Rasselgeräusche**, Orthopnoe, schaumiges Sputum, oft hoher Blutdruck.',
         'Kann auch **Giemen** machen („Asthma cardiale“) – Vorgeschichte und Blutdruck helfen bei der Unterscheidung.',
@@ -9154,11 +9158,13 @@ window.ET_LERN.themen.push(
         'Heparin durch den NotSan nur bei **Wells ≥ 5 UND sPESI ≥ 1**, nach Ausschluss einer Aortendissektion.'
       ], q: 'Themenfeld-3-Kompendium, PDF-S. 22–23; SAA Heparin (App-Daten)' },
       { t: 'Atemnot einteilen (BPR Dyspnoe)', tab: [['Was führt?', 'Beispiele', 'Behandlung'],
-        ['Sauerstoffmangel (Oxygenierungsproblem)', 'kardiales Lungenödem, Lungenembolie', 'hochdosierter Sauerstoff, ggf. CPAP'],
-        ['CO₂-Anstieg (Ventilationsproblem)', 'COPD-Exazerbation, Asthma', 'angepasster Sauerstoff, ggf. NIV'],
+        ['Sauerstoffmangel (Oxygenierungsproblem)', 'kardiales Lungenödem, Lungenembolie, **Asthmaanfall**', 'hochdosierter Sauerstoff, ggf. CPAP'],
+        ['CO₂-Anstieg (Ventilationsproblem)', 'COPD-Exazerbation', 'angepasster Sauerstoff, ggf. NIV'],
         ['Mischform', 'Pneumonie', 'hochdosierter Sauerstoff, ggf. NIV'],
         ['Erschöpfung erkennen', 'schläfrig oder verwirrt, Atemfrequenz fällt ohne Besserung, flache Atmung, „stille Lunge“, Zyanose, Schaukelatmung, einzelne Wörter', 'Atmung unterstützen, Notarzt']
-      ], q: 'BPR Dyspnoe, SAA/BPR 2025, PDF-S. 96–97; Themenfeld-3-Kompendium, PDF-S. 18–19' },
+      ], p: [
+        '**Asthma genau:** Der BPR Dyspnoe ordnet den Anfall beim Sauerstoffmangel ein (hochdosiert, CPAP). Der speziellere **BPR Bronchialobstruktion** nennt 2–6 l/min mit SpO₂ über 92 % und als letzte Stufe NIV. Erschöpft sich der Patient, steigt auch beim Asthma das CO₂.'
+      ], q: 'BPR Dyspnoe S. 96–97 (Zuordnung am Flussdiagramm geprüft), BPR Bronchialobstruktion S. 123–124, SAA/BPR 2025; Themenfeld-3-Kompendium, PDF-S. 18–19' },
       { t: 'Wells und sPESI (BPR Lungenarterienembolie)', tab: [['Score', 'Punkte', 'Bedeutung'],
         ['Wells', 'Zeichen einer tiefen Venenthrombose 3 · andere Diagnose unwahrscheinlicher 3 · HF > 100/min 1,5 · frische OP oder Immobilisation 1,5 · frühere Thrombose / Embolie 1,5 · Tumor 1 · Bluthusten 1', '**≥ 5 = Lungenembolie wahrscheinlich**'],
         ['sPESI', 'je 1: Alter > 80 · Krebs · HF ≥ 110/min · RRsys < 100 mmHg · SpO₂ < 90 % · chronische Herz- oder Lungenerkrankung', '**≥ 1 = erhöhtes Risiko** für einen schweren Verlauf'],
@@ -11079,7 +11085,7 @@ window.ET_LERN.themen.push(
   },
   // ======================= 7.2 SHT, Frakturen & Wunden =======================
   {
-    sub: 'tf7-spez', stand: '06.12.2026',
+    sub: 'tf7-spez', stand: '24.12.2026',
     kurz: 'Beim **SHT** ist der Primärschaden passiert – du verhinderst den **Sekundärschaden** durch Hypoxie und Hypotonie. Bei Frakturen und Wunden zählen **pDMS vor und nach jeder Maßnahme**, eine saubere Schienung und keine „Wundpflege“ vor Ort.',
     abschnitte: [
       { t: 'SHT: Einteilung und Pathophysiologie', p: [
@@ -11124,9 +11130,10 @@ window.ET_LERN.themen.push(
       { t: 'Wirbelsäule und NEXUS', p: [
         'Auf Immobilisation darf nur verzichtet werden, wenn **alle 5 NEXUS-Kriterien** erfüllt sind: kein Druckschmerz über der HWS-Mittellinie, kein fokal-neurologisches Defizit, **normale Vigilanz**, **keine Intoxikation**, keine ablenkende Verletzung.',
         'Schon **ein** „Nein“ oder Bewusstlosigkeit → immobilisieren.',
-        '**Neurogener Schock** bei Läsion oberhalb Th6: Hypotonie + relative Bradykardie + warme Haut.',
+        '**Neurogener Schock** bei Läsion oberhalb Th6: Hypotonie + relative Bradykardie + warme Haut. Der Sympathikus fällt aus: Die Gefäße werden weit, und das Herz kann nicht schneller schlagen.',
+        '**Atmung bei hohem Querschnitt:** Das Zwerchfell wird aus **C3–C5** versorgt, die Zwischenrippenmuskeln aus dem Brustmark. Fällt nur das Brustmark aus, atmet der Patient noch flach mit dem Bauch und kann kaum husten. Liegt die Schädigung höher oder schwillt das Rückenmark an, droht der **Atemstillstand**.',
         'Alkohol verdeckt Hämatome: Bewusstseinsstörung nach Sturz ist ein SHT, bis das Gegenteil bewiesen ist – und immer **BZ** messen.'
-      ], q: 'Schemata & Scores (SAA/BPR 2025): NEXUS; Themenfeld-7-Kompendium, PDF-S. 11–12' },
+      ], q: 'Schemata & Scores (SAA/BPR 2025): NEXUS; Themenfeld-7-Kompendium, PDF-S. 11–12; Nervenversorgung der Atmung: Grundlagenwissen' },
       { t: 'Frakturen, Luxationen, Kompartmentsyndrom', p: [
         '**Sichere Frakturzeichen:** Fehlstellung, Stufe, abnorme Beweglichkeit, Krepitation, sichtbare Knochen. Unsicher: Schmerz, Schwellung, Hämatom, Funktionsverlust.',
         'Verdeckter Blutverlust: Unterschenkel bis 1.000 ml, **Femur bis 2.000 ml**, Becken bis 5.000 ml.',
@@ -13367,6 +13374,110 @@ window.ET_LERN.themen.push(
     quellen: ['Themenfeld-10-Kompendium, PDF-S. 16–21', 'SAA/BPR 2025, PDF-S. 29–31, 73–74, 154']
   },
   {
+    sub: 'tf10-komm', stand: '24.12.2026',
+    kurz: 'Wie du mit Patienten, Angehörigen und Kollegen sprichst, entscheidet oft über den ganzen Einsatz. Hier lernst du **Gesprächstechniken**, den Umgang mit **Kindern, alten Menschen und Menschen mit Einschränkung**, die **Psychische Erste Hilfe** und das Verhalten bei **Sterben und Tod**. Die SAA/BPR regeln das nicht, die Quellen sind Lehrbücher.',
+    abschnitte: [
+      { t: 'Gut zuhören und klar sprechen', p: [
+        '**Haltung nach Rogers:** sich einfühlen (**Empathie**), den Menschen annehmen (**Wertschätzung**), ehrlich bleiben (**Echtheit**).',
+        '**Der erste Kontakt:** mit Namen und Funktion vorstellen, auf Augenhöhe gehen, Blickkontakt halten, langsam näher kommen, sagen, was du tust und warum.',
+        '**Aktives Zuhören:** ausreden lassen, nicken, nachfragen, das Gehörte **mit eigenen Worten wiederholen** („Habe ich richtig verstanden, dass …?“), **Gefühle ansprechen** („Das macht Ihnen Angst.“).',
+        '**Offene Fragen** lassen erzählen („Was ist passiert?“). **Geschlossene Fragen** passen bei Luftnot oder wenig Zeit („Haben Sie Schmerzen in der Brust?“). **Suggestivfragen** vermeiden („Sie haben doch keine Schmerzen?“).',
+        '**Ich-Botschaft** statt Vorwurf: „Ich brauche kurz Ruhe, damit ich die Lunge abhören kann“ statt „Sie stören“.',
+        'Vermeiden: Fachwörter, falsche Versprechen, Verharmlosen („Ist doch nicht so schlimm“).'
+      ], q: 'Notfallsanitäter – Retten Kap. 11.6 und 12.4.1; Notfallsanitäter Heute Kap. 9' },
+      { t: 'Vier Seiten einer Nachricht', tab: [['Seite', 'Frage dahinter', 'Beispiel: „Das hat ja ewig gedauert!“'],
+        ['Sachinhalt', 'Worum geht es?', 'Ihr wart lange unterwegs.'],
+        ['Selbstoffenbarung', 'Wie geht es dem Sprecher?', 'Ich hatte große Angst.'],
+        ['Beziehung', 'Wie stehen wir zueinander?', 'Ihr habt mich im Stich gelassen.'],
+        ['Appell', 'Was soll ich tun?', 'Helft jetzt schnell!']
+      ], p: [
+        'Modell von **Schulz von Thun**: Missverständnisse entstehen, wenn der Empfänger eine andere Seite hört, als der Sender meint. Unter Stress hören viele zuerst den Vorwurf.',
+        '**Eisbergmodell:** Wichtiger als die Worte (**verbal**) sind Tonfall (**paraverbal**) und Körpersprache (**nonverbal**). Passen alle drei zusammen, ist die Botschaft **kongruent**. Bei Widerspruch glaubt man der Körpersprache.',
+        '**Watzlawick:** „Man kann nicht nicht kommunizieren.“ Wer schweigend sein Protokoll schreibt, sagt damit auch etwas.'
+      ], q: 'Prüfungswissen Kap. 16.2; Notfallsanitäter – Retten Kap. 11 (Prozentzahlen zum Eisberg weichen je nach Buch ab und sind umstritten)' },
+      { t: 'Wut und Konflikt entschärfen', p: [
+        'Hinter Wut steckt oft **Angst oder Hilflosigkeit**. Unter Stress wird das Blickfeld eng, und man hört nur noch Bruchstücke.',
+        '**So sprichst du:** ruhig, langsam, kurze Sätze, klare Bitten. Keine Vorwürfe, keine Drohungen, keine Reizworte.',
+        '**So stehst du:** Abstand, leicht seitlich, Hände offen und sichtbar, **Fluchtweg für beide frei**.',
+        '**Gefühl benennen, dann eine Aufgabe geben:** „Sie machen sich große Sorgen. Können Sie mir bitte die Medikamente holen?“',
+        '**Eine Person** spricht, die andere versorgt den Patienten.',
+        'Wird es bedrohlich: **Rückzug und Polizei**.'
+      ], q: 'Prüfungswissen Kap. 16.3; Notfallsanitäter – Retten Kap. 12.4.2; Stellung und Aufgabenteilung: Grundlagenwissen' },
+      { t: 'Mit Kindern und Eltern sprechen', p: [
+        '**Eine feste Bezugsperson** im Team spricht mit dem Kind. Auf Augenhöhe gehen, mit Vornamen vorstellen, Kuscheltier einbeziehen.',
+        '**Ehrlich bleiben:** „Das piekst kurz.“ Nie „Das tut gar nicht weh“. Keine Babysprache.',
+        '**Schmerzlose Untersuchungen zuerst.** Am Kuscheltier oder an der Mutter vormachen. Kleine Wahlmöglichkeiten geben: „Welcher Finger?“',
+        '**Eltern bleiben dabei**, auch bei einer Reanimation, wenn sie die Versorgung nicht behindern. Eine Person kümmert sich um sie.',
+        '**Magisches Denken:** Kleine Kinder beziehen alles auf sich und glauben leicht, sie seien **schuld** („Weil ich böse war“). Klar sagen: „Du bist nicht schuld.“',
+        'Merkhilfe **KASPERLE**: Kontakt, Ablenkung, Situation erklären, Personen einbeziehen, Entscheidungen lassen, Ruhe, Lieblingstier, Ernst nehmen und ehrlich sein.'
+      ], q: 'Notfallsanitäter – Retten Tab. 12.6; Notfallsanitäter Heute Kap. 9.3; Prüfungswissen Kap. 16.4.1' },
+      { t: 'Alte Menschen und Demenz', p: [
+        '**Nicht alle über einen Kamm scheren:** erst prüfen, ob jemand schlecht hört. Nicht pauschal schreien, nicht „wir“ oder Kindersprache benutzen.',
+        'Mehr Zeit geben, **eine Frage nach der anderen**. Brille, Hörgerät, Zähne und Gehhilfe **mit in die Klinik** nehmen.',
+        '**Demenz:** von vorn ansprechen, Blickkontakt, kurze Sätze, ruhige Stimme, Gesten. Wiederholte Fragen **geduldig** wieder beantworten.',
+        '**Nicht korrigieren und nicht streiten.** Das Gefühl aufnehmen („Sie vermissen Ihren Mann“) und behutsam ablenken.',
+        '**Schmerz erkennen**, wenn jemand ihn nicht sagen kann: Gesicht verziehen, Stöhnen, Abwehr bei Berührung, Schonhaltung, Unruhe.',
+        'Vertraute Person mitnehmen, wenn möglich. Angehörige oder Pflegekräfte fragen: **Wie ist er sonst?**',
+        'Neu verwirrt oder plötzlich anders? Das ist **keine Demenz**, sondern bis zum Beweis des Gegenteils ein **Delir** oder ein anderer Notfall.'
+      ], q: 'Prüfungswissen Kap. 16.4.2; Notfallsanitäter – Retten Kap. 12.4.2; Notfallsanitäter Heute Kap. 9.3; Validierender Umgang: Grundlagenwissen' },
+      { t: 'Hören, Sehen, andere Sprache', tab: [['Situation', 'Das hilft', 'Das schadet'],
+        ['gehörlos', 'im Blickfeld bleiben, Gesicht zeigen, normal sprechen, **aufschreiben**, zeigen, Gebärdensprach-Dolmetscher', 'schreien, übertrieben artikulieren, mit Maske oder abgewandt sprechen'],
+        ['schwerhörig', 'Hörgerät einsetzen, Lärm verringern, langsam und deutlich', 'mehrere sprechen gleichzeitig'],
+        ['blind oder sehbehindert', 'ansprechen, **jede Berührung und jeden Schritt ankündigen**, Hilfe anbieten, Blindenhund und Langstock mitdenken', 'wortlos anfassen oder weggehen'],
+        ['spricht wenig Deutsch', 'einfache, **richtige** Sätze, Gesten, Bildtafel, Übersetzer; **den Patienten anschauen**', '„Du müssen Krankenhaus“']
+      ], p: [
+        '**Angehörige als Übersetzer** sind im Notfall oft die einzige Möglichkeit. Vorsicht: Sie lassen Peinliches weg oder schonen den Patienten. **Kinder** möglichst nicht übersetzen lassen, und nie bei Gewalt oder intimen Fragen.',
+        'Aufklärung und Einwilligung gelten genauso: Der Patient muss verstehen, was du vorhast.'
+      ], q: 'Notfallsanitäter – Retten Kap. 12.4.2; Prüfungswissen Kap. 16.4.3–16.4.4; Kinder als Übersetzer: Grundlagenwissen' },
+      { t: 'Psychische Erste Hilfe: vier Regeln', p: [
+        '**1. Sage, dass du da bist, wer du bist und was geschieht.** „Ich bin Notfallsanitäterin, ich bleibe bei Ihnen.“',
+        '**2. Schirme** den Menschen vor Zuschauern ab.',
+        '**3. Suche vorsichtig Körperkontakt**, zum Beispiel an Hand oder Schulter. Bei Abwehr sofort lassen.',
+        '**4. Sprich und höre zu.** Ruhig, ohne Vorwürfe. Schweigen ist erlaubt.',
+        '**Schockphase:** Betroffene sind wie betäubt oder ganz ruhig. Das ist eine normale Schutzreaktion, keine Kälte. **Nicht allein lassen**, Grundbedürfnisse beachten (Wärme, Wasser), nächste Schritte sagen.',
+        'Weiterführende Hilfe: **PSNV-B** (Kriseninterventionsteam, Notfallseelsorge) über die Leitstelle.'
+      ], q: 'Basisregeln nach Lasogga und Gasch in: Notfallsanitäter Heute Kap. 9.3 und Prüfungstrainer Kap. 10; Krisenphasen: Prüfungswissen Tab. 16.5' },
+      { t: 'Sterben, Tod und Angehörige', p: [
+        '**Sterbephasen nach Kübler-Ross:** Nicht-wahrhaben-Wollen – Zorn – Verhandeln – Depression – Zustimmung. Sie laufen **nicht** immer in dieser Reihenfolge ab.',
+        '**Sterbende begleiten:** nicht allein lassen, ruhige Umgebung, Hand halten, Schmerz und Atemnot lindern, Angehörige dazuholen. Das Gehör bleibt oft lange erhalten: **auf die Worte achten**.',
+        '**Todesnachricht:** Aufgabe des **Notarztes**. Hinsetzen, Ruhe, klar sagen: „Ihr Mann ist gestorben.“ Keine Umschreibungen wie „eingeschlafen“. Pause lassen, Fragen beantworten.',
+        '**Danach (natürlicher Tod):** Angehörige verabschieden lassen, Verstorbenen würdig lagern, Müll wegräumen. Material entfernen, wenn der Arzt es freigibt.',
+        '**Ungeklärter oder nicht natürlicher Tod:** nichts verändern, Tuben und Zugänge **liegen lassen**, Polizei.',
+        '**Niemanden allein zurücklassen:** Verwandte, Nachbarn oder PSNV-B holen.',
+        '**Kinder:** ehrlich und einfach: „Papa ist tot. Sein Herz schlägt nicht mehr.“ Nicht „er schläft“: Das Kind bekommt sonst Angst vor dem Schlafen.'
+      ], q: 'Notfallsanitäter Heute Kap. 45; Notfallsanitäter – Retten Kap. 25.6.2; Prüfungswissen Kap. 16; Wortwahl gegenüber Kindern: Grundlagenwissen' },
+      { t: 'Beraten: Wenn es kein Notfall ist', p: [
+        'Viele Einsätze haben **soziale oder seelische Ursachen**: Einsamkeit, Überforderung bei der Pflege, Sucht, Armut. Zuerst immer den **medizinischen Notfall ausschließen**.',
+        '**So berätst du:** hinsetzen, zuhören, fragen, was die Person selbst als Problem sieht, **Möglichkeiten nennen**, nicht für sie entscheiden.',
+        '**Anlaufstellen kennen:** ärztlicher Bereitschaftsdienst **116 117**, Hausarzt, Pflegeberatung der Pflegekasse, Sozialpsychiatrischer Dienst, Telefonseelsorge, Suchtberatung.',
+        'Verdacht auf Verwahrlosung oder Gewalt: in der Klinik übergeben und dokumentieren, bei akuter Gefahr Polizei oder Ordnungsamt.',
+        'Eigene Grenze: Ob jemand zu Hause bleiben kann, entscheidest du nicht nebenbei. Es gelten Aufklärung und Verweigerung nach **BPR**.'
+      ], q: 'Prüfungswissen Kap. 16.7; Notfallsanitäter Heute Kap. 9.3.7; BPR Aufklärung S. 14–15 und Verweigerung S. 17–18; Anlaufstellen: Grundlagenwissen' },
+      { t: 'Im Team sprechen: Ad-hoc-Teams und Speak-up', p: [
+        'RTW, NEF und Hubschrauber bilden ein **Ad-hoc-Team**: Man kennt sich kaum. Darum am Anfang klären: **Wer führt? Wer macht was?**',
+        '**Speak-up:** Jeder darf und muss Bedenken sagen, auch gegenüber dem Notarzt. Sachlich, knapp, mit Grund.',
+        '**In Stufen steigern:** 1. Beobachtung nennen („Der Blutdruck ist 80.“) – 2. Sorge äußern („Ich habe Bedenken wegen der Dosis.“) – 3. **„Stopp, ich sehe eine Gefahr für den Patienten.“**',
+        '**Wenn du führst:** Bedenken einladen („Übersehen wir etwas?“) und sich bedanken.',
+        'Streit klärst du **nach dem Einsatz**, unter vier Augen, mit Ich-Botschaften.'
+      ], q: 'Notfallsanitäter – Retten Kap. 9 und 12.2–12.3; Prüfungswissen Kap. 16.5; Stufenschema: Grundlagenwissen' }
+    ],
+    merke: [
+      'Hinter Wut steckt oft Angst: erst das Gefühl ansprechen, dann eine Aufgabe geben.',
+      'Kinder nie belügen – und klar sagen: „Du bist nicht schuld.“',
+      'Vier Regeln der Psychischen Ersten Hilfe: da sein, abschirmen, Körperkontakt anbieten, sprechen und zuhören.',
+      'Todesnachricht überbringt der Notarzt, mit dem Wort „gestorben“.',
+      'Speak-up: Bedenken sagt jeder, unabhängig vom Rang.'
+    ],
+    fallen: [
+      'Einen ruhigen Angehörigen für gefühllos halten – Betäubung ist eine normale Schockreaktion.',
+      'Bei jedem alten Menschen laut werden – erst prüfen, ob er schlecht hört.',
+      'Mit dem Übersetzer sprechen statt mit dem Patienten.',
+      'Nach einem unklaren Todesfall Tubus und Zugänge entfernen – alles bleibt liegen, bis die Polizei freigibt.'
+    ],
+    links: [['sz', 'psych'], ['sz', 'beschwerde'], ['sz', 'verweigerung']],
+    quellen: ['Prüfungswissen Kap. 16, PDF-S. 422–445', 'Notfallsanitäter – Retten Kap. 11–12, PDF-S. 215–251, und Kap. 25.6.2, PDF-S. 691', 'Notfallsanitäter Heute Kap. 9, PDF-S. 177–214, und Kap. 45, PDF-S. 1107–1132', 'BPR Aufklärung und Verweigerung, SAA/BPR 2025 S. 14–18']
+  },
+  {
     sub: 'tf10-funk', stand: '23.12.2026',
     kurz: 'Funk verbindet dich mit der **Leitstelle** und mit anderen Einheiten. Du musst die **Statusmeldungen** kennen, ein **Gespräch** richtig führen, einen **Notruf** absetzen können und wissen, was am Funk **geheim** bleibt.',
     abschnitte: [
@@ -13668,6 +13779,12 @@ window.ET_LERN.fragen.push(
   ['tf10-org', 'PRIOR: Ein Patient ist wach, atmet normal, hat einen guten Puls und starke Schmerzen im Bauch. Welche Farbe bekommt er?', ['rot', 'gelb', 'grün', 'blau'], [0], 'Starke Schmerzen am Körperstamm weisen auf eine innere Verletzung hin und führen bei PRIOR zu SK I.', 'PRIOR-Algorithmus, Notfallsanitäter – Retten Abb. 41.4'],
   ['tf10-org', 'Messerangriff mit mehreren Verletzten, der Täter ist noch nicht gefasst. Was gilt für den ersten RTW?', ['außerhalb des Gefahrenbereichs auf die Polizei warten', 'die Polizei führt den Einsatz', 'sofort zum nächsten Verletzten gehen', 'einen Behandlungsplatz direkt am Tatort aufbauen'], [0, 1], 'Im unsicheren Bereich arbeitet nur die Polizei.', 'Notfallsanitäter – Retten Kap. 41.2'],
   ['tf10-org', 'Drei Bewohner einer Wohnung haben Kopfschmerzen und Übelkeit, die SpO₂ ist bei allen 99 %. Was tust du sofort?', ['alle sofort ins Freie bringen', 'die Feuerwehr nachfordern', 'in der Wohnung ein 12-Kanal-EKG schreiben', 'Kohlenmonoxid ausschließen, weil die SpO₂ gut ist'], [0, 1], 'Gleiche Beschwerden bei mehreren Personen: an CO denken. Die SpO₂ täuscht.', 'BPR Basismaßnahmen S. 73; SAA Sauerstoff S. 68'],
+  ['tf10-komm', 'Ein Sohn schreit: „Das hat ja ewig gedauert!“ Welche Antwort entschärft die Lage am besten?', ['„Sie hatten große Angst um Ihre Mutter. Wir sind jetzt da.“', '„Wir sind so schnell gefahren, wie es ging. Beschweren Sie sich woanders.“', '„Beruhigen Sie sich erst einmal.“', '„Dafür ist die Leitstelle zuständig.“'], [0], 'Das Gefühl hinter dem Vorwurf ansprechen und zeigen, dass geholfen wird.', 'Prüfungswissen Kap. 16.2–16.3'],
+  ['tf10-komm', 'Welche Sätze helfen einem fünfjährigen Kind vor dem Blutzuckertest?', ['„Das piekst einmal kurz.“', '„Welchen Finger möchtest du mir geben?“', '„Das tut überhaupt nicht weh.“', '„Große Kinder weinen nicht.“'], [0, 1], 'Ehrlich bleiben und eine kleine Wahl lassen.', 'Notfallsanitäter – Retten Tab. 12.6'],
+  ['tf10-komm', 'Was hilft im Gespräch mit einer gehörlosen Patientin?', ['ihr Gesicht zuwenden und Blickkontakt halten', 'Wichtiges aufschreiben', 'sehr laut sprechen', 'nur mit dem Begleiter reden'], [0, 1], 'Schreien verzerrt das Mundbild. Gesprochen wird immer mit der Patientin.', 'Notfallsanitäter – Retten Kap. 12.4.2'],
+  ['tf10-komm', 'Nach einer erfolglosen Reanimation sitzt die Ehefrau stumm da und zeigt keine Gefühle. Wie deutest du das?', ['als normale Schockreaktion', 'als Zeichen, dass ihr der Tod egal ist', 'als psychiatrischen Notfall', 'als Hinweis auf eine Straftat'], [0], 'Die Betäubung schützt vor überwältigenden Gefühlen. Nicht allein lassen.', 'Notfallsanitäter Heute Kap. 45.1.5'],
+  ['tf10-komm', 'Wie sagt man einem Kind, dass sein Vater gestorben ist?', ['„Papa ist tot. Sein Herz schlägt nicht mehr.“', '„Papa ist eingeschlafen.“', '„Papa ist auf einer langen Reise.“', '„Das erklärt dir später jemand.“'], [0], 'Klare Worte. Umschreibungen wie „eingeschlafen“ machen Angst vor dem Schlafen.', 'Notfallsanitäter Heute Kap. 45; Grundlagenwissen'],
+  ['tf10-komm', 'Der Notarzt ordnet eine Dosis an, die dir zu hoch erscheint. Was tust du?', ['sofort ruhig nachfragen und den Grund nennen', 'bei Gefahr klar „Stopp“ sagen', 'das Medikament geben und nichts sagen', 'erst nach dem Einsatz etwas sagen'], [0, 1], 'Speak-up gilt unabhängig vom Rang.', 'Notfallsanitäter – Retten Kap. 9 und 12.2'],
   ['tf10-funk', 'Welche Statusmeldung passt, wenn du mit dem Patienten in die Klinik losfährst?', ['Status 7', 'Status 3', 'Status 4', 'Status 1'], [0], 'Status 7 = einsatzgebunden, Patient im Fahrzeug. In der Klinik folgt Status 8.', 'Notfallsanitäter – Retten Tab. 15.5'],
   ['tf10-funk', 'Du brauchst für einen bewusstlosen Patienten sofort einen Notarzt, der Funk ist stark belegt. Was drückst du im Digitalfunk?', ['Status 0 (dringender Sprechwunsch)', 'Status 5 (Sprechwunsch)', 'die Notruftaste', 'Status 6'], [0], 'Die Notruftaste ist für Gefahr für die Einsatzkräfte da.', 'Notfallsanitäter – Retten Kap. 15.3.3 und Tab. 15.5'],
   ['tf10-funk', 'Was unterscheidet DMO von TMO?', ['DMO funktioniert direkt von Gerät zu Gerät', 'DMO braucht kein Netz', 'im DMO hört die Leitstelle immer mit', 'DMO hat die größere Reichweite'], [0, 1], 'TMO läuft über Basisstationen, DMO nur auf kurze Entfernung.', 'Notfallsanitäter – Retten Tab. 15.1'],
@@ -13760,6 +13877,13 @@ window.ET_LERN.karten.push(
   ['tf10-org', 'MANV – erstes Rettungsmittel?', ['Eigenschutz, Lage erkunden', 'Lagemeldung: Anzahl, Gefahren, Kräfte, LNA / OrgL', 'Gehfähige sammeln, Vorsichtung, nur Sofortmaßnahmen', 'Raum ordnen, Kräfte einweisen'], 'TF10'],
   ['tf10-org', 'PRIOR: Welche Befunde führen zu „rot“?', ['lebensbedrohende Blutung', 'A: bewusstlos, Atemweg verlegt', 'B: Atemstörung – C: Kreislaufstörung', 'D: Bewusstseinsstörung', 'E: starke Schmerzen am Körperstamm'], 'PRIOR-Algorithmus, Notfallsanitäter – Retten Abb. 41.4'],
   ['tf10-org', 'Amok oder Messerangriff: Welche drei Bereiche gibt es, und wer darf hinein?', ['unsicher (rot): nur Polizei', 'teilsicher (gelb): Rettungsdienst nur auf Weisung der Polizei', 'sicher (grün): Rettungsdienst'], 'Notfallsanitäter – Retten Kap. 41.2.2'],
+  ['tf10-komm', 'Die vier Seiten einer Nachricht nach Schulz von Thun?', ['Sachinhalt', 'Selbstoffenbarung', 'Beziehung', 'Appell'], 'Prüfungswissen Kap. 16.2.3'],
+  ['tf10-komm', 'Vier Basisregeln der Psychischen Ersten Hilfe?', ['sagen, dass du da bist, wer du bist und was geschieht', 'vor Zuschauern abschirmen', 'vorsichtig Körperkontakt suchen', 'sprechen und zuhören'], 'Lasogga und Gasch, in: Notfallsanitäter Heute Kap. 9.3'],
+  ['tf10-komm', 'Womit zeigst du aktives Zuhören?', ['ausreden lassen, Blickkontakt', 'nachfragen', 'mit eigenen Worten wiederholen', 'Gefühle ansprechen'], 'Notfallsanitäter – Retten Kap. 11.6.2'],
+  ['tf10-komm', 'KASPERLE: Wofür stehen die Buchstaben beim Umgang mit Kindern?', ['K: Kontakt aufnehmen – A: Ablenkung', 'S: Situation erklären – P: Personen einbeziehen', 'E: Entscheidungen lassen – R: Ruhe bewahren', 'L: Lieblingstier – E: ernst nehmen, ehrlich bleiben'], 'Notfallsanitäter – Retten Tab. 12.6'],
+  ['tf10-komm', 'Fünf Sterbephasen nach Kübler-Ross?', ['Nicht-wahrhaben-Wollen', 'Zorn', 'Verhandeln', 'Depression', 'Zustimmung'], 'Notfallsanitäter Heute Kap. 45.1.4'],
+  ['tf10-komm', 'Worauf achtest du im Gespräch mit einem Menschen mit Demenz?', ['von vorn ansprechen, Blickkontakt', 'kurze Sätze, eine Frage nach der anderen', 'nicht korrigieren oder streiten, Gefühl aufnehmen', 'Bezugsperson einbeziehen'], 'Prüfungswissen Kap. 16.4.2; Notfallsanitäter Heute Kap. 9.3'],
+  ['tf10-komm', 'Speak-up in drei Stufen?', ['Beobachtung nennen', 'Sorge äußern', '„Stopp, ich sehe eine Gefahr für den Patienten“'], 'Notfallsanitäter – Retten Kap. 9 und 12.2; Grundlagenwissen'],
   ['tf10-funk', 'Statusmeldungen 1 bis 4: Was bedeuten sie?', ['1: einsatzbereit über Funk', '2: einsatzbereit auf der Wache', '3: Einsatz übernommen', '4: am Einsatzort'], 'Notfallsanitäter – Retten Tab. 15.5'],
   ['tf10-funk', 'Statusmeldungen 5 bis 8 und 0: Was bedeuten sie?', ['5: Sprechwunsch', '6: nicht einsatzbereit', '7: einsatzgebunden (Patient im Fahrzeug)', '8: bedingt verfügbar (am Zielort)', '0: dringender Sprechwunsch'], 'Notfallsanitäter – Retten Tab. 15.5'],
   ['tf10-funk', 'TMO und DMO: Wann nutzt du was?', ['TMO: über das Netz, zur Leitstelle', 'DMO: direkt von Gerät zu Gerät, an der Einsatzstelle oder im Funkloch', 'im DMO hört die Leitstelle nicht mit'], 'Notfallsanitäter – Retten Tab. 15.1'],
@@ -36185,7 +36309,8 @@ window.ET_PRUEF = {
     { id: 'k3', art: 'Schriftlich', n: 'Klausur 3', t: 'Recht, Qualität, Wirtschaft, Beruf', icon: '⚖️', tb: '6 und 9', par: '§ 15 Abs. 1 Nr. 3', dauer: '120 Minuten',
       wie: 'Recht, Qualitätsmanagement, wirtschaftliche und ökologische Rahmenbedingungen und die Entwicklung des Berufs.', module: ['k3-rd', 'k3-behandlung', 'k3-straf', 'k3-arbeit', 'k3-qm', 'k3-wirt', 'k3-gesund', 'k3-beruf'] },
     { id: 'm', art: 'Mündlich', n: 'Mündliche Prüfung', t: '3 Themenbereiche, einzeln oder zu zweit', icon: '🗣️', tb: '1, 3 + 10, 7', par: '§ 16', dauer: '30–45 Minuten',
-      wie: 'Drei Abschnitte mit je zwei Fachprüfern. Im Abschnitt Diagnostik und Therapie prüft eine Ärztin oder ein Arzt mit.', module: ['m-lage', 'm-komm', 'm-medizin'] },
+      wie: 'Drei Abschnitte mit je zwei Fachprüfern. Im Abschnitt Diagnostik und Therapie prüft eine Ärztin oder ein Arzt mit.', module: ['m-lage', 'm-komm', 'm-medizin'],
+      tipps: ['**Fall in Ruhe lesen**, Stichworte machen, dann erst sprechen.', '**Zuerst der Kern, dann die Begründung:** „Ich vermute …, weil …“', 'Laut denken: Sag, **welche Gefahr** du zuerst ausschließt und warum.', 'Frage nicht verstanden? **Nachfragen** ist erlaubt. Lücke? Sag, was du sicher weißt und wo du nachsehen würdest.', 'Ruhig sprechen, Prüfer ansehen, keine Abkürzung ohne Erklärung.', 'Eine **Nachfrage ist kein schlechtes Zeichen**: Oft führt sie dich zur nächsten Punktzahl.'] },
     { id: 'p', art: 'Praktisch', n: 'Praktische Prüfung', t: '4 Fallbeispiele mit Fachgespräch', icon: '🚑', tb: 'Notfallversorgung', par: '§ 17', dauer: 'je 20–40 Minuten',
       wie: 'Vier Fälle: internistisch, traumatologisch, Kreislaufstillstand mit Reanimation und ein weiterer. Mindestens einmal gehören Zielklinik, Leitstelle, Anmeldung und Übergabe dazu. Nach jedem Fall folgt ein Fachgespräch.', module: ['p-innere', 'p-trauma', 'p-rea', 'p-vier'] }
   ],
@@ -36216,9 +36341,9 @@ window.ET_PRUEF = {
     'k3-gesund': { t: 'Gesundheitssystem & Rettungsdienst im Vergleich', kurz: 'Deutschland, Bundesländer, Europa', aprv: ['9a', '9e'], lern: ['tf10-gesund'], dat: 'k3-gesund', pre: 'k3g', n: 24, p: 100 },
     'k3-beruf': { t: 'Beruf, Berufspolitik & Fachenglisch', kurz: 'Eigenständigkeit, Zusammenarbeit, lebenslanges Lernen', aprv: ['9b', '9c', '9d'], lern: ['tf10-beruf', 'tf10-engl'], dat: 'k3-beruf', pre: 'k3p', n: 24, p: 99, links: [['sz', 'englisch']] },
     // ---------- Mündlich (§ 16)
-    'm-lage': { t: 'Notfälle erkennen & bewerten', kurz: 'Themenbereich 1: Lage, Leitsymptom, Priorität', lern: ['tf2-abcde', 'tf2-unters', 'tf2-scores', 'tf2-ls'], mehr: [['#/klinische-bilder', '🔎', 'Verdachtsdiagnose üben', 'Kurze Vignette, dann begründen']] },
-    'm-komm': { t: 'Kommunikation & Team', kurz: 'Themenbereiche 3 und 10: Gespräch, CRM, Übergabe', lern: ['tf2-anam', 'tf10-recht', 'tf10-psych', 'tf10-engl'], links: [['sz', 'psych'], ['sz', 'beschwerde'], ['sz', 'englisch']] },
-    'm-medizin': { t: 'Diagnostik & Therapie begründen', kurz: 'Themenbereich 7: „Warum machen Sie das?“', lern: ['tf4-acs', 'tf6-neuro', 'tf7-poly', 'tf9-saa'], mehr: [['#/krankheitsbilder', '📚', 'Krankheitsbilder', 'Prüfungsfragen mit Musterlösung'], ['#/faelle', '🚑', 'Fachwissen-Quiz nach dem Fall', 'Mit Warum-Fragen wie im Prüfungsgespräch']] },
+    'm-lage': { t: 'Notfälle erkennen & bewerten', kurz: 'Themenbereich 1: Lage, Leitsymptom, Priorität', lern: ['tf2-abcde', 'tf2-unters', 'tf2-anam', 'tf2-scores', 'tf2-ls', 'tf3-krank', 'tf7-spez', 'tf8-kind', 'tf8-psych', 'tf10-org'], dat: 'm-lage', pre: 'mla', n: 18, p: 70, mehr: [['#/klinische-bilder', '🔎', 'Verdachtsdiagnose üben', 'Kurze Vignette, dann begründen']] },
+    'm-komm': { t: 'Kommunikation & Team', kurz: 'Themenbereiche 3 und 10: Gespräch, CRM, Übergabe', lern: ['tf10-komm', 'tf2-anam', 'tf10-recht', 'tf10-haft', 'tf10-psych', 'tf10-engl'], dat: 'm-komm', pre: 'mko', n: 24, p: 97, links: [['sz', 'psych'], ['sz', 'beschwerde'], ['sz', 'englisch']] },
+    'm-medizin': { t: 'Diagnostik & Therapie begründen', kurz: 'Themenbereich 7: „Warum machen Sie das?“', lern: ['tf4-acs', 'tf3-krank', 'tf7-poly', 'tf7-spez', 'tf6-neuro', 'tf9-saa'], dat: 'm-medizin', pre: 'mme', n: 18, p: 74, mehr: [['#/krankheitsbilder', '📚', 'Krankheitsbilder', 'Prüfungsfragen mit Musterlösung'], ['#/faelle', '🚑', 'Fachwissen-Quiz nach dem Fall', 'Mit Warum-Fragen wie im Prüfungsgespräch']] },
     // ---------- Praktisch (§ 17)
     'p-innere': { t: 'Internistischer Notfall', kurz: 'Fallbeispiel mit Übergabe nach SINNHAFT', lern: [], links: [['fall', 'stemi'], ['fall', 'lungenoedem'], ['fall', 'asthma'], ['fall', 'sepsis'], ['fall', 'lae']] },
     'p-trauma': { t: 'Traumatologischer Notfall', kurz: '<c>ABCDE, Blutung, Immobilisation', lern: [], links: [['fall', 'trauma'], ['fall', 'becken'], ['fall', 'spannungspneu'], ['fall', 'leiter'], ['fall', 'beifahrerin']] },
@@ -36387,7 +36512,9 @@ window.ET = window.ET || {};
  *   datum  'JJJJ-MM-TT' erster Prüfungstag · papier true = Antworten auf Papier
  *   t      { <Aufgabe>: { b: Bestwert %, l: zuletzt %, n: Versuche, at, g: [bis zu 2 Tage mit ≥ Ziel] } } – „sicher“ = an zwei Tagen ≥ Ziel
  *   lauf   laufende Übung (Entwürfe bleiben beim Verlassen erhalten) · runs die letzten 30 Übungen
- * Bewertung = Selbstcheck mit Kernpunkten; unter 60 % kommt die Aufgabe als Karte in die Wissenslücke (Schlüssel kw:<Aufgabe>). */
+ * Bewertung = Selbstcheck mit Kernpunkten; unter 60 % kommt die Aufgabe als Karte in die Wissenslücke (Schlüssel kw:<Aufgabe>).
+ * Mündlich (1.178.0, Teil m, L.m = 1): laut sprechen (oder Stichworte, K().stich), Sprechzeit läuft mit (L.sp in Sekunden), nach jeder Frage gleich vergleichen,
+ *   danach die Nachfrage der Prüferin (Feld nach: { q, m }, ohne Punkte). Gespräch = ein Fall, ganze Prüfung = je ein Fall aus den drei Themenbereichen. */
 window.ET = window.ET || {};
 (function (ET) {
   'use strict';
@@ -36395,6 +36522,7 @@ window.ET = window.ET || {};
   const PR = window.ET_PRUEF, ZIEL = PR.ziel, LUECKE = 60;
   const K = () => (P.klausur = P.klausur || {});
   const teilOf = (mod) => PR.teile.find(t => t.module.includes(mod));
+  const isM = (mod) => (teilOf(mod) || {}).art === 'Mündlich';
   const plain = (s) => String(s).replace(/\*\*/g, '');
 
   // ---------- Daten bei Bedarf laden (offline aus dem Speicher der App) ----------
@@ -36435,6 +36563,7 @@ window.ET = window.ET || {};
         if (!a.id || ids.has(a.id)) e('Aufgaben-id fehlt oder doppelt: ' + a.id); ids.add(a.id);
         if (!OPS[a.op]) e(`${a.id}: unbekannter Operator ${a.op}`);
         if (!a.q || !a.muster || !a.src) e(`${a.id}: Frage, Musterlösung oder Quelle fehlt`);
+        if (dat.startsWith('m-') && !(a.nach && a.nach.q && a.nach.m)) e(`${a.id}: Nachfrage (nach) fehlt`);
         if (!Array.isArray(a.punkte) || a.punkte.length < 3) e(`${a.id}: weniger als 3 Kernpunkte`);
         else if (a.punkte.reduce((s, x) => s + x.p, 0) < a.p || !(a.p > 0)) e(`${a.id}: Kernpunkte ergeben weniger als ${a.p} Punkte`);
       });
@@ -36474,23 +36603,23 @@ window.ET = window.ET || {};
     return `<details class="panel pdate" id="pdate"><summary><span class="ptxt">${txt}</span><span class="pedit">${n == null ? 'Eintragen' : 'Ändern'}</span></summary>
       <div class="row"><label class="field">Erster Prüfungstag <input type="date" id="pd" value="${d || ''}"></label><button type="button" class="btn primary" id="pdok">Speichern</button>${d ? '<button type="button" class="btn ghost" id="pdno">Entfernen</button>' : ''}</div></details>`;
   }
-  const withTasks = () => Object.entries(PR.module).filter(([, m]) => m.dat);
+  const withTasks = () => Object.entries(PR.module).filter(([id, m]) => m.dat && !isM(id));   // Schnellstart: nur schriftlich, die mündliche Prüfung hat eigene Knöpfe
   const MODES = { 5: ['5 Minuten', 'Eine Aufgabe'], 15: ['15 Minuten', 'Drei Aufgaben'], 45: ['45 Minuten', 'Ein ganzer Prüfungsfall'], 120: ['120 Minuten', 'Klausur mit drei Fällen'] };
   const klTeile = () => PR.teile.filter(t => t.art === 'Schriftlich' && t.module.some(m => PR.module[m].dat));   // Klausuren mit offenen Aufgaben
   const lauf = () => K().lauf;
   const resumeHTML = () => { const L = lauf(); if (!L) return ''; const m = PR.module[L.mod];
-    return `<div class="row"><a class="btn primary big" href="#/pruefung/lauf" id="presume">Weitermachen: ${esc(m ? m.t : 'Klausur')} · Aufgabe ${L.i + 1} von ${L.ids.length}</a></div>`; };
+    return `<div class="row"><a class="btn primary big" href="#/pruefung/lauf" id="presume">Weitermachen: ${esc(m ? m.t : L.m ? 'Mündliche Prüfung' : 'Klausur')} · ${L.m ? 'Frage' : 'Aufgabe'} ${L.i + 1} von ${L.ids.length}</a></div>`; };
   const partRow = (t) => { const st = t.module.map(modState), any = st.filter(s => s.any).length;
     return ['#/pruefung/teil/' + t.id, t.icon, t.n, `${t.t} · ${t.dauer}${any ? ` · ${any} von ${t.module.length} Modulen begonnen` : ''}`]; };
 
   route(/^\/pruefung$/, () => {
-    const g = (a) => PR.teile.filter(t => t.art === a).map(partRow), src = PR.teile.flatMap(t => { const d = t.module.filter(m => PR.module[m].dat); return !d.length ? [] : [`${t.n} (${d.length === t.module.length ? 'alle Module' : `${d.length} von ${t.module.length} Modulen`})`]; });
+    const g = (a) => PR.teile.filter(t => t.art === a).map(partRow);
     app().innerHTML = `<div class="pagehead"><h1>Prüfung</h1><p>Vorbereitung nach dem Aufbau des Staatsexamens (NotSan-APrV).</p></div>
       ${resumeHTML()}${countdown()}
       <section class="hubg"><h2 class="tileh">Wie viel Zeit hast du?</h2>
         <div class="ptimes">${Object.entries(MODES).map(([m, [t, s]]) => `<button type="button" class="btn ptime" data-min="${m}"><b>${t}</b><span>${s}</span></button>`).join('')}</div>
         <div id="pkl" hidden><p>Welche Klausur?</p><div class="row">${klTeile().map(t => `<button type="button" class="btn" data-teil="${t.id}">${esc(t.n)}</button>`).join('')}</div></div>
-        <p class="note">Offene Prüfungsaufgaben, bisher aus: ${src.map(esc).join(', ')}. Nur ein paar Karten? <a href="#/karten/lernen">Fällige Karten lernen</a></p></section>
+        <p class="note">Schriftliche Aufgaben aus den drei Klausuren. Das Prüfungsgespräch übst du weiter unten bei der mündlichen Prüfung. Nur ein paar Karten? <a href="#/karten/lernen">Fällige Karten lernen</a></p></section>
       ${ET.hubGroup('Schriftliche Prüfung', g('Schriftlich'))}
       ${ET.hubGroup('Mündliche und praktische Prüfung', [...g('Mündlich'), ...g('Praktisch')])}
       ${ET.hubGroup('Alles auf einmal', [['#/pruefung/simulation', '🎯', 'Prüfungssimulation', P.exam ? 'Läuft – zur Übersicht der Stationen' : 'Fall, 30 Fragen und Megacode mit Bericht']])}
@@ -36506,9 +36635,12 @@ window.ET = window.ET || {};
     app().innerHTML = `<div class="pagehead"><a class="btn ghost sm" href="#/pruefung">← Prüfung</a><h1>${esc(t.n)}</h1><p>${esc(t.t)}</p></div>
       <section class="panel"><dl class="facts pfacts"><dt>Dauer</dt><dd>${esc(t.dauer)}</dd><dt>${/\d/.test(t.tb) ? 'Themenbereiche' : 'Inhalt'}</dt><dd>${esc(t.tb)}</dd><dt>Grundlage</dt><dd>${esc(t.par)} NotSan-APrV</dd></dl><p class="note">${esc(t.wie)}</p></section>
       ${klTeile().includes(t) ? '<div class="row"><button type="button" class="btn primary" id="pkgo">Klausur schreiben · 120 Minuten</button></div>' : ''}
+      ${t.art === 'Mündlich' && t.module.every(m => PR.module[m].dat) ? '<div class="row"><button type="button" class="btn primary" id="pmgo">Ganze mündliche Prüfung üben · etwa 45 Minuten</button></div>' : ''}
       ${ET.hubGroup('Module', t.module.map(m => { const M = PR.module[m], s = modState(m); return ['#/pruefung/modul/' + m, M.dat ? '📝' : '📖', plain(M.t), `${plain(M.kurz)}${s.any ? ' · ' + stateLine(s) : ''}`, null, M.dat ? 'hl' : '']; }))}
-      ${t.module.every(m => PR.module[m].dat) ? '<p class="note">Zu jedem Modul gibt es eine Lernseite und offene Prüfungsaufgaben.</p>' : t.module.some(m => PR.module[m].dat) ? '<p class="note">Hervorgehoben: Module mit offenen Prüfungsaufgaben. Die übrigen verlinken vorerst, was die App dazu schon hat.</p>' : '<p class="note">Diese Module verlinken, was die App schon hat. Offene Prüfungsaufgaben kommen nach und nach dazu.</p>'}`;
+      ${t.tipps ? `<section class="panel"><h2 class="sh">So überzeugst du im Gespräch</h2><ul class="teach">${t.tipps.map(x => `<li>${rt(x)}</li>`).join('')}</ul></section>` : ''}
+      ${t.module.every(m => PR.module[m].dat) ? `<p class="note">Zu jedem Modul gibt es ${t.art === 'Mündlich' ? 'Lernseiten und Prüfungsgespräche' : 'eine Lernseite und offene Prüfungsaufgaben'}.</p>` : t.module.some(m => PR.module[m].dat) ? '<p class="note">Hervorgehoben: Module mit offenen Prüfungsaufgaben. Die übrigen verlinken vorerst, was die App dazu schon hat.</p>' : '<p class="note">Diese Module verlinken, was die App schon hat. Offene Prüfungsaufgaben kommen nach und nach dazu.</p>'}`;
     if ($('#pkgo')) $('#pkgo').onclick = () => begin(120, null, null, t.id);
+    if ($('#pmgo')) $('#pmgo').onclick = () => gespraech();
   });
 
   route(/^\/pruefung\/modul\/([\w-]+)$/, (id) => {
@@ -36517,7 +36649,7 @@ window.ET = window.ET || {};
     const lern = (m.lern || []).filter(x => SUBS[x] && THEMEN[x]);
     app().innerHTML = `<div class="pagehead"><a class="btn ghost sm" href="#/pruefung/teil/${t.id}">← ${esc(t.n)}</a><h1>${esc(m.t)}</h1><p>${esc(m.kurz)}${m.aprv ? ` · Themenbereich ${m.aprv.join(', ')}` : ''}</p></div>
       ${s.subs || s.tn ? `<ul class="pstate">${s.subs ? chip(s.gelesen, 'Ausgearbeitet', `${s.read} von ${s.subs} Lernseiten gelesen`) : ''}${s.n ? chip(s.geuebt, 'Wiederholt', `${Math.round(s.a / s.n * 100)} % der Fragen und Karten geübt (Ziel: die Hälfte)`) : ''}${s.tn ? chip(s.reif, 'Prüfungsreif', `${s.sich} von ${s.tn} Aufgaben an zwei Tagen ab ${ZIEL} %`) : ''}</ul>` : ''}
-      ${m.dat ? `<section class="hubg" id="ptasks"><h2 class="tileh">Offene Prüfungsaufgaben</h2><div class="row pgo"><button type="button" class="btn primary" data-min="15">Drei Aufgaben üben</button><button type="button" class="btn" data-min="5">Eine Aufgabe</button></div><div id="pfaelle"><p class="note">Lädt …</p></div></section>`
+      ${m.dat ? `<section class="hubg" id="ptasks"><h2 class="tileh">${isM(id) ? 'Prüfungsgespräche' : 'Offene Prüfungsaufgaben'}</h2><div class="row pgo"><button type="button" class="btn primary" data-min="15">${isM(id) ? 'Drei Fragen' : 'Drei Aufgaben'} üben</button><button type="button" class="btn" data-min="5">Eine ${isM(id) ? 'Frage' : 'Aufgabe'}</button></div><div id="pfaelle"><p class="note">Lädt …</p></div></section>`
         : `<section class="panel"><p><b>Offene Prüfungsaufgaben folgen.</b> Bis dahin lernst du mit dem, was die App zu diesem Thema schon hat.</p></section>`}
       ${lern.length ? ET.hubGroup('Lernen', lern.flatMap(x => { const q = mastery(x); return [['#/lernen/thema/' + x, '📖', plain(SUBS[x].name), `Lernseite${(P.lernSeen || {})[x] ? ' · gelesen ✓' : ''} · ${q.q} Fragen · ${q.c} Karten`]]; })) : ''}
       ${m.mehr ? ET.hubGroup('Üben', m.mehr) : ''}
@@ -36527,7 +36659,7 @@ window.ET = window.ET || {};
     const hash = location.hash;
     load(m.dat).then(D => { if (location.hash !== hash) return;
       $('#pfaelle').innerHTML = `<ul class="pcases">${D.faelle.map(f => { const n = f.aufgaben.length, p = f.aufgaben.reduce((x, a) => x + a.p, 0), d = f.aufgaben.filter(a => T()[a.id]), av = d.length === n ? Math.round(d.reduce((x, a) => x + T()[a.id].l * a.p, 0) / p) : null;
-        return `<li><button type="button" class="hrow" data-fall="${f.id}"><span class="ti" aria-hidden="true">${ET.ico('📝')}</span><span class="ht"><b>${esc(f.titel)}</b><span class="why">${n} Aufgaben · ${p} Punkte · etwa 45 Minuten${av != null ? ` · zuletzt ${av} %` : d.length ? ` · ${d.length} geübt` : ''}</span></span><span class="go" aria-hidden="true">›</span></button></li>`; }).join('')}</ul><p class="note">Ein Fall ist wie ein Teil der Klausur: alle Aufgaben mit Zeit, Auswertung am Ende. Stand: ${esc(D.stand)}.</p>`;
+        return `<li><button type="button" class="hrow" data-fall="${f.id}"><span class="ti" aria-hidden="true">${ET.ico('📝')}</span><span class="ht"><b>${esc(f.titel)}</b><span class="why">${isM(id) ? `${n} Fragen mit Nachfrage · etwa 15 Minuten` : `${n} Aufgaben · ${p} Punkte · etwa 45 Minuten`}${av != null ? ` · zuletzt ${av} %` : d.length ? ` · ${d.length} geübt` : ''}</span></span><span class="go" aria-hidden="true">›</span></button></li>`; }).join('')}</ul><p class="note">${isM(id) ? 'Ein Gespräch ist wie ein Prüfungsabschnitt: Fall lesen, jede Frage laut beantworten, gleich vergleichen.' : 'Ein Fall ist wie ein Teil der Klausur: alle Aufgaben mit Zeit, Auswertung am Ende.'} Stand: ${esc(D.stand)}.</p>`;
       $$('[data-fall]').forEach(b => { b.onclick = () => begin(45, id, b.dataset.fall); });
     }).catch(err => { if (location.hash === hash) $('#pfaelle').innerHTML = `<p class="empty">${esc(err.message)}</p>`; });
   });
@@ -36545,7 +36677,16 @@ window.ET = window.ET || {};
     if (fall) ids = D.faelle.find(f => f.id === fall).aufgaben.map(a => a.id);
     else if (min >= 45) { const seen = (f) => f.aufgaben.filter(a => T()[a.id]).length, fs = shuffle(D.faelle.slice()).sort((a, b) => seen(a) - seen(b)).slice(0, min === 120 ? 3 : 1); ids = fs.flatMap(f => f.aufgaben.map(a => a.id)); }
     else ids = prio(tasksOf(D)).slice(0, min === 5 ? 1 : 3).map(x => x.a.id);
-    K().lauf = { min, mod, dat: m.dat, ids, i: 0, t0: Date.now(), ph: 'w', txt: {}, chk: {} }; save(false);
+    K().lauf = { min, mod, dat: m.dat, ids, i: 0, t0: Date.now(), ph: 'w', txt: {}, chk: {}, ...(isM(mod) ? { m: 1, sp: 0 } : {}) }; save(false);
+    if (location.hash === '#/pruefung/lauf') render(); else location.hash = '#/pruefung/lauf';
+  }
+  // Ganze mündliche Prüfung: je ein Gespräch aus den drei Themenbereichen, wenig geübte zuerst
+  async function gespraech() {
+    if (lauf() && !(await ET.ask('Du hast eine angefangene Übung. Verwerfen und neu beginnen?', 'Neu beginnen', 'Behalten'))) { location.hash = '#/pruefung/lauf'; return; }
+    const dat = PR.teile.find(t => t.art === 'Mündlich').module.map(m => PR.module[m].dat);
+    let Ds; try { Ds = await Promise.all(dat.map(load)); } catch (err) { await ET.ask(err.message, 'OK', 'Zurück'); return; }
+    const seen = (f) => f.aufgaben.filter(a => T()[a.id]).length;
+    K().lauf = { min: 45, mod: null, dat, ids: Ds.flatMap(D => shuffle(D.faelle.slice()).sort((a, b) => seen(a) - seen(b))[0].aufgaben.map(a => a.id)), i: 0, t0: Date.now(), ph: 'w', txt: {}, chk: {}, m: 1, sp: 0 }; save(false);
     if (location.hash === '#/pruefung/lauf') render(); else location.hash = '#/pruefung/lauf';
   }
   // 120 Minuten: drei Fälle aus möglichst verschiedenen Modulen einer Klausur (gewählt; sonst die mit den meisten fertigen Modulen); wenig geübte Fälle zuerst
@@ -36570,21 +36711,24 @@ window.ET = window.ET || {};
     loadAll(L.dat).then(D => { if (location.hash === hash && lauf() === L) run(L, D); }).catch(err => { app().innerHTML = `<div class="pagehead"><a class="btn ghost sm" href="#/pruefung">← Prüfung</a><h1>Übung</h1></div><p class="empty">${esc(err.message)}</p>`; });
   });
   function run(L, D) {
-    const exam = L.min >= 45, LIM = L.min * 60; let timer = null, sv = null, openLage = null;
+    const oral = !!L.m, exam = !oral && L.min >= 45, LIM = L.min * 60; let timer = null, sv = null, openLage = null, sp0 = 0;
+    const W = oral ? 'Frage' : 'Aufgabe';
+    const spoken = () => (L.sp || 0) + (sp0 ? Math.round((Date.now() - sp0) / 1000) : 0);   // Sprechzeit dieser Übung in Sekunden
     L.ids = L.ids.filter(id => find(D, id)); if (!L.ids.length) { delete K().lauf; save(false); location.replace('#/pruefung'); return; }
     L.i = Math.min(L.i, L.ids.length - 1);
     const left = () => Math.max(0, LIM - Math.round((Date.now() - L.t0) / 1000));
     const keep = () => { clearTimeout(sv); sv = null; save(false); };
-    const head = (sub) => `<div class="pagehead"><a class="btn ghost sm" href="${L.mod ? '#/pruefung/modul/' + L.mod : '#/pruefung'}">← Unterbrechen</a><h1>${L.min === 120 ? 'Klausur' : L.min === 45 ? 'Prüfungsfall' : 'Prüfungsaufgaben'}</h1></div>
-      <div class="qsticky"><p class="qclk">${exam && L.ph === 'w' ? `<b id="clk">${mmss(left())}</b> verbleibend · ` : ''}${sub}</p><div class="qprog"><i style="width:${(L.i + (L.ph === 'k' ? 1 : 0)) / L.ids.length * 100}%"></i></div></div>`;
+    const head = (sub) => `<div class="pagehead"><a class="btn ghost sm" href="${L.mod ? '#/pruefung/modul/' + L.mod : '#/pruefung'}">← Unterbrechen</a><h1>${oral ? (L.mod ? 'Prüfungsgespräch' : 'Mündliche Prüfung') : L.min === 120 ? 'Klausur' : L.min === 45 ? 'Prüfungsfall' : 'Prüfungsaufgaben'}</h1></div>
+      <div class="qsticky"><p class="qclk">${exam && L.ph === 'w' ? `<b id="clk">${mmss(left())}</b> verbleibend · ` : oral && L.ph === 'w' ? `<b id="clk">${mmss(spoken())}</b> Sprechzeit · ` : ''}${sub}</p><div class="qprog"><i style="width:${(L.i + (L.ph === 'k' ? 1 : 0)) / L.ids.length * 100}%"></i></div></div>`;
     const lageHTML = (f, open) => `<details class="panel klage" ${open ? 'open' : ''}><summary><b>${esc(f.titel)}</b><span class="scsum">Falltext</span></summary>${f.lage.map(x => `<p>${esc(x)}</p>`).join('')}</details>`;
     const sit = (a) => a.sit ? `<p class="ksit">${esc(a.sit)}</p>` : '';
-    const qHead = (a) => `<p class="eyebrow">${esc(a.op)} · ${a.p} Punkte</p><h2 class="qq">${esc(a.q)}</h2>`;
+    const qHead = (a) => `<p class="eyebrow">${oral ? 'Prüfungsfrage' : esc(a.op)} · ${a.p} Punkte</p><h2 class="qq">${esc(a.q)}</h2>`;
     const bindLage = () => { const d = $('.klage'); if (d) d.querySelector('summary').addEventListener('click', () => { openLage = !d.open; }); };   // nur eigenes Auf-/Zuklappen merken (toggle feuert auch beim ersten Zeichnen)
 
     function write() {
       const { f, a } = find(D, L.ids[L.i]), prev = L.i ? find(D, L.ids[L.i - 1]).f : null, last = L.i + 1 === L.ids.length;
       if (prev !== f) openLage = null;
+      if (oral) return speak(f, a, prev !== f);
       app().innerHTML = head(`Aufgabe ${L.i + 1} von ${L.ids.length}${exam ? ` · ${L.ids.filter(id => (L.txt[id] || '').trim() || (L.pap || {})[id]).length} beantwortet` : ''}`) + lageHTML(f, openLage == null ? prev !== f || !exam : openLage) + `
         ${!exam && !L.i && lesen(L.mod, D, L.ids).length ? `<p class="kles"><button type="button" class="btn" id="kles">Erst kurz lesen</button><span class="why">Neu im Thema? Lies vorher, was du für ${L.ids.length === 1 ? 'diese Aufgabe' : 'die Aufgaben'} brauchst.</span></p>` : ''}
         <section class="panel quiz ktask">${sit(a)}${qHead(a)}<p class="note">${esc(OPS[a.op])}</p>
@@ -36604,12 +36748,28 @@ window.ET = window.ET || {};
         if (open && !(await ET.ask(`${open} ${open === 1 ? 'Aufgabe ist' : 'Aufgaben sind'} noch leer. Trotzdem abgeben?`, 'Abgeben', 'Weiterschreiben'))) return;
         submit(); };
     }
+    // Mündlich: Frage laut beantworten, Sprechzeit läuft mit; Stichworte nur auf Wunsch
+    function speak(f, a, neu) {
+      sp0 = Date.now();
+      app().innerHTML = head(`Frage ${L.i + 1} von ${L.ids.length}`) + lageHTML(f, openLage == null ? neu || L.min < 45 : openLage) + `
+        ${L.mod && L.min < 45 && !L.i && lesen(L.mod, D, L.ids).length ? `<p class="kles"><button type="button" class="btn" id="kles">Erst kurz lesen</button><span class="why">Neu im Thema? Lies vorher, was du für ${L.ids.length === 1 ? 'diese Frage' : 'die Fragen'} brauchst.</span></p>` : ''}
+        <section class="panel quiz ktask">${sit(a)}${qHead(a)}
+          <div class="kmode" role="group" aria-label="Wie antwortest du?"><button type="button" class="chip${K().stich ? '' : ' on'}" aria-pressed="${!K().stich}" data-st="0">Laut sprechen</button><button type="button" class="chip${K().stich ? ' on' : ''}" aria-pressed="${!!K().stich}" data-st="1">Stichworte schreiben</button></div>
+          ${K().stich ? `<label class="sr-only" for="ktxt">Deine Stichworte</label><textarea id="ktxt" rows="5" placeholder="Stichworte …">${esc(L.txt[a.id] || '')}</textarea>` : '<p class="kpap">Sprich deine Antwort laut und in ganzen Sätzen, als säße die Prüferin vor dir. Nenne zuerst den Kern, dann die Begründung.</p>'}
+          <div class="row"><button type="button" class="btn primary" id="show">Antwort vergleichen</button></div></section>`;
+      bindLage();
+      const tx = $('#ktxt'); if (tx) tx.oninput = () => { L.txt[a.id] = tx.value; clearTimeout(sv); sv = setTimeout(keep, 800); };
+      const stop = () => { L.sp = spoken(); sp0 = 0; };
+      $$('.kmode [data-st]').forEach(b => { b.onclick = () => { stop(); K().stich = b.dataset.st === '1'; keep(); write(); }; });
+      if ($('#kles')) $('#kles').onclick = () => { sp0 = 0; keep(); read(); };
+      $('#show').onclick = () => { stop(); L.ph = 'k'; keep(); check(); up(); };
+    }
     // Lesen vor den Aufgaben: nur die passenden Abschnitte, danach zurück zur ersten Aufgabe
     function read() {
       const ls = lesen(L.mod, D, L.ids);
-      app().innerHTML = `<div class="pagehead"><h1 tabindex="-1">Erst kurz lesen</h1><p>${ls.length === 1 ? 'Ein Abschnitt' : ls.length + ' Abschnitte'} zu ${L.ids.length === 1 ? 'deiner Aufgabe' : 'deinen Aufgaben'}. Danach antwortest du, ohne nachzusehen.</p></div>
+      app().innerHTML = `<div class="pagehead"><h1 tabindex="-1">Erst kurz lesen</h1><p>${ls.length === 1 ? 'Ein Abschnitt' : ls.length + ' Abschnitte'} zu ${L.ids.length === 1 ? 'deiner ' + W : 'deinen ' + W + (oral ? 'n' : 'n')}. Danach antwortest du, ohne nachzusehen.</p></div>
         <div class="stack">${ls.map(o => ET.lernAbschnitt(o.a)).join('')}</div>
-        <div class="row"><button type="button" class="btn primary" id="klgo">Zu den Aufgaben</button></div>`;
+        <div class="row"><button type="button" class="btn primary" id="klgo">Zu den ${W}n</button></div>`;
       $('#klgo').onclick = () => { write(); up(); };
       scrollTo(0, 0); ET.softFocus(null, $('#app h1'));
     }
@@ -36617,15 +36777,16 @@ window.ET = window.ET || {};
 
     function check() {
       const { f, a } = find(D, L.ids[L.i]), last = L.i + 1 === L.ids.length, own = (L.txt[a.id] || '').trim(), sel = new Set(L.chk[a.id] || []);
-      app().innerHTML = head(`${exam ? 'Auswertung · ' : ''}Aufgabe ${L.i + 1} von ${L.ids.length}`) + (L.up && !L.i ? '<p class="kup" role="status"><b>Die Zeit ist um.</b> Jetzt vergleichst du deine Antworten.</p>' : '') + lageHTML(f, openLage === true) + `
+      app().innerHTML = head(`${exam ? 'Auswertung · ' : ''}${W} ${L.i + 1} von ${L.ids.length}`) + (L.up && !L.i ? '<p class="kup" role="status"><b>Die Zeit ist um.</b> Jetzt vergleichst du deine Antworten.</p>' : '') + lageHTML(f, openLage === true) + `
         <section class="panel quiz ktask">${sit(a)}${qHead(a)}
-          ${own ? `<h3 class="kh">Deine Antwort</h3><p class="kown">${esc(own).replace(/\n/g, '<br>')}</p>` : ''}
-          <h3 class="kh" id="kpt">Kernpunkte: Was stand sinngemäß in deiner Antwort?</h3>
+          ${own ? `<h3 class="kh">${oral ? 'Deine Stichworte' : 'Deine Antwort'}</h3><p class="kown">${esc(own).replace(/\n/g, '<br>')}</p>` : ''}
+          <h3 class="kh" id="kpt">Kernpunkte: Was ${oral ? 'hast du sinngemäß gesagt' : 'stand sinngemäß in deiner Antwort'}?</h3>
           <div class="fqpts">${a.punkte.map((x, i) => `<label class="fqp"><input type="checkbox" data-n="${i}" ${sel.has(i) ? 'checked' : ''}><span>${rt(x.t)}</span><span class="kp">${x.p} P.</span></label>`).join('')}</div>
           <p class="kscore" id="kscore" role="status"></p>
           <details class="kmust" open><summary>So könnte eine gute Antwort klingen</summary><p>${esc(a.muster)}</p></details>
+          ${a.nach ? `<h3 class="kh">Die Prüferin fragt nach</h3><p class="knq">${esc(a.nach.q)}</p><details class="kmust"><summary>Erst laut antworten, dann aufklappen</summary><p>${esc(a.nach.m)}</p></details>` : ''}
           <p class="note">Quelle: ${esc(a.src)}</p>
-          <div class="row">${exam && L.i ? '<button type="button" class="btn" id="cprev">Zurück</button>' : ''}<button type="button" class="btn primary" id="cnext">${last ? 'Ergebnis' : exam ? 'Nächste Auswertung' : 'Nächste Aufgabe'}</button></div></section>`;
+          <div class="row">${exam && L.i ? '<button type="button" class="btn" id="cprev">Zurück</button>' : ''}<button type="button" class="btn primary" id="cnext">${last ? 'Ergebnis' : exam ? 'Nächste Auswertung' : 'Nächste ' + W}</button></div></section>`;
       bindLage();
       const draw = () => { const p = ticked(a, [...sel]); $('#kscore').innerHTML = `<b>${p} von ${a.p} Punkten</b>${a.punkte.reduce((s, x) => s + x.p, 0) > a.p ? ` · ${a.p} genügen` : ''}`; };
       draw();
@@ -36645,12 +36806,13 @@ window.ET = window.ET || {};
     function finish() {
       if (exam) L.ids.forEach(id => grade(L, D, id));
       const rows = L.ids.map(id => { const { f, a } = find(D, id); return { id, titel: f.titel, q: a.q, p: ticked(a, L.chk[id]), max: maxP(a) }; });
-      LAST = { min: L.min, mod: L.mod, teil: L.teil, rows, sec: exam ? L.sec : null, up: L.up };
-      K().runs = [...(K().runs || []), { at: Date.now(), min: L.min, mod: L.mod, p: rows.reduce((s, r) => s + r.p, 0), max: rows.reduce((s, r) => s + r.max, 0), ...(exam ? { sec: L.sec } : {}) }].slice(-30);
+      LAST = { min: L.min, mod: L.mod, teil: L.teil, rows, sec: exam ? L.sec : null, up: L.up, m: L.m, sp: L.sp };
+      K().runs = [...(K().runs || []), { at: Date.now(), min: L.min, mod: L.mod, p: rows.reduce((s, r) => s + r.p, 0), max: rows.reduce((s, r) => s + r.max, 0), ...(exam ? { sec: L.sec } : oral ? { m: 1, sec: L.sp } : {}) }].slice(-30);
       delete K().lauf; save(); ET.runCleanup();
       history.replaceState(null, '', '#/pruefung/ergebnis'); result(LAST); if (ET.pageChanged) ET.pageChanged(); scrollTo(0, 0);
     }
     const up = () => { scrollTo(0, 0); ET.softFocus(null, $('.ktask h2')); };
+    if (oral) timer = setInterval(() => { const c = $('#clk'); if (c && sp0) c.textContent = mmss(spoken()); }, 1000);
     if (exam && L.ph === 'w') {
       if (!left()) { submit(true); } else timer = setInterval(() => { const c = $('#clk'); if (c) c.textContent = mmss(left()); if (!left()) submit(true); }, 1000);
     }
@@ -36659,18 +36821,19 @@ window.ET = window.ET || {};
   }
   route(/^\/pruefung\/ergebnis$/, () => { if (LAST) result(LAST); else location.replace('#/pruefung'); });
   function result(R) {
+    const spm = R.sp ? (R.sp < 90 ? 'etwa 1 Minute' : Math.round(R.sp / 60) + ' Minuten') : '';
     const p = R.rows.reduce((s, r) => s + r.p, 0), max = R.rows.reduce((s, r) => s + r.max, 0), pct = Math.round(p / max * 100), weak = R.rows.filter(r => r.p / r.max * 100 < LUECKE).length, m = PR.module[R.mod];
     app().innerHTML = `<div class="pagehead"><a class="btn ghost sm" href="${m ? '#/pruefung/modul/' + R.mod : '#/pruefung'}">← ${m ? esc(m.t) : 'Prüfung'}</a><h1>Ergebnis</h1></div>
       <div class="stack"><section class="panel center"><div class="score">${pct}<small> %</small></div><div class="meter"><i class="${pct >= ZIEL ? 'good' : pct >= 50 ? 'warn' : 'bad'}" style="width:${pct}%"></i></div>
-        <p class="verdict">${p} von ${max} Punkten${R.sec ? ` in ${R.sec < 90 ? '1 Minute' : Math.round(R.sec / 60) + ' Minuten'}` : ''} – ${pct >= ZIEL ? 'Trainingsziel erreicht.' : `Trainingsziel: ${ZIEL} %.`}</p>
-        <p class="note">Deine eigene Einschätzung. Die Prüfungsordnung kennt nur Noten; ab wie viel Prozent eine Klausur bestanden ist, legt deine Schule fest.</p>
-        <div class="row center"><button type="button" class="btn primary" id="again">${R.min >= 45 ? 'Drei Aufgaben üben' : 'Weitere Aufgaben üben'}</button><a class="btn" href="#/pruefung">Zur Übersicht</a></div></section>
-      <section class="panel"><h2 class="sh">Aufgaben</h2><ul class="checks">${R.rows.map(r => { const q = r.p / r.max * 100, c = q >= ZIEL ? 'ok' : q >= LUECKE ? 'part' : 'no'; return `<li class="${c}"><span class="ic" aria-hidden="true">${c === 'ok' ? '✓' : c === 'part' ? '◐' : '✗'}</span><span>${esc(r.q)}<span class="why">${esc(r.titel)}</span></span><span class="pts">${r.p}/${r.max}</span></li>`; }).join('')}</ul>
+        <p class="verdict">${p} von ${max} Punkten${R.sec ? ` in ${R.sec < 90 ? '1 Minute' : Math.round(R.sec / 60) + ' Minuten'}` : ''}${R.m && spm ? ` · Sprechzeit ${spm}` : ''} – ${pct >= ZIEL ? 'Trainingsziel erreicht.' : `Trainingsziel: ${ZIEL} %.`}</p>
+        <p class="note">${R.m ? 'Deine eigene Einschätzung. In der Prüfung muss jeder der drei Themenbereiche mindestens „ausreichend“ sein (§ 16 NotSan-APrV). Übe die Gespräche auch mit einer Person, die dir die Fragen vorliest.' : 'Deine eigene Einschätzung. Die Prüfungsordnung kennt nur Noten; ab wie viel Prozent eine Klausur bestanden ist, legt deine Schule fest.'}</p>
+        <div class="row center"><button type="button" class="btn primary" id="again">${R.m ? (R.mod ? 'Drei Fragen üben' : 'Noch eine Prüfung üben') : R.min >= 45 ? 'Drei Aufgaben üben' : 'Weitere Aufgaben üben'}</button><a class="btn" href="#/pruefung">Zur Übersicht</a></div></section>
+      <section class="panel"><h2 class="sh">${R.m ? 'Fragen' : 'Aufgaben'}</h2><ul class="checks">${R.rows.map(r => { const q = r.p / r.max * 100, c = q >= ZIEL ? 'ok' : q >= LUECKE ? 'part' : 'no'; return `<li class="${c}"><span class="ic" aria-hidden="true">${c === 'ok' ? '✓' : c === 'part' ? '◐' : '✗'}</span><span>${esc(r.q)}<span class="why">${esc(r.titel)}</span></span><span class="pts">${r.p}/${r.max}</span></li>`; }).join('')}</ul>
         ${weak ? `<p class="note">${weak === 1 ? 'Eine Aufgabe liegt' : weak + ' Aufgaben liegen'} jetzt in deiner <a href="#/luecken">Wissenslücke</a> und ${weak === 1 ? 'kommt' : 'kommen'} wieder.</p>` : ''}</section></div>`;
-    $('#again').onclick = () => begin(R.min >= 45 ? 15 : R.min, R.mod || undefined);
+    $('#again').onclick = () => R.m && !R.mod ? gespraech() : begin(R.min >= 45 ? 15 : R.min, R.mod || undefined);
   }
 
-  Object.assign(ET, { klLoad: load, klValidate: validate, klState: modState, klLesen: lesen, klBegin: begin, klDaysLeft: daysLeft, PRUEF: PR });
+  Object.assign(ET, { klLoad: load, klValidate: validate, klState: modState, klLesen: lesen, klBegin: begin, klGespraech: gespraech, klDaysLeft: daysLeft, PRUEF: PR });
 })(window.ET);
 
 
@@ -36959,7 +37122,8 @@ window.ET_ANLEITUNG = {
         ] },
         { name: 'Prüfung', href: '#/pruefung', icon: '🎓', text: 'Vorbereitung nach dem Aufbau des Staatsexamens. Trag deinen Prüfungstermin ein und wähle, wie viel Zeit du hast: 5, 15, 45 oder 120 Minuten. Du beantwortest offene Aufgaben – in der App oder auf Papier – und vergleichst sie mit Kernpunkten und Musterlösung. Unterbrichst du, bleibt alles erhalten; bei 45 und 120 Minuten läuft die Zeit weiter. Neu im Thema? Bei 5 und 15 Minuten zeigt dir „Erst kurz lesen“ vorher die passenden Abschnitte.', items: [
           ['Klausur 1, Klausur 2, Klausur 3', 'je Prüfungsteil Module mit Lernseiten, Quiz und Karten; offene Prüfungsaufgaben gibt es für alle Module der drei Klausuren. Bei 120 Minuten wählst du, welche Klausur du schreibst'],
-          ['Mündliche Prüfung und Praktische Prüfung', 'was geprüft wird und womit du es in der App übst'],
+          ['Mündliche Prüfung', 'Prüfungsgespräche zu den drei Themenbereichen: Fall lesen, jede Frage laut beantworten (die Sprechzeit läuft mit), mit den Kernpunkten vergleichen und auf die Nachfrage der Prüferin antworten. Wer lieber schreibt, wählt „Stichworte schreiben“. „Ganze mündliche Prüfung üben“ nimmt je ein Gespräch aus jedem Bereich'],
+          ['Praktische Prüfung', 'was geprüft wird und womit du es in der App übst'],
           ['Eigene Notizen zu Fachwörtern', 'in Falltext, Frage, Kernpunkten und Musterlösung ein Wort markieren und „Notiz“ tippen; alle Notizen stehen unter Wissen → „Meine Begriffe“'],
           ['Prüfungssimulation', 'Fall, 30 Fragen und Megacode mit Bericht']
         ] },
