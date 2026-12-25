@@ -1,108 +1,146 @@
 /* EinsatzTrainer – MANV als ganzer Einsatz (Fahrplan Schritt 9, Teil 2, 1.188.0). Daten: data/manv.js. Routen: #/sichtung/einsatz/<id> (Start), #/sichtung/einsatz/<id>/lauf
  * Schritte: mc, sicht (Patientenkarten aus js/sichtung.js), zahl (Strichliste aus der eigenen Sichtung), ordnen, sprich (laut sprechen, Kernpunkte).
- * Zwischenstand nach jedem Schritt in P.sichtung.e[<id>] = { i, res: [0..1], f: { patient: farbe } } – Weitermachen nach einer Unterbrechung.
- * Ergebnis: Durchschnitt der Schritte in P.sichtung.r[<id>] (wie die Lagen); Trainingsziel = mindestens 80 % und kein Roter übersehen. */
+ * Zwischenstand mit jeder Antwort (auch nach jedem Patienten) in P.sichtung.e[<id>] – Weitermachen an derselben Stelle.
+ * Ergebnis: Durchschnitt der Schritte in P.sichtung.r[<id>] (wie die Lagen), letzter Durchgang in P.sichtung.z[<id>] (#/sichtung/einsatz/<id>/ergebnis).
+ * Trainingsziel: mindestens 80 %, höchstens eine falsche Farbe und kein Roter übersehen. */
 window.ET = window.ET || {};
 (function (ET) {
   'use strict';
   const { $, $$, esc, rt, app, P, save, route, shuffle, gapAdd, hashId } = ET;
-  const M = window.ET_MANV, FARBE = { rot: 'Rot', gelb: 'Gelb', gruen: 'Grün' }, RANG = { gruen: 0, gelb: 1, rot: 2 }, ZIEL = 80;
-  const S = () => { const s = P.sichtung = P.sichtung || {}; s.r = s.r || {}; s.f = s.f || {}; s.l = s.l || {}; s.e = s.e || {}; return s; };
+  const M = window.ET_MANV, FARBE = { rot: 'Rot', gelb: 'Gelb', gruen: 'Grün' }, ZIEL = 80;
+  const S = () => { const s = P.sichtung = P.sichtung || {}; s.r = s.r || {}; s.f = s.f || {}; s.l = s.l || {}; s.e = s.e || {}; s.u = s.u || {}; s.z = s.z || {}; return s; };
   const abs = (t) => String(t).split('\n').map(x => `<p>${esc(x)}</p>`).join('');
   const NAME = { mc: 'Entscheidung', sicht: 'Sichtung', zahl: 'Strichliste', ordnen: 'Raumordnung', sprich: 'Übergabe' };
   const zahlen = (E, f, plus) => { const o = { rot: 0, gelb: 0, gruen: 0 }; E.pat.forEach(p => { o[f[p.id] || p.f]++; }); Object.entries(plus || {}).forEach(([k, n]) => { o[k] += n; }); return o; };
 
   function validate() {
-    const bad = []; M.forEach(E => { if (!E.t || !E.szene || !(E.src || []).length || !(E.merke || []).length) bad.push(E.id + ': Kopf unvollständig'); bad.push(...ET.siPruefPat(E.pat, E.id));
+    const bad = []; M.forEach(E => { if (!E.t || !E.szene || !E.karte || !(E.src || []).length || !(E.merke || []).length) bad.push(E.id + ': Kopf unvollständig'); bad.push(...ET.siPruefPat(E.pat, E.id));
       if (E.schritte.filter(s => s.t === 'sicht').length !== 1) bad.push(E.id + ': genau eine Sichtung');
       E.schritte.forEach((s, i) => { const n = `${E.id} Schritt ${i + 1}`; if (!s.q || !NAME[s.t]) bad.push(n + ': Frage oder Art');
         if (s.t === 'mc' && (!s.e || !s.src || (s.o || []).length !== 4 || new Set(s.o).size !== 4 || !(s.k || []).length || s.k.some(k => !(k >= 0 && k < 4)))) bad.push(n + ': Auswahl');
-        if (s.t === 'ordnen' && (!s.e || !s.src || s.teile.some(([, o]) => !s.orte[o]))) bad.push(n + ': Zuordnung'); if (s.t === 'sprich' && (!s.muster || !s.src || s.punkte.length < 4)) bad.push(n + ': Übergabe'); }); });
+        if (s.t === 'ordnen' && (!s.e || !s.src || s.teile.some(([, o]) => !s.orte[o]) || s.orte.length !== s.teile.length + 2)) bad.push(n + ': Zuordnung'); if (s.t === 'sprich' && (!s.muster || !s.src || s.punkte.length < 4)) bad.push(n + ': Übergabe'); }); });
     return bad;
   }
 
+  // Wissenslücke: die Karte muss ohne den Einsatz verständlich sein – Lage + Szene + Frage (Kritik 17, F5); ältere Karten ohne Szene werden ergänzt
+  const karte = (E, s) => [E.karte, s.karte || s.text, s.q].filter(Boolean).join(' ');
+  M.forEach(E => E.schritte.filter(s => s.t === 'mc').forEach(s => { const g = (P.gaps || {})[`si:${E.id}:${hashId(s.q)}`]; if (g && g.front === s.q) { g.front = karte(E, s); if (g.mc) g.mc.q = g.front; } }));
+  const satz = (o) => `${o.rot} rot, ${o.gelb} gelb, ${o.gruen} grün`;
+  const antw = (st, E) => E.pat.map(p => ({ f: st.f[p.id], m: (st.m || {})[p.id] || (p.m || [])[0] }));
+
   // ---------- Start ----------
   route(/^\/sichtung\/einsatz\/(\w+)$/, (id) => {
-    const E = M.find(x => x.id === id); if (!E) { location.replace('#/sichtung'); return; } const st = S().e[id], r = S().r[id];
-    document.body.classList.remove('playing');
-    app().innerHTML = `<div class="pagehead"><a class="btn ghost sm" href="#/sichtung">← Sichtung</a><h1>${esc(E.t)}</h1><p>${E.schritte.length} Schritte, ${esc(E.dauer)}${r ? ` · Bestwert ${r.best} %` : ''}</p></div>
-      <div class="stack"><section class="panel sisz">${abs(E.szene)}<div class="row"><a class="btn primary big" href="#/sichtung/einsatz/${id}/lauf" id="mvgo">${st ? `Weitermachen bei Schritt ${st.i + 1}` : 'Einsatz beginnen'}</a>${st ? '<button type="button" class="btn" id="mvneu">Von vorn beginnen</button>' : ''}</div></section>
-      <section class="panel"><p>Du triffst Entscheidungen, sichtest acht Verletzte und meldest dann <b>deine eigenen Zahlen</b>. Nach jedem Schritt siehst du, was richtig ist und warum. Unterbrechen geht jederzeit.</p></section></div>`;
-    if ($('#mvneu')) $('#mvneu').onclick = () => { delete S().e[id]; save(false); location.hash = `#/sichtung/einsatz/${id}/lauf`; };
+    const E = M.find(x => x.id === id); if (!E) { location.replace('#/sichtung'); return; } const st = S().e[id], r = S().r[id], n = E.schritte.length;
+    document.body.classList.remove('playing'); const wo = st && (st.i >= n ? 'Ergebnis ansehen' : `Weitermachen bei Schritt ${st.i + 1}${st.p && st.p.length ? `, Patient ${Math.min(st.p.length + 1, E.pat.length)}` : ''}`);
+    app().innerHTML = `<div class="pagehead"><a class="btn ghost sm" href="#/sichtung">← Sichtung</a><h1>${esc(E.t)}</h1><p>${n} Schritte, ${esc(E.dauer)}${r ? ` · Bestwert ${r.best} %` : ''}</p></div>
+      <div class="stack schmal"><section class="panel sisz">${abs(E.szene)}<div class="row"><a class="btn primary big" href="#/sichtung/einsatz/${id}/lauf" id="mvgo">${wo || 'Einsatz beginnen'}</a>${st ? '<button type="button" class="btn" id="mvneu">Von vorn beginnen</button>' : ''}</div>${S().z[id] ? `<p class="note"><a class="pmore" href="#/sichtung/einsatz/${id}/ergebnis">Letztes Ergebnis ansehen →</a></p>` : ''}</section>
+      <section class="panel"><ul class="teach"><li>Du triffst Entscheidungen, sichtest acht Verletzte und meldest dann <b>deine eigenen Zahlen</b>. Nach jedem Schritt siehst du, was richtig ist und warum.</li><li>Am Ende sprichst du die Übergabe laut und vergleichst sie selbst mit einem Beispiel.</li><li><b>Trainingsziel der App:</b> ${ZIEL} %, mindestens ${E.pat.length - 1} von ${E.pat.length} Farben richtig und kein roter Patient übersehen.</li><li>Übe vorher am besten eine <a href="#/sichtung">Lage</a>. Unterbrechen geht jederzeit, auch mitten in der Sichtung.</li></ul></section>
+      <details class="panel"><summary><b>So geht PRIOR</b></summary>${ET.siPrior()}</details></div>`;
+    if ($('#mvneu')) $('#mvneu').onclick = async () => { if (!(await ET.ask(`Du hast ${st.i} von ${n} Schritten geschafft. Von vorn beginnen und das verwerfen?`, 'Von vorn beginnen', 'Behalten', 'weg'))) return; delete S().e[id]; save(false); location.hash = `#/sichtung/einsatz/${id}/lauf`; };
   });
 
   // ---------- Ablauf ----------
   route(/^\/sichtung\/einsatz\/(\w+)\/lauf$/, (id) => { const E = M.find(x => x.id === id); if (!E) { location.replace('#/sichtung'); return; } lauf(E); });
+  let frisch = false;
+  // st = { i: nächster Schritt, res, a: Antworten je Schritt, f / m: Farbe und Maßnahme je Patient, p: angefangene Sichtung, k: Zahl der Karten }; gespeichert mit jeder Antwort, nicht erst beim Weitergehen
   function lauf(E) {
-    const st = S().e[E.id] = S().e[E.id] || { i: 0, res: [], f: {} }, n = E.schritte.length;
+    const st = S().e[E.id] || { i: 0, res: [], f: {} }, n = E.schritte.length; st.a = st.a || {}; st.m = st.m || {}; st.k = st.k || 0; let i = st.i;
     document.body.classList.add('playing');
+    const halt = () => { S().e[E.id] = st; save(false); };
     const head = () => `<div class="pagehead"><a class="btn ghost sm" href="#/sichtung/einsatz/${E.id}">← Unterbrechen</a><h1>${esc(E.t)}</h1></div>
-      <div class="qsticky"><p class="qclk">Schritt ${st.i + 1} von ${n} · ${NAME[E.schritte[st.i].t]}</p><div class="qprog" role="progressbar" aria-label="Fortschritt" aria-valuemin="0" aria-valuemax="${n}" aria-valuenow="${st.i}"><i style="width:${st.i / n * 100}%"></i></div></div>`;
-    const seite = (s, html, btn, an) => { app().innerHTML = head() + `<section class="panel quiz ktask">${s.text ? `<div class="sisz">${abs(s.text)}</div>` : ''}<h2 class="qq">${esc(s.q)}</h2>${html}<div id="sifb" role="status"></div></section><div class="kbar"><div class="row"><button type="button" class="btn primary" id="siw"${an ? '' : ' disabled'}>${btn}</button></div></div>`; };
-    const last = () => st.i + 1 === n, weiterTxt = () => last() ? 'Auswertung' : 'Weiter';
-    const fertig = (p) => { st.res[st.i] = p; };
-    const weiter = () => { st.i++; if (st.i >= n) return ende(); save(false); zeig(); scrollTo(0, 0); ET.headFocus($('.ktask h2')); };
-    const melde = (ok, titel, html) => { $('#sifb').innerHTML = `<div class="sifbx ${ok ? 'ok' : 'no'}"><h3>${titel}</h3>${html}</div>`; const w = $('#siw'); w.disabled = false; w.textContent = weiterTxt(); w.onclick = weiter; ET.headFocus($('#sifb h3')); $('#sifb').scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); };
+      <div class="qsticky"><p class="qclk">Schritt ${i + 1} von ${n} · ${NAME[E.schritte[i].t]}</p><div class="qprog" role="progressbar" aria-label="Fortschritt" aria-valuemin="0" aria-valuemax="${n}" aria-valuenow="${i}"><i style="width:${i / n * 100}%"></i></div></div>`;
+    const seite = (s, html, btn, an) => { app().innerHTML = head() + `<section class="panel quiz ktask schmal">${s.text ? `<div class="sisz" id="mvsz">${abs(s.text)}</div>` : ''}<h2 class="qq" id="mvq"${s.text ? ' aria-describedby="mvsz"' : ''}>${esc(s.q)}</h2>${html}<div id="sifb"></div></section><div class="kbar"><div class="row"><button type="button" class="btn primary" id="siw"${an ? '' : ' disabled'}>${btn}</button></div></div>`; };
+    const weiterTxt = () => i + 1 === n ? 'Auswertung' : 'Weiter';
+    const fertig = (p, a) => { st.res[i] = p; if (a !== undefined) st.a[i] = a; st.i = i + 1; halt(); };
+    const weiter = () => { i = st.i; if (i >= n) return ende(); zeig(); scrollTo(0, 0); ET.headFocus($('.ktask h2')); };
+    const melde = (cls, titel, html) => { $('#sifb').innerHTML = `<div class="sifbx ${cls}"><h3>${titel}</h3>${html}</div>`; const w = $('#siw'), zu = Date.now() + ET.siSperre; w.disabled = false; w.textContent = weiterTxt(); w.onclick = () => { if (Date.now() >= zu) weiter(); }; ET.headFocus($('#sifb h3')); $('#sifb').scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); };
     const quelle = (s) => s.src ? `<p class="note">Quelle: ${esc(s.src)}</p>` : '';
 
     const ART = {
       mc(s) {
         const ord = shuffle([0, 1, 2, 3]), sel = new Set(), eins = s.k.length === 1;
-        seite(s, `<p class="note">${eins ? 'Eine Antwort ist richtig.' : 'Mehrere Antworten sind richtig.'}</p><div class="mc">${ord.map(j => `<button type="button" class="mco" data-j="${j}" aria-pressed="false"><span class="box"></span><span>${esc(s.o[j])}</span></button>`).join('')}</div>`, 'Prüfen');
+        seite(s, `<p class="note">${eins ? 'Eine Antwort ist richtig.' : 'Mehrere Antworten sind richtig.'}</p><div class="mc mvmc${eins ? ' eins' : ''}" role="group" aria-labelledby="mvq">${ord.map(j => `<button type="button" class="mco" data-j="${j}" aria-pressed="false"><span class="box"></span><span>${esc(s.o[j])}</span></button>`).join('')}</div>`, 'Prüfen');
         $$('.mco').forEach(b => { b.onclick = () => { const j = +b.dataset.j; if (eins && !sel.has(j)) sel.clear(); sel.has(j) ? sel.delete(j) : sel.add(j); $$('.mco').forEach(x => { const on = sel.has(+x.dataset.j); x.classList.toggle('on', on); x.setAttribute('aria-pressed', on); }); $('#siw').disabled = !sel.size; }; });
-        $('#siw').onclick = () => { const ok = sel.size === s.k.length && s.k.every(k => sel.has(k)), tr = s.k.filter(k => sel.has(k)).length, fa = [...sel].filter(k => !s.k.includes(k)).length;
+        $('#siw').onclick = () => { const ok = sel.size === s.k.length && s.k.every(k => sel.has(k)), tr = s.k.filter(k => sel.has(k)).length, fa = [...sel].filter(k => !s.k.includes(k)).length, p = ok ? 1 : eins ? 0 : Math.max(0, (tr - fa) / s.k.length);
           $$('.mco').forEach(b => { const j = +b.dataset.j, r = s.k.includes(j), x = sel.has(j); b.disabled = true; b.classList.add(r && x ? 'right' : r ? 'missed' : x ? 'wrong' : 'neutral'); });
-          fertig(ok ? 1 : eins ? 0 : Math.max(0, (tr - fa) / s.k.length));
-          if (!ok) gapAdd(`si:${E.id}:${hashId(s.q)}`, { src: 'MANV: ' + E.t, top: 'MANV', front: s.q, back: `<ul>${s.k.map(k => `<li>${esc(s.o[k])}</li>`).join('')}</ul><p>${esc(s.e)}</p>`, mc: { q: s.q, o: s.o, k: s.k, e: s.e } });
-          melde(ok, ok ? 'Richtig' : 'Nicht ganz', `<p>${esc(s.e)}</p>${quelle(s)}`); };
+          if (!ok) { const q = karte(E, s); st.k++; gapAdd(`si:${E.id}:${hashId(s.q)}`, { src: 'MANV: ' + E.t, top: 'MANV', front: q, back: `<ul>${s.k.map(k => `<li>${esc(s.o[k])}</li>`).join('')}</ul><p>${esc(s.e)}</p>`, mc: { q, o: s.o, k: s.k, e: s.e } }); }
+          fertig(p, [...sel]); melde(ok ? 'ok' : tr ? 'part' : 'no', ok ? 'Richtig' : tr ? 'Teilweise richtig' : 'Falsch', `<p>${esc(s.e)}</p>${quelle(s)}`); };
       },
       sicht(s) {
+        const los = () => ET.siRun({ id: E.id, t: E.t }, false, { pat: E.pat, ant: (st.p || []).map(([f, m]) => ({ f, m })), zurueck: '#/sichtung/einsatz/' + E.id, kopf: `Schritt ${i + 1} von ${n} · `, balken: [i, n], last: 'Weiter',
+          halt: (ant) => { st.p = ant.map(a => [a.f, a.m || '']); halt(); },
+          ende: (pat, ant) => { pat.forEach((p, k) => { st.f[p.id] = ant[k].f; st.m[p.id] = ant[k].m || ''; }); st.k += ET.siMerke(pat, ant, 'MANV: ' + E.t); delete st.p; fertig(ET.siWert(pat, ant).ok / pat.length); weiter(); } });
+        if (st.p && st.p.length) return los();
         seite(s, `<p class="note">Zu jeder Person siehst du gleich, welche PRIOR-Frage entscheidet.</p>`, 'Sichtung beginnen', 1);
-        $('#siw').onclick = () => { ET.siRun({ id: E.id, t: E.t }, false, { pat: E.pat, zurueck: '#/sichtung/einsatz/' + E.id, kopf: `Schritt ${st.i + 1} von ${n} · `, last: 'Weiter', ende: (pat, ant) => {
-          pat.forEach((p, k) => { st.f[p.id] = ant[k].f; }); ET.siMerke(pat, ant, 'MANV: ' + E.t); fertig(pat.filter((p, k) => ant[k].f === p.f).length / pat.length); weiter(); } }); scrollTo(0, 0); ET.headFocus($('.ktask h2')); };
+        $('#siw').onclick = () => { los(); scrollTo(0, 0); ET.headFocus($('.ktask h2')); };
       },
       zahl(s) {
         const soll = zahlen(E, st.f, s.plus), wiese = zahlen(E, st.f), wahr = zahlen(E, {}, s.plus), v = { rot: 0, gelb: 0, gruen: 0 };
-        seite(s, `<p class="note">Strichliste der Wiese: ${Object.keys(FARBE).map(f => `${FARBE[f]} ${wiese[f] ? '<span class="mvstr" aria-hidden="true">' + '|'.repeat(wiese[f]) + '</span><span class="sr-only">' + wiese[f] + '</span>' : '–'}`).join(' · ')}</p>
-          <div class="mvz">${Object.keys(FARBE).map(f => `<label class="mvzl"><i class="sifa" data-f="${f}" aria-hidden="true"></i><span>${FARBE[f]}</span><input type="number" inputmode="numeric" min="0" max="99" data-f="${f}" id="mvz-${f}"></label>`).join('')}</div>`, 'Melden');
-        const f = $$('.mvz input'); f.forEach(x => { x.oninput = () => { $('#siw').disabled = f.some(y => y.value === ''); }; });
-        $('#siw').onclick = () => { f.forEach(x => { v[x.dataset.f] = +x.value; x.disabled = true; }); const ok = Object.keys(v).every(k => v[k] === soll[k]), ab = Object.keys(v).some(k => soll[k] !== wahr[k]); fertig(ok ? 1 : 0);
-          const satz = (o) => `${o.rot} rot, ${o.gelb} gelb, ${o.gruen} grün`; melde(ok, ok ? 'Richtig gezählt' : 'Verzählt', `<p>Deine Sichtung ergibt: <b>${satz(soll)}</b>, zusammen ${soll.rot + soll.gelb + soll.gruen}.</p>${ab ? `<p>Ohne die Fehler beim Sichten wären es ${satz(wahr)}. So wirkt sich eine falsche Farbe auf die Alarmierung aus.</p>` : ''}<p>${esc(s.e)}</p>`); };
+        seite(s, `<p class="note">Strichliste der Wiese: ${Object.keys(FARBE).map(f => `${FARBE[f]} ${wiese[f] ? '<span class="mvstr" aria-hidden="true">' + '|'.repeat(wiese[f]) + '</span><span class="sr-only">' + wiese[f] + '</span>' : '–'}`).join(' · ')}<br>Mira hat jede Farbe so notiert, wie du sie vergeben hast, auch wenn sie falsch war.</p>
+          <div class="mvz" role="group" aria-labelledby="mvq">${Object.keys(FARBE).map(f => `<label class="mvzl"><i class="sifa" data-f="${f}" aria-hidden="true"></i><span>${FARBE[f]}</span><input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" autocomplete="off" data-f="${f}" id="mvz-${f}"></label>`).join('')}</div>`, 'Melden');
+        const f = $$('.mvz input'), voll = () => f.every(y => y.value !== '');
+        f.forEach((x, k) => { x.oninput = () => { const z = x.value.replace(/\D/g, ''); if (z !== x.value) x.value = z; $('#siw').disabled = !voll(); }; x.onkeydown = (e) => { if (e.key !== 'Enter') return; e.preventDefault(); if (voll()) $('#siw').click(); else (f.slice(k + 1).concat(f).find(y => y.value === '') || x).focus(); }; });
+        $('#siw').onclick = () => { f.forEach(x => { v[x.dataset.f] = +x.value; x.disabled = true; }); const ok = Object.keys(v).every(k => v[k] === soll[k]), ab = Object.keys(v).some(k => soll[k] !== wahr[k]); fertig(ok ? 1 : 0, v);
+          melde(ok ? 'ok' : 'no', ok ? 'Richtig gezählt' : 'Verzählt', `<p>Deine Sichtung ergibt: <b>${satz(soll)}</b>, zusammen ${soll.rot + soll.gelb + soll.gruen}.</p>${ab ? `<p>Ohne die Fehler beim Sichten wären es ${satz(wahr)}. So wirkt sich eine falsche Farbe auf die Alarmierung aus.</p>` : ''}<p>${esc(s.e)}</p>`); };
       },
       ordnen(s) {
-        const a = {}; seite(s, `<div class="mvo">${s.teile.map(([t], i) => `<label class="mvol"><span>${esc(t)}</span><select data-i="${i}"><option value="">Ort wählen …</option>${s.orte.map((o, j) => `<option value="${j}">${esc(o)}</option>`).join('')}</select></label>`).join('')}</div>`, 'Prüfen');
+        const a = {}, orte = shuffle(s.orte.map((o, j) => j)), teile = shuffle(s.teile.map((t, j) => j));   // gemischt, mit überzähligen Orten (F12)
+        seite(s, `<p class="note">Zwei Orte bleiben übrig.</p><div class="mvo" role="group" aria-labelledby="mvq">${teile.map(k => `<label class="mvol"><span>${esc(s.teile[k][0])}</span><select data-i="${k}"><option value="">Ort wählen …</option>${orte.map(j => `<option value="${j}">${esc(s.orte[j])}</option>`).join('')}</select></label>`).join('')}</div>`, 'Prüfen');
         const l = $$('.mvo select'); l.forEach(x => { x.onchange = () => { a[x.dataset.i] = x.value; $('#siw').disabled = l.some(y => y.value === ''); }; });
-        $('#siw').onclick = () => { const r = s.teile.filter(([, o], i) => +a[i] === o).length, ok = r === s.teile.length; fertig(r / s.teile.length); l.forEach(x => { x.disabled = true; x.closest('.mvol').classList.add(+x.value === s.teile[+x.dataset.i][1] ? 'ok' : 'no'); });
-          melde(ok, ok ? 'Richtig' : `${r} von ${s.teile.length} richtig`, `${ok ? '' : `<ul>${s.teile.map(([t, o]) => `<li>${esc(t)}: <b>${esc(s.orte[o])}</b></li>`).join('')}</ul>`}<p>${esc(s.e)}</p>${quelle(s)}`); };
+        $('#siw').onclick = () => { const r = s.teile.filter(([, o], k) => +a[k] === o).length, ok = r === s.teile.length;
+          l.forEach(x => { const o = s.teile[+x.dataset.i][1], g = +x.value === o, z = x.closest('.mvol'); x.disabled = true; z.classList.add(g ? 'ok' : 'no'); z.insertAdjacentHTML('beforeend', `<span class="mvw">${g ? '✓ Richtig' : `✕ Richtig wäre: ${esc(s.orte[o])}`}</span>`); });
+          if (!ok) { st.k++; gapAdd(`sw:${E.id}:${hashId(s.q)}`, { src: 'MANV: ' + E.t, top: 'MANV', front: `${E.karte} Wohin gehören: ${s.teile.map(t => t[0]).join('; ')}?`, back: `<ul>${s.teile.map(([t, o]) => `<li>${esc(t)}: <b>${esc(s.orte[o])}</b></li>`).join('')}</ul><p>${esc(s.e)}</p>` }); }
+          fertig(r / s.teile.length, a); melde(ok ? 'ok' : r ? 'part' : 'no', ok ? 'Richtig' : `${r} von ${s.teile.length} richtig`, `<p>${esc(s.e)}</p>${quelle(s)}`); };
       },
       sprich(s) {
         const z = zahlen(E, st.f, { gruen: ((E.schritte.find(x => x.t === 'zahl') || {}).plus || {}).gruen || 0 }); if ((st.f.be3 || 'gelb') !== 'rot' && E.id === 'bus') { z[st.f.be3 || 'gelb']--; z.rot++; }   // Nachsichtung: Oberschenkelbruch jetzt rot
         const mu = s.muster.replace(/\{(\w+)\}/g, (_, k) => z[k]);
         seite(s, '<p class="kpap">Sprich so, wie du es vor Ort sagen würdest. Danach vergleichst du.</p>', 'Vergleichen', 1);
-        $('#siw').onclick = () => { const sel = new Set();
-          $('#sifb').innerHTML = `<h3 class="kh">Was hast du gesagt?</h3><p class="note khint">Tippe jeden Punkt an, den du hattest.</p><div class="fqpts">${s.punkte.map((p, i) => `<label class="fqp"><input type="checkbox" data-n="${i}"><span>${esc(p)}</span></label>`).join('')}</div><details class="kmust" open><summary>So könnte es klingen</summary><p>${esc(mu)}</p></details>${quelle(s)}`;
-          $$('.fqp input').forEach(c => { c.onchange = () => { c.checked ? sel.add(c.dataset.n) : sel.delete(c.dataset.n); }; }); const w = $('#siw'); w.textContent = weiterTxt(); ET.headFocus($('#sifb h3')); $('#sifb').scrollIntoView({ block: 'start' });
-          w.onclick = async () => { if (!sel.size && !(await ET.ask('Du hast keinen Punkt angetippt. War wirklich nichts davon in deiner Übergabe?', 'Ja, 0 Punkte', 'Nochmal ansehen', 'weg'))) return; fertig(sel.size / s.punkte.length);
-            if (sel.size / s.punkte.length < 0.6) gapAdd(`sw:${E.id}:${hashId(s.q)}`, { src: 'MANV: ' + E.t, top: 'MANV', front: 'Welche fünf Punkte gehören in deine Übergabe der Lage an LNA und OrgL?', back: `<ul>${s.punkte.map(p => `<li>${esc(p)}</li>`).join('')}</ul>` }); weiter(); }; };
+        $('#siw').onclick = () => { const sel = new Set(), zu = Date.now() + ET.siSperre;
+          $('#sifb').innerHTML = `<h3 class="kh" id="mvh">Was hast du gesagt?</h3><p class="note khint">Tippe jeden Punkt an, den du hattest.</p><div class="fqpts" role="group" aria-labelledby="mvh">${s.punkte.map((p, k) => `<label class="fqp"><input type="checkbox" data-n="${k}"><span>${esc(p)}</span></label>`).join('')}</div><details class="kmust" open><summary>So könnte es klingen</summary><p>${esc(mu)}</p></details>${quelle(s)}`;
+          $$('.fqp input').forEach(c => { c.onchange = () => { c.checked ? sel.add(+c.dataset.n) : sel.delete(+c.dataset.n); }; }); const w = $('#siw'); w.textContent = weiterTxt(); ET.headFocus($('#sifb h3')); $('#sifb').scrollIntoView({ block: 'start' });
+          w.onclick = async () => { if (Date.now() < zu) return; if (!sel.size && !(await ET.ask('Du hast keinen Punkt angetippt. War wirklich nichts davon in deiner Übergabe?', 'Ja, 0 Punkte', 'Nochmal ansehen', 'weg'))) return;
+            if (sel.size / s.punkte.length < 0.6) { st.k++; gapAdd(`sw:${E.id}:${hashId(s.q)}`, { src: 'MANV: ' + E.t, top: 'MANV', front: 'Welche fünf Punkte gehören in deine Übergabe der Lage an LNA und OrgL?', back: `<ul>${s.punkte.map(p => `<li>${esc(p)}</li>`).join('')}</ul>` }); }
+            fertig(sel.size / s.punkte.length, [...sel]); weiter(); }; };
       }
     };
-    function zeig() { const s = E.schritte[st.i]; ART[s.t](s); }
+    function zeig() { const s = E.schritte[i]; ART[s.t](s); }
 
     function ende() {
-      const s = S(), pct = Math.round(st.res.reduce((a, r) => a + (r || 0), 0) / n * 100), weg = E.pat.filter(p => p.f === 'rot' && RANG[st.f[p.id]] < RANG.rot), ziel = pct >= ZIEL && !weg.length, r = s.r[E.id] || { best: 0, ok: false, n: 0 }, res = st.res.slice(), fb = st.f;
-      s.r[E.id] = { best: Math.max(r.best, pct), ok: r.ok || ziel, n: r.n + 1, l: pct, at: Date.now() }; delete s.e[E.id]; save(); document.body.classList.remove('playing');
-      const okS = res.map((x, i) => [x, i]).filter(([x]) => x === 1).length, z = (x) => x >= 1 ? ['ok', '✓'] : x >= 0.5 ? ['part', '◐'] : ['no', '✗'];
-      app().innerHTML = `<div class="pagehead"><a class="btn ghost sm" href="#/sichtung">← Sichtung</a><h1>Ergebnis</h1><p>${esc(E.t)}</p></div>
-        <div class="stack"><section class="panel center"><div class="score">${pct}<small> %</small></div><div class="meter"><i class="${ziel ? 'good' : pct >= 50 ? 'warn' : 'bad'}" style="width:${pct}%"></i></div>
-          <p class="verdict">${ziel ? 'Trainingsziel erreicht. Du hast die Lage bis zur Übergabe geführt.' : weg.length ? `Übergeben, aber ${weg.length === 1 ? 'ein roter Patient wurde' : `${weg.length} rote Patienten wurden`} zu niedrig eingestuft.` : `Übergeben. Trainingsziel: ${ZIEL} %.`}</p><p class="note">${okS} von ${n} Schritten ganz richtig</p>
-          <div class="row center"><a class="btn primary" href="#/sichtung/einsatz/${E.id}">Nochmal</a><a class="btn" href="#/sichtung">Zur Übersicht</a></div></section>
-        ${weg.length ? `<section class="panel"><h2 class="sh">Zu niedrig eingestuft</h2><ul class="teach">${weg.map(p => `<li><b>${esc(p.wer)}</b> war rot, du hattest ${FARBE[fb[p.id]]}. ${esc(p.w)}</li>`).join('')}</ul></section>` : ''}
-        <section class="panel"><h2 class="sh">Merke</h2><ul class="teach">${E.merke.map(m => `<li>${rt(m)}</li>`).join('')}</ul></section>
-        <section class="panel"><h2 class="sh">Deine Schritte</h2><ul class="checks">${E.schritte.map((x, i) => { const c = z(res[i] || 0); return `<li class="${c[0]}"><span class="ic" aria-hidden="true">${c[1]}</span><span>${esc(x.q)}<span class="why">${NAME[x.t]}</span></span><span class="pts">${Math.round((res[i] || 0) * 100)} %</span></li>`; }).join('')}</ul>
-          <p class="note">Fehler liegen in der <a href="#/luecken">Wissenslücke</a>. <a href="#/lernen/thema/tf10-org">Lernseite: MANV und Einsatzorganisation</a></p><p class="note">Quellen: ${esc(E.src.join(' · '))}</p></section></div>`;
-      scrollTo(0, 0); ET.headFocus($('#app h1')); if (ET.gameCheck) ET.gameCheck();
+      const s = S(), pct = Math.round(st.res.reduce((a, r) => a + (r || 0), 0) / n * 100), W = ET.siWert(E.pat, antw(st, E)), ziel = geschafft(E, pct, W), r = s.r[E.id] || { best: 0, ok: false, n: 0 };
+      s.r[E.id] = { best: Math.max(r.best, pct), ok: r.ok || ziel, n: r.n + 1, l: pct, at: Date.now() }; s.z[E.id] = { res: st.res, a: st.a, f: st.f, m: st.m, k: st.k, pct, at: Date.now() }; delete s.e[E.id]; frisch = true; save(); location.replace(`#/sichtung/einsatz/${E.id}/ergebnis`);
     }
-    zeig();
+    ET.drillKeys(ET.SI_TASTEN + ', .mvmc .mco', '#siw');
+    if (i >= n) ende(); else zeig();
   }
+  // Trainingsziel (Entscheidung 25.12.2026, Kritik 17, F2): 80 %, höchstens eine falsche Farbe, kein übersehener Roter
+  const geschafft = (E, pct, W) => pct >= ZIEL && W.ok >= W.n - 1 && !W.rotWeg;
+
+  // ---------- Ergebnis ----------
+  // eigene und richtige Antwort je Schritt zum Aufklappen
+  function loesung(E, s, i, z) {
+    const a = (z.a || {})[i], ul = (l) => `<ul>${l.map(x => `<li>${x}</li>`).join('')}</ul>`, paar = (d, r) => `${d ? `<h4 class="klab">Deine Antwort</h4>${d}` : ''}<h4 class="klab">Richtig</h4>${r}`;
+    if (s.t === 'mc') return paar(a ? ul(a.map(k => esc(s.o[k]))) : '', ul(s.k.map(k => esc(s.o[k])))) + `<p>${esc(s.e)}</p>`;
+    if (s.t === 'zahl') return paar(a ? `<p>${satz(a)}</p>` : '', `<p>${satz(zahlen(E, z.f, s.plus))}</p>`) + `<p>${esc(s.e)}</p>`;
+    if (s.t === 'ordnen') return paar(a ? ul(s.teile.map(([t], k) => `${esc(t)}: ${esc(s.orte[+a[k]] || '–')}`)) : '', ul(s.teile.map(([t, o]) => `${esc(t)}: <b>${esc(s.orte[o])}</b>`))) + `<p>${esc(s.e)}</p>`;
+    if (s.t === 'sprich') return ul(s.punkte.map((p, k) => `${a ? (a.includes(k) ? '✓ ' : '✗ fehlte: ') : ''}${esc(p)}`));
+    return `<p>${ET.siWert(E.pat, antw(z, E)).ok} von ${E.pat.length} Farben richtig. ${Object.keys(z.f).length ? 'Die Fehler stehen oben auf dieser Seite.' : ''}</p>`;
+  }
+  route(/^\/sichtung\/einsatz\/(\w+)\/ergebnis$/, (id) => {
+    const E = M.find(x => x.id === id), z = E && S().z[id]; if (!z) { location.replace('#/sichtung' + (E ? '/einsatz/' + id : '')); return; }
+    const W = ET.siWert(E.pat, antw(z, E)), ziel = geschafft(E, z.pct, W), n = E.schritte.length, okS = z.res.filter(x => x === 1).length;
+    const verd = ziel ? 'Trainingsziel erreicht. Du hast die Lage bis zur Übergabe geführt.' : W.rotWeg ? `Übergeben, aber ${W.rotWeg === 1 ? 'ein roter Patient wurde' : `${W.rotWeg} rote Patienten wurden`} zu niedrig eingestuft.` : W.ok < W.n - 1 ? `Übergeben, aber nur ${W.ok} von ${W.n} richtig eingestuft. Für das Trainingsziel brauchst du ${W.n - 1}.` : `Übergeben. Trainingsziel noch nicht erreicht: ${ZIEL} % nötig.`;
+    const reihe = (x, i) => { const r = z.res[i] || 0, c = r >= 1 ? ['ok', '✓'] : r > 0 ? ['part', '◐'] : ['no', '✗']; return `<li class="${c[0]}"><details class="kres"><summary><span class="ic" aria-hidden="true">${c[1]}</span><span class="krq">${esc(x.q)}<span class="why">Schritt ${i + 1}, ${NAME[x.t]}</span></span><span class="pts">${Math.round(r * 100)} %</span></summary><div class="kresb">${x.text ? `<p class="note">${esc(x.text)}</p>` : ''}${loesung(E, x, i, z)}</div></details></li>`; };
+    const liste = (t, gut) => { const l = E.schritte.map((x, i) => [x, i]).filter(([, i]) => ((z.res[i] || 0) >= 1) === gut); return l.length ? `<section class="panel"><h2 class="sh">${t}</h2><ul class="kresl">${l.map(([x, i]) => reihe(x, i)).join('')}</ul></section>` : ''; };
+    app().innerHTML = `<div class="pagehead"><a class="btn ghost sm" href="#/sichtung">← Sichtung</a><h1>Ergebnis</h1><p>${esc(E.t)}</p></div>
+      <div class="stack schmal"><section class="panel center"><div class="score">${z.pct}<small> %</small></div><div class="meter"><i class="${ziel ? 'good' : z.pct >= 50 ? 'warn' : 'bad'}" style="width:${z.pct}%"></i></div>
+        <p class="verdict">${verd}</p><p class="note">${W.ok} von ${W.n} Farben richtig · ${okS} von ${n} Schritten ganz richtig</p>
+        <div class="row center"><a class="btn primary" href="#/sichtung/einsatz/${E.id}">Nochmal</a><a class="btn" href="#/sichtung">Zur Übersicht</a></div>${ET.siKarten(z.k)}</section>
+      ${ET.siBloecke(W, false)}${liste('Schritte mit Fehlern', false)}
+      <section class="panel"><h2 class="sh">Merke</h2><ul class="teach">${E.merke.map(m => `<li>${rt(m)}</li>`).join('')}</ul></section>
+      ${liste('Ganz richtig', true)}
+      <section class="panel"><p class="note"><a href="#/lernen/thema/tf10-org">Lernseite: MANV und Einsatzorganisation</a></p><p class="note">Quellen: ${esc(E.src.join(' · '))}</p></section></div>`;
+    if (frisch) { frisch = false; if (ET.gameCheck) ET.gameCheck(); }
+  });
   Object.assign(ET, { MANV: M, mvValidate: validate });
 })(window.ET);

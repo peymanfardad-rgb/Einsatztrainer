@@ -1630,7 +1630,7 @@ body.lookup .drug>summary>:is(b,.hb)+span{flex-basis:100%}
 
 /* ===== Kritik 12, Schritt 3: Einheitlichkeit ===== */
 /* F9: Auswahl und Auflösung nicht nur über Farbe – Haken / Kreuz im Kästchen + kurzes Wort am Ende */
-.mco .box{display:grid;place-items:center;color:#fff;font-size:.8rem;font-weight:800;line-height:1}
+.mco .box{display:grid;place-items:center;color:var(--accent-ink);font-size:.8rem;font-weight:800;line-height:1}
 .mco.on .box::before,.mco.right .box::before{content:"✓"}
 .mco.wrong .box::before{content:"✕"}
 .mco:is(.right,.wrong,.missed)::after,.ans:is(.right,.wrong)::after{margin-left:auto;flex:none;align-self:center;font-size:.8rem;font-weight:700;padding-left:8px}
@@ -2023,11 +2023,17 @@ body.ptag .tabbar .badge,body.ptag .nav .badge{display:none}
 .sib{font-size:1.05rem;line-height:1.55;max-width:66ch;margin:8px 0 14px}
 .sics{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:520px}.sic{display:flex;align-items:center;justify-content:center;gap:8px;min-height:56px;padding:8px;border:2px solid var(--field);border-radius:10px;background:var(--surface);color:var(--ink);font:inherit;font-weight:650;cursor:pointer}
 .sic.on{border-color:var(--accent);background:var(--accent-soft)}.sic.right{border-color:var(--good);background:var(--good-soft)}.sic.wrong{border-color:var(--bad);background:var(--bad-soft)}.sic.neutral{opacity:.6}
-#situn{margin-top:14px}#sifb h3:focus{outline:none}#sifb{scroll-margin:80px 0 100px}.sifbx{margin-top:14px;padding:12px 14px;border-radius:10px;background:var(--good-soft)}.sifbx.no{background:var(--bad-soft)}.sifbx h3{margin:0 0 6px;outline:none}.sifbx p{margin:0 0 6px;max-width:66ch}.sifbx p:last-child{margin:0}
+.sic{flex-wrap:wrap}.sicw{flex-basis:100%;text-align:center;font-size:.8rem;font-weight:700;color:var(--good)}.sic.wrong .sicw{color:var(--bad)}
+#situn{margin-top:14px}#sifb h3:focus{outline:none}#sifb{scroll-margin:80px 0 100px}.sifbx{margin-top:14px;padding:12px 14px;border-radius:10px;background:var(--good-soft)}.sifbx.no{background:var(--bad-soft)}.sifbx.part{background:var(--warn-soft)}.sifbx h3{margin:0 0 6px;outline:none}.sifbx p{margin:0 0 6px;max-width:66ch}.sifbx p:last-child{margin:0}
 .siprior{list-style:none;margin:0 0 12px;padding:0}.siprior li{display:flex;align-items:flex-start;gap:12px;padding:10px 0;border-top:1px solid var(--line)}.siprior li:first-child{border-top:0}.siprior li>span:nth-child(2){flex:1;min-width:0}.siprior .why{display:block;color:var(--muted);font-size:.92rem}.sifn{flex:none;color:var(--muted);font-size:.92rem}
 
 /* MANV als ganzer Einsatz (js/manv.js, 1.188.0) */
 .sisz p{max-width:66ch;line-height:1.55;margin:0 0 10px}.ktask .sisz{margin-bottom:12px}
 .mvz{display:grid;gap:8px;max-width:320px}.mvzl{display:flex;align-items:center;gap:12px;min-height:52px}.mvzl span{flex:1;font-weight:650}.mvzl input{width:84px;min-height:48px;text-align:center;font:inherit;font-size:1.15rem;font-variant-numeric:tabular-nums;border:1px solid var(--field);border-radius:8px;background:var(--surface);color:var(--ink)}
 .mvstr{letter-spacing:3px;font-weight:700}
-.mvo{display:grid;gap:10px;max-width:640px}.mvol{display:grid;gap:6px;padding:10px 12px;border:1px solid var(--line);border-radius:10px}.mvol select{min-height:48px;width:100%;font:inherit;border:1px solid var(--field);border-radius:8px;background:var(--surface);color:var(--ink);padding:0 10px}.mvol.ok{border-color:var(--good);background:var(--good-soft)}.mvol.no{border-color:var(--bad);background:var(--bad-soft)}
+.mvo{display:grid;gap:10px;max-width:640px}.mvol{display:grid;gap:6px;padding:10px 12px;border:1px solid var(--line);border-radius:10px}.mvol select{min-height:48px;width:100%;font:inherit;border:1px solid var(--field);border-radius:8px;background:var(--surface);color:var(--ink);padding:0 10px}.mvol.ok{border-color:var(--good);background:var(--good-soft)}.mvol.no{border-color:var(--bad);background:var(--bad-soft)}.mvw{font-weight:700;font-size:.92rem;color:var(--good)}.mvol.no .mvw{color:var(--bad)}
+/* Kritik 17 (1.189.0): eine Antwort = runde Marke; auch vertretbare Maßnahme; PRIOR-Liste während der Übung; schmale Spalte am Computer */
+.mc.eins .box{border-radius:50%}.mc.eins .mco.missed::after{content:"Richtig wäre"}.mc.eins .mco.missed.besser::after{content:"Besser"}.mc.eins .mco.auch::after{content:"Auch vertretbar";margin-left:auto;flex:none;align-self:center;font-size:.8rem;font-weight:700;padding-left:8px;color:var(--good)}.mco.neutral.auch{opacity:1}
+.sipr{margin-top:14px}.siprw{margin-top:6px}.siprior li.ent{margin:0 -10px;padding:10px;border:2px solid var(--accent);border-radius:10px;background:var(--accent-soft)}.siprior li.ent+li{border-top:0}.sient{display:block;font-size:.86rem;font-weight:700;color:var(--accent)}.siwas{display:block;font-size:.92rem;font-weight:600}
+.schmal.stack>*,.panel.schmal{max-width:760px}.schmal .panel>p,.schmal .teach li,.schmal .siprior .why{max-width:66ch}.schmal .panel>p:first-child{margin-top:0}
+@media (min-width:760px){#sifb{scroll-margin-top:120px}}

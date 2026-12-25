@@ -24,7 +24,7 @@ window.ET = window.ET || {};
     const sec = (id, icon, title, sumTxt, pct, body) => `<details class="lsec" data-o="${id}" ${op(id)}><summary><span class="lsi" aria-hidden="true">${ET.ico(icon)}</span><b>${title}</b><span class="lsn">${sumTxt}</span>${pct != null ? bar(pct) : ''}</summary><div class="lsb">${body}</div></details>`;
     const days = daysSinceBackup(), bkTxt = days == null ? 'noch nie gesichert' : days === 0 ? 'heute gesichert' : `vor ${days} ${days === 1 ? 'Tag' : 'Tagen'} gesichert`;
     const got = (ET.BADGES || []).filter(b => (P.badges || {})[b[0]]).length, st = ET.streak ? ET.streak() : { n: 0 };
-    const fresh = !played.length && !tfK && !cprDone.length && !skDone.length && !exams.length;   // Kritik 8, F16: ohne Daten keine leeren Balken
+    const fresh = !played.length && !tfK && !cprDone.length && !skDone.length && !exams.length && !Object.keys((P.sichtung || {}).r || {}).length;   // Kritik 8, F16: ohne Daten keine leeren Balken
     app().innerHTML = `<div class="pagehead"><h1>Profil</h1><p>Level, Lernfortschritt, Erfolge, Sicherung und Einstellungen – alles liegt nur auf diesem Gerät.</p><p class="aprof"><a href="#/anleitung">${ET.ico('📖')} So funktioniert's – Einstieg in die App</a></p></div>
       ${fresh ? `<section class="panel welcome"><h2>Noch nichts geübt</h2><p>Nach deinem ersten Fall stehen hier Bestwerte, Fortschritt je Themenfeld und deine Abzeichen.</p><div class="row"><a class="btn primary" href="#/fall/${(CASES.filter(c => !c.kits || !c.kits.length).sort((a, b) => a.level - b.level)[0] || CASES[0]).id}">Ersten Fall spielen</a></div></section>` : ''}
       ${ET.gamePanel ? ET.gamePanel() : ''}
