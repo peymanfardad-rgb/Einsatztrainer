@@ -92,7 +92,7 @@ window.ET = window.ET || {};
   // Pfad → Tab: der längste passende Anfang gewinnt (/ekg = Training, /ekg/lex = Wissen; /reanimation = Einsatz, /reanimation/megacode = Training).
   const TABS = [
     { id: 'heute', href: '#/', name: 'Heute', hub: '/', paths: ['/luecken'] },
-    { id: 'training', href: '#/training', name: 'Training', hub: '/training', paths: ['/faelle', '/fall/', '/fallquiz', '/reanimation/megacode', '/ekg', '/skills', '/lernen/quiz', '/klinische-bilder'] },
+    { id: 'training', href: '#/training', name: 'Training', hub: '/training', paths: ['/faelle', '/fall/', '/fallquiz', '/reanimation/megacode', '/ekg', '/skills', '/sichtung', '/lernen/quiz', '/klinische-bilder'] },
     { id: 'wissen', href: '#/wissen', name: 'Wissen', hub: '/wissen', paths: ['/karten', '/themenfelder', '/lernen/thema', '/lernen/karten', '/krankheitsbilder', '/herangehensweise', '/ekg/lex'] },
     { id: 'pruefung', href: '#/pruefung', name: 'Prüfung', hub: '/pruefung', paths: ['/pruefung/'] },
     { id: 'einsatz', href: '#/einsatz-ordner', name: 'Einsatz', hub: '/einsatz-ordner', paths: ['/einsatz', '/invasiv', '/reanimation', '/leitsymptome', '/score', '/medikamente'] }
@@ -128,7 +128,7 @@ window.ET = window.ET || {};
     const t = tabFor(path);
     $$('[data-tab]').forEach(a => a.classList.toggle('on', !!t && a.dataset.tab === t.id));
     const gc = document.getElementById('gchip'); if (gc) { if (PROFIL.some(p => path.startsWith(p))) gc.setAttribute('aria-current', 'page'); else gc.removeAttribute('aria-current'); }   // Kritik 13, F15
-    document.body.classList.toggle('playing', /^\/(fall\/(?![\w-]+\/auswertung)|reanimation\/megacode\/|pruefung\/(quiz|lauf|praxis\/gespraech\/\w+)$)/.test(path));   // Kritik 10, F17: auch Megacode und schriftliche Prüfung ohne Tab-Leiste
+    document.body.classList.toggle('playing', /^\/(fall\/(?![\w-]+\/auswertung)|reanimation\/megacode\/|sichtung\/\w+\/|pruefung\/(quiz|lauf|praxis\/gespraech\/\w+)$)/.test(path));   // Kritik 10, F17: auch Megacode und schriftliche Prüfung ohne Tab-Leiste
     document.body.classList.toggle('footfull', /^\/(profil|anleitung|einsatz)/.test(path));   // ausführliche Fußzeile nur hier (Impeccable Kritik 6, F24)
     document.body.classList.toggle('lookup', !!t && t.id === 'einsatz');
     document.body.classList.toggle('read', /^\/(lernen\/thema|herangehensweise|krankheitsbilder|wissen\/pruefungsfallen|anleitung)/.test(path));   // Lese-Seiten: Zeilenlänge ~75 Zeichen

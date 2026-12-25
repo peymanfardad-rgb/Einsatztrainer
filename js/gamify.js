@@ -26,6 +26,7 @@ window.ET = window.ET || {};
       ['🧠', 'Fachwissen-Quiz', vals(P.fallquiz).reduce((s, p) => s + Math.round((p || 0) / 10), 0), 'bis 10 XP je Fall (Bestwert im Quiz nach dem Fall)'],
       ['📖', 'Lernseiten gelesen', Object.keys(P.lernSeen || {}).length * 10, '10 XP je Lernseite'],
       ['🖐️', 'Skill-Trainer', vals(P.skills).reduce((s, r) => s + Math.round(((r && r.best) || 0) / 10), 0), 'bis 10 XP je Skill (Bestwert im Prüfungsmodus)'],
+      ['🚨', 'Sichtung', vals((P.sichtung || {}).r).reduce((s, r) => s + Math.round(((r && r.best) || 0) / 10), 0), 'bis 10 XP je Lage (Bestwert in der Prüfung)'],
       ['📈', 'EKG-Trainer', vals(P.ekg).reduce((s, v) => s + (+v || 0) * 2, 0), '2 XP je Punkt im besten Durchgang'],
       ['📝', 'Schnelltest', (P.exams || []).reduce((s, e) => s + 30 + (e.pass ? 50 : 0), 0), '30 XP je Test, +50 am Trainingsziel']
     ];

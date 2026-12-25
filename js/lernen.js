@@ -93,6 +93,7 @@ window.ET = window.ET || {};
       ${ET.hubGroup('Gezielte Drills', [
         ['#/ekg', '📈', 'EKG-Trainer', 'Rhythmus erkennen, schockbar oder nicht, STEMI lokalisieren'],
         ['#/skills', '🖐️', 'Skill-Trainer', ET.SKILLS ? `${skOk}/${ET.SKILLS.length} Maßnahmen bestanden` : 'Maßnahmen Schritt für Schritt'],
+        ['#/sichtung', '🚨', 'Sichtung (MANV)', ET.SICHT ? `${ET.siGut()}/${ET.SICHT.lagen.length} Lagen am Trainingsziel · Vorsichtung nach PRIOR` : 'Vorsichtung nach PRIOR'],
         ['#/lernen/quiz/alle/10', '🎓', 'Quiz gemischt', '10 Fragen aus allen Themenfeldern'],
         ['#/klinische-bilder', '🔎', 'Verdachtsdiagnose üben', ET.KV ? `${ET.KV.reduce((s, it) => s + it.v.length, 0)} Vignetten: Verdachtsdiagnose erkennen` : 'Vignette → Verdachtsdiagnose']
       ])}`;
@@ -197,6 +198,7 @@ window.ET = window.ET || {};
     mega: (id) => { const s = (ET.CPR_SCEN || []).find(x => x.id === id); return s && ['Megacode: ' + s.title, '#/reanimation/megacode/' + id]; },
     ekg: (id) => EKG_LINKS[id],
     inv: (id) => { const v = (window.ET_INVASIV || []).find(x => x.id === id); return v && [v.name, '#/invasiv/' + id]; },
+    sicht: () => ['Sichtung üben: Vorsichtung nach PRIOR', '#/sichtung'],
     sz: (id) => { const s = (window.ET_SZENARIEN || []).find(x => x.id === id); return s && ['Szenario: ' + s.title, '#/szenario/' + id]; }
   };
   const resolveLink = ([kind, id]) => (LINK[kind] && LINK[kind](id)) || null;

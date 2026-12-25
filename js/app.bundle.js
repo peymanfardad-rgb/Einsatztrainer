@@ -7285,6 +7285,89 @@ window.ET_SKILLS = [
 ];
 
 
+;// ---- data/sichtung.js ----
+/* EinsatzTrainer – Sichtungs-Trainer: Vorsichtung nach PRIOR (Fahrplan Schritt 9, entschieden 25.12.2026).
+ * Quelle: PRIOR-Algorithmus und PRIOR-Indikatoren von BBK / DGKM (Fassung mit Anschlag- und CBRN-Schritt); Notfallsanitäter – Retten Kap. 41.1.4,
+ * NotSan Heute Kap. 46.3.8. Die SAA/BPR 2025 enthält nichts zur Sichtung. Lagen und Patienten sind selbst geschrieben.
+ * PRIOR nennt keine Grenzwerte (z. B. für die Atemfrequenz) – darum beschreiben die Patienten klare Befunde statt Zahlen.
+ * schritte: k = Kürzel, f = Frage, ja = woran man es erkennt, tun = Sofortmaßnahme
+ * lagen: { id, t, text, pat: [{ id, wer, b: Befund, f: 'rot'|'gelb'|'gruen', s: entscheidender Schritt, m: richtige Sofortmaßnahme(n) bei Rot, w: Begründung }] }
+ *   m: 'atem' = Atemweg frei machen, 'blut' = Blutung stoppen, 'ohne' = weder noch (markieren und weiter); mehrere = beides wird als richtig gewertet */
+window.ET_SICHTUNG = {
+  stand: '25.12.2026',
+  src: ['PRIOR-Algorithmus und -Indikatoren, BBK / DGKM', 'Notfallsanitäter – Retten, Kap. 41.1.4', 'Notfallsanitäter Heute, Kap. 46.3.8'],
+  schritte: [
+    { k: 'X', f: 'Lebensbedrohende Blutung?', ja: 'spritzt oder fließt stark; auch Zeichen einer inneren Blutung', tun: 'Blutung stoppen, schnellstmöglich transportieren', r: 'rot' },
+    { k: 'A', f: 'Bewusstlos oder Atemweg verlegt?', ja: 'reagiert nicht; Atemweg verlegt oder in Gefahr', tun: 'Atemweg frei machen, Seitenlage', r: 'rot' },
+    { k: 'B', f: 'Atemstörung?', ja: 'atmet nicht, deutlich zu schnell oder zu langsam, lautes krankhaftes Atemgeräusch', tun: 'Atemweg frei machen', r: 'rot' },
+    { k: 'C', f: 'Kreislaufstörung?', ja: 'kein Puls am Handgelenk, Nagelbett füllt sich deutlich verzögert, starke Blutung', tun: 'starke Blutung stoppen', r: 'rot' },
+    { k: 'D', f: 'Bewusstseinsstörung?', ja: 'desorientiert bis schläfrig, folgt einfachen Anweisungen nicht', tun: '', r: 'rot' },
+    { k: 'E', f: 'Starke Schmerzen am Körperstamm?', ja: 'Brustkorb, Bauch oder Becken', tun: '', r: 'rot' },
+    { k: 'L', f: 'Liegt oder kann nicht ohne Hilfe gehen?', ja: 'alles davor war „nein“', tun: '', r: 'gelb' },
+    { k: '0', f: 'Alles „nein“', ja: 'kann ohne Hilfe gehen', tun: 'zur Sammelstelle für Leichtverletzte', r: 'gruen' }
+  ],
+  kinder: 'Mögliche zusätzliche Zeichen bei Kindern: blaue Haut (A), Nasenflügeln (B), Blässe (C), Teilnahmslosigkeit (D), punktförmige Einblutungen in der Haut (E).',
+  lagen: [
+    { id: 'buehne', t: 'Bühnendach',
+      text: 'Bei einem Konzert im Freien ist ein Teil des Bühnendachs eingestürzt. Du bist mit dem ersten RTW da. Die Feuerwehr hat den Bereich gesichert und bringt die Verletzten zu einer Patientenablage. Wer gehen kann, soll später zur Sammelstelle für Leichtverletzte. Es gibt keinen Hinweis auf einen Anschlag oder auf Gefahrstoffe.',
+      pat: [
+        { id: 'bu1', wer: 'Mann, etwa 30', b: 'Er liegt und ruft um Hilfe. Aus einer Wunde am Oberschenkel spritzt hellrotes Blut, seine Hose ist durchtränkt.', f: 'rot', s: 'X', m: ['blut'], w: 'Die spritzende Blutung ist die erste Frage bei PRIOR. Sofort stoppen, dann schnellstmöglich transportieren. Alles andere fragst du nicht mehr ab.' },
+        { id: 'bu2', wer: 'Frau, etwa 25', b: 'Sie liegt auf dem Rücken und reagiert nicht, auch nicht auf Rütteln. Bei jedem Atemzug hörst du ein Schnarchen.', f: 'rot', s: 'A', m: ['atem'], w: 'Bewusstlos, und die Zunge verlegt den Atemweg. Das Schnarchen ist das Warnzeichen. Atemweg frei machen, Seitenlage, dann weiter.' },
+        { id: 'bu3', wer: 'Mann, etwa 50', b: 'Er sitzt nach vorn gebeugt und ringt nach Luft. Er schafft nur einzelne Wörter. Auf dem Brustkorb ist eine breite Prellmarke, der Puls am Handgelenk ist kräftig.', f: 'rot', s: 'B', m: ['ohne', 'atem'], w: 'Schwere Atemstörung. PRIOR nennt hier „Atemweg frei machen“; seiner ist frei, denn er spricht. Lass ihn sitzen, markiere ihn rot und geh weiter.' },
+        { id: 'bu4', wer: 'Frau, etwa 20', b: 'Sie kommt dir schreiend entgegen, ihr Gesicht ist voller Blut. Als du sie ansprichst, beruhigt sie sich und beantwortet alle Fragen klar. Die Platzwunde an der Stirn blutet kaum noch. Der Puls ist gut tastbar, die Atmung unauffällig.', f: 'gruen', s: '0', w: 'Viel Blut im Gesicht und lautes Schreien wirken dramatisch. Aber sie bekommt Luft, ist klar und kann gehen. Die Stillen am Boden brauchen dich zuerst.' },
+        { id: 'bu5', wer: 'Mann, etwa 40', b: 'Er liegt auf der Seite, sein Unterschenkel steht schief. Er flucht laut und erklärt dir genau, was passiert ist. Er atmet normal, der Puls am Handgelenk ist tastbar. Weh tut nur das Bein.', f: 'gelb', s: 'L', w: 'Alle Fragen von A bis E sind „nein“, aber mit diesem Bein kann er nicht gehen. Schienen und Schmerzmittel kommen später, nicht in der Vorsichtung.' },
+        { id: 'bu6', wer: 'Frau, etwa 35', b: 'Sie steht neben dir und hält ihren geschwollenen Unterarm. Sie fragt, wo sie sich melden soll. Atmung und Puls sind unauffällig, andere Beschwerden hat sie nicht.', f: 'gruen', s: '0', w: 'Ein gebrochener Unterarm tut weh, bedroht aber nicht das Leben. Wer ohne Hilfe gehen kann und sonst unauffällig ist, wird grün.' },
+        { id: 'bu7', wer: 'Mann, etwa 30', b: 'Er sitzt still am Rand und ist blass. Er sagt leise: „Mir ist so komisch.“ Am Handgelenk tastest du keinen Puls. Eine Wunde findest du nicht.', f: 'rot', s: 'C', m: ['ohne'], w: 'Kein Puls am Handgelenk ist eine Kreislaufstörung. Vielleicht blutet er innerlich; dann wäre schon die erste Frage „ja“. Rot ist er in beiden Fällen. Er klagt kaum und wird deshalb leicht übersehen. Du siehst keine Blutung, die du stoppen kannst, also markieren und schnell melden.' },
+        { id: 'bu8', wer: 'Frau, etwa 60', b: 'Sie liegt und hat starke Schmerzen im Becken, jede Bewegung ist unerträglich. Sie antwortet klar, atmet ruhig, der Puls am Handgelenk ist kräftig.', f: 'rot', s: 'E', m: ['ohne'], w: 'Starke Schmerzen am Körperstamm sind bei PRIOR rot, auch wenn Puls und Atmung noch gut sind. Im Becken kann unbemerkt sehr viel Blut verloren gehen.' },
+        { id: 'bu9', wer: 'Mann, etwa 20', b: 'Er ist vom Bühnenrand gesprungen, beide Sprunggelenke sind dick geschwollen. Er hat versucht aufzustehen und sich sofort wieder hingesetzt. Er scherzt mit einem Feuerwehrmann, der Puls ist tastbar.', f: 'gelb', s: 'L', w: 'Keine Lebensgefahr, aber er kommt nicht allein weg. Darum gelb.' },
+        { id: 'bu10', wer: 'Mann, etwa 45', b: 'Er läuft umher und sucht seine Freundin. Er fragt dich dreimal hintereinander dasselbe und weiß nicht, dass er auf einem Konzert ist. Eine Verletzung siehst du nicht, Atmung und Puls sind unauffällig.', f: 'rot', s: 'D', m: ['ohne'], w: 'Er kann gehen und ist trotzdem rot: Er ist desorientiert, das fragt PRIOR vor dem Gehen ab. Nach einem Schlag auf den Kopf kann das der Anfang einer Hirnblutung sein. Lass ihn nicht weiterlaufen.' }
+      ] },
+    { id: 'bahn', t: 'Straßenbahn gegen Lkw',
+      text: 'Eine Straßenbahn ist mit einem Lkw zusammengestoßen. Der Strom ist abgeschaltet, die Feuerwehr holt die letzten Fahrgäste heraus. Der Lkw hat Möbel geladen, keine Gefahrstoffe. Du sichtest neben der Bahn.',
+      pat: [
+        { id: 'ba1', wer: 'Frau, etwa 70', b: 'Sie lehnt an der Bahn und nickt immer wieder ein, lässt sich aber wecken. Sie weiß nicht, wo sie ist und welcher Monat ist. Sie atmet ruhig, der Puls am Handgelenk ist kräftig.', f: 'rot', s: 'D', m: ['ohne'], w: 'Schläfrig und desorientiert ist eine Bewusstseinsstörung. Ob sie schon vorher verwirrt war, kannst du jetzt nicht klären. Im Zweifel zählt der Befund.' },
+        { id: 'ba2', wer: 'Mann, etwa 30', b: 'Eine Glasscheibe hat ihm den Oberarm aufgeschnitten. Er drückt ein Handtuch darauf, trotzdem läuft das Blut in einem Strom auf den Boden.', f: 'rot', s: 'X', m: ['blut'], w: 'Die Blutung ist trotz Druck nicht gestillt und damit lebensbedrohend. Sie wird sofort gestoppt, am Arm am schnellsten mit einem Tourniquet. Das kommt bei PRIOR noch vor Atemweg und Atmung.' },
+        { id: 'ba3', wer: 'Frau, etwa 50', b: 'Sie sitzt zwischen den Sitzreihen, ihr Oberschenkel ist verformt. Sie beantwortet alle Fragen, atmet normal, der Puls am Handgelenk ist tastbar, das Nagelbett sofort wieder rosig. Beim kleinsten Versuch, das Bein zu bewegen, hört sie auf.', f: 'gelb', s: 'L', w: 'Im Moment ist alles von A bis E „nein“, also gelb. In den Oberschenkel kann es aber stark bluten: Sie wird später erneut gesichtet und kann dann rot werden.' },
+        { id: 'ba4', wer: 'Mann, etwa 55', b: 'Er steht neben der Bahn und presst die Hand auf die Brust. Er hat starke Schmerzen im Brustkorb. Er antwortet klar, atmet ruhig, der Puls ist kräftig.', f: 'rot', s: 'E', m: ['ohne'], w: 'Achtung: Er kann stehen und gehen und ist trotzdem rot. Starke Schmerzen im Brustkorb fragt PRIOR ab, bevor es um das Gehen geht. Dahinter kann eine Verletzung oder ein Herzinfarkt stecken.' },
+        { id: 'ba5', wer: 'Fahrkartenkontrolleur, etwa 30', b: 'Er hat eine Prellung an der Schulter und trägt gerade eine Decke zu einer anderen Patientin. Er erzählt dir geordnet, wie viele Leute in der Bahn waren.', f: 'gruen', s: '0', w: 'Gehfähig und unauffällig. Auch wer hilft, bekommt eine Anhängekarte, damit er gezählt und später untersucht wird.' },
+        { id: 'ba6', wer: 'Frau, etwa 25', b: 'Sie liegt auf dem Rücken und reagiert nicht. Du siehst keine Atembewegung.', f: 'rot', s: 'A', m: ['atem'], w: 'Bewusstlos: Atemweg frei machen und rot markieren. Atmet sie auch dann nicht, meldest du sie sofort und gehst weiter. Eine Reanimation beginnst du nicht, solange zu wenige Helfer da sind. Schwarz gibt es in der Vorsichtung nicht: Den Tod stellt nur ein Arzt fest.' },
+        { id: 'ba7', wer: 'Mann, etwa 80', b: 'Er sitzt unverletzt auf einer Bank und ärgert sich: Sein Rollator liegt zerdrückt in der Bahn. Er ist geistig ganz klar, Atmung und Puls sind unauffällig, weh tut ihm nichts.', f: 'gelb', s: 'L', w: 'Er ist unverletzt, trotzdem gelb: PRIOR fragt, ob jemand ohne Hilfe gehen kann, nicht warum es nicht geht. Zur Sammelstelle kommt er ohne Rollator nicht allein.' },
+        { id: 'ba8', wer: 'Schülerin, 15', b: 'Sie weint, zittert und geht unruhig auf und ab. Am Knie hat sie eine kleine Schürfwunde. Deine Fragen beantwortet sie richtig, der Puls ist gut tastbar.', f: 'gruen', s: '0', w: 'Körperlich leicht verletzt und gehfähig: grün. Sie braucht trotzdem jemanden, der bei ihr bleibt. Dafür ist die Sammelstelle da.' },
+        { id: 'ba9', wer: 'Lkw-Fahrer, etwa 50', b: 'Er ist selbst ausgestiegen und telefoniert mit seinem Chef. Über dem Bauch sieht man einen Gurtstreifen. Auf Nachfrage zieht es dort „ein bisschen“. Atmung und Puls sind unauffällig, er ist klar.', f: 'gruen', s: '0', w: 'PRIOR fragt nach starken Schmerzen, und die hat er nicht. Also im Moment grün. Der Gurtstreifen ist aber ein Warnzeichen: Sag es weiter, er wird bald neu gesichtet und kann rot werden.' },
+        { id: 'ba10', wer: 'Mann, etwa 40', b: 'Sein Fuß war eingeklemmt und ist gequetscht. Der Verband eines Ersthelfers ist trocken geblieben. Er lehnt am Geländer und hüpft zwei Schritte, dann muss er sich wieder festhalten. Er ist klar, der Puls ist tastbar.', f: 'gelb', s: 'L', w: 'Die Blutung steht, A bis E sind „nein“. Zwei Hüpfer am Geländer sind kein Gehen ohne Hilfe, also gelb.' }
+      ] },
+    { id: 'burg', t: 'Hüpfburg im Wind',
+      text: 'Auf einem Sommerfest hat eine Böe eine Hüpfburg hochgehoben und umgeworfen. Vor allem Kinder sind verletzt, viele Eltern rufen nach dir. Die Hüpfburg ist gesichert, weitere Gefahren gibt es nicht.',
+      pat: [
+        { id: 'hu1', wer: 'Junge, 7', b: 'Er liegt reglos da und reagiert nicht. Aus dem Mund läuft Blut, er röchelt.', f: 'rot', s: 'A', m: ['atem'], w: 'Bewusstlos, und Blut verlegt den Atemweg. Mund ausräumen, Atemweg frei machen, Seitenlage, damit das Blut abfließt.' },
+        { id: 'hu2', wer: 'Mädchen, 5', b: 'Sie sitzt bei einer Erzieherin. Sie hat Asthma, ihr Spray liegt zu Hause. Du hörst beim Ausatmen ein lautes Pfeifen, die Nasenflügel bewegen sich bei jedem Atemzug, sprechen kann sie nicht mehr.', f: 'rot', s: 'B', m: ['ohne', 'atem'], w: 'Lautes krankhaftes Atemgeräusch und schwere Atemnot. Nasenflügeln ist bei Kindern ein zusätzliches Zeichen. Der Atemweg selbst ist nicht verlegt. Lass sie aufrecht sitzen, markiere sie rot und geh weiter.' },
+        { id: 'hu3', wer: 'Junge, 9', b: 'Er brüllt laut, sein Unterarm ist krumm. Er rennt zu dir und zeigt dir, wo es passiert ist. Seine Haut ist rosig, andere Schmerzen hat er nicht.', f: 'gruen', s: '0', w: 'Ein Kind, das kräftig schreit, bekommt Luft. Er kann gehen und ist klar, also grün, auch wenn der Arm sicher gebrochen ist.' },
+        { id: 'hu4', wer: 'Mädchen, 8', b: 'Sie liegt still im Gras und ist auffallend blass. Sie antwortet richtig, aber erst nach einer Pause. Wenn du auf ihr Nagelbett drückst, bleibt es lange weiß.', f: 'rot', s: 'C', m: ['ohne'], w: 'Das deutlich verzögerte Nagelbett ist eine Kreislaufstörung, Blässe ist bei Kindern ein zusätzliches Zeichen. Sie kann innerlich bluten. Kinder halten ihren Kreislauf lange stabil und brechen dann plötzlich ein: Ein stilles, blasses Kind ist gefährdeter als ein lautes.' },
+        { id: 'hu5', wer: 'Junge, 6', b: 'Sein Bein ist geschwollen. Als seine Mutter ihn hinstellen will, schreit er auf und zieht es hoch. Er ist rosig und wach und zeigt genau, wo es wehtut: nur am Bein.', f: 'gelb', s: 'L', w: 'A bis E sind „nein“, aber er kann nicht gehen. Dass ihn jemand tragen kann, ändert nichts: Ohne Hilfe kommt er nicht weg.' },
+        { id: 'hu6', wer: 'Mädchen, 10', b: 'Sie hat Schürfwunden an beiden Knien und erzählt dir ausführlich, was passiert ist. Sie springt dabei von einem Bein aufs andere.', f: 'gruen', s: '0', w: 'Klar, gehfähig und nur oberflächlich verletzt. Ihre Beobachtung kann trotzdem helfen: Vielleicht weiß sie, wer noch fehlt.' },
+        { id: 'hu7', wer: 'Erzieherin, etwa 40', b: 'Sie hat sich das Knie verdreht und sitzt auf dem Boden. Beim Aufstehen knickt sie sofort ein. Sie ist klar, Atmung und Puls sind unauffällig. Sie will, dass du zuerst zu den Kindern gehst.', f: 'gelb', s: 'L', w: 'Sie kann nicht gehen, sonst ist alles „nein“: gelb. Der Wunsch, andere vorzulassen, ändert die Kategorie nicht.' },
+        { id: 'hu8', wer: 'Junge, 4', b: 'Er sitzt auf dem Schoß seines Vaters und wirkt teilnahmslos. Er sieht dich an, macht aber nichts, was du sagst, und die Augen fallen ihm immer wieder zu. Er atmet gleichmäßig und ohne Geräusch, der Puls ist kräftig.', f: 'rot', s: 'D', m: ['ohne', 'atem'], w: 'Teilnahmslos und folgt keiner Aufforderung: Bewusstseinsstörung. „Er ist nur müde“ gilt nach einem Sturz nicht. Sein Atemweg ist noch frei, kann aber jederzeit in Gefahr geraten: Jemand muss ihn beobachten, wird er bewusstlos, kommt er in die Seitenlage.' },
+        { id: 'hu9', wer: 'Junge, 11', b: 'Er ist gegen einen Zaunpfosten geschleudert worden. Er geht gekrümmt und hält sich den Bauch, die Schmerzen sind stark. Er antwortet klar, der Puls ist kräftig.', f: 'rot', s: 'E', m: ['ohne'], w: 'Starke Bauchschmerzen nach einem Aufprall: rot, obwohl er gehen kann. Milz oder Leber können verletzt sein.' },
+        { id: 'hu10', wer: 'Mädchen, 7', b: 'Ihr tropft etwas Blut aus der Nase, ihr T-Shirt hat rote Flecken. Sie ist munter, isst ein Eis und läuft allein zu ihrer Mutter.', f: 'gruen', s: '0', w: 'Leichtes Nasenbluten ist keine lebensbedrohende Blutung. Gehfähig und klar, also grün.' }
+      ] },
+    { id: 'lauf', t: 'Hitze beim Stadtlauf',
+      text: 'Beim Stadtlauf brechen an einem sehr heißen Tag innerhalb kurzer Zeit viele Menschen zusammen oder bekommen Beschwerden. Ursache ist die Hitze, einen Hinweis auf Gefahrstoffe gibt es nicht. PRIOR passt auch hier: Er gilt für Verletzte und für Erkrankte.',
+      pat: [
+        { id: 'la1', wer: 'Läufer, etwa 45', b: 'Er liegt am Straßenrand und reagiert nicht. Seine Haut ist heiß und gerötet, er atmet schnarchend.', f: 'rot', s: 'A', m: ['atem'], w: 'Bewusstlos mit gefährdetem Atemweg. Atemweg frei machen und Seitenlage. Dass es ein Hitzschlag sein kann, meldest du; gekühlt wird, sobald Helfer da sind.' },
+        { id: 'la2', wer: 'Läuferin, etwa 30', b: 'Sie sitzt im Schatten, beide Waden sind verkrampft. Zwei Helfer wollten sie zum Zelt bringen, sie musste nach einem Schritt wieder sitzen. Sie ist klar, atmet normal, der Puls ist tastbar.', f: 'gelb', s: 'L', w: 'Keine Lebensgefahr, aber im Moment nicht gehfähig: gelb. Lösen sich die Krämpfe, kann sie beim nächsten Mal grün werden.' },
+        { id: 'la3', wer: 'Läufer, etwa 60', b: 'Er sitzt auf dem Bordstein und hat starke Schmerzen hinter dem Brustbein. Er schwitzt kalt. Er antwortet klar, der Puls ist kräftig.', f: 'rot', s: 'E', m: ['ohne'], w: 'Starke Schmerzen am Körperstamm: rot. Der Verdacht auf einen Herzinfarkt gehört in deine Meldung. EKG und Medikamente kommen nach der Vorsichtung.' },
+        { id: 'la4', wer: 'Zuschauerin, etwa 70', b: 'Ihr war beim langen Stehen kurz schwindlig. Jetzt geht es ihr wieder gut, sie steht auf und holt sich selbst ein Wasser. Der Puls ist tastbar, Schmerzen hat sie keine.', f: 'gruen', s: '0', w: 'Im Moment unauffällig und gehfähig: grün. Sie soll sich in den Schatten setzen und wird später untersucht. Wird ihr wieder schlecht, wird sie neu gesichtet.' },
+        { id: 'la5', wer: 'Läufer, etwa 35', b: 'Er torkelt weiter die Strecke entlang, redet wirr und weiß seinen Namen nicht. Wenn du ihn bittest, sich zu setzen, reagiert er nicht darauf. Er atmet ohne Mühe, der Puls ist kräftig.', f: 'rot', s: 'D', m: ['ohne'], w: 'Desorientiert und folgt keiner Aufforderung: rot. Ob Hitzschlag oder Unterzucker dahintersteckt, klärst du nach der Vorsichtung. Dass er noch gehen kann, zählt hier nicht.' },
+        { id: 'la6', wer: 'Läuferin, etwa 25', b: 'Sie hat Asthma und eben ihr Spray genommen. Sie erzählt dir in ganzen Sätzen, dass es schon viel besser ist. Ein Pfeifen hörst du nicht mehr. Sie geht langsam neben dir her.', f: 'gruen', s: '0', w: 'Asthma allein macht niemanden rot, es zählt der Zustand jetzt: Sie spricht in ganzen Sätzen, das laute Atemgeräusch ist weg, sie kann gehen. Kommt die Atemnot zurück, wird sie neu gesichtet.' },
+        { id: 'la7', wer: 'Läufer, etwa 50', b: 'Er hat offene Blasen an den Füßen und eine Schürfwunde am Ellenbogen. Er ist klar, atmet ruhig und humpelt ohne Hilfe zu dir.', f: 'gruen', s: '0', w: 'Er humpelt, aber er geht ohne Hilfe. Alles andere ist „nein“, also grün.' },
+        { id: 'la8', wer: 'Läufer, etwa 40', b: 'Er liegt mit hochgelegten Beinen und unterhält sich mit dir. Der Puls am Handgelenk ist tastbar, das Nagelbett sofort wieder rosig, Schmerzen hat er keine. Sobald er sich aufrichtet, wird ihm schwarz vor Augen.', f: 'gelb', s: 'L', w: 'Im Liegen ist sein Kreislauf stabil, gehen kann er aber nicht: gelb. Er bleibt liegen und wird regelmäßig neu angesehen.' },
+        { id: 'la9', wer: 'Läuferin, etwa 30', b: 'Sie liegt auf dem Rasen, die Haut ist kalt und schweißig. Sie sagt dir ihren Namen und ihre Startnummer. Am Handgelenk suchst du vergeblich nach dem Puls.', f: 'rot', s: 'C', m: ['ohne'], w: 'Kein Puls am Handgelenk: Kreislaufstörung, hier wohl durch Flüssigkeitsmangel. Dass sie klar antwortet, ändert nichts. Zugang und Infusion sind richtig, aber nicht in der Vorsichtung: In der Zeit würdest du die nächsten Patienten nicht sehen.' },
+        { id: 'la10', wer: 'Streckenhelfer, etwa 20', b: 'Er hat leichte Kopfschmerzen und den ganzen Tag wenig getrunken. Er kommt zu dir und fragt, ob du etwas zu trinken hast.', f: 'gruen', s: '0', w: 'Leicht erkrankt und gehfähig: grün. Schatten und etwas zu trinken gibt es an der Sammelstelle.' }
+      ] }
+  ]
+};
+
+
 ;// ---- data/algorithmen.js ----
 /* Leitsymptome & Reanimation (Behandlungspfade Rettungsdienst)
  * Quelle: SAA und BPR 2025 (Stand 30.04.2025), S. 85–109.
@@ -13325,6 +13408,18 @@ window.ET_LERN.themen.push(
         'Nur zwei Dinge werden behandelt: **Atemweg frei machen und starke Blutungen stoppen**. Kein Zugang, keine Infusion, keine Reanimation, solange zu wenige Helfer da sind.',
         'Jeder bekommt eine **Anhängekarte**. Ändert sich der Zustand, wird **neu gesichtet**. Welcher Algorithmus gilt (PRIOR, mSTaRT), legt dein Rettungsdienst fest.'
       ], q: 'PRIOR-Algorithmus der DGKM/BBK in: Notfallsanitäter – Retten Abb. 41.4 (am Bild geprüft) und Kap. 41.1.4' },
+      { t: 'PRIOR: Woran du ein „Ja“ erkennst', tab: [['Schritt', 'Zeichen'],
+        ['Blutung', 'lebensbedrohend, auch **innere Blutung**'],
+        ['A', 'bewusstlos; Atemweg verlegt oder in Gefahr'],
+        ['B', 'Atemstillstand, deutlich gestörte Atemfrequenz, lautes krankhaftes Atemgeräusch'],
+        ['C', '**kein Radialispuls**, deutlich verzögerte Nagelbettfüllung, starke Blutung'],
+        ['D', 'desorientiert bis somnolent, folgt einfachen Anweisungen nicht'],
+        ['E', 'starke Schmerzen an **Thorax, Abdomen oder Becken**']
+      ], p: [
+        'PRIOR nennt **keine Zahlen**, zum Beispiel keine Grenze für die Atemfrequenz. Es zählt, was deutlich auffällt.',
+        'Bei Kindern können zusätzlich auf Rot hinweisen: Zyanose (A), Nasenflügeln (B), Blässe (C), Lethargie (D), punktförmige Hauteinblutungen (E).',
+        'Wer gehen kann, ist **nicht automatisch grün**: Starke Brustschmerzen oder Verwirrtheit werden vorher abgefragt und sind rot.'
+      ], q: 'PRIOR-Indikatoren, BBK / DGKM' },
       { t: 'Raumordnung beim MANV', tab: [['Ort', 'Aufgabe'],
         ['Gefahrenbereich', 'nur Feuerwehr oder Polizei, sie holen die Verletzten heraus'],
         ['Patientenablage', 'erster Sammelplatz **außerhalb** der Gefahr: Vorsichtung und Sofortmaßnahmen'],
@@ -13370,7 +13465,7 @@ window.ET_LERN.themen.push(
       { gilt: 'Die SAA Achsengerechte Immobilisation regelt die **Reposition von Frakturen**; die HWS-Regel ist S3 / Lehrbuch.', lb: 'HWS-Regel beim SHT als „SAA Achsengerechte Immobilisation“' },
       { gilt: 'BPR Polytrauma nennt **Sturz > 3 m, Ejektion, Fraktur langer Röhrenknochen**, nicht den Tod eines Insassen.', lb: 'Schockraum bei „Tod eines Insassen“' }
     ],
-    links: [['inv', 'tourniquet'], ['inv', 'becken'], ['inv', 'achse'], ['score', 'nexus'], ['algo', 'blutung'], ['algo', 'schock'], ['fall', 'trauma'], ['fall', 'spannungspneu'], ['fall', 'becken'], ['fall', 'wirbelsaeule'], ['fall', 'co'], ['fall', 'strom'], ['fall', 'venacava'], ['fall', 'hypothermie'], ['fall', 'alkylphosphat']],
+    links: [['sicht', ''], ['inv', 'tourniquet'], ['inv', 'becken'], ['inv', 'achse'], ['score', 'nexus'], ['algo', 'blutung'], ['algo', 'schock'], ['fall', 'trauma'], ['fall', 'spannungspneu'], ['fall', 'becken'], ['fall', 'wirbelsaeule'], ['fall', 'co'], ['fall', 'strom'], ['fall', 'venacava'], ['fall', 'hypothermie'], ['fall', 'alkylphosphat']],
     quellen: ['Themenfeld-10-Kompendium, PDF-S. 16–21', 'SAA/BPR 2025, PDF-S. 29–31, 73–74, 154']
   },
   {
@@ -30816,7 +30911,7 @@ window.ET = window.ET || {};
   // Pfad → Tab: der längste passende Anfang gewinnt (/ekg = Training, /ekg/lex = Wissen; /reanimation = Einsatz, /reanimation/megacode = Training).
   const TABS = [
     { id: 'heute', href: '#/', name: 'Heute', hub: '/', paths: ['/luecken'] },
-    { id: 'training', href: '#/training', name: 'Training', hub: '/training', paths: ['/faelle', '/fall/', '/fallquiz', '/reanimation/megacode', '/ekg', '/skills', '/lernen/quiz', '/klinische-bilder'] },
+    { id: 'training', href: '#/training', name: 'Training', hub: '/training', paths: ['/faelle', '/fall/', '/fallquiz', '/reanimation/megacode', '/ekg', '/skills', '/sichtung', '/lernen/quiz', '/klinische-bilder'] },
     { id: 'wissen', href: '#/wissen', name: 'Wissen', hub: '/wissen', paths: ['/karten', '/themenfelder', '/lernen/thema', '/lernen/karten', '/krankheitsbilder', '/herangehensweise', '/ekg/lex'] },
     { id: 'pruefung', href: '#/pruefung', name: 'Prüfung', hub: '/pruefung', paths: ['/pruefung/'] },
     { id: 'einsatz', href: '#/einsatz-ordner', name: 'Einsatz', hub: '/einsatz-ordner', paths: ['/einsatz', '/invasiv', '/reanimation', '/leitsymptome', '/score', '/medikamente'] }
@@ -30852,7 +30947,7 @@ window.ET = window.ET || {};
     const t = tabFor(path);
     $$('[data-tab]').forEach(a => a.classList.toggle('on', !!t && a.dataset.tab === t.id));
     const gc = document.getElementById('gchip'); if (gc) { if (PROFIL.some(p => path.startsWith(p))) gc.setAttribute('aria-current', 'page'); else gc.removeAttribute('aria-current'); }   // Kritik 13, F15
-    document.body.classList.toggle('playing', /^\/(fall\/(?![\w-]+\/auswertung)|reanimation\/megacode\/|pruefung\/(quiz|lauf|praxis\/gespraech\/\w+)$)/.test(path));   // Kritik 10, F17: auch Megacode und schriftliche Prüfung ohne Tab-Leiste
+    document.body.classList.toggle('playing', /^\/(fall\/(?![\w-]+\/auswertung)|reanimation\/megacode\/|sichtung\/\w+\/|pruefung\/(quiz|lauf|praxis\/gespraech\/\w+)$)/.test(path));   // Kritik 10, F17: auch Megacode und schriftliche Prüfung ohne Tab-Leiste
     document.body.classList.toggle('footfull', /^\/(profil|anleitung|einsatz)/.test(path));   // ausführliche Fußzeile nur hier (Impeccable Kritik 6, F24)
     document.body.classList.toggle('lookup', !!t && t.id === 'einsatz');
     document.body.classList.toggle('read', /^\/(lernen\/thema|herangehensweise|krankheitsbilder|wissen\/pruefungsfallen|anleitung)/.test(path));   // Lese-Seiten: Zeilenlänge ~75 Zeichen
@@ -31360,10 +31455,10 @@ window.ET = window.ET || {};
   // Quiz-Modus: Karten aus Quiz/Prüfungssimulation und EKG-Trainer werden wieder als Frage mit Antworten gestellt
   // (Quiz: eine oder mehrere richtig, EKG: eine richtig). Die App bewertet selbst: falsch = „Nochmal“, richtig = Schwer/Gut/Einfach.
   const gapQuizOn = () => SET.gapQuiz !== false;
-  const isQuizGap = (key) => /^(q|fq|sk|sz|ekg:[rks]):/.test(key);
+  const isQuizGap = (key) => /^(q|fq|sk|sz|si|ekg:[rks]):/.test(key);
   function gapQuestion(key) {
     // Fachwissen-Quiz (js/fallquiz.js), Skill-Trainer (js/skills.js) und Szenarien (js/szenarien.js): die Frage steht in der Karte selbst
-    const fq = /^(fq|sk|sz):/.test(key) && (P.gaps[key] || {}).mc;
+    const fq = /^(fq|sk|sz|si):/.test(key) && (P.gaps[key] || {}).mc;
     if (fq) { const ord = shuffle([0, 1, 2, 3]); return { multi: true, q: fq.q, o: ord.map(i => fq.o[i]), k: ord.map((i, j) => fq.k.includes(i) ? j : -1).filter(j => j >= 0), e: fq.e ? `<p>${esc(fq.e)}</p>` : '' }; }
     let m = /^q:(.+)$/.exec(key);
     if (m) {
@@ -34907,6 +35002,137 @@ window.ET = window.ET || {};
 })(window.ET);
 
 
+;// ---- js/sichtung.js ----
+/* EinsatzTrainer – Sichtungs-Trainer (Fahrplan Schritt 9, Teil 1, entschieden 25.12.2026): Vorsichtung nach PRIOR, ein Patient nach dem anderen.
+ * Daten: data/sichtung.js. Routen: #/sichtung (Übersicht) · #/sichtung/<lage|mix> · #/sichtung/<lage|mix>/lernen | pruefung.
+ * Lernen: nach jedem Patienten die Begründung. Prüfung: Uhr läuft mit (kein Zeitlimit, Richtwert 1 Minute), Auswertung am Ende.
+ * Wertung: richtige Farbe je Patient. Trainingsziel = mindestens 80 % und kein roter Patient zu niedrig eingestuft (Untertriage ist gefährlicher als Übertriage).
+ * Speicher P.sichtung = { r: { <lage>: { best, ok, n, l, at, sec } }, f: { <patient>: 1 richtig | 0 falsch }, l: { <lage>: 1 gelernt } }.
+ * Wissenslücke: falsche Farbe si:<patient>, falsche Sofortmaßnahme si:<patient>:m (beide als Auswahlfrage). */
+window.ET = window.ET || {};
+(function (ET) {
+  'use strict';
+  const { $, $$, esc, app, P, save, route, shuffle, gapAdd } = ET;
+  const mmss = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+  const D = window.ET_SICHTUNG, FARBE = { rot: 'Rot', gelb: 'Gelb', gruen: 'Grün' }, RANG = { gruen: 0, gelb: 1, rot: 2 }, ZIEL = 80, N = 10;
+  const TUN = { atem: 'Atemweg frei machen', blut: 'Blutung stoppen', ohne: 'Weder noch: rot markieren und weiter' };
+  const S = () => { const s = P.sichtung = P.sichtung || {}; s.r = s.r || {}; s.f = s.f || {}; s.l = s.l || {}; return s; };
+  const ALLE = D.lagen.flatMap(l => l.pat.map(p => ({ ...p, lage: l })));
+  const schritt = (k) => D.schritte.find(s => s.k === k);
+  const MIX = { id: 'mix', t: 'Gemischt', text: 'Zehn Patienten aus allen Lagen, zuerst die, die du noch nicht kennst oder zuletzt falsch hattest. Bei jedem Patienten steht dabei, was passiert ist.' };
+  const lage = (id) => id === 'mix' ? MIX : D.lagen.find(l => l.id === id);
+  const recTxt = (id) => { const r = S().r[id]; return r ? `Bestwert ${r.best} %${r.ok ? ' · ✓ Trainingsziel erreicht' : ''}` : S().l[id] ? 'gelernt, noch keine Prüfung' : 'noch nicht geübt'; };
+
+  function validate() {
+    const bad = [], ids = new Set();
+    D.lagen.forEach(l => { if (!l.id || !l.t || !l.text || l.pat.length !== N) bad.push(l.id + ': Titel, Text oder Zahl der Patienten');
+      if (!['rot', 'gelb', 'gruen'].every(f => l.pat.filter(p => p.f === f).length >= 2)) bad.push(l.id + ': von jeder Farbe mindestens zwei');
+      l.pat.forEach(p => { const s = schritt(p.s); if (ids.has(p.id)) bad.push('doppelt: ' + p.id); ids.add(p.id);
+        if (!p.wer || !p.b || !p.w || !FARBE[p.f] || !s) return bad.push(p.id + ': unvollständig'); if (s.r !== p.f) bad.push(p.id + ': Schritt passt nicht zur Farbe');
+        if ((p.f === 'rot') !== !!(p.m && p.m.length) || (p.m || []).some(m => !TUN[m])) bad.push(p.id + ': Sofortmaßnahme'); }); });
+    return bad;
+  }
+
+  // PRIOR als Liste: Frage, Erkennungszeichen, Farbe
+  const punkt = (f) => `<i class="sifa" data-f="${f}" aria-hidden="true"></i>`;
+  const priorHTML = () => `<ol class="siprior">${D.schritte.map(s => `<li>${punkt(s.r)}<span><b>${/[A-E]/.test(s.k) ? s.k + ' – ' : ''}${esc(s.f)}</b><span class="why">${esc(s.ja)}${s.tun ? `. Sofort: ${esc(s.tun)}` : ''}</span></span><span class="sifn">${FARBE[s.r]}</span></li>`).join('')}</ol>
+    <p>Geh die Fragen von oben nach unten durch. <b>Das erste „Ja“ entscheidet</b>, danach fragst du nicht weiter.</p><p class="note">${esc(D.kinder)}</p>`;
+
+  // ---------- Übersicht ----------
+  route(/^\/sichtung$/, () => {
+    const neu = !Object.keys(S().r).length && !Object.keys(S().l).length;
+    app().innerHTML = `<div class="pagehead"><a class="btn ghost sm" href="#/training">← Training</a><h1>Sichtung üben</h1><p>Viele Verletzte, wenige Helfer: Wer braucht zuerst Hilfe? Du sichtest nach PRIOR.</p></div>
+      <div class="stack">${neu ? `<section class="panel"><h2 class="sh">Zum ersten Mal hier?</h2><p>Lies kurz die acht Fragen, dann sichtest du zehn Verletzte und bekommst zu jedem eine Erklärung.</p><div class="row"><a class="btn primary big" href="#/sichtung/${D.lagen[0].id}">Erste Lage: ${esc(D.lagen[0].t)}</a></div></section><section class="panel"><h2 class="sh">So geht PRIOR</h2>${priorHTML()}</section>` : ''}
+      ${ET.hubGroup('Lagen', D.lagen.map(l => ['#/sichtung/' + l.id, '🚨', l.t, `${l.pat.length} Patienten · ${recTxt(l.id)}`]).concat([['#/sichtung/mix', '🔁', MIX.t, `${N} Patienten aus allen Lagen · ${recTxt('mix')}`]]))}
+      ${neu ? '' : `<details class="panel"><summary><b>So geht PRIOR</b></summary>${priorHTML()}</details>`}
+      <section class="panel"><h2 class="sh">Gut zu wissen</h2><ul class="teach"><li>Was du machst, heißt <b>Vorsichtung</b>. Du vergibst nur Rot, Gelb und Grün.</li><li><b>Blau</b> (ohne Überlebenschance) und den <b>Tod</b> stellt nur ein Arzt fest.</li><li>Behandelt wird nur zweierlei: Atemweg frei machen und starke Blutungen stoppen.</li><li>Höchstens etwa eine Minute pro Patient. Ändert sich der Zustand, wird neu gesichtet.</li></ul>
+        <p class="note">Welcher Algorithmus gilt, legt dein Rettungsdienst fest. Manche nutzen mSTaRT, das in einer anderen Reihenfolge fragt. Frag auf deiner Wache nach. <a class="pmore" href="#/lernen/thema/tf10-org">Lernseite: MANV und Einsatzorganisation →</a></p></section></div>`;
+  });
+
+  route(/^\/sichtung\/(\w+)$/, (id) => {
+    const l = lage(id); if (!l) { location.replace('#/sichtung'); return; }
+    const da = S().l[id] || S().r[id], a = (m, t, p) => `<a class="btn${p ? ' primary big' : ''}" href="#/sichtung/${id}/${m}">${t}</a>`;
+    app().innerHTML = `<div class="pagehead"><a class="btn ghost sm" href="#/sichtung">← Sichtung</a><h1>${esc(l.t)}</h1><p>${recTxt(id)}</p></div>
+      <div class="stack"><section class="panel"><p>${esc(l.text)}</p><div class="row">${da ? a('pruefung', 'Prüfung starten', 1) + a('lernen', 'Nochmal lernen') : a('lernen', 'Lernen', 1) + a('pruefung', 'Prüfung starten')}</div></section>
+      <section class="panel"><ul class="teach"><li><b>Lernen:</b> Nach jedem Patienten siehst du, welche Frage entschieden hat und warum.</li><li><b>Prüfung:</b> Die Uhr läuft mit, die Auswertung kommt am Ende. Niemand wird übersprungen.</li><li><b>Trainingsziel der App:</b> mindestens ${ZIEL} % richtig und kein roter Patient übersehen.</li></ul></section></div>`;
+  });
+
+  // ---------- Durchgang ----------
+  const waehle = (id) => id !== 'mix' ? shuffle(ALLE.filter(p => p.lage.id === id))
+    : (() => { const f = S().f, r = (p) => f[p.id] === 0 ? 0 : f[p.id] == null ? 1 : 2, q = shuffle(ALLE.slice()).sort((a, b) => r(a) - r(b)), o = []; // je Farbe eine Mindestzahl, damit man nicht nur Rot sieht
+      const nr = 3 + Math.floor(Math.random() * 3), ng = 2 + Math.floor(Math.random() * 2); Array.from({ length: N }, (_, j) => j < nr ? 'rot' : j < nr + ng ? 'gelb' : 'gruen').forEach(c => { const p = q.find(x => x.f === c && !o.includes(x)); if (p) o.push(p); }); return shuffle(o); })();
+  route(/^\/sichtung\/(\w+)\/(lernen|pruefung)$/, (id, m) => { const l = lage(id); if (!l) { location.replace('#/sichtung'); return; } run(l, m === 'pruefung'); });
+
+  function run(l, exam) {
+    const pat = waehle(l.id), n = pat.length, ant = []; let i = 0, t0 = Date.now(), timer = null;
+    document.body.classList.add('playing');
+    const sek = () => Math.round((Date.now() - t0) / 1000);
+    const opt = (p, a, zu) => Object.keys(FARBE).map(f => `<button type="button" class="sic${a.f === f ? ' on' : ''}${zu ? (f === p.f ? ' right' : a.f === f ? ' wrong' : ' neutral') : ''}" data-f="${f}" aria-pressed="${a.f === f}" ${zu ? 'disabled' : ''}>${punkt(f)}<span>${FARBE[f]}</span></button>`).join('');
+    const tun = (p, a, zu) => Object.entries(TUN).map(([k, t]) => { const r = zu && p.f === 'rot' && p.m.includes(k); return `<button type="button" class="mco${a.m === k ? ' on' : ''}${zu ? (r ? ' right' : a.m === k ? ' wrong' : ' neutral') : ''}" data-m="${k}" aria-pressed="${a.m === k}" ${zu ? 'disabled' : ''}><span class="box"></span><span>${esc(t)}</span></button>`; }).join('');
+    const gutF = (p, a) => a.f === p.f, gutM = (p, a) => p.f !== 'rot' || a.f !== 'rot' || p.m.includes(a.m);
+
+    function draw() {
+      const p = pat[i], a = ant[i] = ant[i] || {}, last = i + 1 === n;
+      app().innerHTML = `<div class="pagehead"><a class="btn ghost sm" href="#/sichtung/${l.id}">← Beenden</a><h1>${esc(l.t)}</h1></div>
+        <div class="qsticky"><p class="qclk">${exam ? `<b id="siclk">${mmss(sek())}</b> · ` : ''}Patient ${i + 1} von ${n}</p><div class="qprog" role="progressbar" aria-label="Fortschritt" aria-valuemin="0" aria-valuemax="${n}" aria-valuenow="${i}"><i style="width:${i / n * 100}%"></i></div></div>
+        <section class="panel quiz ktask"><h2 class="qq">${esc(p.wer)}</h2>${l.id === 'mix' ? `<p class="note">Lage: ${esc(p.lage.t)}</p>` : ''}<p class="sib">${esc(p.b)}</p>
+          <div class="sics" role="group" aria-label="Welche Farbe?">${opt(p, a)}</div>
+          <div id="situn" ${a.f === 'rot' ? '' : 'hidden'}><h3 class="kh">Was machst du sofort?</h3><div class="mc">${tun(p, a)}</div></div>
+          <div id="sifb" role="status"></div></section>
+        <div class="kbar"><div class="row"><button type="button" class="btn primary" id="siw" disabled>${exam ? (last ? 'Auswertung' : 'Nächster Patient') : 'Prüfen'}</button></div></div>`;
+      const bereit = () => { $('#siw').disabled = !(a.f && (a.f !== 'rot' || a.m)); };
+      const wahl = (sel, key) => $$(sel).forEach(b => { b.onclick = () => { a[key] = b.dataset[key]; $$(sel).forEach(x => { const on = x === b; x.classList.toggle('on', on); x.setAttribute('aria-pressed', on); });
+        if (key === 'f') { const r = a.f === 'rot', box = $('#situn'); box.hidden = !r; if (!r) { delete a.m; $$('.mco').forEach(x => { x.classList.remove('on'); x.setAttribute('aria-pressed', false); }); } else if (box.getBoundingClientRect().bottom > innerHeight - 90) box.scrollIntoView({ block: 'center' }); }
+        bereit(); }; });
+      wahl('.sic', 'f'); wahl('.mco', 'm'); bereit();
+      $('#siw').onclick = () => { if (exam) return weiter(); pruefe(p, a, last); };
+    }
+    // Lernen: Begründung zeigen
+    function pruefe(p, a, last) {
+      const s = schritt(p.s), ok = gutF(p, a);
+      $('.sics').innerHTML = opt(p, a, 1); $('#situn').hidden = p.f !== 'rot'; $('#situn .mc').innerHTML = tun(p, a, 1);
+      $('#sifb').innerHTML = `<div class="sifbx ${ok ? 'ok' : 'no'}"><h3>${ok ? 'Richtig' : 'Richtig wäre'}: ${FARBE[p.f]}</h3><p class="sis">${p.s === '0' ? 'Alle Fragen „nein“, kann gehen.' : `Es entscheidet: <b>${/[A-E]/.test(p.s) ? p.s + ' – ' : ''}${esc(s.f)}</b>`}</p><p>${esc(p.w)}</p>${ok && !gutM(p, a) ? `<p><b>Sofortmaßnahme:</b> ${esc(p.m.map(m => TUN[m]).join(' oder '))}.</p>` : ''}</div>`;
+      const w = $('#siw'); w.textContent = last ? 'Auswertung' : 'Nächster Patient'; w.onclick = weiter;
+      const h = $('#sifb h3'); ET.headFocus(h); $('#sifb').scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    }
+    function weiter() { if (++i < n) { draw(); scrollTo(0, 0); ET.headFocus($('.ktask h2')); } else ende(); }
+
+    function ende() {
+      clearInterval(timer); const sec = sek(), s = S(), ok = pat.filter((p, k) => gutF(p, ant[k])).length, pct = Math.round(ok / n * 100);
+      const unter = pat.filter((p, k) => RANG[ant[k].f] < RANG[p.f]), ueber = pat.filter((p, k) => RANG[ant[k].f] > RANG[p.f]), rotWeg = unter.filter(p => p.f === 'rot').length;
+      const rk = pat.map((p, k) => [p, ant[k]]).filter(([p, a]) => p.f === 'rot' && a.f === 'rot'), mok = rk.filter(([p, a]) => p.m.includes(a.m)).length, ziel = pct >= ZIEL && !rotWeg;
+      pat.forEach((p, k) => { s.f[p.id] = gutF(p, ant[k]) ? 1 : 0; });
+      if (exam) {
+        const r = s.r[l.id] || { best: 0, ok: false, n: 0 }; s.r[l.id] = { best: Math.max(r.best, pct), ok: r.ok || ziel, n: r.n + 1, l: pct, at: Date.now(), sec };
+        const src = 'Sichtung: ' + l.t;
+        pat.forEach((p, k) => { const a = ant[k], top = 'Vorsichtung nach PRIOR', grund = `${p.s === '0' ? 'Alle Fragen „nein“' : (/[A-E]/.test(p.s) ? p.s + ' – ' : '') + schritt(p.s).f} ${p.w}`;
+          if (!gutF(p, a)) gapAdd('si:' + p.id, { src, top, front: `${p.wer}: ${p.b} Welche Farbe nach PRIOR?`, back: `<p><b>${FARBE[p.f]}</b></p><p>${esc(grund)}</p>`, mc: { q: `${p.wer}: ${p.b} Welche Farbe nach PRIOR?`, o: ['Rot', 'Gelb', 'Grün', 'Blau'], k: [RANG.rot - RANG[p.f]], e: grund } });
+          else if (!gutM(p, a) && p.m.length === 1) { const q = `${p.wer}: ${p.b} Was machst du in der Vorsichtung sofort?`; gapAdd('si:' + p.id + ':m', { src, top, front: q, back: `<p><b>${esc(TUN[p.m[0]])}</b></p><p>${esc(p.w)}</p>`, mc: { q, o: [TUN.atem, TUN.blut, TUN.ohne, 'Zugang legen und Infusion geben'], k: [['atem', 'blut', 'ohne'].indexOf(p.m[0])], e: p.w } }); } });
+      } else s.l[l.id] = 1;
+      save(); document.body.classList.remove('playing');
+      const falsch = unter.length + ueber.length, zeile = (p) => { const a = ant[pat.indexOf(p)], g = gutF(p, a); return `<li class="${g ? 'ok' : RANG[a.f] < RANG[p.f] ? 'no' : 'part'}"><details class="kres"><summary>${punkt(p.f)}<span class="krq">${esc(p.wer)}<span class="why">${g ? `${FARBE[p.f]}, richtig${gutM(p, a) ? '' : ' · Sofortmaßnahme falsch'}` : `Richtig: ${FARBE[p.f]}, du hattest ${FARBE[a.f]}`}</span></span></summary><div class="kresb"><p>${esc(p.b)}</p><p class="sis">${p.s === '0' ? 'Alle Fragen „nein“, kann gehen.' : `Es entscheidet: <b>${/[A-E]/.test(p.s) ? p.s + ' – ' : ''}${esc(schritt(p.s).f)}</b>`}</p><p>${esc(p.w)}</p>${p.f === 'rot' ? `<p class="note">Sofort: ${esc(p.m.map(m => TUN[m]).join(' oder '))}</p>` : ''}</div></details></li>`; };
+      const block = (t, d, list) => list.length ? `<section class="panel"><h2 class="sh">${t}</h2><p class="note">${d}</p><ul class="kresl">${list.map(zeile).join('')}</ul></section>` : '';
+      const gut = pat.filter((p, k) => gutF(p, ant[k]));
+      app().innerHTML = `<div class="pagehead"><a class="btn ghost sm" href="#/sichtung/${l.id}">← ${esc(l.t)}</a><h1>Ergebnis</h1><p>${exam ? 'Prüfung' : 'Lernen, zählt nicht für den Bestwert'}</p></div>
+        <div class="stack"><section class="panel center"><div class="score">${ok}<small> von ${n} richtig</small></div><div class="meter"><i class="${ziel ? 'good' : pct >= 50 ? 'warn' : 'bad'}" style="width:${pct}%"></i></div>
+          <p class="verdict">${ziel ? 'Trainingsziel erreicht.' : rotWeg ? `${rotWeg === 1 ? 'Ein roter Patient wurde' : `${rotWeg} rote Patienten wurden`} zu niedrig eingestuft.` : `Trainingsziel: ${ZIEL} %.`}</p>
+          <p class="note">${rk.length ? `Sofortmaßnahme richtig: ${mok} von ${rk.length}` : ''}${exam ? `${rk.length ? ' · ' : ''}${mmss(sec)} Minuten, etwa ${Math.max(1, Math.round(sec / n))} Sekunden pro Patient (Richtwert: höchstens 60)` : ''}</p>
+          <div class="row center"><a class="btn primary" id="siagain" href="#/sichtung/${l.id}/pruefung">${exam ? 'Nochmal' : 'Jetzt die Prüfung'}</a><a class="btn" href="#/sichtung">Andere Lage</a></div></section>
+        ${block('Zu niedrig eingestuft', 'Das ist der gefährlichere Fehler: Diese Patienten würden zu lange warten.', unter)}
+        ${block('Zu hoch eingestuft', 'Weniger gefährlich, bindet aber Helfer, die den Roten fehlen.', ueber)}
+        ${block('Richtig', 'Antippen zeigt die Begründung.', gut)}
+        ${exam && falsch ? '<p class="note">Deine Fehler liegen jetzt in der <a href="#/luecken">Wissenslücke</a>.</p>' : ''}</div>`;
+      $('#siagain').onclick = (e) => { if (exam) { e.preventDefault(); run(l, true); ET.headFocus($('.ktask h2')); scrollTo(0, 0); } };
+      scrollTo(0, 0); ET.headFocus($('#app h1')); if (ET.gameCheck) ET.gameCheck();
+    }
+    if (exam) { timer = setInterval(() => { const c = $('#siclk'); if (c) c.textContent = mmss(sek()); }, 1000); ET.setCleanup(() => clearInterval(timer)); }
+    draw();
+  }
+
+  Object.assign(ET, { SICHT: D, siValidate: validate, siRecTxt: recTxt, siGut: () => D.lagen.filter(l => (S().r[l.id] || {}).ok).length });
+})(window.ET);
+
+
 ;// ---- js/scores-einsatz.js ----
 /* EinsatzTrainer – Einsatz → „Scores & Schemata“: die eine Seite je Score (Schritt 29 Teil 4).
  * Kriterien antippen wie im Fall, Ergebnis sofort, darunter Bedeutung, Tabellen & Merke aus data/scores.js
@@ -35418,6 +35644,7 @@ window.ET = window.ET || {};
       ${ET.hubGroup('Gezielte Drills', [
         ['#/ekg', '📈', 'EKG-Trainer', 'Rhythmus erkennen, schockbar oder nicht, STEMI lokalisieren'],
         ['#/skills', '🖐️', 'Skill-Trainer', ET.SKILLS ? `${skOk}/${ET.SKILLS.length} Maßnahmen bestanden` : 'Maßnahmen Schritt für Schritt'],
+        ['#/sichtung', '🚨', 'Sichtung (MANV)', ET.SICHT ? `${ET.siGut()}/${ET.SICHT.lagen.length} Lagen am Trainingsziel · Vorsichtung nach PRIOR` : 'Vorsichtung nach PRIOR'],
         ['#/lernen/quiz/alle/10', '🎓', 'Quiz gemischt', '10 Fragen aus allen Themenfeldern'],
         ['#/klinische-bilder', '🔎', 'Verdachtsdiagnose üben', ET.KV ? `${ET.KV.reduce((s, it) => s + it.v.length, 0)} Vignetten: Verdachtsdiagnose erkennen` : 'Vignette → Verdachtsdiagnose']
       ])}`;
@@ -35522,6 +35749,7 @@ window.ET = window.ET || {};
     mega: (id) => { const s = (ET.CPR_SCEN || []).find(x => x.id === id); return s && ['Megacode: ' + s.title, '#/reanimation/megacode/' + id]; },
     ekg: (id) => EKG_LINKS[id],
     inv: (id) => { const v = (window.ET_INVASIV || []).find(x => x.id === id); return v && [v.name, '#/invasiv/' + id]; },
+    sicht: () => ['Sichtung üben: Vorsichtung nach PRIOR', '#/sichtung'],
     sz: (id) => { const s = (window.ET_SZENARIEN || []).find(x => x.id === id); return s && ['Szenario: ' + s.title, '#/szenario/' + id]; }
   };
   const resolveLink = ([kind, id]) => (LINK[kind] && LINK[kind](id)) || null;
@@ -36363,7 +36591,7 @@ window.ET_PRUEF = {
     'k1-rea': { t: 'Reanimation', kurz: 'ALS, PLS, NLS und die Phase danach', lern: ['tf5-als', 'tf5-pls', 'tf5-rosc', 'tf5-bes'], dat: 'k1-rea', pre: 'k1r', n: 40, p: 169, mehr: [['#/reanimation/megacode', '⚡', 'Megacode', 'Szenarien nach ALS und PLS']] },
     'k1-technik': { t: 'Zugänge & invasive Maßnahmen', kurz: 'i.v., i.o., i.m., nasal, Entlastungspunktion, Kardioversion', lern: ['tf9-inv', 'tf4-rhythm'], dat: 'k1-technik', pre: 'k1t', n: 32, p: 133, mehr: [['#/skills', '🖐️', 'Skill-Trainer', 'Maßnahmen in der richtigen Reihenfolge']] },
     'k1-hygiene': { t: 'Hygiene & Infektionsschutz', kurz: 'Desinfektion, Schutzausrüstung, Infektionstransport', lern: ['tf10-hyg'], dat: 'k1-hygiene', pre: 'k1y', n: 32, p: 133 },
-    'k1-konzept': { t: 'Algorithmen & Einsatzkonzepte', kurz: 'SAA / BPR anwenden, Funk, MANV, Amoklage', lern: ['tf2-ls', 'tf10-funk', 'tf10-org', 'tf10-psych'], dat: 'k1-konzept', pre: 'k1m', n: 32, p: 135, mehr: [['#/leitsymptome', '🩺', 'Leitsymptome', 'Behandlungspfade nach BPR']] },
+    'k1-konzept': { t: 'Algorithmen & Einsatzkonzepte', kurz: 'SAA / BPR anwenden, Funk, MANV, Amoklage', lern: ['tf2-ls', 'tf10-funk', 'tf10-org', 'tf10-psych'], dat: 'k1-konzept', pre: 'k1m', n: 32, p: 135, mehr: [['#/sichtung', '🚨', 'Sichtung üben', '40 Patienten nach PRIOR einstufen'], ['#/leitsymptome', '🩺', 'Leitsymptome', 'Behandlungspfade nach BPR']] },
     // ---------- Klausur 2 (Themenbereich 7)
     'k2-herz': { t: 'Herz, Kreislauf & EKG', kurz: 'ACS, Rhythmusstörungen, Schock, Sepsis', lern: ['tf4-ekg', 'tf4-rhythm', 'tf4-acs', 'tf4-schock'], dat: 'k2-herz', pre: 'k2h', n: 24, p: 99, mehr: [['#/ekg', '📈', 'EKG-Trainer', 'Rhythmus und STEMI erkennen']] },
     'k2-atmung': { t: 'Atmung', kurz: 'Asthma, COPD, Lungenödem, Lungenembolie', lern: ['tf3-krank', 'tf3-beat'], dat: 'k2-atmung', pre: 'k2l', n: 23, p: 100 },
@@ -36383,7 +36611,7 @@ window.ET_PRUEF = {
     'k3-gesund': { t: 'Gesundheitssystem & Rettungsdienst im Vergleich', kurz: 'Deutschland, Bundesländer, Europa', aprv: ['9a', '9e'], lern: ['tf10-gesund'], dat: 'k3-gesund', pre: 'k3g', n: 24, p: 100 },
     'k3-beruf': { t: 'Beruf, Berufspolitik & Fachenglisch', kurz: 'Eigenständigkeit, Zusammenarbeit, lebenslanges Lernen', aprv: ['9b', '9c', '9d'], lern: ['tf10-beruf', 'tf10-engl'], dat: 'k3-beruf', pre: 'k3p', n: 24, p: 99, links: [['sz', 'englisch']] },
     // ---------- Mündlich (§ 16)
-    'm-lage': { t: 'Notfälle erkennen & bewerten', kurz: 'Themenbereich 1: Lage, Leitsymptom, Priorität', lern: ['tf2-abcde', 'tf2-unters', 'tf2-anam', 'tf2-scores', 'tf2-ls', 'tf3-krank', 'tf7-spez', 'tf8-kind', 'tf8-psych', 'tf10-org'], dat: 'm-lage', pre: 'mla', n: 18, p: 70, mehr: [['#/klinische-bilder', '🔎', 'Verdachtsdiagnose üben', 'Kurze Vignette, dann begründen']] },
+    'm-lage': { t: 'Notfälle erkennen & bewerten', kurz: 'Themenbereich 1: Lage, Leitsymptom, Priorität', lern: ['tf2-abcde', 'tf2-unters', 'tf2-anam', 'tf2-scores', 'tf2-ls', 'tf3-krank', 'tf7-spez', 'tf8-kind', 'tf8-psych', 'tf10-org'], dat: 'm-lage', pre: 'mla', n: 18, p: 70, mehr: [['#/klinische-bilder', '🔎', 'Verdachtsdiagnose üben', 'Kurze Vignette, dann begründen'], ['#/sichtung', '🚨', 'Sichtung üben', 'Wer braucht beim MANV zuerst Hilfe?']] },
     'm-komm': { t: 'Kommunikation & Team', kurz: 'Themenbereiche 3 und 10: Gespräch, CRM, Übergabe', lern: ['tf10-komm', 'tf2-anam', 'tf10-recht', 'tf10-haft', 'tf10-psych', 'tf10-engl'], dat: 'm-komm', pre: 'mko', n: 24, p: 97, links: [['sz', 'psych'], ['sz', 'beschwerde'], ['sz', 'englisch']] },
     'm-medizin': { t: 'Diagnostik & Therapie begründen', kurz: 'Themenbereich 7: „Warum machen Sie das?“', lern: ['tf4-acs', 'tf3-krank', 'tf7-poly', 'tf7-spez', 'tf6-neuro', 'tf9-saa'], dat: 'm-medizin', pre: 'mme', n: 18, p: 74, mehr: [['#/krankheitsbilder', '📚', 'Krankheitsbilder', 'Prüfungsfragen mit Musterlösung'], ['#/faelle', '🚑', 'Fachwissen-Quiz nach dem Fall', 'Mit Warum-Fragen wie im Prüfungsgespräch']] },
     // ---------- Praktisch (§ 17)
@@ -37565,6 +37793,7 @@ window.ET = window.ET || {};
       ['🧠', 'Fachwissen-Quiz', vals(P.fallquiz).reduce((s, p) => s + Math.round((p || 0) / 10), 0), 'bis 10 XP je Fall (Bestwert im Quiz nach dem Fall)'],
       ['📖', 'Lernseiten gelesen', Object.keys(P.lernSeen || {}).length * 10, '10 XP je Lernseite'],
       ['🖐️', 'Skill-Trainer', vals(P.skills).reduce((s, r) => s + Math.round(((r && r.best) || 0) / 10), 0), 'bis 10 XP je Skill (Bestwert im Prüfungsmodus)'],
+      ['🚨', 'Sichtung', vals((P.sichtung || {}).r).reduce((s, r) => s + Math.round(((r && r.best) || 0) / 10), 0), 'bis 10 XP je Lage (Bestwert in der Prüfung)'],
       ['📈', 'EKG-Trainer', vals(P.ekg).reduce((s, v) => s + (+v || 0) * 2, 0), '2 XP je Punkt im besten Durchgang'],
       ['📝', 'Schnelltest', (P.exams || []).reduce((s, e) => s + 30 + (e.pass ? 50 : 0), 0), '30 XP je Test, +50 am Trainingsziel']
     ];
@@ -37807,6 +38036,7 @@ window.ET_ANLEITUNG = {
           ['Megacode', 'Reanimation nach ALS und PLS; bei der Rhythmusanalyse liest du den Rhythmus selbst am Monitor ab – das Protokoll nennt ihn erst nach deiner Entscheidung'],
           ['EKG-Trainer', 'Rhythmus erkennen, schockbar oder nicht, STEMI lokalisieren'],
           ['Skill-Trainer', 'Maßnahmen Schritt für Schritt, mit den typischen Fallen'],
+          ['Sichtung (MANV)', 'viele Verletzte nacheinander nach PRIOR einstufen: Rot, Gelb oder Grün; Lernen mit Begründung oder Prüfung mit Uhr'],
           ['Quiz gemischt', '10 Fragen aus allen Themenfeldern'],
           ['Verdachtsdiagnose üben', 'kurze Fallvignette → Verdachtsdiagnose']
         ] },
@@ -37948,6 +38178,7 @@ window.ET = window.ET || {};
           `<ul class="checks">${CPR_SCEN.map(c => { const b = P.cpr[c.id]; const cl = b == null ? 'none' : b >= 85 ? 'ok' : b >= 65 ? 'part' : 'no'; return `<li class="${cl}"><span class="ic">${b == null ? '○' : b >= 85 ? '✓' : '◐'}</span><span><a href="#/reanimation/megacode/${c.id}">${esc(c.title)}</a></span><span class="pts">${b == null ? '–' : b + ' %'}</span></li>`; }).join('')}</ul>`)}
         ${sec('skills', '🖐️', 'Skill-Trainer', `${skOk}/${SKL.length} bestanden${skDone.length ? ` · ${skDone.length} geübt` : ''}`, SKL.length ? skOk / SKL.length * 100 : 0,
           `<ul class="checks">${SKL.map(s => { const r = (P.skills || {})[s.id]; const cl = !r ? 'none' : r.ok ? 'ok' : 'part'; return `<li class="${cl}"><span class="ic">${!r ? '○' : r.ok ? '✓' : '◐'}</span><span><a href="#/skills/${s.id}">${esc(s.name)}</a><span class="why">${r ? r.n + '× geübt' : 'noch nicht geübt'}</span></span><span class="pts">${r ? r.best + ' %' : '–'}</span></li>`; }).join('')}</ul>`)}
+        ${ET.SICHT ? sec('sichtung', '🚨', 'Sichtung', `${ET.siGut()}/${ET.SICHT.lagen.length} Lagen am Trainingsziel`, ET.siGut() / ET.SICHT.lagen.length * 100, `<ul class="checks">${ET.SICHT.lagen.concat([{ id: 'mix', t: 'Gemischt' }]).map(l => { const r = ((P.sichtung || {}).r || {})[l.id]; return `<li class="${!r ? 'none' : r.ok ? 'ok' : 'part'}"><span class="ic">${!r ? '○' : r.ok ? '✓' : '◐'}</span><span><a href="#/sichtung/${l.id}">${esc(l.t)}</a><span class="why">${r ? r.n + '× geprüft' : 'noch nicht geprüft'}</span></span><span class="pts">${r ? r.best + ' %' : '–'}</span></li>`; }).join('')}</ul>`) : ''}
         ${sec('ekg', '📈', 'EKG-Trainer', `${ekgDone.length}/${ekgModes.length} Modi${ekgDone.length ? ` · Ø ${ekgBest} %` : ''}`, ekgDone.length ? ekgBest : 0,
           `<ul class="checks">${ekgModes.map(([k, m]) => `<li class="${P.ekg[k] == null ? 'none' : P.ekg[k] >= 8 ? 'ok' : 'part'}"><span class="ic">${P.ekg[k] == null ? '○' : '✓'}</span><span><a href="#/ekg/${k}">${m.t}</a></span><span class="pts">${P.ekg[k] == null ? '–' : P.ekg[k] + '/' + ROUND}</span></li>`).join('')}</ul>`)}
         ${(() => { const t = (P.klausur || {}).t || {}, ids = Object.keys(t), all = Object.values((window.ET_PRUEF || { module: {} }).module).reduce((s, m) => s + (m.n || 0), 0), si = ids.filter(k => (t[k].g || []).length >= 2).length;
@@ -38010,7 +38241,7 @@ window.ET = window.ET || {};
       try {
         const d = JSON.parse(await e.target.files[0].text()); if (typeof d !== 'object' || !d.best) throw 0;
         const fsrs = !!d.fsrsStart;
-        Object.assign(P, { best: d.best || {}, runs: Array.isArray(d.runs) ? d.runs : [], ekg: d.ekg || {}, cpr: d.cpr || {}, lern: d.lern || {}, lernSeen: d.lernSeen || {}, heranSeen: d.heranSeen || {}, fallquiz: d.fallquiz || {}, klausur: d.klausur || P.klausur || {}, skills: d.skills || {}, skillsL: d.skillsL || {}, uebergabe: d.uebergabe || {}, szenarien: d.szenarien || P.szenarien || {}, days: { ...(d.days || {}), ...(P.days || {}) }, notizen: { ...(P.notizen || {}), ...(d.notizen || {}) }, drugNotes: { ...(P.drugNotes || {}), ...(d.drugNotes || {}) }, recent: Array.isArray(d.recent) ? d.recent : (P.recent || []), cprRuns: d.cprRuns || [], exams: d.exams || [], badges: { ...(d.badges || {}), ...(P.badges || {}) },
+        Object.assign(P, { best: d.best || {}, runs: Array.isArray(d.runs) ? d.runs : [], ekg: d.ekg || {}, cpr: d.cpr || {}, lern: d.lern || {}, lernSeen: d.lernSeen || {}, heranSeen: d.heranSeen || {}, fallquiz: d.fallquiz || {}, klausur: d.klausur || P.klausur || {}, skills: d.skills || {}, sichtung: d.sichtung || {}, skillsL: d.skillsL || {}, uebergabe: d.uebergabe || {}, szenarien: d.szenarien || P.szenarien || {}, days: { ...(d.days || {}), ...(P.days || {}) }, notizen: { ...(P.notizen || {}), ...(d.notizen || {}) }, drugNotes: { ...(P.drugNotes || {}), ...(d.drugNotes || {}) }, recent: Array.isArray(d.recent) ? d.recent : (P.recent || []), cprRuns: d.cprRuns || [], exams: d.exams || [], badges: { ...(d.badges || {}), ...(P.badges || {}) },
           gaps: fsrs ? d.gaps || {} : {}, srs: fsrs ? d.srs || {} : {}, srsRev: fsrs ? d.srsRev || {} : {}, srsClear: fsrs ? d.srsClear || {} : {}, lvlFloor: Math.max(P.lvlFloor || 0, d.lvlFloor || 0), fsrsStart: d.fsrsStart || P.fsrsStart || Date.now() });
         delete P.exam; delete P.srsDay; delete P.fsrsNotice;
         [...ET.SRS.REG.keys()].filter(id => /^gap:/.test(id)).forEach(ET.SRS.unregister); ET.gapSync();
@@ -38023,7 +38254,7 @@ window.ET = window.ET || {};
     $('#reset').onclick = async () => {
       if (!(await ET.ask('Gesamten Fortschritt löschen? Fälle samt Auswertungen, Karten, Quiz, Prüfungen, Level, Abzeichen und Lernserie sind danach weg. Deine Notizen, Begriffe und Einstellungen bleiben. Zurückholen geht nur mit einer Sicherung; die gespeicherten Auswertungen sind darin nicht enthalten.', 'Löschen', 'Abbrechen', 'bad'))) return;
       [...ET.SRS.REG.keys()].filter(id => /^gap:/.test(id)).forEach(ET.SRS.unregister); ET.SRS.logClear();
-      Object.assign(P, { best: {}, runs: [], ekg: {}, cpr: {}, lern: {}, lernSeen: {}, heranSeen: {}, fallquiz: {}, klausur: {}, skills: {}, skillsL: {}, uebergabe: {}, szenarien: {}, badges: {}, days: {}, gaps: {}, srs: {}, srsRev: {}, srsClear: {}, cprRuns: [], exams: [] });
+      Object.assign(P, { best: {}, runs: [], ekg: {}, cpr: {}, lern: {}, lernSeen: {}, heranSeen: {}, fallquiz: {}, klausur: {}, skills: {}, sichtung: {}, skillsL: {}, uebergabe: {}, szenarien: {}, badges: {}, days: {}, gaps: {}, srs: {}, srsRev: {}, srsClear: {}, cprRuns: [], exams: [] });
       delete P.exam; delete P.srsDay; delete P.lvlFloor; delete P.lvlSeen; if (ET.fcDebClear) ET.fcDebClear();
       save(false); updateGapBadge(); render(); };   // save(false): Löschen ist kein Lerntag
     if ($('#inst')) $('#inst').onclick = installApp;

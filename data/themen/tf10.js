@@ -966,6 +966,18 @@ window.ET_LERN.themen.push(
         'Nur zwei Dinge werden behandelt: **Atemweg frei machen und starke Blutungen stoppen**. Kein Zugang, keine Infusion, keine Reanimation, solange zu wenige Helfer da sind.',
         'Jeder bekommt eine **Anhängekarte**. Ändert sich der Zustand, wird **neu gesichtet**. Welcher Algorithmus gilt (PRIOR, mSTaRT), legt dein Rettungsdienst fest.'
       ], q: 'PRIOR-Algorithmus der DGKM/BBK in: Notfallsanitäter – Retten Abb. 41.4 (am Bild geprüft) und Kap. 41.1.4' },
+      { t: 'PRIOR: Woran du ein „Ja“ erkennst', tab: [['Schritt', 'Zeichen'],
+        ['Blutung', 'lebensbedrohend, auch **innere Blutung**'],
+        ['A', 'bewusstlos; Atemweg verlegt oder in Gefahr'],
+        ['B', 'Atemstillstand, deutlich gestörte Atemfrequenz, lautes krankhaftes Atemgeräusch'],
+        ['C', '**kein Radialispuls**, deutlich verzögerte Nagelbettfüllung, starke Blutung'],
+        ['D', 'desorientiert bis somnolent, folgt einfachen Anweisungen nicht'],
+        ['E', 'starke Schmerzen an **Thorax, Abdomen oder Becken**']
+      ], p: [
+        'PRIOR nennt **keine Zahlen**, zum Beispiel keine Grenze für die Atemfrequenz. Es zählt, was deutlich auffällt.',
+        'Bei Kindern können zusätzlich auf Rot hinweisen: Zyanose (A), Nasenflügeln (B), Blässe (C), Lethargie (D), punktförmige Hauteinblutungen (E).',
+        'Wer gehen kann, ist **nicht automatisch grün**: Starke Brustschmerzen oder Verwirrtheit werden vorher abgefragt und sind rot.'
+      ], q: 'PRIOR-Indikatoren, BBK / DGKM' },
       { t: 'Raumordnung beim MANV', tab: [['Ort', 'Aufgabe'],
         ['Gefahrenbereich', 'nur Feuerwehr oder Polizei, sie holen die Verletzten heraus'],
         ['Patientenablage', 'erster Sammelplatz **außerhalb** der Gefahr: Vorsichtung und Sofortmaßnahmen'],
@@ -1011,7 +1023,7 @@ window.ET_LERN.themen.push(
       { gilt: 'Die SAA Achsengerechte Immobilisation regelt die **Reposition von Frakturen**; die HWS-Regel ist S3 / Lehrbuch.', lb: 'HWS-Regel beim SHT als „SAA Achsengerechte Immobilisation“' },
       { gilt: 'BPR Polytrauma nennt **Sturz > 3 m, Ejektion, Fraktur langer Röhrenknochen**, nicht den Tod eines Insassen.', lb: 'Schockraum bei „Tod eines Insassen“' }
     ],
-    links: [['inv', 'tourniquet'], ['inv', 'becken'], ['inv', 'achse'], ['score', 'nexus'], ['algo', 'blutung'], ['algo', 'schock'], ['fall', 'trauma'], ['fall', 'spannungspneu'], ['fall', 'becken'], ['fall', 'wirbelsaeule'], ['fall', 'co'], ['fall', 'strom'], ['fall', 'venacava'], ['fall', 'hypothermie'], ['fall', 'alkylphosphat']],
+    links: [['sicht', ''], ['inv', 'tourniquet'], ['inv', 'becken'], ['inv', 'achse'], ['score', 'nexus'], ['algo', 'blutung'], ['algo', 'schock'], ['fall', 'trauma'], ['fall', 'spannungspneu'], ['fall', 'becken'], ['fall', 'wirbelsaeule'], ['fall', 'co'], ['fall', 'strom'], ['fall', 'venacava'], ['fall', 'hypothermie'], ['fall', 'alkylphosphat']],
     quellen: ['Themenfeld-10-Kompendium, PDF-S. 16–21', 'SAA/BPR 2025, PDF-S. 29–31, 73–74, 154']
   },
   {
