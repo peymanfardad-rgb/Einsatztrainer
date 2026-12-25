@@ -2004,3 +2004,10 @@ body.ptag .tabbar .badge,body.ptag .nav .badge{display:none}
 .score small{text-wrap:balance}
 .kresb .klab{margin:12px 0 4px}.kpl li{padding:6px 0;background:none}.kresl .kpl li.ok .ic{color:var(--good)}.kresl .kpl li.none .ic{color:var(--muted)}
 #klistd .ho{gap:8px}#klistd :is(.note,.klab){margin:0}
+
+/* Kritik 16, Teil 2: Termine je Prüfungsteil, Knopfleiste auch am PC unten */
+.ptermine{border:0;margin:0;padding:0;min-width:0}.ptermine legend{padding:0;font-weight:650}.ptermine .note{margin:4px 0 8px}
+.ptermine .field{flex-wrap:nowrap;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;border-top:1px solid var(--line);margin:0}.ptermine input{min-height:44px;width:170px;min-width:0;flex:0 1 170px;border-radius:8px;border:1px solid var(--field);background:var(--surface);color:var(--ink);font:inherit;padding:0 10px}
+.plform>.field{border-top:1px solid var(--line);padding-top:8px}
+#ptrotz .row{margin:4px 0 12px}#pdate .ptermine .note{margin-top:0}
+@media (min-width:760px){body.playing .kbar{position:sticky;bottom:0;z-index:12;padding:10px 0 14px;background:var(--bg);border-top:1px solid var(--line)}}

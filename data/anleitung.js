@@ -46,7 +46,7 @@ window.ET_ANLEITUNG = {
           ['Mündliche Prüfung', 'Prüfungsgespräche zu den drei Themenbereichen: Fall lesen, jede Frage laut beantworten (die Sprechzeit läuft mit), mit den Kernpunkten vergleichen und auf die Nachfrage der Prüferin antworten. Wer lieber schreibt, wählt „Stichworte schreiben“. „Ganze mündliche Prüfung üben“ nimmt je ein Gespräch aus jedem Bereich'],
           ['Praktische Prüfung', '„Prüfungstag“ mit vier Fällen (internistisch, Trauma, Reanimation, ein weiterer) und Fachgespräch nach jedem Fall; bei einem Fall kommen Zielklinik, Anmeldung und Übergabe dazu. In jedem Modul geht auch nur ein Fall mit Fachgespräch (etwa 20 Minuten)'],
           ['Eigene Notizen zu Fachwörtern', 'in Falltext, Frage, Kernpunkten und Musterlösung ein Wort markieren und „Notiz“ tippen; alle Notizen stehen unter Wissen → „Meine Begriffe“'],
-          ['Prüfungssimulation', 'Fall, 30 Fragen und Megacode mit Bericht']
+          ['Schnelltest', 'Fall, 30 Fragen und Megacode mit Bericht']
         ] },
         { name: 'Einsatz', href: '#/einsatz-ordner', icon: '💊', text: 'Schnell nachschlagen im Dienst. Die Suche oben findet Medikamente, Scores, Algorithmen und Maßnahmen; bei einem Tippfehler schlägt sie vor, was du meintest („Meintest du: …“). Jede Suche merkt sich deinen Begriff, solange die App offen ist: Treffer öffnen, zurück – Begriff und Treffer stehen noch da. Antippen markiert ihn, Tippen ersetzt ihn.', items: [
           ['Medikamente & Dosisrechner', 'jede Anwendung nach SAA/BPR 2025, Dosis für Alter und Gewicht – nie über der Höchstdosis; die Kontraindikationen stehen offen über der Dosis; fehlt ein Medikament auf dem RTW Köln, steht das gleich darüber, mit Knöpfen zu den Alternativen an Bord'],

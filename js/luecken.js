@@ -111,7 +111,7 @@ window.ET = window.ET || {};
     const deckName = (id) => { const x = S.info(id), d = (ET.DECK_NAMES || []).find(n => n[0] === x.deck); return d ? d[2] : x.deck; };
     // Kritik 9, F2: Intro in einem Satz ohne Fachjargon; Lernen, Einstellung und „Schwierige Karten“ erst, wenn es Inhalt gibt
     const empty = !all.length;
-    app().innerHTML = `<div class="pagehead"><h1>Wissenslücke</h1><p>Hier landen automatisch deine Fehler aus Fällen, Megacode, EKG-Trainer, Quiz und Prüfungssimulation – sie kommen als Karteikarten wieder, bis sie sitzen.</p></div>
+    app().innerHTML = `<div class="pagehead"><h1>Wissenslücke</h1><p>Hier landen automatisch deine Fehler aus Fällen, Megacode, EKG-Trainer, Quiz und Schnelltest – sie kommen als Karteikarten wieder, bis sie sitzen.</p></div>
       ${empty ? `<section class="panel empty-state"><p>Noch keine Wissenslücken.</p><p>Spiele einen Fall (<a href="#/faelle">Training → Fälle</a>) oder mache ein Quiz (<a href="#/themenfelder">Wissen → Themenfelder</a>) – Fehler landen automatisch hier.</p></section>`
         : (ET.srsPanel ? ET.srsPanel(isGap, '#/luecken/lernen', 'Wissenslücke') : '')}
       ${hard.length ? `<details class="panel" id="hardp"><summary><b>Schwierige Karten (${hard.length})</b><span class="note"> · alle Karten, die du mindestens 2× vergessen hast</span></summary>

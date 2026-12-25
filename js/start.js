@@ -37,7 +37,7 @@ window.ET = window.ET || {};
     const cpr = CPR_SCEN.find(x => P.cpr[x.id] == null) || CPR_SCEN.find(x => P.cpr[x.id] < 85);
     if (cpr) vor({ i: '❤️', t: `Megacode: ${cpr.title}`, d: P.cpr[cpr.id] == null ? 'Noch nicht gespielt.' : `Bestwert ${P.cpr[cpr.id]} %.`, h: `#/reanimation/megacode/${cpr.id}` });
     const lastExam = (P.exams || []).slice(-1)[0];
-    if (P.runs.length >= 5 && (!lastExam || Date.now() - lastExam.at > 7 * 864e5)) vor({ i: '📝', t: 'Prüfungssimulation', d: lastExam ? 'Letzte Simulation ist über eine Woche her.' : 'Fall, 30 Fragen und Megacode.', h: '#/pruefung/simulation' });
+    if (P.runs.length >= 5 && (!lastExam || Date.now() - lastExam.at > 7 * 864e5)) vor({ i: '📝', t: 'Schnelltest', d: lastExam ? 'Letzter Schnelltest ist über eine Woche her.' : 'Fall, 30 Fragen und Megacode.', h: '#/pruefung/simulation' });
     const seite = weak && !noData && weak.f.subs.map(x => x[0]).find(s => ET.THEMEN && ET.THEMEN[s] && !(P.lernSeen || {})[s]);
     if (seite) vor({ i: '📖', t: `Lesen: ${ET.SUBS[seite].name}`, d: 'Lernseite aus deinem schwächsten Themenfeld, noch ungelesen.', h: '#/lernen/thema/' + seite });
     const sk = ET.planNextSkill && P.runs.length ? ET.planNextSkill() : null, skAt = sk && ((P.skills || {})[sk.id] || {}).at;
@@ -87,13 +87,13 @@ window.ET = window.ET || {};
     // Kritik 14, F10: jede Lernaktivität zählt (Quiz, Karten, Megacode, EKG – core.js zählt sie in P.days), nicht nur ein Fall;
     // wer schon gelernt, aber noch keinen Fall gespielt hat, sieht das normale Heute (fällige Karten) mit „Ersten Fall spielen“ als Hauptknopf
     const active = P.runs.length || Object.keys(P.days || {}).length;
-    const welcome = !active && !P.welcomeDone && !sv && firstCase;
-    const firstBtn = !P.runs.length && !sv && firstCase ? `<a class="btn primary big" href="#/fall/${firstCase.id}" id="firstCase" title="Ein leichter Fall zum Einstieg">Ersten Fall spielen: ${esc(firstCase.title)}</a>` : '';
+    const tl = ET.klDaysLeft ? ET.klDaysLeft() : null, ptag = tl != null && tl >= 0 && tl <= 2 && ET.planTag; document.body.classList.toggle('ptag', !!ptag && tl === 0);   // Prüfungstag und die zwei Tage davor (Kritik 15, F9)
+    const kr = ET.klResume ? ET.klResume() : '';   // angefangene Prüfungsübung: dann ist „Weitermachen“ der einzige blaue Knopf
+    const welcome = !active && !P.welcomeDone && !sv && firstCase && !ptag && !kr && !(P.klausur && P.klausur.plan);
+    const firstBtn = !P.runs.length && !sv && firstCase ? `<a class="btn ${kr ? '' : 'primary '}big" href="#/fall/${firstCase.id}" id="firstCase" title="Ein leichter Fall zum Einstieg">Ersten Fall spielen: ${esc(firstCase.title)}</a>` : '';
     // nach einem schwachen Fall (< 65 %): „Nochmal“ ist der Hauptknopf, der Zufallsfall daneben (Impeccable Kritik 4, F10)
     const retry = !sv && lastCase && lastRun.pct < 65;
-    // Prüfungstag und die zwei Tage davor (Kritik 15, F9); mit Lernplan ist der nächste offene Punkt der Hauptknopf (F25)
-    const tl = ET.klDaysLeft ? ET.klDaysLeft() : null, ptag = tl != null && tl >= 0 && tl <= 2 && ET.planTag; document.body.classList.toggle('ptag', !!ptag && tl === 0);
-    const kr = ET.klResume ? ET.klResume() : '';   // angefangene Prüfungsübung: dann ist „Weitermachen“ der einzige blaue Knopf
+    // mit Lernplan ist der nächste offene Punkt der Hauptknopf (Kritik 15, F25)
     const lastBtn = lastCase ? `<a class="btn ${retry && !kr ? 'primary ' : ''}big" href="#/fall/${lastCase.id}" id="lastCase" title="Den zuletzt gespielten Fall noch einmal spielen"><span>${retry ? 'Nochmal' : 'Letzter Fall'}: ${esc(lastCase.title)}${retry ? ` <small>(${lastRun.pct}&nbsp;%)</small>` : ''}</span></a>` : '';
     const pn = !kr && !sv && !ptag && !welcome && ET.planNext ? ET.planNext() : null, plan = !!(pn || (ET.planNext && ET.planNext()));
     const pnBtn = pn && !pn.fertig ? `<div class="row"><a class="btn primary big" href="${pn.h}" id="plnext"><span><b>${esc(pn.t)}</b><small>Als Nächstes in deinem Lernplan</small></span></a></div>` : '';

@@ -27,7 +27,7 @@ window.ET = window.ET || {};
       ['📖', 'Lernseiten gelesen', Object.keys(P.lernSeen || {}).length * 10, '10 XP je Lernseite'],
       ['🖐️', 'Skill-Trainer', vals(P.skills).reduce((s, r) => s + Math.round(((r && r.best) || 0) / 10), 0), 'bis 10 XP je Skill (Bestwert im Prüfungsmodus)'],
       ['📈', 'EKG-Trainer', vals(P.ekg).reduce((s, v) => s + (+v || 0) * 2, 0), '2 XP je Punkt im besten Durchgang'],
-      ['📝', 'Prüfungssimulation', (P.exams || []).reduce((s, e) => s + 30 + (e.pass ? 50 : 0), 0), '30 XP je Prüfung, +50 bestanden']
+      ['📝', 'Schnelltest', (P.exams || []).reduce((s, e) => s + 30 + (e.pass ? 50 : 0), 0), '30 XP je Test, +50 am Trainingsziel']
     ];
   }
   const totalXP = () => xpParts().reduce((s, p) => s + p[2], 0);
@@ -89,7 +89,7 @@ window.ET = window.ET || {};
     ['karten100', '🃏', 'Kartenprofi', '100 Karteikarten gelernt', () => learnedCards() >= 100],
     ['luecke25', '🧩', 'Lückenschließer', '25 Karten aus der Wissenslücke gelernt', () => learnedCards('luecke') >= 25],
     ['karten7', '🗓️', 'Dranbleiber', 'An 7 Tagen alle fälligen Karten erledigt', () => Object.keys(P.srsClear || {}).length >= 7],
-    ['pruefung', '📝', 'Prüfung bestanden', 'Eine Prüfungssimulation bestanden', () => (P.exams || []).some(e => e.pass)],
+    ['pruefung', '📝', 'Schnelltest geschafft', 'Im Schnelltest jede Station am Trainingsziel', () => (P.exams || []).some(e => e.pass)],
     ['serie3', '🔥', 'Am Ball', '3 Tage in Folge gelernt', () => bestStreak() >= 3],
     ['serie7', '🔥', 'Wochenserie', '7 Tage in Folge gelernt', () => bestStreak() >= 7],
     ['serie30', '🌟', 'Monatsserie', '30 Tage in Folge gelernt', () => bestStreak() >= 30]
@@ -105,7 +105,7 @@ window.ET = window.ET || {};
   // nach jedem Seitenwechsel: neue Abzeichen / neues Level melden, Kopfzeilen-Chip aktualisieren
   // quiet: nichts einblenden, sondern die Meldungen zurückgeben (Auswertung zeigt sie im Ergebnis, Impeccable Kritik 4, F9)
   function check(opt) {
-    const quiet = !!(opt && opt.quiet), msgs = [];
+    const quiet = !!(opt && opt.quiet), msgs = []; if (!quiet && /^#\/pruefung\/(lauf|quiz|praxis\/gespraech)/.test(location.hash)) return msgs;   // nicht über eine laufende Prüfungsfrage legen; Meldung kommt auf der nächsten Seite
     const say = (h, txt) => quiet ? msgs.push(txt) : toast(h);
     P.badges = P.badges || {};
     const fresh = BADGES.filter(b => !P.badges[b[0]] && b[4]());

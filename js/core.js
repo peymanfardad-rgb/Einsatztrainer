@@ -265,7 +265,7 @@ window.ET = window.ET || {};
   document.addEventListener('focusin', (e) => { const t = e.target, ap = $('#app'); if (!ap || !ap.contains(t) || t.closest('.kbar') || t.getAttribute('tabindex') === '-1' || !t.matches(':focus-visible') || (t.matches('input,textarea') && matchMedia('(pointer: coarse)').matches)) return;
     requestAnimationFrame(() => { if (document.activeElement !== t) return; let oben = 0, unten = innerHeight; const r = t.getBoundingClientRect();
       ['body>header.top', '.qsticky'].forEach(s => { const x = $(s), c = x && getComputedStyle(x); if (!x || !/sticky|fixed/.test(c.position) || x.contains(t)) return; const b = x.getBoundingClientRect(); if (b.height && b.top <= oben + 1) oben = Math.max(oben, b.bottom); });
-      ['.kbar', '.tabbar'].forEach(s => { const x = $(s); if (!x || getComputedStyle(x).position !== 'fixed') return; const b = x.getBoundingClientRect(); if (b.height && b.top > innerHeight / 2) unten = Math.min(unten, b.top); });
+      ['.kbar', '.tabbar'].forEach(s => { const x = $(s); if (!x || !/fixed|sticky/.test(getComputedStyle(x).position)) return; const b = x.getBoundingClientRect(); if (b.height && b.top > innerHeight / 2) unten = Math.min(unten, b.top); });
       if (r.top < oben + 4) scrollBy(0, r.top - oben - 12); else if (r.bottom > unten - 4) scrollBy(0, Math.min(r.bottom - unten + 12, r.top - oben - 12)); }); });
   // Kritik 12, F4: Querverweis unter den Treffern – dieselbe Suche im anderen Tab (Begriff wird mitgenommen)
   const crossSearch = (box, q, n, o) => {
