@@ -369,7 +369,7 @@ window.ET = window.ET || {};
     const h = (e) => {
       if (e.ctrlKey || e.metaKey || e.altKey || document.querySelector('dialog[open]') || /^(INPUT|TEXTAREA|SELECT)$/.test((e.target || {}).tagName || '')) return;
       if (/^[1-9]$/.test(e.key)) { const b = $$(opt)[+e.key - 1]; if (b && !b.disabled) { e.preventDefault(); b.click(); } }
-      else if (e.key === 'Enter' && !(e.target && e.target.closest && e.target.closest('button, a'))) { const b = $$(next).find(x => !x.disabled && !x.hidden); if (b) { e.preventDefault(); b.click(); } }
+      else if (e.key === 'Enter' && !(e.target && e.target.closest && e.target.closest('button, a, summary, label'))) { const b = $$(next).find(x => !x.disabled && !x.hidden); if (b) { e.preventDefault(); b.click(); } }
     };
     document.addEventListener('keydown', h); setCleanup(() => { document.removeEventListener('keydown', h); if (extra) extra(); });   // extra: weiteres Aufräumen der Seite (setCleanup merkt sich nur eine Funktion)
   };

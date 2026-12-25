@@ -1968,7 +1968,7 @@ details.kbvoll{border:0;border-top:1px solid var(--line);border-radius:0;padding
 .badge{font-size:.75rem}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) :is(.tabbar,.nav) .badge{color:#2A0B08}}
 :root[data-theme="dark"] :is(.tabbar,.nav) .badge{color:#2A0B08}
-@media (prefers-reduced-motion: reduce){.kmust>summary::after{transition:none}}
+@media (prefers-reduced-motion: reduce){.kmust>summary::after,details.panel>summary::after{transition:none}}
 :is(#presume,#presume2) :is(b,small){display:block}:is(#presume,#presume2) small{font-weight:500;font-size:.86rem;margin-top:2px}
 @media (max-width:480px){#presume,#presume2{width:100%;text-align:left;justify-content:flex-start}.klage .scsum{display:none}}
 
@@ -2035,5 +2035,5 @@ body.ptag .tabbar .badge,body.ptag .nav .badge{display:none}
 /* Kritik 17 (1.189.0): eine Antwort = runde Marke; auch vertretbare Maßnahme; PRIOR-Liste während der Übung; schmale Spalte am Computer */
 .mc.eins .box{border-radius:50%}.mc.eins .mco.missed::after{content:"Richtig wäre"}.mc.eins .mco.missed.besser::after{content:"Besser"}.mc.eins .mco.auch::after{content:"Auch vertretbar";margin-left:auto;flex:none;align-self:center;font-size:.8rem;font-weight:700;padding-left:8px;color:var(--good)}.mco.neutral.auch{opacity:1}
 .sipr{margin-top:14px}.siprw{margin-top:6px}.siprior li.ent{margin:0 -10px;padding:10px;border:2px solid var(--accent);border-radius:10px;background:var(--accent-soft)}.siprior li.ent+li{border-top:0}.sient{display:block;font-size:.86rem;font-weight:700;color:var(--accent)}.siwas{display:block;font-size:.92rem;font-weight:600}
-.schmal.stack>*,.panel.schmal{max-width:760px}.schmal .panel>p,.schmal .teach li,.schmal .siprior .why{max-width:66ch}.schmal .panel>p:first-child{margin-top:0}
+.schmal.stack>*,.panel.schmal,.qsticky.schmal,body:not(.playing) .kbar.schmal{max-width:760px}@media (min-width:760px){.kbar.schmal{max-width:760px}}.schmal .panel>p,.schmal .teach li,.schmal .siprior .why,.schmal .kresb p,.schmal .siprw p,.schmal .sib,.schmal .sisz p,.schmal .sifbx p,.schmal .kmust>p{max-width:54ch}.schmal .panel.center>p{margin-inline:auto}.schmal .btn.big{padding-block:10px}.siprior li[data-k="0"]{border-top:2px solid var(--field)}.sirk{margin-bottom:10px;border-bottom:1px solid var(--line)}.mvw.no{color:var(--bad)}.mvzl .mvw{min-width:44px}.schmal .panel>p:first-child{margin-top:0}
 @media (min-width:760px){#sifb{scroll-margin-top:120px}}
