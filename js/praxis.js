@@ -121,7 +121,7 @@ window.ET = window.ET || {};
       <details class="panel klage"><summary><b>${esc(titel(s))}</b><span class="scsum">Dein Fall</span></summary><p>${esc(c.alarm.split('\n')[0])}</p><p>${esc(c.scene)}</p></details>${prot}`;
     // eigenes Protokoll zum Nachsehen (F18): Befunde, Werte, Maßnahmen – nie die Verdachtsdiagnose
     const dbf = debrief(s), prot = s.k === 'rea' ? (s.ev && s.ev.lg ? `<details class="panel klage"><summary><b>Dein Protokoll</b></summary><ol class="pxlog">${s.ev.lg.map(l => `<li>${esc(l)}</li>`).join('')}</ol></details>` : '') : dbf && ET.ueProtokoll ? ET.ueProtokoll(c, dbf.run) : '';
-    const up = () => { scrollTo(0, 0); ET.softFocus(null, $('.ktask h2')); };
+    const up = () => { scrollTo(0, 0); ET.headFocus($('.ktask h2')); };
     function ask() {
       const q = g.q[g.i]; sp0 = Date.now();
       app().innerHTML = head(`<b id="clk">${mmss(spoken())}</b> Sprechzeit · Frage ${g.i + 1} von ${n}`) + `<section class="panel quiz ktask"><p class="eyebrow">${q.refl ? 'Reflexion' : 'Prüfungsfrage'}</p><h2 class="qq">${esc(q.q)}</h2>

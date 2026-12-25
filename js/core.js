@@ -74,11 +74,15 @@ window.ET = window.ET || {};
   });
   const tblObs = () => { tblRoles(document.body); new MutationObserver(ms => ms.forEach(m => m.addedNodes.forEach(n => { if (n.nodeType === 1) tblRoles(n.matches('table') ? n.parentNode : n); }))).observe(document.body, { childList: true, subtree: true }); };
   if (document.body) tblObs(); else document.addEventListener('DOMContentLoaded', tblObs);
+  let drawn = null;   // zuletzt gezeichnete Adresse
   function render() {
     saveSearches(); searches = []; searchBack = false;
     revisit = !NAV || navType === 'traverse' || navType === 'reload';   // Zurück / Vor / Neuladen → Suchbegriff wiederherstellen
     if (cleanup) { try { cleanup(); } catch (e) { } cleanup = null; }
     const path = (location.hash || '#/').slice(1) || '/';
+    // Kritik 16, F55: dieselbe Seite neu gezeichnet (z. B. „Speichern“) → Fokus zurück auf denselben Knopf, sonst auf die Überschrift
+    const fa = document.activeElement, fid = drawn === path && fa && fa !== document.body && $('#app') && $('#app').contains(fa) ? fa.id || ' ' : ''; drawn = path;
+    if (fid) requestAnimationFrame(() => { if (document.activeElement !== document.body) return; const n = document.getElementById(fid); if (n && n.matches('button,a,select,summary')) n.focus({ preventScroll: true }); if (document.activeElement === document.body) focusPage(); });
     // Abzeichen / Level zuerst prüfen, damit die Seite schon den neuen Stand zeigt
     if (ET.gameCheck) ET.gameCheck();
     for (const [re, fn] of routes) { const m = path.match(re); if (m) { const tb = tabFor(path); if (tb) curTab = tb; fn(...m.slice(1).map(decodeURIComponent)); crumb(path); if (!PROFIL.some(p => path.startsWith(p))) lastMain = path; navState(path); requestAnimationFrame(() => setTitle()); if (ET.updateGapBadge) ET.updateGapBadge(); if (ET.updateSrsBadge) ET.updateSrsBadge(); return; } }
@@ -255,6 +259,14 @@ window.ET = window.ET || {};
     if (el === head && !el.hasAttribute('tabindex')) el.setAttribute('tabindex', '-1'); el.focus({ preventScroll: !fine });
     // Kritik 12, F6: auf dem Handy Rückmeldung samt „Weiter“-Knopf ins Bild holen (der Knopf klebt unten über der Tab-Leiste)
     if (!fine) { const box = (btn || head).closest('.fb, #fb') || btn || head; box.scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); } };
+  // Kritik 16, F54: nächste Aufgabe / Auswertung → Fokus auf die Überschrift, auch mit Maus und Tastatur
+  ET.headFocus = (h) => { if (!h) return; if (!h.hasAttribute('tabindex')) h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); };
+  // Kritik 16, F56: mit der Tab-Taste angesprungene Elemente nie hinter Kopfzeile, Uhr, Knopfleiste oder Tab-Leiste lassen
+  document.addEventListener('focusin', (e) => { const t = e.target, ap = $('#app'); if (!ap || !ap.contains(t) || t.closest('.kbar') || t.getAttribute('tabindex') === '-1' || !t.matches(':focus-visible') || (t.matches('input,textarea') && matchMedia('(pointer: coarse)').matches)) return;
+    requestAnimationFrame(() => { if (document.activeElement !== t) return; let oben = 0, unten = innerHeight; const r = t.getBoundingClientRect();
+      ['body>header.top', '.qsticky'].forEach(s => { const x = $(s), c = x && getComputedStyle(x); if (!x || !/sticky|fixed/.test(c.position) || x.contains(t)) return; const b = x.getBoundingClientRect(); if (b.height && b.top <= oben + 1) oben = Math.max(oben, b.bottom); });
+      ['.kbar', '.tabbar'].forEach(s => { const x = $(s); if (!x || getComputedStyle(x).position !== 'fixed') return; const b = x.getBoundingClientRect(); if (b.height && b.top > innerHeight / 2) unten = Math.min(unten, b.top); });
+      if (r.top < oben + 4) scrollBy(0, r.top - oben - 12); else if (r.bottom > unten - 4) scrollBy(0, Math.min(r.bottom - unten + 12, r.top - oben - 12)); }); });
   // Kritik 12, F4: Querverweis unter den Treffern – dieselbe Suche im anderen Tab (Begriff wird mitgenommen)
   const crossSearch = (box, q, n, o) => {
     if (!box || !q || !n) return '';   // keine Treffer drüben → kein Verweis ins Leere

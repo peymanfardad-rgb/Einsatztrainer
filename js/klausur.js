@@ -100,47 +100,54 @@ window.ET = window.ET || {};
   }
   const withTasks = () => Object.entries(PR.module).filter(([id, m]) => m.dat && !isM(id));   // Schnellstart: nur schriftlich, die mündliche Prüfung hat eigene Knöpfe
   const klTeile = () => PR.teile.filter(t => t.art === 'Schriftlich' && t.module.some(m => PR.module[m].dat));   // Klausuren mit offenen Aufgaben
-  const lauf = () => K().lauf;
+  // Zwei Plätze (Kritik 16, F7): K().lauf = aktive Übung, K().pause = die andere (eine lange ab 45 Minuten, eine kurze)
+  const lauf = () => K().lauf, lang = (L) => L.min >= 45;
+  const wechsel = () => { const a = K().lauf, p = K().pause; if (!p) return; K().lauf = p; if (a) K().pause = a; else delete K().pause; save(false); };
+  const beantw = (L) => L.ids.filter(id => ((L.txt || {})[id] || '').trim() || (L.pap || {})[id]).length;
+  const stand = (L) => istExam(L) ? (L.ph === 'k' ? 'Auswertung offen' : `${beantw(L)} von ${L.ids.length} beantwortet · noch ${restMin(L)} Minuten, die Uhr steht`) : `${L.m ? 'Frage' : 'Aufgabe'} ${L.i + 1} von ${L.ids.length}`;
   // Angefangene Übung fortsetzen: Prüfung, Prüfungsteil, Modul und „Heute“ (F10), mit Restzeit bei Übungen mit Uhr
-  const resumeHTML = () => { const L = lauf(); if (!L) return ET.praxisResume ? ET.praxisResume() : ''; const m = PR.module[L.mod];
-    return `<div class="row"><a class="btn primary big" href="#/pruefung/lauf" id="presume"><span><b>Weitermachen</b><small>${esc(m ? m.t : L.m ? 'Mündliche Prüfung' : 'Klausur')} · ${L.ph === 'k' && istExam(L) ? 'Auswertung' : (L.m ? 'Frage' : 'Aufgabe') + ' ' + (L.i + 1) + ' von ' + L.ids.length}${istExam(L) && L.ph === 'w' ? ` · noch ${restMin(L)} Minuten` : ''}</small></span></a></div>`; };
+  const resumeHTML = () => { const L = lauf(), p = K().pause; if (!L) return ET.praxisResume ? ET.praxisResume() : '';
+    return `<div class="row"><a class="btn primary big" href="#/pruefung/lauf" id="presume"><span><b>Weitermachen</b><small>${esc(runName(L))} · ${stand(L)}</small></span></a>${p ? `<a class="btn big" href="#/pruefung/lauf/andere" id="presume2"><span><b>${lang(p) ? 'Zur pausierten Prüfung' : 'Zur kurzen Übung'}</b><small>${esc(runName(p))} · ${stand(p)}</small></span></a>` : ''}</div>`; };
   // Bereitschaft je Prüfungsteil (Kritik 15): jeder Teil muss für sich bestanden werden, darum zeigt die Startseite sie einzeln
   function bereit(t) {
-    if (t.art === 'Praktisch') { const h = (K().praxisH || []).flatMap(e => e.st), ks = t.module.map(m => PR.module[m].px), da = ks.filter(k => h.some(s => s.k === k)), ok = ks.filter(k => { const l = h.filter(s => s.k === k).pop(); return l && l.pct >= ZIEL; });
-      return { n: ks.length, da: da.length, ok: ok.length, txt: da.length ? `${da.length} von ${ks.length} Fallarten geübt, ${ok.length} am Trainingsziel` : 'Noch nicht begonnen · 4 Fälle mit Fachgespräch' }; }
+    if (t.art === 'Praktisch') { const h = (K().praxisH || []).flatMap(e => e.st), ks = t.module.map(m => PR.module[m].px), da = ks.filter(k => h.some(s => s.k === k)), ok = ks.filter(k => { const l = h.filter(s => s.k === k).pop(); return l && l.pct >= ZIEL; }), ls = da.map(k => h.filter(s => s.k === k).pop().pct || 0);
+      return { s: ls.length ? Math.round(ls.reduce((a, x) => a + x, 0) / ls.length) : null, px: 1, n: ks.length, da: da.length, ok: ok.length, txt: da.length ? `${da.length} von ${ks.length} Fallarten geübt, ${ok.length} am Trainingsziel` : 'Noch nicht begonnen · 4 Fälle mit Fachgespräch' }; }
     const st = t.module.map(modState), n = st.reduce((s, x) => s + x.tn, 0), da = st.reduce((s, x) => s + x.done, 0), ok = st.reduce((s, x) => s + x.sich, 0), W = t.art === 'Mündlich' ? 'Fragen' : 'Aufgaben';
-    return { n, da, ok, txt: da ? `${da} von ${n} ${W} geübt, ${ok} sicher` : `Noch nicht begonnen · ${n} ${W}` };
+    const l = Object.keys(T()).filter(k => t.module.some(m => PR.module[m].pre && k.startsWith(PR.module[m].pre + '-'))).map(k => T()[k].l || 0);
+    return { s: l.length >= 3 ? Math.round(l.reduce((a, x) => a + x, 0) / l.length) : null, n, da, ok, txt: da ? `${da} von ${n} ${W} geübt, ${ok} sicher` : `Noch nicht begonnen · ${n} ${W}` };
   }
-  const teilRow = (t, b, schwach) => `<a class="hrow pteil" href="#/pruefung/teil/${t.id}"><span class="ti" aria-hidden="true">${ET.ico(t.icon)}</span><span class="ht"><b>${esc(t.n)}${schwach ? '<span class="tag pschw">Schwächster Teil</span>' : ''}</b><span class="why">${esc(b.txt)}</span><span class="pbar" aria-hidden="true"><i style="width:${b.da / b.n * 100}%"></i><i class="ok" style="width:${b.ok / b.n * 100}%"></i></span></span><span class="go" aria-hidden="true">›</span></a>`;
+  const teilRow = (t, b, schwach) => `<a class="hrow pteil" href="#/pruefung/teil/${t.id}"><span class="ti" aria-hidden="true">${ET.ico(t.icon)}</span><span class="ht"><b>${esc(t.n)}${schwach ? '<span class="tag pschw">Schwächster Teil</span>' : ''}</b><span class="why">${esc(b.txt)}</span><span class="pbar" aria-hidden="true"><i style="width:${b.px ? 0 : b.da / b.n * 100}%"></i><i class="ok" style="width:${b.ok / b.n * 100}%"></i></span></span><span class="go" aria-hidden="true">›</span></a>`;
   const runName = (r) => r.min === 120 ? (PR.teile.find(t => t.id === r.teil) || { n: 'Klausur' }).n : r.m && !r.mod ? 'Mündliche Prüfung' : `${plain((PR.module[r.mod] || { t: 'Übung' }).t)}${r.min === 45 ? (r.m ? ' · Gespräch' : ' · Prüfungsfall') : ''}`;
   // Mündliches Modul, das am längsten nicht geübt wurde
   const muendlich = () => { const zu = (m) => Math.max(0, ...Object.keys(T()).filter(k => k.startsWith(PR.module[m].pre + '-')).map(k => T()[k].at || 0)); return PR.teile.find(t => t.id === 'm').module.slice().sort((a, b) => zu(a) - zu(b))[0]; };
-  // Als Nächstes: Lernplan von heute → schwächster Prüfungsteil → Einstieg (eine angefangene Übung steht davor, siehe Route)
-  function naechstes(teile) {
+  // Als Nächstes: Lernplan von heute → schwächster Teil nach Ergebnissen (F4) → noch nicht begonnener Teil → der mit den meisten offenen Aufgaben → Einstieg (eine angefangene Übung steht davor, siehe Route)
+  function naechstes(teile, sw) {
     const pn = ET.planNext && ET.planNext(); if (pn) return pn;
-    const any = teile.some(x => x.b.da), s = teile.slice().sort((a, b) => a.v - b.v)[0];
+    const any = teile.some(x => x.b.da), neu = teile.find(x => !x.b.da), s = sw || neu || teile.slice().sort((a, b) => a.v - b.v)[0];
+    const grund = sw ? `Hier liegst du bisher bei ${s.b.s} %, das ist dein schwächster Teil.` : neu ? 'Diesen Teil hast du noch nicht geübt.' : 'Hier ist noch am meisten offen.';
     if (!any) { const m = ET.planOrder ? ET.planOrder[0] : 'k1-basis'; return { t: `Guter Einstieg: ${plain(PR.module[m].t)}`, d: 'Drei Aufgaben, etwa 15 Minuten. Neu im Thema? Vor den Aufgaben kannst du kurz lesen.', l: 'Drei Aufgaben üben', go: () => begin(15, m) }; }
-    if (s.t.id === 'p') return { t: 'Ein Fall mit Fachgespräch', d: 'Die praktische Prüfung ist gerade dein schwächster Teil. Etwa 20 Minuten.', l: 'Fall auswählen', h: '#/pruefung/praxis' };
+    if (s.t.id === 'p') return { t: 'Ein Fall mit Fachgespräch', d: `${grund} Praktische Prüfung, etwa 20 Minuten.`, l: 'Fall auswählen', h: '#/pruefung/praxis' };
     const m = s.t.id === 'm' ? muendlich() : waehle(s.t.id);
-    return { t: `${s.t.n}: ${plain(PR.module[m].t)}`, d: `${s.t.n} ist gerade dein schwächster Teil. ${s.t.id === 'm' ? 'Drei Fragen, laut beantwortet' : 'Drei Aufgaben'}, etwa 15 Minuten.`, l: s.t.id === 'm' ? 'Drei Fragen üben' : 'Drei Aufgaben üben', go: () => begin(15, m) };
+    return { t: `${s.t.n}: ${plain(PR.module[m].t)}`, d: `${grund} ${s.t.id === 'm' ? 'Drei Fragen, laut beantwortet' : 'Drei Aufgaben'}, etwa 15 Minuten.`, l: s.t.id === 'm' ? 'Drei Fragen üben' : 'Drei Aufgaben üben', go: () => begin(15, m) };
   }
   const TIMES = { 5: ['5 Minuten', 'Eine Aufgabe', 'Eine Frage'], 15: ['15 Minuten', 'Drei Aufgaben', 'Drei Fragen'], 45: ['45 Minuten', 'Ein ganzer Prüfungsfall', 'Ganze mündliche Prüfung'], 120: ['120 Minuten', 'Klausur mit drei Fällen'] };
 
   route(/^\/pruefung$/, () => {
-    const teile = PR.teile.map(t => { const b = bereit(t); return { t, b, v: b.ok / b.n * 10 + b.da / b.n }; }), any = teile.some(x => x.b.da), min = Math.min(...teile.map(x => x.v)), sw = any ? teile.find(x => x.v === min) : null;
-    const n = daysLeft(), tag = n != null && n >= 0 && n <= 2 && ET.planTag ? ET.planTag(n) : '', res = resumeHTML(), nx = res || tag ? null : naechstes(teile), runs = (K().runs || []).slice(-10).reverse(), spr = !!K().sprechen;
+    const teile = PR.teile.map(t => { const b = bereit(t); return { t, b, v: b.ok / b.n * 10 + b.da / b.n }; }), gez = teile.filter(x => x.b.s != null).sort((a, b) => a.b.s - b.b.s), sw = gez.length > 1 && gez[0].b.s < ZIEL && gez[0].b.s < gez[1].b.s ? gez[0] : null;
+    const n = daysLeft(), tag = n != null && n >= 0 && n <= 2 && ET.planTag ? ET.planTag(n) : '', res = resumeHTML(), nx = res || tag ? null : naechstes(teile, sw), kurz = ![lauf(), K().pause].some(L => L && !lang(L)) ? '<button type="button" class="btn" id="p5">Nur 5 Minuten: eine Aufgabe</button>' : '', runs = (K().runs || []).slice(-10).reverse(), spr = !!K().sprechen;
     app().innerHTML = `<div class="pagehead"><h1>Prüfung</h1><p>${n > 0 ? `Noch ${n} ${n === 1 ? 'Tag' : 'Tage'} bis zur Prüfung.` : n === 0 ? 'Heute zählt nur die Prüfung.' : 'Schriftlich, mündlich, praktisch: Hier übst du alle Teile des Staatsexamens.'}</p></div>
-      <div class="stack">${tag ? tag + res : res || `<section class="panel pnext"><h2 class="sh">Als Nächstes</h2><p class="pnt">${esc(nx.t)}</p><p class="note">${esc(nx.d)}</p><div class="row">${nx.h ? `<a class="btn primary big" href="${nx.h}" id="pnx">${esc(nx.l)}</a>` : `<button type="button" class="btn primary big" id="pnx">${esc(nx.l)}</button>`}</div><p class="note"><a class="pmore" href="#/pruefung/plan">${K().plan ? 'Ganzen Lernplan ansehen' : 'Lernplan erstellen: jeden Tag wissen, was dran ist'} →</a></p></section>`}
+      <div class="stack">${tag ? tag + res : res ? res + (kurz ? `<div class="row">${kurz}</div>` : '') : `<section class="panel pnext"><h2 class="sh">Als Nächstes</h2><p class="pnt">${esc(nx.t)}</p><p class="note">${esc(nx.d)}</p><div class="row">${nx.h ? `<a class="btn primary big" href="${nx.h}" id="pnx">${esc(nx.l)}</a>` : `<button type="button" class="btn primary big" id="pnx">${esc(nx.l)}</button>`}${kurz}</div><p class="note"><a class="pmore" href="#/pruefung/plan">${K().plan ? 'Ganzen Lernplan ansehen' : 'Lernplan erstellen: jeden Tag wissen, was dran ist'} →</a></p></section>`}
       <section class="hubg pteile"><h2 class="tileh">Die fünf Prüfungsteile</h2><p class="note">In der Prüfung musst du jeden Teil einzeln bestehen.</p><div class="hubl">${teile.map(x => teilRow(x.t, x.b, sw && x === sw)).join('')}</div></section>
       <details class="panel" id="pselbst"><summary><b>Selbst wählen, nach Zeit</b></summary>
         <div class="kmode" role="group" aria-label="Schreiben oder sprechen?"><button type="button" class="chip${spr ? '' : ' on'}" aria-pressed="${!spr}" data-spr="0">Schreiben</button><button type="button" class="chip${spr ? ' on' : ''}" aria-pressed="${spr}" data-spr="1">Sprechen</button></div>
         <div class="ptimes">${Object.entries(TIMES).filter(([, x]) => !spr || x[2]).map(([m, x]) => `<button type="button" class="btn ptime" data-min="${m}"><b>${x[0]}</b><span>${x[spr ? 2 : 1]}</span></button>`).join('')}</div>
         <div id="pkl" hidden><p>Welche Klausur?</p><div class="row">${klTeile().map(t => `<button type="button" class="btn" data-teil="${t.id}">${esc(t.n)}</button>`).join('')}</div></div></details>
-      ${runs.length ? `<details class="panel"><summary><b>Bisherige Ergebnisse</b><span class="scsum">${(K().runs || []).length}</span></summary>${K().letzt ? '<p><a class="pmore" href="#/pruefung/ergebnis">Letztes Ergebnis mit Lösungen →</a></p>' : ''}<ul class="checks">${runs.map(r => { const p = Math.round(r.p / r.max * 100), c = stufe(p); return `<li class="${c[0]}"><span class="ic" aria-hidden="true">${c[1]}</span><span>${esc(runName(r))}<span class="why">${new Date(r.at).toLocaleDateString('de-DE', { day: 'numeric', month: 'long' })} · ${r.p} von ${r.max} Punkten</span></span><span class="pts">${p} %</span></li>`; }).join('')}</ul></details>` : ''}
+      ${runs.length ? `<details class="panel"><summary><b>Bisherige Ergebnisse</b><span class="scsum">${(K().runs || []).length}</span></summary>${K().letzt ? '<p><a class="pmore" href="#/pruefung/ergebnis">Letztes Ergebnis mit Lösungen →</a></p>' : ''}<ul class="checks">${runs.map(r => { const p = Math.round(r.p / r.max * 100), c = stufe(r.mn != null ? r.mn : p); return `<li class="${c[0]}"><span class="ic" aria-hidden="true">${c[1]}</span><span>${esc(runName(r))}<span class="why">${new Date(r.at).toLocaleDateString('de-DE', { day: 'numeric', month: 'long' })} · ${r.p} von ${r.max} Punkten${r.mn != null && r.mn < ZIEL ? `, schwächster Bereich ${r.mn} %` : ''}</span></span><span class="pts">${p} %</span></li>`; }).join('')}</ul></details>` : ''}
       ${countdown()}
       ${ET.hubRows([['#/pruefung/simulation', '🎯', 'Schnelltest', P.exam ? 'Läuft: zur Übersicht der Stationen' : 'Ein Fall, 30 Ankreuzfragen aus allen Themen und ein Megacode, etwa 65 Minuten']])}
       <details class="panel"><summary><b>So ist die Prüfung geregelt</b></summary><p>Bestanden ist sie nur, wenn jede Klausur, jeder mündliche Themenbereich und jedes Fallbeispiel mindestens „ausreichend“ ist. Jede nicht bestandene Klausur, die mündliche Prüfung und jedes Fallbeispiel kannst du einmal wiederholen.</p><p class="note">§§ 9, 15–17 NotSan-APrV. „Sicher“ heißt in der App: an zwei verschiedenen Tagen mindestens ${ZIEL} %. Das ist ein Trainingsziel, die Prüfungsordnung kennt nur Noten.</p></details></div>`;
     if (nx && nx.go) $('#pnx').onclick = (e) => { e.preventDefault(); nx.go(); };
+    if ($('#p5')) $('#p5').onclick = () => begin(5);
     $$('.ptime').forEach(b => { b.onclick = () => { const m = +b.dataset.min; if (m < 45) return begin(m, spr ? muendlich() : undefined); if (m === 45) { location.hash = spr ? '#/pruefung/start/m' : '#/pruefung/start/45'; return; } $('#pkl').hidden = false; $('#pkl button').focus(); }; });
     $$('[data-spr]').forEach(b => { b.onclick = () => { if (b.dataset.spr === '1') K().sprechen = 1; else delete K().sprechen; save(false); render(); $('#pselbst').open = true; $(`[data-spr="${b.dataset.spr}"]`).focus({ preventScroll: true }); }; });
     $$('#pkl [data-teil]').forEach(b => { b.onclick = () => { location.hash = '#/pruefung/start/120/' + b.dataset.teil; }; });
@@ -201,11 +208,13 @@ window.ET = window.ET || {};
     const teile = klTeile().filter(t => !teil || t.id === teil).map(t => ({ t, at: Math.max(...t.module.map(zu)) })).sort((a, b) => a.at - b.at);
     return teile[0].t.module.filter(m => PR.module[m].dat).map((m, i) => ({ m, i, at: zu(m), r: modState(m).read ? 0 : 1 })).sort((a, b) => a.at - b.at || a.r - b.r || a.i - b.i)[0].m;
   }
-  const frei = async () => { if (!lauf() || await ET.ask('Du hast eine angefangene Übung. Verwerfen und neu beginnen?', 'Verwerfen', 'Weitermachen', 'weg')) return true; location.hash = '#/pruefung/lauf'; return false; };
+  // Verworfen wird nur eine Übung der gleichen Art, und erst wenn die neue wirklich startet (setze); die andere bleibt pausiert (F7)
+  const gleich = (min) => [lauf(), K().pause].find(L => L && lang(L) === (min >= 45));
+  const frei = async (min) => { const alt = gleich(min); if (!alt || await ET.ask(`Noch offen: ${runName(alt)}, ${stand(alt)}. Verwerfen und neu beginnen?`, 'Verwerfen', 'Weitermachen', 'weg')) return true; if (alt !== lauf()) wechsel(); location.hash = '#/pruefung/lauf'; return false; };
   // Aufgabendateien holen; geht es nicht, sagen was hilft, und nochmal versuchen (F29)
   const OFFLINE = 'Die Aufgaben lassen sich gerade nicht laden. Bist du offline? Öffne die App einmal mit Internet, danach geht es auch ohne.';
   async function holen(dats) { for (;;) { try { return await Promise.all(dats.map(load)); } catch (err) { if (!(await ET.ask(OFFLINE, 'Nochmal versuchen', 'Zurück'))) return null; } } }
-  function setze(o) { K().lauf = { i: 0, ph: 'w', txt: {}, chk: {}, ms: 0, ...o }; save(false); if (location.hash === '#/pruefung/lauf') render(); else location.hash = '#/pruefung/lauf'; }
+  function setze(o) { const an = [lauf(), K().pause].find(L => L && lang(L) !== lang(o)); if (an) K().pause = an; else delete K().pause; K().lauf = { i: 0, ph: 'w', txt: {}, chk: {}, ms: 0, ...o }; save(false); if (location.hash === '#/pruefung/lauf') render(); else location.hash = '#/pruefung/lauf'; }
 
   // Zusammenstellung je Übung: { min, mod, teil, dat, ids, m }
   async function stelle(min, mod, fall, teil) {
@@ -225,8 +234,8 @@ window.ET = window.ET || {};
     const dat = PR.teile.find(t => t.art === 'Mündlich').module.map(m => PR.module[m].dat), Ds = await holen(dat); if (!Ds) return null;
     return { min: 45, mod: null, dat, ids: Ds.flatMap(D => shuffle(D.faelle.slice()).sort((a, b) => geuebt(a) - geuebt(b))[0].aufgaben.map(a => a.id)), m: 1, sp: 0 };
   }
-  async function begin(min, mod, fall, teil) { if (!(await frei())) return; const o = await stelle(min, mod, fall, teil); if (o) setze(o); }
-  async function gespraech() { if (!(await frei())) return; const o = await stelleMuendlich(); if (o) setze(o); }
+  async function begin(min, mod, fall, teil) { if (!(await frei(min))) return; const o = await stelle(min, mod, fall, teil); if (o) setze(o); }
+  async function gespraech() { if (!(await frei(45))) return; const o = await stelleMuendlich(); if (o) setze(o); }
 
   // Startseite vor langen Übungen (F2 / F3): erst sagen, was kommt, dann läuft die Uhr. #/pruefung/start/45[/<modul>[/<fall>]] · /120/<teil> · /m
   route(/^\/pruefung\/start\/(45|120|m)(?:\/([\w-]+))?(?:\/([\w-]+))?$/, async (art, a, b) => {
@@ -243,8 +252,8 @@ window.ET = window.ET || {};
           : '<li>Die Uhr startet erst, wenn du auf „Jetzt starten“ tippst. <b>Pause hält sie an.</b></li><li>Du kannst zwischen den Aufgaben springen und früher abgeben.</li><li>Lösungen siehst du erst nach dem Abgeben.</li>'}</ul>
         ${oral ? '' : `<p class="klab" id="kart">Wie antwortest du?</p><div class="kmode" role="group" aria-labelledby="kart">${chips()}</div>`}
         <div class="row"><button type="button" class="btn primary big" id="kstart">Jetzt starten</button></div></section>
-      ${lauf() ? '<p class="note">Du hast noch eine angefangene Übung. Beim Start wirst du gefragt, ob du sie verwerfen willst.</p>' : ''}`;
-    bindChips(null); $('#kstart').onclick = async () => { if (await frei()) setze(o); };
+      ${gleich(o.min) ? `<p class="note">Noch offen: ${esc(runName(gleich(o.min)))}, ${stand(gleich(o.min))}. Beim Start wirst du gefragt, ob du sie verwerfen willst.</p>` : ''}`;
+    bindChips(null); $('#kstart').onclick = async () => { if (await frei(o.min)) setze(o); };
   });
   // „In der App / Auf Papier“; nach dem Umschalten bleibt der Fokus auf dem gewählten Knopf (F65)
   const chips = () => `<button type="button" class="chip${K().papier ? '' : ' on'}" aria-pressed="${!K().papier}" data-pap="0">In der App</button><button type="button" class="chip${K().papier ? ' on' : ''}" aria-pressed="${!!K().papier}" data-pap="1">Auf Papier</button>`;
@@ -259,7 +268,9 @@ window.ET = window.ET || {};
   const mmss = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
   const istExam = (L) => !L.m && L.min >= 45;
   const restMin = (L) => Math.max(1, Math.ceil((L.min * 60e3 - (L.ms || 0)) / 60e3));
+  route(/^\/pruefung\/lauf\/andere$/, () => { wechsel(); location.replace('#/pruefung/lauf'); });
   route(/^\/pruefung\/lauf$/, () => {
+    if (!lauf()) wechsel();
     const L = lauf(); if (!L) { location.replace('#/pruefung'); return; }
     const hash = location.hash;
     app().innerHTML = '<p class="note">Lädt …</p>';
@@ -269,7 +280,7 @@ window.ET = window.ET || {};
     const oral = !!L.m, exam = istExam(L), LIM = L.min * 60e3; let timer = null, sv = null, openLage = null, sp0 = 0, seg = 0, hid = 0, vor = Infinity;
     const W = oral ? 'Frage' : 'Aufgabe';
     const spoken = () => (L.sp || 0) + (sp0 ? Math.round((Date.now() - sp0) / 1000) : 0);   // Sprechzeit dieser Übung in Sekunden
-    L.ids = L.ids.filter(id => find(D, id)); if (!L.ids.length) { delete K().lauf; save(false); location.replace('#/pruefung'); return; }
+    L.ids = L.ids.filter(id => find(D, id)); if (!L.ids.length) { delete K().lauf; wechsel(); save(false); location.replace('#/pruefung'); return; }
     L.i = Math.min(L.i, L.ids.length - 1);
     // Uhr (F1): L.ms = verbrauchte Zeit in ms, seg = Beginn des laufenden Abschnitts. Verlassen der Seite hält sie an.
     if (exam && L.ms == null) L.ms = Math.min(LIM - 60e3, Math.max(0, Date.now() - (L.t0 || Date.now())));   // Übungen aus Versionen bis 1.180
@@ -286,7 +297,7 @@ window.ET = window.ET || {};
     const sit = (a) => a.sit ? `<p class="ksit">${esc(a.sit)}</p>` : '';
     const qHead = (a) => `<p class="eyebrow">${oral ? 'Prüfungsfrage' : esc(a.op)} · ${a.p} Punkte</p><h2 class="qq">${esc(a.q)}</h2>`;
     const bindLage = () => { const d = $('.klage'); if (d) d.querySelector('summary').addEventListener('click', () => { openLage = !d.open; }); };   // nur eigenes Auf-/Zuklappen merken (toggle feuert auch beim ersten Zeichnen)
-    const up = () => { scrollTo(0, 0); ET.softFocus(null, $('.ktask h2')); };
+    const up = () => { scrollTo(0, 0); ET.headFocus($('.ktask h2')); };
     const zu = (i) => { L.i = i; keep(); write(); up(); };
 
     function write() {
@@ -317,11 +328,11 @@ window.ET = window.ET || {};
       d.innerHTML = `<form method="dialog" class="ho"><h2 class="sh">Alle Aufgaben</h2><p class="note">${L.ids.filter(ans).length} von ${L.ids.length} beantwortet</p>${fs.map(f => `<p class="klab">${esc(f.titel)}</p><div class="knos">${L.ids.map((id, i) => find(D, id).f === f ? `<button type="button" class="btn kno${ans(id) ? ' da' : ''}" data-i="${i}"${i === L.i ? ' aria-current="true"' : ''} aria-label="Aufgabe ${i + 1}, ${ans(id) ? 'beantwortet' : 'leer'}">${i + 1}</button>` : '').join('')}</div>`).join('')}
         <div class="askact"><button class="btn primary" value="zu">Weiterschreiben</button><button type="button" class="btn" id="kab">Abgeben</button></div></form>`;
       $$('.kno', d).forEach(b => { b.onclick = () => { d.close(); zu(+b.dataset.i); }; }); $('#kab', d).onclick = () => { d.close(); abgeben(); };
-      d.showModal();
+      d.showModal(); const nu = $('.kno[aria-current]', d); if (nu) nu.focus();
     }
     async function abgeben() {
       const leer = L.ids.map((id, i) => ans(id) ? 0 : i + 1).filter(Boolean);
-      if (leer.length && !(await ET.ask(leer.length === 1 ? `Aufgabe ${leer[0]} ist noch leer. Trotzdem abgeben?` : leer.length === L.ids.length ? 'Alle Aufgaben sind noch leer. Trotzdem abgeben?' : `Noch leer: Aufgaben ${leer.join(', ')}. Trotzdem abgeben?`, 'Abgeben', `Zu Aufgabe ${leer[0]}`, 'weg'))) { zu(leer[0] - 1); return; }
+      if (leer.length && !(await ET.ask(leer.length === 1 ? `Aufgabe ${leer[0]} ist noch leer. Trotzdem abgeben?` : leer.length === L.ids.length ? 'Alle Aufgaben sind noch leer. Trotzdem abgeben?' : leer.length > 5 ? `${leer.length} von ${L.ids.length} Aufgaben sind noch leer. Trotzdem abgeben?` : `Noch leer: Aufgaben ${leer.join(', ')}. Trotzdem abgeben?`, 'Abgeben', `Zu Aufgabe ${leer[0]}`, 'weg'))) { zu(leer[0] - 1); return; }
       submit();
     }
     // Mündlich: erst den Fall in Ruhe lesen, die Sprechzeit beginnt mit der Frage (F32); bei der ganzen Prüfung zugleich Trennseite zwischen den Abschnitten (F33)
@@ -351,24 +362,27 @@ window.ET = window.ET || {};
       app().innerHTML = `<div class="pagehead"><button type="button" class="btn ghost sm" id="klzu">← ${oral ? 'Zum Fall' : 'Zur Aufgabe'}</button><h1 tabindex="-1">Erst kurz lesen</h1><p>${ls.length === 1 ? 'Ein Abschnitt' : ls.length + ' Abschnitte'} zu ${L.ids.length === 1 ? 'deiner ' + W : 'deinen ' + W + 'n'}. Danach antwortest du, ohne nachzusehen.</p></div>
         <div class="stack">${ls.map(o => ET.lernAbschnitt(o.a)).join('')}</div>` + bar(`<button type="button" class="btn primary" id="klgo">Zu den ${W}n</button>`);
       $('#klgo').onclick = $('#klzu').onclick = () => { write(); up(); };
-      scrollTo(0, 0); ET.softFocus(null, $('#app h1'));
+      scrollTo(0, 0); ET.headFocus($('#app h1'));
     }
     function submit(timeUp) { clearInterval(timer); commit(); seg = 0; L.sec = Math.min(L.min * 60, Math.round((L.ms || 0) / 1000)); L.ph = 'k'; L.i = 0; if (timeUp) L.up = 1; keep(); openLage = null; const d = $('#klistd'); if (d && d.open) d.close(); check(); up(); }
 
     function check() {
-      const { f, a } = find(D, L.ids[L.i]), last = L.i + 1 === L.ids.length, own = (L.txt[a.id] || '').trim(), sel = new Set(L.chk[a.id] || []);
+      const { f, a } = find(D, L.ids[L.i]), last = L.i + 1 === L.ids.length, own = (L.txt[a.id] || '').trim(), leer = exam && !ans(a.id), sel = new Set(leer ? [] : L.chk[a.id] || []);
       app().innerHTML = head(`${exam ? 'Auswertung · ' : ''}${W} ${L.i + 1} von ${L.ids.length}`) + (L.up && !L.i ? '<p class="kup" role="status"><b>Die Zeit ist um.</b> Jetzt vergleichst du deine Antworten.</p>' : '') + lageHTML(f, openLage === true) + `
         <section class="panel quiz ktask">${sit(a)}${qHead(a)}
           ${own ? `<h3 class="kh">${oral ? 'Deine Stichworte' : 'Deine Antwort'}</h3><p class="kown">${esc(own).replace(/\n/g, '<br>')}</p>` : ''}
-          <h3 class="kh" id="kpt">Kernpunkte: Was ${oral ? 'hast du sinngemäß gesagt' : 'stand sinngemäß in deiner Antwort'}?</h3><p class="note khint">Tippe jeden Punkt an, den du hattest.</p>
+          ${leer ? `<h3 class="kh">Nicht beantwortet: 0 Punkte</h3><p class="note">Das hätte in deine Antwort gehört:</p><ul class="teach">${a.punkte.map(x => `<li>${rt(x.t)}</li>`).join('')}</ul>
+          ${K().papier || L.pap ? '<div class="row"><button type="button" class="btn" id="kdoch">Doch auf Papier beantwortet</button></div>' : ''}${!last && !ans(L.ids[L.i + 1]) ? '<div class="row"><button type="button" class="btn" id="kskip">Leere Aufgaben überspringen</button></div>' : ''}` : `<h3 class="kh" id="kpt">Kernpunkte: Was ${oral ? 'hast du sinngemäß gesagt' : 'stand sinngemäß in deiner Antwort'}?</h3><p class="note khint">Tippe jeden Punkt an, den du hattest.</p>
           <div class="fqpts">${a.punkte.map((x, i) => `<label class="fqp"><input type="checkbox" data-n="${i}" ${sel.has(i) ? 'checked' : ''}><span>${rt(x.t)}</span><span class="kp">${x.p} P.</span></label>`).join('')}</div>
-          <p class="kscore" id="kscore" role="status"></p>
+          <p class="kscore" id="kscore" role="status"></p>`}
           <details class="kmust" open><summary>So könnte eine gute Antwort klingen</summary><p>${esc(a.muster)}</p></details>
           ${a.nach ? `<h3 class="kh">Die Prüferin fragt nach</h3><p class="knq">${esc(a.nach.q)}</p><details class="kmust kant"><summary>Antwort zeigen</summary><p>${esc(a.nach.m)}</p></details>` : ''}
           <p class="note">Quelle: ${esc(a.src)}</p></section>`
-        + bar(`${exam ? (L.i ? '<button type="button" class="btn" id="cprev">Zurück</button>' : '') : `<button type="button" class="btn" id="cback">${oral ? 'Nochmal' : 'Zur Antwort'}</button>`}<button type="button" class="btn primary" id="cnext">${last ? 'Ergebnis' : exam ? 'Nächste Auswertung' : 'Nächste ' + W}</button>`);
+        + bar(`${exam ? (L.i ? '<button type="button" class="btn" id="cprev">Zurück</button>' : '') : `<button type="button" class="btn" id="cback">${oral ? 'Nochmal' : 'Antwort ändern'}</button>`}<button type="button" class="btn primary" id="cnext">${last ? 'Ergebnis' : exam ? 'Nächste Auswertung' : 'Nächste ' + W}</button>`);
       bindLage();
-      const draw = () => { const p = ticked(a, [...sel]); $('#kscore').innerHTML = `<b>${p} von ${a.p} Punkten</b>${a.punkte.reduce((s, x) => s + x.p, 0) > a.p ? ` · ${a.p} genügen` : ''}`; };
+      if ($('#kdoch')) $('#kdoch').onclick = () => { (L.pap = L.pap || {})[a.id] = 1; keep(); check(); up(); };
+      if ($('#kskip')) $('#kskip').onclick = () => { while (L.i < L.ids.length && !ans(L.ids[L.i])) L.chk[L.ids[L.i++]] = []; if (L.i >= L.ids.length) return finish(); openLage = null; keep(); check(); up(); };
+      const draw = () => { if (leer) return; const p = ticked(a, [...sel]); $('#kscore').innerHTML = `<b>${p} von ${a.p} Punkten</b>${a.punkte.reduce((s, x) => s + x.p, 0) > a.p ? ` · ${a.p} genügen` : ''}`; };
       draw();
       $$('.fqp input').forEach(c => { c.onchange = () => { const n = +c.dataset.n; c.checked ? sel.add(n) : sel.delete(n); L.chk[a.id] = [...sel]; draw(); clearTimeout(sv); sv = setTimeout(keep, 800); }; });
       if ($('#cprev')) $('#cprev').onclick = () => { L.i--; openLage = null; keep(); check(); up(); };
@@ -388,11 +402,12 @@ window.ET = window.ET || {};
       save();
     }
     function finish() {
-      if (exam) L.ids.forEach(id => grade(L, D, id));
-      const rows = L.ids.map(id => { const { f, a } = find(D, id); return { id, titel: f.titel, q: a.q, p: ticked(a, L.chk[id]), max: maxP(a), alt: (L.alt || {})[id] }; });
+      if (exam) L.ids.filter(ans).forEach(id => grade(L, D, id));   // leere Aufgaben bleiben „ungeübt“ und kommen beim Üben zuerst dran
+      const rows = L.ids.map(id => { const { f, a } = find(D, id); const da = !exam || ans(id), tx = (L.txt[id] || '').trim(); return { id, titel: f.titel, q: a.q, p: da ? ticked(a, L.chk[id]) : 0, max: maxP(a), alt: (L.alt || {})[id], c: da ? L.chk[id] || [] : [], ...(tx ? { a: tx.slice(0, 3000) } : {}), ...(da ? {} : { leer: 1 }) }; });
+      const be = {}; rows.forEach(r => { const b = be[modOf(r.id)] = be[modOf(r.id)] || [0, 0]; b[0] += r.p; b[1] += r.max; });
       LAST = K().letzt = { at: Date.now(), min: L.min, mod: L.mod, teil: L.teil, rows, sec: exam ? L.sec : null, up: L.up, m: L.m, sp: L.sp, pz: L.pz };
-      K().runs = [...(K().runs || []), { at: Date.now(), min: L.min, mod: L.mod, ...(L.teil ? { teil: L.teil } : {}), p: rows.reduce((s, r) => s + r.p, 0), max: rows.reduce((s, r) => s + r.max, 0), ...(exam ? { sec: L.sec } : oral ? { m: 1, sec: L.sp } : {}) }].slice(-30);
-      delete K().lauf; save(); ET.runCleanup();
+      K().runs = [...(K().runs || []), { at: Date.now(), min: L.min, mod: L.mod, ...(L.teil ? { teil: L.teil } : {}), ...(oral && !L.mod ? { mn: Math.min(...Object.values(be).map(b => Math.round(b[0] / b[1] * 100))) } : {}), p: rows.reduce((s, r) => s + r.p, 0), max: rows.reduce((s, r) => s + r.max, 0), ...(exam ? { sec: L.sec } : oral ? { m: 1, sec: L.sp } : {}) }].slice(-30);
+      delete K().lauf; wechsel(); save(); ET.runCleanup();
       history.replaceState(null, '', '#/pruefung/ergebnis'); result(LAST); if (ET.pageChanged) ET.pageChanged(); scrollTo(0, 0);
     }
     // Uhr: jede Sekunde anzeigen, alle 20 Sekunden sichern, bei 15 / 5 / 1 Minute ansagen (F30)
@@ -426,27 +441,30 @@ window.ET = window.ET || {};
   function result(R) {
     const spm = R.sp ? (R.sp < 90 ? 'etwa 1 Minute' : Math.round(R.sp / 60) + ' Minuten') : '', W = R.m ? 'Frage' : 'Aufgabe', q100 = (r) => Math.round(r.p / r.max * 100);
     const sum = (l) => { const p = l.reduce((s, r) => s + r.p, 0), max = l.reduce((s, r) => s + r.max, 0); return { p, max, pct: Math.round(p / max * 100) }; };
-    const { p, max, pct } = sum(R.rows), weak = R.rows.filter(r => q100(r) < LUECKE).length, m = PR.module[R.mod];
+    const { p, max, pct } = sum(R.rows), weak = R.rows.filter(r => q100(r) < LUECKE && !r.leer).length, leer = R.rows.filter(r => r.leer).length, m = PR.module[R.mod];
     // Abschnitte bei ganzer Klausur / mündlicher Prüfung: Teilergebnis zuerst, Aufgaben eingeklappt (F34)
     const gr = []; R.rows.forEach(r => { const mo = modOf(r.id), k = r.titel; let g = gr.find(x => x.k === k); if (!g) gr.push(g = { k, mo, l: [] }); g.l.push(r); });
     const best = R.rows.slice().sort((a, b) => q100(b) - q100(a) || b.max - a.max)[0], besser = R.rows.filter(r => r.alt != null && q100(r) > r.alt).length, fast = R.rows.filter(r => q100(r) >= ZIEL && ((T()[r.id] || {}).g || []).length === 1).length;
     const gut = [q100(best) >= ZIEL ? `Stark: „${esc(kurzQ(best.q))}“ mit ${best.p} von ${best.max} Punkten.` : '', besser ? `${besser === 1 ? `Eine ${W} war` : `${besser} ${W}n waren`} besser als beim letzten Mal.` : '', fast ? `${fast === 1 ? `Eine ${W} hast` : `${fast} ${W}n hast`} du gut geschafft. Gelingt das an einem zweiten Tag, ${fast === 1 ? 'gilt sie' : 'gelten sie'} als sicher.` : ''].filter(Boolean);
     const row = (r) => { const c = stufe(q100(r)); return `<li class="${c[0]}"><details class="kres" data-id="${r.id}"><summary><span class="ic" aria-hidden="true">${c[1]}</span><span class="krq">${esc(r.q)}<span class="sr-only"> ${c[2]}</span></span><span class="pts">${r.p}/${r.max}</span></summary><div class="kresb"><p class="note">Lädt …</p></div></details></li>`; };
     const ziel = gr.length > 1 && (R.m ? !R.mod : R.min === 120);
+    const ber = ziel && R.m ? gr.map(g => ({ m: g.mo, n: plain(PR.module[g.mo].t), pct: sum(g.l).pct })).sort((a, b) => a.pct - b.pct) : null, off = ber ? ber.filter(b => b.pct < ZIEL) : [];
+    const teileHTML = ziel ? `<section class="panel"><h2 class="sh">${R.m ? 'Die drei Themenbereiche' : 'Die drei Fälle'}</h2>${R.m ? '<p class="note">In der Prüfung muss jeder Bereich für sich bestanden sein (§ 16 NotSan-APrV).</p>' : ''}${gr.map(g => { const s = sum(g.l); return `<details class="kgr"><summary><span class="krq"><b>${esc(R.m ? plain(PR.module[g.mo].t) : g.k)}</b><span class="why">${esc(R.m ? g.k : plain(PR.module[g.mo].t))}</span></span><span class="best ${s.pct >= ZIEL ? 'good' : s.pct >= 50 ? 'warn' : 'bad'}">${s.pct} %</span></summary><ul class="kresl">${g.l.map(row).join('')}</ul></details>`; }).join('')}</section>` : '';
     app().innerHTML = `<div class="pagehead"><a class="btn ghost sm" href="${m ? '#/pruefung/modul/' + R.mod : R.teil ? '#/pruefung/teil/' + R.teil : '#/pruefung'}">← ${m ? esc(m.t) : R.teil ? esc(PR.teile.find(t => t.id === R.teil).n) : 'Prüfung'}</a><h1>Ergebnis</h1>${R.at ? `<p>${new Date(R.at).toLocaleDateString('de-DE', { day: 'numeric', month: 'long' })}</p>` : ''}</div>
-      <div class="stack"><section class="panel center"><div class="score">${pct}<small> %</small></div><div class="meter"><i class="${pct >= ZIEL ? 'good' : pct >= 50 ? 'warn' : 'bad'}" style="width:${pct}%"></i></div>
-        <p class="verdict">${p} von ${max} Punkten${R.sec ? ` in ${R.sec < 90 ? '1 Minute' : Math.round(R.sec / 60) + ' Minuten'}${R.pz ? ` mit ${R.pz === 1 ? 'einer Pause' : R.pz + ' Pausen'}` : ''}` : ''}${R.m && spm ? ` · Sprechzeit ${spm}` : ''} – ${pct >= ZIEL ? 'Trainingsziel erreicht.' : `Trainingsziel: ${ZIEL} %.`}</p>
+      <div class="stack"><section class="panel center">${ber ? `<div class="score">${ber.length - off.length}<small> von ${ber.length} Bereichen am Trainingsziel</small></div>` : `<div class="score">${pct}<small> %</small></div><div class="meter"><i class="${pct >= ZIEL ? 'good' : pct >= 50 ? 'warn' : 'bad'}" style="width:${pct}%"></i></div>`}
+        <p class="verdict">${p} von ${max} Punkten${R.sec ? ` in ${R.sec < 90 ? '1 Minute' : Math.round(R.sec / 60) + ' Minuten'}${R.pz ? ` mit ${R.pz === 1 ? 'einer Pause' : R.pz + ' Pausen'}` : ''}` : ''}${R.m && spm ? ` · Sprechzeit ${spm}` : ''} – ${ber ? (off.length ? `Noch offen: ${esc(off.map(b => b.n).join(', '))}.` : 'Trainingsziel in jedem Bereich erreicht.') : pct >= ZIEL ? 'Trainingsziel erreicht.' : `Trainingsziel: ${ZIEL} %.`}</p>
         ${gut.length ? `<ul class="teach kgut">${gut.map(x => `<li>${x}</li>`).join('')}</ul>` : ''}
-        <div class="row center"><button type="button" class="btn primary" id="again">${R.m ? (R.mod ? 'Drei Fragen üben' : 'Noch eine Prüfung üben') : R.min >= 45 ? 'Drei Aufgaben üben' : 'Weitere Aufgaben üben'}</button><a class="btn" href="#/pruefung">Zur Übersicht</a></div></section>
+        <div class="row center"><button type="button" class="btn primary" id="again">${R.m ? (R.mod ? 'Drei Fragen üben' : off.length ? 'Schwächsten Bereich üben' : 'Noch eine Prüfung üben') : R.min >= 45 ? 'Drei Aufgaben üben' : 'Weitere Aufgaben üben'}</button><a class="btn" href="#/pruefung">Zur Übersicht</a></div></section>
+      ${R.m ? teileHTML : ''}
       <section class="panel" id="klohnt" hidden><h2 class="sh">Das lohnt sich jetzt</h2><div class="hubl"></div></section>
-      ${ziel ? `<section class="panel"><h2 class="sh">${R.m ? 'Die drei Themenbereiche' : 'Die drei Fälle'}</h2>${R.m ? '<p class="note">In der Prüfung muss jeder Bereich für sich bestanden sein (§ 16 NotSan-APrV).</p>' : ''}${gr.map(g => { const s = sum(g.l); return `<details class="kgr"><summary><span class="krq"><b>${esc(R.m ? plain(PR.module[g.mo].t) : g.k)}</b><span class="why">${esc(R.m ? g.k : plain(PR.module[g.mo].t))}</span></span><span class="best ${s.pct >= ZIEL ? 'good' : s.pct >= 50 ? 'warn' : 'bad'}">${s.pct} %</span></summary><ul class="kresl">${g.l.map(row).join('')}</ul></details>`; }).join('')}</section>`
+      ${ziel ? (R.m ? '' : teileHTML)
         : `<section class="panel"><h2 class="sh">${W}n</h2><p class="note">Antippen zeigt Kernpunkte und Musterlösung.</p><ul class="kresl">${R.rows.map(row).join('')}</ul></section>`}
-      <section class="panel">${weak ? `<p>${weak === 1 ? `Eine ${W} liegt` : `${weak} ${W}n liegen`} jetzt in deiner <a href="#/luecken">Wissenslücke</a> und ${weak === 1 ? 'kommt' : 'kommen'} wieder.</p>` : ''}<p class="note">${R.m ? 'Die Punkte sind deine eigene Einschätzung. Übe die Gespräche auch mit einer Person, die dir die Fragen vorliest.' : 'Die Punkte sind deine eigene Einschätzung. Die Prüfungsordnung kennt nur Noten; ab wie viel Prozent eine Klausur bestanden ist, legt deine Schule fest.'}</p></section></div>`;
-    $('#again').onclick = () => R.m && !R.mod ? gespraech() : begin(R.min >= 45 ? 15 : R.min, R.mod || undefined, null, R.teil);
+      <section class="panel">${leer ? `<p>${leer === 1 ? 'Eine Aufgabe war leer und zählt' : `${leer} Aufgaben waren leer und zählen`} 0 Punkte.</p>` : ''}${weak ? `<p>${weak === 1 ? `Eine ${W} liegt` : `${weak} ${W}n liegen`} jetzt in deiner <a href="#/luecken">Wissenslücke</a> und ${weak === 1 ? 'kommt' : 'kommen'} wieder.</p>` : ''}<p class="note">${R.m ? 'Die Punkte sind deine eigene Einschätzung. Übe die Gespräche auch mit einer Person, die dir die Fragen vorliest.' : 'Die Punkte sind deine eigene Einschätzung. Die Prüfungsordnung kennt nur Noten; ab wie viel Prozent eine Klausur bestanden ist, legt deine Schule fest.'}</p></section></div>`;
+    $('#again').onclick = () => off.length ? begin(15, off[0].m) : R.m && !R.mod ? gespraech() : begin(R.min >= 45 ? 15 : R.min, R.mod || undefined, null, R.teil);
     // Lösung und passende Lernseite je Aufgabe erst beim Aufklappen (F35)
     const seite = async (id) => { const mo = modOf(id), D = await load(PR.module[mo].dat), x = find(D, id), l = x && lesen(mo, D, [id])[0]; return { a: x && x.a, l }; };
     $$('.kres').forEach(d => { d.addEventListener('toggle', async () => { if (!d.open || d.dataset.da) return; d.dataset.da = '1'; const b = $('.kresb', d);
-      try { const { a, l } = await seite(d.dataset.id); b.innerHTML = `<ul class="teach">${a.punkte.map(x => `<li>${rt(x.t)}</li>`).join('')}</ul><p>${esc(a.muster)}</p>${l ? `<p><a href="#/lernen/thema/${l.sub}/ls-${l.i}">Lernseite: ${esc(plain(l.a.t))}</a></p>` : ''}`; }
+      try { const { a, l } = await seite(d.dataset.id); const r = R.rows.find(x => x.id === d.dataset.id) || {}; b.innerHTML = `${r.leer ? '<p>Nicht beantwortet.</p>' : r.a ? `<p class="klab">Deine Antwort</p><p class="kown">${esc(r.a).replace(/\n/g, '<br>')}</p>` : ''}<p class="klab">Kernpunkte</p>${r.c && !r.leer ? `<ul class="checks kpl">${a.punkte.map((x, i) => { const h = r.c.includes(i); return `<li class="${h ? 'ok' : 'none'}"><span class="ic" aria-hidden="true">${h ? '✓' : '○'}</span><span>${rt(x.t)}<span class="sr-only">${h ? ' (hattest du)' : ' (fehlte)'}</span></span></li>`; }).join('')}</ul>` : `<ul class="teach">${a.punkte.map(x => `<li>${rt(x.t)}</li>`).join('')}</ul>`}<p class="klab">Musterantwort</p><p>${esc(a.muster)}</p>${l ? `<p><a class="pmore" href="#/lernen/thema/${l.sub}/ls-${l.i}">Lernseite: ${esc(plain(l.a.t))}</a></p>` : ''}`; }
       catch (e) { delete d.dataset.da; b.innerHTML = `<p class="note">${OFFLINE}</p>`; } }); });
     (async () => { const out = []; for (const r of R.rows.filter(r => q100(r) < ZIEL).sort((a, b) => q100(a) - q100(b))) { if (out.length >= 2) break; try { const { l } = await seite(r.id); if (l && !out.some(o => o.a.t === l.a.t)) out.push(l); } catch (e) { return; } }
       const box = $('#klohnt'); if (!box || !out.length || LAST !== R) return; box.hidden = false; $('.hubl', box).outerHTML = ET.hubRows(out.map(l => [`#/lernen/thema/${l.sub}/ls-${l.i}`, '📖', plain(l.a.t), plain(SUBS[l.sub].name)])); })();
