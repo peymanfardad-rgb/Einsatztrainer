@@ -37,7 +37,7 @@ window.ET = window.ET || {};
   const gesamt = (fall, ge) => Math.round(fall * 0.7 + ge * 0.3);
 
   async function start(arten) {
-    if (X() && !(await ET.ask('Du hast eine angefangene praktische Prüfung. Verwerfen und neu beginnen?', 'Neu beginnen', 'Behalten'))) { location.hash = '#/pruefung/praxis'; return; }
+    if (X() && !(await ET.ask('Du hast eine angefangene praktische Prüfung. Verwerfen und neu beginnen?', 'Verwerfen', 'Weitermachen', 'weg'))) { location.hash = '#/pruefung/praxis'; return; }
     const st = arten.map(k => ({ k, id: waehle(k) }));
     // § 17 Abs. 2: mindestens ein Fall mit Zielklinik, Leitstelle, Anmeldung und Übergabe
     const kl = shuffle(st.filter(s => s.k !== 'rea' && (CASES.find(c => c.id === s.id) || {}).target !== 'none'))[0]; if (kl) kl.kl = 1;
@@ -70,9 +70,9 @@ window.ET = window.ET || {};
             <li class="${ok ? 'ok' : 'none'}"><span class="ic" aria-hidden="true">${ok ? '✓' : '2'}</span><span>Fachgespräch<span class="why">${r ? (ok ? 'abgeschlossen' : 'jetzt möglich') : 'nach dem Fall'}</span></span><span class="pts">${ok ? best(g.pct) : ''}</span></li></ul>
           ${ok ? '' : `<div class="row"><a class="btn primary" href="${r ? '#/pruefung/praxis/gespraech/' + s.k : (s.k === 'rea' ? '#/reanimation/megacode/' : '#/fall/') + s.id}">${r ? (g ? 'Fachgespräch fortsetzen' : 'Zum Fachgespräch') : 'Fall starten'}</a></div>`}</section>`; }).join('')}
         ${sk ? `<section class="panel"><p class="eyebrow">Zusatz der App</p><h2 class="sh">Skill-Station: ${esc(sk.name)}</h2><p class="note">Schritte in der richtigen Reihenfolge. Freiwillig, zählt nicht für das Bestehen.</p>${sr != null ? `<p>Ergebnis: ${best(sr)}</p>` : `<div class="row"><a class="btn" href="#/skills/${sk.id}/pruefung">Skill starten</a></div>`}</section>` : ''}</div>
-      <div class="row">${all ? '<button type="button" class="btn primary big" id="pxfin">Auswertung ansehen</button>' : ''}<button type="button" class="btn ghost" id="pxno">Abbrechen</button></div>`;
+      <div class="row">${all ? '<button type="button" class="btn primary big" id="pxfin">Auswertung ansehen</button>' : ''}<button type="button" class="btn ghost" id="pxno">Prüfung verwerfen</button></div>`;
     if (all) $('#pxfin').onclick = abschluss;
-    $('#pxno').onclick = async () => { if (!(await ET.ask('Praktische Prüfung abbrechen? Die Ergebnisse dieses Durchgangs werden verworfen.', 'Abbrechen', 'Weitermachen'))) return; delete K().praxis; save(false); if (ET.examBar) ET.examBar(); render(); };
+    $('#pxno').onclick = async () => { if (!(await ET.ask('Diese praktische Prüfung verwerfen? Die Ergebnisse dieses Durchgangs sind dann weg.', 'Verwerfen', 'Weitermachen', 'weg'))) return; delete K().praxis; save(false); if (ET.examBar) ET.examBar(); render(); };
   });
 
   // ---------- Fachgespräch ----------
@@ -107,38 +107,39 @@ window.ET = window.ET || {};
     const hash = location.hash, x = X();
     if (talk(s)) return gespraech(s);
     app().innerHTML = '<p class="note">Lädt …</p>';
-    fragen(s).then(q => { if (location.hash !== hash || X() !== x) return; x.g[k] = { q, i: 0, sel: {}, sp: 0 }; save(false); gespraech(s); })
-      .catch(err => { app().innerHTML = `<div class="pagehead"><a class="btn ghost sm" href="#/pruefung/praxis">← Übersicht</a><h1>Fachgespräch</h1></div><p class="empty">${esc(err.message)}</p>`; });
+    fragen(s).then(q => { if (location.hash !== hash || X() !== x) return; x.g[k] = { q, i: 0, sel: {}, sp: 0 }; save(false); gespraech(s); }, () => { app().innerHTML = `<div class="pagehead"><a class="btn ghost sm" href="#/pruefung/praxis">← Übersicht</a><h1>Fachgespräch</h1></div><section class="panel"><p>Das Fachgespräch lässt sich gerade nicht laden. Bist du offline? Öffne die App einmal mit Internet. Dein Fall ist gespeichert.</p><div class="row"><button type="button" class="btn primary" id="pxneu">Nochmal versuchen</button></div></section>`; $('#pxneu').onclick = render; });
   });
   function gespraech(s) {
     const g = talk(s), n = g.q.length; let sp0 = 0, timer = null;
     const spoken = () => g.sp + (sp0 ? Math.round((Date.now() - sp0) / 1000) : 0);
     const c = s.k === 'rea' ? CPR().find(e => e.id === s.id) : CASES.find(e => e.id === s.id);
     const head = (sub, w) => `<div class="pagehead"><a class="btn ghost sm" href="#/pruefung/praxis">← Unterbrechen</a><h1>Fachgespräch</h1></div>
-      <div class="qsticky"><p class="qclk">${sub}</p><div class="qprog"><i style="width:${(g.i + (w ? 1 : 0)) / n * 100}%"></i></div></div>
+      <div class="qsticky"><p class="qclk">${sub}</p><div class="qprog" role="progressbar" aria-label="Fortschritt" aria-valuemin="0" aria-valuemax="${n}" aria-valuenow="${g.i + (w ? 1 : 0)}"><i style="width:${(g.i + (w ? 1 : 0)) / n * 100}%"></i></div></div>
       <details class="panel klage"><summary><b>${esc(titel(s))}</b><span class="scsum">Dein Fall</span></summary><p>${esc(c.alarm.split('\n')[0])}</p><p>${esc(c.scene)}</p><p class="note">Dein Ergebnis im Fall: ${run(s).pct} %</p></details>`;
     const up = () => { scrollTo(0, 0); ET.softFocus(null, $('.ktask h2')); };
     function ask() {
       const q = g.q[g.i]; sp0 = Date.now();
       app().innerHTML = head(`<b id="clk">${mmss(spoken())}</b> Sprechzeit · Frage ${g.i + 1} von ${n}`) + `<section class="panel quiz ktask"><p class="eyebrow">${q.refl ? 'Reflexion' : 'Prüfungsfrage'}</p><h2 class="qq">${esc(q.q)}</h2>
         <p class="kpap">Sprich deine Antwort laut und in ganzen Sätzen. Nenne zuerst den Kern, dann die Begründung.</p>
-        <div class="row"><button type="button" class="btn primary" id="pxshow">Antwort vergleichen</button></div></section>`;
+        </section><div class="kbar"><div class="row"><button type="button" class="btn primary" id="pxshow">Antwort vergleichen</button></div></div>`;
       $('#pxshow').onclick = () => { g.sp = spoken(); sp0 = 0; g.ph = 'k'; save(false); check(); up(); };
     }
     function check() {
       const q = g.q[g.i], sel = new Set(g.sel[g.i] || []), last = g.i + 1 === n;
       app().innerHTML = head(`Frage ${g.i + 1} von ${n}`, 1) + `<section class="panel quiz ktask"><p class="eyebrow">${q.refl ? 'Reflexion' : 'Prüfungsfrage'}</p><h2 class="qq">${esc(q.q)}</h2>
-        <h3 class="kh">Kernpunkte: Was hast du sinngemäß gesagt?</h3>
+        <h3 class="kh">Kernpunkte: Was hast du sinngemäß gesagt?</h3><p class="note khint">Tippe jeden Punkt an, den du hattest.</p>
         <div class="fqpts">${q.punkte.map((t, i) => `<label class="fqp"><input type="checkbox" data-n="${i}" ${sel.has(i) ? 'checked' : ''}><span>${esc(t)}</span></label>`).join('')}</div>
         <p class="kscore" id="kscore" role="status"></p>
         ${q.miss && q.miss.length ? `<h3 class="kh">Das fehlte in deinem Fall oder war falsch</h3><ul class="teach pxmiss">${q.miss.map(t => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}
         ${q.ue ? `<details class="kmust" open><summary>Musterübergabe aus deinem Einsatz</summary><dl class="uemodel">${q.ue.map(([t, l]) => `<dt><b>${esc(t)}</b></dt><dd>${l.length > 1 ? `<ul>${l.map(z => `<li>${esc(z)}</li>`).join('')}</ul>` : esc(l[0])}</dd>`).join('')}</dl></details>` : ''}
         ${q.muster ? `<details class="kmust" open><summary>So könnte eine gute Antwort klingen</summary><p>${esc(q.muster)}</p></details>` : ''}
         <p class="note">Quelle: ${esc(q.src)}</p>
-        <div class="row"><button type="button" class="btn primary" id="pxnext">${last ? 'Gespräch beenden' : 'Nächste Frage'}</button></div></section>`;
+        </section><div class="kbar"><div class="row"><button type="button" class="btn" id="pxback">Nochmal</button><button type="button" class="btn primary" id="pxnext">${last ? 'Gespräch beenden' : 'Nächste Frage'}</button></div></div>`;
       const draw = () => { $('#kscore').innerHTML = `<b>${sel.size} von ${q.punkte.length} Kernpunkten</b>`; }; draw();
       $$('.fqp input').forEach(e => { e.onchange = () => { const i = +e.dataset.n; e.checked ? sel.add(i) : sel.delete(i); g.sel[g.i] = [...sel]; draw(); save(false); }; });
-      $('#pxnext').onclick = () => {
+      $('#pxback').onclick = () => { g.ph = 'w'; save(false); ask(); up(); };
+      $('#pxnext').onclick = async () => {
+        if (!sel.size && !(await ET.ask('Du hast keinen Kernpunkt angetippt. War wirklich nichts davon in deiner Antwort?', 'Ja, 0 Punkte', 'Nochmal ansehen', 'weg'))) return;
         g.sel[g.i] = [...sel];
         if (q.gap && sel.size / q.punkte.length * 100 < LUECKE) gapAdd(`fw:${s.k === 'rea' ? 'rea-' : ''}${s.id}:${hashId(q.q)}`, { src: 'Fachgespräch: ' + titel(s), top: s.k === 'rea' ? 'Megacode „' + titel(s) + '“' : 'Fall „' + titel(s) + '“', front: q.q, back: `<p>${esc(q.muster)}</p><ul>${q.punkte.map(t => `<li>${esc(t)}</li>`).join('')}</ul>` });
         if (!last) { g.i++; g.ph = 'w'; save(false); ask(); up(); return; }
@@ -148,7 +149,7 @@ window.ET = window.ET || {};
       };
     }
     timer = setInterval(() => { const e = $('#clk'); if (e && sp0) e.textContent = mmss(spoken()); }, 1000);
-    ET.setCleanup(() => { clearInterval(timer); save(false); });
+    ET.setCleanup(() => { clearInterval(timer); if (sp0) { g.sp = spoken(); sp0 = 0; } save(false); });
     if (g.ph === 'k') check(); else ask();
   }
 

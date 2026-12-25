@@ -274,7 +274,8 @@ window.ET = window.ET || {};
   const ask = (msg, okLabel = 'OK', noLabel = 'Zurück', okCls = 'primary') => new Promise((res) => {
     let d = document.getElementById('askdlg');
     if (!d) { d = document.createElement('dialog'); d.id = 'askdlg'; d.className = 'dlg askdlg'; document.body.append(d); }
-    d.innerHTML = `<form method="dialog" class="ho"><p class="askq" id="askq">${esc(msg)}</p><div class="askact"><button class="btn" value="no" id="askno">${esc(noLabel)}</button><button class="btn ${okCls}" value="ok" id="askok">${esc(okLabel)}</button></div></form>`;
+    const weg = okCls === 'weg';   // verwirft etwas: dann ist „Behalten / Weitermachen“ der Hauptknopf (Kritik 15, F15)
+    d.innerHTML = `<form method="dialog" class="ho"><p class="askq" id="askq">${esc(msg)}</p><div class="askact"><button class="btn${weg ? ' primary' : ''}" value="no" id="askno">${esc(noLabel)}</button><button class="btn ${weg ? '' : okCls}" value="ok" id="askok">${esc(okLabel)}</button></div></form>`;
     d.setAttribute('aria-labelledby', 'askq'); d.returnValue = '';
     d.onclose = () => res(d.returnValue === 'ok');
     d.showModal(); if (!(window.matchMedia && matchMedia('(pointer: fine)').matches)) $('#askno', d).focus();

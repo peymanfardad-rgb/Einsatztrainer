@@ -1945,3 +1945,29 @@ details.kbvoll{border:0;border-top:1px solid var(--line);border-radius:0;padding
 .plph{list-style:none;margin:12px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
 .plph li{border-top:4px solid var(--line);padding-top:6px;min-width:0}.plph li.ab{border-color:var(--good)}.plph li.on{border-color:var(--accent)}.plph b{display:block;font-size:.92rem}.plph .why{color:var(--muted);font-size:.82rem}
 .hrow.pldone{background:var(--good-soft);box-shadow:none}.hrow.pldone .ti{color:var(--good)}
+
+/* Prüfung, Übungen (Kritik 15): Knopfleiste am unteren Rand statt schwebender Knöpfe, Startseite, Aufgabenübersicht */
+.kbar{margin:14px 0 0}.kbar .row{margin:0}
+@media (max-width:759px){
+  body.playing .kbar{position:fixed;left:0;right:0;bottom:0;z-index:30;margin:0;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:var(--surface);border-top:1px solid var(--line)}
+  body.playing .kbar .row{flex-wrap:nowrap}body.playing .kbar .btn{flex:1 1 0;min-width:0}body.playing .kbar .btn.primary{flex-grow:1.6}
+  body.playing:has(.kbar) #app{padding-bottom:calc(84px + env(safe-area-inset-bottom))}body.playing:has(.kbar){scroll-padding-bottom:84px}
+}
+.kclk{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px}.kclk .qclk{margin:0}.kclk .btn{flex:none}
+.qclk b.knapp{color:var(--bad)}
+.qsticky .qprog{background:var(--line)}
+.khint{margin:0 0 8px}
+.kstart .teach{margin:12px 0}.klab{margin:12px 0 6px;font-weight:650}
+.knos{display:grid;grid-template-columns:repeat(auto-fill,minmax(48px,1fr));gap:8px}.kno{min-height:44px;padding:0;font-variant-numeric:tabular-nums}
+.kno.da{background:var(--good-soft);border-color:var(--good);color:var(--ink)}.kno[aria-current]{outline:2px solid var(--accent);outline-offset:1px}
+#klistd .askact{margin-top:16px}
+.kauf{margin-top:10px}
+.kmust>summary::after{content:"▾";margin-left:8px;color:var(--muted);transition:transform .2s}.kmust[open]>summary::after{transform:rotate(180deg)}.kant>summary{color:var(--accent)}
+.ferr{margin:0;color:var(--bad);font-size:.92rem}.ferr:empty{display:none}
+#ktxt::placeholder{color:var(--muted)}
+.badge{font-size:.75rem}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) :is(.tabbar,.nav) .badge{color:#2A0B08}}
+:root[data-theme="dark"] :is(.tabbar,.nav) .badge{color:#2A0B08}
+@media (prefers-reduced-motion: reduce){.kmust>summary::after{transition:none}}
+#presume b,#presume small{display:block}#presume small{font-weight:500;font-size:.86rem;margin-top:2px}
+@media (max-width:480px){#presume{width:100%;text-align:left;justify-content:flex-start}.klage .scsum{display:none}}
