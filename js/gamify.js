@@ -106,7 +106,7 @@ window.ET = window.ET || {};
   // nach jedem Seitenwechsel: neue Abzeichen / neues Level melden, Kopfzeilen-Chip aktualisieren
   // quiet: nichts einblenden, sondern die Meldungen zurückgeben (Auswertung zeigt sie im Ergebnis, Impeccable Kritik 4, F9)
   function check(opt) {
-    const quiet = !!(opt && opt.quiet), msgs = []; if (!quiet && /^#\/pruefung\/(lauf|quiz|praxis\/gespraech)/.test(location.hash)) return msgs;   // nicht über eine laufende Prüfungsfrage legen; Meldung kommt auf der nächsten Seite
+    const quiet = !!(opt && opt.quiet), msgs = []; if (!quiet && /^#\/(pruefung\/(lauf|quiz|praxis\/gespraech)|sichtung\/\w+\/\w+)/.test(location.hash) && document.body.classList.contains('playing')) return msgs;   // nicht über eine laufende Prüfungsfrage legen; Meldung kommt auf der nächsten Seite
     const say = (h, txt) => quiet ? msgs.push(txt) : toast(h);
     P.badges = P.badges || {};
     const fresh = BADGES.filter(b => !P.badges[b[0]] && b[4]());

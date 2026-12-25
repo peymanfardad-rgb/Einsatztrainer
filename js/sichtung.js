@@ -18,13 +18,16 @@ window.ET = window.ET || {};
   const lage = (id) => id === 'mix' ? MIX : D.lagen.find(l => l.id === id);
   const recTxt = (id) => { const r = S().r[id]; return r ? `Bestwert ${r.best} %${r.ok ? ' · ✓ Trainingsziel erreicht' : ''}` : S().l[id] ? 'gelernt, noch keine Prüfung' : 'noch nicht geübt'; };
 
+  // ein Patient: vollständig, Schritt passt zur Farbe, Sofortmaßnahme nur bei Rot (auch für data/manv.js)
+  function pruefPat(list, wo) {
+    const bad = []; list.forEach(p => { const s = schritt(p.s); if (!p.wer || !p.b || !p.w || !FARBE[p.f] || !s) return bad.push(`${wo} ${p.id}: unvollständig`); if (s.r !== p.f) bad.push(p.id + ': Schritt passt nicht zur Farbe');
+      if ((p.f === 'rot') !== !!(p.m && p.m.length) || (p.m || []).some(m => !TUN[m])) bad.push(p.id + ': Sofortmaßnahme'); }); return bad;
+  }
   function validate() {
     const bad = [], ids = new Set();
     D.lagen.forEach(l => { if (!l.id || !l.t || !l.text || l.pat.length !== N) bad.push(l.id + ': Titel, Text oder Zahl der Patienten');
       if (!['rot', 'gelb', 'gruen'].every(f => l.pat.filter(p => p.f === f).length >= 2)) bad.push(l.id + ': von jeder Farbe mindestens zwei');
-      l.pat.forEach(p => { const s = schritt(p.s); if (ids.has(p.id)) bad.push('doppelt: ' + p.id); ids.add(p.id);
-        if (!p.wer || !p.b || !p.w || !FARBE[p.f] || !s) return bad.push(p.id + ': unvollständig'); if (s.r !== p.f) bad.push(p.id + ': Schritt passt nicht zur Farbe');
-        if ((p.f === 'rot') !== !!(p.m && p.m.length) || (p.m || []).some(m => !TUN[m])) bad.push(p.id + ': Sofortmaßnahme'); }); });
+      l.pat.forEach(p => { if (ids.has(p.id)) bad.push('doppelt: ' + p.id); ids.add(p.id); }); bad.push(...pruefPat(l.pat, l.id)); });
     return bad;
   }
 
@@ -38,6 +41,7 @@ window.ET = window.ET || {};
     const neu = !Object.keys(S().r).length && !Object.keys(S().l).length;
     app().innerHTML = `<div class="pagehead"><a class="btn ghost sm" href="#/training">← Training</a><h1>Sichtung üben</h1><p>Viele Verletzte, wenige Helfer: Wer braucht zuerst Hilfe? Du sichtest nach PRIOR.</p></div>
       <div class="stack">${neu ? `<section class="panel"><h2 class="sh">Zum ersten Mal hier?</h2><p>Lies kurz die acht Fragen, dann sichtest du zehn Verletzte und bekommst zu jedem eine Erklärung.</p><div class="row"><a class="btn primary big" href="#/sichtung/${D.lagen[0].id}">Erste Lage: ${esc(D.lagen[0].t)}</a></div></section><section class="panel"><h2 class="sh">So geht PRIOR</h2>${priorHTML()}</section>` : ''}
+      ${ET.MANV ? ET.hubGroup('Ganzer Einsatz', ET.MANV.map(e => ['#/sichtung/einsatz/' + e.id, '🚑', e.t, `${e.kurz} · ${S().e && S().e[e.id] ? `angefangen, Schritt ${S().e[e.id].i + 1}` : recTxt(e.id) === 'noch nicht geübt' ? e.dauer : recTxt(e.id)}`])) : ''}
       ${ET.hubGroup('Lagen', D.lagen.map(l => ['#/sichtung/' + l.id, '🚨', l.t, `${l.pat.length} Patienten · ${recTxt(l.id)}`]).concat([['#/sichtung/mix', '🔁', MIX.t, `${N} Patienten aus allen Lagen · ${recTxt('mix')}`]]))}
       ${neu ? '' : `<details class="panel"><summary><b>So geht PRIOR</b></summary>${priorHTML()}</details>`}
       <section class="panel"><h2 class="sh">Gut zu wissen</h2><ul class="teach"><li>Was du machst, heißt <b>Vorsichtung</b>. Du vergibst nur Rot, Gelb und Grün.</li><li><b>Blau</b> (ohne Überlebenschance) und den <b>Tod</b> stellt nur ein Arzt fest.</li><li>Behandelt wird nur zweierlei: Atemweg frei machen und starke Blutungen stoppen.</li><li>Höchstens etwa eine Minute pro Patient. Ändert sich der Zustand, wird neu gesichtet.</li></ul>
@@ -58,18 +62,25 @@ window.ET = window.ET || {};
       const nr = 3 + Math.floor(Math.random() * 3), ng = 2 + Math.floor(Math.random() * 2); Array.from({ length: N }, (_, j) => j < nr ? 'rot' : j < nr + ng ? 'gelb' : 'gruen').forEach(c => { const p = q.find(x => x.f === c && !o.includes(x)); if (p) o.push(p); }); return shuffle(o); })();
   route(/^\/sichtung\/(\w+)\/(lernen|pruefung)$/, (id, m) => { const l = lage(id); if (!l) { location.replace('#/sichtung'); return; } run(l, m === 'pruefung'); });
 
-  function run(l, exam) {
-    const pat = waehle(l.id), n = pat.length, ant = []; let i = 0, t0 = Date.now(), timer = null;
+  const gutF = (p, a) => a.f === p.f, gutM = (p, a) => p.f !== 'rot' || a.f !== 'rot' || p.m.includes(a.m);
+  // Fehler als Auswahlfragen in die Wissenslücke, letzter Stand je Patient
+  function merke(pat, ant, src) {
+    const s = S(); pat.forEach((p, k) => { s.f[p.id] = gutF(p, ant[k]) ? 1 : 0; const a = ant[k], top = 'Vorsichtung nach PRIOR', grund = `${p.s === '0' ? 'Alle Fragen „nein“.' : (/[A-E]/.test(p.s) ? p.s + ' – ' : '') + schritt(p.s).f} ${p.w}`;
+      if (!gutF(p, a)) gapAdd('si:' + p.id, { src, top, front: `${p.wer}: ${p.b} Welche Farbe nach PRIOR?`, back: `<p><b>${FARBE[p.f]}</b></p><p>${esc(grund)}</p>`, mc: { q: `${p.wer}: ${p.b} Welche Farbe nach PRIOR?`, o: ['Rot', 'Gelb', 'Grün', 'Blau'], k: [RANG.rot - RANG[p.f]], e: grund } });
+      else if (!gutM(p, a) && p.m.length === 1) { const q = `${p.wer}: ${p.b} Was machst du in der Vorsichtung sofort?`; gapAdd('si:' + p.id + ':m', { src, top, front: q, back: `<p><b>${esc(TUN[p.m[0]])}</b></p><p>${esc(p.w)}</p>`, mc: { q, o: [TUN.atem, TUN.blut, TUN.ohne, 'Zugang legen und Infusion geben'], k: [['atem', 'blut', 'ohne'].indexOf(p.m[0])], e: p.w } }); } });
+  }
+  // ext (js/manv.js): eigene Patientenliste in fester Reihenfolge, Zurück-Ziel, Text vor dem Zähler, Rückgabe der Antworten statt Ergebnisseite
+  function run(l, exam, ext = {}) {
+    const pat = ext.pat || waehle(l.id), n = pat.length, ant = []; let i = 0, t0 = Date.now(), timer = null;
     document.body.classList.add('playing');
     const sek = () => Math.round((Date.now() - t0) / 1000);
     const opt = (p, a, zu) => Object.keys(FARBE).map(f => `<button type="button" class="sic${a.f === f ? ' on' : ''}${zu ? (f === p.f ? ' right' : a.f === f ? ' wrong' : ' neutral') : ''}" data-f="${f}" aria-pressed="${a.f === f}" ${zu ? 'disabled' : ''}>${punkt(f)}<span>${FARBE[f]}</span></button>`).join('');
     const tun = (p, a, zu) => Object.entries(TUN).map(([k, t]) => { const r = zu && p.f === 'rot' && p.m.includes(k); return `<button type="button" class="mco${a.m === k ? ' on' : ''}${zu ? (r ? ' right' : a.m === k ? ' wrong' : ' neutral') : ''}" data-m="${k}" aria-pressed="${a.m === k}" ${zu ? 'disabled' : ''}><span class="box"></span><span>${esc(t)}</span></button>`; }).join('');
-    const gutF = (p, a) => a.f === p.f, gutM = (p, a) => p.f !== 'rot' || a.f !== 'rot' || p.m.includes(a.m);
 
     function draw() {
       const p = pat[i], a = ant[i] = ant[i] || {}, last = i + 1 === n;
-      app().innerHTML = `<div class="pagehead"><a class="btn ghost sm" href="#/sichtung/${l.id}">← Beenden</a><h1>${esc(l.t)}</h1></div>
-        <div class="qsticky"><p class="qclk">${exam ? `<b id="siclk">${mmss(sek())}</b> · ` : ''}Patient ${i + 1} von ${n}</p><div class="qprog" role="progressbar" aria-label="Fortschritt" aria-valuemin="0" aria-valuemax="${n}" aria-valuenow="${i}"><i style="width:${i / n * 100}%"></i></div></div>
+      app().innerHTML = `<div class="pagehead"><a class="btn ghost sm" href="${ext.zurueck || '#/sichtung/' + l.id}">← ${ext.zurueck ? 'Unterbrechen' : 'Beenden'}</a><h1>${esc(l.t)}</h1></div>
+        <div class="qsticky"><p class="qclk">${exam ? `<b id="siclk">${mmss(sek())}</b> · ` : ''}${ext.kopf || ''}Patient ${i + 1} von ${n}</p><div class="qprog" role="progressbar" aria-label="Fortschritt" aria-valuemin="0" aria-valuemax="${n}" aria-valuenow="${i}"><i style="width:${i / n * 100}%"></i></div></div>
         <section class="panel quiz ktask"><h2 class="qq">${esc(p.wer)}</h2>${l.id === 'mix' ? `<p class="note">Lage: ${esc(p.lage.t)}</p>` : ''}<p class="sib">${esc(p.b)}</p>
           <div class="sics" role="group" aria-label="Welche Farbe?">${opt(p, a)}</div>
           <div id="situn" ${a.f === 'rot' ? '' : 'hidden'}><h3 class="kh">Was machst du sofort?</h3><div class="mc">${tun(p, a)}</div></div>
@@ -87,22 +98,20 @@ window.ET = window.ET || {};
       const s = schritt(p.s), ok = gutF(p, a);
       $('.sics').innerHTML = opt(p, a, 1); $('#situn').hidden = p.f !== 'rot'; $('#situn .mc').innerHTML = tun(p, a, 1);
       $('#sifb').innerHTML = `<div class="sifbx ${ok ? 'ok' : 'no'}"><h3>${ok ? 'Richtig' : 'Richtig wäre'}: ${FARBE[p.f]}</h3><p class="sis">${p.s === '0' ? 'Alle Fragen „nein“, kann gehen.' : `Es entscheidet: <b>${/[A-E]/.test(p.s) ? p.s + ' – ' : ''}${esc(s.f)}</b>`}</p><p>${esc(p.w)}</p>${ok && !gutM(p, a) ? `<p><b>Sofortmaßnahme:</b> ${esc(p.m.map(m => TUN[m]).join(' oder '))}.</p>` : ''}</div>`;
-      const w = $('#siw'); w.textContent = last ? 'Auswertung' : 'Nächster Patient'; w.onclick = weiter;
+      const w = $('#siw'); w.textContent = last ? ext.last || 'Auswertung' : 'Nächster Patient'; w.onclick = weiter;
       const h = $('#sifb h3'); ET.headFocus(h); $('#sifb').scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
     }
     function weiter() { if (++i < n) { draw(); scrollTo(0, 0); ET.headFocus($('.ktask h2')); } else ende(); }
 
     function ende() {
+      if (ext.ende) return ext.ende(pat, ant);
       clearInterval(timer); const sec = sek(), s = S(), ok = pat.filter((p, k) => gutF(p, ant[k])).length, pct = Math.round(ok / n * 100);
       const unter = pat.filter((p, k) => RANG[ant[k].f] < RANG[p.f]), ueber = pat.filter((p, k) => RANG[ant[k].f] > RANG[p.f]), rotWeg = unter.filter(p => p.f === 'rot').length;
       const rk = pat.map((p, k) => [p, ant[k]]).filter(([p, a]) => p.f === 'rot' && a.f === 'rot'), mok = rk.filter(([p, a]) => p.m.includes(a.m)).length, ziel = pct >= ZIEL && !rotWeg;
-      pat.forEach((p, k) => { s.f[p.id] = gutF(p, ant[k]) ? 1 : 0; });
+      if (!exam) pat.forEach((p, k) => { s.f[p.id] = gutF(p, ant[k]) ? 1 : 0; });
       if (exam) {
         const r = s.r[l.id] || { best: 0, ok: false, n: 0 }; s.r[l.id] = { best: Math.max(r.best, pct), ok: r.ok || ziel, n: r.n + 1, l: pct, at: Date.now(), sec };
-        const src = 'Sichtung: ' + l.t;
-        pat.forEach((p, k) => { const a = ant[k], top = 'Vorsichtung nach PRIOR', grund = `${p.s === '0' ? 'Alle Fragen „nein“' : (/[A-E]/.test(p.s) ? p.s + ' – ' : '') + schritt(p.s).f} ${p.w}`;
-          if (!gutF(p, a)) gapAdd('si:' + p.id, { src, top, front: `${p.wer}: ${p.b} Welche Farbe nach PRIOR?`, back: `<p><b>${FARBE[p.f]}</b></p><p>${esc(grund)}</p>`, mc: { q: `${p.wer}: ${p.b} Welche Farbe nach PRIOR?`, o: ['Rot', 'Gelb', 'Grün', 'Blau'], k: [RANG.rot - RANG[p.f]], e: grund } });
-          else if (!gutM(p, a) && p.m.length === 1) { const q = `${p.wer}: ${p.b} Was machst du in der Vorsichtung sofort?`; gapAdd('si:' + p.id + ':m', { src, top, front: q, back: `<p><b>${esc(TUN[p.m[0]])}</b></p><p>${esc(p.w)}</p>`, mc: { q, o: [TUN.atem, TUN.blut, TUN.ohne, 'Zugang legen und Infusion geben'], k: [['atem', 'blut', 'ohne'].indexOf(p.m[0])], e: p.w } }); } });
+        merke(pat, ant, 'Sichtung: ' + l.t);
       } else s.l[l.id] = 1;
       save(); document.body.classList.remove('playing');
       const falsch = unter.length + ueber.length, zeile = (p) => { const a = ant[pat.indexOf(p)], g = gutF(p, a); return `<li class="${g ? 'ok' : RANG[a.f] < RANG[p.f] ? 'no' : 'part'}"><details class="kres"><summary>${punkt(p.f)}<span class="krq">${esc(p.wer)}<span class="why">${g ? `${FARBE[p.f]}, richtig${gutM(p, a) ? '' : ' · Sofortmaßnahme falsch'}` : `Richtig: ${FARBE[p.f]}, du hattest ${FARBE[a.f]}`}</span></span></summary><div class="kresb"><p>${esc(p.b)}</p><p class="sis">${p.s === '0' ? 'Alle Fragen „nein“, kann gehen.' : `Es entscheidet: <b>${/[A-E]/.test(p.s) ? p.s + ' – ' : ''}${esc(schritt(p.s).f)}</b>`}</p><p>${esc(p.w)}</p>${p.f === 'rot' ? `<p class="note">Sofort: ${esc(p.m.map(m => TUN[m]).join(' oder '))}</p>` : ''}</div></details></li>`; };
@@ -124,5 +133,5 @@ window.ET = window.ET || {};
     draw();
   }
 
-  Object.assign(ET, { SICHT: D, siValidate: validate, siRecTxt: recTxt, siGut: () => D.lagen.filter(l => (S().r[l.id] || {}).ok).length });
+  Object.assign(ET, { SICHT: D, siValidate: validate, siPruefPat: pruefPat, siRun: run, siMerke: merke, siRecTxt: recTxt, siGut: () => D.lagen.filter(l => (S().r[l.id] || {}).ok).length });
 })(window.ET);
