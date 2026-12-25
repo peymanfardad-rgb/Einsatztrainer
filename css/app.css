@@ -1985,3 +1985,16 @@ details.kbvoll{border:0;border-top:1px solid var(--line);border-radius:0;padding
 .pxlog{margin:0;padding-left:20px}.pxlog li{margin:4px 0}
 .pxrest{display:grid;gap:0}.pxr{display:flex;align-items:center;gap:10px;min-height:56px;padding:8px 0;border-top:1px solid var(--line)}.pxr:first-child{border-top:0}.pxr .krq b{display:block}.pxr .ic{flex:none;width:20px;text-align:center;font-weight:800;color:var(--muted)}.pxr.ok .ic{color:var(--good)}
 @media (prefers-reduced-motion: reduce){.kres>summary::after,.kgr>summary::after{transition:none}}
+
+/* Startseite Prüfung, Lernplan, Prüfungstag (Kritik 15, Teil 3) */
+.pnext .pnt{margin:0 0 4px;font-size:1.1rem;font-weight:650;text-wrap:balance}.pnext .note{margin:0 0 10px}.pnext .note:last-child{margin:12px 0 0}
+.pmore{display:inline-flex;align-items:center;min-height:44px}
+.pteile .note{margin:0 0 10px}.pteil .why{margin-bottom:6px}
+.pbar{position:relative;display:block;height:6px;border-radius:99px;background:var(--line);overflow:hidden}.pbar i{position:absolute;inset:0 auto 0 0;background:color-mix(in srgb,var(--accent) 45%,var(--line));border-radius:99px}.pbar i.ok{background:var(--good)}
+.pschw{margin-left:4px;background:var(--warn-soft);color:var(--warn)}.pteil b{flex-wrap:wrap}
+#pselbst .ptimes{margin-top:4px}.pwie{margin:0;max-width:68ch}
+#plnext{width:100%;text-align:left;justify-content:flex-start;height:auto;padding:10px 22px;line-height:1.3}#plnext b,#plnext small{display:block}#plnext small{font-weight:500;font-size:.86rem;margin-top:2px}
+.qlater{margin-top:14px}
+body.ptag .tabbar .badge,body.ptag .nav .badge{display:none}
+.klage>p,.ktask>p{max-width:72ch}
+@media (min-width:760px){#plnext{width:auto}.pteile .hubl{grid-template-columns:1fr}}

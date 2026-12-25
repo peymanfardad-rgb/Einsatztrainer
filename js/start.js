@@ -91,22 +91,28 @@ window.ET = window.ET || {};
     const firstBtn = !P.runs.length && !sv && firstCase ? `<a class="btn primary big" href="#/fall/${firstCase.id}" id="firstCase" title="Ein leichter Fall zum Einstieg">Ersten Fall spielen: ${esc(firstCase.title)}</a>` : '';
     // nach einem schwachen Fall (< 65 %): „Nochmal“ ist der Hauptknopf, der Zufallsfall daneben (Impeccable Kritik 4, F10)
     const retry = !sv && lastCase && lastRun.pct < 65;
+    // Prüfungstag und die zwei Tage davor (Kritik 15, F9); mit Lernplan ist der nächste offene Punkt der Hauptknopf (F25)
+    const tl = ET.klDaysLeft ? ET.klDaysLeft() : null, ptag = tl != null && tl >= 0 && tl <= 2 && ET.planTag; document.body.classList.toggle('ptag', !!ptag && tl === 0);
     const kr = ET.klResume ? ET.klResume() : '';   // angefangene Prüfungsübung: dann ist „Weitermachen“ der einzige blaue Knopf
     const lastBtn = lastCase ? `<a class="btn ${retry && !kr ? 'primary ' : ''}big" href="#/fall/${lastCase.id}" id="lastCase" title="Den zuletzt gespielten Fall noch einmal spielen"><span>${retry ? 'Nochmal' : 'Letzter Fall'}: ${esc(lastCase.title)}${retry ? ` <small>(${lastRun.pct}&nbsp;%)</small>` : ''}</span></a>` : '';
+    const pn = !kr && !sv && !ptag && !welcome && ET.planNext ? ET.planNext() : null, plan = !!(pn || (ET.planNext && ET.planNext()));
+    const pnBtn = pn && !pn.fertig ? `<div class="row"><a class="btn primary big" href="${pn.h}" id="plnext"><span><b>${esc(pn.t)}</b><small>Als Nächstes in deinem Lernplan</small></span></a></div>` : '';
     app().innerHTML = `<div class="pagehead"><h1>Heute</h1></div>
     ${welcome ? `<section class="panel welcome" id="welcome"><h2>Willkommen im EinsatzTrainer</h2>
       <p>Du übst Fälle wie echte Einsätze nach SAA/BPR 2025: Alarmierung lesen, einschätzen, handeln, übergeben. Ein Fall dauert 5–10 Minuten, danach siehst du deine Bewertung.</p>
       <div class="row"><a class="btn primary" href="#/fall/${firstCase.id}" id="welcomeGo">Ersten Fall spielen</a><button type="button" class="btn ghost sm" id="welcomeOk">Später</button></div>
       <p class="note">Fehler landen automatisch in der Wissenslücke. Alles im Überblick: <a href="#/anleitung">So funktioniert's</a></p>
       <p class="note wlinks">Im Dienst nachschlagen: <a href="#/einsatz-ordner">Einsatz</a> · Wissen auffrischen: <a href="#/wissen">Wissen</a></p></section>` : ''}
-    ${kr}${welcome ? '' : `<div class="row qact">${resume}${firstBtn}${retry ? lastBtn : ''}<a class="btn ${sv || retry || firstBtn || kr ? '' : 'primary '}big" href="#/fall/zufall" id="heroDice" title="Zufälliger Fall ohne Titel und Diagnose – wie eine echte Alarmierung">Zufallsfall</a>${!sv && lastCase && !retry ? lastBtn : ''}</div>${ET.lastDebLink && !sv ? `<p class="note">${ET.lastDebLink()}</p>` : ''}`}
+    ${kr}${pnBtn}${sv && (plan || ptag) ? `<div class="row qact">${resume}</div>` : ''}${welcome || plan || ptag ? '' : `<div class="row qact">${resume}${firstBtn}${retry ? lastBtn : ''}<a class="btn ${sv || retry || firstBtn || kr ? '' : 'primary '}big" href="#/fall/zufall" id="heroDice" title="Zufälliger Fall ohne Titel und Diagnose – wie eine echte Alarmierung">Zufallsfall</a>${!sv && lastCase && !retry ? lastBtn : ''}</div>${ET.lastDebLink && !sv ? `<p class="note">${ET.lastDebLink()}</p>` : ''}`}
     ${P.fsrsNotice ? `<section class="panel backupbar" id="fsrsNote"><span>🃏 <b>Karteikarten neu: Planung wie bei Anki.</b> Nach „Antwort zeigen“ bewertest du mit Nochmal / Schwer / Gut / Einfach. Der alte Kartenstand wurde gesichert (Profil → Einstellungen), die Karten beginnen neu – dein Level bleibt.</span>
       <span class="row"><a class="btn primary sm" href="#/karten">Karten ansehen</a><button class="btn ghost sm" id="fsrsOk">OK</button></span></section>` : ''}
-    ${welcome ? '' : `<div class="homegrid">${todayHTML(false, firstBtn ? `#/fall/${firstCase.id}` : null)}
-    ${reviewHTML()}</div>`}
+    ${welcome ? '' : `<div class="homegrid">${ptag ? ET.planTag(tl) : todayHTML(false, firstBtn ? `#/fall/${firstCase.id}` : null)}
+    ${ptag && tl === 0 ? '' : reviewHTML()}</div>`}
+    ${!welcome && plan && !ptag ? `<div class="row qact qlater">${sv ? '' : firstBtn.replace('btn primary', 'btn') || (lastCase ? `<a class="btn big" href="#/fall/${lastCase.id}" id="lastCase"><span>${retry ? 'Nochmal' : 'Letzter Fall'}: ${esc(lastCase.title)}</span></a>` : '')}<a class="btn big" href="#/fall/zufall" id="heroDice" title="Zufälliger Fall ohne Titel und Diagnose">Zufallsfall</a></div>` : ''}
     ${welcome || !(ET.backupDue && ET.backupDue()) ? '' : `<div class="homeprof">${ET.hubRows([['#/profil', '💾', 'Lernstand sichern', 'Letzte Sicherung fehlt oder ist älter als 7 Tage – eine Datei genügt, z.B. per Messenger an dich selbst.', null, 'hl']])}</div>`}
 `;
     if (PLAN) PLAN.bind();
+    if (pn && pn.go && $('#plnext')) $('#plnext').onclick = (e) => { e.preventDefault(); pn.go(); };
     if ($('#heroDice')) $('#heroDice').onclick = () => { if (ET.fcNewBlind) ET.fcNewBlind(); };   // immer ein neuer Zufallsfall
     if ($('#welcomeOk')) $('#welcomeOk').onclick = () => { P.welcomeDone = 1; ET.save(false); render(); };
     if ($('#fsrsOk')) $('#fsrsOk').onclick = () => { delete P.fsrsNotice; ET.save(false); render(); };

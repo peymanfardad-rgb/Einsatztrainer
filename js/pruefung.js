@@ -44,7 +44,7 @@ window.ET = window.ET || {};
     const hist = P.exams.slice().reverse().slice(0, 8);
     if (!ex) {
       app().innerHTML = `<div class="pagehead"><a class="btn ghost sm" href="#/pruefung">← Prüfung</a><h1>Prüfungssimulation</h1><p>Kurzform zum Testen deines Stands: ein Fallbeispiel (praktisch), ${QN} Fragen aus allen 10 Themenfeldern in ${QTIME / 60} Minuten (schriftlich) und ein Megacode (Reanimation). Am Ende bekommst du einen Bericht mit deinen Stärken und Lücken.</p></div>
-        <section class="panel"><div class="row"><button class="btn primary big" id="start">Neue Prüfung starten</button></div><p class="note"><b>Dauer:</b> etwa ${QTIME / 60 + 20} Minuten – Fall ca. 10, schriftlich ${QTIME / 60}, Megacode ca. 10. <b>Pause:</b> zwischen den Stationen jederzeit, die Prüfung bleibt gespeichert. Nur im schriftlichen Teil läuft die Uhr weiter, auch wenn du ihn verlässt.</p><p class="note">Die Stationen kannst du in beliebiger Reihenfolge machen. Bestanden = jede Station mindestens 70 %. Falsche Antworten landen in der Wissenslücke.</p></section>
+        <section class="panel"><div class="row"><button class="btn primary big" id="start">Neue Prüfung starten</button></div><p class="note"><b>Dauer:</b> etwa ${QTIME / 60 + 20} Minuten – Fall ca. 10, schriftlich ${QTIME / 60}, Megacode ca. 10. <b>Pause:</b> zwischen den Stationen jederzeit, die Prüfung bleibt gespeichert. Nur im schriftlichen Teil läuft die Uhr weiter, auch wenn du ihn verlässt.</p><p class="note">Die Stationen kannst du in beliebiger Reihenfolge machen. Trainingsziel: jede Station mindestens 70 %. Falsche Antworten landen in der Wissenslücke.</p></section>
         ${hist.length ? `<section class="panel"><h3>Bisherige Prüfungen</h3><ul class="checks">${hist.map((h, k) => `<li class="${h.pass ? 'ok' : 'no'}"><span class="ic">${h.pass ? '✓' : '✗'}</span><span>${new Date(h.at).toLocaleDateString('de-DE')}<span class="why">Fall ${h.case} % · Fragen ${h.quiz} % · Megacode ${h.cpr} %${h.qz ? ` · <a href="#/pruefung/bericht/${P.exams.length - 1 - k}">Bericht ansehen</a>` : ''}</span></span><span class="pts">${h.total} %</span></li>`).join('')}</ul></section>` : ''}`;
       $('#start').onclick = () => { newExam(); render(); };
       return;
@@ -127,7 +127,7 @@ window.ET = window.ET || {};
     const c = CASES.find(x => x.id === h.caseId), s = CPR_SCEN.find(x => x.id === h.cprId);
     app().innerHTML = `<div class="pagehead"><a class="btn ghost sm" href="#/pruefung/simulation">← Prüfungssimulation</a><h1>Prüfungsbericht</h1><p>${new Date(h.at).toLocaleDateString('de-DE')} · jederzeit wieder aufrufbar unter Prüfungssimulation → Bisherige Prüfungen</p></div>
       <section class="panel center"><div class="score">${total}<small> % gesamt</small></div><div class="meter"><i class="${pass ? 'good' : 'bad'}" style="width:${total}%"></i></div>
-        <p class="verdict">${pass ? '✓ Bestanden – jede Station mindestens 70 %.' : '✗ Nicht bestanden – mindestens eine Station unter 70 %.'}</p></section>
+        <p class="verdict">${pass ? '✓ Trainingsziel erreicht: jede Station mindestens 70 %.' : '✗ Trainingsziel noch nicht erreicht: mindestens eine Station unter 70 %.'}</p></section>
       <div class="result"><div class="stack">
         <section class="panel"><h3>Stationen</h3><ul class="checks">
           <li class="${cs >= 70 ? 'ok' : 'no'}"><span class="ic">1</span><span>Fallbeispiel<span class="why">${esc(c ? c.title : '')}</span></span><span class="pts">${cs} %</span></li>
