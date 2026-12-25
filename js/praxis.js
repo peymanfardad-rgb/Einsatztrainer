@@ -91,7 +91,7 @@ window.ET = window.ET || {};
       const c = CASES.find(e => e.id === s.id), dx = c.dx.opts[c.dx.ok], b = c.bpr || {}, D = await ET.fqLoad(s.id);
       add({ q: 'Was war Ihre Arbeitsdiagnose, und welche Befunde haben Sie dahin geführt?', punkte: [`Arbeitsdiagnose: ${dx}`, 'mindestens zwei passende Befunde aus dem Einsatz genannt', 'eine andere gefährliche Ursache genannt und gesagt, warum sie weniger passt', 'gesagt, wie dringend es war und warum'],
         muster: `Arbeitsdiagnose: ${dx}.${(b.zeichen || []).length ? ` Typische Hinweise: ${b.zeichen.slice(0, 3).join('; ')}.` : ''} Abzugrenzen zum Beispiel: ${c.dx.opts.filter((_, i) => i !== c.dx.ok).slice(0, 2).join(', ')}.`, src: b.t ? `${b.src ? quelle(b.src) : 'SAA/BPR 2025, BPR ' + b.t}${b.s ? ', S. ' + String(b.s).replace(/^S\. ?/, '') : ''}` : 'Fallbeispiel der App' });
-      shuffle(D.fragen.filter(f => f.t === 'warum')).slice(0, 3).forEach(w => add({ q: w.q, punkte: w.punkte, muster: w.muster, src: quelle(w.src), gap: 1 }));
+      shuffle(D.fragen.filter(f => f.t === 'warum')).slice(0, 3).forEach(w => add({ q: w.sie || w.q, ...(w.sie ? { fq: w.q } : {}), punkte: w.punkte, muster: w.muster, src: quelle(w.src), gap: 1 }));
       if (s.kl) {
         add({ q: 'Welche Klinik haben Sie gewählt? Sprechen Sie mir vor, was Sie der Leitstelle sagen und wie Sie den Patienten in der Klinik anmelden.', punkte: [`Zielklinik: ${TARGETS[c.target]}`, 'Grund für diese Klinik genannt', 'Leitstelle: Ziel, Dringlichkeit, ggf. Notarzt oder weitere Kräfte', 'Anmeldung: Ankunftszeit, Alter, Geschlecht, Verdachtsdiagnose', 'Anmeldung: krankhafte Befunde nach ABCDE', 'Besonderheiten: Gerinnungshemmer, Infektion, Schwangerschaft, wichtige Uhrzeit'],
           muster: `Ziel: ${TARGETS[c.target]}. Der Leitstelle nenne ich Ziel und Dringlichkeit und bitte um die Anmeldung oder spreche selbst mit der Klinik. Dort nenne ich nach ZOABCDE zuerst die Ankunftszeit, dann Alter, Geschlecht, was passiert ist und die Verdachtsdiagnose „${dx}“, danach nur die krankhaften Befunde und zum Schluss Besonderheiten.`, src: 'Handreichung Patientenanmeldung, SAA/BPR 2025 S. 82' });
@@ -146,7 +146,7 @@ window.ET = window.ET || {};
       $('#pxnext').onclick = async () => {
         if (!sel.size && !(await ET.ask('Du hast keinen Kernpunkt angetippt. War wirklich nichts davon in deiner Antwort?', 'Ja, 0 Punkte', 'Nochmal ansehen', 'weg'))) return;
         g.sel[g.i] = [...sel];
-        if (q.gap && sel.size / q.punkte.length * 100 < LUECKE) gapAdd(`fw:${s.k === 'rea' ? 'rea-' : ''}${s.id}:${hashId(q.q)}`, { src: 'Fachgespräch: ' + titel(s), top: s.k === 'rea' ? 'Megacode „' + titel(s) + '“' : 'Fall „' + titel(s) + '“', front: q.q, back: `<p>${esc(q.muster)}</p><ul>${q.punkte.map(t => `<li>${esc(t)}</li>`).join('')}</ul>` });
+        if (q.gap && sel.size / q.punkte.length * 100 < LUECKE) gapAdd(`fw:${s.k === 'rea' ? 'rea-' : ''}${s.id}:${hashId(q.fq || q.q)}`, { src: 'Fachgespräch: ' + titel(s), top: s.k === 'rea' ? 'Megacode „' + titel(s) + '“' : 'Fall „' + titel(s) + '“', front: q.fq || q.q, back: `<p>${esc(q.muster)}</p><ul>${q.punkte.map(t => `<li>${esc(t)}</li>`).join('')}</ul>` });
         if (!last) { g.i++; g.ph = 'w'; save(false); ask(); up(); return; }
         g.pct = Math.round(g.q.reduce((a, e, i) => a + (g.sel[i] || []).length / e.punkte.length, 0) / n * 100);
         g.res = g.q.map((e, i) => [e.q, Math.round((g.sel[i] || []).length / e.punkte.length * 100)]); delete g.q;   // Texte nicht weiter speichern

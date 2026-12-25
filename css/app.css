@@ -2011,3 +2011,9 @@ body.ptag .tabbar .badge,body.ptag .nav .badge{display:none}
 .plform>.field{border-top:1px solid var(--line);padding-top:8px}
 #ptrotz .row{margin:4px 0 12px}#pdate .ptermine .note{margin-top:0}
 @media (min-width:760px){body.playing .kbar{position:sticky;bottom:0;z-index:12;padding:10px 0 14px;background:var(--bg);border-top:1px solid var(--line)}}
+
+/* Startseite Prüfung kürzer (1.186.0): Untergruppen in „Mehr“ ohne eigenen Kasten */
+.psub{border-top:1px solid var(--line)}.psub>summary{min-height:52px;display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer;list-style:none}.psub>summary::-webkit-details-marker{display:none}
+.psub>summary::after{content:"▾";color:var(--muted);transition:transform .2s}.psub[open]>summary::after{transform:rotate(180deg)}.psub[open]{padding-bottom:12px}
+#pmehr>.hubl{margin-top:12px}#pmehr .psub:first-of-type{margin-top:8px}
+@media (prefers-reduced-motion: reduce){.psub>summary::after{transition:none}}

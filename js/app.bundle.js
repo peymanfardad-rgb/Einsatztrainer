@@ -36661,12 +36661,12 @@ window.ET = window.ET || {};
     return o; }
   // neuer Termin → Plan rechnet neu, auch zurück vom kurzen auf den vollen Plan (F3)
   function terminSetzen(o) { if (Object.keys(o).length) K().termine = o; else delete K().termine; delete K().datum; const p = K().plan; if (p) { delete p.kurz; delete p.day; } save(false); }
-  function countdown() {
+  function countdown(sub) {
     const n = daysLeft(), x = termin(), offen = PR.teile.filter(t => !termine()[t.id]).length, rest = PR.teile.filter(t => termine()[t.id] && x && termine()[t.id] > x.d && !vorbei(t.id)).sort((a, b) => termine()[a.id] < termine()[b.id] ? -1 : 1);
     const txt = n == null ? '<b>Wann sind deine Prüfungen?</b><span class="why">Mit den Terminen siehst du hier, wie viel Zeit bleibt.</span>'
       : n > 0 ? `<b>${nochTxt(n)}</b><span class="why">${dateTxt(x.d)}${n >= 14 ? ` · rund ${Math.round(n / 7)} Wochen` : ''}${rest.length ? ` · danach ${esc(rest[0].n)}` : ''}</span>`
         : n === 0 ? `<b>Heute ist ${wasTxt()}</b>${rest.length ? `<span class="why">Danach ${esc(rest[0].n)} am ${dateTxt(termine()[rest[0].id])}</span>` : ''}` : offen ? '<b>Wann ist dein nächster Prüfungsteil?</b><span class="why">Deine bisherigen Termine sind vorbei.</span>' : '<b>Alle Prüfungstermine sind vorbei</b>';
-    return `<details class="panel pdate" id="pdate"${n < 0 && n != null && offen ? ' open' : ''}><summary><span class="ptxt">${txt}</span><span class="pedit">${n == null ? 'Eintragen' : 'Ändern'}</span></summary>
+    return `<details class="${sub ? 'psub' : 'panel'} pdate" id="pdate"${n < 0 && n != null && offen ? ' open' : ''}><summary><span class="ptxt">${txt}</span><span class="pedit">${n == null ? 'Eintragen' : 'Ändern'}</span></summary>
       ${terminFelder('pd', 'pdmsg')}<div class="row"><button type="button" class="btn primary" id="pdok">Speichern</button>${x ? '<button type="button" class="btn ghost" id="pdno">Alle entfernen</button>' : ''}</div></details>`;
   }
   function bindTermin() { $('#pdok').onclick = () => { const o = terminLesen('pdmsg'); if (!o) return; terminSetzen(o); render(); }; if ($('#pdno')) $('#pdno').onclick = () => { terminSetzen({}); render(); }; }
@@ -36706,26 +36706,36 @@ window.ET = window.ET || {};
   }
   const TIMES = { 5: ['5 Minuten', 'Eine Aufgabe', 'Eine Frage'], 15: ['15 Minuten', 'Drei Aufgaben', 'Drei Fragen'], 45: ['45 Minuten', 'Ein ganzer Prüfungsfall', 'Ganze mündliche Prüfung'], 120: ['120 Minuten', 'Klausur mit drei Fällen'] };
 
+  // Alle Ergebnisse in einer Liste: Aufgaben, mündlich, praktisch, Schnelltest; was gespeichert ist, lässt sich öffnen (F18)
+  function ergebnisse() {
+    const L = K().letzt, o = (K().runs || []).map(r => { const p = Math.round(r.p / r.max * 100); return { at: r.at, t: runName(r), d: `${r.p} von ${r.max} Punkten${r.mn != null && r.mn < ZIEL ? `, schwächster Bereich ${r.mn} %` : ''}`, x: p + ' %', c: r.mn != null ? r.mn : p, h: L && Math.abs(L.at - r.at) < 2000 ? '#/pruefung/ergebnis' : '' }; });
+    (K().praxisH || []).forEach((e, i) => { const l = e.st.map(s => s.pct), k = l.filter(p => p >= ZIEL).length; o.push({ at: e.end || e.at, t: e.one ? 'Fall mit Fachgespräch' : 'Praktischer Prüfungstag', d: e.one ? '' : `${k} von ${l.length} Fällen am Trainingsziel`, x: e.one ? l[0] + ' %' : `${k}/${l.length}`, c: Math.min(...l), h: '#/pruefung/praxis/bericht/' + i }); });
+    (P.exams || []).forEach((e, i) => o.push({ at: e.at, t: 'Schnelltest', d: `Fall ${e.case} %, Fragen ${e.quiz} %, Megacode ${e.cpr} %`, x: e.total + ' %', c: Math.min(e.case, e.quiz, e.cpr), h: e.qz ? '#/pruefung/bericht/' + i : '' }));
+    return o.sort((a, b) => b.at - a.at);
+  }
   route(/^\/pruefung$/, () => {
     const teile = PR.teile.map(t => { const b = bereit(t); return { t, b, v: b.ok / b.n * 10 + b.da / b.n }; }), gez = teile.filter(x => x.b.s != null && !vorbei(x.t.id)).sort((a, b) => a.b.s - b.b.s), sw = gez.length > 1 && gez[0].b.s < ZIEL && gez[0].b.s < gez[1].b.s ? gez[0] : null;
-    const n = daysLeft(), tag = n != null && n >= 0 && n <= 2 && ET.planTag ? ET.planTag(n) : '', res = resumeHTML(), nx = res || tag ? null : naechstes(teile, sw), kurz = ![lauf(), K().pause].some(L => L && !lang(L)) ? '<button type="button" class="btn" id="p5">Nur 5 Minuten: eine Aufgabe</button>' : '', runs = (K().runs || []).slice(-10).reverse(), spr = !!K().sprechen;
+    const n = daysLeft(), tag = n != null && n >= 0 && n <= 2 && ET.planTag ? ET.planTag(n) : '', res = resumeHTML(), nx = res || tag ? null : naechstes(teile, sw), kurz = ![lauf(), K().pause].some(L => L && !lang(L)) ? '<button type="button" class="btn" id="p5">Nur 5 Minuten: eine Aufgabe</button>' : '', erg = ergebnisse(), spr = !!K().sprechen;
     const weg = PR.teile.filter(t => vorbei(t.id)), wegTxt = !weg.length ? '' : `${weg.map(t => esc(t.n)).join(', ').replace(/, ([^,]*)$/, ' und $1')} ${weg.length > 1 ? 'sind' : 'ist'} vorbei. `;
     const kopf = `<div class="pagehead"><h1>Prüfung</h1><p>${n > 0 ? `${wegTxt}${nochTxt(n)}.` : n === 0 ? 'Heute zählt nur die Prüfung.' : weg.length === PR.teile.length ? 'Alle Prüfungsteile sind vorbei.' : n < 0 && n != null ? `${wegTxt}Trag unten deinen nächsten Termin ein.` : 'Schriftlich, mündlich, praktisch: Hier übst du alle Teile des Staatsexamens.'}</p></div>`;
     if (tag) {
       app().innerHTML = `${kopf}<div class="stack">${tag}${res}<details class="panel" id="ptrotz"><summary><b>Trotzdem üben</b></summary><div class="row">${kurz}</div>${ET.hubRows(PR.teile.filter(t => !vorbei(t.id)).map(t => ['#/pruefung/teil/' + t.id, t.icon, t.n, plain(t.t)]))}</details>${countdown()}</div>`;
       if ($('#p5')) $('#p5').onclick = () => begin(5); bindTermin(); return;
     }
+    const test = ET.hubRows([['#/pruefung/simulation', '🎯', 'Schnelltest', P.exam ? 'Läuft: zur Übersicht der Stationen' : 'Ein Fall, 30 Ankreuzfragen aus allen Themen und ein Megacode, etwa 65 Minuten']]);
     app().innerHTML = `${kopf}
-      <div class="stack">${res ? res + (kurz ? `<div class="row">${kurz}</div>` : '') : `<section class="panel pnext"><h2 class="sh">Als Nächstes</h2><p class="pnt">${esc(nx.t)}</p><p class="note">${esc(nx.d)}</p><div class="row">${nx.h ? `<a class="btn primary big" href="${nx.h}" id="pnx">${esc(nx.l)}</a>` : `<button type="button" class="btn primary big" id="pnx">${esc(nx.l)}</button>`}${kurz}</div><p class="note"><a class="pmore" href="#/pruefung/plan">${K().plan ? 'Ganzen Lernplan ansehen' : 'Lernplan erstellen: jeden Tag wissen, was dran ist'} →</a></p></section>`}
+      <div class="stack">${res ? res + (kurz ? `<div class="row">${kurz}</div>` : '') : `<section class="panel pnext"><h2 class="sh">Als Nächstes</h2><p class="pnt">${esc(nx.t)}</p><p class="note">${esc(nx.d)}</p><div class="row">${nx.h ? `<a class="btn primary big" href="${nx.h}" id="pnx">${esc(nx.l)}</a>` : `<button type="button" class="btn primary big" id="pnx">${esc(nx.l)}</button>`}${kurz}</div><p class="note"><a class="pmore" href="#/pruefung/plan">${K().plan ? 'Ganzen Lernplan ansehen' : 'Termine eintragen und Lernplan erstellen'} →</a></p></section>`}
       <section class="hubg pteile"><h2 class="tileh">Die fünf Prüfungsteile</h2><p class="note">In der Prüfung musst du jeden Teil einzeln bestehen.</p><div class="hubl">${teile.map(x => teilRow(x.t, x.b, sw && x === sw)).join('')}</div></section>
       <details class="panel" id="pselbst"><summary><b>Selbst wählen, nach Zeit</b></summary>
         <div class="kmode" role="group" aria-label="Schreiben oder sprechen?"><button type="button" class="chip${spr ? '' : ' on'}" aria-pressed="${!spr}" data-spr="0">Schreiben</button><button type="button" class="chip${spr ? ' on' : ''}" aria-pressed="${spr}" data-spr="1">Sprechen</button></div>
         <div class="ptimes">${Object.entries(TIMES).filter(([, x]) => !spr || x[2]).map(([m, x]) => `<button type="button" class="btn ptime" data-min="${m}"><b>${x[0]}</b><span>${x[spr ? 2 : 1]}</span></button>`).join('')}</div>
         <div id="pkl" hidden><p>Welche Klausur?</p><div class="row">${klTeile().map(t => `<button type="button" class="btn" data-teil="${t.id}">${esc(t.n)}</button>`).join('')}</div></div></details>
-      ${runs.length ? `<details class="panel"><summary><b>Bisherige Ergebnisse</b><span class="scsum">${(K().runs || []).length}</span></summary>${K().letzt ? '<p><a class="pmore" href="#/pruefung/ergebnis">Letztes Ergebnis mit Lösungen →</a></p>' : ''}<ul class="checks">${runs.map(r => { const p = Math.round(r.p / r.max * 100), c = stufe(r.mn != null ? r.mn : p); return `<li class="${c[0]}"><span class="ic" aria-hidden="true">${c[1]}</span><span>${esc(runName(r))}<span class="why">${new Date(r.at).toLocaleDateString('de-DE', { day: 'numeric', month: 'long' })} · ${r.p} von ${r.max} Punkten${r.mn != null && r.mn < ZIEL ? `, schwächster Bereich ${r.mn} %` : ''}</span></span><span class="pts">${p} %</span></li>`; }).join('')}</ul></details>` : ''}
-      ${countdown()}
-      ${ET.hubRows([['#/pruefung/simulation', '🎯', 'Schnelltest', P.exam ? 'Läuft: zur Übersicht der Stationen' : 'Ein Fall, 30 Ankreuzfragen aus allen Themen und ein Megacode, etwa 65 Minuten']])}
-      <details class="panel"><summary><b>So ist die Prüfung geregelt</b></summary><p>Bestanden ist sie nur, wenn jede Klausur, jeder mündliche Themenbereich und jedes Fallbeispiel mindestens „ausreichend“ ist. Jede nicht bestandene Klausur, die mündliche Prüfung und jedes Fallbeispiel kannst du einmal wiederholen.</p><p class="note">§§ 9, 15–17 NotSan-APrV. „Sicher“ heißt in der App: an zwei verschiedenen Tagen mindestens ${ZIEL} %. Das ist ein Trainingsziel, die Prüfungsordnung kennt nur Noten.</p></details></div>`;
+      ${n == null || n < 0 ? countdown() : ''}${P.exam ? test : ''}
+      <details class="panel" id="pmehr"><summary><b>Mehr</b><span class="scsum">${[n >= 0 && n != null ? 'Termine' : '', erg.length ? 'Ergebnisse' : '', P.exam ? '' : 'Schnelltest', 'Regeln'].filter(Boolean).join(', ')}</span></summary>
+        ${n >= 0 && n != null ? countdown(1) : ''}
+        ${erg.length ? `<details class="psub" id="perg"><summary><b>Bisherige Ergebnisse</b></summary><ul class="checks">${erg.slice(0, 10).map(r => { const c = stufe(r.c), b = esc(r.t); return `<li class="${c[0]}"><span class="ic" aria-hidden="true">${c[1]}</span><span>${r.h ? `<a class="pmore" href="${r.h}">${b}</a>` : b}<span class="why">${new Date(r.at).toLocaleDateString('de-DE', { day: 'numeric', month: 'long' })}${r.d ? ' · ' + r.d : ''}</span></span><span class="pts">${r.x}</span></li>`; }).join('')}</ul></details>` : ''}
+        <details class="psub"><summary><b>So ist die Prüfung geregelt</b></summary><p>Bestanden ist sie nur, wenn jede Klausur, jeder mündliche Themenbereich und jedes Fallbeispiel mindestens „ausreichend“ ist. Jede nicht bestandene Klausur, die mündliche Prüfung und jedes Fallbeispiel kannst du einmal wiederholen.</p><p class="note">§§ 9, 15–17 NotSan-APrV. „Sicher“ heißt in der App: an zwei verschiedenen Tagen mindestens ${ZIEL} %. Das ist ein Trainingsziel, die Prüfungsordnung kennt nur Noten.</p></details>
+        ${P.exam ? '' : test}</details></div>`;
     if (nx && nx.go) $('#pnx').onclick = (e) => { e.preventDefault(); nx.go(); };
     if ($('#p5')) $('#p5').onclick = () => begin(5);
     $$('.ptime').forEach(b => { b.onclick = () => { const m = +b.dataset.min; if (m < 45) return begin(m, spr ? muendlich() : undefined); if (m === 45) { location.hash = spr ? '#/pruefung/start/m' : '#/pruefung/start/45'; return; } $('#pkl').hidden = false; $('#pkl button').focus(); }; });
@@ -36891,6 +36901,7 @@ window.ET = window.ET || {};
         + bar(exam ? `<button type="button" class="btn" id="prev" ${L.i ? '' : 'disabled'}>Zurück</button><button type="button" class="btn primary" id="next">${last ? 'Abgeben' : 'Weiter'}</button>` : '<button type="button" class="btn primary" id="show">Antwort vergleichen</button>');
       bindLage(); bindChips(() => { keep(); write(); });
       const tx = $('#ktxt'); if (tx) tx.oninput = () => { L.txt[a.id] = tx.value; clearTimeout(sv); sv = setTimeout(keep, 800); };
+      hin(tx);
       if ($('#kauf')) $('#kauf').onchange = (e) => { L.pap = L.pap || {}; if (e.target.checked) L.pap[a.id] = 1; else delete L.pap[a.id]; keep(); };
       if ($('#kles')) $('#kles').onclick = () => { keep(); read(); };
       if ($('#show')) $('#show').onclick = async () => {
@@ -36900,6 +36911,14 @@ window.ET = window.ET || {};
       if ($('#next')) $('#next').onclick = () => { if (last) abgeben(); else zu(L.i + 1); };
       if ($('#kliste')) $('#kliste').onclick = liste;
     }
+    // Solange das leere Antwortfeld unter dem Rand liegt, ist „Antwort schreiben“ der Hauptknopf und springt zu Frage und Feld (Kritik 16, F12)
+    const hin = (tx) => { const hb = $('#show') || $('#next'); if (!tx || !hb || tx.value.trim()) return;
+      const frei = () => tx.getBoundingClientRect().top + 48 <= Math.min(innerHeight, $('.kbar').getBoundingClientRect().top);
+      requestAnimationFrame(() => { if (!tx.isConnected || frei()) return;
+        const b = document.createElement('button'); b.type = 'button'; b.className = 'btn primary'; b.id = 'kzu'; b.textContent = 'Antwort schreiben'; hb.before(b); hb.hidden = true;
+        const weg = () => { removeEventListener('scroll', sieh); const f = document.activeElement === b; b.remove(); hb.hidden = false; if (f && hb.isConnected) hb.focus({ preventScroll: true }); }, sieh = () => { if (!tx.isConnected) removeEventListener('scroll', sieh); else if (frei()) weg(); };
+        addEventListener('scroll', sieh, { passive: true }); tx.addEventListener('input', () => { if (b.isConnected) weg(); });
+        b.onclick = () => { const q = $('.qsticky'), oben = q ? parseFloat(getComputedStyle(q).top) + q.offsetHeight : 0; weg(); scrollBy(0, $('.ktask').getBoundingClientRect().top - oben - 8); tx.focus({ preventScroll: true }); if (!frei()) tx.scrollIntoView({ block: 'center' }); }; }); };
     // Übersicht aller Aufgaben: springen und früher abgeben (F12)
     function liste() {
       keep(); let d = $('#klistd'); if (!d) { d = document.createElement('dialog'); d.id = 'klistd'; d.className = 'dlg askdlg'; document.body.append(d); }
@@ -37147,7 +37166,7 @@ window.ET = window.ET || {};
       const c = CASES.find(e => e.id === s.id), dx = c.dx.opts[c.dx.ok], b = c.bpr || {}, D = await ET.fqLoad(s.id);
       add({ q: 'Was war Ihre Arbeitsdiagnose, und welche Befunde haben Sie dahin geführt?', punkte: [`Arbeitsdiagnose: ${dx}`, 'mindestens zwei passende Befunde aus dem Einsatz genannt', 'eine andere gefährliche Ursache genannt und gesagt, warum sie weniger passt', 'gesagt, wie dringend es war und warum'],
         muster: `Arbeitsdiagnose: ${dx}.${(b.zeichen || []).length ? ` Typische Hinweise: ${b.zeichen.slice(0, 3).join('; ')}.` : ''} Abzugrenzen zum Beispiel: ${c.dx.opts.filter((_, i) => i !== c.dx.ok).slice(0, 2).join(', ')}.`, src: b.t ? `${b.src ? quelle(b.src) : 'SAA/BPR 2025, BPR ' + b.t}${b.s ? ', S. ' + String(b.s).replace(/^S\. ?/, '') : ''}` : 'Fallbeispiel der App' });
-      shuffle(D.fragen.filter(f => f.t === 'warum')).slice(0, 3).forEach(w => add({ q: w.q, punkte: w.punkte, muster: w.muster, src: quelle(w.src), gap: 1 }));
+      shuffle(D.fragen.filter(f => f.t === 'warum')).slice(0, 3).forEach(w => add({ q: w.sie || w.q, ...(w.sie ? { fq: w.q } : {}), punkte: w.punkte, muster: w.muster, src: quelle(w.src), gap: 1 }));
       if (s.kl) {
         add({ q: 'Welche Klinik haben Sie gewählt? Sprechen Sie mir vor, was Sie der Leitstelle sagen und wie Sie den Patienten in der Klinik anmelden.', punkte: [`Zielklinik: ${TARGETS[c.target]}`, 'Grund für diese Klinik genannt', 'Leitstelle: Ziel, Dringlichkeit, ggf. Notarzt oder weitere Kräfte', 'Anmeldung: Ankunftszeit, Alter, Geschlecht, Verdachtsdiagnose', 'Anmeldung: krankhafte Befunde nach ABCDE', 'Besonderheiten: Gerinnungshemmer, Infektion, Schwangerschaft, wichtige Uhrzeit'],
           muster: `Ziel: ${TARGETS[c.target]}. Der Leitstelle nenne ich Ziel und Dringlichkeit und bitte um die Anmeldung oder spreche selbst mit der Klinik. Dort nenne ich nach ZOABCDE zuerst die Ankunftszeit, dann Alter, Geschlecht, was passiert ist und die Verdachtsdiagnose „${dx}“, danach nur die krankhaften Befunde und zum Schluss Besonderheiten.`, src: 'Handreichung Patientenanmeldung, SAA/BPR 2025 S. 82' });
@@ -37202,7 +37221,7 @@ window.ET = window.ET || {};
       $('#pxnext').onclick = async () => {
         if (!sel.size && !(await ET.ask('Du hast keinen Kernpunkt angetippt. War wirklich nichts davon in deiner Antwort?', 'Ja, 0 Punkte', 'Nochmal ansehen', 'weg'))) return;
         g.sel[g.i] = [...sel];
-        if (q.gap && sel.size / q.punkte.length * 100 < LUECKE) gapAdd(`fw:${s.k === 'rea' ? 'rea-' : ''}${s.id}:${hashId(q.q)}`, { src: 'Fachgespräch: ' + titel(s), top: s.k === 'rea' ? 'Megacode „' + titel(s) + '“' : 'Fall „' + titel(s) + '“', front: q.q, back: `<p>${esc(q.muster)}</p><ul>${q.punkte.map(t => `<li>${esc(t)}</li>`).join('')}</ul>` });
+        if (q.gap && sel.size / q.punkte.length * 100 < LUECKE) gapAdd(`fw:${s.k === 'rea' ? 'rea-' : ''}${s.id}:${hashId(q.fq || q.q)}`, { src: 'Fachgespräch: ' + titel(s), top: s.k === 'rea' ? 'Megacode „' + titel(s) + '“' : 'Fall „' + titel(s) + '“', front: q.fq || q.q, back: `<p>${esc(q.muster)}</p><ul>${q.punkte.map(t => `<li>${esc(t)}</li>`).join('')}</ul>` });
         if (!last) { g.i++; g.ph = 'w'; save(false); ask(); up(); return; }
         g.pct = Math.round(g.q.reduce((a, e, i) => a + (g.sel[i] || []).length / e.punkte.length, 0) / n * 100);
         g.res = g.q.map((e, i) => [e.q, Math.round((g.sel[i] || []).length / e.punkte.length * 100)]); delete g.q;   // Texte nicht weiter speichern
