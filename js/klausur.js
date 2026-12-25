@@ -103,7 +103,7 @@ window.ET = window.ET || {};
   const klTeile = () => PR.teile.filter(t => t.art === 'Schriftlich' && t.module.some(m => PR.module[m].dat));   // Klausuren mit offenen Aufgaben
   const lauf = () => K().lauf;
   // Angefangene Übung fortsetzen: Prüfung, Prüfungsteil, Modul und „Heute“ (F10), mit Restzeit bei Übungen mit Uhr
-  const resumeHTML = () => { const L = lauf(); if (!L) return ''; const m = PR.module[L.mod];
+  const resumeHTML = () => { const L = lauf(); if (!L) return ET.praxisResume ? ET.praxisResume() : ''; const m = PR.module[L.mod];
     return `<div class="row"><a class="btn primary big" href="#/pruefung/lauf" id="presume"><span><b>Weitermachen</b><small>${esc(m ? m.t : L.m ? 'Mündliche Prüfung' : 'Klausur')} · ${L.ph === 'k' && istExam(L) ? 'Auswertung' : (L.m ? 'Frage' : 'Aufgabe') + ' ' + (L.i + 1) + ' von ' + L.ids.length}${istExam(L) && L.ph === 'w' ? ` · noch ${restMin(L)} Minuten` : ''}</small></span></a></div>`; };
   const partRow = (t) => { const st = t.module.map(modState), any = st.filter(s => s.any).length;
     return ['#/pruefung/teil/' + t.id, t.icon, t.n, `${t.t} · ${t.dauer}${any ? ` · ${any} von ${t.module.length} Modulen begonnen` : ''}`]; };
@@ -132,7 +132,7 @@ window.ET = window.ET || {};
       <section class="panel"><dl class="facts pfacts"><dt>Dauer</dt><dd>${esc(t.dauer)}</dd><dt>${/\d/.test(t.tb) ? 'Themenbereiche' : 'Inhalt'}</dt><dd>${esc(t.tb)}</dd><dt>Grundlage</dt><dd>${esc(t.par)} NotSan-APrV</dd></dl><p class="note">${esc(t.wie)}</p></section>
       ${klTeile().includes(t) ? `<div class="row"><button type="button" class="btn primary" id="pk3">Drei Aufgaben üben</button><a class="btn" href="#/pruefung/start/120/${t.id}" id="pkgo">Ganze Klausur · 120 Minuten</a></div>` : ''}
       ${t.art === 'Mündlich' && t.module.every(m => PR.module[m].dat) ? '<div class="row"><a class="btn primary" href="#/pruefung/start/m" id="pmgo">Ganze mündliche Prüfung</a></div>' : ''}
-      ${t.art === 'Praktisch' ? `<div class="row"><a class="btn primary" href="#/pruefung/praxis">${K().praxis ? 'Weitermachen: praktische Prüfung' : 'Prüfungstag · 4 Fälle mit Fachgespräch'}</a></div>` : ''}
+      ${t.art === 'Praktisch' && !K().praxis ? '<div class="row"><a class="btn primary" href="#/pruefung/praxis">Prüfungstag · 4 Fälle mit Fachgespräch</a></div>' : ''}
       ${ET.hubGroup('Module', t.module.map(m => { const M = PR.module[m], s = modState(m); return ['#/pruefung/modul/' + m, M.dat ? '📝' : '📖', plain(M.t), `${plain(M.kurz)}${s.any ? ' · ' + stateLine(s) : ''}`, null, M.dat ? 'hl' : '']; }))}
       ${t.tipps ? `<section class="panel"><h2 class="sh">${t.art === 'Mündlich' ? 'So überzeugst du im Gespräch' : 'So überzeugst du in der Prüfung'}</h2><ul class="teach">${t.tipps.map(x => `<li>${rt(x)}</li>`).join('')}</ul></section>` : ''}
       ${t.module.every(m => PR.module[m].dat) ? `<p class="note">Zu jedem Modul gibt es ${t.art === 'Mündlich' ? 'Lernseiten und Prüfungsgespräche' : 'eine Lernseite und offene Prüfungsaufgaben'}.</p>` : t.module.some(m => PR.module[m].dat) ? '<p class="note">Hervorgehoben: Module mit offenen Prüfungsaufgaben. Die übrigen verlinken vorerst, was die App dazu schon hat.</p>' : '<p class="note">In jedem Modul kannst du auch nur einen Fall mit Fachgespräch üben.</p>'}`;
@@ -360,14 +360,15 @@ window.ET = window.ET || {};
     function grade(L, D, id) {
       const { f, a } = find(D, id), pct = Math.round(ticked(a, L.chk[id]) / a.p * 100), o = T()[id] || { n: 0, b: 0, g: [] }, day = SRS.dayKey();
       const g = pct >= ZIEL ? [...new Set([...(o.g || []), day])].slice(0, 2) : (o.g || []);
+      (L.alt = L.alt || {})[id] = o.n ? o.l : null;   // letzter Wert davor: „besser als beim letzten Mal“
       T()[id] = { b: Math.max(o.b, pct), l: pct, n: o.n + 1, at: Date.now(), g };
       if (pct < LUECKE) gapAdd('kw:' + id, { src: `Prüfung: ${PR.module[modOf(id)].t}`, top: `${teilOf(modOf(id)).n} · ${f.titel}`, front: `${f.kurz} ${a.sit ? a.sit + ' ' : ''}– ${a.q}`, back: `<ul>${a.punkte.map(x => `<li>${rt(x.t)}</li>`).join('')}</ul><p>${esc(a.muster)}</p><p class="note">${esc(a.src)}</p>` });
       save();
     }
     function finish() {
       if (exam) L.ids.forEach(id => grade(L, D, id));
-      const rows = L.ids.map(id => { const { f, a } = find(D, id); return { id, titel: f.titel, q: a.q, p: ticked(a, L.chk[id]), max: maxP(a) }; });
-      LAST = { min: L.min, mod: L.mod, teil: L.teil, rows, sec: exam ? L.sec : null, up: L.up, m: L.m, sp: L.sp, pz: L.pz };
+      const rows = L.ids.map(id => { const { f, a } = find(D, id); return { id, titel: f.titel, q: a.q, p: ticked(a, L.chk[id]), max: maxP(a), alt: (L.alt || {})[id] }; });
+      LAST = K().letzt = { at: Date.now(), min: L.min, mod: L.mod, teil: L.teil, rows, sec: exam ? L.sec : null, up: L.up, m: L.m, sp: L.sp, pz: L.pz };
       K().runs = [...(K().runs || []), { at: Date.now(), min: L.min, mod: L.mod, ...(L.teil ? { teil: L.teil } : {}), p: rows.reduce((s, r) => s + r.p, 0), max: rows.reduce((s, r) => s + r.max, 0), ...(exam ? { sec: L.sec } : oral ? { m: 1, sec: L.sp } : {}) }].slice(-30);
       delete K().lauf; save(); ET.runCleanup();
       history.replaceState(null, '', '#/pruefung/ergebnis'); result(LAST); if (ET.pageChanged) ET.pageChanged(); scrollTo(0, 0);
@@ -396,18 +397,37 @@ window.ET = window.ET || {};
       if (lauf() === L) { if (exam && L.ph === 'w') L.pz = (L.pz || 0) + 1; keep(); } seg = 0; });
     if (L.ph === 'k') check(); else write();
   }
-  route(/^\/pruefung\/ergebnis$/, () => { if (LAST) result(LAST); else location.replace('#/pruefung'); });
+  // Ergebnis bleibt gespeichert (K().letzt) und übersteht das Neuladen (Kritik 15, F17)
+  route(/^\/pruefung\/ergebnis$/, () => { LAST = LAST || K().letzt; if (LAST) result(LAST); else location.replace('#/pruefung'); });
+  const kurzQ = (q) => q.length > 90 ? q.slice(0, 88).replace(/\s+\S*$/, '') + ' …' : q;
+  const stufe = (p) => p >= ZIEL ? ['ok', '✓', 'gut'] : p >= 50 ? ['part', '◐', 'teilweise'] : ['no', '✗', 'schwach'];
   function result(R) {
-    const spm = R.sp ? (R.sp < 90 ? 'etwa 1 Minute' : Math.round(R.sp / 60) + ' Minuten') : '';
-    const p = R.rows.reduce((s, r) => s + r.p, 0), max = R.rows.reduce((s, r) => s + r.max, 0), pct = Math.round(p / max * 100), weak = R.rows.filter(r => r.p / r.max * 100 < LUECKE).length, m = PR.module[R.mod];
-    app().innerHTML = `<div class="pagehead"><a class="btn ghost sm" href="${m ? '#/pruefung/modul/' + R.mod : '#/pruefung'}">← ${m ? esc(m.t) : 'Prüfung'}</a><h1>Ergebnis</h1></div>
+    const spm = R.sp ? (R.sp < 90 ? 'etwa 1 Minute' : Math.round(R.sp / 60) + ' Minuten') : '', W = R.m ? 'Frage' : 'Aufgabe', q100 = (r) => Math.round(r.p / r.max * 100);
+    const sum = (l) => { const p = l.reduce((s, r) => s + r.p, 0), max = l.reduce((s, r) => s + r.max, 0); return { p, max, pct: Math.round(p / max * 100) }; };
+    const { p, max, pct } = sum(R.rows), weak = R.rows.filter(r => q100(r) < LUECKE).length, m = PR.module[R.mod];
+    // Abschnitte bei ganzer Klausur / mündlicher Prüfung: Teilergebnis zuerst, Aufgaben eingeklappt (F34)
+    const gr = []; R.rows.forEach(r => { const mo = modOf(r.id), k = r.titel; let g = gr.find(x => x.k === k); if (!g) gr.push(g = { k, mo, l: [] }); g.l.push(r); });
+    const best = R.rows.slice().sort((a, b) => q100(b) - q100(a) || b.max - a.max)[0], besser = R.rows.filter(r => r.alt != null && q100(r) > r.alt).length, fast = R.rows.filter(r => q100(r) >= ZIEL && ((T()[r.id] || {}).g || []).length === 1).length;
+    const gut = [q100(best) >= ZIEL ? `Stark: „${esc(kurzQ(best.q))}“ mit ${best.p} von ${best.max} Punkten.` : '', besser ? `${besser === 1 ? `Eine ${W} war` : `${besser} ${W}n waren`} besser als beim letzten Mal.` : '', fast ? `${fast === 1 ? `Eine ${W} hast` : `${fast} ${W}n hast`} du gut geschafft. Gelingt das an einem zweiten Tag, ${fast === 1 ? 'gilt sie' : 'gelten sie'} als sicher.` : ''].filter(Boolean);
+    const row = (r) => { const c = stufe(q100(r)); return `<li class="${c[0]}"><details class="kres" data-id="${r.id}"><summary><span class="ic" aria-hidden="true">${c[1]}</span><span class="krq">${esc(r.q)}<span class="sr-only"> ${c[2]}</span></span><span class="pts">${r.p}/${r.max}</span></summary><div class="kresb"><p class="note">Lädt …</p></div></details></li>`; };
+    const ziel = gr.length > 1 && (R.m ? !R.mod : R.min === 120);
+    app().innerHTML = `<div class="pagehead"><a class="btn ghost sm" href="${m ? '#/pruefung/modul/' + R.mod : R.teil ? '#/pruefung/teil/' + R.teil : '#/pruefung'}">← ${m ? esc(m.t) : R.teil ? esc(PR.teile.find(t => t.id === R.teil).n) : 'Prüfung'}</a><h1>Ergebnis</h1>${R.at ? `<p>${new Date(R.at).toLocaleDateString('de-DE', { day: 'numeric', month: 'long' })}</p>` : ''}</div>
       <div class="stack"><section class="panel center"><div class="score">${pct}<small> %</small></div><div class="meter"><i class="${pct >= ZIEL ? 'good' : pct >= 50 ? 'warn' : 'bad'}" style="width:${pct}%"></i></div>
         <p class="verdict">${p} von ${max} Punkten${R.sec ? ` in ${R.sec < 90 ? '1 Minute' : Math.round(R.sec / 60) + ' Minuten'}${R.pz ? ` mit ${R.pz === 1 ? 'einer Pause' : R.pz + ' Pausen'}` : ''}` : ''}${R.m && spm ? ` · Sprechzeit ${spm}` : ''} – ${pct >= ZIEL ? 'Trainingsziel erreicht.' : `Trainingsziel: ${ZIEL} %.`}</p>
-        <p class="note">${R.m ? 'Deine eigene Einschätzung. In der Prüfung muss jeder der drei Themenbereiche mindestens „ausreichend“ sein (§ 16 NotSan-APrV). Übe die Gespräche auch mit einer Person, die dir die Fragen vorliest.' : 'Deine eigene Einschätzung. Die Prüfungsordnung kennt nur Noten; ab wie viel Prozent eine Klausur bestanden ist, legt deine Schule fest.'}</p>
+        ${gut.length ? `<ul class="teach kgut">${gut.map(x => `<li>${x}</li>`).join('')}</ul>` : ''}
         <div class="row center"><button type="button" class="btn primary" id="again">${R.m ? (R.mod ? 'Drei Fragen üben' : 'Noch eine Prüfung üben') : R.min >= 45 ? 'Drei Aufgaben üben' : 'Weitere Aufgaben üben'}</button><a class="btn" href="#/pruefung">Zur Übersicht</a></div></section>
-      <section class="panel"><h2 class="sh">${R.m ? 'Fragen' : 'Aufgaben'}</h2><ul class="checks">${R.rows.map(r => { const q = r.p / r.max * 100, c = q >= ZIEL ? 'ok' : q >= LUECKE ? 'part' : 'no'; return `<li class="${c}"><span class="ic" aria-hidden="true">${c === 'ok' ? '✓' : c === 'part' ? '◐' : '✗'}</span><span>${esc(r.q)}<span class="why">${esc(r.titel)}</span></span><span class="pts">${r.p}/${r.max}</span></li>`; }).join('')}</ul>
-        ${weak ? `<p class="note">${weak === 1 ? 'Eine Aufgabe liegt' : weak + ' Aufgaben liegen'} jetzt in deiner <a href="#/luecken">Wissenslücke</a> und ${weak === 1 ? 'kommt' : 'kommen'} wieder.</p>` : ''}</section></div>`;
-    $('#again').onclick = () => R.m && !R.mod ? gespraech() : begin(R.min >= 45 ? 15 : R.min, R.mod || undefined);
+      <section class="panel" id="klohnt" hidden><h2 class="sh">Das lohnt sich jetzt</h2><div class="hubl"></div></section>
+      ${ziel ? `<section class="panel"><h2 class="sh">${R.m ? 'Die drei Themenbereiche' : 'Die drei Fälle'}</h2>${R.m ? '<p class="note">In der Prüfung muss jeder Bereich für sich bestanden sein (§ 16 NotSan-APrV).</p>' : ''}${gr.map(g => { const s = sum(g.l); return `<details class="kgr"><summary><span class="krq"><b>${esc(R.m ? plain(PR.module[g.mo].t) : g.k)}</b><span class="why">${esc(R.m ? g.k : plain(PR.module[g.mo].t))}</span></span><span class="best ${s.pct >= ZIEL ? 'good' : s.pct >= 50 ? 'warn' : 'bad'}">${s.pct} %</span></summary><ul class="kresl">${g.l.map(row).join('')}</ul></details>`; }).join('')}</section>`
+        : `<section class="panel"><h2 class="sh">${W}n</h2><p class="note">Antippen zeigt Kernpunkte und Musterlösung.</p><ul class="kresl">${R.rows.map(row).join('')}</ul></section>`}
+      <section class="panel">${weak ? `<p>${weak === 1 ? `Eine ${W} liegt` : `${weak} ${W}n liegen`} jetzt in deiner <a href="#/luecken">Wissenslücke</a> und ${weak === 1 ? 'kommt' : 'kommen'} wieder.</p>` : ''}<p class="note">${R.m ? 'Die Punkte sind deine eigene Einschätzung. Übe die Gespräche auch mit einer Person, die dir die Fragen vorliest.' : 'Die Punkte sind deine eigene Einschätzung. Die Prüfungsordnung kennt nur Noten; ab wie viel Prozent eine Klausur bestanden ist, legt deine Schule fest.'}</p></section></div>`;
+    $('#again').onclick = () => R.m && !R.mod ? gespraech() : begin(R.min >= 45 ? 15 : R.min, R.mod || undefined, null, R.teil);
+    // Lösung und passende Lernseite je Aufgabe erst beim Aufklappen (F35)
+    const seite = async (id) => { const mo = modOf(id), D = await load(PR.module[mo].dat), x = find(D, id), l = x && lesen(mo, D, [id])[0]; return { a: x && x.a, l }; };
+    $$('.kres').forEach(d => { d.addEventListener('toggle', async () => { if (!d.open || d.dataset.da) return; d.dataset.da = '1'; const b = $('.kresb', d);
+      try { const { a, l } = await seite(d.dataset.id); b.innerHTML = `<ul class="teach">${a.punkte.map(x => `<li>${rt(x.t)}</li>`).join('')}</ul><p>${esc(a.muster)}</p>${l ? `<p><a href="#/lernen/thema/${l.sub}/ls-${l.i}">Lernseite: ${esc(plain(l.a.t))}</a></p>` : ''}`; }
+      catch (e) { delete d.dataset.da; b.innerHTML = `<p class="note">${OFFLINE}</p>`; } }); });
+    (async () => { const out = []; for (const r of R.rows.filter(r => q100(r) < ZIEL).sort((a, b) => q100(a) - q100(b))) { if (out.length >= 2) break; try { const { l } = await seite(r.id); if (l && !out.some(o => o.a.t === l.a.t)) out.push(l); } catch (e) { return; } }
+      const box = $('#klohnt'); if (!box || !out.length || LAST !== R) return; box.hidden = false; $('.hubl', box).outerHTML = ET.hubRows(out.map(l => [`#/lernen/thema/${l.sub}/ls-${l.i}`, '📖', plain(l.a.t), plain(SUBS[l.sub].name)])); })();
   }
 
   Object.assign(ET, { klLoad: load, klValidate: validate, klState: modState, klLesen: lesen, klBegin: begin, klGespraech: gespraech, klDaysLeft: daysLeft, klResume: resumeHTML, klDatum: { heute: heuteISO, fehler: datumFehler }, PRUEF: PR });

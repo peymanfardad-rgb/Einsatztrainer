@@ -748,7 +748,9 @@ window.ET = window.ET || {};
     const c = CASES.find(x => x.id === id);
     if (!c) { app().innerHTML = `<div class="pagehead"><h1>Fall nicht gefunden</h1></div><a class="btn" href="#/faelle">Zu den Fällen</a>`; return; }
     // gespeicherter, nicht abgeschlossener Durchgang dieses Falls (z.B. nach Neuladen) wird fortgesetzt
-    if (!RUN || CASE !== c || RUN.finished) { if (!restoreRun(sv => sv.c === c && !sv.run.blind)) startCase(c); }
+    const px = !!(ET.praxisFall && ET.praxisFall(id));   // Fall der laufenden praktischen Prüfung: Titel und Schwierigkeit verborgen
+    if (!RUN || CASE !== c || RUN.finished) { if (!restoreRun(sv => sv.c === c && (px || !sv.run.blind))) startCase(c); }
+    if (px) RUN.blind = true;
     curGroup = 'org';
     renderPlay();
   });
@@ -783,7 +785,7 @@ window.ET = window.ET || {};
     app().innerHTML = `
     <div class="playbar">
       <a class="btn ghost sm" href="#/faelle" aria-label="Zurück zu den Fällen">←</a>
-      <div class="pt">${RUN.blind ? '<b>Zufallsfall</b><span>Titel und Diagnose verborgen</span>' : `<h1 class="hb">${esc(c.title)}</h1><span>${LVL[c.level]}</span>`}</div>
+      <div class="pt">${RUN.blind ? `<b>${ET.praxisFall && ET.praxisFall(c.id) ? 'Prüfungsfall' : 'Zufallsfall'}</b><span>Titel und Diagnose verborgen</span>` : `<h1 class="hb">${esc(c.title)}</h1><span>${LVL[c.level]}</span>`}</div>
       <div class="clock" id="clock" title="Einsatzzeit">00′</div>
       <button class="btn sm" id="finish" aria-keyshortcuts="U">Übergabe</button>
       <div class="minivit" id="minivit" aria-hidden="true" hidden></div>
@@ -1408,6 +1410,7 @@ window.ET = window.ET || {};
     // Auswertung merken: eigene Adresse #/fall/<id>/auswertung, damit „Zurück“ (z.B. aus dem Fachwissen-Quiz) wieder hierher führt
     LASTD = { c, r, items, max, errN, pts, pct, newBest, firstTry, fewActs, at, gm: ET.gameCheck ? ET.gameCheck({ quiet: true }) : [] };   // Abzeichen / Level als Zeile im Ergebnis, kein Einblenden über „Beim nächsten Mal zuerst“
     saveDebrief();
+    if (ET.praxisNach && ET.praxisNach(false, c.id)) return;   // praktische Prüfung: erst das Fachgespräch, dann die Auswertung
     history.replaceState(null, '', '#/fall/' + c.id + '/auswertung');
     renderDebrief(true); if (ET.pageChanged) ET.pageChanged(); if (ET.examBar) ET.examBar();   // Hinweisleiste der Prüfung: „weiter zum Fachgespräch“
   }

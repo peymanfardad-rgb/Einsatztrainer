@@ -2,7 +2,8 @@
  * Seiten: #/pruefung/praxis (Übersicht) · #/pruefung/praxis/gespraech/<art> · #/pruefung/praxis/bericht/<n>. Oder nur ein Fall mit Fachgespräch (one).
  * Die Fälle laufen in js/faelle.js und js/megacode.js; gewertet wird der erste Durchgang nach dem Start (P.runs / P.cprRuns mit at ≥ Start).
  * Fachgespräch: Arbeitsdiagnose begründen · 3 „Warum?“-Fragen (data/fallquiz/<fall>.js bzw. data/pruefung/p-rea.js) · bei einem Fall Zielklinik, Anmeldung und Übergabe
- *   (SINNHAFT aus dem eigenen Einsatz, ET.ueModel) · Reflexion. Selbstcheck mit Kernpunkten wie in der mündlichen Prüfung; unter 60 % → Wissenslücke.
+ *   (SINNHAFT aus dem eigenen Einsatz, ET.ueModel) · Reflexion. Nach dem Fall kommt keine Auswertung mit Lösung, sondern zuerst das Gespräch (ET.praxisNach; Kritik 15, F7).
+ * Selbstcheck mit Kernpunkten wie in der mündlichen Prüfung; unter 60 % → Wissenslücke.
  * Speicher in P.klausur (Sicherung und Zurücksetzen dadurch automatisch): praxis { at, st: [{ k, id, kl }], g: { <art>: { q, i, sel, sp, pct } }, skill, one } · praxisH die letzten 10 Ergebnisse.
  * Fallnote = 70 % Fall + 30 % Fachgespräch: Trainingsregel der App, die APrV kennt nur Noten. */
 window.ET = window.ET || {};
@@ -21,7 +22,7 @@ window.ET = window.ET || {};
     innere: { t: 'Internistischer Notfall', icon: '🫀', pool: (c) => INNERE.includes(c.cat) },
     trauma: { t: 'Traumatologischer Notfall', icon: '🩹', pool: (c) => c.cat === 'Trauma' },
     rea: { t: 'Kreislaufstillstand mit Reanimation', icon: '⚡' },
-    vier: { t: 'Das vierte Fallbeispiel', icon: '🚑', pool: (c) => c.cat !== 'Trauma' && !INNERE.includes(c.cat) }   // Kinder, Geburt, Gynäkologie, Umwelt
+    vier: { t: 'Das vierte Fallbeispiel', d: 'Kinder, Geburt, Gynäkologie oder Umwelt', icon: '🚑', pool: (c) => c.cat !== 'Trauma' && !INNERE.includes(c.cat) }   // Kinder, Geburt, Gynäkologie, Umwelt
   };
   const ORDER = ['innere', 'trauma', 'rea', 'vier'];
   const titel = (s) => s.k === 'rea' ? (CPR().find(x => x.id === s.id) || {}).title : (CASES.find(x => x.id === s.id) || {}).title;
@@ -55,28 +56,30 @@ window.ET = window.ET || {};
       app().innerHTML = `${kopf}<p>Vier Fallbeispiele wie in § 17 NotSan-APrV. Nach jedem Fall folgt das Fachgespräch: erklären, begründen, zurückblicken.</p></div>
         <section class="panel"><ul class="teach"><li>Fälle: internistisch, traumatologisch, Reanimation und ein weiterer</li><li>Bei einem Fall kommen <b>Zielklinik, Anmeldung und Übergabe</b> dazu</li><li>Zusatz der App: eine Skill-Station</li><li>In der Prüfung dauert jeder Fall mit Gespräch 20 bis 40 Minuten. Hier etwa 20. Zwischen den Fällen kannst du beliebig lange Pause machen, auch über mehrere Tage</li></ul>
           <div class="row"><button type="button" class="btn primary big" id="pxgo">Prüfungstag starten</button></div></section>
-        <section class="hubg"><h2 class="tileh">Weniger Zeit? Ein Fall mit Fachgespräch</h2><div class="ptimes">${ORDER.map(k => `<button type="button" class="btn ptime" data-art="${k}"><b>${esc(ART[k].t)}</b><span>etwa 20 Minuten</span></button>`).join('')}</div></section>
+        <section class="hubg"><h2 class="tileh">Weniger Zeit? Ein Fall mit Fachgespräch</h2><div class="ptimes">${ORDER.map(k => `<button type="button" class="btn ptime" data-art="${k}"><b>${esc(ART[k].t)}</b><span>${ART[k].d ? esc(ART[k].d) : 'etwa 20 Minuten'}</span></button>`).join('')}</div></section>
         ${h.length ? `<section class="panel"><h2 class="sh">Bisherige Ergebnisse</h2><ul class="checks">${h.map((e, n) => ({ e, n })).reverse().map(({ e, n }) => `<li class="${e.pass ? 'ok' : 'no'}"><span class="ic" aria-hidden="true">${e.pass ? '✓' : '✗'}</span><span><a href="#/pruefung/praxis/bericht/${n}">${e.one ? esc(ART[e.st[0].k].t) : 'Prüfungstag'}</a><span class="why">${new Date(e.at).toLocaleDateString('de-DE')} · ${e.st.map(s => s.pct + ' %').join(' · ')}</span></span></li>`).join('')}</ul></section>` : ''}`;
       $('#pxgo').onclick = () => start(ORDER);
       $$('[data-art]').forEach(b => { b.onclick = () => start([b.dataset.art]); });
       return;
     }
     const done = x.st.filter(fertig).length, all = done === x.st.length, sk = x.skill && ET.SKILLS.find(s => s.id === x.skill), sr = skillRes();
-    app().innerHTML = `${kopf}<p>${x.one ? 'Erst der Fall, dann das Gespräch darüber.' : `${done} von ${x.st.length} Fällen abgeschlossen. Die Reihenfolge ist frei.`}</p></div>
-      <div class="stack">${x.st.map((s, i) => { const r = run(s), g = talk(s), ok = g && g.pct != null, A = ART[s.k];
-        return `<section class="panel pxs" data-k="${s.k}"><p class="eyebrow">${x.one ? 'Dein Fall' : 'Fall ' + (i + 1)}</p><h2 class="sh">${esc(A.t)}</h2>
-          ${s.kl ? '<p class="note">Mit Zielklinik, Anmeldung und Übergabe.</p>' : ''}
-          <ul class="checks"><li class="${r ? 'ok' : 'none'}"><span class="ic" aria-hidden="true">${r ? '✓' : '1'}</span><span>Fallbeispiel<span class="why">${r ? esc(titel(s)) : 'Alarmierung kommt beim Start'}</span></span><span class="pts">${r ? best(r.pct) : ''}</span></li>
-            <li class="${ok ? 'ok' : 'none'}"><span class="ic" aria-hidden="true">${ok ? '✓' : '2'}</span><span>Fachgespräch<span class="why">${r ? (ok ? 'abgeschlossen' : 'jetzt möglich') : 'nach dem Fall'}</span></span><span class="pts">${ok ? best(g.pct) : ''}</span></li></ul>
-          ${ok ? '' : `<div class="row"><a class="btn primary" href="${r ? '#/pruefung/praxis/gespraech/' + s.k : (s.k === 'rea' ? '#/reanimation/megacode/' : '#/fall/') + s.id}">${r ? (g ? 'Fachgespräch fortsetzen' : 'Zum Fachgespräch') : 'Fall starten'}</a></div>`}</section>`; }).join('')}
-        ${sk ? `<section class="panel"><p class="eyebrow">Zusatz der App</p><h2 class="sh">Skill-Station: ${esc(sk.name)}</h2><p class="note">Schritte in der richtigen Reihenfolge. Freiwillig, zählt nicht für das Bestehen.</p>${sr != null ? `<p>Ergebnis: ${best(sr)}</p>` : `<div class="row"><a class="btn" href="#/skills/${sk.id}/pruefung">Skill starten</a></div>`}</section>` : ''}</div>
-      <div class="row">${all ? '<button type="button" class="btn primary big" id="pxfin">Auswertung ansehen</button>' : ''}<button type="button" class="btn ghost" id="pxno">Prüfung verwerfen</button></div>`;
+    // ein nächster Schritt, der Rest kompakt (Kritik 15, F24): zuerst ein offenes Fachgespräch, sonst der nächste Fall
+    const nx = x.st.find(s => run(s) && !fertig(s)) || x.st.find(s => !fertig(s)), ziel = (s) => (s.k === 'rea' ? '#/reanimation/megacode/' : '#/fall/') + s.id, rest = x.st.filter(s => s !== nx), nr = (s) => x.st.indexOf(s) + 1;
+    app().innerHTML = `${kopf}<p>${all ? (x.one ? 'Fall und Gespräch sind geschafft.' : 'Alle Fälle geschafft.') : x.one ? 'Erst der Fall, dann das Gespräch darüber.' : `${done} von ${x.st.length} Fällen abgeschlossen.`}</p></div>
+      <div class="stack">${all ? '<section class="panel"><h2 class="sh">Geschafft</h2><p>Jetzt siehst du, wie Fälle und Gespräche gelaufen sind.</p><div class="row"><button type="button" class="btn primary big" id="pxfin">Auswertung ansehen</button></div></section>' : ''}
+        ${nx ? (() => { const r = run(nx), g = talk(nx); return `<section class="panel pxs" data-k="${nx.k}"><p class="eyebrow">${x.one ? 'Dein Fall' : `Fall ${nr(nx)} von ${x.st.length}`}</p><h2 class="sh">${esc(ART[nx.k].t)}</h2>
+          <p>${r ? (g ? 'Du bist mitten im Fachgespräch.' : 'Fall beendet. Jetzt erklärst und begründest du dein Vorgehen. Die Auswertung mit der Lösung siehst du nach dem Gespräch.') : `${ART[nx.k].d ? esc(ART[nx.k].d) + '. ' : ''}Erst versorgst du den Patienten, danach folgt das Fachgespräch.${nx.kl ? ' Hier gehören Zielklinik, Anmeldung und Übergabe dazu.' : ''}`}</p>
+          <div class="row"><a class="btn primary big" href="${r ? '#/pruefung/praxis/gespraech/' + nx.k : ziel(nx)}" id="pxnx">${r ? (g ? 'Fachgespräch fortsetzen' : 'Zum Fachgespräch') : 'Fall starten'}</a></div></section>`; })() : ''}
+        ${rest.length ? `<section class="panel"><h2 class="sh">${nx ? 'Die anderen Fälle' : 'Deine Fälle'}</h2><div class="pxrest">${rest.map(s => { const ok = fertig(s); return `<div class="pxr${ok ? ' ok' : ''}" data-k="${s.k}"><span class="ic" aria-hidden="true">${ok ? '✓' : nr(s)}</span><span class="krq"><b>${esc(ART[s.k].t)}</b><span class="why">${ok ? esc(titel(s)) : s.kl ? 'mit Anmeldung und Übergabe' : ART[s.k].d ? esc(ART[s.k].d) : 'noch offen'}</span></span>${ok ? best(gesamt(run(s).pct, talk(s).pct)) : run(nx) ? '' : `<a class="btn sm" href="${ziel(s)}">Vorziehen</a>`}</div>`; }).join('')}</div></section>` : ''}
+        ${sk ? `<section class="panel"><h2 class="sh">Skill-Station: ${esc(sk.name)}</h2><p class="note">Zusatz der App: Schritte in der richtigen Reihenfolge. Freiwillig, zählt nicht für das Bestehen.</p>${sr != null ? `<p>Ergebnis: ${best(sr)}</p>` : `<div class="row"><a class="btn" href="#/skills/${sk.id}/pruefung">Skill starten</a></div>`}</section>` : ''}</div>
+      ${all ? '' : '<p class="pxweg"><button type="button" class="btn ghost sm" id="pxno">Prüfung verwerfen</button></p>'}`;
     if (all) $('#pxfin').onclick = abschluss;
-    $('#pxno').onclick = async () => { if (!(await ET.ask('Diese praktische Prüfung verwerfen? Die Ergebnisse dieses Durchgangs sind dann weg.', 'Verwerfen', 'Weitermachen', 'weg'))) return; delete K().praxis; save(false); if (ET.examBar) ET.examBar(); render(); };
+    if ($('#pxno')) $('#pxno').onclick = async () => { if (!(await ET.ask('Diese praktische Prüfung verwerfen? Die Ergebnisse dieses Durchgangs sind dann weg.', 'Verwerfen', 'Weitermachen', 'weg'))) return; delete K().praxis; save(false); if (ET.examBar) ET.examBar(); render(); };
   });
 
   // ---------- Fachgespräch ----------
   const debrief = (s) => { const r = run(s); if (!r || s.k === 'rea') return null; const l = store.get('et-debriefs', []); return (Array.isArray(l) ? l : []).find(e => e.id === s.id && e.at === r.at) || null; };
+  const quelle = (t) => String(t).replace(/A2_[A-Za-zÄÖÜäöü]+_([\wÄÖÜäöüß-]+)/g, (_, n) => 'Kompendium ' + n.replace(/_/g, ' ')).replace(/PDF-S\./g, 'S.');   // keine Dateinamen zeigen (F50)
   // Fragen einmal zusammenstellen und speichern, damit sie beim Weitermachen gleich bleiben
   async function fragen(s) {
     const q = [], add = (o) => q.push(o);
@@ -87,8 +90,8 @@ window.ET = window.ET || {};
     } else {
       const c = CASES.find(e => e.id === s.id), dx = c.dx.opts[c.dx.ok], b = c.bpr || {}, D = await ET.fqLoad(s.id);
       add({ q: 'Was war Ihre Arbeitsdiagnose, und welche Befunde haben Sie dahin geführt?', punkte: [`Arbeitsdiagnose: ${dx}`, 'mindestens zwei passende Befunde aus dem Einsatz genannt', 'eine andere gefährliche Ursache genannt und gesagt, warum sie weniger passt', 'gesagt, wie dringend es war und warum'],
-        muster: `Arbeitsdiagnose: ${dx}.${(b.zeichen || []).length ? ` Typische Hinweise: ${b.zeichen.slice(0, 3).join('; ')}.` : ''} Abzugrenzen zum Beispiel: ${c.dx.opts.filter((_, i) => i !== c.dx.ok).slice(0, 2).join(', ')}.`, src: b.t ? `${b.src || 'SAA/BPR 2025, BPR ' + b.t}${b.s ? ', S. ' + String(b.s).replace(/^S\. ?/, '') : ''}` : 'Fallbeispiel der App' });
-      shuffle(D.fragen.filter(f => f.t === 'warum')).slice(0, 3).forEach(w => add({ q: w.q, punkte: w.punkte, muster: w.muster, src: w.src, gap: 1 }));
+        muster: `Arbeitsdiagnose: ${dx}.${(b.zeichen || []).length ? ` Typische Hinweise: ${b.zeichen.slice(0, 3).join('; ')}.` : ''} Abzugrenzen zum Beispiel: ${c.dx.opts.filter((_, i) => i !== c.dx.ok).slice(0, 2).join(', ')}.`, src: b.t ? `${b.src ? quelle(b.src) : 'SAA/BPR 2025, BPR ' + b.t}${b.s ? ', S. ' + String(b.s).replace(/^S\. ?/, '') : ''}` : 'Fallbeispiel der App' });
+      shuffle(D.fragen.filter(f => f.t === 'warum')).slice(0, 3).forEach(w => add({ q: w.q, punkte: w.punkte, muster: w.muster, src: quelle(w.src), gap: 1 }));
       if (s.kl) {
         add({ q: 'Welche Klinik haben Sie gewählt? Sprechen Sie mir vor, was Sie der Leitstelle sagen und wie Sie den Patienten in der Klinik anmelden.', punkte: [`Zielklinik: ${TARGETS[c.target]}`, 'Grund für diese Klinik genannt', 'Leitstelle: Ziel, Dringlichkeit, ggf. Notarzt oder weitere Kräfte', 'Anmeldung: Ankunftszeit, Alter, Geschlecht, Verdachtsdiagnose', 'Anmeldung: krankhafte Befunde nach ABCDE', 'Besonderheiten: Gerinnungshemmer, Infektion, Schwangerschaft, wichtige Uhrzeit'],
           muster: `Ziel: ${TARGETS[c.target]}. Der Leitstelle nenne ich Ziel und Dringlichkeit und bitte um die Anmeldung oder spreche selbst mit der Klinik. Dort nenne ich nach ZOABCDE zuerst die Ankunftszeit, dann Alter, Geschlecht, was passiert ist und die Verdachtsdiagnose „${dx}“, danach nur die krankhaften Befunde und zum Schluss Besonderheiten.`, src: 'Handreichung Patientenanmeldung, SAA/BPR 2025 S. 82' });
@@ -96,7 +99,7 @@ window.ET = window.ET || {};
         add({ q: 'Übergeben Sie mir den Patienten jetzt nach SINNHAFT, als wäre ich die Ärztin im Schockraum.', punkte: ['S – Start: Ruhe, alle hören zu', 'I – Identifikation', 'N – Notfallereignis', 'N – Notfallpriorität nach <c>ABCDE', 'H – Handlung: Maßnahmen mit Dosis und Wirkung', 'A – Anamnese', 'F – Fazit: Team wiederholt', 'T – Teamfragen'], ue: m ? m.map(e => [e.L + ' ' + e.n, e.lines]) : null, muster: m ? '' : 'Struktur: Start, Identifikation, Notfallereignis, Notfallpriorität, Handlung, Anamnese, Fazit, Teamfragen.', src: 'Handreichung Übergabe SINNHAFT, SAA/BPR 2025 S. 83' });
       }
     }
-    const d = debrief(s), miss = d ? [...(d.run.errs || []).filter(e => e.sev === 'err').map(e => `${e.t}: ${e.w}`), ...(d.d.items || []).filter(i => i.pts < i.max).sort((a, b) => (b.max - b.pts) - (a.max - a.pts)).map(i => i.label)].slice(0, 4) : [];
+    const d = debrief(s), miss = d ? [...(d.run.errs || []).filter(e => e.sev === 'err').map(e => `${e.t}: ${e.w}`), ...(d.d.items || []).filter(i => i.pts < i.max).sort((a, b) => (b.max - b.pts) - (a.max - a.pts)).map(i => i.label)].slice(0, 4) : (s.ev && s.ev.mi || []).slice(0, 4);
     add({ q: 'Blicken Sie zurück: Was ist Ihnen gut gelungen, und was würden Sie beim nächsten Mal anders machen?', punkte: ['etwas Gelungenes genannt und gesagt, warum es wichtig war', 'einen eigenen Fehler oder eine Lücke offen benannt', 'gesagt, was das für den Patienten bedeutet hätte', 'einen konkreten Vorsatz für das nächste Mal genannt'], miss, refl: 1,
       muster: 'Gute Antworten sind ehrlich und konkret: „Gut war, dass ich den Atemweg sofort gesichert habe. Den Blutzucker habe ich zu spät gemessen. Beim nächsten Mal arbeite ich D vollständig ab, bevor ich weitergehe.“ Wer Fehler selbst erkennt, überzeugt mehr, als wer sie verteidigt.', src: '§ 17 Abs. 3 NotSan-APrV: Handeln erläutern, begründen und reflektieren' });
     return q;
@@ -115,7 +118,9 @@ window.ET = window.ET || {};
     const c = s.k === 'rea' ? CPR().find(e => e.id === s.id) : CASES.find(e => e.id === s.id);
     const head = (sub, w) => `<div class="pagehead"><a class="btn ghost sm" href="#/pruefung/praxis">← Unterbrechen</a><h1>Fachgespräch</h1></div>
       <div class="qsticky"><p class="qclk">${sub}</p><div class="qprog" role="progressbar" aria-label="Fortschritt" aria-valuemin="0" aria-valuemax="${n}" aria-valuenow="${g.i + (w ? 1 : 0)}"><i style="width:${(g.i + (w ? 1 : 0)) / n * 100}%"></i></div></div>
-      <details class="panel klage"><summary><b>${esc(titel(s))}</b><span class="scsum">Dein Fall</span></summary><p>${esc(c.alarm.split('\n')[0])}</p><p>${esc(c.scene)}</p><p class="note">Dein Ergebnis im Fall: ${run(s).pct} %</p></details>`;
+      <details class="panel klage"><summary><b>${esc(titel(s))}</b><span class="scsum">Dein Fall</span></summary><p>${esc(c.alarm.split('\n')[0])}</p><p>${esc(c.scene)}</p></details>${prot}`;
+    // eigenes Protokoll zum Nachsehen (F18): Befunde, Werte, Maßnahmen – nie die Verdachtsdiagnose
+    const dbf = debrief(s), prot = s.k === 'rea' ? (s.ev && s.ev.lg ? `<details class="panel klage"><summary><b>Dein Protokoll</b></summary><ol class="pxlog">${s.ev.lg.map(l => `<li>${esc(l)}</li>`).join('')}</ol></details>` : '') : dbf && ET.ueProtokoll ? ET.ueProtokoll(c, dbf.run) : '';
     const up = () => { scrollTo(0, 0); ET.softFocus(null, $('.ktask h2')); };
     function ask() {
       const q = g.q[g.i]; sp0 = Date.now();
@@ -156,7 +161,7 @@ window.ET = window.ET || {};
   // ---------- Auswertung ----------
   function abschluss() {
     const x = X(), sk = skillRes();
-    const st = x.st.map(s => { const f = run(s).pct, g = talk(s); return { k: s.k, id: s.id, kl: s.kl, fall: f, ge: g.pct, sp: g.sp, pct: gesamt(f, g.pct), res: g.res }; });
+    const st = x.st.map(s => { const f = run(s).pct, g = talk(s); return { k: s.k, id: s.id, kl: s.kl, at: run(s).at, mi: s.ev && s.ev.mi, fall: f, ge: g.pct, sp: g.sp, pct: gesamt(f, g.pct), res: g.res }; });
     K().praxisH = [...(K().praxisH || []), { at: x.at, end: Date.now(), one: x.one, st, pass: st.every(s => s.pct >= ZIEL), ...(sk != null ? { skill: x.skill, skp: sk } : {}) }].slice(-10);
     delete K().praxis; save(); if (ET.examBar) ET.examBar();
     location.replace('#/pruefung/praxis/bericht/' + (K().praxisH.length - 1));
@@ -169,14 +174,19 @@ window.ET = window.ET || {};
         <p class="note">In der Prüfung muss jedes einzelne Fallbeispiel mindestens „ausreichend“ sein, ein starker Fall gleicht einen schwachen nicht aus (§ 17 NotSan-APrV). Die Prozente sind eine Trainingsregel der App: 70 % zählt der Fall, 30 % dein Fachgespräch nach eigener Einschätzung.</p></section>
       ${e.st.map(s => `<section class="panel"><p class="eyebrow">${esc(ART[s.k].t)}</p><h2 class="sh">${esc(titel(s))} ${best(s.pct)}</h2><p>Fall ${s.fall} % · Fachgespräch ${s.ge} %${s.sp ? ` · Sprechzeit ${s.sp < 90 ? 'etwa 1 Minute' : Math.round(s.sp / 60) + ' Minuten'}` : ''}</p>
         <ul class="checks">${(s.res || []).map(([q, p]) => { const c = p >= ZIEL ? 'ok' : p >= LUECKE ? 'part' : 'no'; return `<li class="${c}"><span class="ic" aria-hidden="true">${c === 'ok' ? '✓' : c === 'part' ? '◐' : '✗'}</span><span>${esc(q)}</span><span class="pts">${p} %</span></li>`; }).join('')}</ul>
-        <div class="row"><a class="btn${s.pct < ZIEL ? ' primary' : ''}" href="${href(s)}">Fall wiederholen</a></div></section>`).join('')}
+        ${s.mi && s.mi.length ? `<p class="klab">Das fehlte im Megacode oder war falsch</p><ul class="teach">${s.mi.map(l => `<li>${esc(l)}</li>`).join('')}</ul>` : ''}<div class="row">${s.k !== 'rea' && store.get('et-debriefs', []).some(d => d.id === s.id && d.at === s.at) ? `<a class="btn primary" href="#/fall/${s.id}/auswertung/${s.at}">Auswertung des Falls</a>` : ''}<a class="btn" href="${href(s)}">Fall wiederholen</a></div></section>`).join('')}
       ${sk ? `<section class="panel"><h2 class="sh">Skill-Station: ${esc(sk.name)} ${best(e.skp)}</h2></section>` : ''}
       <p class="note">Schwache „Warum?“-Fragen liegen in deiner <a href="#/luecken">Wissenslücke</a>.</p></div>`;
   });
 
-  // Hinweisleiste während der praktischen Prüfung (js/pruefung.js, examBar)
-  ET.praxisBar = () => { const x = X(); if (!x) return null; const s = x.st.find(e => run(e) && !fertig(e));
-    return s ? ['#/pruefung/praxis/gespraech/' + s.k, 'Fall beendet – weiter zum Fachgespräch'] : ['#/pruefung/praxis', x.one ? 'Fall mit Fachgespräch – zur Übersicht' : `Praktische Prüfung (${x.st.filter(fertig).length}/${x.st.length}) – zur Übersicht`]; };
+  // Fall oder Megacode beendet (js/faelle.js, js/megacode.js): in der laufenden Prüfung direkt zurück zur Übersicht mit „Zum Fachgespräch“, Auswertung erst danach
+  ET.praxisNach = (rea, id, info) => { const x = X(), s = x && x.st.find(e => (e.k === 'rea') === rea && e.id === id); if (!s || talk(s)) return false;
+    const r = run(s), all = rea ? P.cprRuns : P.runs; if (!r || r !== all[all.length - 1]) return false;   // nur der erste, gewertete Durchgang
+    if (info) s.ev = info; save(false); history.replaceState(null, '', '#/pruefung/praxis'); render(); scrollTo(0, 0); return true; };
+  ET.praxisFall = (id) => { const x = X(), s = x && x.st.find(e => e.k !== 'rea' && e.id === id); return !!s && !run(s); };   // Fall wie eine echte Alarmierung: ohne Titel (F51)
+  // „Weitermachen“ auf Heute und im Tab Prüfung statt einer schwebenden Leiste (F5)
+  ET.praxisResume = () => { const x = X(); if (!x) return ''; const s = x.st.find(e => run(e) && !fertig(e)), n = x.st.filter(fertig).length;
+    return `<div class="row"><a class="btn primary big" href="${s ? '#/pruefung/praxis/gespraech/' + s.k : '#/pruefung/praxis'}" id="presume"><span><b>Weitermachen</b><small>${x.one ? 'Fall mit Fachgespräch' : `Praktische Prüfung · ${n} von ${x.st.length} Fällen`}${s ? ' · jetzt das Fachgespräch' : ''}</small></span></a></div>`; };
   // Datenprüfung (Selbsttest)
   ET.praxisCheck = async () => { const bad = [], D = await ET.klLoad('p-rea');
     CPR().forEach(s => { const f = D.fragen[s.id] || []; if (f.length < 3) bad.push(`p-rea: ${s.id} nur ${f.length} Fragen`); f.forEach((q, i) => { if (!q.q || !q.muster || !q.src || !Array.isArray(q.punkte) || q.punkte.length < 3) bad.push(`p-rea: ${s.id} Frage ${i + 1} unvollständig`); }); });

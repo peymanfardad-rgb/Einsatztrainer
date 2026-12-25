@@ -1971,3 +1971,17 @@ details.kbvoll{border:0;border-top:1px solid var(--line);border-radius:0;padding
 @media (prefers-reduced-motion: reduce){.kmust>summary::after{transition:none}}
 #presume b,#presume small{display:block}#presume small{font-weight:500;font-size:.86rem;margin-top:2px}
 @media (max-width:480px){#presume{width:100%;text-align:left;justify-content:flex-start}.klage .scsum{display:none}}
+
+/* Ergebnis mit aufklappbaren Lösungen, Übersicht der praktischen Prüfung (Kritik 15, Teil 2) */
+.kresl{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.kres{border:1px solid var(--line);border-radius:12px;background:var(--surface-2)}
+.kres>summary,.kgr>summary{display:flex;align-items:flex-start;gap:10px;min-height:44px;padding:10px 12px;cursor:pointer;list-style:none}.kres>summary::-webkit-details-marker,.kgr>summary::-webkit-details-marker{display:none}
+.kres>summary::after,.kgr>summary::after{content:"▾";color:var(--muted);flex:none;transition:transform .2s}.kres[open]>summary::after,.kgr[open]>summary::after{transform:rotate(180deg)}
+.krq{flex:1;min-width:0}.krq .why{display:block;color:var(--muted);font-size:.86rem}.kres .ic{flex:none;font-weight:800}.kres .pts{flex:none;font-variant-numeric:tabular-nums}
+.kresl li.ok .ic{color:var(--good)}.kresl li.part .ic{color:var(--warn)}.kresl li.no .ic{color:var(--bad)}
+.kresb{padding:0 12px 12px}.kresb p{max-width:72ch;margin:8px 0 0}
+.kgr{border-top:1px solid var(--line)}.kgr>summary{padding:12px 0;align-items:center}.kgr .kresl{padding-bottom:12px}
+.kgut{text-align:left;margin:12px auto;max-width:60ch}
+.pxlog{margin:0;padding-left:20px}.pxlog li{margin:4px 0}
+.pxrest{display:grid;gap:0}.pxr{display:flex;align-items:center;gap:10px;min-height:56px;padding:8px 0;border-top:1px solid var(--line)}.pxr:first-child{border-top:0}.pxr .krq b{display:block}.pxr .ic{flex:none;width:20px;text-align:center;font-weight:800;color:var(--muted)}.pxr.ok .ic{color:var(--good)}
+@media (prefers-reduced-motion: reduce){.kres>summary::after,.kgr>summary::after{transition:none}}

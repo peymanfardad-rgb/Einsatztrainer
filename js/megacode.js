@@ -289,6 +289,7 @@ window.ET = window.ET || {};
     P.cprRuns.push({ id: s.id, pct, at: Date.now() }); if (P.cprRuns.length > 200) P.cprRuns.shift(); save();
     setTimeout(() => { if (ET.gameCheck) ET.gameCheck(); }, 50); // Abzeichen nach der Auswertung melden
     ET.runCleanup();
+    if (ET.praxisNach && ET.praxisNach(true, s.id, { mi: [...r.errs.filter(e => e.sev === 'err').map(e => e.w), ...items.filter(i => i.pts < i.max).sort((a, b) => (b.max - b.pts) - (a.max - a.pts)).map(i => i.label)].slice(0, 6), lg: r.log.slice(-60).map(l => `${mmss(l.t)} ${l.b ? l.b + '. ' : ''}${l.x}`) })) return;   // praktische Prüfung: erst das Fachgespräch
     const algo = ALGOS.find(a => a.id === (s.mode === 'pls' ? 'pls' : 'als'));
     app().innerHTML = `<div class="pagehead"><a class="btn ghost sm" href="#/reanimation/megacode">← Megacode</a><h1>Auswertung: ${esc(s.title)}</h1></div>
     <div class="result"><div class="stack">
