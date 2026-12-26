@@ -145,7 +145,9 @@ window.ET = window.ET || {};
       .reduce((s, n) => s.slice(0, n.at) + Math.round(RUN.v[n.k]) + s.slice(n.at + n.len), t);
   }
   const clampV = (k, x) => BOUNDS[k] ? Math.max(BOUNDS[k][0], Math.min(BOUNDS[k][1], x)) : x;
-  const out = (k, x) => { const n = (CASE && CASE.normal && CASE.normal[k]) || NORMAL[k]; return n && (x < n[0] || x > n[1]); };
+  // Kritik 19, F6: verglichen wird der angezeigte, gerundete Wert – sonst wird „AF 20“ mal normal, mal rot
+  const shown = (k, x) => k === 'temp' ? Math.round(x * 10) / 10 : Math.round(x);
+  const out = (k, w) => { const x = shown(k, w), n = (CASE && CASE.normal && CASE.normal[k]) || NORMAL[k]; return n && (x < n[0] || x > n[1]); };
 
   function startCase(c) {
     const v = { ...c.start };
@@ -468,8 +470,8 @@ window.ET = window.ET || {};
       else if (max != null && tot >= max - 1e-9 && cnt) msgs.push(`⛔ Höchstdosis erreicht (${n(max)} ${u}) – keine weitere Gabe.`);
       if (cnt && repMax != null && reps > repMax) msgs.push(`⛔ Anzahl der Repetitionen überschritten: ${reps} gegeben, erlaubt ${repMax === 0 ? 'keine' : repMax + ' ×'}.`);
       else if (cnt && repMax != null && reps >= repMax) msgs.push(`⛔ ${repMax === 0 ? 'Laut SAA keine Repetition' : `Alle ${repMax} erlaubte${repMax > 1 ? 'n' : ''} Repetition${repMax > 1 ? 'en' : ''} gegeben`} – keine weitere Gabe auf diesem Weg.`);
-      const pct = max ? Math.min(100, tot / max * 100) : 0;
-      $('#dstat').innerHTML = `<div class="dsum"><span class="dnext">${cnt ? cnt + '. Repetition' : '1. Gabe'}${repMax != null && res.rep ? ` <i>· ${repMax === 0 ? 'keine' : repMax} Repetition${repMax === 1 ? '' : 'en'} erlaubt</i>` : ''}</span><span class="dtot">${n(tot)}${max != null ? ` / ${n(max)}` : ''} ${esc(u)}${max != null ? ' max.' : ' bisher'}</span>${max != null ? `<span class="dbar"><i class="${tot > max + 1e-9 ? 'over' : pct >= 100 ? 'full' : ''}" style="width:${pct}%"></i></span>` : ''}</div>${msgs.map(x => `<p class="dstop">${esc(x)}</p>`).join('')}`;
+      const pct = max ? Math.min(100, tot / max * 100) : 0;   // Kritik 19, F3: Höchstdosis erst nach der ersten Gabe – sonst steht die Antwort unter dem leeren Feld
+      $('#dstat').innerHTML = `<div class="dsum"><span class="dnext">${cnt ? cnt + '. Repetition' : '1. Gabe'}${repMax != null && res.rep ? ` <i>· ${repMax === 0 ? 'keine' : repMax} Repetition${repMax === 1 ? '' : 'en'} erlaubt</i>` : ''}</span><span class="dtot">${!tot ? 'noch nichts gegeben' : `${n(tot)}${max != null ? ` / ${n(max)}` : ''} ${esc(u)}${max != null ? ' max.' : ' bisher'}`}</span>${tot && max != null ? `<span class="dbar"><i class="${tot > max + 1e-9 ? 'over' : pct >= 100 ? 'full' : ''}" style="width:${pct}%"></i></span>` : ''}</div>${msgs.map(x => `<p class="dstop">${esc(x)}</p>`).join('')}`;
     };
     status();
     $$('input[name=sch]', d).forEach(x => x.onchange = () => { sid = x.value; $('#dunit').textContent = unitOf(sid); volHint(); status(); });
@@ -789,7 +791,7 @@ window.ET = window.ET || {};
       <div class="clock" id="clock" title="Einsatzzeit">00′</div>
       <button class="btn sm" id="finish" aria-keyshortcuts="U">Übergabe</button>
       <div class="minivit" id="minivit" aria-hidden="true" hidden></div>
-      <div class="logbar" id="logbar" role="button" tabindex="0" aria-expanded="false" aria-controls="logdrop"><span class="lgt">Protokoll ▾</span><span class="lastlog" id="lastlog">Noch keine Maßnahmen.</span></div>
+      <div class="logbar" id="logbar" role="button" tabindex="0" aria-expanded="false" aria-controls="logdrop"><span class="lgt"><span class="lgw">Protokoll </span>▾</span><span class="lastlog" id="lastlog">Noch keine Maßnahmen.</span></div>
       <ol class="logdrop" id="logdrop" hidden></ol>
     </div>
     <div class="play">
@@ -855,7 +857,7 @@ window.ET = window.ET || {};
       if (k === '/' || k === 's') { e.preventDefault(); document.getElementById('actq').focus(); } else if (k === 'z') clk('undo'); else if (k === 'p') clk('logbar'); else if (k === 'e') clk('edbtn'); else if (k === 'u' || k === 'ü') clk('finish');
     }); }
     // Einsatzprotokoll-Leiste: immer sichtbar, Antippen klappt das ganze Protokoll auf / zu
-    const tglLog = () => { const dr = $('#logdrop'), open = dr.hidden; dr.hidden = !open; $('#logbar').setAttribute('aria-expanded', open); $('#logbar .lgt').textContent = open ? 'Protokoll ▴' : 'Protokoll ▾'; updatePlay(); };
+    const tglLog = () => { const dr = $('#logdrop'), open = dr.hidden; dr.hidden = !open; $('#logbar').setAttribute('aria-expanded', open); $('#logbar .lgt').innerHTML = `<span class="lgw">Protokoll </span>${open ? '▴' : '▾'}`; updatePlay(); };
     $('#logbar').onclick = tglLog; $('#logbar').onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); tglLog(); } };
     $('#strip').onclick = printStrip;
     $('#nibp').onchange = () => { const v = +$('#nibp').value; RUN.nibp = v; logIt('info', 'NIBP', v ? `Automatische Messung alle ${v} Minuten.` : 'Automatische Messung aus.'); updatePlay(); };
@@ -1145,6 +1147,12 @@ window.ET = window.ET || {};
   function tile(cls, label, value, unit, alarm, sub) {
     return `<div class="num ${cls} ${alarm ? 'alarm' : ''}"><span class="nl">${label}</span><span class="nv">${value}</span><span class="nu">${unit}${sub ? ' · ' + sub : ''}</span></div>`;
   }
+  // Steht das letzte Ergebnis ganz in der Protokoll-Leiste? (Der Name der Maßnahme dahinter darf gekürzt sein.)
+  function logFits() {
+    const box = $('#lastlog'), lr = box && box.querySelector('.lr'); if (!lr || !box.clientHeight) return true;
+    const rs = lr.getClientRects(), z = rs[rs.length - 1], b = box.getBoundingClientRect(), voll = box.scrollHeight <= box.clientHeight + 1;
+    return z.bottom <= b.bottom + 3 && (voll || z.bottom < b.bottom - 8 || z.right < b.right - 24);   // letzte Zeile: Platz für „…“
+  }
   function updatePlay(flash = []) {
     const r = RUN; if (!$('#nums')) return;
     $('#clock').textContent = pad2(r.t) + '′';
@@ -1173,8 +1181,9 @@ window.ET = window.ET || {};
     // Leiste unter der Kopfzeile: letzter Eintrag; aufgeklappt das ganze Protokoll (neueste unten)
     const last = r.log[r.log.length - 1], lb = $('#logbar');
     if (lb) {
-      lb.className = 'logbar ' + (last ? last.kind : '');
-      $('#lastlog').textContent = last ? `${pad2(last.m)}′ ${last.b ? last.b + '. ' : ''}${last.x}` : 'Noch keine Maßnahmen.';
+      // Kritik 19, F1: Ergebnis zuerst, dann die Maßnahme; am Handy zwei Zeilen (css/app.css). Die Minute steht in der Uhr daneben und im Protokoll
+      lb.className = 'logbar ' + (last ? last.kind + ' has' : '');
+      $('#lastlog').innerHTML = last ? `<span class="lr">${esc(String(last.x || last.b).replace(/\.\s*$/, ''))}</span>${last.x && last.b ? ` <span class="ln">– ${esc(last.b)}</span>` : ''}` : 'Noch keine Maßnahmen.';
       const dr = $('#logdrop');
       if (!dr.hidden) { dr.innerHTML = r.log.map(l => `<li class="${l.kind}"><span class="m">${pad2(l.m)}′</span><span>${l.b ? `<b>${esc(l.b)}.</b> ` : ''}${esc(l.x)}</span></li>`).join('') || '<li>Noch keine Maßnahmen.</li>'; dr.scrollTop = dr.scrollHeight; }
     }
@@ -1182,20 +1191,23 @@ window.ET = window.ET || {};
     // Rückmeldung auf dem Bildschirm: was die letzte Maßnahme ergeben hat
     const neu = r.log.slice(fresh); r.shown = r.log.length;
     const fb = $('#fbt');
-    const quiet = neu.length === 1 && neu[0].kind === 'info' && matchMedia('(max-width:899px)').matches && lb;   // Handy: ein Kanal statt zwei (Impeccable Kritik 6, F10)
+    const quiet = neu.length === 1 && neu[0].kind === 'info' && matchMedia('(max-width:899px)').matches && lb && logFits();   // Handy: ein Kanal statt zwei (Impeccable Kritik 6, F10); lange Ergebnisse zusätzlich ganz im Hinweis unten (Kritik 19, F1)
     if (quiet) { if (fb) { clearTimeout(fb._t); fb.hidden = true; }   // Kritik 14, F15: neue Maßnahme schließt einen alten Hinweis
       lb.classList.remove('lgnew'); void lb.offsetWidth; lb.classList.add('lgnew'); const ml = $('#mlive'); if (ml) ml.textContent = `${neu[0].b ? neu[0].b + '. ' : ''}${neu[0].x}`; }
     if (fb && neu.length && !quiet) {
       // Kritik 8, F1: Korrekturen (Fehler / Hinweise) immer ganz zeigen – höchstens 2 Einträge, Fehler und Hinweise zuerst, der Rest steht im Protokoll
-      const rank = { err: 0, warn: 1, event: 2 }, keep = neu.map((l, i) => [l, i]).sort((a, b) => (rank[a[0].kind] ?? 3) - (rank[b[0].kind] ?? 3) || b[1] - a[1]).slice(0, matchMedia('(max-width:899px)').matches ? 1 : 2).sort((a, b) => a[1] - b[1]).map(x => x[0]), more = neu.length - keep.length;
-      fb.innerHTML = keep.map(l => `<p class="${l.kind}${l.dose ? ' dose' : ''}">${l.b ? `<b>${esc(l.b)}.</b> ` : ''}${esc(l.x)}</p>`).join('') + (more ? `<p class="fbmore">+${more} im Protokoll</p>` : '')
+      const rank = { err: 0, warn: 1, event: 2 }, keep = neu.map((l, i) => [l, i]).sort((a, b) => (rank[a[0].kind] ?? 3) - (rank[b[0].kind] ?? 3) || b[1] - a[1]).slice(0, matchMedia('(max-width:899px)').matches ? 1 : 2).sort((a, b) => a[1] - b[1]).map(x => x[0]);
+      const lang = lb && last.kind === 'info' && matchMedia('(max-width:899px)').matches && !logFits() ? last : null;   // Ergebnis länger als die Leiste oben: hier ganz zeigen (Kritik 19, F1)
+      if (lang && !keep.includes(lang)) keep.push(lang);
+      const more = neu.length - keep.length;
+      fb.innerHTML = keep.map(l => `<p class="${l.kind}${l.dose ? ' dose' : ''}${l === lang ? ' ganz' : ''}">${l.b ? `<b>${esc(l.b)}.</b> ` : ''}${esc(l.x)}</p>`).join('') + (more ? `<p class="fbmore">+${more} im Protokoll</p>` : '')
         + (keep.some(l => l.iv) && !isDone('iv') && !isDone('io') ? '<button type="button" class="btn sm fbgo" id="fbiv">Venösen Zugang legen</button>' : '')   // Kritik 10, F8: nächster Schritt direkt im Hinweis
         + '<button type="button" class="fbx" aria-label="Schließen">×</button>';
       fb.hidden = false; fb.classList.remove('show'); void fb.offsetWidth; fb.classList.add('show');
       fb.querySelector('.fbx').onclick = (e) => { e.stopPropagation(); fb.hidden = true; };
       const fiv = fb.querySelector('#fbiv'); if (fiv) fiv.onclick = (e) => { e.stopPropagation(); fb.hidden = true; ivThen(ivNext); };
       fb.onclick = () => { fb.hidden = true; const dr = $('#logdrop'); if (dr && dr.hidden && matchMedia('(max-width:899px)').matches) $('#logbar').click(); };   // Impeccable Kritik 7, F1
-      clearTimeout(fb._t); fb._t = setTimeout(() => { fb.hidden = true; }, neu.some(l => l.kind === 'err' || l.kind === 'warn') ? 10000 : 4000);   // Korrekturen bleiben 10 s (Kritik 12, F36; vorher 15 s) (oder bis zur nächsten Maßnahme / Antippen)
+      clearTimeout(fb._t); fb._t = setTimeout(() => { fb.hidden = true; }, Math.max(neu.some(l => l.kind === 'err' || l.kind === 'warn') ? 10000 : 4000, ...keep.map(l => l === lang ? Math.min(24000, 3000 + 65 * l.x.length) : 0)));   // Korrekturen bleiben 10 s (Kritik 12, F36; vorher 15 s) (oder bis zur nächsten Maßnahme / Antippen)
     }
     // A bis E untersucht: einmal an die endgültige Einschätzung erinnern (blockiert nichts; der Knopf über den Maßnahmen bleibt)
     if (drawEdBar() && fb) {
@@ -1535,5 +1547,5 @@ window.ET = window.ET || {};
       <text x="${W - 6}" y="12" text-anchor="end" font-size="10" fill="var(--muted)">${Math.round(vals[vals.length - 1])}</text></svg>`;
   }
 
-  Object.assign(ET, { listCat, lvlDots, RUN, CASE, NORMAL, BOUNDS, clampV, out, startCase, isDone, tgt, tick, logIt, fireEvents, val, fill, doAction, askDose, pressAct, judgeDose, doseAsk, SEEN_NAME, missing, V, fmt, ageOf, needMsg, SCALC, MON, curGroup, showLog, monitorRhythm, renderPlay, drawActs, tile, updatePlay, openHandover, openED, needED, judgeFL, judgeED, evaluate, finishCase, bprPanel, trendSVG, fcHasDebrief: hasDebrief, fcDebAt: debAt, lastDebrief, lastDebLink, run: () => RUN, curCase: () => CASE, numClaims, numOff, FL_NAME });
+  Object.assign(ET, { listCat, lvlDots, RUN, CASE, NORMAL, BOUNDS, clampV, out, shown, startCase, isDone, tgt, tick, logIt, fireEvents, val, fill, doAction, askDose, pressAct, judgeDose, doseAsk, SEEN_NAME, missing, V, fmt, ageOf, needMsg, SCALC, MON, curGroup, showLog, monitorRhythm, renderPlay, drawActs, tile, updatePlay, openHandover, openED, needED, judgeFL, judgeED, evaluate, finishCase, bprPanel, trendSVG, fcHasDebrief: hasDebrief, fcDebAt: debAt, lastDebrief, lastDebLink, run: () => RUN, curCase: () => CASE, numClaims, numOff, FL_NAME });
 })(window.ET);

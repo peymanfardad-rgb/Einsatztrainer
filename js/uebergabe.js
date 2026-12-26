@@ -98,7 +98,7 @@ window.ET = window.ET || {};
     const kind = pat.ageKnown && pat.age < 13;
     const KID = pat.age < 1 ? { hf: [100, 160], af: [30, 60] } : pat.age < 6 ? { hf: [80, 140], af: [20, 40] } : { hf: [70, 120], af: [16, 25] };
     const norm = (k) => (kind && KID[k]) || { ...NORMAL, etco2: [35, 45], nrs: [0, 3] }[k];
-    const out = (k, x) => { const n = norm(k); return !!n && x != null && (x < n[0] || x > n[1]); };
+    const out = (k, w) => { if (w == null) return false; const x = ET.shown(k, w), n = norm(k); return !!n && (x < n[0] || x > n[1]); };   // angezeigter Wert zählt (Kritik 19, F6)
     const ACT = ET.ACT || {}, GR = Object.fromEntries((ET.GROUPS || []).map(g => [g[0], g[2]]));
     const m = r.meas || {}, m0 = r.m0 || {}, v = r.v || {}, end = r.t;
     const logText = (x) => { const l = x.li != null && r.log[x.li]; return l && l.b === x.lab ? l.x : ((r.log || []).find(e => e.m === x.m && e.b === x.lab) || {}).x || ''; };
