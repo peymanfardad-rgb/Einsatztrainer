@@ -125,6 +125,13 @@ window.ET_LERN.themen.push(
         'Fällt etCO₂ bei gleicher Atmung ab, ist meist die **Perfusion** eingebrochen – Schock, Lungenembolie, Kreislaufstillstand.',
         'Ein niedriger Wert ist also nicht automatisch „Hyperventilation“ – Rückatmung wäre dann gefährlich.'
       ], q: 'Themenfeld-2-Kompendium, PDF-S. 6, 8' },
+      { t: 'Pulskurve (Pleth) lesen', p: [
+        'Die blaue Kurve am Monitor heißt **Pleth** (Plethysmogramm, Pulskurve). Der SpO₂-Sensor misst, wie sich die Blutmenge am Messort mit jedem Herzschlag ändert: **eine Welle = ein Puls**, der dort ankommt.',
+        '**Erst die Kurve, dann die Zahl:** Dem SpO₂-Wert nur trauen, wenn die Wellen gleichmäßig und klar sind. Auch dann stimmt er je nach Gerät erst nach **15–40 s**.',
+        '**Flache oder zackige Kurve:** Sitz des Sensors, Bewegung, Kälte, Nagellack (blau, grün, schwarz) und Durchblutung (Schock, Zentralisation) prüfen. Bei schlechter Durchblutung am **Ohr** oder an der **Nase** messen.',
+        '**QRS ohne Welle:** Der Schlag kommt in der Peripherie kaum an (Pulsdefizit, z. B. bei Vorhofflimmern) → Puls tasten.',
+        '**Grenzen:** Die Kurve misst keinen Blutdruck und ersetzt das Pulstasten nicht. Bei CO-Vergiftung ist die SpO₂ trotz guter Kurve falsch normal.'
+      ], q: 'Notfallsanitäter Heute Kap. 28 (Pulskurve, 15–40 s); Arbeitstechniken Kap. 1.5, S. 33–34 (Messort, Nagellack); Kompendium Patientenuntersuchung & Diagnostik, Abschnitt 1.2; Pulsdefizit: Themenfeld-2-Kompendium, PDF-S. 6–7' },
       { t: 'Messfehler und Besonderheiten', p: [
         'Pulsoxymetrie unzuverlässig bei Zentralisation, Kälte, Bewegung; bei **CO-Vergiftung** falsch hoch.',
         'Blutdruck: zu schmale Manschette misst **falsch hoch**.',
@@ -154,7 +161,7 @@ window.ET_LERN.themen.push(
       { gilt: 'SAA Morphin: keine Anwendung bei **Sopor oder Koma**; Somnolenz = Nutzen-Risiko-Abwägung. Eine GCS-Grenze nennt die SAA nicht.', lb: '„GCS < 14: Morphin-KI“' }
     ],
     links: [['score', 'news2'], ['score', 'gcs'], ['inv', 'standard'], ['ekg', 'lex'], ['fall', 'co'], ['fall', 'sepsis'], ['fall', 'spannungspneu'], ['fall', 'kolik']],
-    quellen: ['Themenfeld-2-Kompendium, PDF-S. 6–8', 'SAA Sauerstoff (App-Daten)', 'Kompendium „Präklinische Vitalparameter & Richtwerte“ (Sources/Schemas, Drive-Eingang 21.12.2026), S. 1–4', 'SAA/BPR 2025: BPR Sepsis, BPR Post-ROSC, BPR hypertensiver Notfall, SAA Glucose, SAA Morphin']
+    quellen: ['Themenfeld-2-Kompendium, PDF-S. 6–8', 'Notfallsanitäter Heute Kap. 28', 'Arbeitstechniken Kap. 1.5', 'SAA Sauerstoff (App-Daten)', 'Kompendium „Präklinische Vitalparameter & Richtwerte“ (Sources/Schemas, Drive-Eingang 21.12.2026), S. 1–4', 'SAA/BPR 2025: BPR Sepsis, BPR Post-ROSC, BPR hypertensiver Notfall, SAA Glucose, SAA Morphin']
   },
   {
     sub: 'tf2-anam', stand: '23.11.2026',

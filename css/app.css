@@ -2063,3 +2063,10 @@ label.field:has(>input[type=checkbox]){min-height:44px;margin:0}
 /* Feinschliff nach Kritik 19 (1.195.0): Kästen direkt auf der Seite berühren sich nicht (F14, F17); Linklisten im Krankheitsbild 44 px (F33) */
 #app>.panel+.panel,#app>*+#deckUeben{margin-top:12px}
 @media (pointer:coarse),(max-width:899px){.kbfaelle ul{list-style:none;padding:0}.kbfaelle li{display:flex;flex-wrap:wrap;gap:0 20px}.kbfaelle li+li{border-top:1px solid var(--line)}.kbtr{display:none}.kbkv p{display:flex;flex-wrap:wrap;gap:0 20px}.kbfaelle li a,.kbkv p a{display:inline-flex;align-items:center;min-height:44px}}
+/* 1.196.0: „?“ in der SpO₂-Kachel und Erklärung der Pulskurve (Pleth) */
+.num.sp{position:relative}
+.plq{position:absolute;top:0;right:0;width:44px;height:44px;padding:0;border:0;background:transparent;color:#C9D3D4;font:700 .95rem var(--f);cursor:pointer;display:grid;place-items:center}
+.plq::before{content:"";position:absolute;width:24px;height:24px;border:1px solid #5F7479;border-radius:50%}
+.plq:hover::before,.plq:focus-visible::before{border-color:#3CC6EE}
+@media (min-width:520px) and (max-width:1199px){.plq{place-items:start end;padding:4px;font-size:.8rem;line-height:20px}.plq::before{width:20px;height:20px;top:4px;right:4px}.plq{text-align:center;padding-right:10.5px}}   /* schmale Kacheln: Kreis in der Ecke, „100“ bleibt frei */
+.plh :is(p,ul,.row){margin:0}.plh ul{padding-left:20px;display:grid;gap:6px}

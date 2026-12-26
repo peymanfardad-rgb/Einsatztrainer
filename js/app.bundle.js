@@ -8691,6 +8691,13 @@ window.ET_LERN.themen.push(
         'Fällt etCO₂ bei gleicher Atmung ab, ist meist die **Perfusion** eingebrochen – Schock, Lungenembolie, Kreislaufstillstand.',
         'Ein niedriger Wert ist also nicht automatisch „Hyperventilation“ – Rückatmung wäre dann gefährlich.'
       ], q: 'Themenfeld-2-Kompendium, PDF-S. 6, 8' },
+      { t: 'Pulskurve (Pleth) lesen', p: [
+        'Die blaue Kurve am Monitor heißt **Pleth** (Plethysmogramm, Pulskurve). Der SpO₂-Sensor misst, wie sich die Blutmenge am Messort mit jedem Herzschlag ändert: **eine Welle = ein Puls**, der dort ankommt.',
+        '**Erst die Kurve, dann die Zahl:** Dem SpO₂-Wert nur trauen, wenn die Wellen gleichmäßig und klar sind. Auch dann stimmt er je nach Gerät erst nach **15–40 s**.',
+        '**Flache oder zackige Kurve:** Sitz des Sensors, Bewegung, Kälte, Nagellack (blau, grün, schwarz) und Durchblutung (Schock, Zentralisation) prüfen. Bei schlechter Durchblutung am **Ohr** oder an der **Nase** messen.',
+        '**QRS ohne Welle:** Der Schlag kommt in der Peripherie kaum an (Pulsdefizit, z. B. bei Vorhofflimmern) → Puls tasten.',
+        '**Grenzen:** Die Kurve misst keinen Blutdruck und ersetzt das Pulstasten nicht. Bei CO-Vergiftung ist die SpO₂ trotz guter Kurve falsch normal.'
+      ], q: 'Notfallsanitäter Heute Kap. 28 (Pulskurve, 15–40 s); Arbeitstechniken Kap. 1.5, S. 33–34 (Messort, Nagellack); Kompendium Patientenuntersuchung & Diagnostik, Abschnitt 1.2; Pulsdefizit: Themenfeld-2-Kompendium, PDF-S. 6–7' },
       { t: 'Messfehler und Besonderheiten', p: [
         'Pulsoxymetrie unzuverlässig bei Zentralisation, Kälte, Bewegung; bei **CO-Vergiftung** falsch hoch.',
         'Blutdruck: zu schmale Manschette misst **falsch hoch**.',
@@ -8720,7 +8727,7 @@ window.ET_LERN.themen.push(
       { gilt: 'SAA Morphin: keine Anwendung bei **Sopor oder Koma**; Somnolenz = Nutzen-Risiko-Abwägung. Eine GCS-Grenze nennt die SAA nicht.', lb: '„GCS < 14: Morphin-KI“' }
     ],
     links: [['score', 'news2'], ['score', 'gcs'], ['inv', 'standard'], ['ekg', 'lex'], ['fall', 'co'], ['fall', 'sepsis'], ['fall', 'spannungspneu'], ['fall', 'kolik']],
-    quellen: ['Themenfeld-2-Kompendium, PDF-S. 6–8', 'SAA Sauerstoff (App-Daten)', 'Kompendium „Präklinische Vitalparameter & Richtwerte“ (Sources/Schemas, Drive-Eingang 21.12.2026), S. 1–4', 'SAA/BPR 2025: BPR Sepsis, BPR Post-ROSC, BPR hypertensiver Notfall, SAA Glucose, SAA Morphin']
+    quellen: ['Themenfeld-2-Kompendium, PDF-S. 6–8', 'Notfallsanitäter Heute Kap. 28', 'Arbeitstechniken Kap. 1.5', 'SAA Sauerstoff (App-Daten)', 'Kompendium „Präklinische Vitalparameter & Richtwerte“ (Sources/Schemas, Drive-Eingang 21.12.2026), S. 1–4', 'SAA/BPR 2025: BPR Sepsis, BPR Post-ROSC, BPR hypertensiver Notfall, SAA Glucose, SAA Morphin']
   },
   {
     sub: 'tf2-anam', stand: '23.11.2026',
@@ -28789,12 +28796,12 @@ window.ET_KV.push(
       const lb = beats.filter(b => b.t <= now && !b.pOnly).pop();
       if (lb && lb.t !== lastBeat) { lastBeat = lb.t; if (st.showEkg || st.showPleth) { beep(st.showPleth ? st.spo2 : null); st.onBeat && st.onBeat(); } }
       // Beschriftung
-      const plLab = H * (cap ? 0.42 : 0.6);
+      const plLab = plMid - plAmp * 1.05 - 16;   // direkt über der Kurve – die Beschriftung löscht ihren Hintergrund und schnitt sonst am Handy die Wellenspitzen ab (1.196.0)
       // Hintergrund über die volle Textbreite löschen: sonst überlagern sich alte Glyphen und die Kurve (Impeccable F9)
       ctx.font = '600 11px Barlow, Roboto, Arial, Tahoma, sans-serif';
       const label = (txt, color, y) => { ctx.fillStyle = '#05090a'; ctx.fillRect(0, y, Math.ceil(Math.max(ctx.measureText(txt).width, ctx.measureText('EKG – keine Elektroden').width)) + 12, 16); ctx.fillStyle = color; ctx.fillText(txt, 6, y + 12); };
       label(st.showEkg ? 'II  ×1' : 'EKG – keine Elektroden', st.showEkg ? '#3EE06E' : '#5c6b6d', 0);
-      if (st.showPleth || !st.noPleth) label(st.showPleth ? 'Pleth' : 'SpO₂ – kein Sensor', st.showPleth ? '#3CC6EE' : '#5c6b6d', plLab);   // Kritik 12, F22: unter Reanimation keine Sensor-Zeile
+      if (st.showPleth || !st.noPleth) label(st.showPleth ? 'Pleth (Pulskurve)' : 'SpO₂ – kein Sensor', st.showPleth ? '#3CC6EE' : '#5c6b6d', plLab);   // Kritik 12, F22: unter Reanimation keine Sensor-Zeile
       if (cap) label('CO₂', '#F2D14B', H * 0.7);
     }
     const ro = new ResizeObserver(resize); ro.observe(canvas); resize();
@@ -32418,6 +32425,24 @@ window.ET = window.ET || {};
     updatePlay();
   }
 
+  // Erklärung zur blauen Kurve am Monitor (1.196.0) – kostet keine Einsatzzeit, steht nicht im Protokoll; ausführlich: Lernseite tf2-unters
+  function plethHelp() {
+    const d = $('#pldlg'); if (!d) return;
+    d.innerHTML = `<form method="dialog" class="ho plh">
+      <header class="hohead"><h2 tabindex="-1">Pleth: die Pulskurve</h2><button class="dx" value="cancel" aria-label="Schließen">×</button></header>
+      <p>Pleth steht für <b>Plethysmogramm</b>. Der SpO₂-Sensor misst, wie sich die Blutmenge im Finger mit jedem Herzschlag ändert. Jede Welle ist ein Puls, der dort ankommt.</p>
+      <ul>
+        <li><b>Gleichmäßige, klare Wellen:</b> Das Signal ist gut, der SpO₂-Wert ist verwertbar.</li>
+        <li><b>Flache oder zackige Kurve:</b> Dem SpO₂-Wert nicht trauen. Sensor, Kälte, Bewegung, dunklen Nagellack und Durchblutung (Schock) prüfen.</li>
+        <li><b>QRS ohne Welle:</b> Dieser Schlag kommt am Finger kaum an. Puls tasten.</li>
+      </ul>
+      <p><b>Grenzen:</b> Die Kurve misst keinen Blutdruck und ersetzt das Pulstasten nicht. Bei CO-Vergiftung ist der SpO₂-Wert trotz guter Kurve falsch normal.</p>
+      <p class="note">In der App ist die Kurve vereinfacht: Die Wellen sind immer gleich hoch, bei einer VT fehlen sie ganz.</p>
+      <div class="row"><button class="btn primary" value="cancel">Zurück zum Fall</button></div>
+    </form>`;
+    d.showModal(); ET.softFocus(null, d.querySelector('h2'));
+  }
+
   function renderPlay() {
     const c = CASE;
     app().innerHTML = `
@@ -32467,7 +32492,8 @@ window.ET = window.ET || {};
     <dialog id="scoredlg" class="dlg"></dialog>
     <dialog id="formdlg" class="dlg"></dialog>
     <dialog id="endlg" class="dlg"></dialog>
-    <dialog id="edlg" class="dlg"></dialog>`;
+    <dialog id="edlg" class="dlg"></dialog>
+    <dialog id="pldlg" class="dlg"></dialog>`;
     $('#doseAsk').onchange = () => { SET.doseAsk = $('#doseAsk').checked; store.set('et-settings', SET); drawActs(); };
     $('#scoreAsk').onchange = () => { SET.scoreAsk = $('#scoreAsk').checked; store.set('et-settings', SET); drawActs(); };
     $('#flAsk').onchange = () => { SET.firstLook = $('#flAsk').checked; store.set('et-settings', SET); updatePlay(); };
@@ -32802,6 +32828,8 @@ window.ET = window.ET || {};
       (r.seen.etco2 ? tile('af', 'etCO₂', Math.round(r.v.etco2), 'mmHg', out('etco2', r.v.etco2) || out('af', r.v.af), 'AF ' + Math.round(r.v.af) + '/min')
         : tile('af', 'AF', m.af ? Math.round(m.af.v) : '--', '/min', m.af && out('af', m.af.v))) +
       `<div class="num misc"><span class="nl">BZ</span><span class="nv s">${m.bz ? Math.round(m.bz.v) : '--'}</span><span class="nl">GCS</span><span class="nv s">${m.gcsN ? Math.round(m.gcsN.v) : '--'}</span><span class="nl">Temp</span><span class="nv s">${m.temp ? m.temp.v.toFixed(1).replace('.', ',') : '--'}</span></div>`;
+    // „?“ in der SpO₂-Kachel: Erklärung der blauen Pulskurve (1.196.0) – erst mit angelegtem Sensor
+    if (r.seen.spo2) { const sp = $('#nums .num.sp'); if (sp) { sp.insertAdjacentHTML('beforeend', '<button type="button" class="plq" id="plq" aria-haspopup="dialog" aria-label="Pulskurve (Pleth) erklären" title="Pulskurve (Pleth) erklären – kostet keine Zeit">?</button>'); $('#plq').onclick = plethHelp; } }
     const al = $$('#nums .num.alarm').map(x => `${x.querySelector('.nl').textContent} ${x.querySelector('.nv').textContent}`), alNew = al.filter(x => !(r.alSaid || []).some(y => y.split(' ')[0] === x.split(' ')[0]));   // Kritik 6, F27
     // Kritik 10, F37: Ansage = angezeigter Wert; danach leeren, damit kein veralteter Wert neben der aktualisierten Kachel stehen bleibt
     const ma = $('#malarm'); if (alNew.length && ma) { ma.textContent = 'Monitor-Alarm: ' + alNew.join(', '); clearTimeout(ma._t); ma._t = setTimeout(() => { ma.textContent = ''; }, 5000); }
@@ -38408,7 +38436,7 @@ window.ET_ANLEITUNG = {
     {
       id: 'lernen', icon: '🔁', t: 'So lernst du mit der App',
       schritte: [
-        '**Fall spielen:** Alarmierung lesen, Patient untersuchen (<c>ABCDE), Maßnahmen und Medikamente wählen, übergeben nach SINNHAFT. Thorax und Abdomen untersuchst du Schritt für Schritt: „Thorax untersuchen (IPPAF)“ unter B, „Abdomen untersuchen (IAPPF)“ unter E – jeder Schritt einzeln, der Befund steht direkt beim Schritt. Beim Bauch erst hören, dann tasten. Medikamente stehen nach Indikation gruppiert, oben die zuletzt gegebenen; ob die Dosis abgefragt wird, stellst du unter Fall-Einstellungen ein. Braucht ein Medikament einen Zugang und es liegt noch keiner, bietet die App „Zugang legen“ an. Am Handy steht das Ergebnis der letzten Maßnahme oben neben der Uhr; Antippen öffnet das ganze Protokoll. Der Monitor zeigt Kurven, sobald EKG, SpO₂ oder Kapnografie angeschlossen sind. Während Fall, Megacode und schriftlicher Prüfung ist die Tab-Leiste ausgeblendet. Auf dem Handy zeigt die Leiste oben neue Befunde (sie blinkt kurz; Hinweise und Fehler erscheinen zusätzlich unten über der Fall-Leiste – Antippen öffnet das Protokoll) und die Vitalwerte, sobald der Monitor aus dem Bild scrollt, und die Leiste unten hat Rückgängig, den Sprung zwischen Monitor und Maßnahmen und die Übergabe („Fall neu starten“ steht unter Fall-Einstellungen); fehlen bei der Übergabe Verdachtsdiagnose oder Transportziel, fragt die App einmal nach. „Abbrechen ohne Wertung“ (in der Übergabe und unter Fall-Einstellungen) beendet den Fall, ohne dass er zählt. Am Computer gehen Tasten: / Maßnahme suchen, Z Rückgängig, P Protokoll, E Einschätzung, U Übergabe.',
+        '**Fall spielen:** Alarmierung lesen, Patient untersuchen (<c>ABCDE), Maßnahmen und Medikamente wählen, übergeben nach SINNHAFT. Thorax und Abdomen untersuchst du Schritt für Schritt: „Thorax untersuchen (IPPAF)“ unter B, „Abdomen untersuchen (IAPPF)“ unter E – jeder Schritt einzeln, der Befund steht direkt beim Schritt. Beim Bauch erst hören, dann tasten. Medikamente stehen nach Indikation gruppiert, oben die zuletzt gegebenen; ob die Dosis abgefragt wird, stellst du unter Fall-Einstellungen ein. Braucht ein Medikament einen Zugang und es liegt noch keiner, bietet die App „Zugang legen“ an. Am Handy steht das Ergebnis der letzten Maßnahme oben neben der Uhr; Antippen öffnet das ganze Protokoll. Der Monitor zeigt Kurven, sobald EKG, SpO₂ oder Kapnografie angeschlossen sind; das „?“ beim SpO₂-Wert erklärt die blaue Pulskurve (Pleth). Während Fall, Megacode und schriftlicher Prüfung ist die Tab-Leiste ausgeblendet. Auf dem Handy zeigt die Leiste oben neue Befunde (sie blinkt kurz; Hinweise und Fehler erscheinen zusätzlich unten über der Fall-Leiste – Antippen öffnet das Protokoll) und die Vitalwerte, sobald der Monitor aus dem Bild scrollt, und die Leiste unten hat Rückgängig, den Sprung zwischen Monitor und Maßnahmen und die Übergabe („Fall neu starten“ steht unter Fall-Einstellungen); fehlen bei der Übergabe Verdachtsdiagnose oder Transportziel, fragt die App einmal nach. „Abbrechen ohne Wertung“ (in der Übergabe und unter Fall-Einstellungen) beendet den Fall, ohne dass er zählt. Am Computer gehen Tasten: / Maßnahme suchen, Z Rückgängig, P Protokoll, E Einschätzung, U Übergabe.',
         '**Kritisch oder nicht?** Du entscheidest zweimal. Zu Beginn der Ersteindruck: „potenziell kritisch“ oder „potenziell nicht kritisch“ – nur nach dem, was du siehst. Nach dem xABCDE legst du dich mit dem Knopf „Einschätzung“ über den Maßnahmen fest: kritisch, zeitkritisch oder nicht kritisch. Gemeint ist der Zustand beim Eintreffen. Erst dann kommt die Auflösung für beides. Spätestens vor der Übergabe fragt die App danach. Ausschalten kannst du beide Fragen unter Fall-Einstellungen.',
         '**Auswertung lesen:** oben dein Ergebnis mit „Nochmal spielen“ (ab 65 %: Fachwissen-Quiz) und „Nächster Fall“; Quiz, Zufallsfall und passende Skills stehen unter „Weiter üben“. Darunter „Gut gemacht“ (bis zu drei erfüllte Punkte), dann „Beim nächsten Mal zuerst“ – zuerst, was dem Patienten geschadet hat, dann die bis zu drei Punkte, die am meisten gekostet haben; alle Bewertungspunkte zum Aufklappen. Dazu die Musterübergabe. Die Auswertung bleibt gespeichert (auch nach Neuladen); ältere öffnest du im Profil unter „Letzte Fälle“.',
         '**Unterbrechen:** Fall, Quiz, Szenario, EKG-Runde, Skill, Sichtung und Prüfungsaufgaben kannst du jederzeit verlassen. Beim nächsten Öffnen geht es an derselben Stelle weiter; die zuletzt angefangene Runde (Quiz, Szenario, EKG oder Skill) steht auf Heute unter „Weitermachen“. Nach 7 Tagen beginnt sie neu.',

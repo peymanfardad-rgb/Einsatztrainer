@@ -310,12 +310,12 @@
       const lb = beats.filter(b => b.t <= now && !b.pOnly).pop();
       if (lb && lb.t !== lastBeat) { lastBeat = lb.t; if (st.showEkg || st.showPleth) { beep(st.showPleth ? st.spo2 : null); st.onBeat && st.onBeat(); } }
       // Beschriftung
-      const plLab = H * (cap ? 0.42 : 0.6);
+      const plLab = plMid - plAmp * 1.05 - 16;   // direkt über der Kurve – die Beschriftung löscht ihren Hintergrund und schnitt sonst am Handy die Wellenspitzen ab (1.196.0)
       // Hintergrund über die volle Textbreite löschen: sonst überlagern sich alte Glyphen und die Kurve (Impeccable F9)
       ctx.font = '600 11px Barlow, Roboto, Arial, Tahoma, sans-serif';
       const label = (txt, color, y) => { ctx.fillStyle = '#05090a'; ctx.fillRect(0, y, Math.ceil(Math.max(ctx.measureText(txt).width, ctx.measureText('EKG – keine Elektroden').width)) + 12, 16); ctx.fillStyle = color; ctx.fillText(txt, 6, y + 12); };
       label(st.showEkg ? 'II  ×1' : 'EKG – keine Elektroden', st.showEkg ? '#3EE06E' : '#5c6b6d', 0);
-      if (st.showPleth || !st.noPleth) label(st.showPleth ? 'Pleth' : 'SpO₂ – kein Sensor', st.showPleth ? '#3CC6EE' : '#5c6b6d', plLab);   // Kritik 12, F22: unter Reanimation keine Sensor-Zeile
+      if (st.showPleth || !st.noPleth) label(st.showPleth ? 'Pleth (Pulskurve)' : 'SpO₂ – kein Sensor', st.showPleth ? '#3CC6EE' : '#5c6b6d', plLab);   // Kritik 12, F22: unter Reanimation keine Sensor-Zeile
       if (cap) label('CO₂', '#F2D14B', H * 0.7);
     }
     const ro = new ResizeObserver(resize); ro.observe(canvas); resize();

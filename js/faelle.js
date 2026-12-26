@@ -782,6 +782,24 @@ window.ET = window.ET || {};
     updatePlay();
   }
 
+  // Erklärung zur blauen Kurve am Monitor (1.196.0) – kostet keine Einsatzzeit, steht nicht im Protokoll; ausführlich: Lernseite tf2-unters
+  function plethHelp() {
+    const d = $('#pldlg'); if (!d) return;
+    d.innerHTML = `<form method="dialog" class="ho plh">
+      <header class="hohead"><h2 tabindex="-1">Pleth: die Pulskurve</h2><button class="dx" value="cancel" aria-label="Schließen">×</button></header>
+      <p>Pleth steht für <b>Plethysmogramm</b>. Der SpO₂-Sensor misst, wie sich die Blutmenge im Finger mit jedem Herzschlag ändert. Jede Welle ist ein Puls, der dort ankommt.</p>
+      <ul>
+        <li><b>Gleichmäßige, klare Wellen:</b> Das Signal ist gut, der SpO₂-Wert ist verwertbar.</li>
+        <li><b>Flache oder zackige Kurve:</b> Dem SpO₂-Wert nicht trauen. Sensor, Kälte, Bewegung, dunklen Nagellack und Durchblutung (Schock) prüfen.</li>
+        <li><b>QRS ohne Welle:</b> Dieser Schlag kommt am Finger kaum an. Puls tasten.</li>
+      </ul>
+      <p><b>Grenzen:</b> Die Kurve misst keinen Blutdruck und ersetzt das Pulstasten nicht. Bei CO-Vergiftung ist der SpO₂-Wert trotz guter Kurve falsch normal.</p>
+      <p class="note">In der App ist die Kurve vereinfacht: Die Wellen sind immer gleich hoch, bei einer VT fehlen sie ganz.</p>
+      <div class="row"><button class="btn primary" value="cancel">Zurück zum Fall</button></div>
+    </form>`;
+    d.showModal(); ET.softFocus(null, d.querySelector('h2'));
+  }
+
   function renderPlay() {
     const c = CASE;
     app().innerHTML = `
@@ -831,7 +849,8 @@ window.ET = window.ET || {};
     <dialog id="scoredlg" class="dlg"></dialog>
     <dialog id="formdlg" class="dlg"></dialog>
     <dialog id="endlg" class="dlg"></dialog>
-    <dialog id="edlg" class="dlg"></dialog>`;
+    <dialog id="edlg" class="dlg"></dialog>
+    <dialog id="pldlg" class="dlg"></dialog>`;
     $('#doseAsk').onchange = () => { SET.doseAsk = $('#doseAsk').checked; store.set('et-settings', SET); drawActs(); };
     $('#scoreAsk').onchange = () => { SET.scoreAsk = $('#scoreAsk').checked; store.set('et-settings', SET); drawActs(); };
     $('#flAsk').onchange = () => { SET.firstLook = $('#flAsk').checked; store.set('et-settings', SET); updatePlay(); };
@@ -1166,6 +1185,8 @@ window.ET = window.ET || {};
       (r.seen.etco2 ? tile('af', 'etCO₂', Math.round(r.v.etco2), 'mmHg', out('etco2', r.v.etco2) || out('af', r.v.af), 'AF ' + Math.round(r.v.af) + '/min')
         : tile('af', 'AF', m.af ? Math.round(m.af.v) : '--', '/min', m.af && out('af', m.af.v))) +
       `<div class="num misc"><span class="nl">BZ</span><span class="nv s">${m.bz ? Math.round(m.bz.v) : '--'}</span><span class="nl">GCS</span><span class="nv s">${m.gcsN ? Math.round(m.gcsN.v) : '--'}</span><span class="nl">Temp</span><span class="nv s">${m.temp ? m.temp.v.toFixed(1).replace('.', ',') : '--'}</span></div>`;
+    // „?“ in der SpO₂-Kachel: Erklärung der blauen Pulskurve (1.196.0) – erst mit angelegtem Sensor
+    if (r.seen.spo2) { const sp = $('#nums .num.sp'); if (sp) { sp.insertAdjacentHTML('beforeend', '<button type="button" class="plq" id="plq" aria-haspopup="dialog" aria-label="Pulskurve (Pleth) erklären" title="Pulskurve (Pleth) erklären – kostet keine Zeit">?</button>'); $('#plq').onclick = plethHelp; } }
     const al = $$('#nums .num.alarm').map(x => `${x.querySelector('.nl').textContent} ${x.querySelector('.nv').textContent}`), alNew = al.filter(x => !(r.alSaid || []).some(y => y.split(' ')[0] === x.split(' ')[0]));   // Kritik 6, F27
     // Kritik 10, F37: Ansage = angezeigter Wert; danach leeren, damit kein veralteter Wert neben der aktualisierten Kachel stehen bleibt
     const ma = $('#malarm'); if (alNew.length && ma) { ma.textContent = 'Monitor-Alarm: ' + alNew.join(', '); clearTimeout(ma._t); ma._t = setTimeout(() => { ma.textContent = ''; }, 5000); }
