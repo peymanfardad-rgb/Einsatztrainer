@@ -226,11 +226,11 @@ window.ET = window.ET || {};
   });
 
   // „Heute“: Tagesliste statt der allgemeinen Empfehlungen, sobald es einen Plan gibt
-  ET.planToday = (erledigt, extra) => {   // extra = weitere Zeile, z. B. „Nacharbeiten“ nach einem schwachen Fall
+  ET.planToday = (erledigt, extra) => {   // extra = weitere Zeilen: „Nacharbeiten“ nach einem schwachen Fall, angefangene Runde
     if (!plan()) return null; const it = heute(), ph = phase(), n = left(), ok = it.filter(o => o.ok).length;
     const gross = woche(ph).filter(o => !o.ok && o.min > plan().min && !it.some(x => x.k === o.k));   // passt nicht in einen normalen Lerntag
     return { html: `<section class="panel today" id="pltag"><h2>Dein Plan für heute</h2><p class="note">${PH[ph][0]}${n > 0 ? ` · noch ${n} ${n === 1 ? 'Tag' : 'Tage'}` : ''} · ${ok} von ${it.length} erledigt</p>${erledigt || ''}
-      ${it.length ? `<div class="recs">${ET.hubRows([...it.map(row), ...(extra ? [extra] : [])])}</div>` : '<p class="note">Heute ist nichts fällig.</p>'}${it.length && ok === it.length ? '<p class="verdict">✓ Für heute geschafft.</p>' : ''}${gross.length ? `<p class="note">Diese Woche noch einplanen: ${gross.map(o => `${esc(o.t)} (${o.min} Minuten)`).join(', ')}.</p>` : ''}<p class="note"><a class="pmore" href="#/pruefung/plan">Ganzen Lernplan ansehen →</a></p></section>`, bind: () => bind(it, '#pltag') }; };
+      ${it.length || (extra || []).length ? `<div class="recs">${ET.hubRows([...it.map(row), ...(extra || [])])}</div>` : '<p class="note">Heute ist nichts fällig.</p>'}${it.length && ok === it.length ? '<p class="verdict">✓ Für heute geschafft.</p>' : ''}${gross.length ? `<p class="note">Diese Woche noch einplanen: ${gross.map(o => `${esc(o.t)} (${o.min} Minuten)`).join(', ')}.</p>` : ''}<p class="note"><a class="pmore" href="#/pruefung/plan">Ganzen Lernplan ansehen →</a></p></section>`, bind: () => bind(it, '#pltag') }; };
   // Nächster offener Punkt des Tages: Karte „Als Nächstes“ im Tab Prüfung und Hauptknopf auf „Heute“ (F25)
   ET.planNext = () => { if (!plan() || phase() === 'vorbei') return null; const it = heute(), o = it.find(x => !x.ok);
     if (!o) return { fertig: 1, t: 'Für heute geschafft', d: `${it.length} von ${it.length} Punkten erledigt. Alles Weitere ist freiwillig.`, l: 'Lernplan ansehen', h: '#/pruefung/plan' };

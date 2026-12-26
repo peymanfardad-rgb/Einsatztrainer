@@ -326,9 +326,14 @@ window.ET = window.ET || {};
 
   route(/^\/lernen\/quiz\/([\w-]+)(?:\/(\d+))?$/, (scope, cnt) => {
     const n = Math.min(+(cnt || 10), 50);
-    const pool = prio(QUIZ.filter(inScope(scope))).slice(0, n).map(x => { const g = x.gen ? x.gen() : { o: x.o, k: x.k }; const order = shuffle(g.o.map((_, i) => i)); return { ...x, o: order.map(i => g.o[i]), k: order.map((i, j) => g.k.includes(i) ? j : -1).filter(j => j >= 0) }; });
+    // Zwischenstand (Kritik 19, F5): je Frage die Reihenfolge r der Antworten; erzeugte Fragen (gen) mit ihren Antworten. Passt der Inhalt nach einem Update nicht mehr, beginnt das Quiz neu
+    const key = `lernen/quiz/${scope}/${n}`, alt = ET.runde.get(key), misch = (x, g, r) => ({ ...x, r, o: r.map(i => g.o[i]), k: r.map((i, j) => g.k.includes(i) ? j : -1).filter(j => j >= 0) });
+    const altP = alt && alt.p.map(y => { const x = QUIZ.find(q => q.id === y.id); return !x || !!x.gen !== !!y.o ? null : x.gen ? { ...x, o: y.o, k: y.k } : y.r.length === x.o.length ? misch(x, x, y.r) : null; }), da = altP && altP.every(Boolean) ? alt : null;
+    const pool = da ? altP : prio(QUIZ.filter(inScope(scope))).slice(0, n).map(x => { const g = x.gen ? x.gen() : x; return misch(x, g, shuffle(g.o.map((_, i) => i))); });
     if (!pool.length) { location.hash = '#/themenfelder'; return; }
-    let i = 0, right = 0; const wrongs = [];
+    let i = da ? da.i : 0, right = da ? da.right : 0; const wrongs = da ? da.w.map(j => pool[j]) : [], ab = da ? i : -1;
+    const merken = () => ET.runde.set(key, { i: i + 1, right, w: wrongs.map(x => pool.indexOf(x)), p: pool.map(x => x.gen ? { id: x.id, o: x.o, k: x.k } : { id: x.id, r: x.r }),
+      t: 'Quiz: ' + scopeName(scope), d: i + 1 < pool.length ? `Frage ${i + 2} von ${pool.length}` : 'Alle Fragen beantwortet, Auswertung ansehen', ic: '🎓' });
     if (ET.drillKeys) ET.drillKeys('.mco', '#nq, #chk');   // Kritik 9, F20
     // Kritik 10, F23: Quiz zu einem Unterthema führt zurück zu dessen Lernseite (Name = deren Überschrift)
     const back = SUBS[scope] ? `<a class="btn ghost sm" href="#/lernen/thema/${scope}">← ${esc(SUBS[scope].name)}</a>`
@@ -338,29 +343,30 @@ window.ET = window.ET || {};
       if (i >= pool.length) return end();
       const x = pool[i], sel = new Set();
       app().innerHTML = `<div class="pagehead">${back}<h1>Quiz: ${esc(scopeName(scope))}</h1><p>Frage ${i + 1} von ${pool.length} · <span id="qright">${right} richtig</span></p></div>
-        <div class="qprog"><i style="width:${i / pool.length * 100}%"></i></div>
+        <div class="qprog"><i style="width:${i / pool.length * 100}%"></i></div>${i === ab ? ET.runde.hinweis(`Du machst bei Frage ${i + 1} weiter.`) : ''}
         <section class="panel quiz">${SUBS[scope] ? '' : `<p class="eyebrow">${esc((SUBS[x.sub].tf.id === scope ? '' : SUBS[x.sub].tf.n + ' · ') + SUBS[x.sub].name)}</p>`}<h2 class="qq">${esc(x.q)}</h2><p class="note">Eine oder mehrere Antworten sind richtig.</p>
           <div class="mc">${x.o.map((o, j) => `<button type="button" class="mco" data-j="${j}" aria-pressed="false"><span class="box"></span><span>${esc(o)}</span></button>`).join('')}</div>
           <div class="row"><button class="btn primary" id="chk" disabled>Prüfen</button></div><div id="fb" role="status" aria-live="polite"></div>
           <p class="hint kbdh">Tastatur: <kbd>1</kbd>–<kbd>${x.o.length}</kbd> Antwort wählen · <kbd>Enter</kbd> Prüfen / Weiter</p></section>`;
-      const qp = $('.quiz'); if (i && qp.getBoundingClientRect().top < 70) qp.scrollIntoView({ block: 'start' });   // Kritik 10, F25: Thema der neuen Frage nicht unter dem Kopf
+      if ($('#rneu')) $('#rneu').onclick = () => { ET.runde.del(key); render(); };
+      const qp = $('.quiz'); if (i && i !== ab && qp.getBoundingClientRect().top < 70) qp.scrollIntoView({ block: 'start' });   // Kritik 10, F25: Thema der neuen Frage nicht unter dem Kopf
       $$('.mco').forEach(b => b.onclick = () => { if (b.disabled) return; const j = +b.dataset.j; sel.has(j) ? sel.delete(j) : sel.add(j); b.classList.toggle('on', sel.has(j)); b.setAttribute('aria-pressed', sel.has(j)); $('#chk').disabled = !sel.size; });
       $('#chk').onclick = () => {
         const ok = x.k.length === sel.size && x.k.every(j => sel.has(j));
         $$('.mco').forEach(b => { const j = +b.dataset.j, c = x.k.includes(j), s = sel.has(j); b.disabled = true; b.classList.add(c && s ? 'right' : c ? 'missed' : s ? 'wrong' : 'neutral'); });
         record(x.id, ok); if (ok) { right++; $('#qright').textContent = right + ' richtig'; } else { wrongs.push(x); gapAdd('q:' + x.id, { src: 'Quiz: ' + SUBS[x.sub].name, top: SUBS[x.sub].name, front: x.q, back: okList(x.o, x.k) + (x.e ? `<p>${esc(x.e)}</p>` : '') }); }
-        $('#chk').hidden = true;
+        merken(); $('#chk').hidden = true;
         $('#fb').innerHTML = `<div class="fb ${ok ? 'ok' : 'no'}"><h3>${ok ? 'Richtig!' : 'Nicht ganz – richtig ist:'}</h3>${ok ? '' : okList(x.o, x.k)}${x.e ? `<p>${esc(x.e)}</p>` : ''}<p class="note">Quelle: ${esc(srcShow(x.src))}${ok ? '' : ' · in die Wissenslücke aufgenommen'}</p><button class="btn primary" id="nq">${i + 1 >= pool.length ? 'Auswertung' : 'Nächste Frage'}</button></div>`;
         $('#nq').onclick = () => { i++; show(); }; ET.softFocus($('#nq'), $('#fb h3'));
       };
     };
     const end = () => {
-      const pct = Math.round(right / pool.length * 100);
+      ET.runde.del(key); const pct = Math.round(right / pool.length * 100);
       app().innerHTML = `<div class="pagehead">${back}<h1>Quiz-Ergebnis</h1><p>${esc(scopeName(scope))}</p></div>
         <section class="panel center"><div class="score">${right}<small> / ${pool.length} richtig</small></div><div class="meter"><i class="${pct >= 80 ? 'good' : pct >= 60 ? 'warn' : 'bad'}" style="width:${pct}%"></i></div>
         <p>${pct >= 90 ? 'Prüfungsreif!' : pct >= 70 ? 'Gut, an den Lücken weiterarbeiten.' : 'Wiederholen lohnt sich.'}</p>
         <div class="row center"><a class="btn primary" href="#/lernen/quiz/${scope}/${pool.length}" id="again">Neues Quiz</a>${wrongs.length ? `<a class="btn" href="#/luecken/lernen">Wissenslücke lernen</a>` : ''}<a class="btn ghost" href="#/themenfelder">Übersicht</a></div></section>
-        ${wrongs.length ? `<section class="panel"><h3>Falsch beantwortet (${wrongs.length})</h3><ul class="teach">${wrongs.map(x => `<li><b>${esc(x.q)}</b><br>Richtig: ${x.k.map(j => esc(x.o[j])).join(' · ')}</li>`).join('')}</ul></section>` : ''}`;
+        ${wrongs.length ? `<section class="panel qfalsch"><h2 class="sh">Falsch beantwortet (${wrongs.length})</h2><ul class="teach">${wrongs.map(x => `<li><b>${esc(x.q)}</b><br>Richtig: ${x.k.map(j => esc(x.o[j])).join(' · ')}</li>`).join('')}</ul></section>` : ''}`;
       $('#again').onclick = (e) => { e.preventDefault(); render(); };
     };
     show();

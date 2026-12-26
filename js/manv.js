@@ -109,7 +109,7 @@ window.ET = window.ET || {};
 
     function ende() {
       const s = S(), pct = Math.round(st.res.reduce((a, r) => a + (r || 0), 0) / n * 100), W = ET.siWert(E.pat, antw(st, E)), ziel = geschafft(E, pct, W), r = s.r[E.id] || { best: 0, ok: false, n: 0 };
-      s.r[E.id] = { best: Math.max(r.best, pct), ok: r.ok || ziel, n: r.n + 1, l: pct, at: Date.now() }; s.z[E.id] = { res: st.res, a: st.a, f: st.f, m: st.m, k: st.k, pct, at: Date.now() }; delete s.e[E.id]; frisch = true; save(); location.replace(`#/sichtung/einsatz/${E.id}/ergebnis`);
+      s.r[E.id] = { best: Math.max(r.best, pct), ok: r.ok || ziel, n: r.n + 1, l: pct, at: Date.now() }; s.z[E.id] = { res: st.res, a: st.a, f: st.f, m: st.m, k: st.k, pct, at: Date.now() }; delete s.e[E.id]; frisch = true; ET.zaehle('sicht'); save(); location.replace(`#/sichtung/einsatz/${E.id}/ergebnis`);
     }
     ET.drillKeys(ET.SI_TASTEN + ', .mvmc .mco', '#siw');
     if (i >= n) ende(); else zeig();

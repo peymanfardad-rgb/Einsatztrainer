@@ -1559,7 +1559,7 @@ body.lookup .drug>summary>:is(b,.hb)+span{flex-basis:100%}
 .tgset .tgtop{display:grid;gap:6px;margin:4px 0 2px}
 .tgset .tgsub{margin:10px 0 0;font-size:.85rem;color:var(--muted)}
 /* F22: Überschrift als Fokusziel auf Touch ohne Ring */
-.dlg h2[tabindex="-1"]:focus,.fb h3[tabindex="-1"]:focus{outline:none}
+.dlg h2[tabindex="-1"]:focus,.fb :is(h2,h3)[tabindex="-1"]:focus{outline:none}
 /* F27: Desktop-Fall mit einem Seiten-Scroll statt eigener Scrollfläche rechts; Rückmeldung über der Maßnahmen-Spalte, nicht über den EKG-Ausdrucken */
 @media (min-width:900px){
   .col-r{position:static;max-height:none;overflow:visible;padding-bottom:0}
@@ -2055,3 +2055,7 @@ label.field:has(>input[type=checkbox]){min-height:44px;margin:0}
   .zoom-inner .twelve .ld{font-size:5.5px;transform:none;stroke-width:1.2px}
   .zoom-inner .twelve .ldc{font-size:5px}
 }
+
+/* Kritik 19, Schritt 3 (1.194.0): angefangene Runde fortsetzen */
+.rweiter{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 12px;margin:0 0 10px;font-size:.95rem}.qprog+.rweiter{margin-top:10px}
+.qfalsch{margin-top:12px}.fb h2{margin:0 0 6px;font-size:1.1rem}

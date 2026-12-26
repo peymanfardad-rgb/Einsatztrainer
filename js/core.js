@@ -31,6 +31,19 @@ window.ET = window.ET || {};
       const ks = Object.keys(P.days); if (ks.length > 400) ks.sort().slice(0, ks.length - 400).forEach(x => delete P.days[x]); }
     store.set('et-progress', P);
   };
+  // Angefangene Übungsrunden (Quiz, EKG, Skill; Kritik 19, F5): P.runde[<Adresse ohne „#/“>] = { at, t: Titel, d: Stand, ic: Symbol, …Daten }.
+  // Höchstens 6, nach 7 Tagen verworfen. Fall, Klausur, Schnelltest und Sichtung haben eigene Zwischenstände.
+  const runden = () => { const r = P.runde = P.runde || {}; Object.keys(r).forEach(k => { if (!(Date.now() - r[k].at < 7 * 864e5)) delete r[k]; }); return r; };
+  const nachAlter = (r) => Object.keys(r).sort((a, b) => r[b].at - r[a].at);
+  const runde = {
+    get: (k) => runden()[k] || null,
+    set(k, o) { const r = runden(); r[k] = { ...o, at: Date.now() }; nachAlter(r).slice(6).forEach(x => delete r[x]); save(false); },
+    del(k) { if ((P.runde || {})[k]) { delete P.runde[k]; save(false); } },
+    neueste() { const r = runden(), k = nachAlter(r)[0]; return k ? { ...r[k], h: '#/' + k } : null; },
+    hinweis: (t) => `<p class="note rweiter"><span>${t}</span><button type="button" class="btn sm" id="rneu">Neu beginnen</button></p>`
+  };
+  // „Heute erledigt“ für Übungen ohne eigenen Zeitstempel (EKG-Runde, Skill, Sichtung); vor save() aufrufen (F23)
+  const zaehle = (art) => { const k = new Date().toDateString(); if (!P.heute || P.heute.k !== k) P.heute = { k }; P.heute[art] = (P.heute[art] || 0) + 1; };
   const SET = store.get('et-settings', { theme: 'auto', beep: false });
   function applyTheme() { if (SET.theme === 'auto') document.documentElement.removeAttribute('data-theme'); else document.documentElement.dataset.theme = SET.theme; }
   applyTheme();
@@ -377,5 +390,5 @@ window.ET = window.ET || {};
     };
     document.addEventListener('keydown', h); setCleanup(() => { document.removeEventListener('keydown', h); if (extra) extra(); });   // extra: weiteres Aufräumen der Seite (setCleanup merkt sich nur eine Funktion)
   };
-  Object.assign(ET, { $, $$, esc, rt, pad2, rnd, pick, shuffle, app, EKG, CASES, ACTIONS, GROUPS, TARGETS, DRUGS, ACT, LVL, store, P, save, SET, applyTheme, route, render, keepSearch, navState, TABS, tabOf, hubRows, hubGroup, ico, softFocus, ask, crossSearch, FACH, fachGroups, listHTML, tableHTML, tradeName, nameKey, hashId, bindZoom, setCleanup, runCleanup, META, backupData, exportProgress, shareProgress, canShareFile, daysSinceBackup, needsBackup });
+  Object.assign(ET, { $, $$, esc, rt, pad2, rnd, pick, shuffle, app, EKG, CASES, ACTIONS, GROUPS, TARGETS, DRUGS, ACT, LVL, store, P, save, SET, applyTheme, route, render, keepSearch, navState, TABS, tabOf, hubRows, hubGroup, ico, softFocus, ask, crossSearch, FACH, fachGroups, listHTML, tableHTML, runde, zaehle, tradeName, nameKey, hashId, bindZoom, setCleanup, runCleanup, META, backupData, exportProgress, shareProgress, canShareFile, daysSinceBackup, needsBackup });
 })(window.ET);

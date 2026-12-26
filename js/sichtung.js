@@ -155,7 +155,7 @@ window.ET = window.ET || {};
       const sec = sek(), s = S(), W = wertung(pat, ant), ziel = W.pct >= ZIEL && !W.rotWeg && !W.lebWeg;
       if (exam) { const r = s.r[l.id] || { best: 0, ok: false, n: 0 }; s.r[l.id] = { best: Math.max(r.best, W.pct), ok: r.ok || ziel, n: r.n + 1, l: W.pct, at: Date.now(), sec }; } else s.l[l.id] = 1;
       s.z[l.id] = { e: exam ? 1 : 0, p: pat.map(p => p.id), a: ant.map(x => [x.f, x.m || '']), sec, k: merke(pat, ant, 'Sichtung: ' + l.t), at: Date.now() };
-      delete s.u[key]; frisch = true; save(); location.replace(`#/sichtung/${l.id}/ergebnis`);
+      delete s.u[key]; frisch = true; ET.zaehle('sicht'); save(); location.replace(`#/sichtung/${l.id}/ergebnis`);
     }
     if (!ext.pat) { const timer = exam ? setInterval(() => { const c = $('#siclk'); if (c) c.textContent = mmss(sek()); }, 1000) : null;
       const uhr = () => { const x = S().u[key]; if (x && exam) { x.sec = sek(); save(false); } }, weg = () => { if (document.hidden) { if (seg) ms += Date.now() - seg; seg = 0; uhr(); } else if (!seg) seg = Date.now(); };

@@ -52,13 +52,18 @@ window.ET = window.ET || {};
     const runs = P.runs.filter(r => r.at >= t0).length, cpr = (P.cprRuns || []).filter(r => r.at >= t0).length;
     const ans = Object.values(P.lern || {}).filter(x => x.last >= t0).length;
     // fällige Karten und die Wissenslücke stehen unten in „Wiederholen“ (Kritik 10, F12: keine zweite Wissenslücke-Empfehlung mehr)
-    const erl = runs + cpr + ans ? `<p class="note">Heute erledigt: ${runs} ${runs === 1 ? 'Fall' : 'Fälle'} · ${cpr} Megacode · ${ans} ${ans === 1 ? 'Frage / Karte' : 'Fragen / Karten'}</p>` : '';
+    // Kritik 19, F23: alle Übungen, nur was heute wirklich dran war
+    const hz = P.heute && P.heute.k === new Date().toDateString() ? P.heute : {}, auf = Object.values((P.klausur || {}).t || {}).filter(x => x.at >= t0).length, ex = (P.exams || []).filter(x => x.at >= t0).length;
+    const teile = [[runs, 'Fall', 'Fälle'], [cpr, 'Megacode', 'Megacodes'], [hz.ekg, 'EKG-Runde', 'EKG-Runden'], [hz.skill, 'Skill', 'Skills'], [hz.sicht, 'Sichtung', 'Sichtungen'], [auf, 'Prüfungsaufgabe', 'Prüfungsaufgaben'], [ex, 'Schnelltest', 'Schnelltests'], [ans, 'Frage / Karte', 'Fragen / Karten']].filter(x => x[0]).map(([z, e, m]) => `${z} ${z === 1 ? e : m}`);
+    const erl = teile.length ? `<p class="note">Heute erledigt: ${teile.join(' · ')}</p>` : '';
+    // angefangene Runde (Quiz, EKG, Skill) zuerst, nur „Nacharbeiten“ nach einem schwachen Fall steht davor (Kritik 19, F5)
+    const w = ET.runde.neueste(), wr = w && [w.h, w.ic, 'Weitermachen: ' + w.t, w.d];
     // Lernplan (js/plan.js): eigene Tagesliste statt der Empfehlungen; nach einem schwachen Fall bleibt „Nacharbeiten“ dabei
-    const na = recommendations().find(r => r.x === 'nach'), pl = ET.planToday && ET.planToday(erl, na && [na.h, na.i, na.t, na.d]); if (pl) { PLAN = pl; return pl.html; }
-    const recs = recommendations().filter(r => r.h !== '#/karten/lernen' && r.h !== '#/luecken/lernen' && r.h !== skip).slice(0, first ? 1 : 3);
+    const na = recommendations().find(r => r.x === 'nach'), pl = ET.planToday && ET.planToday(erl, [na && [na.h, na.i, na.t, na.d], wr].filter(Boolean)); if (pl) { PLAN = pl; return pl.html; }
+    const recs = recommendations().filter(r => r.h !== '#/karten/lernen' && r.h !== '#/luecken/lernen' && r.h !== skip && !(w && r.h === w.h)).slice(0, first ? 1 : w ? 2 : 3);
     return `<section class="panel today"><h2>${first ? 'Als Nächstes' : 'Heute empfohlen'}</h2>
       ${erl}
-      ${recs.length ? `<div class="recs">${ET.hubRows(recs.map(r => [r.h, r.i, r.t, r.d]))}</div>` : '<p class="note">Für heute ist alles erledigt.</p>'}${first || !ET.planToday ? '' : '<p class="note">Prüfung in Sicht? <a href="#/pruefung/plan">Lernplan erstellen →</a></p>'}</section>`;
+      ${recs.length || wr ? `<div class="recs">${ET.hubRows(((z) => { if (wr) z.splice(recs[0] && recs[0].x === 'nach' ? 1 : 0, 0, wr); return z; })(recs.map(r => [r.h, r.i, r.t, r.d])))}</div>` : '<p class="note">Für heute ist alles erledigt.</p>'}${first || !ET.planToday ? '' : '<p class="note">Prüfung in Sicht? <a href="#/pruefung/plan">Lernplan erstellen →</a></p>'}</section>`;
   }
   // „Wiederholen“: Wissenslücke zuerst, dann fällige Karten, dann alle Decks als kompakte Liste
   function reviewHTML() {
@@ -86,7 +91,7 @@ window.ET = window.ET || {};
     const firstCase = CASES.filter(c => !c.kits || !c.kits.length).sort((a, b) => a.level - b.level)[0] || CASES[0];
     // Kritik 14, F10: jede Lernaktivität zählt (Quiz, Karten, Megacode, EKG – core.js zählt sie in P.days), nicht nur ein Fall;
     // wer schon gelernt, aber noch keinen Fall gespielt hat, sieht das normale Heute (fällige Karten) mit „Ersten Fall spielen“ als Hauptknopf
-    const active = P.runs.length || Object.keys(P.days || {}).length;
+    const active = P.runs.length || Object.keys(P.days || {}).length || ET.runde.neueste();
     const tl = ET.klDaysLeft ? ET.klDaysLeft() : null, ptag = tl != null && tl >= 0 && tl <= 2 && ET.planTag; document.body.classList.toggle('ptag', !!ptag && tl === 0);   // Prüfungstag und die zwei Tage davor (Kritik 15, F9)
     const kr = ET.klResume ? ET.klResume() : '';   // angefangene Prüfungsübung: dann ist „Weitermachen“ der einzige blaue Knopf
     const welcome = !active && !P.welcomeDone && !sv && firstCase && !ptag && !kr && !(P.klausur && P.klausur.plan);

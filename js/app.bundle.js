@@ -30908,6 +30908,19 @@ window.ET = window.ET || {};
       const ks = Object.keys(P.days); if (ks.length > 400) ks.sort().slice(0, ks.length - 400).forEach(x => delete P.days[x]); }
     store.set('et-progress', P);
   };
+  // Angefangene Übungsrunden (Quiz, EKG, Skill; Kritik 19, F5): P.runde[<Adresse ohne „#/“>] = { at, t: Titel, d: Stand, ic: Symbol, …Daten }.
+  // Höchstens 6, nach 7 Tagen verworfen. Fall, Klausur, Schnelltest und Sichtung haben eigene Zwischenstände.
+  const runden = () => { const r = P.runde = P.runde || {}; Object.keys(r).forEach(k => { if (!(Date.now() - r[k].at < 7 * 864e5)) delete r[k]; }); return r; };
+  const nachAlter = (r) => Object.keys(r).sort((a, b) => r[b].at - r[a].at);
+  const runde = {
+    get: (k) => runden()[k] || null,
+    set(k, o) { const r = runden(); r[k] = { ...o, at: Date.now() }; nachAlter(r).slice(6).forEach(x => delete r[x]); save(false); },
+    del(k) { if ((P.runde || {})[k]) { delete P.runde[k]; save(false); } },
+    neueste() { const r = runden(), k = nachAlter(r)[0]; return k ? { ...r[k], h: '#/' + k } : null; },
+    hinweis: (t) => `<p class="note rweiter"><span>${t}</span><button type="button" class="btn sm" id="rneu">Neu beginnen</button></p>`
+  };
+  // „Heute erledigt“ für Übungen ohne eigenen Zeitstempel (EKG-Runde, Skill, Sichtung); vor save() aufrufen (F23)
+  const zaehle = (art) => { const k = new Date().toDateString(); if (!P.heute || P.heute.k !== k) P.heute = { k }; P.heute[art] = (P.heute[art] || 0) + 1; };
   const SET = store.get('et-settings', { theme: 'auto', beep: false });
   function applyTheme() { if (SET.theme === 'auto') document.documentElement.removeAttribute('data-theme'); else document.documentElement.dataset.theme = SET.theme; }
   applyTheme();
@@ -31254,7 +31267,7 @@ window.ET = window.ET || {};
     };
     document.addEventListener('keydown', h); setCleanup(() => { document.removeEventListener('keydown', h); if (extra) extra(); });   // extra: weiteres Aufräumen der Seite (setCleanup merkt sich nur eine Funktion)
   };
-  Object.assign(ET, { $, $$, esc, rt, pad2, rnd, pick, shuffle, app, EKG, CASES, ACTIONS, GROUPS, TARGETS, DRUGS, ACT, LVL, store, P, save, SET, applyTheme, route, render, keepSearch, navState, TABS, tabOf, hubRows, hubGroup, ico, softFocus, ask, crossSearch, FACH, fachGroups, listHTML, tableHTML, tradeName, nameKey, hashId, bindZoom, setCleanup, runCleanup, META, backupData, exportProgress, shareProgress, canShareFile, daysSinceBackup, needsBackup });
+  Object.assign(ET, { $, $$, esc, rt, pad2, rnd, pick, shuffle, app, EKG, CASES, ACTIONS, GROUPS, TARGETS, DRUGS, ACT, LVL, store, P, save, SET, applyTheme, route, render, keepSearch, navState, TABS, tabOf, hubRows, hubGroup, ico, softFocus, ask, crossSearch, FACH, fachGroups, listHTML, tableHTML, runde, zaehle, tradeName, nameKey, hashId, bindZoom, setCleanup, runCleanup, META, backupData, exportProgress, shareProgress, canShareFile, daysSinceBackup, needsBackup });
 })(window.ET);
 
 
@@ -33669,7 +33682,7 @@ window.ET = window.ET || {};
   let Q = null;
   route(/^\/ekg$/, () => {
     // Kritik 9, F5/F18: gleiche Zeilen wie in den Hubs; Lexikon getrennt unter „Nachschlagen“; kein Beispiel-Streifen als Deko
-    const best = (k) => P.ekg[k] != null ? `Bestwert ${P.ekg[k]}/${ROUND}` : 'noch nicht gespielt';
+    const best = (k) => ET.runde.get('ekg/' + k) ? `Angefangen: ${ET.runde.get('ekg/' + k).d}` : P.ekg[k] != null ? `Bestwert ${P.ekg[k]}/${ROUND}` : 'noch nicht gespielt';
     const IC = { rhythm: '💓', shock: '⚡', stemi: '📈' };
     app().innerHTML = `<div class="pagehead"><h1>EKG-Trainer</h1><p>Die Streifen werden jedes Mal neu erzeugt – du lernst die Kriterien, nicht die Bilder. 10 Fragen pro Runde.</p></div>
     ${ET.hubGroup('Üben', ['rhythm', 'shock', 'stemi'].map(k => ['#/ekg/' + k, IC[k], MODES[k].t, `${MODES[k].d} · ${best(k)}`]))}
@@ -33729,7 +33742,8 @@ window.ET = window.ET || {};
     perikard: 'Konkave ST-Hebungen in fast allen Ableitungen, ohne spiegelbildliche Senkungen (nur aVR gesenkt), evtl. PQ-Senkung. Atem- und lageabhängiger Schmerz. Kein STEMI.'
   }[k] || '');
 
-  route(/^\/ekg\/(rhythm|shock|stemi)$/, (mode) => { Q = { mode, n: 0, ok: 0, cur: null, answered: false }; if (ET.drillKeys) ET.drillKeys('.ans', '#nq'); nextQ(); });
+  route(/^\/ekg\/(rhythm|shock|stemi)$/, (mode) => { const a = ET.runde.get('ekg/' + mode); Q = { mode, n: a ? a.n : 0, ok: a ? a.ok : 0, ab: a ? a.n : -1, cur: null, answered: false };   // Zwischenstand (Kritik 19, F5)
+    if (ET.drillKeys) ET.drillKeys('.ans', '#nq'); nextQ(); });
   function nextQ() {
     const m = Q.mode, R = EKG.RHYTHMS;
     if (Q.n >= ROUND) return roundEnd();
@@ -33751,11 +33765,11 @@ window.ET = window.ET || {};
   function drawQ() {
     const c = Q.cur, m = MODES[Q.mode];
     app().innerHTML = `<div class="pagehead"><a class="btn ghost sm" href="#/ekg">← EKG-Trainer</a><h1>${m.t}</h1><p>Frage ${Q.n} von ${ROUND} · ${Q.ok} richtig</p></div>
-    <div class="qprog"><i style="width:${(Q.n - 1) / ROUND * 100}%"></i></div>
+    <div class="qprog"><i style="width:${(Q.n - 1) / ROUND * 100}%"></i></div>${Q.n - 1 === Q.ab ? ET.runde.hinweis(`Du machst bei Frage ${Q.n} weiter.`) : ''}
     <section class="panel ekgq">${!c.twelve && narrow() ? `<div class="strip zoomable split" tabindex="0" aria-label="EKG-Streifen, antippen zum Vergrößern">${splitSVG(c.svg)}</div>` : `<div class="strip zoomable ${c.twelve ? 'tw' : ''}" tabindex="0">${c.svg}</div><p class="note">Antippen zum Vergrößern.</p>`}</section>
     <div class="answers">${c.opts.map(o => `<button class="ans" data-o="${o}">${esc(c.label(o))}</button>`).join('')}</div>
     <div id="fb" role="status" aria-live="polite"></div><p class="hint kbdh">Tastatur: <kbd>1</kbd>–<kbd>${c.opts.length}</kbd> Antwort · <kbd>Enter</kbd> nächste Frage</p>`;
-    bindZoom(app());
+    bindZoom(app()); if ($('#rneu')) $('#rneu').onclick = () => { ET.runde.del('ekg/' + Q.mode); Q = { mode: Q.mode, n: 0, ok: 0 }; nextQ(); };
     $$('.ans').forEach(b => b.onclick = () => answer(b.dataset.o));
   }
   function answer(o) {
@@ -33768,14 +33782,15 @@ window.ET = window.ET || {};
       else if (Q.mode === 'shock') gapAdd('ekg:k:' + c.key, { src: 'EKG-Trainer: ' + mt, top: mt, front: 'Ist dieser Rhythmus schockbar?', ekg: c.key, back: `<p><b>${esc(RR[c.key].name)}: ${EKG.INFO[c.key].shock ? 'schockbar' : 'nicht schockbar'}</b></p>${crit(c.key)}` });
       else gapAdd('ekg:r:' + c.key, { src: 'EKG-Trainer: ' + mt, top: mt, front: 'Welcher Rhythmus ist das?', ekg: c.key, back: `<p><b>${esc(RR[c.key].name)}</b></p>${crit(c.key)}` });
     }
+    ET.runde.set('ekg/' + Q.mode, { n: Q.n, ok: Q.ok, t: 'EKG: ' + MODES[Q.mode].t, d: Q.n < ROUND ? `Frage ${Q.n + 1} von ${ROUND}` : 'Alle Fragen beantwortet, Auswertung ansehen', ic: '📈' });
     $$('.ans').forEach(b => { b.disabled = true; if (b.dataset.o === right) b.classList.add('right'); else if (b.dataset.o === o) b.classList.add('wrong'); });
     const R = EKG.RHYTHMS;
     const expl = Q.mode === 'stemi' ? `<p>${esc(EKG.INFARCT[c.key].name)}. ${esc(stemiText(c.key) || 'Keine ST-Hebungen, keine spiegelbildlichen Senkungen.')}</p>` : `<p><b>${esc(R[c.key].name)}</b></p>${crit(c.key)}`;
-    $('#fb').innerHTML = `<section class="panel fb ${ok ? 'ok' : 'no'}"><h3 id="fbh">${ok ? 'Richtig!' : 'Leider falsch.'}</h3>${expl}<button class="btn primary" id="nq" aria-describedby="fbh">${Q.n >= ROUND ? 'Auswertung' : 'Nächste Frage'}</button></section>`;
+    $('#fb').innerHTML = `<section class="panel fb ${ok ? 'ok' : 'no'}"><h2 id="fbh">${ok ? 'Richtig!' : 'Leider falsch.'}</h2>${expl}<button class="btn primary" id="nq" aria-describedby="fbh">${Q.n >= ROUND ? 'Auswertung' : 'Nächste Frage'}</button></section>`;
     $('#nq').onclick = nextQ; ET.softFocus($('#nq'), $('#fbh'));
   }
   function roundEnd() {
-    const prev = P.ekg[Q.mode]; if (prev == null || Q.ok > prev) { P.ekg[Q.mode] = Q.ok; save(); }
+    const prev = P.ekg[Q.mode]; if (prev == null || Q.ok > prev) P.ekg[Q.mode] = Q.ok; ET.runde.del('ekg/' + Q.mode); ET.zaehle('ekg'); save();   // jede ganze Runde ist Lernaktivität, nicht nur ein neuer Bestwert
     app().innerHTML = `<div class="pagehead"><a class="btn ghost sm" href="#/ekg">← EKG-Trainer</a><h1>${MODES[Q.mode].t}: Ergebnis</h1></div>
     <section class="panel center"><div class="score">${Q.ok}<small> / ${ROUND}</small></div><div class="meter"><i class="${Q.ok >= 8 ? 'good' : Q.ok >= 6 ? 'warn' : 'bad'}" style="width:${Q.ok * 10}%"></i></div>
     <p>${Q.ok >= 9 ? 'Ausgezeichnet!' : Q.ok >= 7 ? 'Gut, weiter so.' : 'Schau dir die Kriterien im Lexikon nochmal an.'}</p>
@@ -34934,6 +34949,10 @@ window.ET = window.ET || {};
       <div class="sklist">${groups.map(([t, list]) => ET.hubGroup(t, list.map(skRow))).join('')}</div>`;
   });
 
+  // Zwischenstand je Skill und Modus (Kritik 19, F5); sig = Texte der Schritte: nach einer Änderung des Ablaufs beginnt der Durchgang neu
+  const rKey = (s, exam) => `skills/${s.id}/${exam ? 'pruefung' : 'ueben'}`, sig = (s) => hashId(s.steps.concat(s.traps).map(x => x.t).join('|'));
+  const offen = (s, exam) => { const a = ET.runde.get(rKey(s, exam)); return a && a.sig === sig(s) ? a : null; };
+
   // ---------- Ablauf lernen ----------
   route(/^\/skills\/([\w-]+)$/, (id) => {
     const s = SK.find(x => x.id === id); if (!s) { location.hash = '#/skills'; return; }
@@ -34946,10 +34965,10 @@ window.ET = window.ET || {};
       li += `<li class="skgrp"><span class="skbh">Schritte ${i + 1}–${k} in beliebiger Reihenfolge</span><ol>${s.steps.slice(i, k).map((x, n) => one(x, i + n)).join('')}</ol></li>`;
       i = k;
     }
+    const oP = offen(s, true), oL = offen(s, false), erstP = oP || (!oL && learned(s.id));   // Angefangenes zuerst
+    const bP = `<a class="btn${erstP ? ' primary' : ''}" href="#/skills/${s.id}/pruefung">${oP ? `Prüfung weitermachen, Schritt ${oP.done.length + 1}` : 'Prüfungsmodus starten'}</a>`, bL = `<a class="btn${erstP ? '' : ' primary'}" href="#/skills/${s.id}/ueben">${oL ? `Weiterüben, Schritt ${oL.done.length + 1}` : 'Üben im Lernmodus'}</a>`;
     app().innerHTML = head(s, esc(s.kurz) + ' · ' + recTxt(s)) + `
-      <div class="row">${learned(s.id)
-        ? `<a class="btn primary" href="#/skills/${s.id}/pruefung">Prüfungsmodus starten</a><a class="btn" href="#/skills/${s.id}/ueben">Üben im Lernmodus</a>`
-        : `<a class="btn primary" href="#/skills/${s.id}/ueben">Üben im Lernmodus</a><a class="btn" href="#/skills/${s.id}/pruefung">Prüfungsmodus starten</a>`}${s.inv ? `<a class="btn ghost sm" href="#/invasiv/${s.inv}">SAA-Seite</a>` : ''}</div>
+      <div class="row">${erstP ? bP + bL : bL + bP}${s.inv ? `<a class="btn ghost sm" href="#/invasiv/${s.inv}">SAA-Seite</a>` : ''}</div>
       ${learned(s.id)   // Kritik 10, F33: geübter Skill → Prüfung ist der Hauptknopf, der Ablauf steht nicht offen direkt darunter
         ? `<details class="panel dmore skab"><summary><h2 class="sh">Ablauf ansehen <small>${s.steps.length} Schritte</small></h2></summary><ol class="skflow">${li}</ol><p class="note">⚠ = kritischer Schritt: übersprungen oder zu spät → Abbruch im Prüfungsmodus.</p></details>`
         : `<section class="panel"><h2 class="sh">Ablauf</h2><ol class="skflow">${li}</ol><p class="note">⚠ = kritischer Schritt: übersprungen oder zu spät → Abbruch im Prüfungsmodus.</p></section>`}
@@ -34966,8 +34985,8 @@ window.ET = window.ET || {};
 
   function run(s, exam) {
     const N = s.steps.length;
-    const st = { done: new Map(), miss: [], abort: null, used: new Set(), msg: '' };  // done: Index → 'ok' | 'miss'
-    const pool = shuffle(s.steps.map((_, i) => 's' + i).concat(s.traps.map((_, i) => 't' + i)));
+    const alt = offen(s, exam), st = { done: new Map(alt ? alt.done : []), miss: alt ? alt.miss.slice() : [], abort: null, used: new Set(alt ? alt.used : []), msg: '' };  // done: Index → 'ok' | 'miss'
+    const pool = alt ? alt.pool : shuffle(s.steps.map((_, i) => 's' + i).concat(s.traps.map((_, i) => 't' + i)));
     // erlaubte nächste Schritte: der erste offene – liegt er in einem Block, alle offenen Schritte dieses Blocks
     const allowed = () => {
       const i0 = s.steps.findIndex((_, i) => !st.done.has(i)); if (i0 < 0) return [];
@@ -34991,18 +35010,19 @@ window.ET = window.ET || {};
     const optHTML = () => cands().map(k => { const x = k[0] === 's' ? s.steps[+k.slice(1)] : s.traps[+k.slice(1)]; return `<button type="button" class="skopt" data-k="${k}">${esc(x.t)}</button>`; }).join('');
     const bindOpts = () => $$('.skopt').forEach(b => { b.onclick = () => tap(b.dataset.k); });
     const draw = () => {
-      app().innerHTML = `<div class="skrun">${head(s, sub())}<div class="qprog"><i style="width:${st.done.size / N * 100}%"></i></div>
-        <section class="panel"><h2 class="tileh">Bisher</h2><ol class="skdone"><li class="empty">Noch kein Schritt.</li></ol></section>
+      app().innerHTML = `<div class="skrun">${head(s, sub())}<div class="qprog"><i style="width:${st.done.size / N * 100}%"></i></div>${alt ? ET.runde.hinweis(`Du machst bei Schritt ${st.done.size + 1} weiter.`) : ''}
+        <section class="panel"><h2 class="tileh">Bisher</h2><ol class="skdone">${st.done.size ? [...st.done.keys()].map(stepLi).join('') : '<li class="empty">Noch kein Schritt.</li>'}</ol></section>
         <h2 class="eyebrow" id="skq">Nächster Schritt?</h2>
         <div class="skopts" role="group" aria-labelledby="skq">${optHTML()}</div>
-        <div class="row">${exam ? '' : '<button type="button" class="btn sm" id="skall" aria-pressed="false">Alle Schritte zeigen</button>'}<a class="btn ghost sm" href="#/skills/${s.id}">Abbrechen</a></div></div>
+        <div class="row">${exam ? '' : '<button type="button" class="btn sm" id="skall" aria-pressed="false">Alle Schritte zeigen</button>'}<a class="btn ghost sm" href="#/skills/${s.id}">Unterbrechen</a></div></div>
         <div class="fbtoast sktoast" id="skfb" role="status" aria-live="polite" hidden></div><div class="sr-only" id="sklive" role="status" aria-live="polite"></div>`;
-      bindOpts();
+      bindOpts(); if ($('#rneu')) $('#rneu').onclick = () => { ET.runde.del(rKey(s, exam)); run(s, exam); };
       if ($('#skall')) $('#skall').onclick = () => { showAll = !showAll; $('#skall').textContent = showAll ? 'Nur Auswahl zeigen' : 'Alle Schritte zeigen'; $('#skall').setAttribute('aria-pressed', showAll); $('.skopts').innerHTML = optHTML(); bindOpts(); };
       $('#skfb').onclick = () => { $('#skfb').hidden = true; };
     };
     // nach jedem Tipp: nur Fortschritt, Liste, Optionen und Rückmeldung ändern – Optionen bleiben an ihrer Stelle
     const update = (k, newly) => {
+      ET.runde.set(rKey(s, exam), { sig: sig(s), done: [...st.done], miss: st.miss, used: [...st.used], pool, t: 'Skill: ' + s.name, d: `${exam ? 'Prüfungsmodus' : 'Lernmodus'}, Schritt ${st.done.size + 1} von ${N}`, ic: s.icon || '🖐️' });
       const opts = $('.skopts'), y0 = opts.getBoundingClientRect().top;
       const btns = $$('.skopt'), at = btns.findIndex(b => b.dataset.k === k);
       lastI = Math.max(0, at);
@@ -35038,6 +35058,7 @@ window.ET = window.ET || {};
       update(k, newly);
     }
     function finish() {
+      ET.runde.del(rKey(s, exam)); ET.zaehle('skill');
       const pct = st.abort ? 0 : Math.round((N - st.miss.length) / N * 100), passed = !st.abort && st.miss.length <= 1;
       let saved = '';
       if (exam) {
@@ -35236,7 +35257,7 @@ window.ET = window.ET || {};
       const sec = sek(), s = S(), W = wertung(pat, ant), ziel = W.pct >= ZIEL && !W.rotWeg && !W.lebWeg;
       if (exam) { const r = s.r[l.id] || { best: 0, ok: false, n: 0 }; s.r[l.id] = { best: Math.max(r.best, W.pct), ok: r.ok || ziel, n: r.n + 1, l: W.pct, at: Date.now(), sec }; } else s.l[l.id] = 1;
       s.z[l.id] = { e: exam ? 1 : 0, p: pat.map(p => p.id), a: ant.map(x => [x.f, x.m || '']), sec, k: merke(pat, ant, 'Sichtung: ' + l.t), at: Date.now() };
-      delete s.u[key]; frisch = true; save(); location.replace(`#/sichtung/${l.id}/ergebnis`);
+      delete s.u[key]; frisch = true; ET.zaehle('sicht'); save(); location.replace(`#/sichtung/${l.id}/ergebnis`);
     }
     if (!ext.pat) { const timer = exam ? setInterval(() => { const c = $('#siclk'); if (c) c.textContent = mmss(sek()); }, 1000) : null;
       const uhr = () => { const x = S().u[key]; if (x && exam) { x.sec = sek(); save(false); } }, weg = () => { if (document.hidden) { if (seg) ms += Date.now() - seg; seg = 0; uhr(); } else if (!seg) seg = Date.now(); };
@@ -35378,7 +35399,7 @@ window.ET = window.ET || {};
 
     function ende() {
       const s = S(), pct = Math.round(st.res.reduce((a, r) => a + (r || 0), 0) / n * 100), W = ET.siWert(E.pat, antw(st, E)), ziel = geschafft(E, pct, W), r = s.r[E.id] || { best: 0, ok: false, n: 0 };
-      s.r[E.id] = { best: Math.max(r.best, pct), ok: r.ok || ziel, n: r.n + 1, l: pct, at: Date.now() }; s.z[E.id] = { res: st.res, a: st.a, f: st.f, m: st.m, k: st.k, pct, at: Date.now() }; delete s.e[E.id]; frisch = true; save(); location.replace(`#/sichtung/einsatz/${E.id}/ergebnis`);
+      s.r[E.id] = { best: Math.max(r.best, pct), ok: r.ok || ziel, n: r.n + 1, l: pct, at: Date.now() }; s.z[E.id] = { res: st.res, a: st.a, f: st.f, m: st.m, k: st.k, pct, at: Date.now() }; delete s.e[E.id]; frisch = true; ET.zaehle('sicht'); save(); location.replace(`#/sichtung/einsatz/${E.id}/ergebnis`);
     }
     ET.drillKeys(ET.SI_TASTEN + ', .mvmc .mco', '#siw');
     if (i >= n) ende(); else zeig();
@@ -36173,9 +36194,14 @@ window.ET = window.ET || {};
 
   route(/^\/lernen\/quiz\/([\w-]+)(?:\/(\d+))?$/, (scope, cnt) => {
     const n = Math.min(+(cnt || 10), 50);
-    const pool = prio(QUIZ.filter(inScope(scope))).slice(0, n).map(x => { const g = x.gen ? x.gen() : { o: x.o, k: x.k }; const order = shuffle(g.o.map((_, i) => i)); return { ...x, o: order.map(i => g.o[i]), k: order.map((i, j) => g.k.includes(i) ? j : -1).filter(j => j >= 0) }; });
+    // Zwischenstand (Kritik 19, F5): je Frage die Reihenfolge r der Antworten; erzeugte Fragen (gen) mit ihren Antworten. Passt der Inhalt nach einem Update nicht mehr, beginnt das Quiz neu
+    const key = `lernen/quiz/${scope}/${n}`, alt = ET.runde.get(key), misch = (x, g, r) => ({ ...x, r, o: r.map(i => g.o[i]), k: r.map((i, j) => g.k.includes(i) ? j : -1).filter(j => j >= 0) });
+    const altP = alt && alt.p.map(y => { const x = QUIZ.find(q => q.id === y.id); return !x || !!x.gen !== !!y.o ? null : x.gen ? { ...x, o: y.o, k: y.k } : y.r.length === x.o.length ? misch(x, x, y.r) : null; }), da = altP && altP.every(Boolean) ? alt : null;
+    const pool = da ? altP : prio(QUIZ.filter(inScope(scope))).slice(0, n).map(x => { const g = x.gen ? x.gen() : x; return misch(x, g, shuffle(g.o.map((_, i) => i))); });
     if (!pool.length) { location.hash = '#/themenfelder'; return; }
-    let i = 0, right = 0; const wrongs = [];
+    let i = da ? da.i : 0, right = da ? da.right : 0; const wrongs = da ? da.w.map(j => pool[j]) : [], ab = da ? i : -1;
+    const merken = () => ET.runde.set(key, { i: i + 1, right, w: wrongs.map(x => pool.indexOf(x)), p: pool.map(x => x.gen ? { id: x.id, o: x.o, k: x.k } : { id: x.id, r: x.r }),
+      t: 'Quiz: ' + scopeName(scope), d: i + 1 < pool.length ? `Frage ${i + 2} von ${pool.length}` : 'Alle Fragen beantwortet, Auswertung ansehen', ic: '🎓' });
     if (ET.drillKeys) ET.drillKeys('.mco', '#nq, #chk');   // Kritik 9, F20
     // Kritik 10, F23: Quiz zu einem Unterthema führt zurück zu dessen Lernseite (Name = deren Überschrift)
     const back = SUBS[scope] ? `<a class="btn ghost sm" href="#/lernen/thema/${scope}">← ${esc(SUBS[scope].name)}</a>`
@@ -36185,29 +36211,30 @@ window.ET = window.ET || {};
       if (i >= pool.length) return end();
       const x = pool[i], sel = new Set();
       app().innerHTML = `<div class="pagehead">${back}<h1>Quiz: ${esc(scopeName(scope))}</h1><p>Frage ${i + 1} von ${pool.length} · <span id="qright">${right} richtig</span></p></div>
-        <div class="qprog"><i style="width:${i / pool.length * 100}%"></i></div>
+        <div class="qprog"><i style="width:${i / pool.length * 100}%"></i></div>${i === ab ? ET.runde.hinweis(`Du machst bei Frage ${i + 1} weiter.`) : ''}
         <section class="panel quiz">${SUBS[scope] ? '' : `<p class="eyebrow">${esc((SUBS[x.sub].tf.id === scope ? '' : SUBS[x.sub].tf.n + ' · ') + SUBS[x.sub].name)}</p>`}<h2 class="qq">${esc(x.q)}</h2><p class="note">Eine oder mehrere Antworten sind richtig.</p>
           <div class="mc">${x.o.map((o, j) => `<button type="button" class="mco" data-j="${j}" aria-pressed="false"><span class="box"></span><span>${esc(o)}</span></button>`).join('')}</div>
           <div class="row"><button class="btn primary" id="chk" disabled>Prüfen</button></div><div id="fb" role="status" aria-live="polite"></div>
           <p class="hint kbdh">Tastatur: <kbd>1</kbd>–<kbd>${x.o.length}</kbd> Antwort wählen · <kbd>Enter</kbd> Prüfen / Weiter</p></section>`;
-      const qp = $('.quiz'); if (i && qp.getBoundingClientRect().top < 70) qp.scrollIntoView({ block: 'start' });   // Kritik 10, F25: Thema der neuen Frage nicht unter dem Kopf
+      if ($('#rneu')) $('#rneu').onclick = () => { ET.runde.del(key); render(); };
+      const qp = $('.quiz'); if (i && i !== ab && qp.getBoundingClientRect().top < 70) qp.scrollIntoView({ block: 'start' });   // Kritik 10, F25: Thema der neuen Frage nicht unter dem Kopf
       $$('.mco').forEach(b => b.onclick = () => { if (b.disabled) return; const j = +b.dataset.j; sel.has(j) ? sel.delete(j) : sel.add(j); b.classList.toggle('on', sel.has(j)); b.setAttribute('aria-pressed', sel.has(j)); $('#chk').disabled = !sel.size; });
       $('#chk').onclick = () => {
         const ok = x.k.length === sel.size && x.k.every(j => sel.has(j));
         $$('.mco').forEach(b => { const j = +b.dataset.j, c = x.k.includes(j), s = sel.has(j); b.disabled = true; b.classList.add(c && s ? 'right' : c ? 'missed' : s ? 'wrong' : 'neutral'); });
         record(x.id, ok); if (ok) { right++; $('#qright').textContent = right + ' richtig'; } else { wrongs.push(x); gapAdd('q:' + x.id, { src: 'Quiz: ' + SUBS[x.sub].name, top: SUBS[x.sub].name, front: x.q, back: okList(x.o, x.k) + (x.e ? `<p>${esc(x.e)}</p>` : '') }); }
-        $('#chk').hidden = true;
+        merken(); $('#chk').hidden = true;
         $('#fb').innerHTML = `<div class="fb ${ok ? 'ok' : 'no'}"><h3>${ok ? 'Richtig!' : 'Nicht ganz – richtig ist:'}</h3>${ok ? '' : okList(x.o, x.k)}${x.e ? `<p>${esc(x.e)}</p>` : ''}<p class="note">Quelle: ${esc(srcShow(x.src))}${ok ? '' : ' · in die Wissenslücke aufgenommen'}</p><button class="btn primary" id="nq">${i + 1 >= pool.length ? 'Auswertung' : 'Nächste Frage'}</button></div>`;
         $('#nq').onclick = () => { i++; show(); }; ET.softFocus($('#nq'), $('#fb h3'));
       };
     };
     const end = () => {
-      const pct = Math.round(right / pool.length * 100);
+      ET.runde.del(key); const pct = Math.round(right / pool.length * 100);
       app().innerHTML = `<div class="pagehead">${back}<h1>Quiz-Ergebnis</h1><p>${esc(scopeName(scope))}</p></div>
         <section class="panel center"><div class="score">${right}<small> / ${pool.length} richtig</small></div><div class="meter"><i class="${pct >= 80 ? 'good' : pct >= 60 ? 'warn' : 'bad'}" style="width:${pct}%"></i></div>
         <p>${pct >= 90 ? 'Prüfungsreif!' : pct >= 70 ? 'Gut, an den Lücken weiterarbeiten.' : 'Wiederholen lohnt sich.'}</p>
         <div class="row center"><a class="btn primary" href="#/lernen/quiz/${scope}/${pool.length}" id="again">Neues Quiz</a>${wrongs.length ? `<a class="btn" href="#/luecken/lernen">Wissenslücke lernen</a>` : ''}<a class="btn ghost" href="#/themenfelder">Übersicht</a></div></section>
-        ${wrongs.length ? `<section class="panel"><h3>Falsch beantwortet (${wrongs.length})</h3><ul class="teach">${wrongs.map(x => `<li><b>${esc(x.q)}</b><br>Richtig: ${x.k.map(j => esc(x.o[j])).join(' · ')}</li>`).join('')}</ul></section>` : ''}`;
+        ${wrongs.length ? `<section class="panel qfalsch"><h2 class="sh">Falsch beantwortet (${wrongs.length})</h2><ul class="teach">${wrongs.map(x => `<li><b>${esc(x.q)}</b><br>Richtig: ${x.k.map(j => esc(x.o[j])).join(' · ')}</li>`).join('')}</ul></section>` : ''}`;
       $('#again').onclick = (e) => { e.preventDefault(); render(); };
     };
     show();
@@ -36786,13 +36813,18 @@ window.ET = window.ET || {};
     const runs = P.runs.filter(r => r.at >= t0).length, cpr = (P.cprRuns || []).filter(r => r.at >= t0).length;
     const ans = Object.values(P.lern || {}).filter(x => x.last >= t0).length;
     // fällige Karten und die Wissenslücke stehen unten in „Wiederholen“ (Kritik 10, F12: keine zweite Wissenslücke-Empfehlung mehr)
-    const erl = runs + cpr + ans ? `<p class="note">Heute erledigt: ${runs} ${runs === 1 ? 'Fall' : 'Fälle'} · ${cpr} Megacode · ${ans} ${ans === 1 ? 'Frage / Karte' : 'Fragen / Karten'}</p>` : '';
+    // Kritik 19, F23: alle Übungen, nur was heute wirklich dran war
+    const hz = P.heute && P.heute.k === new Date().toDateString() ? P.heute : {}, auf = Object.values((P.klausur || {}).t || {}).filter(x => x.at >= t0).length, ex = (P.exams || []).filter(x => x.at >= t0).length;
+    const teile = [[runs, 'Fall', 'Fälle'], [cpr, 'Megacode', 'Megacodes'], [hz.ekg, 'EKG-Runde', 'EKG-Runden'], [hz.skill, 'Skill', 'Skills'], [hz.sicht, 'Sichtung', 'Sichtungen'], [auf, 'Prüfungsaufgabe', 'Prüfungsaufgaben'], [ex, 'Schnelltest', 'Schnelltests'], [ans, 'Frage / Karte', 'Fragen / Karten']].filter(x => x[0]).map(([z, e, m]) => `${z} ${z === 1 ? e : m}`);
+    const erl = teile.length ? `<p class="note">Heute erledigt: ${teile.join(' · ')}</p>` : '';
+    // angefangene Runde (Quiz, EKG, Skill) zuerst, nur „Nacharbeiten“ nach einem schwachen Fall steht davor (Kritik 19, F5)
+    const w = ET.runde.neueste(), wr = w && [w.h, w.ic, 'Weitermachen: ' + w.t, w.d];
     // Lernplan (js/plan.js): eigene Tagesliste statt der Empfehlungen; nach einem schwachen Fall bleibt „Nacharbeiten“ dabei
-    const na = recommendations().find(r => r.x === 'nach'), pl = ET.planToday && ET.planToday(erl, na && [na.h, na.i, na.t, na.d]); if (pl) { PLAN = pl; return pl.html; }
-    const recs = recommendations().filter(r => r.h !== '#/karten/lernen' && r.h !== '#/luecken/lernen' && r.h !== skip).slice(0, first ? 1 : 3);
+    const na = recommendations().find(r => r.x === 'nach'), pl = ET.planToday && ET.planToday(erl, [na && [na.h, na.i, na.t, na.d], wr].filter(Boolean)); if (pl) { PLAN = pl; return pl.html; }
+    const recs = recommendations().filter(r => r.h !== '#/karten/lernen' && r.h !== '#/luecken/lernen' && r.h !== skip && !(w && r.h === w.h)).slice(0, first ? 1 : w ? 2 : 3);
     return `<section class="panel today"><h2>${first ? 'Als Nächstes' : 'Heute empfohlen'}</h2>
       ${erl}
-      ${recs.length ? `<div class="recs">${ET.hubRows(recs.map(r => [r.h, r.i, r.t, r.d]))}</div>` : '<p class="note">Für heute ist alles erledigt.</p>'}${first || !ET.planToday ? '' : '<p class="note">Prüfung in Sicht? <a href="#/pruefung/plan">Lernplan erstellen →</a></p>'}</section>`;
+      ${recs.length || wr ? `<div class="recs">${ET.hubRows(((z) => { if (wr) z.splice(recs[0] && recs[0].x === 'nach' ? 1 : 0, 0, wr); return z; })(recs.map(r => [r.h, r.i, r.t, r.d])))}</div>` : '<p class="note">Für heute ist alles erledigt.</p>'}${first || !ET.planToday ? '' : '<p class="note">Prüfung in Sicht? <a href="#/pruefung/plan">Lernplan erstellen →</a></p>'}</section>`;
   }
   // „Wiederholen“: Wissenslücke zuerst, dann fällige Karten, dann alle Decks als kompakte Liste
   function reviewHTML() {
@@ -36820,7 +36852,7 @@ window.ET = window.ET || {};
     const firstCase = CASES.filter(c => !c.kits || !c.kits.length).sort((a, b) => a.level - b.level)[0] || CASES[0];
     // Kritik 14, F10: jede Lernaktivität zählt (Quiz, Karten, Megacode, EKG – core.js zählt sie in P.days), nicht nur ein Fall;
     // wer schon gelernt, aber noch keinen Fall gespielt hat, sieht das normale Heute (fällige Karten) mit „Ersten Fall spielen“ als Hauptknopf
-    const active = P.runs.length || Object.keys(P.days || {}).length;
+    const active = P.runs.length || Object.keys(P.days || {}).length || ET.runde.neueste();
     const tl = ET.klDaysLeft ? ET.klDaysLeft() : null, ptag = tl != null && tl >= 0 && tl <= 2 && ET.planTag; document.body.classList.toggle('ptag', !!ptag && tl === 0);   // Prüfungstag und die zwei Tage davor (Kritik 15, F9)
     const kr = ET.klResume ? ET.klResume() : '';   // angefangene Prüfungsübung: dann ist „Weitermachen“ der einzige blaue Knopf
     const welcome = !active && !P.welcomeDone && !sv && firstCase && !ptag && !kr && !(P.klausur && P.klausur.plan);
@@ -38038,11 +38070,11 @@ window.ET = window.ET || {};
   });
 
   // „Heute“: Tagesliste statt der allgemeinen Empfehlungen, sobald es einen Plan gibt
-  ET.planToday = (erledigt, extra) => {   // extra = weitere Zeile, z. B. „Nacharbeiten“ nach einem schwachen Fall
+  ET.planToday = (erledigt, extra) => {   // extra = weitere Zeilen: „Nacharbeiten“ nach einem schwachen Fall, angefangene Runde
     if (!plan()) return null; const it = heute(), ph = phase(), n = left(), ok = it.filter(o => o.ok).length;
     const gross = woche(ph).filter(o => !o.ok && o.min > plan().min && !it.some(x => x.k === o.k));   // passt nicht in einen normalen Lerntag
     return { html: `<section class="panel today" id="pltag"><h2>Dein Plan für heute</h2><p class="note">${PH[ph][0]}${n > 0 ? ` · noch ${n} ${n === 1 ? 'Tag' : 'Tage'}` : ''} · ${ok} von ${it.length} erledigt</p>${erledigt || ''}
-      ${it.length ? `<div class="recs">${ET.hubRows([...it.map(row), ...(extra ? [extra] : [])])}</div>` : '<p class="note">Heute ist nichts fällig.</p>'}${it.length && ok === it.length ? '<p class="verdict">✓ Für heute geschafft.</p>' : ''}${gross.length ? `<p class="note">Diese Woche noch einplanen: ${gross.map(o => `${esc(o.t)} (${o.min} Minuten)`).join(', ')}.</p>` : ''}<p class="note"><a class="pmore" href="#/pruefung/plan">Ganzen Lernplan ansehen →</a></p></section>`, bind: () => bind(it, '#pltag') }; };
+      ${it.length || (extra || []).length ? `<div class="recs">${ET.hubRows([...it.map(row), ...(extra || [])])}</div>` : '<p class="note">Heute ist nichts fällig.</p>'}${it.length && ok === it.length ? '<p class="verdict">✓ Für heute geschafft.</p>' : ''}${gross.length ? `<p class="note">Diese Woche noch einplanen: ${gross.map(o => `${esc(o.t)} (${o.min} Minuten)`).join(', ')}.</p>` : ''}<p class="note"><a class="pmore" href="#/pruefung/plan">Ganzen Lernplan ansehen →</a></p></section>`, bind: () => bind(it, '#pltag') }; };
   // Nächster offener Punkt des Tages: Karte „Als Nächstes“ im Tab Prüfung und Hauptknopf auf „Heute“ (F25)
   ET.planNext = () => { if (!plan() || phase() === 'vorbei') return null; const it = heute(), o = it.find(x => !x.ok);
     if (!o) return { fertig: 1, t: 'Für heute geschafft', d: `${it.length} von ${it.length} Punkten erledigt. Alles Weitere ist freiwillig.`, l: 'Lernplan ansehen', h: '#/pruefung/plan' };
@@ -38369,6 +38401,7 @@ window.ET_ANLEITUNG = {
         '**Fall spielen:** Alarmierung lesen, Patient untersuchen (<c>ABCDE), Maßnahmen und Medikamente wählen, übergeben nach SINNHAFT. Thorax und Abdomen untersuchst du Schritt für Schritt: „Thorax untersuchen (IPPAF)“ unter B, „Abdomen untersuchen (IAPPF)“ unter E – jeder Schritt einzeln, der Befund steht direkt beim Schritt. Beim Bauch erst hören, dann tasten. Medikamente stehen nach Indikation gruppiert, oben die zuletzt gegebenen; ob die Dosis abgefragt wird, stellst du unter Fall-Einstellungen ein. Braucht ein Medikament einen Zugang und es liegt noch keiner, bietet die App „Zugang legen“ an. Am Handy steht das Ergebnis der letzten Maßnahme oben neben der Uhr; Antippen öffnet das ganze Protokoll. Der Monitor zeigt Kurven, sobald EKG, SpO₂ oder Kapnografie angeschlossen sind. Während Fall, Megacode und schriftlicher Prüfung ist die Tab-Leiste ausgeblendet. Auf dem Handy zeigt die Leiste oben neue Befunde (sie blinkt kurz; Hinweise und Fehler erscheinen zusätzlich unten über der Fall-Leiste – Antippen öffnet das Protokoll) und die Vitalwerte, sobald der Monitor aus dem Bild scrollt, und die Leiste unten hat Rückgängig, den Sprung zwischen Monitor und Maßnahmen und die Übergabe („Fall neu starten“ steht unter Fall-Einstellungen); fehlen bei der Übergabe Verdachtsdiagnose oder Transportziel, fragt die App einmal nach. „Abbrechen ohne Wertung“ (in der Übergabe und unter Fall-Einstellungen) beendet den Fall, ohne dass er zählt. Am Computer gehen Tasten: / Maßnahme suchen, Z Rückgängig, P Protokoll, E Einschätzung, U Übergabe.',
         '**Kritisch oder nicht?** Du entscheidest zweimal. Zu Beginn der Ersteindruck: „potenziell kritisch“ oder „potenziell nicht kritisch“ – nur nach dem, was du siehst. Nach dem xABCDE legst du dich mit dem Knopf „Einschätzung“ über den Maßnahmen fest: kritisch, zeitkritisch oder nicht kritisch. Gemeint ist der Zustand beim Eintreffen. Erst dann kommt die Auflösung für beides. Spätestens vor der Übergabe fragt die App danach. Ausschalten kannst du beide Fragen unter Fall-Einstellungen.',
         '**Auswertung lesen:** oben dein Ergebnis mit „Nochmal spielen“ (ab 65 %: Fachwissen-Quiz) und „Nächster Fall“; Quiz, Zufallsfall und passende Skills stehen unter „Weiter üben“. Darunter „Gut gemacht“ (bis zu drei erfüllte Punkte), dann „Beim nächsten Mal zuerst“ – zuerst, was dem Patienten geschadet hat, dann die bis zu drei Punkte, die am meisten gekostet haben; alle Bewertungspunkte zum Aufklappen. Dazu die Musterübergabe. Die Auswertung bleibt gespeichert (auch nach Neuladen); ältere öffnest du im Profil unter „Letzte Fälle“.',
+        '**Unterbrechen:** Fall, Themenfeld-Quiz, EKG-Runde, Skill, Sichtung und Prüfungsaufgaben kannst du jederzeit verlassen. Beim nächsten Öffnen geht es an derselben Stelle weiter; ein angefangenes Quiz, eine EKG-Runde oder ein Skill steht 7 Tage lang auf Heute unter „Weitermachen“.',
         '**Wissenslücke:** Jeder Fehler aus Fällen, Quiz und Prüfung landet automatisch dort und kommt wieder, bis er sitzt.',
         '**Karteikarten:** Planung wie bei Anki (FSRS). Nach „Antwort zeigen“ bewertest du mit Nochmal / Schwer / Gut / Einfach – die App plant die nächste Wiederholung. Alle Karten der App stehen in einem gemeinsamen Plan: unter Heute → „Wiederholen“ und unter Wissen → „Karteikarten“; im Themenfeld lernst du nur die Karten dieses Themenfelds.',
         '**XP und Level:** Für Fälle, Quiz und Karten gibt es XP. Level, Abzeichen und deine Lernserie (Flamme = Tage in Folge – nur Tage, an denen du wirklich gelernt hast) siehst du im Profil.'
@@ -38457,13 +38490,13 @@ window.ET = window.ET || {};
     const sec = (id, icon, title, sumTxt, pct, body) => `<details class="lsec" data-o="${id}" ${op(id)}><summary><span class="lsi" aria-hidden="true">${ET.ico(icon)}</span><b>${title}</b><span class="lsn">${sumTxt}</span>${pct != null ? bar(pct) : ''}</summary><div class="lsb">${body}</div></details>`;
     const days = daysSinceBackup(), bkTxt = days == null ? 'noch nie gesichert' : days === 0 ? 'heute gesichert' : `vor ${days} ${days === 1 ? 'Tag' : 'Tagen'} gesichert`;
     const got = (ET.BADGES || []).filter(b => (P.badges || {})[b[0]]).length, st = ET.streak ? ET.streak() : { n: 0 };
-    const fresh = !played.length && !tfK && !cprDone.length && !skDone.length && !exams.length && !Object.keys((P.sichtung || {}).r || {}).length;   // Kritik 8, F16: ohne Daten keine leeren Balken
+    const fresh = !played.length && !tfK && !Object.keys(P.days || {}).length && !Object.keys(P.runde || {}).length;   // Kritik 8, F16: ohne Daten keine leeren Balken; Kritik 19, F4: jede Lernaktivität zählt (core.js: P.days), auch eine angefangene Runde
     app().innerHTML = `<div class="pagehead"><h1>Profil</h1><p>Level, Lernfortschritt, Erfolge, Sicherung und Einstellungen – alles liegt nur auf diesem Gerät.</p><p class="aprof"><a href="#/anleitung">${ET.ico('📖')} So funktioniert's – Einstieg in die App</a></p></div>
       ${fresh ? `<section class="panel welcome"><h2>Noch nichts geübt</h2><p>Nach deinem ersten Fall stehen hier Bestwerte, Fortschritt je Themenfeld und deine Abzeichen.</p><div class="row"><a class="btn primary" href="#/fall/${(CASES.filter(c => !c.kits || !c.kits.length).sort((a, b) => a.level - b.level)[0] || CASES[0]).id}">Ersten Fall spielen</a></div></section>` : ''}
       ${ET.gamePanel ? ET.gamePanel() : ''}
       ${needsBackup() ? `<section class="panel backupbar" id="bkWarn"><span>${ET.ico('💾')} <b>${days == null ? 'Dein Lernstand wurde noch nie gesichert.' : `Letzte Sicherung vor ${days} Tagen.`}</b> Er liegt nur in diesem Browser – sichere ihn regelmäßig.</span>
         <span class="row"><button class="btn primary sm" id="bkNow">Jetzt sichern</button><a class="btn sm" href="#/profil/sicherung">Teilen / Übertragen</a></span></section>` : ''}
-      ${fresh ? '' : `<details class="panel folder" data-o="fortschritt" ${op('fortschritt')}><summary><span class="fic" aria-hidden="true">${ET.ico('📊')}</span><h2 class="hb">Lernfortschritt</h2><span class="note">8 Bereiche</span></summary>
+      ${fresh ? '' : `<details class="panel folder" data-o="fortschritt" ${op('fortschritt')}><summary><span class="fic" aria-hidden="true">${ET.ico('📊')}</span><h2 class="hb">Lernfortschritt</h2><span class="note">9 Bereiche</span></summary>
         <div class="lsecs">
         ${oldBest ? '<p class="note lsold">Einige Bestwerte stammen aus einer älteren, einfacheren Bewertung (ohne Ersteindruck, Lagerung, SAMPLER und Absaugbereitschaft) und bleiben erhalten.</p>' : ''}
         ${sec('faelle', '🚑', 'Fälle', `${played.length}/${CASES.length} gespielt${played.length ? ` · Ø ${avg} %` : ''}`, played.length / CASES.length * 100,
@@ -38537,7 +38570,7 @@ window.ET = window.ET || {};
       try {
         const d = JSON.parse(await e.target.files[0].text()); if (typeof d !== 'object' || !d.best) throw 0;
         const fsrs = !!d.fsrsStart;
-        Object.assign(P, { best: d.best || {}, runs: Array.isArray(d.runs) ? d.runs : [], ekg: d.ekg || {}, cpr: d.cpr || {}, lern: d.lern || {}, lernSeen: d.lernSeen || {}, heranSeen: d.heranSeen || {}, fallquiz: d.fallquiz || {}, klausur: d.klausur || P.klausur || {}, skills: d.skills || {}, sichtung: d.sichtung || {}, skillsL: d.skillsL || {}, uebergabe: d.uebergabe || {}, szenarien: d.szenarien || P.szenarien || {}, days: { ...(d.days || {}), ...(P.days || {}) }, notizen: { ...(P.notizen || {}), ...(d.notizen || {}) }, drugNotes: { ...(P.drugNotes || {}), ...(d.drugNotes || {}) }, recent: Array.isArray(d.recent) ? d.recent : (P.recent || []), cprRuns: d.cprRuns || [], exams: d.exams || [], badges: { ...(d.badges || {}), ...(P.badges || {}) },
+        Object.assign(P, { best: d.best || {}, runs: Array.isArray(d.runs) ? d.runs : [], ekg: d.ekg || {}, cpr: d.cpr || {}, lern: d.lern || {}, lernSeen: d.lernSeen || {}, heranSeen: d.heranSeen || {}, fallquiz: d.fallquiz || {}, klausur: d.klausur || P.klausur || {}, skills: d.skills || {}, sichtung: d.sichtung || {}, runde: d.runde || {}, skillsL: d.skillsL || {}, uebergabe: d.uebergabe || {}, szenarien: d.szenarien || P.szenarien || {}, days: { ...(d.days || {}), ...(P.days || {}) }, notizen: { ...(P.notizen || {}), ...(d.notizen || {}) }, drugNotes: { ...(P.drugNotes || {}), ...(d.drugNotes || {}) }, recent: Array.isArray(d.recent) ? d.recent : (P.recent || []), cprRuns: d.cprRuns || [], exams: d.exams || [], badges: { ...(d.badges || {}), ...(P.badges || {}) },
           gaps: fsrs ? d.gaps || {} : {}, srs: fsrs ? d.srs || {} : {}, srsRev: fsrs ? d.srsRev || {} : {}, srsClear: fsrs ? d.srsClear || {} : {}, lvlFloor: Math.max(P.lvlFloor || 0, d.lvlFloor || 0), fsrsStart: d.fsrsStart || P.fsrsStart || Date.now() });
         delete P.exam; delete P.srsDay; delete P.fsrsNotice;
         [...ET.SRS.REG.keys()].filter(id => /^gap:/.test(id)).forEach(ET.SRS.unregister); ET.gapSync(); if (ET.siNachziehen) ET.siNachziehen();
@@ -38550,8 +38583,8 @@ window.ET = window.ET || {};
     $('#reset').onclick = async () => {
       if (!(await ET.ask('Gesamten Fortschritt löschen? Fälle samt Auswertungen, Karten, Quiz, Prüfungen, Level, Abzeichen und Lernserie sind danach weg. Deine Notizen, Begriffe und Einstellungen bleiben. Zurückholen geht nur mit einer Sicherung; die gespeicherten Auswertungen sind darin nicht enthalten.', 'Löschen', 'Abbrechen', 'bad'))) return;
       [...ET.SRS.REG.keys()].filter(id => /^gap:/.test(id)).forEach(ET.SRS.unregister); ET.SRS.logClear();
-      Object.assign(P, { best: {}, runs: [], ekg: {}, cpr: {}, lern: {}, lernSeen: {}, heranSeen: {}, fallquiz: {}, klausur: {}, skills: {}, sichtung: {}, skillsL: {}, uebergabe: {}, szenarien: {}, badges: {}, days: {}, gaps: {}, srs: {}, srsRev: {}, srsClear: {}, cprRuns: [], exams: [] });
-      delete P.exam; delete P.srsDay; delete P.lvlFloor; delete P.lvlSeen; if (ET.fcDebClear) ET.fcDebClear();
+      Object.assign(P, { best: {}, runs: [], ekg: {}, cpr: {}, lern: {}, lernSeen: {}, heranSeen: {}, fallquiz: {}, klausur: {}, skills: {}, sichtung: {}, runde: {}, skillsL: {}, uebergabe: {}, szenarien: {}, badges: {}, days: {}, gaps: {}, srs: {}, srsRev: {}, srsClear: {}, cprRuns: [], exams: [] });
+      delete P.exam; delete P.heute; delete P.srsDay; delete P.lvlFloor; delete P.lvlSeen; if (ET.fcDebClear) ET.fcDebClear();
       save(false); updateGapBadge(); render(); };   // save(false): Löschen ist kein Lerntag
     if ($('#inst')) $('#inst').onclick = installApp;
   });

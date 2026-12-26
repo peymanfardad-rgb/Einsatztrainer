@@ -53,6 +53,10 @@ window.ET = window.ET || {};
       <div class="sklist">${groups.map(([t, list]) => ET.hubGroup(t, list.map(skRow))).join('')}</div>`;
   });
 
+  // Zwischenstand je Skill und Modus (Kritik 19, F5); sig = Texte der Schritte: nach einer Änderung des Ablaufs beginnt der Durchgang neu
+  const rKey = (s, exam) => `skills/${s.id}/${exam ? 'pruefung' : 'ueben'}`, sig = (s) => hashId(s.steps.concat(s.traps).map(x => x.t).join('|'));
+  const offen = (s, exam) => { const a = ET.runde.get(rKey(s, exam)); return a && a.sig === sig(s) ? a : null; };
+
   // ---------- Ablauf lernen ----------
   route(/^\/skills\/([\w-]+)$/, (id) => {
     const s = SK.find(x => x.id === id); if (!s) { location.hash = '#/skills'; return; }
@@ -65,10 +69,10 @@ window.ET = window.ET || {};
       li += `<li class="skgrp"><span class="skbh">Schritte ${i + 1}–${k} in beliebiger Reihenfolge</span><ol>${s.steps.slice(i, k).map((x, n) => one(x, i + n)).join('')}</ol></li>`;
       i = k;
     }
+    const oP = offen(s, true), oL = offen(s, false), erstP = oP || (!oL && learned(s.id));   // Angefangenes zuerst
+    const bP = `<a class="btn${erstP ? ' primary' : ''}" href="#/skills/${s.id}/pruefung">${oP ? `Prüfung weitermachen, Schritt ${oP.done.length + 1}` : 'Prüfungsmodus starten'}</a>`, bL = `<a class="btn${erstP ? '' : ' primary'}" href="#/skills/${s.id}/ueben">${oL ? `Weiterüben, Schritt ${oL.done.length + 1}` : 'Üben im Lernmodus'}</a>`;
     app().innerHTML = head(s, esc(s.kurz) + ' · ' + recTxt(s)) + `
-      <div class="row">${learned(s.id)
-        ? `<a class="btn primary" href="#/skills/${s.id}/pruefung">Prüfungsmodus starten</a><a class="btn" href="#/skills/${s.id}/ueben">Üben im Lernmodus</a>`
-        : `<a class="btn primary" href="#/skills/${s.id}/ueben">Üben im Lernmodus</a><a class="btn" href="#/skills/${s.id}/pruefung">Prüfungsmodus starten</a>`}${s.inv ? `<a class="btn ghost sm" href="#/invasiv/${s.inv}">SAA-Seite</a>` : ''}</div>
+      <div class="row">${erstP ? bP + bL : bL + bP}${s.inv ? `<a class="btn ghost sm" href="#/invasiv/${s.inv}">SAA-Seite</a>` : ''}</div>
       ${learned(s.id)   // Kritik 10, F33: geübter Skill → Prüfung ist der Hauptknopf, der Ablauf steht nicht offen direkt darunter
         ? `<details class="panel dmore skab"><summary><h2 class="sh">Ablauf ansehen <small>${s.steps.length} Schritte</small></h2></summary><ol class="skflow">${li}</ol><p class="note">⚠ = kritischer Schritt: übersprungen oder zu spät → Abbruch im Prüfungsmodus.</p></details>`
         : `<section class="panel"><h2 class="sh">Ablauf</h2><ol class="skflow">${li}</ol><p class="note">⚠ = kritischer Schritt: übersprungen oder zu spät → Abbruch im Prüfungsmodus.</p></section>`}
@@ -85,8 +89,8 @@ window.ET = window.ET || {};
 
   function run(s, exam) {
     const N = s.steps.length;
-    const st = { done: new Map(), miss: [], abort: null, used: new Set(), msg: '' };  // done: Index → 'ok' | 'miss'
-    const pool = shuffle(s.steps.map((_, i) => 's' + i).concat(s.traps.map((_, i) => 't' + i)));
+    const alt = offen(s, exam), st = { done: new Map(alt ? alt.done : []), miss: alt ? alt.miss.slice() : [], abort: null, used: new Set(alt ? alt.used : []), msg: '' };  // done: Index → 'ok' | 'miss'
+    const pool = alt ? alt.pool : shuffle(s.steps.map((_, i) => 's' + i).concat(s.traps.map((_, i) => 't' + i)));
     // erlaubte nächste Schritte: der erste offene – liegt er in einem Block, alle offenen Schritte dieses Blocks
     const allowed = () => {
       const i0 = s.steps.findIndex((_, i) => !st.done.has(i)); if (i0 < 0) return [];
@@ -110,18 +114,19 @@ window.ET = window.ET || {};
     const optHTML = () => cands().map(k => { const x = k[0] === 's' ? s.steps[+k.slice(1)] : s.traps[+k.slice(1)]; return `<button type="button" class="skopt" data-k="${k}">${esc(x.t)}</button>`; }).join('');
     const bindOpts = () => $$('.skopt').forEach(b => { b.onclick = () => tap(b.dataset.k); });
     const draw = () => {
-      app().innerHTML = `<div class="skrun">${head(s, sub())}<div class="qprog"><i style="width:${st.done.size / N * 100}%"></i></div>
-        <section class="panel"><h2 class="tileh">Bisher</h2><ol class="skdone"><li class="empty">Noch kein Schritt.</li></ol></section>
+      app().innerHTML = `<div class="skrun">${head(s, sub())}<div class="qprog"><i style="width:${st.done.size / N * 100}%"></i></div>${alt ? ET.runde.hinweis(`Du machst bei Schritt ${st.done.size + 1} weiter.`) : ''}
+        <section class="panel"><h2 class="tileh">Bisher</h2><ol class="skdone">${st.done.size ? [...st.done.keys()].map(stepLi).join('') : '<li class="empty">Noch kein Schritt.</li>'}</ol></section>
         <h2 class="eyebrow" id="skq">Nächster Schritt?</h2>
         <div class="skopts" role="group" aria-labelledby="skq">${optHTML()}</div>
-        <div class="row">${exam ? '' : '<button type="button" class="btn sm" id="skall" aria-pressed="false">Alle Schritte zeigen</button>'}<a class="btn ghost sm" href="#/skills/${s.id}">Abbrechen</a></div></div>
+        <div class="row">${exam ? '' : '<button type="button" class="btn sm" id="skall" aria-pressed="false">Alle Schritte zeigen</button>'}<a class="btn ghost sm" href="#/skills/${s.id}">Unterbrechen</a></div></div>
         <div class="fbtoast sktoast" id="skfb" role="status" aria-live="polite" hidden></div><div class="sr-only" id="sklive" role="status" aria-live="polite"></div>`;
-      bindOpts();
+      bindOpts(); if ($('#rneu')) $('#rneu').onclick = () => { ET.runde.del(rKey(s, exam)); run(s, exam); };
       if ($('#skall')) $('#skall').onclick = () => { showAll = !showAll; $('#skall').textContent = showAll ? 'Nur Auswahl zeigen' : 'Alle Schritte zeigen'; $('#skall').setAttribute('aria-pressed', showAll); $('.skopts').innerHTML = optHTML(); bindOpts(); };
       $('#skfb').onclick = () => { $('#skfb').hidden = true; };
     };
     // nach jedem Tipp: nur Fortschritt, Liste, Optionen und Rückmeldung ändern – Optionen bleiben an ihrer Stelle
     const update = (k, newly) => {
+      ET.runde.set(rKey(s, exam), { sig: sig(s), done: [...st.done], miss: st.miss, used: [...st.used], pool, t: 'Skill: ' + s.name, d: `${exam ? 'Prüfungsmodus' : 'Lernmodus'}, Schritt ${st.done.size + 1} von ${N}`, ic: s.icon || '🖐️' });
       const opts = $('.skopts'), y0 = opts.getBoundingClientRect().top;
       const btns = $$('.skopt'), at = btns.findIndex(b => b.dataset.k === k);
       lastI = Math.max(0, at);
@@ -157,6 +162,7 @@ window.ET = window.ET || {};
       update(k, newly);
     }
     function finish() {
+      ET.runde.del(rKey(s, exam)); ET.zaehle('skill');
       const pct = st.abort ? 0 : Math.round((N - st.miss.length) / N * 100), passed = !st.abort && st.miss.length <= 1;
       let saved = '';
       if (exam) {
