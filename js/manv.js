@@ -2,7 +2,7 @@
  * Schritte: mc, sicht (Patientenkarten aus js/sichtung.js), zahl (Strichliste aus der eigenen Sichtung), ordnen, sprich (laut sprechen, Kernpunkte).
  * Zwischenstand mit jeder Antwort (auch nach jedem Patienten) in P.sichtung.e[<id>] – Weitermachen an derselben Stelle.
  * Ergebnis: Durchschnitt der Schritte in P.sichtung.r[<id>] (wie die Lagen), letzter Durchgang in P.sichtung.z[<id>] (#/sichtung/einsatz/<id>/ergebnis).
- * Trainingsziel: mindestens 80 %, höchstens eine falsche Farbe und kein Roter übersehen. */
+ * Trainingsziel: mindestens 80 %, höchstens eine falsche Farbe, kein Roter übersehen und keine lebensrettende Maßnahme ausgelassen. */
 window.ET = window.ET || {};
 (function (ET) {
   'use strict';
@@ -22,9 +22,8 @@ window.ET = window.ET || {};
     return bad;
   }
 
-  // Wissenslücke: die Karte muss ohne den Einsatz verständlich sein – Lage + Szene + Frage (Kritik 17, F5); ältere Karten ohne Szene werden ergänzt
+  // Wissenslücke: die Karte muss ohne den Einsatz verständlich sein – Lage + Szene + Frage (Kritik 17, F5)
   const karte = (E, s) => [E.karte, s.text || s.karte, s.q].filter(Boolean).join(' ');
-  M.forEach(E => E.schritte.filter(s => s.t === 'mc').forEach(s => { const g = (P.gaps || {})[`si:${E.id}:${hashId(s.q)}`]; if (g && g.front === s.q) { g.front = karte(E, s); if (g.mc) g.mc.q = g.front; } }));
   const satz = (o) => `${o.rot} rot, ${o.gelb} gelb, ${o.gruen} grün`;
   const antw = (st, E) => E.pat.map(p => ({ f: st.f[p.id], m: (st.m || {})[p.id] || (p.m || [])[0] }));
 
@@ -118,6 +117,19 @@ window.ET = window.ET || {};
   // Trainingsziel (Entscheidung 25.12.2026, Kritik 17, F2): 80 %, höchstens eine falsche Farbe, kein übersehener Roter; seit 1.190.0 auch keine ausgelassene lebensrettende Maßnahme (Kritik 18, F1)
   const geschafft = (E, pct, W) => pct >= ZIEL && W.ok >= W.n - 1 && !W.rotWeg && !W.lebWeg;
 
+  // Älteren Stand an die heutigen Regeln anpassen: beim Start und nach dem Laden einer Sicherung (js/lernstand.js)
+  function nachziehen() {
+    const G = P.gaps || {}, s = P.sichtung || {}; let neu = false;
+    // Maßnahme-Karten nur, solange genau eine Maßnahme gilt; seit 1.190.0 ist bei Schläfrigen auch „Atemweg frei machen“ vertretbar. Nicht ET.gapRemove: das zählt als Lerntag
+    ET.SICHT.lagen.concat(M).forEach(l => l.pat.forEach(p => { const k = `si:${p.id}:m`; if (G[k] && (p.m || []).length !== 1) { delete G[k]; if (P.srs) delete P.srs[ET.gid(k)]; ET.SRS.unregister(ET.gid(k)); neu = true; } }));
+    // Fragekarten bekommen immer die heutige Szene
+    M.forEach(E => E.schritte.filter(x => x.t === 'mc').forEach(x => { const g = G[`si:${E.id}:${hashId(x.q)}`], f = karte(E, x); if (g && g.front !== f) { g.front = f; if (g.mc) g.mc.q = f; neu = true; } }));
+    // Trainingsziel nach der alten Regel: nur zurücknehmen, wenn der gespeicherte Durchgang der einzige war (sonst kann ein früherer es erreicht haben)
+    M.forEach(E => { const r = (s.r || {})[E.id], z = (s.z || {})[E.id]; if (r && r.ok && r.n === 1 && z && z.f && !geschafft(E, z.pct, ET.siWert(E.pat, antw(z, E)))) { r.ok = false; neu = true; } });
+    if (neu) save(false);
+  }
+  nachziehen();
+
   // ---------- Ergebnis ----------
   // eigene und richtige Antwort je Schritt zum Aufklappen
   function loesung(E, s, i, z) {
@@ -126,7 +138,7 @@ window.ET = window.ET || {};
     if (s.t === 'zahl') return paar(a ? `<p>${satz(a)}</p>` : '', `<p>${satz(zahlen(E, z.f, s.plus))}</p>`) + `<p>${esc(s.e)}</p>`;
     if (s.t === 'ordnen') return paar(a ? ul(s.teile.map(([t], k) => `${esc(t)}: ${esc(s.orte[+a[k]] || '–')}`)) : '', ul(s.teile.map(([t, o]) => `${esc(t)}: <b>${esc(s.orte[o])}</b>`))) + `<p>${esc(s.e)}</p>`;
     if (s.t === 'sprich') return ul(s.punkte.map((p, k) => `${a ? (a.includes(k) ? '✓ ' : '✗ fehlte: ') : ''}${esc(p)}`));
-    const W = ET.siWert(E.pat, antw(z, E)); return `<p>${W.ok} von ${W.n} Farben richtig${W.lebWeg ? `, ${W.lebWeg === 1 ? 'eine lebensrettende Maßnahme' : W.lebWeg + ' lebensrettende Maßnahmen'} ausgelassen` : ''}. Die Fehler stehen oben auf dieser Seite.</p>`;
+    const W = ET.siWert(E.pat, antw(z, E)); return `<p>${W.ok} von ${W.n} Farben richtig${W.lebWeg ? `, ${W.lebWeg === 1 ? 'eine lebensrettende Maßnahme' : W.lebWeg + ' lebensrettende Maßnahmen'} ausgelassen` : ''}.${W.unter.length || W.ueber.length || W.mass.length ? ' Die Fehler stehen oben auf dieser Seite.' : ''}</p>`;
   }
   route(/^\/sichtung\/einsatz\/(\w+)\/ergebnis$/, (id) => {
     const E = M.find(x => x.id === id), z = E && S().z[id]; if (!z) { location.replace('#/sichtung' + (E ? '/einsatz/' + id : '')); return; }
@@ -144,5 +156,5 @@ window.ET = window.ET || {};
       <section class="panel"><p class="note"><a href="#/lernen/thema/tf10-org">Lernseite: MANV und Einsatzorganisation</a></p><p class="note">Quellen: ${esc(E.src.join(' · '))}</p></section></div>`;
     if (frisch) { frisch = false; if (ET.gameCheck) ET.gameCheck(); }
   });
-  Object.assign(ET, { MANV: M, mvValidate: validate });
+  Object.assign(ET, { MANV: M, mvValidate: validate, siNachziehen: nachziehen });
 })(window.ET);

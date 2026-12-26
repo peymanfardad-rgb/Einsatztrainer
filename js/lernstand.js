@@ -107,7 +107,7 @@ window.ET = window.ET || {};
         Object.assign(P, { best: d.best || {}, runs: Array.isArray(d.runs) ? d.runs : [], ekg: d.ekg || {}, cpr: d.cpr || {}, lern: d.lern || {}, lernSeen: d.lernSeen || {}, heranSeen: d.heranSeen || {}, fallquiz: d.fallquiz || {}, klausur: d.klausur || P.klausur || {}, skills: d.skills || {}, sichtung: d.sichtung || {}, skillsL: d.skillsL || {}, uebergabe: d.uebergabe || {}, szenarien: d.szenarien || P.szenarien || {}, days: { ...(d.days || {}), ...(P.days || {}) }, notizen: { ...(P.notizen || {}), ...(d.notizen || {}) }, drugNotes: { ...(P.drugNotes || {}), ...(d.drugNotes || {}) }, recent: Array.isArray(d.recent) ? d.recent : (P.recent || []), cprRuns: d.cprRuns || [], exams: d.exams || [], badges: { ...(d.badges || {}), ...(P.badges || {}) },
           gaps: fsrs ? d.gaps || {} : {}, srs: fsrs ? d.srs || {} : {}, srsRev: fsrs ? d.srsRev || {} : {}, srsClear: fsrs ? d.srsClear || {} : {}, lvlFloor: Math.max(P.lvlFloor || 0, d.lvlFloor || 0), fsrsStart: d.fsrsStart || P.fsrsStart || Date.now() });
         delete P.exam; delete P.srsDay; delete P.fsrsNotice;
-        [...ET.SRS.REG.keys()].filter(id => /^gap:/.test(id)).forEach(ET.SRS.unregister); ET.gapSync();
+        [...ET.SRS.REG.keys()].filter(id => /^gap:/.test(id)).forEach(ET.SRS.unregister); ET.gapSync(); if (ET.siNachziehen) ET.siNachziehen();
         if (fsrs) await ET.SRS.logImport(d._revlog || []);
         if (ET.begriffe) ET.begriffe.build();
         save(); render();

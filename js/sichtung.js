@@ -22,7 +22,7 @@ window.ET = window.ET || {};
   // ein Patient: vollständig, Schritt passt zur Farbe, Sofortmaßnahme nur bei Rot (auch für data/manv.js)
   function pruefPat(list, wo) {
     const bad = []; list.forEach(p => { const s = schritt(p.s); if (!p.wer || !p.b || !p.w || !FARBE[p.f] || !s) return bad.push(`${wo} ${p.id}: unvollständig`); if (s.r !== p.f) bad.push(p.id + ': Schritt passt nicht zur Farbe');
-      if ((p.f === 'rot') !== !!(p.m && p.m.length) || (p.m || []).some(m => !TUN[m])) bad.push(p.id + ': Sofortmaßnahme'); }); return bad;
+      if ((p.f === 'rot') !== !!(p.m && p.m.length) || (p.m || []).some(m => !TUN[m])) bad.push(p.id + ': Sofortmaßnahme'); if (p.ib && !(/[CE]/.test(p.s) && p.m && p.m[0] === 'ohne')) bad.push(p.id + ': ib passt nicht'); }); return bad;
   }
   function validate() {
     const bad = [], ids = new Set();
@@ -40,7 +40,7 @@ window.ET = window.ET || {};
   // ---------- Zwischenstand (Kritik 17, F8): u[<lage>:<lernen|pruefung>] = { p: [ids], a: [[farbe, maßnahme]], sec } ----------
   const offen = (id, m) => { const u = S().u[id + ':' + m]; return u ? Math.min(u.a.length + 1, u.p.length) : 0; };
   const voll = (id, m) => { const u = S().u[id + ':' + m]; return !!u && u.a.length >= u.p.length; };
-  const zeilTxt = (id) => { const e = offen(id, 'pruefung'), l = offen(id, 'lernen'), t = [e ? `Prüfung angefangen, Patient ${e}` : '', l ? `Lernen angefangen, Patient ${l}` : ''].filter(Boolean); return (S().r[id] || !t.length ? [recTxt(id)] : []).concat(t).join(' · '); };
+  const zeilTxt = (id) => { const e = offen(id, 'pruefung'), l = offen(id, 'lernen'), st = (m, w, k) => !k ? '' : voll(id, m) ? w + ' fertig, noch nicht ausgewertet' : `${w} angefangen, Patient ${k}`, t = [st('pruefung', 'Prüfung', e), st('lernen', 'Lernen', l)].filter(Boolean); return (S().r[id] || !t.length ? [recTxt(id)] : []).concat(t).join(' · '); };
 
   // ---------- Übersicht ----------
   // Ein Vorschlag für alle, die schon geübt haben: Angefangenes, dann die nächste Lage ohne Trainingsziel, dann der ganze Einsatz
@@ -51,7 +51,7 @@ window.ET = window.ET || {};
     const e = M.find(x => !(s.r[x.id] || {}).ok); return e ? ['Ganzer Einsatz: ' + e.t, '#/sichtung/einsatz/' + e.id] : ['Gemischt üben', '#/sichtung/mix'];
   }
   route(/^\/sichtung$/, () => {
-    const s = S(), neu = !Object.keys(s.r).length && !Object.keys(s.l).length && !Object.keys(s.u).length, v = neu ? null : vorschlag();
+    const s = S(), neu = !Object.keys(s.r).length && !Object.keys(s.l).length && !Object.keys(s.u).length && !Object.keys(s.e || {}).length, v = neu ? null : vorschlag();
     app().innerHTML = `<div class="pagehead"><a class="btn ghost sm" href="#/training">← Training</a><h1>Sichtung üben</h1><p>Viele Verletzte, wenige Helfer (MANV, Massenanfall von Verletzten): Wer braucht zuerst Hilfe? Du sichtest nach PRIOR, einem festen Ablauf mit sieben Fragen.</p></div>
       <div class="stack schmal">${neu ? `<section class="panel"><h2 class="sh">Zum ersten Mal hier?</h2><p>Lies kurz die sieben Fragen. Dann sichtest du zehn Verletzte und bekommst zu jedem eine Erklärung. Die Fragen kannst du dabei jederzeit aufklappen.</p><div class="row"><a class="btn primary big" href="#/sichtung/${D.lagen[0].id}/lernen">Erste Lage lernen: ${esc(D.lagen[0].t)}</a></div></section><section class="panel"><h2 class="sh">Die sieben Fragen</h2>${priorHTML()}</section>` : `<section class="panel"><h2 class="sh">Als Nächstes</h2><div class="row"><a class="btn primary big" href="${v[1]}">${esc(v[0])}</a></div></section>`}
       ${ET.hubGroup('Lagen', D.lagen.map(l => ['#/sichtung/' + l.id, '🚨', l.t, `${l.pat.length} Patienten · ${zeilTxt(l.id)}`]).concat([['#/sichtung/mix', '🔁', MIX.t, `${N} Patienten aus allen Lagen · ${zeilTxt('mix')}`]]))}
@@ -83,7 +83,7 @@ window.ET = window.ET || {};
   // Warum die gewählte Maßnahme falsch war (F4). Gilt für alle Patienten: Wer „ohne“ braucht, spricht oder atmet frei und hat keine sichtbare starke Blutung (Selbsttest prüft die Zuordnung)
   const warum = (p, m) => p.m.includes('blut') ? (m === 'atem' ? 'Zuerst die Blutung: Bei PRIOR kommt sie noch vor dem Atemweg.' : 'Ohne gestoppte Blutung verblutet dieser Mensch, während du weitergehst.')
     : !p.m.includes('ohne') ? (m === 'blut' ? 'Das Problem ist hier der Atemweg, nicht eine Blutung.' : 'Ohne freien Atemweg erstickt dieser Mensch, während du weitergehst.')
-    : m === 'atem' ? 'Der Atemweg ist frei, denn dieser Mensch spricht mit dir. Hier kostet die Maßnahme nur Zeit, die anderen fehlt.' : `Du siehst keine Blutung, die du stoppen könntest.${/[CE]/.test(p.s) ? ' Eine innere Blutung lässt sich hier nicht stillen: rot markieren und schnell melden.' : ''}`;
+    : m === 'atem' ? 'Der Atemweg ist frei, denn dieser Mensch spricht mit dir. Hier kostet die Maßnahme nur Zeit, die anderen fehlt.' : `Du siehst keine Blutung, die du stoppen könntest.${p.ib ? ' Eine innere Blutung ist möglich, lässt sich hier aber nicht stillen: rot markieren und schnell melden.' : /[CE]/.test(p.s) ? ' Rot markieren und schnell melden.' : ''}`;
   const TUNK = { atem: 'Atemweg frei machen', blut: 'Blutung stoppen', ohne: 'keine Maßnahme' };
   const entsch = (p) => p.s === '0' ? 'Alle Fragen „nein“, kann gehen.' : `Es entscheidet: <b>${/[A-E]/.test(p.s) ? p.s + ' – ' : ''}${esc(schritt(p.s).f)}</b>`;
   // Fehler als Auswahlfragen in die Wissenslücke, letzter Stand je Patient; Rückgabe = Zahl der Karten
@@ -111,7 +111,7 @@ window.ET = window.ET || {};
   ET.siSperre = 400;   // ms: ein Doppeltipp auf „Prüfen“ überspringt die Erklärung nicht (F20; der Selbsttest setzt 0)
   function run(l, exam, ext = {}) {
     const key = `${l.id}:${exam ? 'pruefung' : 'lernen'}`, u = ext.pat ? null : S().u[key], altP = u && u.p.map(x => ALLE.find(p => p.id === x)), alt = altP && altP.length && altP.every(Boolean) ? u : null;
-    const pat = ext.pat || (alt ? altP : waehle(l.id)), n = pat.length, ant = ext.ant ? ext.ant.slice() : alt ? alt.a.map(([f, m]) => ({ f, m })) : []; let i = ant.length, a = {}, auf = false, ms = alt ? alt.sec * 1000 : 0, seg = Date.now(); const rueck = exam ? -1 : i;
+    const pat = ext.pat || (alt ? altP : waehle(l.id)), n = pat.length, ant = ext.ant ? ext.ant.slice() : alt ? alt.a.map(([f, m]) => ({ f, m })) : []; let i = ant.length, a = {}, auf = false, ms = alt ? alt.sec * 1000 : 0, seg = document.hidden ? 0 : Date.now(); const rueck = exam ? -1 : i;
     document.body.classList.add('playing');
     const sek = () => Math.round((ms + (seg ? Date.now() - seg : 0)) / 1000);   // hält an, solange die App im Hintergrund ist (F10)
     const halt = () => { if (ext.halt) return ext.halt(ant); S().u[key] = { p: pat.map(p => p.id), a: ant.map(x => [x.f, x.m || '']), sec: sek() }; save(false); };
@@ -161,7 +161,8 @@ window.ET = window.ET || {};
       const uhr = () => { const x = S().u[key]; if (x && exam) { x.sec = sek(); save(false); } }, weg = () => { if (document.hidden) { if (seg) ms += Date.now() - seg; seg = 0; uhr(); } else if (!seg) seg = Date.now(); };
       document.addEventListener('visibilitychange', weg); addEventListener('pagehide', uhr);
       ET.drillKeys(TASTEN, '#siw', () => { clearInterval(timer); document.removeEventListener('visibilitychange', weg); removeEventListener('pagehide', uhr); uhr(); }); }   // beim Verlassen den Uhrstand sichern
-    if (i >= n) ende(); else draw();
+    if (i < n) draw(); else if (exam || !n) ende();
+    else { i = n - 1; draw(); a = ant[i]; $('#siw').disabled = false; pruefe(pat[i], true); }   // beim letzten Patienten unterbrochen: erst seine Erklärung, dann die Auswertung
   }
   const TASTEN = '.sic, #situn:not([hidden]) .mco'; let frisch = false;
 
