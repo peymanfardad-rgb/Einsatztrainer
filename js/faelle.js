@@ -986,15 +986,16 @@ window.ET = window.ET || {};
     draw(); d.showModal(); if (!(window.matchMedia && matchMedia('(pointer: fine)').matches) && document.activeElement) document.activeElement.blur();
   }
   let actQ = '';
+  const tradeOf = (dr) => { const x = (ET.DRUGS || []).find(y => y.id === dr); return x ? ET.tradeName(x, actQ) : ''; };   // „Dormicum“ findet Midazolam (Kritik 19, F2)
   // Suchergebnis: passende Maßnahmen aus allen Gruppen (mit Gruppenname), Medikamente als Wirkstoff-Knopf
   function drawSearch() {
     const q = actQ.toLowerCase().replace(/glukos/g, 'glucos'), gName = (g) => (GROUPS.find(x => x[0] === g) || [, , g])[2];
     const non = ACTIONS.filter(a => a.g !== 'med' && !a.sub && !a.hide && (!a.kit || [].concat(a.kit).some(k => (CASE.kits || []).includes(k))) && (actLabel(a).toLowerCase().includes(q) || a.id.includes(q) || (a.kw || '').includes(q)));
     const drugs = {};
-    visibleActs('med').forEach(a => { const dr = drugOfAct(a.id); if (drugName(dr).toLowerCase().includes(q) || (RX_FORM[a.id] || '').toLowerCase().includes(q)) (drugs[dr] = drugs[dr] || []).push(a); });
+    visibleActs('med').forEach(a => { const dr = drugOfAct(a.id); if (drugName(dr).toLowerCase().includes(q) || (RX_FORM[a.id] || '').toLowerCase().includes(q) || tradeOf(dr)) (drugs[dr] = drugs[dr] || []).push(a); });
     const html = non.map(a => { const d = isDone(a.id), blocked = a.iv && !isDone('iv') && !isDone('io');
       return `<button class="act ${d ? 'done' : ''} ${blocked ? 'blocked' : ''}" data-a="${a.id}"><span class="al">${esc(actLabel(a))}</span><span class="am">${esc(gName(a.g))} · ${a.min ? a.min + ' min' : 'sofort'}${blocked ? ' · <span class="need">braucht Zugang</span>' : ''}${d && RUN.cnt[a.id] ? ' · ✓' : ''}</span></button>`; })
-      .concat(Object.entries(drugs).sort((x, y) => drugName(x[0]).localeCompare(drugName(y[0]), 'de')).map(([dr, acts]) => `<button class="act" data-drug="${dr}"><span class="al">${esc(drugName(dr))}</span><span class="am">Medikamente · ${acts.length} ${acts.length === 1 ? 'Form' : 'Formen'}</span></button>`)).join('');
+      .concat(Object.entries(drugs).sort((x, y) => drugName(x[0]).localeCompare(drugName(y[0]), 'de')).map(([dr, acts]) => `<button class="act" data-drug="${dr}"><span class="al">${esc(drugName(dr))}${tradeOf(dr) ? ` (${esc(tradeOf(dr))})` : ''}</span><span class="am">Medikamente · ${acts.length} ${acts.length === 1 ? 'Form' : 'Formen'}</span></button>`)).join('');
     $('#acts').innerHTML = html || `<p class="empty">Keine Maßnahme zu „${esc(actQ)}“. Andere Schreibweise versuchen oder eine Gruppe wählen.</p>`;
     // Suchbegriff bleibt nach dem Antippen stehen (Impeccable Kritik 6, F23); beim nächsten Antippen des Feldes ist er markiert und wird überschrieben
     const done = () => { $$('#groups .grp').forEach(x => grpOn(x, !actQ && x.dataset.g === curGroup)); };

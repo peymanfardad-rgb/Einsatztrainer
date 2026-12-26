@@ -81,7 +81,7 @@ body.playing .site{display:none}
 .btn.ghost{background:transparent;border-color:transparent;color:var(--muted)}
 .btn.good{background:var(--good);border-color:var(--good);color:#fff}
 .btn.bad{background:var(--bad-soft);border-color:transparent;color:var(--bad)}
-.btn.big{min-height:52px;padding:0 22px;font-size:1.05rem}
+.btn.big{min-height:52px;padding:8px 22px;font-size:1.05rem}
 .btn.sm{min-height:38px;padding:5px 12px;font-size:.92rem;line-height:1.3}   /* Kritik 10, F40: Luft, wenn die Beschriftung umbricht */
 .linkbtn{background:none;border:0;color:var(--accent);font:inherit;font-weight:700;text-decoration:underline;cursor:pointer;padding:0}
 :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
@@ -334,7 +334,7 @@ legend{font-weight:800;padding:0 4px}
 .mco.wrong{border-color:var(--bad);background:var(--bad-soft)}
 .mco.wrong .box{background:var(--bad);border-color:var(--bad)}
 .mco.missed{border-color:var(--good);border-style:dashed}
-.mco.neutral{opacity:.6}
+.mco.neutral{opacity:.7}
 .mco:disabled{cursor:default}
 .fb{margin-top:10px;padding:12px;border-radius:12px}
 .fb.ok{background:var(--good-soft)} .fb.no{background:var(--bad-soft)}
@@ -382,7 +382,7 @@ body.playing .exambar{bottom:calc(16px + env(safe-area-inset-bottom))}
 .pin{display:flex;align-items:center;gap:6px}
 .pin input,.pin select{min-height:44px;border:1px solid var(--line);border-radius:10px;padding:0 10px;font:inherit;font-size:1rem;background:var(--surface);color:var(--ink);width:7.5em}
 .pin select{width:auto}
-.patf .pchk,.pchk{flex-direction:row;align-items:center;gap:8px;min-height:44px;font-weight:600}
+.patf .pchk,.pchk{display:flex;flex-direction:row;align-items:center;gap:8px;min-height:44px;font-weight:600}
 .pchk input{width:20px;height:20px;accent-color:var(--accent);flex:none}
 .dsch{margin:10px 0 6px}
 .dsch .chip{font-size:.84rem;min-height:36px;padding:6px 12px;text-align:left}
@@ -762,9 +762,9 @@ details.tffold[open]>summary::after{transform:rotate(180deg)}
 .tffold .tfall{flex-wrap:wrap;gap:8px}
 .tffold .tfl{display:grid;gap:8px;margin:0}
 .tffold .tf{background:var(--surface-2);box-shadow:none;border:1px solid var(--line);margin:0}
-.tffold .tfall{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tffold .tfall{align-items:stretch;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .tffold .tfall .btn{justify-content:center;text-align:center;margin:0}
-.tffold .tfall .btn{white-space:nowrap;font-size:.88rem;padding:0 8px;min-height:44px}
+.tffold .tfall .btn{font-size:.88rem;line-height:1.25;padding:6px 8px;min-height:44px}
 /* 1.42: Themenfelder + Herangehensweise als eigene Seiten (Kacheln im Lernen-Tab) */
 .tfpage>.tfin{margin-top:0}
 .herl+.note{margin:12px 0 0}
@@ -887,7 +887,7 @@ details.ekgp[open]>summary{margin-bottom:8px}
 .kbzahlen{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
 .kbz{border-radius:12px;padding:8px 10px;background:var(--surface-2)}   /* Kritik 11, F28: ohne Rahmen (keine Karte in der Karte) */
 .kbz span{display:block;font-size:.8rem;font-weight:600;color:var(--muted)}
-.kbz b{display:block;font-size:.95rem;margin-top:2px}
+.kbz b{display:block;font-size:.95rem;margin-top:2px;overflow-wrap:anywhere;hyphens:auto}
 .kbfall{text-align:left;font-size:.9rem;background:var(--surface-2);border-radius:8px;padding:8px 10px;margin:6px 0 10px}
 details.kbvoll{margin-top:12px;border:1px solid var(--line);border-radius:12px;padding:8px 10px}
 details.kbvoll>summary{cursor:pointer;font-weight:700}
@@ -898,7 +898,7 @@ details.kblang{margin-top:8px;text-align:left}
 details.kblang>summary{cursor:pointer;font-weight:600}
 .dfold>.drugs{margin-top:8px;grid-template-columns:minmax(0,1fr)}
 .drugs>details,.dfacts>*{min-width:0}
-.kbfacts li,.kbsec p,.kbsec li{overflow-wrap:anywhere}
+.kbfacts li,.kbfacts p,.kbsec p,.kbsec li{overflow-wrap:anywhere}
 /* Krankheitsbild-Kasten in Fallkarten, Fachwissen-Quiz und Auswertung (1.81) */
 details.kbinfo{margin-top:10px;text-align:left}
 details.kbinfo>summary{cursor:pointer;font-weight:700}
@@ -2028,7 +2028,7 @@ body.ptag .tabbar .badge,body.ptag .nav .badge{display:none}
 .sifa{flex:none;width:22px;height:22px;border-radius:6px;border:1px solid rgba(0,0,0,.35)}.sifa[data-f="rot"]{background:#D32F2F}.sifa[data-f="gelb"]{background:#F4C400}.sifa[data-f="gruen"]{background:#1E8E4E}
 .sib{font-size:1.05rem;line-height:1.55;max-width:66ch;margin:8px 0 14px}
 .sics{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:520px}.sic{display:flex;align-items:center;justify-content:center;gap:8px;min-height:56px;padding:8px;border:2px solid var(--field);border-radius:10px;background:var(--surface);color:var(--ink);font:inherit;font-weight:650;cursor:pointer}
-.sic.on{border-color:var(--accent);background:var(--accent-soft)}.sic.right{border-color:var(--good);background:var(--good-soft)}.sic.wrong{border-color:var(--bad);background:var(--bad-soft)}.sic.neutral{opacity:.6}
+.sic.on{border-color:var(--accent);background:var(--accent-soft)}.sic.right{border-color:var(--good);background:var(--good-soft)}.sic.wrong{border-color:var(--bad);background:var(--bad-soft)}.sic.neutral{opacity:.7}
 .sic{flex-wrap:wrap}.sicw{flex-basis:100%;text-align:center;font-size:.8rem;font-weight:700;color:var(--good)}.sic.wrong .sicw{color:var(--bad)}
 #situn{margin-top:14px}#sifb h3:focus{outline:none}#sifb{scroll-margin:80px 0 100px}.sifbx{margin-top:14px;padding:12px 14px;border-radius:10px;background:var(--good-soft)}.sifbx.no{background:var(--bad-soft)}.sifbx.part{background:var(--warn-soft)}.sifbx h3{margin:0 0 6px;outline:none}.sifbx p{margin:0 0 6px;max-width:66ch}.sifbx p:last-child{margin:0}
 .siprior{list-style:none;margin:0 0 12px;padding:0}.siprior li{display:flex;align-items:flex-start;gap:12px;padding:10px 0;border-top:1px solid var(--line)}.siprior li:first-child{border-top:0}.siprior li>span:nth-child(2){flex:1;min-width:0}.siprior .why{display:block;color:var(--muted);font-size:.92rem}.sifn{flex:none;color:var(--muted);font-size:.92rem}
@@ -2043,3 +2043,15 @@ body.ptag .tabbar .badge,body.ptag .nav .badge{display:none}
 .sipr{margin-top:14px}.siprw{margin-top:6px}.siprior li.ent{margin:0 -10px;padding:10px;border:2px solid var(--accent);border-radius:10px;background:var(--accent-soft)}.siprior li.ent+li{border-top:0}.sient{display:block;font-size:.86rem;font-weight:700;color:var(--accent)}.siwas{display:block;font-size:.92rem;font-weight:600}
 .schmal.stack>*,.panel.schmal,.qsticky.schmal,body:not(.playing) .kbar.schmal{max-width:760px}@media (min-width:760px){.kbar.schmal{max-width:760px}}.schmal .panel>p,.schmal .teach li,.schmal .siprior .why,.schmal .kresb p,.schmal .siprw p,.schmal .sib,.schmal .sisz p,.schmal .sifbx p,.schmal .kmust>p{max-width:54ch}.schmal .panel.center>p{margin-inline:auto}.schmal .btn.big{padding-block:10px}.siprior li[data-k="0"]{border-top:2px solid var(--field)}.sirk{margin-bottom:10px;border-bottom:1px solid var(--line)}.mvw.no{color:var(--bad)}.mvzl .mvw{min-width:44px}.schmal .panel>p:first-child{margin-top:0}
 @media (min-width:760px){#sifb{scroll-margin-top:120px}}
+
+/* Kritik 19, Schritt 2 (1.193.0): Hinweistext in Feldern lesbar (F29, F32), Schalter 44 px (F30), Ableitungen im 12-Kanal-EKG am Handy lesbar (F31), Zoom-Knöpfe (F34) */
+::placeholder{color:var(--muted);opacity:1}
+label.field:has(>input[type=checkbox]){min-height:44px;margin:0}
+.zoom-bar .btn.sm{min-width:44px;min-height:44px}
+#dsearch:not(:empty){margin-bottom:12px}   /* F17: Abstand zu „Üben“ */
+@media (max-width:899px){
+  .twelve .ld{font-size:8px;transform:translateY(2.5px);stroke:var(--paper);stroke-width:1.6px;paint-order:stroke;stroke-linejoin:round}
+  .twelve .ldc{font-size:7px}
+  .zoom-inner .twelve .ld{font-size:5.5px;transform:none;stroke-width:1.2px}
+  .zoom-inner .twelve .ldc{font-size:5px}
+}

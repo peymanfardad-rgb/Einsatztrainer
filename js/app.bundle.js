@@ -5158,6 +5158,7 @@ window.ET_SZENARIEN = [
  *   uaw      unerwünschte Arzneimittelwirkungen / Risiken
  *   ueber    Überdosierung / Gegenmaßnahmen (nur Opioide)
  *   bes      Besonderheiten / Hinweise
+ *   handel   (automatisch) Handelsnamen und Kurzformen nur für die Suche, siehe Liste HANDEL am Ende der Datei
  *   bpr      (automatisch) Krankheitsbilder / BPR, siehe Liste BPR am Ende der Datei
  *
  * Nur zu Ausbildungszwecken. Maßgeblich ist die Freigabe durch deinen Ärztlichen Leiter Rettungsdienst.
@@ -5515,7 +5516,16 @@ window.ET_SZENARIEN = [
   };
   // Bereich des BPR nach Seitenzahl: Kreislaufstillstand (85–93), Leitsymptom (96–108), Krankheitsbild (ab 111)
   const area = (s) => s < 95 ? 'Kreislaufstillstand' : s < 110 ? 'Leitsymptom' : 'Krankheitsbild';
-  window.ET_DRUGS.forEach(d => { d.bpr = (BPR[d.id] || []).map(([t, s, note]) => ({ t, s, note: note || '', area: area(s) })); });
+  // Handelsnamen und Kurzformen für die Suche (Kritik 19, F2; vom Nutzer freigegeben 26.12.2026, Zuordnung in den Lehrbüchern geprüft, nur „Nalpain“ steht dort nicht).
+  // Bewusst nicht dabei: Berodual (enthält zusätzlich Fenoterol), Rectodelt (Prednison, nicht Prednisolon).
+  const HANDEL = {
+    ass: ['Aspirin', 'Aspisol'], amiodaron: ['Cordarex'], butylscopolamin: ['Buscopan'], dimenhydrinat: ['Vomex'], dimetinden: ['Fenistil'], adre: ['Suprarenin'],
+    esketamin: ['Ketanest S'], furosemid: ['Lasix'], glucagon: ['GlucaGen'], glukose: ['Traubenzucker', 'G10', 'G5'], nitro: ['Nitro', 'Nitrolingual', 'Nitrospray'],
+    heparin: ['Liquemin'], ibuprofen: ['Nurofen'], ipra: ['Atrovent'], lidocain: ['Xylocain'], metoprolol: ['Beloc'], midazolam: ['Dormicum', 'Buccolam'], morphin: ['Morphium'],
+    nalbuphin: ['Nalpain'], naloxon: ['Narcanti'], paracetamol: ['Perfalgan', 'ben-u-ron'], predni: ['Solu-Decortin H'], salbu: ['Sultanol'], sauerstoff: ['O2'],
+    txa: ['TXA', 'Cyklokapron'], urapidil: ['Ebrantil'], vel: ['Sterofundin', 'Jonosteril']
+  };
+  window.ET_DRUGS.forEach(d => { d.handel = HANDEL[d.id] || []; d.bpr = (BPR[d.id] || []).map(([t, s, note]) => ({ t, s, note: note || '', area: area(s) })); });
 })();
 
 
@@ -28679,12 +28689,12 @@ window.ET_KV.push(
       const near = beats.filter(b => b.t > ci * seg - 0.6 && b.t < (ci + 1) * seg + 0.45);   // nur Schläge, die diese Spalte berühren
       const fn = (t) => { let v = bg(t); for (const b of near) { const x = t - b.t; if (x > -0.45 && x < 0.6) v += beatV(x, b, lp); } return v; };
       paths += `<path d="${pathFor(fn, ci * seg, seg, ci * colW, ri * rowH + 17, 0.004, MMPS12)}" fill="none" stroke="var(--trace)" stroke-width=".3"/>`;
-      labels += `<text x="${ci * colW + 1.5}" y="${ri * rowH + 5}" font-size="3.2" font-weight="600" fill="var(--ink)">${ld}</text>`;
+      labels += `<text x="${ci * colW + 1.5}" y="${ri * rowH + 5}" class="ld" font-size="3.2" font-weight="600" fill="var(--ink)">${ld}</text>`;
     }));
     const rfn = (t) => { let v = bg(t); for (const b of beats) { const x = t - b.t; if (x > -0.45 && x < 0.6) v += beatV(x, b, LEADS.II); } return v; };
     paths += `<path d="${pathFor(rfn, 0, 2 * seg, 0, top + 20, 0.004, MMPS12)}" fill="none" stroke="var(--trace)" stroke-width=".3"/>`;
-    labels += `<text x="1.5" y="${top + 6}" font-size="3.2" font-weight="600" fill="var(--ink)">II</text>`;
-    labels += `<text x="${W - 1.5}" y="${H - 2}" font-size="2.6" text-anchor="end" fill="var(--muted)">50 mm/s · 10 mm/mV</text>`;
+    labels += `<text x="1.5" y="${top + 6}" class="ld" font-size="3.2" font-weight="600" fill="var(--ink)">II</text>`;
+    labels += `<text x="${W - 1.5}" y="${H - 2}" class="ldc" font-size="2.6" text-anchor="end" fill="var(--muted)">50 mm/s · 10 mm/mV</text>`;
     return `<svg class="paper twelve" viewBox="0 0 ${W} ${H}" role="img" aria-label="12-Kanal-EKG, 50 mm/s">${gridDefs(id)}
       <rect width="${W}" height="${H}" fill="var(--paper)"/><rect width="${W}" height="${H}" fill="url(#gb${id})"/>${paths}${labels}</svg>`;
   }
@@ -31185,6 +31195,10 @@ window.ET = window.ET || {};
     return h + (open ? '</ul>' : '');
   };
   const tableHTML = (t) => `<div class="tblwrap"><table class="stbl">${t.titel ? `<caption>${esc(t.titel)}</caption>` : ''}<thead><tr>${t.kopf.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${t.zeilen.map(r => `<tr${r[0] ? ' class="trg"' : ''}>${r.map(c => `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+  // Handelsname, über den die Suche ein Medikament gefunden hat („dormi“ → „Dormicum“); leer, wenn schon Name oder Wirkstoff passen (Kritik 19, F2)
+  const nameKey = (t) => String(t || '').normalize('NFKD').toLowerCase().replace(/[^a-z0-9]/g, '');
+  const tradeName = (d, q) => { const own = nameKey(d.name + ' ' + (d.wirkstoff || '')), ws = [q].concat(String(q).split(/\s+/)).map(nameKey).filter(w => w.length > 1);
+    for (const w of ws) { if (own.includes(w)) return ''; const h = (d.handel || []).find(x => nameKey(x).startsWith(w)); if (h) return h; } return ''; };
   const hashId = (s) => { let h = 0; for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0; return (h >>> 0).toString(36); };
   // ---------- EKG vergrößern ----------
   // Kritik 14, F13: die Kopie im Zoom bekommt eigene ids (Raster-Muster gs/gb), sonst zeigt url(#gs40) auf das Original –
@@ -31195,7 +31209,7 @@ window.ET = window.ET || {};
     $$('.zoomable', root).forEach(el => {
       const open = () => {
         const d = document.createElement('dialog'); d.className = 'dlg zoom';
-        d.innerHTML = `<div class="zoom-bar"><b>EKG</b><span><button class="btn sm" data-z="-1">−</button><button class="btn sm" data-z="1">+</button><button class="btn sm" data-x>Schließen</button></span></div><div class="zoom-body"><div class="zoom-inner">${zoomCopy((el.querySelector('template.zfull') || el).innerHTML)}</div></div>`;
+        d.innerHTML = `<div class="zoom-bar"><b>EKG</b><span><button class="btn sm" data-z="-1" aria-label="Kleiner">−</button><button class="btn sm" data-z="1" aria-label="Größer">+</button><button class="btn sm" data-x>Schließen</button></span></div><div class="zoom-body"><div class="zoom-inner">${zoomCopy((el.querySelector('template.zfull') || el).innerHTML)}</div></div>`;
         document.body.appendChild(d); d.showModal();
         let z = 1.5; const inner = d.querySelector('.zoom-inner'); const ap = () => inner.style.width = (z * 100) + '%'; ap();
         d.querySelectorAll('[data-z]').forEach(b => b.onclick = () => { z = Math.max(1, Math.min(4, z + (+b.dataset.z) * 0.5)); ap(); });
@@ -31240,7 +31254,7 @@ window.ET = window.ET || {};
     };
     document.addEventListener('keydown', h); setCleanup(() => { document.removeEventListener('keydown', h); if (extra) extra(); });   // extra: weiteres Aufräumen der Seite (setCleanup merkt sich nur eine Funktion)
   };
-  Object.assign(ET, { $, $$, esc, rt, pad2, rnd, pick, shuffle, app, EKG, CASES, ACTIONS, GROUPS, TARGETS, DRUGS, ACT, LVL, store, P, save, SET, applyTheme, route, render, keepSearch, navState, TABS, tabOf, hubRows, hubGroup, ico, softFocus, ask, crossSearch, FACH, fachGroups, listHTML, tableHTML, hashId, bindZoom, setCleanup, runCleanup, META, backupData, exportProgress, shareProgress, canShareFile, daysSinceBackup, needsBackup });
+  Object.assign(ET, { $, $$, esc, rt, pad2, rnd, pick, shuffle, app, EKG, CASES, ACTIONS, GROUPS, TARGETS, DRUGS, ACT, LVL, store, P, save, SET, applyTheme, route, render, keepSearch, navState, TABS, tabOf, hubRows, hubGroup, ico, softFocus, ask, crossSearch, FACH, fachGroups, listHTML, tableHTML, tradeName, nameKey, hashId, bindZoom, setCleanup, runCleanup, META, backupData, exportProgress, shareProgress, canShareFile, daysSinceBackup, needsBackup });
 })(window.ET);
 
 
@@ -32595,15 +32609,16 @@ window.ET = window.ET || {};
     draw(); d.showModal(); if (!(window.matchMedia && matchMedia('(pointer: fine)').matches) && document.activeElement) document.activeElement.blur();
   }
   let actQ = '';
+  const tradeOf = (dr) => { const x = (ET.DRUGS || []).find(y => y.id === dr); return x ? ET.tradeName(x, actQ) : ''; };   // „Dormicum“ findet Midazolam (Kritik 19, F2)
   // Suchergebnis: passende Maßnahmen aus allen Gruppen (mit Gruppenname), Medikamente als Wirkstoff-Knopf
   function drawSearch() {
     const q = actQ.toLowerCase().replace(/glukos/g, 'glucos'), gName = (g) => (GROUPS.find(x => x[0] === g) || [, , g])[2];
     const non = ACTIONS.filter(a => a.g !== 'med' && !a.sub && !a.hide && (!a.kit || [].concat(a.kit).some(k => (CASE.kits || []).includes(k))) && (actLabel(a).toLowerCase().includes(q) || a.id.includes(q) || (a.kw || '').includes(q)));
     const drugs = {};
-    visibleActs('med').forEach(a => { const dr = drugOfAct(a.id); if (drugName(dr).toLowerCase().includes(q) || (RX_FORM[a.id] || '').toLowerCase().includes(q)) (drugs[dr] = drugs[dr] || []).push(a); });
+    visibleActs('med').forEach(a => { const dr = drugOfAct(a.id); if (drugName(dr).toLowerCase().includes(q) || (RX_FORM[a.id] || '').toLowerCase().includes(q) || tradeOf(dr)) (drugs[dr] = drugs[dr] || []).push(a); });
     const html = non.map(a => { const d = isDone(a.id), blocked = a.iv && !isDone('iv') && !isDone('io');
       return `<button class="act ${d ? 'done' : ''} ${blocked ? 'blocked' : ''}" data-a="${a.id}"><span class="al">${esc(actLabel(a))}</span><span class="am">${esc(gName(a.g))} · ${a.min ? a.min + ' min' : 'sofort'}${blocked ? ' · <span class="need">braucht Zugang</span>' : ''}${d && RUN.cnt[a.id] ? ' · ✓' : ''}</span></button>`; })
-      .concat(Object.entries(drugs).sort((x, y) => drugName(x[0]).localeCompare(drugName(y[0]), 'de')).map(([dr, acts]) => `<button class="act" data-drug="${dr}"><span class="al">${esc(drugName(dr))}</span><span class="am">Medikamente · ${acts.length} ${acts.length === 1 ? 'Form' : 'Formen'}</span></button>`)).join('');
+      .concat(Object.entries(drugs).sort((x, y) => drugName(x[0]).localeCompare(drugName(y[0]), 'de')).map(([dr, acts]) => `<button class="act" data-drug="${dr}"><span class="al">${esc(drugName(dr))}${tradeOf(dr) ? ` (${esc(tradeOf(dr))})` : ''}</span><span class="am">Medikamente · ${acts.length} ${acts.length === 1 ? 'Form' : 'Formen'}</span></button>`)).join('');
     $('#acts').innerHTML = html || `<p class="empty">Keine Maßnahme zu „${esc(actQ)}“. Andere Schreibweise versuchen oder eine Gruppe wählen.</p>`;
     // Suchbegriff bleibt nach dem Antippen stehen (Impeccable Kritik 6, F23); beim nächsten Antippen des Feldes ist er markiert und wird überschrieben
     const done = () => { $$('#groups .grp').forEach(x => grpOn(x, !actQ && x.dataset.g === curGroup)); };
@@ -34454,10 +34469,10 @@ window.ET = window.ET || {};
     return `<section class="df ueben"><h3>Üben</h3><div class="row"><a class="btn primary sm" href="#/medikamente/karten/${d.id}">${esc(d.name)} üben</a><span class="note">${n} Karten inkl. Dosis-Fragen · ${k}/${n} gelernt · freies Üben, ändert keine Termine</span></div></section>`;
   }
   const HITOPEN = new Set();   // Schritt 36.1: in der Suche geöffnete Medikamente (nur diese Sitzung) – zurück aus einem Link → wieder offen
-  const drugDetails = (d, fid, fs, note) => {
+  const drugDetails = (d, fid, fs, note, tn) => {   // tn: Handelsname, über den die Suche es gefunden hat
     const key = fid + ':' + d.id, sch = fs && (X.D[d.id] || []).find(s => s.id === fs);
     const sub = [sch ? sch.l : '', note ? 'BPR: ' + note : ''].filter(Boolean).join(' · ') || (d.ind || []).filter(x => !x.startsWith('## ')).slice(0, 2).join(' · ');
-    return `<details class="panel drug" data-id="${d.id}" data-f="${fid}" data-fs="${fs || ''}" id="d-${fid}-${d.id}" ${S.open.includes(key) || (fid === 'suche' && HITOPEN.has(d.id)) ? 'open' : ''}><summary><h${fid === 'alle' ? 3 : 4} class="hb">${esc(d.name)}</h${fid === 'alle' ? 3 : 4}>${dnMark(d.id)}<span>${esc(sub)}</span></summary><div class="dbody"></div></details>`;
+    return `<details class="panel drug" data-id="${d.id}" data-f="${fid}" data-fs="${fs || ''}" id="d-${fid}-${d.id}" ${S.open.includes(key) || (fid === 'suche' && HITOPEN.has(d.id)) ? 'open' : ''}><summary><h${fid === 'alle' ? 3 : 4} class="hb">${esc(d.name)}${tn ? ` (${esc(tn)})` : ''}</h${fid === 'alle' ? 3 : 4}>${dnMark(d.id)}<span>${esc(sub)}</span></summary><div class="dbody"></div></details>`;
   };
   // Bereich → Indikationen (BPR mit Seite) → Medikamente; zusätzlich „Alle Medikamente (A–Z)“
   // Reihenfolge: „Alle Medikamente (A–Z)“ zuerst, dann Reanimation und die übrigen Bereiche
@@ -34572,13 +34587,13 @@ window.ET = window.ET || {};
     $('#dq').oninput = () => {
       const q = $('#dq').value.trim().toLowerCase().replace(/glukos/g, 'glucos');   // „Glukose“ findet „Glucose“
       $('#dfold').hidden = !!q; $('.msearch').classList.toggle('searching', !!q);
-      const hits = q ? items.filter(d => [d.name, d.wirkstoff, d.gruppe, ...(d.ind || []), ...(d.bpr || []).map(b => b.t), ...(X.D[d.id] || []).map(s => s.l), dnote(d.id)].join(' ').toLowerCase().includes(q)) : [];
+      const hits = q ? items.filter(d => [d.name, d.wirkstoff, d.gruppe, ...(d.ind || []), ...(d.bpr || []).map(b => b.t), ...(X.D[d.id] || []).map(s => s.l), dnote(d.id)].join(' ').toLowerCase().includes(q) || ET.tradeName(d, q)).sort((a, b) => !!ET.tradeName(b, q) - !!ET.tradeName(a, q)) : [];
       // keine Treffer: ähnliche Namen vorschlagen und zurück zur Liste A–Z (Impeccable F18)
-      const near = () => { const w = q.slice(0, 3), tok = (d) => [d.name, d.wirkstoff].join(' ').toLowerCase().split(/[\s(),/-]+/);
+      const near = () => { const w = q.slice(0, 3), tok = (d) => [d.name, d.wirkstoff, ...d.handel].join(' ').toLowerCase().split(/[\s(),/-]+/);
         const st = items.filter(d => tok(d).some(t => t.startsWith(w)));
         return (st.length ? st : w.length > 2 ? items.filter(d => tok(d).some(t => t.includes(w))) : []).slice(0, 5); };
       const none = () => { const n = near(); return `<div class="empty dnone"><p>Kein Medikament zu „${esc($('#dq').value.trim())}“ gefunden.</p>${n.length ? `<p>Meintest du: ${n.map(d => `<button type="button" class="chip" data-dq="${esc(d.name)}">${esc(d.name)}</button>`).join(' ')}</p>` : ''}<button type="button" class="btn sm" id="dqAll">Alle Medikamente A–Z zeigen</button></div>`; };
-      $('#dsearch').innerHTML = q ? (hits.length ? hits.map(d => drugDetails(d, 'suche', null)).join('') : none()) : '';
+      $('#dsearch').innerHTML = q ? (hits.length ? hits.map(d => drugDetails(d, 'suche', null, '', ET.tradeName(d, q))).join('') : none()) : '';
       $$('#dsearch details.drug').forEach(bindDrug);
       $$('#dsearch [data-dq]').forEach(b => b.onclick = () => { $('#dq').value = b.dataset.dq; $('#dq').oninput(); });
       const all = $('#dqAll'); if (all) all.onclick = () => { $('#dq').value = ''; $('#dq').oninput(); const f = $('#dfold details.folder[data-f="alle"]'); if (f) { f.open = true; f.scrollIntoView({ block: 'start' }); } };
@@ -34668,7 +34683,8 @@ window.ET = window.ET || {};
   const flat = (v) => Array.isArray(v) ? v.join(' ') : v || '';
   function searchIndex() {
     const out = [], add = (type, icon, name, sub, href, extra, low) => out.push({ type, icon, name, sub, href, low, n: fold(name), t: fold([name, sub, extra].join(' ')) });
-    DRUGS.forEach(d => add('Medikament', '💊', d.name, d.gruppe || '', '#/einsatz/' + d.id, [d.wirkstoff, flat(d.ind), (d.bpr || []).map(b => b.t).join(' '), (X.D[d.id] || []).map(s => s.l).join(' '), dnote(d.id)].join(' ')));
+    DRUGS.forEach(d => add('Medikament', '💊', d.name, d.gruppe || '', '#/einsatz/' + d.id, [d.wirkstoff, flat(d.ind), (d.bpr || []).map(b => b.t).join(' '), (X.D[d.id] || []).map(s => s.l).join(' '), dnote(d.id), d.handel.join(' '), d.handel.map(ET.nameKey).join(' ')].join(' ')));
+    out.forEach((e, i) => { e.drug = DRUGS[i]; });   // für den Handelsnamen am Treffer
     const SCH = (window.ET_SCHEMATA || { S: [] }).S, REF = window.ET_SCORES || [];
     REF.filter(r => !(ET.WISSEN_SCORES || {})[r.id]).forEach(r => add('Score', '🧮', r.name, r.kurz || '', '#/einsatz-scores/' + r.id, flat(r.anwendung)));
     SCH.filter(x => !REF.some(r => r.id === (x.ref || x.id))).forEach(x => add('Score', '🧮', x.name, x.id === 'si' ? 'Herzfrequenz / RR systolisch' : x.kurz || '', '#/einsatz-scores/' + x.id, ''));
@@ -34682,9 +34698,9 @@ window.ET = window.ET || {};
   }
   function searchHits(IDX, q) {
     const words = fold(q).split(/\s+/).filter(Boolean); if (!words.length) return [];
-    return IDX.filter(e => words.every(w => e.t.includes(w)))
+    return IDX.filter(e => words.every(w => e.t.includes(w)) || (words.length === 1 && e.drug && ET.tradeName(e.drug, q)))
       // Gleichstand: wie oft die Suchwörter im Inhalt vorkommen (zentrale Treffer zuerst, z.B. „Krampf“ → Midazolam vor Ibuprofen), dann A–Z
-      .map(e => ({ e, r: e.n.startsWith(words[0]) ? 3 : words.every(w => e.n.includes(w)) ? 2 : 1, k: words.reduce((s, w) => s + e.t.split(w).length - 1, 0) }))
+      .map(e => ({ e, r: e.n.startsWith(words[0]) || (e.drug && ET.tradeName(e.drug, q)) ? 3 : words.every(w => e.n.includes(w)) ? 2 : 1, k: words.reduce((s, w) => s + e.t.split(w).length - 1, 0) }))
       .sort((a, b) => (a.e.low ? 1 : 0) - (b.e.low ? 1 : 0) || b.r - a.r || b.k - a.k || a.e.name.localeCompare(b.e.name, 'de')).map(x => x.e);
   }
   // Kritik 14, F11: keine Treffer → ähnliche Wörter aus den Titeln vorschlagen („morfin“ → Morphin, „adrenalni“ → Adrenalin).
@@ -34700,7 +34716,7 @@ window.ET = window.ET || {};
   };
   const TOK = new WeakMap();
   const idxTokens = (IDX) => { if (!TOK.has(IDX)) { const m = new Map();
-    IDX.forEach(e => String(e.name).split(/[^\p{L}\p{N}]+/u).forEach(raw => { const t = fold(raw); if (t.length < 4) return; const x = m.get(t); if (x) x.n++; else m.set(t, { raw, n: 1 }); }));
+    IDX.forEach(e => [e.name].concat(e.drug ? e.drug.handel : []).join(' ').split(/[^\p{L}\p{N}]+/u).forEach(raw => { const t = fold(raw); if (t.length < 4) return; const x = m.get(t); if (x) x.n++; else m.set(t, { raw, n: 1 }); }));
     TOK.set(IDX, m); } return TOK.get(IDX); };
   function suggest(IDX, q, max = 3, more = []) {   // more: weitere Indizes nur als Wortquelle (Wissen-Suche nimmt die Einsatz-Titel dazu)
     const orig = q.trim().split(/\s+/), words = orig.map(fold), bad = words.findIndex(w => !IDX.some(e => e.t.includes(w)));
@@ -34746,7 +34762,7 @@ window.ET = window.ET || {};
       $('#ehub').hidden = !!q;
       hits = q ? searchHits(IDX, q) : [];
       // Kritik 13, F19: Krankheitsbilder (BPR-Vorgehen) als eigene Gruppe unter den Treffern, höchstens 3 – Medikamente / Scores bleiben oben
-      const mainH = hits.filter(e => !e.low), kbH = hits.filter(e => e.low).slice(0, 3), row = (e) => [e.href, e.icon, e.name, e.type + (e.sub ? ' · ' + e.sub : '')];
+      const mainH = hits.filter(e => !e.low), kbH = hits.filter(e => e.low).slice(0, 3), tn = (e) => e.drug && ET.tradeName(e.drug, q), row = (e) => [e.href, e.icon, e.name + (tn(e) ? ` (${tn(e)})` : ''), e.type + (e.sub ? ' · ' + e.sub : '')];
       $('#ehits').innerHTML = !q ? '' : hits.length
         ? ET.hubRows(mainH.slice(0, MAX).map(row)) + (mainH.length > MAX ? `<p class="note">${mainH.length - MAX} weitere Treffer – genauer suchen.</p>` : '')
           + (kbH.length ? `<h2 class="sh ekbh">Krankheitsbilder</h2>${ET.hubRows(kbH.map(e => [...row(e), '', 'xk']))}` : '')
@@ -38337,7 +38353,7 @@ window.ET_ANLEITUNG = {
           ['Eigene Notizen zu Fachwörtern', 'in Falltext, Frage, Kernpunkten und Musterlösung ein Wort markieren und „Notiz“ tippen; alle Notizen stehen unter Wissen → „Meine Begriffe“'],
           ['Schnelltest', 'Fall, 30 Fragen und Megacode mit Bericht']
         ] },
-        { name: 'Einsatz', href: '#/einsatz-ordner', icon: '💊', text: 'Schnell nachschlagen im Dienst. Die Suche oben findet Medikamente, Scores, Algorithmen und Maßnahmen; bei einem Tippfehler schlägt sie vor, was du meintest („Meintest du: …“). Jede Suche merkt sich deinen Begriff, solange die App offen ist: Treffer öffnen, zurück – Begriff und Treffer stehen noch da. Antippen markiert ihn, Tippen ersetzt ihn.', items: [
+        { name: 'Einsatz', href: '#/einsatz-ordner', icon: '💊', text: 'Schnell nachschlagen im Dienst. Die Suche oben findet Medikamente (auch über gängige Handelsnamen, z. B. Dormicum), Scores, Algorithmen und Maßnahmen; bei einem Tippfehler schlägt sie vor, was du meintest („Meintest du: …“). Jede Suche merkt sich deinen Begriff, solange die App offen ist: Treffer öffnen, zurück – Begriff und Treffer stehen noch da. Antippen markiert ihn, Tippen ersetzt ihn.', items: [
           ['Medikamente & Dosisrechner', 'jede Anwendung nach SAA/BPR 2025, Dosis für Alter und Gewicht – nie über der Höchstdosis; die Kontraindikationen stehen offen über der Dosis; fehlt ein Medikament auf dem RTW Köln, steht das gleich darüber, mit Knöpfen zu den Alternativen an Bord'],
           ['Scores & Schemata', 'Schnellrechner: GCS, BE-FAST, NEXUS, qSOFA, NEWS2 und mehr; ganz oben <c>ABCDE nach Notfallart mit Normwerten'],
           ['Reanimation', 'ALS, PLS, Neugeborene, Post-ROSC'],

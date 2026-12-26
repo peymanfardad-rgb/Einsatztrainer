@@ -318,6 +318,10 @@ window.ET = window.ET || {};
     return h + (open ? '</ul>' : '');
   };
   const tableHTML = (t) => `<div class="tblwrap"><table class="stbl">${t.titel ? `<caption>${esc(t.titel)}</caption>` : ''}<thead><tr>${t.kopf.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${t.zeilen.map(r => `<tr${r[0] ? ' class="trg"' : ''}>${r.map(c => `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+  // Handelsname, über den die Suche ein Medikament gefunden hat („dormi“ → „Dormicum“); leer, wenn schon Name oder Wirkstoff passen (Kritik 19, F2)
+  const nameKey = (t) => String(t || '').normalize('NFKD').toLowerCase().replace(/[^a-z0-9]/g, '');
+  const tradeName = (d, q) => { const own = nameKey(d.name + ' ' + (d.wirkstoff || '')), ws = [q].concat(String(q).split(/\s+/)).map(nameKey).filter(w => w.length > 1);
+    for (const w of ws) { if (own.includes(w)) return ''; const h = (d.handel || []).find(x => nameKey(x).startsWith(w)); if (h) return h; } return ''; };
   const hashId = (s) => { let h = 0; for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0; return (h >>> 0).toString(36); };
   // ---------- EKG vergrößern ----------
   // Kritik 14, F13: die Kopie im Zoom bekommt eigene ids (Raster-Muster gs/gb), sonst zeigt url(#gs40) auf das Original –
@@ -328,7 +332,7 @@ window.ET = window.ET || {};
     $$('.zoomable', root).forEach(el => {
       const open = () => {
         const d = document.createElement('dialog'); d.className = 'dlg zoom';
-        d.innerHTML = `<div class="zoom-bar"><b>EKG</b><span><button class="btn sm" data-z="-1">−</button><button class="btn sm" data-z="1">+</button><button class="btn sm" data-x>Schließen</button></span></div><div class="zoom-body"><div class="zoom-inner">${zoomCopy((el.querySelector('template.zfull') || el).innerHTML)}</div></div>`;
+        d.innerHTML = `<div class="zoom-bar"><b>EKG</b><span><button class="btn sm" data-z="-1" aria-label="Kleiner">−</button><button class="btn sm" data-z="1" aria-label="Größer">+</button><button class="btn sm" data-x>Schließen</button></span></div><div class="zoom-body"><div class="zoom-inner">${zoomCopy((el.querySelector('template.zfull') || el).innerHTML)}</div></div>`;
         document.body.appendChild(d); d.showModal();
         let z = 1.5; const inner = d.querySelector('.zoom-inner'); const ap = () => inner.style.width = (z * 100) + '%'; ap();
         d.querySelectorAll('[data-z]').forEach(b => b.onclick = () => { z = Math.max(1, Math.min(4, z + (+b.dataset.z) * 0.5)); ap(); });
@@ -373,5 +377,5 @@ window.ET = window.ET || {};
     };
     document.addEventListener('keydown', h); setCleanup(() => { document.removeEventListener('keydown', h); if (extra) extra(); });   // extra: weiteres Aufräumen der Seite (setCleanup merkt sich nur eine Funktion)
   };
-  Object.assign(ET, { $, $$, esc, rt, pad2, rnd, pick, shuffle, app, EKG, CASES, ACTIONS, GROUPS, TARGETS, DRUGS, ACT, LVL, store, P, save, SET, applyTheme, route, render, keepSearch, navState, TABS, tabOf, hubRows, hubGroup, ico, softFocus, ask, crossSearch, FACH, fachGroups, listHTML, tableHTML, hashId, bindZoom, setCleanup, runCleanup, META, backupData, exportProgress, shareProgress, canShareFile, daysSinceBackup, needsBackup });
+  Object.assign(ET, { $, $$, esc, rt, pad2, rnd, pick, shuffle, app, EKG, CASES, ACTIONS, GROUPS, TARGETS, DRUGS, ACT, LVL, store, P, save, SET, applyTheme, route, render, keepSearch, navState, TABS, tabOf, hubRows, hubGroup, ico, softFocus, ask, crossSearch, FACH, fachGroups, listHTML, tableHTML, tradeName, nameKey, hashId, bindZoom, setCleanup, runCleanup, META, backupData, exportProgress, shareProgress, canShareFile, daysSinceBackup, needsBackup });
 })(window.ET);

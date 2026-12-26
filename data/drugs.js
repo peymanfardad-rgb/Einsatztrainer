@@ -12,6 +12,7 @@
  *   uaw      unerwünschte Arzneimittelwirkungen / Risiken
  *   ueber    Überdosierung / Gegenmaßnahmen (nur Opioide)
  *   bes      Besonderheiten / Hinweise
+ *   handel   (automatisch) Handelsnamen und Kurzformen nur für die Suche, siehe Liste HANDEL am Ende der Datei
  *   bpr      (automatisch) Krankheitsbilder / BPR, siehe Liste BPR am Ende der Datei
  *
  * Nur zu Ausbildungszwecken. Maßgeblich ist die Freigabe durch deinen Ärztlichen Leiter Rettungsdienst.
@@ -369,5 +370,14 @@
   };
   // Bereich des BPR nach Seitenzahl: Kreislaufstillstand (85–93), Leitsymptom (96–108), Krankheitsbild (ab 111)
   const area = (s) => s < 95 ? 'Kreislaufstillstand' : s < 110 ? 'Leitsymptom' : 'Krankheitsbild';
-  window.ET_DRUGS.forEach(d => { d.bpr = (BPR[d.id] || []).map(([t, s, note]) => ({ t, s, note: note || '', area: area(s) })); });
+  // Handelsnamen und Kurzformen für die Suche (Kritik 19, F2; vom Nutzer freigegeben 26.12.2026, Zuordnung in den Lehrbüchern geprüft, nur „Nalpain“ steht dort nicht).
+  // Bewusst nicht dabei: Berodual (enthält zusätzlich Fenoterol), Rectodelt (Prednison, nicht Prednisolon).
+  const HANDEL = {
+    ass: ['Aspirin', 'Aspisol'], amiodaron: ['Cordarex'], butylscopolamin: ['Buscopan'], dimenhydrinat: ['Vomex'], dimetinden: ['Fenistil'], adre: ['Suprarenin'],
+    esketamin: ['Ketanest S'], furosemid: ['Lasix'], glucagon: ['GlucaGen'], glukose: ['Traubenzucker', 'G10', 'G5'], nitro: ['Nitro', 'Nitrolingual', 'Nitrospray'],
+    heparin: ['Liquemin'], ibuprofen: ['Nurofen'], ipra: ['Atrovent'], lidocain: ['Xylocain'], metoprolol: ['Beloc'], midazolam: ['Dormicum', 'Buccolam'], morphin: ['Morphium'],
+    nalbuphin: ['Nalpain'], naloxon: ['Narcanti'], paracetamol: ['Perfalgan', 'ben-u-ron'], predni: ['Solu-Decortin H'], salbu: ['Sultanol'], sauerstoff: ['O2'],
+    txa: ['TXA', 'Cyklokapron'], urapidil: ['Ebrantil'], vel: ['Sterofundin', 'Jonosteril']
+  };
+  window.ET_DRUGS.forEach(d => { d.handel = HANDEL[d.id] || []; d.bpr = (BPR[d.id] || []).map(([t, s, note]) => ({ t, s, note: note || '', area: area(s) })); });
 })();

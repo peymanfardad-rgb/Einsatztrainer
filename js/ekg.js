@@ -210,12 +210,12 @@
       const near = beats.filter(b => b.t > ci * seg - 0.6 && b.t < (ci + 1) * seg + 0.45);   // nur Schläge, die diese Spalte berühren
       const fn = (t) => { let v = bg(t); for (const b of near) { const x = t - b.t; if (x > -0.45 && x < 0.6) v += beatV(x, b, lp); } return v; };
       paths += `<path d="${pathFor(fn, ci * seg, seg, ci * colW, ri * rowH + 17, 0.004, MMPS12)}" fill="none" stroke="var(--trace)" stroke-width=".3"/>`;
-      labels += `<text x="${ci * colW + 1.5}" y="${ri * rowH + 5}" font-size="3.2" font-weight="600" fill="var(--ink)">${ld}</text>`;
+      labels += `<text x="${ci * colW + 1.5}" y="${ri * rowH + 5}" class="ld" font-size="3.2" font-weight="600" fill="var(--ink)">${ld}</text>`;
     }));
     const rfn = (t) => { let v = bg(t); for (const b of beats) { const x = t - b.t; if (x > -0.45 && x < 0.6) v += beatV(x, b, LEADS.II); } return v; };
     paths += `<path d="${pathFor(rfn, 0, 2 * seg, 0, top + 20, 0.004, MMPS12)}" fill="none" stroke="var(--trace)" stroke-width=".3"/>`;
-    labels += `<text x="1.5" y="${top + 6}" font-size="3.2" font-weight="600" fill="var(--ink)">II</text>`;
-    labels += `<text x="${W - 1.5}" y="${H - 2}" font-size="2.6" text-anchor="end" fill="var(--muted)">50 mm/s · 10 mm/mV</text>`;
+    labels += `<text x="1.5" y="${top + 6}" class="ld" font-size="3.2" font-weight="600" fill="var(--ink)">II</text>`;
+    labels += `<text x="${W - 1.5}" y="${H - 2}" class="ldc" font-size="2.6" text-anchor="end" fill="var(--muted)">50 mm/s · 10 mm/mV</text>`;
     return `<svg class="paper twelve" viewBox="0 0 ${W} ${H}" role="img" aria-label="12-Kanal-EKG, 50 mm/s">${gridDefs(id)}
       <rect width="${W}" height="${H}" fill="var(--paper)"/><rect width="${W}" height="${H}" fill="url(#gb${id})"/>${paths}${labels}</svg>`;
   }

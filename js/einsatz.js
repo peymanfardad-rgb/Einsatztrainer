@@ -235,10 +235,10 @@ window.ET = window.ET || {};
     return `<section class="df ueben"><h3>Üben</h3><div class="row"><a class="btn primary sm" href="#/medikamente/karten/${d.id}">${esc(d.name)} üben</a><span class="note">${n} Karten inkl. Dosis-Fragen · ${k}/${n} gelernt · freies Üben, ändert keine Termine</span></div></section>`;
   }
   const HITOPEN = new Set();   // Schritt 36.1: in der Suche geöffnete Medikamente (nur diese Sitzung) – zurück aus einem Link → wieder offen
-  const drugDetails = (d, fid, fs, note) => {
+  const drugDetails = (d, fid, fs, note, tn) => {   // tn: Handelsname, über den die Suche es gefunden hat
     const key = fid + ':' + d.id, sch = fs && (X.D[d.id] || []).find(s => s.id === fs);
     const sub = [sch ? sch.l : '', note ? 'BPR: ' + note : ''].filter(Boolean).join(' · ') || (d.ind || []).filter(x => !x.startsWith('## ')).slice(0, 2).join(' · ');
-    return `<details class="panel drug" data-id="${d.id}" data-f="${fid}" data-fs="${fs || ''}" id="d-${fid}-${d.id}" ${S.open.includes(key) || (fid === 'suche' && HITOPEN.has(d.id)) ? 'open' : ''}><summary><h${fid === 'alle' ? 3 : 4} class="hb">${esc(d.name)}</h${fid === 'alle' ? 3 : 4}>${dnMark(d.id)}<span>${esc(sub)}</span></summary><div class="dbody"></div></details>`;
+    return `<details class="panel drug" data-id="${d.id}" data-f="${fid}" data-fs="${fs || ''}" id="d-${fid}-${d.id}" ${S.open.includes(key) || (fid === 'suche' && HITOPEN.has(d.id)) ? 'open' : ''}><summary><h${fid === 'alle' ? 3 : 4} class="hb">${esc(d.name)}${tn ? ` (${esc(tn)})` : ''}</h${fid === 'alle' ? 3 : 4}>${dnMark(d.id)}<span>${esc(sub)}</span></summary><div class="dbody"></div></details>`;
   };
   // Bereich → Indikationen (BPR mit Seite) → Medikamente; zusätzlich „Alle Medikamente (A–Z)“
   // Reihenfolge: „Alle Medikamente (A–Z)“ zuerst, dann Reanimation und die übrigen Bereiche
@@ -353,13 +353,13 @@ window.ET = window.ET || {};
     $('#dq').oninput = () => {
       const q = $('#dq').value.trim().toLowerCase().replace(/glukos/g, 'glucos');   // „Glukose“ findet „Glucose“
       $('#dfold').hidden = !!q; $('.msearch').classList.toggle('searching', !!q);
-      const hits = q ? items.filter(d => [d.name, d.wirkstoff, d.gruppe, ...(d.ind || []), ...(d.bpr || []).map(b => b.t), ...(X.D[d.id] || []).map(s => s.l), dnote(d.id)].join(' ').toLowerCase().includes(q)) : [];
+      const hits = q ? items.filter(d => [d.name, d.wirkstoff, d.gruppe, ...(d.ind || []), ...(d.bpr || []).map(b => b.t), ...(X.D[d.id] || []).map(s => s.l), dnote(d.id)].join(' ').toLowerCase().includes(q) || ET.tradeName(d, q)).sort((a, b) => !!ET.tradeName(b, q) - !!ET.tradeName(a, q)) : [];
       // keine Treffer: ähnliche Namen vorschlagen und zurück zur Liste A–Z (Impeccable F18)
-      const near = () => { const w = q.slice(0, 3), tok = (d) => [d.name, d.wirkstoff].join(' ').toLowerCase().split(/[\s(),/-]+/);
+      const near = () => { const w = q.slice(0, 3), tok = (d) => [d.name, d.wirkstoff, ...d.handel].join(' ').toLowerCase().split(/[\s(),/-]+/);
         const st = items.filter(d => tok(d).some(t => t.startsWith(w)));
         return (st.length ? st : w.length > 2 ? items.filter(d => tok(d).some(t => t.includes(w))) : []).slice(0, 5); };
       const none = () => { const n = near(); return `<div class="empty dnone"><p>Kein Medikament zu „${esc($('#dq').value.trim())}“ gefunden.</p>${n.length ? `<p>Meintest du: ${n.map(d => `<button type="button" class="chip" data-dq="${esc(d.name)}">${esc(d.name)}</button>`).join(' ')}</p>` : ''}<button type="button" class="btn sm" id="dqAll">Alle Medikamente A–Z zeigen</button></div>`; };
-      $('#dsearch').innerHTML = q ? (hits.length ? hits.map(d => drugDetails(d, 'suche', null)).join('') : none()) : '';
+      $('#dsearch').innerHTML = q ? (hits.length ? hits.map(d => drugDetails(d, 'suche', null, '', ET.tradeName(d, q))).join('') : none()) : '';
       $$('#dsearch details.drug').forEach(bindDrug);
       $$('#dsearch [data-dq]').forEach(b => b.onclick = () => { $('#dq').value = b.dataset.dq; $('#dq').oninput(); });
       const all = $('#dqAll'); if (all) all.onclick = () => { $('#dq').value = ''; $('#dq').oninput(); const f = $('#dfold details.folder[data-f="alle"]'); if (f) { f.open = true; f.scrollIntoView({ block: 'start' }); } };
@@ -449,7 +449,8 @@ window.ET = window.ET || {};
   const flat = (v) => Array.isArray(v) ? v.join(' ') : v || '';
   function searchIndex() {
     const out = [], add = (type, icon, name, sub, href, extra, low) => out.push({ type, icon, name, sub, href, low, n: fold(name), t: fold([name, sub, extra].join(' ')) });
-    DRUGS.forEach(d => add('Medikament', '💊', d.name, d.gruppe || '', '#/einsatz/' + d.id, [d.wirkstoff, flat(d.ind), (d.bpr || []).map(b => b.t).join(' '), (X.D[d.id] || []).map(s => s.l).join(' '), dnote(d.id)].join(' ')));
+    DRUGS.forEach(d => add('Medikament', '💊', d.name, d.gruppe || '', '#/einsatz/' + d.id, [d.wirkstoff, flat(d.ind), (d.bpr || []).map(b => b.t).join(' '), (X.D[d.id] || []).map(s => s.l).join(' '), dnote(d.id), d.handel.join(' '), d.handel.map(ET.nameKey).join(' ')].join(' ')));
+    out.forEach((e, i) => { e.drug = DRUGS[i]; });   // für den Handelsnamen am Treffer
     const SCH = (window.ET_SCHEMATA || { S: [] }).S, REF = window.ET_SCORES || [];
     REF.filter(r => !(ET.WISSEN_SCORES || {})[r.id]).forEach(r => add('Score', '🧮', r.name, r.kurz || '', '#/einsatz-scores/' + r.id, flat(r.anwendung)));
     SCH.filter(x => !REF.some(r => r.id === (x.ref || x.id))).forEach(x => add('Score', '🧮', x.name, x.id === 'si' ? 'Herzfrequenz / RR systolisch' : x.kurz || '', '#/einsatz-scores/' + x.id, ''));
@@ -463,9 +464,9 @@ window.ET = window.ET || {};
   }
   function searchHits(IDX, q) {
     const words = fold(q).split(/\s+/).filter(Boolean); if (!words.length) return [];
-    return IDX.filter(e => words.every(w => e.t.includes(w)))
+    return IDX.filter(e => words.every(w => e.t.includes(w)) || (words.length === 1 && e.drug && ET.tradeName(e.drug, q)))
       // Gleichstand: wie oft die Suchwörter im Inhalt vorkommen (zentrale Treffer zuerst, z.B. „Krampf“ → Midazolam vor Ibuprofen), dann A–Z
-      .map(e => ({ e, r: e.n.startsWith(words[0]) ? 3 : words.every(w => e.n.includes(w)) ? 2 : 1, k: words.reduce((s, w) => s + e.t.split(w).length - 1, 0) }))
+      .map(e => ({ e, r: e.n.startsWith(words[0]) || (e.drug && ET.tradeName(e.drug, q)) ? 3 : words.every(w => e.n.includes(w)) ? 2 : 1, k: words.reduce((s, w) => s + e.t.split(w).length - 1, 0) }))
       .sort((a, b) => (a.e.low ? 1 : 0) - (b.e.low ? 1 : 0) || b.r - a.r || b.k - a.k || a.e.name.localeCompare(b.e.name, 'de')).map(x => x.e);
   }
   // Kritik 14, F11: keine Treffer → ähnliche Wörter aus den Titeln vorschlagen („morfin“ → Morphin, „adrenalni“ → Adrenalin).
@@ -481,7 +482,7 @@ window.ET = window.ET || {};
   };
   const TOK = new WeakMap();
   const idxTokens = (IDX) => { if (!TOK.has(IDX)) { const m = new Map();
-    IDX.forEach(e => String(e.name).split(/[^\p{L}\p{N}]+/u).forEach(raw => { const t = fold(raw); if (t.length < 4) return; const x = m.get(t); if (x) x.n++; else m.set(t, { raw, n: 1 }); }));
+    IDX.forEach(e => [e.name].concat(e.drug ? e.drug.handel : []).join(' ').split(/[^\p{L}\p{N}]+/u).forEach(raw => { const t = fold(raw); if (t.length < 4) return; const x = m.get(t); if (x) x.n++; else m.set(t, { raw, n: 1 }); }));
     TOK.set(IDX, m); } return TOK.get(IDX); };
   function suggest(IDX, q, max = 3, more = []) {   // more: weitere Indizes nur als Wortquelle (Wissen-Suche nimmt die Einsatz-Titel dazu)
     const orig = q.trim().split(/\s+/), words = orig.map(fold), bad = words.findIndex(w => !IDX.some(e => e.t.includes(w)));
@@ -527,7 +528,7 @@ window.ET = window.ET || {};
       $('#ehub').hidden = !!q;
       hits = q ? searchHits(IDX, q) : [];
       // Kritik 13, F19: Krankheitsbilder (BPR-Vorgehen) als eigene Gruppe unter den Treffern, höchstens 3 – Medikamente / Scores bleiben oben
-      const mainH = hits.filter(e => !e.low), kbH = hits.filter(e => e.low).slice(0, 3), row = (e) => [e.href, e.icon, e.name, e.type + (e.sub ? ' · ' + e.sub : '')];
+      const mainH = hits.filter(e => !e.low), kbH = hits.filter(e => e.low).slice(0, 3), tn = (e) => e.drug && ET.tradeName(e.drug, q), row = (e) => [e.href, e.icon, e.name + (tn(e) ? ` (${tn(e)})` : ''), e.type + (e.sub ? ' · ' + e.sub : '')];
       $('#ehits').innerHTML = !q ? '' : hits.length
         ? ET.hubRows(mainH.slice(0, MAX).map(row)) + (mainH.length > MAX ? `<p class="note">${mainH.length - MAX} weitere Treffer – genauer suchen.</p>` : '')
           + (kbH.length ? `<h2 class="sh ekbh">Krankheitsbilder</h2>${ET.hubRows(kbH.map(e => [...row(e), '', 'xk']))}` : '')
