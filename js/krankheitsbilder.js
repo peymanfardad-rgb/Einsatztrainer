@@ -31,10 +31,10 @@ window.ET = window.ET || {};
   // Nur beim Nachschlagen: passende Fälle (mit Fachwissen-Quiz) und vollständiger Kompendiumstext, je Abschnitt aufklappbar
   function kbMore(it) {
     const fs = (it.faelle || []).map(id => (ET.CASES || []).find(c => c.id === id)).filter(Boolean);
-    let cases = fs.length ? `<section class="df df-ind kbfaelle"><h3>Passende Fälle</h3><ul>${fs.map(c => `<li><a href="#/fall/${c.id}">${esc(c.title)}</a>${ET.fqHas && ET.fqHas(c.id) ? ` · <a href="#/fallquiz/${c.id}">Fachwissen-Quiz</a>` : ''}</li>`).join('')}</ul></section>` : '';
+    let cases = fs.length ? `<section class="df df-ind kbfaelle"><h3>Passende Fälle</h3><ul>${fs.map(c => `<li><a href="#/fall/${c.id}">${esc(c.title)}</a>${ET.fqHas && ET.fqHas(c.id) ? `<span class="kbtr"> · </span><a href="#/fallquiz/${c.id}">Fachwissen-Quiz</a>` : ''}</li>`).join('')}</ul></section>` : '';
     // Kritik 13, F6: gleiche Diagnose in „Verdachtsdiagnose üben“ → Leitbefunde, DD, Red Flags nachlesen
     const kv = (window.ET_KV || []).find(x => x.id === it.id);
-    if (kv) cases += `<section class="df df-ind kbkv"><h3>Erkennen</h3><p><a href="#/klinische-bilder/zeige/${kv.id}">Leitbefunde, DD und Red Flags: ${esc(kv.name)}</a> · <a href="#/klinische-bilder">Verdachtsdiagnose üben</a></p></section>`;
+    if (kv) cases += `<section class="df df-ind kbkv"><h3>Erkennen</h3><p><a href="#/klinische-bilder/zeige/${kv.id}">Leitbefunde, DD und Red Flags: ${esc(kv.name)}</a><span class="kbtr"> · </span><a href="#/klinische-bilder">Verdachtsdiagnose üben</a></p></section>`;
     if (!(it.voll && it.voll.length)) return cases;
     return cases + `<details class="kbvoll"><summary>Vollständiger Text (Kompendium)</summary>
       ${it.voll.map(s => `<details class="kbsec"><summary>${esc(s.h)}</summary>${paras(s.t)}</details>`).join('')}</details>`;

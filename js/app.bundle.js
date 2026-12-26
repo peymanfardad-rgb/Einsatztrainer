@@ -30908,7 +30908,7 @@ window.ET = window.ET || {};
       const ks = Object.keys(P.days); if (ks.length > 400) ks.sort().slice(0, ks.length - 400).forEach(x => delete P.days[x]); }
     store.set('et-progress', P);
   };
-  // Angefangene Übungsrunden (Quiz, EKG, Skill; Kritik 19, F5): P.runde[<Adresse ohne „#/“>] = { at, t: Titel, d: Stand, ic: Symbol, …Daten }.
+  // Angefangene Übungsrunden (Quiz, Fachwissen-Quiz, Szenario, EKG, Skill; Kritik 19, F5): P.runde[<Adresse ohne „#/“>] = { at, t: Titel, d: Stand, ic: Symbol, …Daten }.
   // Höchstens 6, nach 7 Tagen verworfen. Fall, Klausur, Schnelltest und Sichtung haben eigene Zwischenstände.
   const runden = () => { const r = P.runde = P.runde || {}; Object.keys(r).forEach(k => { if (!(Date.now() - r[k].at < 7 * 864e5)) delete r[k]; }); return r; };
   const nachAlter = (r) => Object.keys(r).sort((a, b) => r[b].at - r[a].at);
@@ -32434,7 +32434,7 @@ window.ET = window.ET || {};
       <div class="col-l">
         <details class="panel scene" ${Object.keys(RUN.done).length ? '' : 'open'}><summary><b>Alarmierung</b><span class="scsum">${esc(c.alarm)}</span></summary><p class="alarm">${esc(c.alarm)}</p><p>${esc(c.scene)}</p></details>
         <section class="monitor" aria-label="Patientenmonitor">
-          <canvas id="mon"></canvas>
+          <canvas id="mon" role="img" aria-label="Monitorkurven; die Werte stehen als Text daneben"></canvas>
           <p class="monnc">Kurven erscheinen, sobald EKG, SpO₂ oder Kapnografie angeschlossen sind.</p>
           <div class="nums" id="nums"></div>
           <div class="mon-tools"><button class="mt" id="beep" aria-pressed="${SET.beep}">${ET.ico(SET.beep ? '🔊' : '🔈')} Ton</button><button class="mt" id="strip" hidden title="Rhythmusstreifen ausdrucken – kostet keine Zeit">${ET.ico('🖨')} Streifen drucken</button><span class="nibpw" id="nibpw" hidden><select class="mt" id="nibp" title="Automatische Blutdruckmessung – kostet keine Zeit" aria-label="Automatische Blutdruckmessung (NIBP), Intervall"><option value="0">NIBP auto: aus</option><option value="3">NIBP alle 3 min</option><option value="5">NIBP alle 5 min</option><option value="10">NIBP alle 10 min</option></select></span></div>
@@ -32820,7 +32820,7 @@ window.ET = window.ET || {};
     if (lb) {
       // Kritik 19, F1: Ergebnis zuerst, dann die Maßnahme; am Handy zwei Zeilen (css/app.css). Die Minute steht in der Uhr daneben und im Protokoll
       lb.className = 'logbar ' + (last ? last.kind + ' has' : '');
-      $('#lastlog').innerHTML = last ? `<span class="lr">${esc(String(last.x || last.b).replace(/\.\s*$/, ''))}</span>${last.x && last.b ? ` <span class="ln">– ${esc(last.b)}</span>` : ''}` : 'Noch keine Maßnahmen.';
+      $('#lastlog').innerHTML = last ? `<span class="lr">${esc(String(last.x || last.b).replace(/\.\s*$/, ''))}</span>${last.x && last.b ? ` <span class="ln">– ${esc(last.b)}</span>` : ''}` : 'Noch keine Maßnahmen.';
       const dr = $('#logdrop');
       if (!dr.hidden) { dr.innerHTML = r.log.map(l => `<li class="${l.kind}"><span class="m">${pad2(l.m)}′</span><span>${l.b ? `<b>${esc(l.b)}.</b> ` : ''}${esc(l.x)}</span></li>`).join('') || '<li>Noch keine Maßnahmen.</li>'; dr.scrollTop = dr.scrollHeight; }
     }
@@ -33473,13 +33473,17 @@ window.ET = window.ET || {};
 
   function run(c, quiz) {
     const kbIt = ET.kbForCase ? ET.kbForCase(c.id) : null, kbPool = ET.kbQuiz ? ET.kbQuiz(kbIt) : [];
-    const qs = pickRun(quiz.fragen, kbPool), res = [], poolN = quiz.fragen.length + kbPool.length;   // res[i] = Anteil richtig 0–1
+    // Zwischenstand (Kritik 19, F5): gemerkt werden die Fragen (Hash des Textes) und der Anteil richtig je Frage; fehlt eine Frage nach einem Update, beginnt das Quiz neu
+    const rk = 'fallquiz/' + c.id, alt = ET.runde.get(rk), alle = quiz.fragen.concat(kbPool), altQ = alt && alt.q.map(h => alle.find(q => hashId(q.q) === h)), da = altQ && altQ.every(Boolean) ? alt : null, ab = da ? da.res.length : -1;
+    const qs = da ? altQ : pickRun(quiz.fragen, kbPool), res = da ? da.res.slice() : [], poolN = quiz.fragen.length + kbPool.length;   // res[i] = Anteil richtig 0–1
     const src = 'Fachwissen-Quiz: ' + c.title, top = 'Fall „' + c.title + '“';
     const kbx = ET.kbBox ? ET.kbBox(kbIt) : '';   // „Alle Infos“ zum Krankheitsbild (Fahrplan 27)
     const pt = (q, p) => q.kb ? ET.rt(p) : esc(p);   // Krankheitsbild-Kernpunkte dürfen **fett** enthalten (kbQuiz entfernt es für die Checkliste)
     const deb = ET.fcHasDebrief && ET.fcHasDebrief(c.id);   // Auswertung des gerade gespielten Falls noch da → dorthin zurück
     const head = (i) => `<div class="pagehead"><a class="btn ghost sm" href="#/fall/${c.id}${deb ? '/auswertung' : ''}">← ${deb ? 'Auswertung' : 'Fall'} „${esc(c.title)}“</a><h1>Fachwissen-Quiz</h1><p>${esc(c.title)} · Frage ${i + 1} von ${qs.length}${poolN > qs.length ? ` <span class="note">(zufällig aus ${poolN})</span>` : ''}</p></div>
       <div class="qprog"><i style="width:${i / qs.length * 100}%"></i></div>`;
+    const merken = () => ET.runde.set(rk, { q: qs.map(q => hashId(q.q)), res, t: src, d: res.length < qs.length ? `Frage ${res.length + 1} von ${qs.length}` : 'Alle Fragen beantwortet, Auswertung ansehen', ic: '🎓' });
+    const weiterab = (i) => { if (i !== ab) return; $('.qprog').insertAdjacentHTML('afterend', ET.runde.hinweis(`Du machst bei Frage ${i + 1} weiter.`)); $('#rneu').onclick = () => { ET.runde.del(rk); render(); }; };
     const show = (i) => {
       if (i >= qs.length) return finish();
       const q = qs[i];
@@ -33488,12 +33492,12 @@ window.ET = window.ET || {};
         app().innerHTML = head(i) + `<section class="panel quiz"><p class="eyebrow">Multiple Choice</p><h2 class="qq">${esc(q.q)}</h2>
           <p class="note">Eine oder mehrere Antworten sind richtig.</p>
           <div class="mc">${o.map((x, n) => `<button type="button" class="mco" data-j="${n}" aria-pressed="false"><span class="box"></span><span>${esc(x)}</span></button>`).join('')}</div>
-          <div class="row"><button class="btn primary" id="chk" disabled>Prüfen</button></div><div id="fb" role="status" aria-live="polite"></div></section>`;
+          <div class="row"><button class="btn primary" id="chk" disabled>Prüfen</button></div><div id="fb" role="status" aria-live="polite"></div></section>`; weiterab(i);
         $$('.mco').forEach(b => b.onclick = () => { if (b.disabled) return; const j = +b.dataset.j; sel.has(j) ? sel.delete(j) : sel.add(j); b.classList.toggle('on', sel.has(j)); b.setAttribute('aria-pressed', sel.has(j)); $('#chk').disabled = !sel.size; });
         $('#chk').onclick = () => {
           const ok = k.length === sel.size && k.every(n => sel.has(n));
           $$('.mco').forEach(b => { const j = +b.dataset.j, r = k.includes(j), s = sel.has(j); b.disabled = true; b.classList.add(r && s ? 'right' : r ? 'missed' : s ? 'wrong' : 'neutral'); });
-          $('#chk').hidden = true; res[i] = ok ? 1 : 0;
+          $('#chk').hidden = true; res[i] = ok ? 1 : 0; merken();
           if (!ok) gapAdd(`fq:${c.id}:${hashId(q.q)}`, { src, top, front: q.q, back: okList(q.o, q.k) + `<p>${esc(q.e)}</p>`, mc: { q: q.q, o: q.o, k: q.k, e: q.e } });
           $('#fb').innerHTML = `<div class="fb ${ok ? 'ok' : 'no'}"><h3>${ok ? 'Richtig!' : 'Nicht ganz – richtig ist:'}</h3>${ok ? '' : okList(q.o, q.k)}<p>${esc(q.e)}</p><p class="note">Quelle: ${esc(q.src)}</p>${kbx}
             <button class="btn primary" id="nq">${i + 1 < qs.length ? 'Weiter' : 'Auswertung'}</button></div>`;
@@ -33507,15 +33511,16 @@ window.ET = window.ET || {};
             <p class="note"><b>Selbstcheck:</b> Welche Kernpunkte hattest du (sinngemäß)?</p>
             <div class="fqpts">${q.punkte.map((p, n) => `<label class="fqp"><input type="checkbox" data-n="${n}"><span>${pt(q, p)}</span></label>`).join('')}</div>
             <p class="note">Quelle: ${esc(q.src)}</p>${kbx}<button class="btn primary" id="nq">${i + 1 < qs.length ? 'Weiter' : 'Auswertung'}</button></div></section>`;
-        $('#rev').onclick = () => { $('#rev').hidden = true; $('#fqans').hidden = false; };
+        weiterab(i); $('#rev').onclick = () => { $('#rev').hidden = true; $('#fqans').hidden = false; };
         $('#nq').onclick = () => {
-          const r = $$('.fqp input:checked').length / q.punkte.length; res[i] = r;
+          const r = $$('.fqp input:checked').length / q.punkte.length; res[i] = r; merken();
           if (r < 0.6) gapAdd(`fw:${c.id}:${hashId(q.q)}`, { src, top, front: q.q, back: q.kb ? `<ul>${q.punkte.map(p => `<li>${esc(p)}</li>`).join('')}</ul>${q.mustHtml}` : `<p>${esc(q.muster)}</p><ul>${q.punkte.map(p => `<li>${esc(p)}</li>`).join('')}</ul>` });
           show(i + 1);
         };
       }
     };
     const finish = () => {
+      ET.runde.del(rk);
       const pct = Math.round(res.reduce((s, r) => s + (r || 0), 0) / qs.length * 100), prev = best(c.id), newBest = prev == null || pct > prev;
       if (newBest) { P.fallquiz[c.id] = pct; }
       save();
@@ -33524,12 +33529,12 @@ window.ET = window.ET || {};
           <div class="meter"><i class="${pct >= 85 ? 'good' : pct >= 60 ? 'warn' : 'bad'}" style="width:${pct}%"></i></div>
           <p>${prev == null ? '<span class="tag">Erster Versuch</span> ' : newBest ? '<span class="tag good">Neuer Bestwert</span> ' : `Bestwert ${prev} %. `}Falsches und unsichere Warum-Fragen liegen jetzt in der Wissenslücke (Heute → Wiederholen).</p>
           <div class="row center"><a class="btn primary" href="#/fallquiz/${c.id}" id="again">Quiz nochmal</a>${deb ? `<a class="btn" href="#/fall/${c.id}/auswertung">Zur Fall-Auswertung</a>` : ''}<a class="btn" href="#/fall/${c.id}">Fall nochmal spielen</a><a class="btn ghost" href="#/faelle">Fälle</a></div></section>
-        <section class="panel"><h3>Deine Antworten</h3><ul class="checks">${qs.map((q, i) => { const r = res[i] || 0, cl = r >= 1 ? 'ok' : r >= 0.6 ? 'part' : 'no';
+        <section class="panel"><h2 class="sh">Deine Antworten</h2><ul class="checks">${qs.map((q, i) => { const r = res[i] || 0, cl = r >= 1 ? 'ok' : r >= 0.6 ? 'part' : 'no';
           return `<li class="${cl}"><span class="ic">${cl === 'ok' ? '✓' : cl === 'part' ? '◐' : '✗'}</span><span>${esc(q.q)}<span class="why">${q.t === 'mc' ? 'Multiple Choice' : `${q.kb ? 'Krankheitsbild' : 'Warum'} · ${Math.round(r * q.punkte.length)}/${q.punkte.length} Kernpunkte`}</span></span><span class="pts">${Math.round(r * 100)} %</span></li>`; }).join('')}</ul>
           <p class="note">Quellen: ${esc(quiz.quellen.concat(kbPool.length ? [kbPool[0].src] : []).join(' · '))}${quiz.stand ? ' · Stand ' + esc(quiz.stand) : ''}</p></section>`;
       $('#again').onclick = (e) => { e.preventDefault(); render(); };
     };
-    show(0);
+    show(da ? ab : 0);
   }
 
   Object.assign(ET, { fqHas: has, fqBest: best, fqLoad: load, fqValidate: validate, FALLQUIZ: FQ });
@@ -33599,7 +33604,10 @@ window.ET = window.ET || {};
   route(/^\/szenario\/([\w-]+)$/, (id) => {
     const s = byId(id);
     if (!s) { location.hash = '#/faelle'; return; }
-    const qs = s.fragen, res = [];
+    // Zwischenstand (Kritik 19, F5): die Fragen haben eine feste Reihenfolge; sig = Hash aller Fragen, nach einer Änderung beginnt das Szenario neu
+    const rk = 'szenario/' + s.id, sig = hashId(s.fragen.map(q => q.q).join('|')), alt = ET.runde.get(rk), da = alt && alt.sig === sig ? alt : null;
+    const qs = s.fragen, res = da ? da.res.slice() : [];
+    const merken = () => ET.runde.set(rk, { sig, res, t: 'Szenario: ' + s.title, d: res.length < qs.length ? `Frage ${res.length + 1} von ${qs.length}` : 'Alle Fragen beantwortet, Auswertung ansehen', ic: '⚖️' });
     const src = 'Szenario: ' + s.title, top = 'Szenario „' + s.title + '“';
     const head = (i) => `<div class="pagehead"><a class="btn ghost sm" href="#/faelle">← Fälle</a><h1>${esc(s.title)}</h1><p>Entscheidungs-Szenario · ${i < 0 ? qs.length + ' Fragen' : `Frage ${i + 1} von ${qs.length}`}</p></div>
       ${i < 0 ? '' : `<div class="qprog"><i style="width:${i / qs.length * 100}%"></i></div>`}`;
@@ -33617,7 +33625,7 @@ window.ET = window.ET || {};
         $('#chk').onclick = () => {
           const ok = k.length === sel.size && k.every(n => sel.has(n));
           $$('.mco').forEach(b => { const j = +b.dataset.j, r = k.includes(j), x = sel.has(j); b.disabled = true; b.classList.add(r && x ? 'right' : r ? 'missed' : x ? 'wrong' : 'neutral'); });
-          $('#chk').hidden = true; res[i] = ok ? 1 : 0;
+          $('#chk').hidden = true; res[i] = ok ? 1 : 0; merken();
           if (!ok) gapAdd(`sz:${s.id}:${hashId(q.q)}`, { src, top, front: q.q, back: okList(q.o, q.k) + `<p>${esc(q.e)}</p>`, mc: { q: q.q, o: q.o, k: q.k, e: q.e } });
           $('#fb').innerHTML = `<div class="fb ${ok ? 'ok' : 'no'}"><h3>${ok ? 'Richtig!' : 'Nicht ganz – richtig ist:'}</h3>${ok ? '' : okList(q.o, q.k)}<p>${esc(q.e)}</p><p class="note">Quelle: ${esc(q.src)}</p>
             <button class="btn primary" id="nq">${i + 1 < qs.length ? 'Weiter' : 'Auswertung'}</button></div>`;
@@ -33633,13 +33641,14 @@ window.ET = window.ET || {};
             <p class="note">Quelle: ${esc(q.src)}</p><button class="btn primary" id="nq">${i + 1 < qs.length ? 'Weiter' : 'Auswertung'}</button></div></section>`;
         $('#rev').onclick = () => { $('#rev').hidden = true; $('#fqans').hidden = false; };
         $('#nq').onclick = () => {
-          const r = $$('.fqp input:checked').length / q.punkte.length; res[i] = r;
+          const r = $$('.fqp input:checked').length / q.punkte.length; res[i] = r; merken();
           if (r < 0.6) gapAdd(`sw:${s.id}:${hashId(q.q)}`, { src, top, front: q.q, back: `<p>${esc(q.muster)}</p><ul>${q.punkte.map(p => `<li>${esc(p)}</li>`).join('')}</ul>` });
           show(i + 1);
         };
       }
     };
     const finish = () => {
+      ET.runde.del(rk);
       const pct = Math.round(res.reduce((x, r) => x + (r || 0), 0) / qs.length * 100), prev = best(s.id), newBest = prev == null || pct > prev;
       if (newBest) P.szenarien[s.id] = pct;
       save();
@@ -33649,16 +33658,17 @@ window.ET = window.ET || {};
           <div class="meter"><i class="${pct >= 85 ? 'good' : pct >= 60 ? 'warn' : 'bad'}" style="width:${pct}%"></i></div>
           <p>${prev == null ? '<span class="tag">Erster Versuch</span> ' : newBest ? '<span class="tag good">Neuer Bestwert</span> ' : `Bestwert ${prev} %. `}Falsches und unsichere Warum-Fragen liegen jetzt in der Wissenslücke (Heute → Wiederholen).</p>
           <div class="row center"><a class="btn primary" href="#/szenario/${s.id}" id="again">Nochmal</a><a class="btn ghost" href="#/faelle">Fälle</a></div></section>
-        ${s.merke && s.merke.length ? `<section class="panel"><h3>Merke</h3><ul>${s.merke.map(m => `<li>${esc(m)}</li>`).join('')}</ul></section>` : ''}
-        <section class="panel"><h3>Deine Antworten</h3><ul class="checks">${qs.map((q, i) => { const r = res[i] || 0, cl = r >= 1 ? 'ok' : r >= 0.6 ? 'part' : 'no';
+        ${s.merke && s.merke.length ? `<section class="panel"><h2 class="sh">Merke</h2><ul>${s.merke.map(m => `<li>${esc(m)}</li>`).join('')}</ul></section>` : ''}
+        <section class="panel"><h2 class="sh">Deine Antworten</h2><ul class="checks">${qs.map((q, i) => { const r = res[i] || 0, cl = r >= 1 ? 'ok' : r >= 0.6 ? 'part' : 'no';
           return `<li class="${cl}"><span class="ic">${cl === 'ok' ? '✓' : cl === 'part' ? '◐' : '✗'}</span><span>${esc(q.q)}<span class="why">${q.t === 'mc' ? 'Multiple Choice' : `Warum · ${Math.round(r * q.punkte.length)}/${q.punkte.length} Kernpunkte`}</span></span><span class="pts">${Math.round(r * 100)} %</span></li>`; }).join('')}</ul>
           ${links.length ? `<p class="note">Passend dazu: ${links.map(([t, h]) => `<a href="${h}">${esc(t)}</a>`).join(' · ')}</p>` : ''}
           <p class="note">Quellen: ${esc(s.quellen.join(' · '))}${s.stand ? ' · Stand ' + esc(s.stand) : ''}</p></section>`;
       $('#again').onclick = (e) => { e.preventDefault(); render(); };
     };
     app().innerHTML = head(-1) + `<section class="panel szstory"><p class="eyebrow">Ausgangslage</p>${para(s.szene)}</section>
-      <div class="row"><button class="btn primary" id="szgo">Los geht’s</button>${best(s.id) != null ? `<span class="note">Bestwert ${best(s.id)} %</span>` : ''}</div>`;
-    $('#szgo').onclick = () => show(0);
+      <div class="row"><button class="btn primary" id="szgo">${!da ? 'Los geht’s' : res.length < qs.length ? `Weitermachen, Frage ${res.length + 1}` : 'Auswertung ansehen'}</button>${da ? '<button type="button" class="btn" id="rneu">Neu beginnen</button>' : ''}${best(s.id) != null ? `<span class="note">Bestwert ${best(s.id)} %</span>` : ''}</div>`;
+    $('#szgo').onclick = () => show(res.length);
+    if ($('#rneu')) $('#rneu').onclick = () => { ET.runde.del(rk); render(); };
   });
 
   Object.assign(ET, { SZENARIEN: SZ, szValidate: validate, szFolderHTML: folderHTML, szSearch: search, szCard: card, szBest: best });
@@ -34085,10 +34095,10 @@ window.ET = window.ET || {};
   // Nur beim Nachschlagen: passende Fälle (mit Fachwissen-Quiz) und vollständiger Kompendiumstext, je Abschnitt aufklappbar
   function kbMore(it) {
     const fs = (it.faelle || []).map(id => (ET.CASES || []).find(c => c.id === id)).filter(Boolean);
-    let cases = fs.length ? `<section class="df df-ind kbfaelle"><h3>Passende Fälle</h3><ul>${fs.map(c => `<li><a href="#/fall/${c.id}">${esc(c.title)}</a>${ET.fqHas && ET.fqHas(c.id) ? ` · <a href="#/fallquiz/${c.id}">Fachwissen-Quiz</a>` : ''}</li>`).join('')}</ul></section>` : '';
+    let cases = fs.length ? `<section class="df df-ind kbfaelle"><h3>Passende Fälle</h3><ul>${fs.map(c => `<li><a href="#/fall/${c.id}">${esc(c.title)}</a>${ET.fqHas && ET.fqHas(c.id) ? `<span class="kbtr"> · </span><a href="#/fallquiz/${c.id}">Fachwissen-Quiz</a>` : ''}</li>`).join('')}</ul></section>` : '';
     // Kritik 13, F6: gleiche Diagnose in „Verdachtsdiagnose üben“ → Leitbefunde, DD, Red Flags nachlesen
     const kv = (window.ET_KV || []).find(x => x.id === it.id);
-    if (kv) cases += `<section class="df df-ind kbkv"><h3>Erkennen</h3><p><a href="#/klinische-bilder/zeige/${kv.id}">Leitbefunde, DD und Red Flags: ${esc(kv.name)}</a> · <a href="#/klinische-bilder">Verdachtsdiagnose üben</a></p></section>`;
+    if (kv) cases += `<section class="df df-ind kbkv"><h3>Erkennen</h3><p><a href="#/klinische-bilder/zeige/${kv.id}">Leitbefunde, DD und Red Flags: ${esc(kv.name)}</a><span class="kbtr"> · </span><a href="#/klinische-bilder">Verdachtsdiagnose üben</a></p></section>`;
     if (!(it.voll && it.voll.length)) return cases;
     return cases + `<details class="kbvoll"><summary>Vollständiger Text (Kompendium)</summary>
       ${it.voll.map(s => `<details class="kbsec"><summary>${esc(s.h)}</summary>${paras(s.t)}</details>`).join('')}</details>`;
@@ -35768,7 +35778,7 @@ window.ET = window.ET || {};
       <div class="logbar" id="clogbar" role="button" tabindex="0" aria-controls="clogp"><span class="lgt">Protokoll</span><span class="lastlog" id="clast">Noch nichts passiert.</span></div></div>
     <div class="cpr"><div class="stack c-a">
       <details class="panel scene" ${CR.log.length ? '' : 'open'}><summary><b>Alarmierung</b><span class="scsum">${esc(s.alarm)}</span></summary><p class="alarm">${esc(s.alarm)}</p><p>${esc(s.scene)}</p><p class="note">${s.mode === 'pls' ? 'BPR Reanimation Kinder – PLS' : 'BPR Reanimation Erwachsene – ALS'} · ca. ${s.kg} kg</p></details>
-      <section class="monitor" aria-label="Defibrillator-Monitor"><canvas id="mon"></canvas><p class="monnc">Die Kurve erscheint, sobald die Defi-Elektroden kleben.</p><div class="nums" id="cnums"></div></section>
+      <section class="monitor" aria-label="Defibrillator-Monitor"><canvas id="mon" role="img" aria-label="EKG-Kurve am Defibrillator"></canvas><p class="monnc">Die Kurve erscheint, sobald die Defi-Elektroden kleben.</p><div class="nums" id="cnums"></div></section>
       </div>
       <div class="stack c-b"><div class="casetools"><button type="button" class="btn sm" id="cundo" aria-keyshortcuts="Z" disabled>Rückgängig</button></div><div class="sr-only" id="clive" role="status" aria-live="polite"></div><p class="hint kbdh">Tastatur: <kbd>Z</kbd> Rückgängig · <kbd>P</kbd> Protokoll</p><div id="cmain"></div><div class="acts" id="cacts"></div><p class="hint">Jede Maßnahme kostet Zeit; während eines Zyklus laufen die Kompressionen weiter. Medikamente brauchen einen Zugang.</p></div>
       <section class="panel log c-c" id="clogp"><h2 class="sh">Protokoll</h2><ol id="clog"></ol></section>
@@ -37000,13 +37010,13 @@ window.ET = window.ET || {};
     if (!ex) {
       app().innerHTML = `<div class="pagehead"><a class="btn ghost sm" href="#/pruefung">← Prüfung</a><h1>Schnelltest</h1><p>Zum Testen deines Stands: ein Fallbeispiel (praktisch), ${QN} Fragen aus allen 10 Themenfeldern in ${QTIME / 60} Minuten (schriftlich) und ein Megacode (Reanimation). Am Ende bekommst du einen Bericht mit deinen Stärken und Lücken.</p></div>
         <section class="panel"><div class="row"><button class="btn primary big" id="start">Schnelltest starten</button></div><p class="note"><b>Dauer:</b> etwa ${QTIME / 60 + 20} Minuten – Fall ca. 10, schriftlich ${QTIME / 60}, Megacode ca. 10. <b>Pause:</b> jederzeit. Verlässt du den schriftlichen Teil, hält die Uhr an.</p><p class="note">Die Stationen kannst du in beliebiger Reihenfolge machen. Trainingsziel: jede Station mindestens 70 %. Falsche Antworten landen in der Wissenslücke.</p></section>
-        ${hist.length ? `<section class="panel"><h3>Bisherige Schnelltests</h3><ul class="checks">${hist.map((h, k) => `<li class="${h.pass ? 'ok' : 'no'}"><span class="ic">${h.pass ? '✓' : '✗'}</span><span>${new Date(h.at).toLocaleDateString('de-DE')}<span class="why">Fall ${h.case} % · Fragen ${h.quiz} % · Megacode ${h.cpr} %${h.qz ? ` · <a href="#/pruefung/bericht/${P.exams.length - 1 - k}">Bericht ansehen</a>` : ''}</span></span><span class="pts">${h.total} %</span></li>`).join('')}</ul></section>` : ''}`;
+        ${hist.length ? `<section class="panel"><h2 class="sh">Bisherige Schnelltests</h2><ul class="checks">${hist.map((h, k) => `<li class="${h.pass ? 'ok' : 'no'}"><span class="ic">${h.pass ? '✓' : '✗'}</span><span>${new Date(h.at).toLocaleDateString('de-DE')}<span class="why">Fall ${h.case} % · Fragen ${h.quiz} % · Megacode ${h.cpr} %${h.qz ? ` · <a href="#/pruefung/bericht/${P.exams.length - 1 - k}">Bericht ansehen</a>` : ''}</span></span><span class="pts">${h.total} %</span></li>`).join('')}</ul></section>` : ''}`;
       $('#start').onclick = () => { newExam(); render(); };
       return;
     }
     const st = stations(ex), all = st.every(s => s.pct != null);
     app().innerHTML = `<div class="pagehead"><a class="btn ghost sm" href="#/pruefung">← Prüfung</a><h1>Schnelltest</h1><p>Gestartet ${new Date(ex.at).toLocaleString('de-DE', { dateStyle: 'short', timeStyle: 'short' })}. Bearbeite alle drei Stationen.</p></div>
-      <div class="cards">${st.map((s, i) => `<a class="case" href="${s.href}"><div class="case-top"><span class="tag">Station ${i + 1}</span>${s.pct != null ? `<span class="best ${s.pct >= 70 ? 'good' : 'bad'}">${s.pct} %</span>` : ''}</div><h3>${esc(s.t)}</h3><p>${esc(s.d)}</p><div class="case-bot"><span class="go">${s.pct != null ? 'Erledigt' : 'Starten'}</span></div></a>`).join('')}</div>
+      <h2 class="sr-only">Stationen</h2><div class="cards">${st.map((s, i) => `<a class="case" href="${s.href}"><div class="case-top"><span class="tag">Station ${i + 1}</span>${s.pct != null ? `<span class="best ${s.pct >= 70 ? 'good' : 'bad'}">${s.pct} %</span>` : ''}</div><h3>${esc(s.t)}</h3><p>${esc(s.d)}</p><div class="case-bot"><span class="go">${s.pct != null ? 'Erledigt' : 'Starten'}</span></div></a>`).join('')}</div>
       <div class="row">${all ? '<button class="btn primary big" id="fin">Ergebnis ansehen</button>' : '<p class="note">Das Ergebnis siehst du, sobald alle drei Stationen erledigt sind.</p>'}<button class="btn ghost" id="abort">Schnelltest verwerfen</button></div>`;
     if (all) $('#fin').onclick = () => finish();
     $('#abort').onclick = async () => { if (await ET.ask('Diesen Schnelltest verwerfen? Die Ergebnisse sind dann weg.', 'Verwerfen', 'Weitermachen', 'weg')) { delete P.exam; save(); examBar(); render(); } };
@@ -37087,18 +37097,18 @@ window.ET = window.ET || {};
       <section class="panel center"><div class="score">${total}<small> % gesamt</small></div><div class="meter"><i class="${pass ? 'good' : 'bad'}" style="width:${total}%"></i></div>
         <p class="verdict">${pass ? '✓ Trainingsziel erreicht: jede Station mindestens 70 %.' : '✗ Trainingsziel noch nicht erreicht: mindestens eine Station unter 70 %.'}</p></section>
       <div class="result"><div class="stack">
-        <section class="panel"><h3>Stationen</h3><ul class="checks">
+        <section class="panel"><h2 class="sh">Stationen</h2><ul class="checks">
           <li class="${cs >= 70 ? 'ok' : 'no'}"><span class="ic">1</span><span>Fallbeispiel<span class="why">${esc(c ? c.title : '')}</span></span><span class="pts">${cs} %</span></li>
           <li class="${qz.pct >= 70 ? 'ok' : 'no'}"><span class="ic">2</span><span>Schriftlich<span class="why">${qz.right}/${qz.n} richtig in ${mmss(qz.sec)}</span></span><span class="pts">${qz.pct} %</span></li>
           <li class="${cp >= 70 ? 'ok' : 'no'}"><span class="ic">3</span><span>Megacode<span class="why">${esc(s ? s.title : '')}</span></span><span class="pts">${cp} %</span></li></ul></section>
-        <section class="panel"><h3>Schriftlich nach Themenfeld</h3><ul class="checks">${per.map(x => `<li class="${!x.n ? 'none' : x.r / x.n >= 0.67 ? 'ok' : 'no'}"><span class="ic">${x.f.n}</span><span>${esc(x.f.name)}</span><span class="pts">${x.r}/${x.n}</span></li>`).join('')}</ul></section>
+        <section class="panel"><h2 class="sh">Schriftlich nach Themenfeld</h2><ul class="checks">${per.map(x => `<li class="${!x.n ? 'none' : x.r / x.n >= 0.67 ? 'ok' : 'no'}"><span class="ic">${x.f.n}</span><span>${esc(x.f.name)}</span><span class="pts">${x.r}/${x.n}</span></li>`).join('')}</ul></section>
       </div><div class="stack">
-        <section class="panel"><h3>Nächste Schritte</h3><ul class="teach">
+        <section class="panel"><h2 class="sh">Nächste Schritte</h2><ul class="teach">
           ${weak.map(x => `<li>Themenfeld ${x.f.n} (${esc(x.f.name)}): <a href="#/lernen/quiz/${x.f.id}/10">Quiz üben</a></li>`).join('')}
           ${cs < 70 && c ? `<li>Fall wiederholen: <a href="#/fall/${c.id}">${esc(c.title)}</a></li>` : ''}
           ${cp < 70 && s ? `<li>Megacode wiederholen: <a href="#/reanimation/megacode/${s.id}">${esc(s.title)}</a></li>` : ''}
           <li>Falsche Antworten liegen in der <a href="#/luecken">Wissenslücke</a>.</li></ul></section>
-        ${qz.wrong.length ? `<section class="panel"><h3>Falsch beantwortet (${qz.wrong.length})</h3><ul class="teach">${qz.wrong.map(w => `<li><b>${esc(w.q)}</b><br>Richtig: ${w.a.map(esc).join(' · ')}</li>`).join('')}</ul></section>` : ''}
+        ${qz.wrong.length ? `<section class="panel"><h2 class="sh">Falsch beantwortet (${qz.wrong.length})</h2><ul class="teach">${qz.wrong.map(w => `<li><b>${esc(w.q)}</b><br>Richtig: ${w.a.map(esc).join(' · ')}</li>`).join('')}</ul></section>` : ''}
       </div></div>`;
   }
 
@@ -38401,7 +38411,7 @@ window.ET_ANLEITUNG = {
         '**Fall spielen:** Alarmierung lesen, Patient untersuchen (<c>ABCDE), Maßnahmen und Medikamente wählen, übergeben nach SINNHAFT. Thorax und Abdomen untersuchst du Schritt für Schritt: „Thorax untersuchen (IPPAF)“ unter B, „Abdomen untersuchen (IAPPF)“ unter E – jeder Schritt einzeln, der Befund steht direkt beim Schritt. Beim Bauch erst hören, dann tasten. Medikamente stehen nach Indikation gruppiert, oben die zuletzt gegebenen; ob die Dosis abgefragt wird, stellst du unter Fall-Einstellungen ein. Braucht ein Medikament einen Zugang und es liegt noch keiner, bietet die App „Zugang legen“ an. Am Handy steht das Ergebnis der letzten Maßnahme oben neben der Uhr; Antippen öffnet das ganze Protokoll. Der Monitor zeigt Kurven, sobald EKG, SpO₂ oder Kapnografie angeschlossen sind. Während Fall, Megacode und schriftlicher Prüfung ist die Tab-Leiste ausgeblendet. Auf dem Handy zeigt die Leiste oben neue Befunde (sie blinkt kurz; Hinweise und Fehler erscheinen zusätzlich unten über der Fall-Leiste – Antippen öffnet das Protokoll) und die Vitalwerte, sobald der Monitor aus dem Bild scrollt, und die Leiste unten hat Rückgängig, den Sprung zwischen Monitor und Maßnahmen und die Übergabe („Fall neu starten“ steht unter Fall-Einstellungen); fehlen bei der Übergabe Verdachtsdiagnose oder Transportziel, fragt die App einmal nach. „Abbrechen ohne Wertung“ (in der Übergabe und unter Fall-Einstellungen) beendet den Fall, ohne dass er zählt. Am Computer gehen Tasten: / Maßnahme suchen, Z Rückgängig, P Protokoll, E Einschätzung, U Übergabe.',
         '**Kritisch oder nicht?** Du entscheidest zweimal. Zu Beginn der Ersteindruck: „potenziell kritisch“ oder „potenziell nicht kritisch“ – nur nach dem, was du siehst. Nach dem xABCDE legst du dich mit dem Knopf „Einschätzung“ über den Maßnahmen fest: kritisch, zeitkritisch oder nicht kritisch. Gemeint ist der Zustand beim Eintreffen. Erst dann kommt die Auflösung für beides. Spätestens vor der Übergabe fragt die App danach. Ausschalten kannst du beide Fragen unter Fall-Einstellungen.',
         '**Auswertung lesen:** oben dein Ergebnis mit „Nochmal spielen“ (ab 65 %: Fachwissen-Quiz) und „Nächster Fall“; Quiz, Zufallsfall und passende Skills stehen unter „Weiter üben“. Darunter „Gut gemacht“ (bis zu drei erfüllte Punkte), dann „Beim nächsten Mal zuerst“ – zuerst, was dem Patienten geschadet hat, dann die bis zu drei Punkte, die am meisten gekostet haben; alle Bewertungspunkte zum Aufklappen. Dazu die Musterübergabe. Die Auswertung bleibt gespeichert (auch nach Neuladen); ältere öffnest du im Profil unter „Letzte Fälle“.',
-        '**Unterbrechen:** Fall, Themenfeld-Quiz, EKG-Runde, Skill, Sichtung und Prüfungsaufgaben kannst du jederzeit verlassen. Beim nächsten Öffnen geht es an derselben Stelle weiter; ein angefangenes Quiz, eine EKG-Runde oder ein Skill steht 7 Tage lang auf Heute unter „Weitermachen“.',
+        '**Unterbrechen:** Fall, Quiz, Szenario, EKG-Runde, Skill, Sichtung und Prüfungsaufgaben kannst du jederzeit verlassen. Beim nächsten Öffnen geht es an derselben Stelle weiter; die zuletzt angefangene Runde (Quiz, Szenario, EKG oder Skill) steht auf Heute unter „Weitermachen“. Nach 7 Tagen beginnt sie neu.',
         '**Wissenslücke:** Jeder Fehler aus Fällen, Quiz und Prüfung landet automatisch dort und kommt wieder, bis er sitzt.',
         '**Karteikarten:** Planung wie bei Anki (FSRS). Nach „Antwort zeigen“ bewertest du mit Nochmal / Schwer / Gut / Einfach – die App plant die nächste Wiederholung. Alle Karten der App stehen in einem gemeinsamen Plan: unter Heute → „Wiederholen“ und unter Wissen → „Karteikarten“; im Themenfeld lernst du nur die Karten dieses Themenfelds.',
         '**XP und Level:** Für Fälle, Quiz und Karten gibt es XP. Level, Abzeichen und deine Lernserie (Flamme = Tage in Folge – nur Tage, an denen du wirklich gelernt hast) siehst du im Profil.'

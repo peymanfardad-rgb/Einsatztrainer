@@ -73,13 +73,17 @@ window.ET = window.ET || {};
 
   function run(c, quiz) {
     const kbIt = ET.kbForCase ? ET.kbForCase(c.id) : null, kbPool = ET.kbQuiz ? ET.kbQuiz(kbIt) : [];
-    const qs = pickRun(quiz.fragen, kbPool), res = [], poolN = quiz.fragen.length + kbPool.length;   // res[i] = Anteil richtig 0–1
+    // Zwischenstand (Kritik 19, F5): gemerkt werden die Fragen (Hash des Textes) und der Anteil richtig je Frage; fehlt eine Frage nach einem Update, beginnt das Quiz neu
+    const rk = 'fallquiz/' + c.id, alt = ET.runde.get(rk), alle = quiz.fragen.concat(kbPool), altQ = alt && alt.q.map(h => alle.find(q => hashId(q.q) === h)), da = altQ && altQ.every(Boolean) ? alt : null, ab = da ? da.res.length : -1;
+    const qs = da ? altQ : pickRun(quiz.fragen, kbPool), res = da ? da.res.slice() : [], poolN = quiz.fragen.length + kbPool.length;   // res[i] = Anteil richtig 0–1
     const src = 'Fachwissen-Quiz: ' + c.title, top = 'Fall „' + c.title + '“';
     const kbx = ET.kbBox ? ET.kbBox(kbIt) : '';   // „Alle Infos“ zum Krankheitsbild (Fahrplan 27)
     const pt = (q, p) => q.kb ? ET.rt(p) : esc(p);   // Krankheitsbild-Kernpunkte dürfen **fett** enthalten (kbQuiz entfernt es für die Checkliste)
     const deb = ET.fcHasDebrief && ET.fcHasDebrief(c.id);   // Auswertung des gerade gespielten Falls noch da → dorthin zurück
     const head = (i) => `<div class="pagehead"><a class="btn ghost sm" href="#/fall/${c.id}${deb ? '/auswertung' : ''}">← ${deb ? 'Auswertung' : 'Fall'} „${esc(c.title)}“</a><h1>Fachwissen-Quiz</h1><p>${esc(c.title)} · Frage ${i + 1} von ${qs.length}${poolN > qs.length ? ` <span class="note">(zufällig aus ${poolN})</span>` : ''}</p></div>
       <div class="qprog"><i style="width:${i / qs.length * 100}%"></i></div>`;
+    const merken = () => ET.runde.set(rk, { q: qs.map(q => hashId(q.q)), res, t: src, d: res.length < qs.length ? `Frage ${res.length + 1} von ${qs.length}` : 'Alle Fragen beantwortet, Auswertung ansehen', ic: '🎓' });
+    const weiterab = (i) => { if (i !== ab) return; $('.qprog').insertAdjacentHTML('afterend', ET.runde.hinweis(`Du machst bei Frage ${i + 1} weiter.`)); $('#rneu').onclick = () => { ET.runde.del(rk); render(); }; };
     const show = (i) => {
       if (i >= qs.length) return finish();
       const q = qs[i];
@@ -88,12 +92,12 @@ window.ET = window.ET || {};
         app().innerHTML = head(i) + `<section class="panel quiz"><p class="eyebrow">Multiple Choice</p><h2 class="qq">${esc(q.q)}</h2>
           <p class="note">Eine oder mehrere Antworten sind richtig.</p>
           <div class="mc">${o.map((x, n) => `<button type="button" class="mco" data-j="${n}" aria-pressed="false"><span class="box"></span><span>${esc(x)}</span></button>`).join('')}</div>
-          <div class="row"><button class="btn primary" id="chk" disabled>Prüfen</button></div><div id="fb" role="status" aria-live="polite"></div></section>`;
+          <div class="row"><button class="btn primary" id="chk" disabled>Prüfen</button></div><div id="fb" role="status" aria-live="polite"></div></section>`; weiterab(i);
         $$('.mco').forEach(b => b.onclick = () => { if (b.disabled) return; const j = +b.dataset.j; sel.has(j) ? sel.delete(j) : sel.add(j); b.classList.toggle('on', sel.has(j)); b.setAttribute('aria-pressed', sel.has(j)); $('#chk').disabled = !sel.size; });
         $('#chk').onclick = () => {
           const ok = k.length === sel.size && k.every(n => sel.has(n));
           $$('.mco').forEach(b => { const j = +b.dataset.j, r = k.includes(j), s = sel.has(j); b.disabled = true; b.classList.add(r && s ? 'right' : r ? 'missed' : s ? 'wrong' : 'neutral'); });
-          $('#chk').hidden = true; res[i] = ok ? 1 : 0;
+          $('#chk').hidden = true; res[i] = ok ? 1 : 0; merken();
           if (!ok) gapAdd(`fq:${c.id}:${hashId(q.q)}`, { src, top, front: q.q, back: okList(q.o, q.k) + `<p>${esc(q.e)}</p>`, mc: { q: q.q, o: q.o, k: q.k, e: q.e } });
           $('#fb').innerHTML = `<div class="fb ${ok ? 'ok' : 'no'}"><h3>${ok ? 'Richtig!' : 'Nicht ganz – richtig ist:'}</h3>${ok ? '' : okList(q.o, q.k)}<p>${esc(q.e)}</p><p class="note">Quelle: ${esc(q.src)}</p>${kbx}
             <button class="btn primary" id="nq">${i + 1 < qs.length ? 'Weiter' : 'Auswertung'}</button></div>`;
@@ -107,15 +111,16 @@ window.ET = window.ET || {};
             <p class="note"><b>Selbstcheck:</b> Welche Kernpunkte hattest du (sinngemäß)?</p>
             <div class="fqpts">${q.punkte.map((p, n) => `<label class="fqp"><input type="checkbox" data-n="${n}"><span>${pt(q, p)}</span></label>`).join('')}</div>
             <p class="note">Quelle: ${esc(q.src)}</p>${kbx}<button class="btn primary" id="nq">${i + 1 < qs.length ? 'Weiter' : 'Auswertung'}</button></div></section>`;
-        $('#rev').onclick = () => { $('#rev').hidden = true; $('#fqans').hidden = false; };
+        weiterab(i); $('#rev').onclick = () => { $('#rev').hidden = true; $('#fqans').hidden = false; };
         $('#nq').onclick = () => {
-          const r = $$('.fqp input:checked').length / q.punkte.length; res[i] = r;
+          const r = $$('.fqp input:checked').length / q.punkte.length; res[i] = r; merken();
           if (r < 0.6) gapAdd(`fw:${c.id}:${hashId(q.q)}`, { src, top, front: q.q, back: q.kb ? `<ul>${q.punkte.map(p => `<li>${esc(p)}</li>`).join('')}</ul>${q.mustHtml}` : `<p>${esc(q.muster)}</p><ul>${q.punkte.map(p => `<li>${esc(p)}</li>`).join('')}</ul>` });
           show(i + 1);
         };
       }
     };
     const finish = () => {
+      ET.runde.del(rk);
       const pct = Math.round(res.reduce((s, r) => s + (r || 0), 0) / qs.length * 100), prev = best(c.id), newBest = prev == null || pct > prev;
       if (newBest) { P.fallquiz[c.id] = pct; }
       save();
@@ -124,12 +129,12 @@ window.ET = window.ET || {};
           <div class="meter"><i class="${pct >= 85 ? 'good' : pct >= 60 ? 'warn' : 'bad'}" style="width:${pct}%"></i></div>
           <p>${prev == null ? '<span class="tag">Erster Versuch</span> ' : newBest ? '<span class="tag good">Neuer Bestwert</span> ' : `Bestwert ${prev} %. `}Falsches und unsichere Warum-Fragen liegen jetzt in der Wissenslücke (Heute → Wiederholen).</p>
           <div class="row center"><a class="btn primary" href="#/fallquiz/${c.id}" id="again">Quiz nochmal</a>${deb ? `<a class="btn" href="#/fall/${c.id}/auswertung">Zur Fall-Auswertung</a>` : ''}<a class="btn" href="#/fall/${c.id}">Fall nochmal spielen</a><a class="btn ghost" href="#/faelle">Fälle</a></div></section>
-        <section class="panel"><h3>Deine Antworten</h3><ul class="checks">${qs.map((q, i) => { const r = res[i] || 0, cl = r >= 1 ? 'ok' : r >= 0.6 ? 'part' : 'no';
+        <section class="panel"><h2 class="sh">Deine Antworten</h2><ul class="checks">${qs.map((q, i) => { const r = res[i] || 0, cl = r >= 1 ? 'ok' : r >= 0.6 ? 'part' : 'no';
           return `<li class="${cl}"><span class="ic">${cl === 'ok' ? '✓' : cl === 'part' ? '◐' : '✗'}</span><span>${esc(q.q)}<span class="why">${q.t === 'mc' ? 'Multiple Choice' : `${q.kb ? 'Krankheitsbild' : 'Warum'} · ${Math.round(r * q.punkte.length)}/${q.punkte.length} Kernpunkte`}</span></span><span class="pts">${Math.round(r * 100)} %</span></li>`; }).join('')}</ul>
           <p class="note">Quellen: ${esc(quiz.quellen.concat(kbPool.length ? [kbPool[0].src] : []).join(' · '))}${quiz.stand ? ' · Stand ' + esc(quiz.stand) : ''}</p></section>`;
       $('#again').onclick = (e) => { e.preventDefault(); render(); };
     };
-    show(0);
+    show(da ? ab : 0);
   }
 
   Object.assign(ET, { fqHas: has, fqBest: best, fqLoad: load, fqValidate: validate, FALLQUIZ: FQ });

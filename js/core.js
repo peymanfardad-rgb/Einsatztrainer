@@ -31,7 +31,7 @@ window.ET = window.ET || {};
       const ks = Object.keys(P.days); if (ks.length > 400) ks.sort().slice(0, ks.length - 400).forEach(x => delete P.days[x]); }
     store.set('et-progress', P);
   };
-  // Angefangene Übungsrunden (Quiz, EKG, Skill; Kritik 19, F5): P.runde[<Adresse ohne „#/“>] = { at, t: Titel, d: Stand, ic: Symbol, …Daten }.
+  // Angefangene Übungsrunden (Quiz, Fachwissen-Quiz, Szenario, EKG, Skill; Kritik 19, F5): P.runde[<Adresse ohne „#/“>] = { at, t: Titel, d: Stand, ic: Symbol, …Daten }.
   // Höchstens 6, nach 7 Tagen verworfen. Fall, Klausur, Schnelltest und Sichtung haben eigene Zwischenstände.
   const runden = () => { const r = P.runde = P.runde || {}; Object.keys(r).forEach(k => { if (!(Date.now() - r[k].at < 7 * 864e5)) delete r[k]; }); return r; };
   const nachAlter = (r) => Object.keys(r).sort((a, b) => r[b].at - r[a].at);

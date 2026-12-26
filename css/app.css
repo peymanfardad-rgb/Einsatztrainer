@@ -141,7 +141,7 @@ details.panel[open]>summary::after{transform:rotate(180deg)}
 .nl{font:700 .75rem/1.2 var(--f);letter-spacing:.03em;opacity:.85}   /* Kritik 19, F19: „SpO₂“ statt „SPO₂“ */
 .nv{font-size:1.9rem;font-weight:800;line-height:1.05}
 .nv.s{font-size:1.02rem;line-height:1.2}
-.nu{font:600 .7rem/1.2 var(--f);opacity:.7}
+.nu{font:600 .75rem/1.2 var(--f);opacity:.7}
 .num.hf{color:#3EE06E}.num.sp{color:#3CC6EE}.num.rr{color:#F4F4F0}.num.af{color:#F3D23F}.num.misc{color:#C9D3D4;display:grid;grid-template-columns:auto 1fr;gap:0 8px;align-items:baseline}
 .num.rr .nv{font-size:1.45rem}
 .num.alarm{animation:alarm 1s steps(2) infinite}
@@ -272,7 +272,7 @@ legend{font-weight:800;padding:0 4px}
 .df-bpr{border-color:var(--accent)} .df-bpr h3{color:var(--accent)}
 .bpr{list-style:none;margin:0;padding:0;display:grid;gap:4px}
 .bpr li{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:baseline}
-.bpr .area{font-size:.7rem;font-weight:800;text-transform:uppercase;letter-spacing:.04em;padding:1px 7px;border-radius:99px;white-space:nowrap}
+.bpr .area{font-size:.75rem;font-weight:800;text-transform:uppercase;letter-spacing:.04em;padding:1px 7px;border-radius:99px;white-space:nowrap}
 .a-kb{background:var(--accent-soft);color:var(--accent)} .a-ls{background:var(--warn-soft);color:var(--warn)} .a-ks{background:var(--bad-soft);color:var(--bad)}
 .bpr .pg{color:var(--muted);font-size:.8rem;white-space:nowrap}
 .answer .bpr{text-align:left}
@@ -310,7 +310,7 @@ legend{font-weight:800;padding:0 4px}
 .nav a{padding:8px 10px}
 .tabbar::-webkit-scrollbar{display:none}
 .tabbar a{position:relative}
-.badge{display:inline-block;min-width:18px;padding:0 5px;margin-left:5px;border-radius:99px;background:var(--bad);color:#fff;font-size:.7rem;font-weight:800;line-height:18px;text-align:center;vertical-align:1px}
+.badge{display:inline-block;min-width:18px;padding:0 5px;margin-left:5px;border-radius:99px;background:var(--bad);color:#fff;font-size:.75rem;font-weight:800;line-height:18px;text-align:center;vertical-align:1px}
 .tabbar .badge{position:absolute;top:3px;left:calc(50% + 4px);margin:0}
 .meter.sm{height:8px;flex:1;min-width:60px;max-width:160px;margin:0}
 .pct{font-weight:800;font-size:.85rem;color:var(--muted);min-width:3.2em;text-align:right}
@@ -411,7 +411,7 @@ body.playing .exambar{bottom:calc(16px + env(safe-area-inset-bottom))}
 .df-combo{margin-top:12px}
 .combos{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .combos li{display:grid;grid-template-columns:auto 1fr;gap:8px;align-items:start;font-size:.9rem}
-.ck{justify-self:start;font-size:.7rem;font-weight:800;text-transform:uppercase;letter-spacing:.04em;padding:2px 8px;border-radius:99px;white-space:nowrap;margin-top:2px}
+.ck{justify-self:start;font-size:.75rem;font-weight:800;text-transform:uppercase;letter-spacing:.04em;padding:2px 8px;border-radius:99px;white-space:nowrap;margin-top:2px}
 .ck-kombi,.ck-alt{background:var(--surface-2);color:var(--muted)}   /* Kritik 8, F7: Kategorie, kein Status – Grün heißt richtig, Blau heißt antippbar */ .ck-cave{background:var(--bad-soft);color:var(--bad)} .ck-antidot{background:var(--warn-soft);color:var(--warn)}
 .cgo{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
 .cchip{text-decoration:none;min-height:36px;padding:6px 12px;font-size:.85rem;display:inline-flex;align-items:center}
@@ -458,7 +458,7 @@ details.ind .drug{background:var(--surface)}
 /* Dosisrechner: Patientenleiste bleibt beim Scrollen sichtbar */
 .patbar{position:sticky;top:calc(56px + env(safe-area-inset-top));z-index:12;padding:8px 10px;margin-bottom:12px;box-shadow:0 4px 14px rgba(10,30,40,.12)}
 .patbar .patf{gap:4px 10px}
-.patbar .patf label>span:first-child{font-size:.72rem}
+.patbar .patf label>span:first-child{font-size:.75rem}
 .patbar .pin input,.patbar .pin select{min-height:36px;padding:0 8px}
 .patbar .patf.compact .pin input{width:4.6em}
 .patbar .pchk{min-height:30px;font-size:.84rem;font-weight:600}
@@ -511,7 +511,7 @@ details.ind .drug{background:var(--surface)}
 .gbadges{display:flex;align-items:center;gap:6px;flex-wrap:wrap;text-decoration:none;color:inherit;font-size:1.3rem}
 .gbadges .go{font-size:.85rem;margin-left:auto}
 .gdays{display:grid;grid-template-columns:repeat(14,1fr);gap:4px}
-.gdays span{display:grid;place-items:center;aspect-ratio:1;border-radius:8px;background:var(--surface-2);color:var(--muted);font-size:.7rem;font-weight:700}
+.gdays span{display:grid;place-items:center;aspect-ratio:1;border-radius:8px;background:var(--surface-2);color:var(--muted);font-size:.75rem;font-weight:700}
 .gdays span.on{background:var(--warn);color:var(--surface)}
 /* Kritik 10, F41: Abzeichen als flaches Raster (keine Karte in der Karte), Linien-Icon im Kreis; freigeschaltet = Einsatzblau */
 .gbgrid{display:grid;gap:14px 16px;grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}
@@ -526,7 +526,7 @@ details.ind .drug{background:var(--surface)}
 .checks .ic.gxi .ico{width:20px;height:20px}
 .gb b{font-size:.92rem}
 .gb span{font-size:.8rem;color:var(--muted)}
-.gb small{font-size:.72rem;color:var(--muted)}
+.gb small{font-size:.75rem;color:var(--muted)}
 .gtoast{position:fixed;left:50%;top:calc(64px + env(safe-area-inset-top));transform:translateX(-50%);z-index:60;display:flex;flex-direction:column;gap:2px;padding:10px 16px;border-radius:14px;background:var(--surface);border:2px solid var(--warn);box-shadow:0 10px 30px rgba(0,0,0,.25);max-width:calc(100vw - 32px);text-align:center}
 .gtoast[hidden]{display:none}
 .gtoast.show{animation:gin .35s ease-out}
@@ -1237,7 +1237,7 @@ table.stbl.stack{display:table}
 .nav a.hl{position:relative;margin-left:9px}
 .nav a.hl::before{content:"";position:absolute;left:-7px;top:22%;bottom:22%;width:1px;background:var(--line)}
 /* F17: Sicherung fällig als Text am Profil-Chip */
-.gdot{width:auto;height:auto;border-radius:99px;box-shadow:none;background:var(--warn-soft);color:var(--warn);font-size:.72rem;font-weight:700;padding:1px 7px}
+.gdot{width:auto;height:auto;border-radius:99px;box-shadow:none;background:var(--warn-soft);color:var(--warn);font-size:.75rem;font-weight:700;padding:1px 7px}
 /* F11: Kontraindikationen offen über der Dosis */
 .kitop{margin:4px 0 10px}
 .drug .kitop>summary{cursor:pointer;list-style:none;display:flex;flex-wrap:nowrap;align-items:baseline;gap:8px;min-height:32px}
@@ -1400,7 +1400,7 @@ body:not(.footfull) footer.site{padding-top:10px;padding-bottom:10px}
 .tgset .tgh::after{content:"▾";margin-left:auto;color:var(--muted);transition:transform .2s}
 .tgset .tggrp[open]>.tgh::after{transform:rotate(180deg)}
 .tgset .tggrp[open]{padding-bottom:6px}
-.tgset .tgv{margin-left:4px;font-size:.72rem;padding:1px 7px;white-space:nowrap}
+.tgset .tgv{margin-left:4px;font-size:.75rem;padding:1px 7px;white-space:nowrap}
 
 /* 1.127.16 Auswertung + Dosis im Chip (Impeccable Kritik 7, F6/F7) */
 .dmorepan .dmorebtn{margin-top:0;padding-top:0;border-top:0}
@@ -1535,7 +1535,7 @@ body.lookup .drug>summary>:is(b,.hb)+span{flex-basis:100%}
 .abletter h2 .abL{display:inline-grid;place-items:center;min-width:1.9em;height:1.9em;padding:0 .3em;margin-right:6px;border-radius:8px;background:var(--surface-2);border:1px solid var(--line);font-weight:900}
 .abh{font-size:.9rem;font-weight:700;color:var(--muted);margin:14px 0 6px}
 .abletter .abh:first-of-type{margin-top:6px}
-.abx{display:inline-block;font-size:.72rem;font-weight:700;color:var(--ink);background:var(--surface-2);border:1px solid var(--line);border-radius:99px;padding:0 7px;line-height:1.5;vertical-align:1px}
+.abx{display:inline-block;font-size:.75rem;font-weight:700;color:var(--ink);background:var(--surface-2);border:1px solid var(--line);border-radius:99px;padding:0 7px;line-height:1.5;vertical-align:1px}
 .abws{display:grid;gap:10px}
 .abw{border-top:1px solid var(--line);padding-top:8px}
 .abw:first-child{border-top:0;padding-top:0}
@@ -1546,7 +1546,7 @@ body.lookup .drug>summary>:is(b,.hb)+span{flex-basis:100%}
 .abst .lv1 dt{color:var(--warn)}
 .abst .lv2 dt{color:var(--bad)}
 .abst dd{margin:0}
-.abq{display:inline-block;font-size:.72rem;font-weight:600;color:var(--muted);border:1px solid var(--line);border-radius:99px;padding:0 7px;line-height:1.45;vertical-align:1px;white-space:nowrap}
+.abq{display:inline-block;font-size:.75rem;font-weight:600;color:var(--muted);border:1px solid var(--line);border-radius:99px;padding:0 7px;line-height:1.45;vertical-align:1px;white-space:nowrap}
 .abq.saa{color:var(--ink);font-weight:700}
 .abhn{margin:4px 0 0;font-size:.9rem}
 .scabcde{margin:0 0 12px}
@@ -1702,7 +1702,7 @@ details.adv[open]>summary::after{transform:rotate(180deg)}
 .df-ki{border:0}
 .df-ki,.df-vorsicht,.df-ueber{border-radius:8px}
 /* F15: Profil-Chip – „ungesichert“ auch am Handy als Wort; aktiv auf den Profil-Seiten */
-@media (max-width:399px){.gchip .gdot{width:auto;height:auto;padding:1px 7px;font-size:.72rem;border-radius:99px;background:var(--warn-soft)}}
+@media (max-width:399px){.gchip .gdot{width:auto;height:auto;padding:1px 7px;font-size:.75rem;border-radius:99px;background:var(--warn-soft)}}
 .gchip[aria-current]{background:var(--accent);color:var(--accent-ink)}
 .gchip[aria-current] .gl{color:var(--accent-ink)}
 /* F18: Notiz-Knopf am Seitenende */
@@ -2059,3 +2059,7 @@ label.field:has(>input[type=checkbox]){min-height:44px;margin:0}
 /* Kritik 19, Schritt 3 (1.194.0): angefangene Runde fortsetzen */
 .rweiter{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 12px;margin:0 0 10px;font-size:.95rem}.qprog+.rweiter{margin-top:10px}
 .qfalsch{margin-top:12px}.fb h2{margin:0 0 6px;font-size:1.1rem}
+
+/* Feinschliff nach Kritik 19 (1.195.0): Kästen direkt auf der Seite berühren sich nicht (F14, F17); Linklisten im Krankheitsbild 44 px (F33) */
+#app>.panel+.panel,#app>*+#deckUeben{margin-top:12px}
+@media (pointer:coarse),(max-width:899px){.kbfaelle ul{list-style:none;padding:0}.kbfaelle li{display:flex;flex-wrap:wrap;gap:0 20px}.kbfaelle li+li{border-top:1px solid var(--line)}.kbtr{display:none}.kbkv p{display:flex;flex-wrap:wrap;gap:0 20px}.kbfaelle li a,.kbkv p a{display:inline-flex;align-items:center;min-height:44px}}

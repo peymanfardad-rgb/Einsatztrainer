@@ -60,7 +60,10 @@ window.ET = window.ET || {};
   route(/^\/szenario\/([\w-]+)$/, (id) => {
     const s = byId(id);
     if (!s) { location.hash = '#/faelle'; return; }
-    const qs = s.fragen, res = [];
+    // Zwischenstand (Kritik 19, F5): die Fragen haben eine feste Reihenfolge; sig = Hash aller Fragen, nach einer Änderung beginnt das Szenario neu
+    const rk = 'szenario/' + s.id, sig = hashId(s.fragen.map(q => q.q).join('|')), alt = ET.runde.get(rk), da = alt && alt.sig === sig ? alt : null;
+    const qs = s.fragen, res = da ? da.res.slice() : [];
+    const merken = () => ET.runde.set(rk, { sig, res, t: 'Szenario: ' + s.title, d: res.length < qs.length ? `Frage ${res.length + 1} von ${qs.length}` : 'Alle Fragen beantwortet, Auswertung ansehen', ic: '⚖️' });
     const src = 'Szenario: ' + s.title, top = 'Szenario „' + s.title + '“';
     const head = (i) => `<div class="pagehead"><a class="btn ghost sm" href="#/faelle">← Fälle</a><h1>${esc(s.title)}</h1><p>Entscheidungs-Szenario · ${i < 0 ? qs.length + ' Fragen' : `Frage ${i + 1} von ${qs.length}`}</p></div>
       ${i < 0 ? '' : `<div class="qprog"><i style="width:${i / qs.length * 100}%"></i></div>`}`;
@@ -78,7 +81,7 @@ window.ET = window.ET || {};
         $('#chk').onclick = () => {
           const ok = k.length === sel.size && k.every(n => sel.has(n));
           $$('.mco').forEach(b => { const j = +b.dataset.j, r = k.includes(j), x = sel.has(j); b.disabled = true; b.classList.add(r && x ? 'right' : r ? 'missed' : x ? 'wrong' : 'neutral'); });
-          $('#chk').hidden = true; res[i] = ok ? 1 : 0;
+          $('#chk').hidden = true; res[i] = ok ? 1 : 0; merken();
           if (!ok) gapAdd(`sz:${s.id}:${hashId(q.q)}`, { src, top, front: q.q, back: okList(q.o, q.k) + `<p>${esc(q.e)}</p>`, mc: { q: q.q, o: q.o, k: q.k, e: q.e } });
           $('#fb').innerHTML = `<div class="fb ${ok ? 'ok' : 'no'}"><h3>${ok ? 'Richtig!' : 'Nicht ganz – richtig ist:'}</h3>${ok ? '' : okList(q.o, q.k)}<p>${esc(q.e)}</p><p class="note">Quelle: ${esc(q.src)}</p>
             <button class="btn primary" id="nq">${i + 1 < qs.length ? 'Weiter' : 'Auswertung'}</button></div>`;
@@ -94,13 +97,14 @@ window.ET = window.ET || {};
             <p class="note">Quelle: ${esc(q.src)}</p><button class="btn primary" id="nq">${i + 1 < qs.length ? 'Weiter' : 'Auswertung'}</button></div></section>`;
         $('#rev').onclick = () => { $('#rev').hidden = true; $('#fqans').hidden = false; };
         $('#nq').onclick = () => {
-          const r = $$('.fqp input:checked').length / q.punkte.length; res[i] = r;
+          const r = $$('.fqp input:checked').length / q.punkte.length; res[i] = r; merken();
           if (r < 0.6) gapAdd(`sw:${s.id}:${hashId(q.q)}`, { src, top, front: q.q, back: `<p>${esc(q.muster)}</p><ul>${q.punkte.map(p => `<li>${esc(p)}</li>`).join('')}</ul>` });
           show(i + 1);
         };
       }
     };
     const finish = () => {
+      ET.runde.del(rk);
       const pct = Math.round(res.reduce((x, r) => x + (r || 0), 0) / qs.length * 100), prev = best(s.id), newBest = prev == null || pct > prev;
       if (newBest) P.szenarien[s.id] = pct;
       save();
@@ -110,16 +114,17 @@ window.ET = window.ET || {};
           <div class="meter"><i class="${pct >= 85 ? 'good' : pct >= 60 ? 'warn' : 'bad'}" style="width:${pct}%"></i></div>
           <p>${prev == null ? '<span class="tag">Erster Versuch</span> ' : newBest ? '<span class="tag good">Neuer Bestwert</span> ' : `Bestwert ${prev} %. `}Falsches und unsichere Warum-Fragen liegen jetzt in der Wissenslücke (Heute → Wiederholen).</p>
           <div class="row center"><a class="btn primary" href="#/szenario/${s.id}" id="again">Nochmal</a><a class="btn ghost" href="#/faelle">Fälle</a></div></section>
-        ${s.merke && s.merke.length ? `<section class="panel"><h3>Merke</h3><ul>${s.merke.map(m => `<li>${esc(m)}</li>`).join('')}</ul></section>` : ''}
-        <section class="panel"><h3>Deine Antworten</h3><ul class="checks">${qs.map((q, i) => { const r = res[i] || 0, cl = r >= 1 ? 'ok' : r >= 0.6 ? 'part' : 'no';
+        ${s.merke && s.merke.length ? `<section class="panel"><h2 class="sh">Merke</h2><ul>${s.merke.map(m => `<li>${esc(m)}</li>`).join('')}</ul></section>` : ''}
+        <section class="panel"><h2 class="sh">Deine Antworten</h2><ul class="checks">${qs.map((q, i) => { const r = res[i] || 0, cl = r >= 1 ? 'ok' : r >= 0.6 ? 'part' : 'no';
           return `<li class="${cl}"><span class="ic">${cl === 'ok' ? '✓' : cl === 'part' ? '◐' : '✗'}</span><span>${esc(q.q)}<span class="why">${q.t === 'mc' ? 'Multiple Choice' : `Warum · ${Math.round(r * q.punkte.length)}/${q.punkte.length} Kernpunkte`}</span></span><span class="pts">${Math.round(r * 100)} %</span></li>`; }).join('')}</ul>
           ${links.length ? `<p class="note">Passend dazu: ${links.map(([t, h]) => `<a href="${h}">${esc(t)}</a>`).join(' · ')}</p>` : ''}
           <p class="note">Quellen: ${esc(s.quellen.join(' · '))}${s.stand ? ' · Stand ' + esc(s.stand) : ''}</p></section>`;
       $('#again').onclick = (e) => { e.preventDefault(); render(); };
     };
     app().innerHTML = head(-1) + `<section class="panel szstory"><p class="eyebrow">Ausgangslage</p>${para(s.szene)}</section>
-      <div class="row"><button class="btn primary" id="szgo">Los geht’s</button>${best(s.id) != null ? `<span class="note">Bestwert ${best(s.id)} %</span>` : ''}</div>`;
-    $('#szgo').onclick = () => show(0);
+      <div class="row"><button class="btn primary" id="szgo">${!da ? 'Los geht’s' : res.length < qs.length ? `Weitermachen, Frage ${res.length + 1}` : 'Auswertung ansehen'}</button>${da ? '<button type="button" class="btn" id="rneu">Neu beginnen</button>' : ''}${best(s.id) != null ? `<span class="note">Bestwert ${best(s.id)} %</span>` : ''}</div>`;
+    $('#szgo').onclick = () => show(res.length);
+    if ($('#rneu')) $('#rneu').onclick = () => { ET.runde.del(rk); render(); };
   });
 
   Object.assign(ET, { SZENARIEN: SZ, szValidate: validate, szFolderHTML: folderHTML, szSearch: search, szCard: card, szBest: best });

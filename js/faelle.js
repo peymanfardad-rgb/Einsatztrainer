@@ -798,7 +798,7 @@ window.ET = window.ET || {};
       <div class="col-l">
         <details class="panel scene" ${Object.keys(RUN.done).length ? '' : 'open'}><summary><b>Alarmierung</b><span class="scsum">${esc(c.alarm)}</span></summary><p class="alarm">${esc(c.alarm)}</p><p>${esc(c.scene)}</p></details>
         <section class="monitor" aria-label="Patientenmonitor">
-          <canvas id="mon"></canvas>
+          <canvas id="mon" role="img" aria-label="Monitorkurven; die Werte stehen als Text daneben"></canvas>
           <p class="monnc">Kurven erscheinen, sobald EKG, SpO₂ oder Kapnografie angeschlossen sind.</p>
           <div class="nums" id="nums"></div>
           <div class="mon-tools"><button class="mt" id="beep" aria-pressed="${SET.beep}">${ET.ico(SET.beep ? '🔊' : '🔈')} Ton</button><button class="mt" id="strip" hidden title="Rhythmusstreifen ausdrucken – kostet keine Zeit">${ET.ico('🖨')} Streifen drucken</button><span class="nibpw" id="nibpw" hidden><select class="mt" id="nibp" title="Automatische Blutdruckmessung – kostet keine Zeit" aria-label="Automatische Blutdruckmessung (NIBP), Intervall"><option value="0">NIBP auto: aus</option><option value="3">NIBP alle 3 min</option><option value="5">NIBP alle 5 min</option><option value="10">NIBP alle 10 min</option></select></span></div>
@@ -1184,7 +1184,7 @@ window.ET = window.ET || {};
     if (lb) {
       // Kritik 19, F1: Ergebnis zuerst, dann die Maßnahme; am Handy zwei Zeilen (css/app.css). Die Minute steht in der Uhr daneben und im Protokoll
       lb.className = 'logbar ' + (last ? last.kind + ' has' : '');
-      $('#lastlog').innerHTML = last ? `<span class="lr">${esc(String(last.x || last.b).replace(/\.\s*$/, ''))}</span>${last.x && last.b ? ` <span class="ln">– ${esc(last.b)}</span>` : ''}` : 'Noch keine Maßnahmen.';
+      $('#lastlog').innerHTML = last ? `<span class="lr">${esc(String(last.x || last.b).replace(/\.\s*$/, ''))}</span>${last.x && last.b ? ` <span class="ln">– ${esc(last.b)}</span>` : ''}` : 'Noch keine Maßnahmen.';
       const dr = $('#logdrop');
       if (!dr.hidden) { dr.innerHTML = r.log.map(l => `<li class="${l.kind}"><span class="m">${pad2(l.m)}′</span><span>${l.b ? `<b>${esc(l.b)}.</b> ` : ''}${esc(l.x)}</span></li>`).join('') || '<li>Noch keine Maßnahmen.</li>'; dr.scrollTop = dr.scrollHeight; }
     }

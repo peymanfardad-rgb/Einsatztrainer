@@ -45,13 +45,13 @@ window.ET = window.ET || {};
     if (!ex) {
       app().innerHTML = `<div class="pagehead"><a class="btn ghost sm" href="#/pruefung">← Prüfung</a><h1>Schnelltest</h1><p>Zum Testen deines Stands: ein Fallbeispiel (praktisch), ${QN} Fragen aus allen 10 Themenfeldern in ${QTIME / 60} Minuten (schriftlich) und ein Megacode (Reanimation). Am Ende bekommst du einen Bericht mit deinen Stärken und Lücken.</p></div>
         <section class="panel"><div class="row"><button class="btn primary big" id="start">Schnelltest starten</button></div><p class="note"><b>Dauer:</b> etwa ${QTIME / 60 + 20} Minuten – Fall ca. 10, schriftlich ${QTIME / 60}, Megacode ca. 10. <b>Pause:</b> jederzeit. Verlässt du den schriftlichen Teil, hält die Uhr an.</p><p class="note">Die Stationen kannst du in beliebiger Reihenfolge machen. Trainingsziel: jede Station mindestens 70 %. Falsche Antworten landen in der Wissenslücke.</p></section>
-        ${hist.length ? `<section class="panel"><h3>Bisherige Schnelltests</h3><ul class="checks">${hist.map((h, k) => `<li class="${h.pass ? 'ok' : 'no'}"><span class="ic">${h.pass ? '✓' : '✗'}</span><span>${new Date(h.at).toLocaleDateString('de-DE')}<span class="why">Fall ${h.case} % · Fragen ${h.quiz} % · Megacode ${h.cpr} %${h.qz ? ` · <a href="#/pruefung/bericht/${P.exams.length - 1 - k}">Bericht ansehen</a>` : ''}</span></span><span class="pts">${h.total} %</span></li>`).join('')}</ul></section>` : ''}`;
+        ${hist.length ? `<section class="panel"><h2 class="sh">Bisherige Schnelltests</h2><ul class="checks">${hist.map((h, k) => `<li class="${h.pass ? 'ok' : 'no'}"><span class="ic">${h.pass ? '✓' : '✗'}</span><span>${new Date(h.at).toLocaleDateString('de-DE')}<span class="why">Fall ${h.case} % · Fragen ${h.quiz} % · Megacode ${h.cpr} %${h.qz ? ` · <a href="#/pruefung/bericht/${P.exams.length - 1 - k}">Bericht ansehen</a>` : ''}</span></span><span class="pts">${h.total} %</span></li>`).join('')}</ul></section>` : ''}`;
       $('#start').onclick = () => { newExam(); render(); };
       return;
     }
     const st = stations(ex), all = st.every(s => s.pct != null);
     app().innerHTML = `<div class="pagehead"><a class="btn ghost sm" href="#/pruefung">← Prüfung</a><h1>Schnelltest</h1><p>Gestartet ${new Date(ex.at).toLocaleString('de-DE', { dateStyle: 'short', timeStyle: 'short' })}. Bearbeite alle drei Stationen.</p></div>
-      <div class="cards">${st.map((s, i) => `<a class="case" href="${s.href}"><div class="case-top"><span class="tag">Station ${i + 1}</span>${s.pct != null ? `<span class="best ${s.pct >= 70 ? 'good' : 'bad'}">${s.pct} %</span>` : ''}</div><h3>${esc(s.t)}</h3><p>${esc(s.d)}</p><div class="case-bot"><span class="go">${s.pct != null ? 'Erledigt' : 'Starten'}</span></div></a>`).join('')}</div>
+      <h2 class="sr-only">Stationen</h2><div class="cards">${st.map((s, i) => `<a class="case" href="${s.href}"><div class="case-top"><span class="tag">Station ${i + 1}</span>${s.pct != null ? `<span class="best ${s.pct >= 70 ? 'good' : 'bad'}">${s.pct} %</span>` : ''}</div><h3>${esc(s.t)}</h3><p>${esc(s.d)}</p><div class="case-bot"><span class="go">${s.pct != null ? 'Erledigt' : 'Starten'}</span></div></a>`).join('')}</div>
       <div class="row">${all ? '<button class="btn primary big" id="fin">Ergebnis ansehen</button>' : '<p class="note">Das Ergebnis siehst du, sobald alle drei Stationen erledigt sind.</p>'}<button class="btn ghost" id="abort">Schnelltest verwerfen</button></div>`;
     if (all) $('#fin').onclick = () => finish();
     $('#abort').onclick = async () => { if (await ET.ask('Diesen Schnelltest verwerfen? Die Ergebnisse sind dann weg.', 'Verwerfen', 'Weitermachen', 'weg')) { delete P.exam; save(); examBar(); render(); } };
@@ -132,18 +132,18 @@ window.ET = window.ET || {};
       <section class="panel center"><div class="score">${total}<small> % gesamt</small></div><div class="meter"><i class="${pass ? 'good' : 'bad'}" style="width:${total}%"></i></div>
         <p class="verdict">${pass ? '✓ Trainingsziel erreicht: jede Station mindestens 70 %.' : '✗ Trainingsziel noch nicht erreicht: mindestens eine Station unter 70 %.'}</p></section>
       <div class="result"><div class="stack">
-        <section class="panel"><h3>Stationen</h3><ul class="checks">
+        <section class="panel"><h2 class="sh">Stationen</h2><ul class="checks">
           <li class="${cs >= 70 ? 'ok' : 'no'}"><span class="ic">1</span><span>Fallbeispiel<span class="why">${esc(c ? c.title : '')}</span></span><span class="pts">${cs} %</span></li>
           <li class="${qz.pct >= 70 ? 'ok' : 'no'}"><span class="ic">2</span><span>Schriftlich<span class="why">${qz.right}/${qz.n} richtig in ${mmss(qz.sec)}</span></span><span class="pts">${qz.pct} %</span></li>
           <li class="${cp >= 70 ? 'ok' : 'no'}"><span class="ic">3</span><span>Megacode<span class="why">${esc(s ? s.title : '')}</span></span><span class="pts">${cp} %</span></li></ul></section>
-        <section class="panel"><h3>Schriftlich nach Themenfeld</h3><ul class="checks">${per.map(x => `<li class="${!x.n ? 'none' : x.r / x.n >= 0.67 ? 'ok' : 'no'}"><span class="ic">${x.f.n}</span><span>${esc(x.f.name)}</span><span class="pts">${x.r}/${x.n}</span></li>`).join('')}</ul></section>
+        <section class="panel"><h2 class="sh">Schriftlich nach Themenfeld</h2><ul class="checks">${per.map(x => `<li class="${!x.n ? 'none' : x.r / x.n >= 0.67 ? 'ok' : 'no'}"><span class="ic">${x.f.n}</span><span>${esc(x.f.name)}</span><span class="pts">${x.r}/${x.n}</span></li>`).join('')}</ul></section>
       </div><div class="stack">
-        <section class="panel"><h3>Nächste Schritte</h3><ul class="teach">
+        <section class="panel"><h2 class="sh">Nächste Schritte</h2><ul class="teach">
           ${weak.map(x => `<li>Themenfeld ${x.f.n} (${esc(x.f.name)}): <a href="#/lernen/quiz/${x.f.id}/10">Quiz üben</a></li>`).join('')}
           ${cs < 70 && c ? `<li>Fall wiederholen: <a href="#/fall/${c.id}">${esc(c.title)}</a></li>` : ''}
           ${cp < 70 && s ? `<li>Megacode wiederholen: <a href="#/reanimation/megacode/${s.id}">${esc(s.title)}</a></li>` : ''}
           <li>Falsche Antworten liegen in der <a href="#/luecken">Wissenslücke</a>.</li></ul></section>
-        ${qz.wrong.length ? `<section class="panel"><h3>Falsch beantwortet (${qz.wrong.length})</h3><ul class="teach">${qz.wrong.map(w => `<li><b>${esc(w.q)}</b><br>Richtig: ${w.a.map(esc).join(' · ')}</li>`).join('')}</ul></section>` : ''}
+        ${qz.wrong.length ? `<section class="panel"><h2 class="sh">Falsch beantwortet (${qz.wrong.length})</h2><ul class="teach">${qz.wrong.map(w => `<li><b>${esc(w.q)}</b><br>Richtig: ${w.a.map(esc).join(' · ')}</li>`).join('')}</ul></section>` : ''}
       </div></div>`;
   }
 
