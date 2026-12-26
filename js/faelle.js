@@ -794,7 +794,7 @@ window.ET = window.ET || {};
         <li><b>QRS ohne Welle:</b> Dieser Schlag kommt am Finger kaum an. Puls tasten.</li>
       </ul>
       <p><b>Grenzen:</b> Die Kurve misst keinen Blutdruck und ersetzt das Pulstasten nicht. Bei CO-Vergiftung ist der SpO₂-Wert trotz guter Kurve falsch normal.</p>
-      <p class="note">In der App ist die Kurve vereinfacht: Die Wellen sind immer gleich hoch, bei einer VT fehlen sie ganz.</p>
+      <p class="note">In der App ist die Kurve vereinfacht: Die Wellen sind immer gleich hoch, nur bei einer VT schwächer.</p>
       <div class="row"><button class="btn primary" value="cancel">Zurück zum Fall</button></div>
     </form>`;
     d.showModal(); ET.softFocus(null, d.querySelector('h2'));

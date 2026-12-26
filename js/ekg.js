@@ -250,9 +250,10 @@
       return v;
     }
     function plethAt(t) {
-      // Pulswelle folgt den QRS-Schlägen mit ca. 0,25 s Verzögerung
-      let v = 0;
-      for (const b of beats) { if (b.pOnly || b.wide && curKey === 'vt') continue; const x = t - b.t - 0.22; if (x > -0.1 && x < 0.8) v += (x < 0.12 ? G(x, 0.12, 0.05) : 0.7 * Math.exp(-(x - 0.12) * 3.2) + 0.25 * G(x, 0.32, 0.04)); }
+      // Pulswelle folgt den QRS-Schlägen mit ca. 0,25 s Verzögerung; bei schnellem Puls beginnt die nächste Welle, bevor die alte ausläuft (höchster Wert statt Summe – sonst wächst die Kurve in die Beschriftung)
+      // VT: in den Fällen immer mit Puls, aber wenig Auswurf → schwache Wellen (1.197.0); im Megacode (pulslos) ist die Kurve aus
+      let v = 0; const amp = curKey === 'vt' ? 0.5 : 1;
+      for (const b of beats) { if (b.pOnly) continue; const x = t - b.t - 0.22; if (x > -0.1 && x < 0.8) v = Math.max(v, amp * (x < 0.12 ? G(x, 0.12, 0.05) : 0.7 * Math.exp(-(x - 0.12) * 3.2) + 0.25 * G(x, 0.32, 0.04))); }
       return v;
     }
     // Kapnografie: ein Atemzyklus (Phase 0–1) – Einatmung = Nulllinie, Ausatmung = Anstieg + Plateau (Höhe = etCO₂)
@@ -315,7 +316,7 @@
       ctx.font = '600 11px Barlow, Roboto, Arial, Tahoma, sans-serif';
       const label = (txt, color, y) => { ctx.fillStyle = '#05090a'; ctx.fillRect(0, y, Math.ceil(Math.max(ctx.measureText(txt).width, ctx.measureText('EKG – keine Elektroden').width)) + 12, 16); ctx.fillStyle = color; ctx.fillText(txt, 6, y + 12); };
       label(st.showEkg ? 'II  ×1' : 'EKG – keine Elektroden', st.showEkg ? '#3EE06E' : '#5c6b6d', 0);
-      if (st.showPleth || !st.noPleth) label(st.showPleth ? 'Pleth (Pulskurve)' : 'SpO₂ – kein Sensor', st.showPleth ? '#3CC6EE' : '#5c6b6d', plLab);   // Kritik 12, F22: unter Reanimation keine Sensor-Zeile
+      if (st.showPleth || !st.noPleth) label(st.showPleth ? 'Pleth' : 'SpO₂ – kein Sensor', st.showPleth ? '#3CC6EE' : '#5c6b6d', plLab);   // Kritik 12, F22: unter Reanimation keine Sensor-Zeile
       if (cap) label('CO₂', '#F2D14B', H * 0.7);
     }
     const ro = new ResizeObserver(resize); ro.observe(canvas); resize();
