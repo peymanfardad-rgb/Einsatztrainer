@@ -74,6 +74,7 @@ window.ET = window.ET || {};
   function cprUndo() {
     const u = CUNDO.pop(); if (!u || !CR || CR.fin) return;
     const s = CR.s; CR = JSON.parse(u.st); CR.s = s;
+    CR.sagt = CR.log.length; const fb = $('#cfbt'); if (fb) { clearTimeout(fb._t); fb.hidden = true; }
     cprDraw(); const l = $('#clive'); if (l) l.textContent = `Rückgängig: ${u.label}. Zeit zurück auf ${mmss(CR.t)}.`;
   }
   function cprStart(s) {
@@ -187,6 +188,20 @@ window.ET = window.ET || {};
     if (r.t > 20 * 60) return cprFinish(false);
     cprDraw();
   }
+  // Kritik 20, F1: Rückmeldung wie im Fall – Fehler, Hinweise und ROSC ganz im Hinweis unten; am Handy auch lange Ergebnisse, die oben nicht in zwei Zeilen passen
+  function cprSay() {
+    const r = CR, neu = r.log.slice(r.sagt || 0), fb = $('#cfbt'); r.sagt = r.log.length; if (!fb || !neu.length) return;
+    const rank = { err: 0, warn: 1, good: 2 }, last = neu[neu.length - 1], t = (l) => `${l.b ? l.b + '. ' : ''}${l.x}`;
+    const keep = neu.filter(l => l.kind !== 'info').sort((a, b) => rank[a.kind] - rank[b.kind]);
+    if (last.kind === 'info' && matchMedia('(max-width:899px)').matches && !ET.logFits($('#clast'))) keep.push(last);
+    clearTimeout(fb._t); const live = $('#clive'); if (live) live.textContent = keep.length ? '' : neu.map(t).join(' ');
+    if (!keep.length) { fb.hidden = true; return; }
+    fb.innerHTML = keep.map(l => `<p class="${l.kind === 'good' ? 'info' : l.kind} ganz">${l.b ? `<b>${esc(l.b)}.</b> ` : ''}${esc(l.x)}</p>`).join('') + '<button type="button" class="fbx" aria-label="Schließen">×</button>';
+    fb.hidden = false; fb.classList.remove('show'); void fb.offsetWidth; fb.classList.add('show');
+    fb.querySelector('.fbx').onclick = (e) => { e.stopPropagation(); fb.hidden = true; };
+    fb.onclick = () => { fb.hidden = true; cJump($('#clogp')); };
+    fb._t = setTimeout(() => { fb.hidden = true; }, keep.some(l => l.kind !== 'info') ? 10000 : Math.min(24000, 3000 + 65 * last.x.length));
+  }
   function cprDraw() {
     const r = CR, s = r.s; if (!$('#cacts')) return;
     const inCyc = r.phase === 'cpr' ? r.t - r.cycStart : 0;
@@ -214,22 +229,24 @@ window.ET = window.ET || {};
     $('#clog').scrollTop = $('#clog').scrollHeight;
     // Kritik 13, F12: Protokoll-Leiste oben wie im Fall (letzter Eintrag); Alarmierung nach der ersten Maßnahme zu (wie im Fall, F1)
     const last = r.log[r.log.length - 1], lb = $('#clogbar');
-    if (lb) { lb.className = 'logbar ' + (last ? (last.kind === 'good' ? 'info' : last.kind) : ''); $('#clast').textContent = last ? `${mmss(last.t)} ${last.b ? last.b + '. ' : ''}${last.x}` : 'Noch nichts passiert.'; }
+    if (lb) { lb.className = 'logbar ' + (last ? (last.kind === 'good' ? 'info' : last.kind) + ' has' : ''); $('#clast').innerHTML = last ? `<span class="lr">${esc(String(last.x).replace(/\.\s*$/, ''))}</span>${last.b ? ` <span class="ln">– ${esc(last.b)}</span>` : ''}` : 'Noch nichts passiert.'; }
     const sc = $('.cpr .scene'); if (sc && r.log.length && !r.scShut) { sc.open = false; r.scShut = 1; }
+    cprSay();
   }
   function cprRender() {
     const s = CR.s;
     // Kritik 12, F10: gleicher Spieler-Rahmen wie im Fall – Playbar (← · Titel · Einsatzzeit), unten Maßnahmen / Protokoll auf dem Handy
     app().innerHTML = `<div class="playbar"><a class="btn ghost sm" href="#/reanimation/megacode" aria-label="Zurück zu Megacode">←</a>
       <div class="pt"><h1 class="hb">${esc(s.title)}</h1><span>Megacode · ${s.mode === 'pls' ? 'PLS' : 'ALS'}</span></div><div class="clock" id="cclock" title="Einsatzzeit (Minuten:Sekunden)">0:00</div>
-      <div class="logbar" id="clogbar" role="button" tabindex="0" aria-controls="clogp"><span class="lgt">Protokoll</span><span class="lastlog" id="clast">Noch nichts passiert.</span></div></div>
+      <div class="logbar" id="clogbar" role="button" tabindex="0" aria-controls="clogp"><span class="lgt"><span class="lgw">Protokoll </span>▾</span><span class="lastlog" id="clast">Noch nichts passiert.</span></div></div>
     <div class="cpr"><div class="stack c-a">
       <details class="panel scene" ${CR.log.length ? '' : 'open'}><summary><b>Alarmierung</b><span class="scsum">${esc(s.alarm)}</span></summary><p class="alarm">${esc(s.alarm)}</p><p>${esc(s.scene)}</p><p class="note">${s.mode === 'pls' ? 'BPR Reanimation Kinder – PLS' : 'BPR Reanimation Erwachsene – ALS'} · ca. ${s.kg} kg</p></details>
       <section class="monitor" aria-label="Defibrillator-Monitor"><canvas id="mon" role="img" aria-label="EKG-Kurve am Defibrillator"></canvas><p class="monnc">Die Kurve erscheint, sobald die Defi-Elektroden kleben.</p><div class="nums" id="cnums"></div></section>
       </div>
       <div class="stack c-b"><div class="casetools"><button type="button" class="btn sm" id="cundo" aria-keyshortcuts="Z" disabled>Rückgängig</button></div><div class="sr-only" id="clive" role="status" aria-live="polite"></div><p class="hint kbdh">Tastatur: <kbd>Z</kbd> Rückgängig · <kbd>P</kbd> Protokoll</p><div id="cmain"></div><div class="acts" id="cacts"></div><p class="hint">Jede Maßnahme kostet Zeit; während eines Zyklus laufen die Kompressionen weiter. Medikamente brauchen einen Zugang.</p></div>
       <section class="panel log c-c" id="clogp"><h2 class="sh">Protokoll</h2><ol id="clog"></ol></section>
-      <nav class="casebar cprbar" aria-label="Megacode-Steuerung"><button type="button" class="btn" id="cundo2" disabled>Rückgängig</button><button type="button" class="btn" id="cjact">Maßnahmen</button><button type="button" class="btn" id="cjlog">Protokoll</button></nav></div>`;
+      <nav class="casebar cprbar" aria-label="Megacode-Steuerung"><button type="button" class="btn" id="cundo2" disabled>Rückgängig</button><button type="button" class="btn" id="cjact">Maßnahmen</button><button type="button" class="btn" id="cjlog">Protokoll</button></nav></div>
+    <div class="fbtoast" id="cfbt" aria-live="polite" hidden></div>`;
     const jumpTo = cJump;
     $('#cjact').onclick = () => jumpTo($('#cmain'));
     $('#cjlog').onclick = $('#clogbar').onclick = () => jumpTo($('#clogp'));

@@ -204,8 +204,10 @@ window.ET = window.ET || {};
   }
   // Erst die Kontraindikationen (Impeccable Kritik 2, F2): rote Zeile über der Dosis, springt zu „Keine Anwendung, wenn …“ im selben Medikament
   // Kritik 4, F11: die Liste selbst steht offen über der Dosis (zuklappbar), unten im Medikament nicht noch einmal
-  const kiTop = (d) => { const l = (d.ki || []).filter(x => !/^entfällt$/i.test(x)), n = l.filter(x => !x.startsWith('## ')).length;
-    return n ? `<details class="df df-ki kitop" open><summary><h3><span class="ii">${ET.ico('⚠')}</span> Erst prüfen: keine Anwendung, wenn … <small>${n} ${n === 1 ? 'Kontraindikation' : 'Kontraindikationen'}</small></h3></summary>${ET.listHTML(l)}</details>` : ''; };
+  // Kritik 20, F3: „entfällt …“ heißt: keine Kontraindikation. „entfällt bei vitaler Gefährdung“ (Epinephrin) als ruhige Zeile, nicht als rote Kontraindikation
+  const kiEcht = (d) => (d.ki || []).filter(x => !/^entfällt/i.test(x)), kiKeine = (d) => (d.ki || []).map(x => (x.match(/^entfällt\s+(.+)/i) || [])[1]).find(Boolean);
+  const kiTop = (d) => { const l = kiEcht(d), n = l.filter(x => !x.startsWith('## ')).length;
+    return n ? `<details class="df df-ki kitop" open><summary><h3><span class="ii">${ET.ico('⚠')}</span> Erst prüfen: keine Anwendung, wenn … <small>${n} ${n === 1 ? 'Kontraindikation' : 'Kontraindikationen'}</small></h3></summary>${ET.listHTML(l)}</details>` : kiKeine(d) ? `<p class="note kikeine">Keine Kontraindikation ${esc(kiKeine(d))} (SAA).</p>` : ''; };
   // Kritik 7, F7: Dosis der 1. Gabe schon im Anwendungs-Chip (die Kontraindikationen bleiben darunter offen und vor der Dosisbox)
   const chipDose = (d, sid) => { if (!sid || mustAsk(d, sid)) return ''; const res = X.doseFor(d.id, sid, patientFor(d.id));
     return res && !res.stop && !res.info && res.lo != null ? `<span class="cdose"> · ${esc(X.fmtDose(res))}</span>` : ''; };
@@ -225,7 +227,7 @@ window.ET = window.ET || {};
       ${rtwTop(d, false)}
       ${noteHTML(d)}
       ${comboHTML(d.id, einsatzLink)}
-      ${ET.drugFacts(d, true, ['rtw'].concat((d.ki || []).some(x => !x.startsWith('## ') && !/^entfällt$/i.test(x)) ? ['ki'] : []))}
+      ${ET.drugFacts(d, true, ['rtw'].concat(kiEcht(d).some(x => !x.startsWith('## ')) ? ['ki'] : []))}
       ${uebenHTML(d)}`;
   }
   // „Üben“ ganz unten im Medikament (Schritt 29: Nachschlagen zuerst, Üben als zweite Tür): freies Üben aller Karten inkl. Dosis-Fragen

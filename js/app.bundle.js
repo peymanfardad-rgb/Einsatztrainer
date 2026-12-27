@@ -31997,7 +31997,7 @@ window.ET = window.ET || {};
       // Fehler, die der Fall selbst schon bewertet (res.err), nicht doppelt abziehen
       dv.msgs.forEach(([kind, txt]) => {
         const k = kind === 'err' && res.err ? 'warn' : kind;
-        logIt(k, 'Dosis', txt, { dose: 1 });
+        logIt(k, 'Dosis', `${dv.name}, ${txt.replace(/^Zu früh/, 'zu früh')}`, { dose: 1 });   // Kritik 20, F7: Medikament nennen, sonst ist nach mehreren Gaben unklar, welches gemeint ist
         if (k !== 'info') r.errs.push({ t: `${dv.name} (Dosis)`, w: txt, sev: k });
       });
       r.doses.push({ m: r.t, name: dv.name, how: dv.scheme, given: dv.given, should: dv.should, j: dv.j, stop: dv.stop });
@@ -32158,15 +32158,22 @@ window.ET = window.ET || {};
   }
   function askEnergy(id) {
     const d = $('#endlg'), kv = id === 'kardioversion';
-    d.innerHTML = `<form method="dialog" class="ho"><h2>${kv ? 'Synchronisierte Kardioversion' : 'Transkutanes Pacing'}</h2>
+    d.innerHTML = `<form method="dialog" class="ho" novalidate><header class="hohead"><h2>${kv ? 'Synchronisierte Kardioversion' : 'Transkutanes Pacing'}</h2><button type="button" class="dx" id="enX" aria-label="Schließen, nichts auslösen">×</button></header>
       ${kv ? '<label class="field">Energie (Joule) <input type="number" id="enJ" min="1" max="400" inputmode="numeric" required></label><p class="note">Synchronisierter Modus ist angewählt.</p>'
         : '<label class="field">Frequenz (/min) <input type="number" id="enF" min="30" max="180" inputmode="numeric" required></label><label class="field">Stromstärke (mA) <input type="number" id="enA" min="0" max="200" inputmode="numeric" required></label><p class="note">Stromstärke = der Wert, bei dem du stehen bleibst (Start, Steigerung und Sicherheitszuschlag nach SAA).</p>'}
+      <p class="derr" id="enErr" role="alert"></p>
       <div class="row end"><button class="btn ghost" value="cancel">Abbrechen</button><button class="btn primary" value="ok" id="enOk">${kv ? 'Schock auslösen' : 'Stimulation starten'}</button></div></form>`;
     d.showModal();
+    $('#enX').onclick = () => d.close();
+    // Kritik 20, F14: leeres Feld nennt den Grund und bekommt den Fokus; Enter löst aus statt abzubrechen (erster Knopf im Formular)
+    $$('input', d).forEach(i => { i.oninput = () => { $('#enErr').textContent = ''; i.removeAttribute('aria-invalid'); }; i.onkeydown = (e) => { if (e.key === 'Enter') { e.preventDefault(); $('#enOk').click(); } }; });
+    const fehlt = (i, t) => { $('#enErr').textContent = t; i.setAttribute('aria-invalid', 'true'); i.focus(); };
     $('#enOk').onclick = (e) => {
       e.preventDefault();
       const J = +($('#enJ') || {}).value, F = +($('#enF') || {}).value, mA = +($('#enA') || {}).value;
-      if (kv ? !(J > 0) : !(F > 0 && mA >= 0 && ($('#enA').value !== ''))) return;
+      if (kv && !(J > 0)) return fehlt($('#enJ'), 'Bitte die Energie in Joule eingeben.');
+      if (!kv && !(F > 0)) return fehlt($('#enF'), 'Bitte die Frequenz pro Minute eingeben.');
+      if (!kv && !(mA >= 0 && $('#enA').value !== '')) return fehlt($('#enA'), 'Bitte die Stromstärke in mA eingeben.');
       d.close(); judgeEnergy(id, kv ? { J } : { F, mA });
     };
   }
@@ -32385,11 +32392,24 @@ window.ET = window.ET || {};
     const wt = (c) => P.best[c.id] == null || P.best[c.id] < 65 ? 3 : 1, sum = pool.reduce((a, c) => a + wt(c), 0);
     let x = Math.random() * sum; for (const c of pool) { x -= wt(c); if (x < 0) return c; } return pool[0];
   }
+  // Kritik 20, F4: Es gibt einen Speicherplatz für den laufenden Fall. Ein anderer offener Fall würde mit der ersten Maßnahme still überschrieben → vorher fragen.
+  // Schließen ohne Antwort (Esc, Zurück-Geste) verwirft nichts und führt zur Fallliste.
+  function offenerFall() {
+    const sv = savedRun(); if (!sv || RUN.log.length) return;   // Lauf mit Einträgen = der gespeicherte selbst
+    const pf = sv.run.blind && ET.praxisFall && ET.praxisFall(sv.c.id), name = pf ? 'dein Prüfungsfall' : sv.run.blind ? 'ein Zufallsfall' : `„${sv.c.title}“`;
+    ET.ask(`Noch offen: ${name}, Minute ${sv.run.t || 0}. Verwerfen und diesen Fall beginnen?`, 'Verwerfen', 'Fall fortsetzen', 'weg').then(ok => {
+      if (ok) { const jetzt = savedRun(); if (jetzt && jetzt.at === sv.at) try { localStorage.removeItem(RUN_KEY); } catch (e) { } ET.headFocus($('.playbar .pt .hb, .playbar .pt b')); return; }
+      if ($('#askdlg').returnValue !== 'no') { location.hash = '#/faelle'; return; }
+      const h = sv.run.blind && !pf ? '#/fall/zufall' : '#/fall/' + sv.c.id;
+      if (!restoreRun(() => true)) return;
+      if (location.hash === h) ET.render(); else location.hash = h;
+    });
+  }
   route(/^\/fall\/([\w-]+)$/, (id) => {
     if (id === 'zufall') {
       const keep = !NEW_BLIND && ((RUN && RUN.blind && !RUN.finished) || restoreRun(sv => !!sv.run.blind));
       if (!keep) { NEW_BLIND = false; startCase(pickBlind()); RUN.blind = true; }
-      curGroup = 'org'; renderPlay(); return;
+      curGroup = 'org'; renderPlay(); offenerFall(); return;
     }
     const c = CASES.find(x => x.id === id);
     if (!c) { app().innerHTML = `<div class="pagehead"><h1>Fall nicht gefunden</h1></div><a class="btn" href="#/faelle">Zu den Fällen</a>`; return; }
@@ -32399,6 +32419,7 @@ window.ET = window.ET || {};
     if (px) RUN.blind = true;
     curGroup = 'org';
     renderPlay();
+    offenerFall();
   });
 
   function monitorRhythm() {
@@ -32812,8 +32833,8 @@ window.ET = window.ET || {};
     return `<div class="num ${cls} ${alarm ? 'alarm' : ''}"><span class="nl">${label}</span><span class="nv">${value}</span><span class="nu">${unit}${sub ? ' · ' + sub : ''}</span></div>`;
   }
   // Steht das letzte Ergebnis ganz in der Protokoll-Leiste? (Der Name der Maßnahme dahinter darf gekürzt sein.)
-  function logFits() {
-    const box = $('#lastlog'), lr = box && box.querySelector('.lr'); if (!lr || !box.clientHeight) return true;
+  function logFits(box = $('#lastlog')) {
+    const lr = box && box.querySelector('.lr'); if (!lr || !box.clientHeight) return true;
     const rs = lr.getClientRects(), z = rs[rs.length - 1], b = box.getBoundingClientRect(), voll = box.scrollHeight <= box.clientHeight + 1;
     return z.bottom <= b.bottom + 3 && (voll || z.bottom < b.bottom - 8 || z.right < b.right - 24);   // letzte Zeile: Platz für „…“
   }
@@ -32862,7 +32883,7 @@ window.ET = window.ET || {};
       lb.classList.remove('lgnew'); void lb.offsetWidth; lb.classList.add('lgnew'); const ml = $('#mlive'); if (ml) ml.textContent = `${neu[0].b ? neu[0].b + '. ' : ''}${neu[0].x}`; }
     if (fb && neu.length && !quiet) {
       // Kritik 8, F1: Korrekturen (Fehler / Hinweise) immer ganz zeigen – höchstens 2 Einträge, Fehler und Hinweise zuerst, der Rest steht im Protokoll
-      const rank = { err: 0, warn: 1, event: 2 }, keep = neu.map((l, i) => [l, i]).sort((a, b) => (rank[a[0].kind] ?? 3) - (rank[b[0].kind] ?? 3) || b[1] - a[1]).slice(0, matchMedia('(max-width:899px)').matches ? 1 : 2).sort((a, b) => a[1] - b[1]).map(x => x[0]);
+      const rank = { err: 0, warn: 1, event: 2 }, keep = neu.map((l, i) => [l, i]).sort((a, b) => (rank[a[0].kind] ?? 3) - (rank[b[0].kind] ?? 3) || b[1] - a[1]).slice(0, matchMedia('(max-width:899px)').matches && !neu.some(l => l.dose && l.kind === 'err') ? 1 : 2).sort((a, b) => a[1] - b[1]).map(x => x[0]);
       const lang = lb && last.kind === 'info' && matchMedia('(max-width:899px)').matches && !logFits() ? last : null;   // Ergebnis länger als die Leiste oben: hier ganz zeigen (Kritik 19, F1)
       if (lang && !keep.includes(lang)) keep.push(lang);
       const more = neu.length - keep.length;
@@ -33132,7 +33153,9 @@ window.ET = window.ET || {};
     const need = Math.max(1, Math.ceil(max * 0.65) - pts);   // Kritik 11, F25: 50–64 % als Abstand zu „solide“, nicht als Durchfallen
     const verdict = pct >= 85 ? 'Sehr gut versorgt.' : pct >= 65 ? 'Solide, mit Lücken.' : pct >= 50 ? `Fast solide – noch ${need} ${need === 1 ? 'Punkt' : 'Punkte'} bis 65 %. Unten steht, wo sie liegen.` : 'Unter 50 % – die Punkte unten zeigen, woran es lag.';   // Kritik 8, F14: kein zweites „Nochmal“
     const idx = CASES.indexOf(c), next = CASES[(idx + 1) % CASES.length];
-    const meds = ACTIONS.filter(a => a.drug && (r.own || {})[a.id]).map(a => a.l);
+    // Kritik 20, F2: die wirklich gegebene Dosis aus dem Protokoll – a.l nennt immer die Standarddosis
+    const gaben = {}; (r.acts || []).forEach(x => { if ((ACT[x.id] || {}).drug) gaben[x.lab] = (gaben[x.lab] || 0) + 1; });
+    const meds = r.acts ? Object.entries(gaben).map(([l, n]) => l + (n > 1 ? ` (${n} ×)` : '')) : ACTIONS.filter(a => a.drug && (r.own || {})[a.id]).map(a => a.l);
     // ein Hauptknopf (Impeccable Kritik 3, F4): ab 65 % weiter zum Fachwissen-Quiz, darunter erst nochmal spielen
     const quizFirst = pct >= 65 && !!(ET.fqHas && ET.fqHas(c.id));
     // das Wichtigste zuerst (F11): bis zu 3 verpasste Punkte mit dem größten Punktverlust; alle Punkte darunter aufklappbar
@@ -33159,7 +33182,7 @@ window.ET = window.ET || {};
         <section class="panel"><h3>Ergebnis</h3><div class="score" data-pct="${pct}">${pts}<small> / ${max} Punkte · ${pct} %</small></div>
           <div class="meter"><i class="${pct >= 85 ? 'good' : pct >= 50 ? 'warn' : 'bad'}" style="width:${pct}%"></i></div>
           <div class="verdict">${verdict}${newBest ? ' <span class="tag good">Neuer Bestwert</span>' : firstTry ? ' <span class="tag">Erster Versuch</span>' : ''}</div>
-          <p class="note">Falldauer ${r.t} min · ${Object.keys(r.done).length} ${Object.keys(r.done).length === 1 ? 'Maßnahme' : 'Maßnahmen'}${errN ? ` · ${errN} Fehler (je −2 Punkte)` : ''}${meds.length ? ` · Medikamente: ${esc(meds.join(', '))}` : ''}</p>
+          <p class="note">Falldauer ${r.t} min · ${Object.keys(r.done).length} ${Object.keys(r.done).length === 1 ? 'Maßnahme' : 'Maßnahmen'}${errN ? ` · ${errN} Fehler (je −2 Punkte)` : ''}${meds.length ? ` · Medikamente: ${esc(meds.join('; '))}` : ''}</p>
           ${fewActs ? '<p class="note">Weniger als 2 Maßnahmen – Versäumtes kommt nicht in die Wissenslücke, nur echte Fehler.</p>' : ''}
           <div class="row dnext">${gapFirst ? gapB(' primary') : quizFirst ? quizB(' primary') : againB(' primary')}<a class="btn" href="#/fall/${next.id}" id="nextcase">Nächster Fall: ${esc(next.title)}</a></div>${gm.length && !past ? `<p class="gline">${gm.map(esc).join(' · ')}</p>` : ''}
           </section>
@@ -33213,7 +33236,7 @@ window.ET = window.ET || {};
       <text x="${W - 6}" y="12" text-anchor="end" font-size="10" fill="var(--muted)">${Math.round(vals[vals.length - 1])}</text></svg>`;
   }
 
-  Object.assign(ET, { listCat, lvlDots, RUN, CASE, NORMAL, BOUNDS, clampV, out, shown, startCase, isDone, tgt, tick, logIt, fireEvents, val, fill, doAction, askDose, pressAct, judgeDose, doseAsk, SEEN_NAME, missing, V, fmt, ageOf, needMsg, SCALC, MON, curGroup, showLog, monitorRhythm, renderPlay, drawActs, tile, updatePlay, openHandover, openED, needED, judgeFL, judgeED, evaluate, finishCase, bprPanel, trendSVG, fcHasDebrief: hasDebrief, fcDebAt: debAt, lastDebrief, lastDebLink, run: () => RUN, curCase: () => CASE, numClaims, numOff, FL_NAME });
+  Object.assign(ET, { logFits, listCat, lvlDots, RUN, CASE, NORMAL, BOUNDS, clampV, out, shown, startCase, isDone, tgt, tick, logIt, fireEvents, val, fill, doAction, askDose, pressAct, judgeDose, doseAsk, SEEN_NAME, missing, V, fmt, ageOf, needMsg, SCALC, MON, curGroup, showLog, monitorRhythm, renderPlay, drawActs, tile, updatePlay, openHandover, openED, needED, judgeFL, judgeED, evaluate, finishCase, bprPanel, trendSVG, fcHasDebrief: hasDebrief, fcDebAt: debAt, lastDebrief, lastDebLink, run: () => RUN, curCase: () => CASE, numClaims, numOff, FL_NAME });
 })(window.ET);
 
 
@@ -34492,8 +34515,10 @@ window.ET = window.ET || {};
   }
   // Erst die Kontraindikationen (Impeccable Kritik 2, F2): rote Zeile über der Dosis, springt zu „Keine Anwendung, wenn …“ im selben Medikament
   // Kritik 4, F11: die Liste selbst steht offen über der Dosis (zuklappbar), unten im Medikament nicht noch einmal
-  const kiTop = (d) => { const l = (d.ki || []).filter(x => !/^entfällt$/i.test(x)), n = l.filter(x => !x.startsWith('## ')).length;
-    return n ? `<details class="df df-ki kitop" open><summary><h3><span class="ii">${ET.ico('⚠')}</span> Erst prüfen: keine Anwendung, wenn … <small>${n} ${n === 1 ? 'Kontraindikation' : 'Kontraindikationen'}</small></h3></summary>${ET.listHTML(l)}</details>` : ''; };
+  // Kritik 20, F3: „entfällt …“ heißt: keine Kontraindikation. „entfällt bei vitaler Gefährdung“ (Epinephrin) als ruhige Zeile, nicht als rote Kontraindikation
+  const kiEcht = (d) => (d.ki || []).filter(x => !/^entfällt/i.test(x)), kiKeine = (d) => (d.ki || []).map(x => (x.match(/^entfällt\s+(.+)/i) || [])[1]).find(Boolean);
+  const kiTop = (d) => { const l = kiEcht(d), n = l.filter(x => !x.startsWith('## ')).length;
+    return n ? `<details class="df df-ki kitop" open><summary><h3><span class="ii">${ET.ico('⚠')}</span> Erst prüfen: keine Anwendung, wenn … <small>${n} ${n === 1 ? 'Kontraindikation' : 'Kontraindikationen'}</small></h3></summary>${ET.listHTML(l)}</details>` : kiKeine(d) ? `<p class="note kikeine">Keine Kontraindikation ${esc(kiKeine(d))} (SAA).</p>` : ''; };
   // Kritik 7, F7: Dosis der 1. Gabe schon im Anwendungs-Chip (die Kontraindikationen bleiben darunter offen und vor der Dosisbox)
   const chipDose = (d, sid) => { if (!sid || mustAsk(d, sid)) return ''; const res = X.doseFor(d.id, sid, patientFor(d.id));
     return res && !res.stop && !res.info && res.lo != null ? `<span class="cdose"> · ${esc(X.fmtDose(res))}</span>` : ''; };
@@ -34513,7 +34538,7 @@ window.ET = window.ET || {};
       ${rtwTop(d, false)}
       ${noteHTML(d)}
       ${comboHTML(d.id, einsatzLink)}
-      ${ET.drugFacts(d, true, ['rtw'].concat((d.ki || []).some(x => !x.startsWith('## ') && !/^entfällt$/i.test(x)) ? ['ki'] : []))}
+      ${ET.drugFacts(d, true, ['rtw'].concat(kiEcht(d).some(x => !x.startsWith('## ')) ? ['ki'] : []))}
       ${uebenHTML(d)}`;
   }
   // „Üben“ ganz unten im Medikament (Schritt 29: Nachschlagen zuerst, Üben als zweite Tür): freies Üben aller Karten inkl. Dosis-Fragen
@@ -35656,6 +35681,7 @@ window.ET = window.ET || {};
   function cprUndo() {
     const u = CUNDO.pop(); if (!u || !CR || CR.fin) return;
     const s = CR.s; CR = JSON.parse(u.st); CR.s = s;
+    CR.sagt = CR.log.length; const fb = $('#cfbt'); if (fb) { clearTimeout(fb._t); fb.hidden = true; }
     cprDraw(); const l = $('#clive'); if (l) l.textContent = `Rückgängig: ${u.label}. Zeit zurück auf ${mmss(CR.t)}.`;
   }
   function cprStart(s) {
@@ -35769,6 +35795,20 @@ window.ET = window.ET || {};
     if (r.t > 20 * 60) return cprFinish(false);
     cprDraw();
   }
+  // Kritik 20, F1: Rückmeldung wie im Fall – Fehler, Hinweise und ROSC ganz im Hinweis unten; am Handy auch lange Ergebnisse, die oben nicht in zwei Zeilen passen
+  function cprSay() {
+    const r = CR, neu = r.log.slice(r.sagt || 0), fb = $('#cfbt'); r.sagt = r.log.length; if (!fb || !neu.length) return;
+    const rank = { err: 0, warn: 1, good: 2 }, last = neu[neu.length - 1], t = (l) => `${l.b ? l.b + '. ' : ''}${l.x}`;
+    const keep = neu.filter(l => l.kind !== 'info').sort((a, b) => rank[a.kind] - rank[b.kind]);
+    if (last.kind === 'info' && matchMedia('(max-width:899px)').matches && !ET.logFits($('#clast'))) keep.push(last);
+    clearTimeout(fb._t); const live = $('#clive'); if (live) live.textContent = keep.length ? '' : neu.map(t).join(' ');
+    if (!keep.length) { fb.hidden = true; return; }
+    fb.innerHTML = keep.map(l => `<p class="${l.kind === 'good' ? 'info' : l.kind} ganz">${l.b ? `<b>${esc(l.b)}.</b> ` : ''}${esc(l.x)}</p>`).join('') + '<button type="button" class="fbx" aria-label="Schließen">×</button>';
+    fb.hidden = false; fb.classList.remove('show'); void fb.offsetWidth; fb.classList.add('show');
+    fb.querySelector('.fbx').onclick = (e) => { e.stopPropagation(); fb.hidden = true; };
+    fb.onclick = () => { fb.hidden = true; cJump($('#clogp')); };
+    fb._t = setTimeout(() => { fb.hidden = true; }, keep.some(l => l.kind !== 'info') ? 10000 : Math.min(24000, 3000 + 65 * last.x.length));
+  }
   function cprDraw() {
     const r = CR, s = r.s; if (!$('#cacts')) return;
     const inCyc = r.phase === 'cpr' ? r.t - r.cycStart : 0;
@@ -35796,22 +35836,24 @@ window.ET = window.ET || {};
     $('#clog').scrollTop = $('#clog').scrollHeight;
     // Kritik 13, F12: Protokoll-Leiste oben wie im Fall (letzter Eintrag); Alarmierung nach der ersten Maßnahme zu (wie im Fall, F1)
     const last = r.log[r.log.length - 1], lb = $('#clogbar');
-    if (lb) { lb.className = 'logbar ' + (last ? (last.kind === 'good' ? 'info' : last.kind) : ''); $('#clast').textContent = last ? `${mmss(last.t)} ${last.b ? last.b + '. ' : ''}${last.x}` : 'Noch nichts passiert.'; }
+    if (lb) { lb.className = 'logbar ' + (last ? (last.kind === 'good' ? 'info' : last.kind) + ' has' : ''); $('#clast').innerHTML = last ? `<span class="lr">${esc(String(last.x).replace(/\.\s*$/, ''))}</span>${last.b ? ` <span class="ln">– ${esc(last.b)}</span>` : ''}` : 'Noch nichts passiert.'; }
     const sc = $('.cpr .scene'); if (sc && r.log.length && !r.scShut) { sc.open = false; r.scShut = 1; }
+    cprSay();
   }
   function cprRender() {
     const s = CR.s;
     // Kritik 12, F10: gleicher Spieler-Rahmen wie im Fall – Playbar (← · Titel · Einsatzzeit), unten Maßnahmen / Protokoll auf dem Handy
     app().innerHTML = `<div class="playbar"><a class="btn ghost sm" href="#/reanimation/megacode" aria-label="Zurück zu Megacode">←</a>
       <div class="pt"><h1 class="hb">${esc(s.title)}</h1><span>Megacode · ${s.mode === 'pls' ? 'PLS' : 'ALS'}</span></div><div class="clock" id="cclock" title="Einsatzzeit (Minuten:Sekunden)">0:00</div>
-      <div class="logbar" id="clogbar" role="button" tabindex="0" aria-controls="clogp"><span class="lgt">Protokoll</span><span class="lastlog" id="clast">Noch nichts passiert.</span></div></div>
+      <div class="logbar" id="clogbar" role="button" tabindex="0" aria-controls="clogp"><span class="lgt"><span class="lgw">Protokoll </span>▾</span><span class="lastlog" id="clast">Noch nichts passiert.</span></div></div>
     <div class="cpr"><div class="stack c-a">
       <details class="panel scene" ${CR.log.length ? '' : 'open'}><summary><b>Alarmierung</b><span class="scsum">${esc(s.alarm)}</span></summary><p class="alarm">${esc(s.alarm)}</p><p>${esc(s.scene)}</p><p class="note">${s.mode === 'pls' ? 'BPR Reanimation Kinder – PLS' : 'BPR Reanimation Erwachsene – ALS'} · ca. ${s.kg} kg</p></details>
       <section class="monitor" aria-label="Defibrillator-Monitor"><canvas id="mon" role="img" aria-label="EKG-Kurve am Defibrillator"></canvas><p class="monnc">Die Kurve erscheint, sobald die Defi-Elektroden kleben.</p><div class="nums" id="cnums"></div></section>
       </div>
       <div class="stack c-b"><div class="casetools"><button type="button" class="btn sm" id="cundo" aria-keyshortcuts="Z" disabled>Rückgängig</button></div><div class="sr-only" id="clive" role="status" aria-live="polite"></div><p class="hint kbdh">Tastatur: <kbd>Z</kbd> Rückgängig · <kbd>P</kbd> Protokoll</p><div id="cmain"></div><div class="acts" id="cacts"></div><p class="hint">Jede Maßnahme kostet Zeit; während eines Zyklus laufen die Kompressionen weiter. Medikamente brauchen einen Zugang.</p></div>
       <section class="panel log c-c" id="clogp"><h2 class="sh">Protokoll</h2><ol id="clog"></ol></section>
-      <nav class="casebar cprbar" aria-label="Megacode-Steuerung"><button type="button" class="btn" id="cundo2" disabled>Rückgängig</button><button type="button" class="btn" id="cjact">Maßnahmen</button><button type="button" class="btn" id="cjlog">Protokoll</button></nav></div>`;
+      <nav class="casebar cprbar" aria-label="Megacode-Steuerung"><button type="button" class="btn" id="cundo2" disabled>Rückgängig</button><button type="button" class="btn" id="cjact">Maßnahmen</button><button type="button" class="btn" id="cjlog">Protokoll</button></nav></div>
+    <div class="fbtoast" id="cfbt" aria-live="polite" hidden></div>`;
     const jumpTo = cJump;
     $('#cjact').onclick = () => jumpTo($('#cmain'));
     $('#cjlog').onclick = $('#clogbar').onclick = () => jumpTo($('#clogp'));
@@ -38440,7 +38482,7 @@ window.ET_ANLEITUNG = {
         '**Fall spielen:** Alarmierung lesen, Patient untersuchen (<c>ABCDE), Maßnahmen und Medikamente wählen, übergeben nach SINNHAFT. Thorax und Abdomen untersuchst du Schritt für Schritt: „Thorax untersuchen (IPPAF)“ unter B, „Abdomen untersuchen (IAPPF)“ unter E – jeder Schritt einzeln, der Befund steht direkt beim Schritt. Beim Bauch erst hören, dann tasten. Medikamente stehen nach Indikation gruppiert, oben die zuletzt gegebenen; ob die Dosis abgefragt wird, stellst du unter Fall-Einstellungen ein. Braucht ein Medikament einen Zugang und es liegt noch keiner, bietet die App „Zugang legen“ an. Am Handy steht das Ergebnis der letzten Maßnahme oben neben der Uhr; Antippen öffnet das ganze Protokoll. Der Monitor zeigt Kurven, sobald EKG, SpO₂ oder Kapnografie angeschlossen sind; das „?“ beim SpO₂-Wert erklärt die blaue Pulskurve (Pleth). Während Fall, Megacode und schriftlicher Prüfung ist die Tab-Leiste ausgeblendet. Auf dem Handy zeigt die Leiste oben neue Befunde (sie blinkt kurz; Hinweise und Fehler erscheinen zusätzlich unten über der Fall-Leiste – Antippen öffnet das Protokoll) und die Vitalwerte, sobald der Monitor aus dem Bild scrollt, und die Leiste unten hat Rückgängig, den Sprung zwischen Monitor und Maßnahmen und die Übergabe („Fall neu starten“ steht unter Fall-Einstellungen); fehlen bei der Übergabe Verdachtsdiagnose oder Transportziel, fragt die App einmal nach. „Abbrechen ohne Wertung“ (in der Übergabe und unter Fall-Einstellungen) beendet den Fall, ohne dass er zählt. Am Computer gehen Tasten: / Maßnahme suchen, Z Rückgängig, P Protokoll, E Einschätzung, U Übergabe.',
         '**Kritisch oder nicht?** Du entscheidest zweimal. Zu Beginn der Ersteindruck: „potenziell kritisch“ oder „potenziell nicht kritisch“ – nur nach dem, was du siehst. Nach dem xABCDE legst du dich mit dem Knopf „Einschätzung“ über den Maßnahmen fest: kritisch, zeitkritisch oder nicht kritisch. Gemeint ist der Zustand beim Eintreffen. Erst dann kommt die Auflösung für beides. Spätestens vor der Übergabe fragt die App danach. Ausschalten kannst du beide Fragen unter Fall-Einstellungen.',
         '**Auswertung lesen:** oben dein Ergebnis mit „Nochmal spielen“ (ab 65 %: Fachwissen-Quiz) und „Nächster Fall“; Quiz, Zufallsfall und passende Skills stehen unter „Weiter üben“. Darunter „Gut gemacht“ (bis zu drei erfüllte Punkte), dann „Beim nächsten Mal zuerst“ – zuerst, was dem Patienten geschadet hat, dann die bis zu drei Punkte, die am meisten gekostet haben; alle Bewertungspunkte zum Aufklappen. Dazu die Musterübergabe. Die Auswertung bleibt gespeichert (auch nach Neuladen); ältere öffnest du im Profil unter „Letzte Fälle“.',
-        '**Unterbrechen:** Fall, Quiz, Szenario, EKG-Runde, Skill, Sichtung und Prüfungsaufgaben kannst du jederzeit verlassen. Beim nächsten Öffnen geht es an derselben Stelle weiter; die zuletzt angefangene Runde (Quiz, Szenario, EKG oder Skill) steht auf Heute unter „Weitermachen“. Nach 7 Tagen beginnt sie neu.',
+        '**Unterbrechen:** Fall, Quiz, Szenario, EKG-Runde, Skill, Sichtung und Prüfungsaufgaben kannst du jederzeit verlassen. Beim nächsten Öffnen geht es an derselben Stelle weiter; die zuletzt angefangene Runde (Quiz, Szenario, EKG oder Skill) steht auf Heute unter „Weitermachen“. Nach 7 Tagen beginnt sie neu. Von den Fällen bleibt immer einer offen: Startest du einen anderen, fragt die App, ob du den offenen fortsetzen oder verwerfen willst.',
         '**Wissenslücke:** Jeder Fehler aus Fällen, Quiz und Prüfung landet automatisch dort und kommt wieder, bis er sitzt.',
         '**Karteikarten:** Planung wie bei Anki (FSRS). Nach „Antwort zeigen“ bewertest du mit Nochmal / Schwer / Gut / Einfach – die App plant die nächste Wiederholung. Alle Karten der App stehen in einem gemeinsamen Plan: unter Heute → „Wiederholen“ und unter Wissen → „Karteikarten“; im Themenfeld lernst du nur die Karten dieses Themenfelds.',
         '**XP und Level:** Für Fälle, Quiz und Karten gibt es XP. Level, Abzeichen und deine Lernserie (Flamme = Tage in Folge – nur Tage, an denen du wirklich gelernt hast) siehst du im Profil.'
