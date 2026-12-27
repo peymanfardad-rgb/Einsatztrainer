@@ -28660,7 +28660,7 @@ window.ET_KV.push(
     return `<svg class="paper" viewBox="0 0 ${w} ${h}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="${opts.label || 'EKG-Streifen'}">${gridDefs(id)}
       <rect width="${w}" height="${h}" fill="var(--paper)"/><rect width="${w}" height="${h}" fill="url(#gb${id})"/>
       <path d="${pathFor(fn, 0, dur, 0, h * 0.6)}" fill="none" stroke="var(--trace)" stroke-width=".32" stroke-linejoin="round"/>
-      <text x="1.5" y="4" font-size="2.6" fill="var(--muted)">25 mm/s · 10 mm/mV</text></svg>`;
+      <text x="1.5" y="4" class="lds" font-size="2.6" fill="var(--muted)">25 mm/s · 10 mm/mV</text></svg>`;
   }
 
   // ---------- 12-Kanal ----------
@@ -31226,6 +31226,7 @@ window.ET = window.ET || {};
   // ist das versteckt (zugeklappt, <template>), fehlt im Zoom das mm-Raster
   let zoomN = 0;
   const zoomCopy = (html) => { const k = '-z' + (++zoomN); return html.replace(/\bid="([^"]+)"/g, `id="$1${k}"`).replace(/url\(#([^)]+)\)/g, `url(#$1${k})`).replace(/href="#([^"]+)"/g, (m, i) => html.includes(`id="${i}"`) ? `href="#${i}${k}"` : m); };
+  ET.zoomCopy = zoomCopy;
   function bindZoom(root) {
     $$('.zoomable', root).forEach(el => {
       const open = () => {
@@ -32039,6 +32040,7 @@ window.ET = window.ET || {};
     // Kritik 12, F1: deutlich zu viel (≥ doppelte erwartete Dosis oder ≥ 1,5 × Höchstdosis) → Überdosis-Wirkung im Fall
     const severe = !res.stop && ((j === 'high' && !exp.none && dz.val >= 2 * exp.hi - 1e-9) || (res.maxTot != null && tot >= 1.5 * res.maxTot - 1e-9) || (exp.none && !res.maxTot && dz.val >= (res.hi || Infinity)));
     const cc = (res.scheme.calc(p).conc || [])[0], vol = cc ? `≙ ${n(dz.val / cc[1])} ${res.per || 'ml'} bei ${cc[0]}` : '';
+    msgs.forEach(x => { x[1] = x[1].replace(/I\.E\.\./g, 'I.E.'); });   // Kritik 20, F29: kein doppelter Punkt nach „I.E.“
     return { j, msgs, given, should, name: drug.name, scheme: `${res.scheme.l} · ${nr}`, stop: res.stop, severe, vol };
   }
 
@@ -32115,7 +32117,7 @@ window.ET = window.ET || {};
       if (cnt && repMax != null && reps > repMax) msgs.push(`⛔ Anzahl der Repetitionen überschritten: ${reps} gegeben, erlaubt ${repMax === 0 ? 'keine' : repMax + ' ×'}.`);
       else if (cnt && repMax != null && reps >= repMax) msgs.push(`⛔ ${repMax === 0 ? 'Laut SAA keine Repetition' : `Alle ${repMax} erlaubte${repMax > 1 ? 'n' : ''} Repetition${repMax > 1 ? 'en' : ''} gegeben`} – keine weitere Gabe auf diesem Weg.`);
       const pct = max ? Math.min(100, tot / max * 100) : 0;   // Kritik 19, F3: Höchstdosis erst nach der ersten Gabe – sonst steht die Antwort unter dem leeren Feld
-      $('#dstat').innerHTML = `<div class="dsum"><span class="dnext">${cnt ? cnt + '. Repetition' : '1. Gabe'}${repMax != null && res.rep ? ` <i>· ${repMax === 0 ? 'keine' : repMax} Repetition${repMax === 1 ? '' : 'en'} erlaubt</i>` : ''}</span><span class="dtot">${!tot ? 'noch nichts gegeben' : `${n(tot)}${max != null ? ` / ${n(max)}` : ''} ${esc(u)}${max != null ? ' max.' : ' bisher'}`}</span>${tot && max != null ? `<span class="dbar"><i class="${tot > max + 1e-9 ? 'over' : pct >= 100 ? 'full' : ''}" style="width:${pct}%"></i></span>` : ''}</div>${msgs.map(x => `<p class="dstop">${esc(x)}</p>`).join('')}`;
+      $('#dstat').innerHTML = `<div class="dsum"><span class="dnext">${cnt ? cnt + '. Repetition' : '1. Gabe'}${repMax != null && res.rep ? ` <i>· ${repMax === 0 ? 'keine' : repMax} Repetition${repMax === 1 ? '' : 'en'} erlaubt</i>` : ''}</span><span class="dtot">${!tot ? 'noch nichts gegeben' : `${n(tot)}${max != null ? ` / ${n(max)}` : ''} ${esc(u)}${max != null ? ' max.' : ' bisher'}`}</span>${tot && max != null ? `<span class="dbar"><i class="${tot > max + 1e-9 ? 'over' : pct >= 100 ? 'full' : ''}" style="width:${pct}%"></i></span>` : ''}</div>${msgs.map(x => `<p class="dstop">${esc(x.replace(/I\.E\.\./g, 'I.E.'))}</p>`).join('')}`;
     };
     status();
     $$('input[name=sch]', d).forEach(x => x.onchange = () => { sid = x.value; $('#dunit').textContent = unitOf(sid); volHint(); status(); });
@@ -33235,7 +33237,7 @@ window.ET = window.ET || {};
     return `<svg class="trend" viewBox="0 0 ${W} ${H}" role="img" aria-label="Verlauf ${k}"><rect x="6" y="${Y(hi)}" width="${W - 12}" height="${Y(lo) - Y(hi)}" fill="var(--good-soft)"/>
       <path d="${d}" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linejoin="round"/>
       ${meds.map(t => `<path d="M${X(t)} ${H - 2}l-3 -5h6z" fill="var(--warn)"/>`).join('')}
-      <text x="${W - 6}" y="12" text-anchor="end" font-size="10" fill="var(--muted)">${Math.round(vals[vals.length - 1])}</text></svg>`;
+      <text x="${W - 6}" y="13" text-anchor="end" font-size="12" fill="var(--muted)">${Math.round(vals[vals.length - 1])}</text></svg>`;
   }
 
   Object.assign(ET, { logFits, listCat, lvlDots, RUN, CASE, NORMAL, BOUNDS, clampV, out, shown, startCase, isDone, tgt, tick, logIt, fireEvents, val, fill, doAction, askDose, pressAct, judgeDose, doseAsk, SEEN_NAME, missing, V, fmt, ageOf, needMsg, SCALC, MON, curGroup, showLog, monitorRhythm, renderPlay, drawActs, tile, updatePlay, openHandover, openED, needED, judgeFL, judgeED, evaluate, finishCase, bprPanel, trendSVG, fcHasDebrief: hasDebrief, fcDebAt: debAt, lastDebrief, lastDebLink, run: () => RUN, curCase: () => CASE, numClaims, numOff, FL_NAME });
@@ -33553,7 +33555,7 @@ window.ET = window.ET || {};
           $$('.mco').forEach(b => { const j = +b.dataset.j, r = k.includes(j), s = sel.has(j); b.disabled = true; b.classList.add(r && s ? 'right' : r ? 'missed' : s ? 'wrong' : 'neutral'); });
           $('#chk').hidden = true; res[i] = ok ? 1 : 0; merken();
           if (!ok) gapAdd(`fq:${c.id}:${hashId(q.q)}`, { src, top, front: q.q, back: okList(q.o, q.k) + `<p>${esc(q.e)}</p>`, mc: { q: q.q, o: q.o, k: q.k, e: q.e } });
-          $('#fb').innerHTML = `<div class="fb ${ok ? 'ok' : 'no'}"><h3>${ok ? 'Richtig!' : 'Nicht ganz – richtig ist:'}</h3>${ok ? '' : okList(q.o, q.k)}<p>${esc(q.e)}</p><p class="note">Quelle: ${esc(q.src)}</p>${kbx}
+          $('#fb').innerHTML = `<div class="fb ${ok ? 'ok' : 'no'}"><h3>${ok ? 'Richtig!' : 'Nicht ganz – richtig ist:'}</h3>${ok ? '' : okList(q.o, q.k)}<p>${esc(q.e)}</p><p class="note">Quelle: ${esc(ET.srcShow(q.src))}</p>${kbx}
             <button class="btn primary" id="nq">${i + 1 < qs.length ? 'Weiter' : 'Auswertung'}</button></div>`;
           $('#nq').onclick = () => show(i + 1); ET.softFocus($('#nq'), $('#fb h3'));
         };
@@ -33564,7 +33566,7 @@ window.ET = window.ET || {};
           <div id="fqans" hidden><div class="answer">${q.kb ? q.mustHtml : `<p>${esc(q.muster)}</p>`}</div>
             <p class="note"><b>Selbstcheck:</b> Welche Kernpunkte hattest du (sinngemäß)?</p>
             <div class="fqpts">${q.punkte.map((p, n) => `<label class="fqp"><input type="checkbox" data-n="${n}"><span>${pt(q, p)}</span></label>`).join('')}</div>
-            <p class="note">Quelle: ${esc(q.src)}</p>${kbx}<button class="btn primary" id="nq">${i + 1 < qs.length ? 'Weiter' : 'Auswertung'}</button></div></section>`;
+            <p class="note">Quelle: ${esc(ET.srcShow(q.src))}</p>${kbx}<button class="btn primary" id="nq">${i + 1 < qs.length ? 'Weiter' : 'Auswertung'}</button></div></section>`;
         weiterab(i); $('#rev').onclick = () => { $('#rev').hidden = true; $('#fqans').hidden = false; };
         $('#nq').onclick = () => {
           const r = $$('.fqp input:checked').length / q.punkte.length; res[i] = r; merken();
@@ -33749,7 +33751,7 @@ window.ET = window.ET || {};
     const best = (k) => ET.runde.get('ekg/' + k) ? `Angefangen: ${ET.runde.get('ekg/' + k).d}` : P.ekg[k] != null ? `Bestwert ${P.ekg[k]}/${ROUND}` : 'noch nicht gespielt';
     const IC = { rhythm: '💓', shock: '⚡', stemi: '📈' };
     app().innerHTML = `<div class="pagehead"><h1>EKG-Trainer</h1><p>Die Streifen werden jedes Mal neu erzeugt – du lernst die Kriterien, nicht die Bilder. 10 Fragen pro Runde.</p></div>
-    ${ET.hubGroup('Üben', ['rhythm', 'shock', 'stemi'].map(k => ['#/ekg/' + k, IC[k], MODES[k].t, `${MODES[k].d} · ${best(k)}`]))}
+    ${ET.hubGroup('Üben', ['rhythm', 'shock', 'stemi'].map(k => ['#/ekg/' + k, IC[k], MODES[k].t, `${MODES[k].d.replace(/\.$/, '')} · ${best(k)}`]))}
     ${ET.hubGroup('Nachschlagen', [['#/ekg/lex', '📖', 'Rhythmus-Lexikon', MODES.lex.d]])}`;
   });
   route(/^\/ekg\/lex$/, () => {
@@ -33836,6 +33838,21 @@ window.ET = window.ET || {};
     bindZoom(app()); if ($('#rneu')) $('#rneu').onclick = () => { ET.runde.del('ekg/' + Q.mode); Q = { mode: Q.mode, n: 0, ok: 0 }; nextQ(); };
     $$('.ans').forEach(b => b.onclick = () => answer(b.dataset.o));
   }
+  // Kritik 20, F15: warum die gewählte Antwort nicht passt – Unterschiede aus den Kriterien (EKG.INFO), gleichbedeutende Angaben zählen als gleich
+  const GLEICH = [['60–100/min', 'normal', 'meist normal'], ['vorhanden, vor jedem QRS', 'vorhanden', 'vor jedem QRS'], ['0,12–0,20 s', 'normal', 'normal, konstant', 'normal bis kurz'],
+    ['schmal (< 0,12 s)', 'schmal', 'schmal (wie Normalschlag)'], ['breit (> 0,12 s)', 'breit (≥ 0,12 s)', 'breit (Kammerersatzrhythmus)'], ['keine', 'keine Komplexe', 'nicht bestimmbar', 'nicht sichtbar', 'nicht erkennbar', '–']];
+  const TQ = { hyperk: 'hohe, spitze T-Wellen', hypok: 'flache T-Welle, deutliche U-Welle', lqt: 'QT-Zeit deutlich verlängert' };
+  const gegen = (da, wahl) => { const a = EKG.INFO[da], b = EKG.INFO[wahl], gl = (x, y) => x === y || GLEICH.some(g => g.includes(x) && g.includes(y));
+    return [['Frequenz', 'f'], ['Rhythmus', 'r'], ['P-Wellen', 'p'], ['PQ', 'pq'], ['QRS', 'qrs']].filter(([, k]) => !gl(a[k], b[k])).map(([n, k]) => [n, a[k], b[k]])
+      .concat(TQ[da] || TQ[wahl] ? [['T-Welle / QT', TQ[da] || 'unauffällig', TQ[wahl] || 'unauffällig']] : []); };
+  const klein = (svg) => `<div class="strip zoomable" tabindex="0" aria-label="EKG-Streifen, antippen zum Vergrößern">${ET.zoomCopy(svg)}</div>`;
+  function warumNicht(o) {
+    const c = Q.cur, R = EKG.RHYTHMS;
+    if (Q.mode === 'shock') return `<div class="ekgw"><h3>Warum nicht „${esc(c.label(o))}“?</h3><p>${o === 'ja' ? `Geschockt werden nur Kammerflimmern (auch feines), Kammerflattern, Torsade de pointes und pulslose ventrikuläre Tachykardie. ${esc(R[c.key].name)} gehört nicht dazu.` : `${esc(R[c.key].name)} gehört zu den schockbaren Rhythmen: Kammerflimmern (auch feines), Kammerflattern, Torsade de pointes und pulslose ventrikuläre Tachykardie.`}</p></div>`;
+    if (Q.mode === 'stemi') return `<div class="ekgw"><h3>Warum nicht „${esc(c.label(o))}“?</h3><p><b>Dann sähst du:</b> ${esc(stemiText(o) || 'Keine ST-Hebungen, keine spiegelbildlichen Senkungen.')}</p></div>`;
+    return `<div class="ekgw"><h3>Warum nicht „${esc(R[o].name)}“?</h3><div class="ekgv"><div><p class="note">Dein Streifen</p>${klein(c.svg)}</div><div><p class="note">So sieht ${esc(R[o].name)} aus</p>${klein(EKG.stripSVG(o))}</div></div>
+      <dl class="facts">${gegen(c.key, o).map(([n, a, b]) => `<dt>${n}</dt><dd><b>Hier:</b> ${esc(a)}<br><b>Deine Wahl:</b> ${esc(b)}</dd>`).join('')}</dl></div>`;
+  }
   function answer(o) {
     if (Q.answered) return; Q.answered = true;
     const c = Q.cur, right = Q.mode === 'shock' ? c.ans : c.key, ok = o === right;
@@ -33850,8 +33867,8 @@ window.ET = window.ET || {};
     $$('.ans').forEach(b => { b.disabled = true; if (b.dataset.o === right) b.classList.add('right'); else if (b.dataset.o === o) b.classList.add('wrong'); });
     const R = EKG.RHYTHMS;
     const expl = Q.mode === 'stemi' ? `<p>${esc(EKG.INFARCT[c.key].name)}. ${esc(stemiText(c.key) || 'Keine ST-Hebungen, keine spiegelbildlichen Senkungen.')}</p>` : `<p><b>${esc(R[c.key].name)}</b></p>${crit(c.key)}`;
-    $('#fb').innerHTML = `<section class="panel fb ${ok ? 'ok' : 'no'}"><h2 id="fbh">${ok ? 'Richtig!' : 'Leider falsch.'}</h2>${expl}<button class="btn primary" id="nq" aria-describedby="fbh">${Q.n >= ROUND ? 'Auswertung' : 'Nächste Frage'}</button></section>`;
-    $('#nq').onclick = nextQ; ET.softFocus($('#nq'), $('#fbh'));
+    $('#fb').innerHTML = `<section class="panel fb ${ok ? 'ok' : 'no'}"><h2 id="fbh">${ok ? 'Richtig!' : 'Leider falsch.'}</h2>${expl}${ok ? '' : warumNicht(o)}<button class="btn primary" id="nq" aria-describedby="fbh">${Q.n >= ROUND ? 'Auswertung' : 'Nächste Frage'}</button></section>`;
+    bindZoom($('#fb')); $('#nq').onclick = nextQ; ET.softFocus($('#nq'), $('#fbh'));
   }
   function roundEnd() {
     const prev = P.ekg[Q.mode]; if (prev == null || Q.ok > prev) P.ekg[Q.mode] = Q.ok; ET.runde.del('ekg/' + Q.mode); ET.zaehle('ekg'); save();   // jede ganze Runde ist Lernaktivität, nicht nur ein neuer Bestwert
@@ -33862,7 +33879,7 @@ window.ET = window.ET || {};
     $('#again').onclick = (e) => { e.preventDefault(); Q = { mode: Q.mode, n: 0, ok: 0 }; nextQ(); };
   }
 
-  Object.assign(ET, { MODES, ROUND, Q, crit, EKG_BEFUND, EKG_DX, stemiText, nextQ, drawQ, answer, roundEnd });
+  Object.assign(ET, { ekgGegen: gegen, MODES, ROUND, Q, crit, EKG_BEFUND, EKG_DX, stemiText, nextQ, drawQ, answer, roundEnd });
 })(window.ET);
 
 
@@ -34586,7 +34603,7 @@ window.ET = window.ET || {};
     // Nachschlagen im Dienst (Impeccable F4, F6): Suche zuerst, Patient als eine Zeile (antippen zum Ändern), Erklärung unten
     app().innerHTML = `<div class="pagehead"><h1>Medikamente & Dosisrechner</h1><p>${DRUGS.length} Medikamente (SAA/BPR 2025) · nie über der Höchstdosis</p></div>
     <div class="row msearch"><input class="search" id="dq" type="search" placeholder="Medikament oder Indikation" aria-label="Medikamente oder Indikation suchen, z.B. Krampf, Schmerz, Kind"></div>
-    <details class="panel pat patbar ${patOdd(p) ? 'patodd' : ''}"><summary class="patsum" aria-label="Patient ändern"><span class="note" id="pTxt">Berechnet für: ${esc(patTxt(p))}</span><span class="psedit" aria-hidden="true"></span></summary>${patFields(true)}
+    <details class="panel pat patbar ${patOdd(p) ? 'patodd' : ''}"><summary class="patsum"><span class="note" id="pTxt">Berechnet für: ${esc(patTxt(p))}</span><span class="psedit"></span></summary>${patFields(true)}
       <div class="patfoot"><label class="pchk sm"><input type="checkbox" data-k="hyperkap" ${S.hyperkap ? 'checked' : ''}> Hyperkapnierisiko</label><button type="button" class="btn ghost sm" id="pReset">Zurücksetzen</button></div>
     </details>
     <div class="row frow"><button type="button" class="btn sm" id="fAll">Alle Ordner öffnen</button></div>
@@ -35036,7 +35053,7 @@ window.ET = window.ET || {};
     }
     const oP = offen(s, true), oL = offen(s, false), erstP = oP || (!oL && learned(s.id));   // Angefangenes zuerst
     const bP = `<a class="btn${erstP ? ' primary' : ''}" href="#/skills/${s.id}/pruefung">${oP ? `Prüfung weitermachen, Schritt ${oP.done.length + 1}` : 'Prüfungsmodus starten'}</a>`, bL = `<a class="btn${erstP ? '' : ' primary'}" href="#/skills/${s.id}/ueben">${oL ? `Weiterüben, Schritt ${oL.done.length + 1}` : 'Üben im Lernmodus'}</a>`;
-    app().innerHTML = head(s, esc(s.kurz) + ' · ' + recTxt(s)) + `
+    app().innerHTML = head(s, esc(s.kurz.replace(/\.$/, '')) + ' · ' + recTxt(s)) + `
       <div class="row">${erstP ? bP + bL : bL + bP}${s.inv ? `<a class="btn ghost sm" href="#/invasiv/${s.inv}">SAA-Seite</a>` : ''}</div>
       ${learned(s.id)   // Kritik 10, F33: geübter Skill → Prüfung ist der Hauptknopf, der Ablauf steht nicht offen direkt darunter
         ? `<details class="panel dmore skab"><summary><h2 class="sh">Ablauf ansehen <small>${s.steps.length} Schritte</small></h2></summary><ol class="skflow">${li}</ol><p class="note">⚠ = kritischer Schritt: übersprungen oder zu spät → Abbruch im Prüfungsmodus.</p></details>`
@@ -35963,9 +35980,11 @@ window.ET = window.ET || {};
   const QUIZ = [], LCARDS = [];
   const srcName = (k) => (L.quellen && L.quellen[k]) || k || '';
   // Kritik 9, F19: Quellen für Leser ohne das private Kompendium – SAA/BPR zuerst, Kompendium ohne PDF-Seiten
-  const srcShow = (q) => String(q || '').replace(/Themenfeld-(\d+)-Kompendium(?:,\s*PDF-S\.\s*[\d–\-]+(?:(?:,\s*|\s+und\s+)[\d–\-]+)*)?/g, 'Kompendium TF $1')
+  const srcShow = (q) => String(q || '').replace(/Themenfeld-(\d+)-Kompendium(?:,\s*PDF-S\.\s*[\d–\-]+(?:(?:,\s*|\s+und\s+)[\d–\-]+)*)?/g, 'Themenfeld-Kompendium $1')
+    .replace(/\s*\(Sources\/[^)]*\)/g, '').replace(/A2_[A-Za-zÄÖÜäöü]+_([\wÄÖÜäöüß-]+)/g, (_, n) => 'Kompendium ' + n.replace(/_/g, ' '))   // Kritik 20, F12: keine Ordner- und Dateinamen
     .replace(/SAA\/BPR 2025,\s*PDF-S\.\s*/g, 'SAA/BPR 2025 S. ').replace(/PDF-S\.\s*/g, 'S. ')
     .split('; ').map((p, i) => [/^(SAA|BPR)/.test(p) ? 0 : 1, i, p]).sort((a, b) => a[0] - b[0] || a[1] - b[1]).map(x => x[2]).join('; ');
+  ET.srcShow = srcShow;
   const okList = (o, k) => `<ul>${k.map(i => `<li>${esc(o[i])}</li>`).join('')}</ul>`;
   // Karteikarte zu einer Quizfrage: Fragen, die nur mit Antwortauswahl Sinn ergeben („Welche Aussagen … stimmen?“), bekommen eine offene Vorderseite (data/kartenfragen.js)
   const cardFront = (q) => (window.ET_KARTEN_FRONT || {})[q] || q;
@@ -36032,7 +36051,7 @@ window.ET = window.ET || {};
   const mastery = (scope) => { const items = [...QUIZ, ...LCARDS.filter(c => !c.gleich)].filter(inScope(scope)); return { n: items.length, a: items.filter(x => stat(x.id)).length, k: items.filter(x => known(x.id)).length, q: QUIZ.filter(inScope(scope)).length, c: LCARDS.filter(c => !c.gleich && inScope(scope)(c)).length }; };
   // Kritik 8, F9: ohne eine einzige Antwort kein leerer 0-%-Balken, sondern „neu“
   // Kritik 9, F15: „neu“ nur, wenn anderswo schon Fortschritt da ist – sonst trägt es keine Information
-  const meter = (m) => { if (m.a === 0) return Object.keys(P.lern || {}).length ? '<span class="pct tfnew">neu</span>' : ''; const p = m.n ? Math.round(m.k / m.n * 100) : 0; return `<div class="meter sm" title="${p} % zuletzt richtig"><i class="${p >= 80 ? 'good' : p >= 50 ? 'warn' : 'bad'}" style="width:${p}%"></i></div><span class="pct">${p} %</span>`; };
+  const meter = (m) => { if (m.a === 0) return Object.keys(P.lern || {}).length ? '<span class="pct tfnew">neu</span>' : ''; const p = m.n ? Math.round(m.k / m.n * 100) : 0; return `<div class="meter sm" title="${p} % zuletzt richtig"><i style="width:${p}%"></i></div><span class="pct">${p}\u00a0%</span>`; };   // Kritik 20, F11: Lernfortschritt neutral – Rot, Gelb und Grün nur für Ergebnisse
 
   // ======================= Tabs „Training“ (tun) und „Wissen“ (lesen) – Schritt 29 =======================
   route(/^\/lernen$/, () => { location.replace('#/wissen'); });   // alter Sammel-Tab „Lernen“ (bis Version 1.85)
@@ -36082,7 +36101,7 @@ window.ET = window.ET || {};
       <div class="esearch"><input class="search" id="wq" type="search" enterkeyhint="go" autocomplete="off" placeholder="Thema, Begriff, Krankheitsbild …" aria-label="Im Tab Wissen suchen: Lernseiten, Krankheitsbilder, Herangehensweise, Prüfungsfallen, eigene Begriffe" aria-controls="whits"></div>
       <div id="whits" aria-live="polite"></div>
       <div id="whub">${ET.hubGroup('Lernen & verstehen', [
-        ['#/themenfelder', '🎓', 'Themenfelder', `${L.felder.length} Bereiche: Lernseiten, Quiz, Karten · ${g.n ? Math.round(g.k / g.n * 100) : 0} % sicher gelernt`, '', 'hl'],
+        ['#/themenfelder', '🎓', 'Themenfelder', `${L.felder.length} Bereiche: Lernseiten, Quiz, Karten · ${g.n ? Math.round(g.k / g.n * 100) : 0}\u00a0% sicher gelernt`, '', 'hl'],
         ['#/krankheitsbilder', '📚', 'Krankheitsbilder', ET.KB ? `${ET.KB.length} Krankheitsbilder mit Prüfungsfragen` : 'Kompendium mit Prüfungsfragen'],
         ['#/herangehensweise', '🧭', 'Herangehensweise', `Sicherheit bis Übergabe · ${herSeen}/${her.length} gelesen`],
         ['#/karten', '🃏', 'Karteikarten', 'Alle Karten der App in einem Plan, fällige zuerst', 'srs']
@@ -36872,7 +36891,7 @@ window.ET = window.ET || {};
     // noch nichts geübt: kein „schwächstes Themenfeld (0 %)“, sondern ein Einstieg (Impeccable Kritik 2, F5)
     const noData = tfs.every(t => !t.p);
     if (weak) recs.push(noData ? { i: '🎓', t: `Guter Einstieg: Themenfeld ${L.felder[0].n} – ${L.felder[0].name}`, d: 'Noch nichts geübt – 10 Fragen zum Start.', h: `#/lernen/quiz/${L.felder[0].id}/10` }
-      : { i: '🎓', t: `Quiz: Themenfeld ${weak.f.n} – ${weak.f.name}`, d: weak.p ? `Dein schwächstes Themenfeld (${Math.round(weak.p * 100)} % sicher gelernt). 10 Fragen.` : 'Hier hast du noch nichts geübt. 10 Fragen.', h: `#/lernen/quiz/${weak.f.id}/10` });   // Kritik 14, F10: nicht „schwächstes (0 %)“ nach den ersten Karten
+      : { i: '🎓', t: `Quiz: Themenfeld ${weak.f.n} – ${weak.f.name}`, d: weak.p ? `Dein schwächstes Themenfeld (${Math.round(weak.p * 100)}\u00a0% sicher gelernt). 10 Fragen.` : 'Hier hast du noch nichts geübt. 10 Fragen.', h: `#/lernen/quiz/${weak.f.id}/10` });   // Kritik 14, F10: nicht „schwächstes (0 %)“ nach den ersten Karten
     const subsOf = new Set(weak ? weak.f.subs.map(x => x[0]) : []);
     const unplayed = CASES.filter(c => P.best[c.id] == null), cats = new Set(CASES.filter(c => P.best[c.id] != null).map(c => c.cat));
     const c = unplayed.find(x => subsOf.has(caseSub(x)) && !cats.has(x.cat)) || unplayed.find(x => subsOf.has(caseSub(x))) || unplayed.sort((a, b) => a.level - b.level)[0]
@@ -37624,7 +37643,7 @@ window.ET = window.ET || {};
           <p class="kscore" id="kscore" role="status"></p>`}
           <details class="kmust" open><summary>So könnte eine gute Antwort klingen</summary><p>${esc(a.muster)}</p></details>
           ${a.nach ? `<h3 class="kh">Die Prüferin fragt nach</h3><p class="knq">${esc(a.nach.q)}</p><details class="kmust kant"><summary>Antwort zeigen</summary><p>${esc(a.nach.m)}</p></details>` : ''}
-          <p class="note">Quelle: ${esc(a.src)}</p></section>`
+          <p class="note">Quelle: ${esc(ET.srcShow(a.src))}</p></section>`
         + bar(`${exam ? (L.i ? '<button type="button" class="btn" id="cprev">Zurück</button>' : '') : `<button type="button" class="btn" id="cback">${oral ? 'Nochmal' : 'Antwort ändern'}</button>`}<button type="button" class="btn primary" id="cnext">${last ? 'Ergebnis' : exam ? 'Nächste Auswertung' : 'Nächste ' + W}</button>`);
       bindLage();
       if ($('#kdoch')) $('#kdoch').onclick = () => { (L.pap = L.pap || {})[a.id] = 1; keep(); check(); up(); };
@@ -38310,7 +38329,7 @@ window.ET = window.ET || {};
       const s = streak(), bk = backupDue();
       chip.innerHTML = `<span class="gpro">Profil</span><span class="gl">Level ${lv.n}</span>${bk ? '<span class="gdot">ungesichert</span>' : ''}`;   // Text statt rotem Punkt (Impeccable Kritik 4, F17)
       chip.title = `${lv.name} – ${xp} XP${bk ? ' · Sicherung fehlt oder ist älter als 7 Tage' : ''}`;
-      chip.setAttribute('aria-label', `Profil: Level ${lv.n}, ${xp} XP${bk ? ' – Lernstand sichern!' : ''}`);
+      chip.setAttribute('aria-label', `Profil Level ${lv.n}${bk ? ' ungesichert' : ''}, ${xp} XP${bk ? ' – Lernstand sichern!' : ''}`);   // beginnt mit dem sichtbaren Text (Kritik 20, F49)
     }
     return msgs;
   }
@@ -38455,7 +38474,7 @@ window.ET_ANLEITUNG = {
         { name: 'Training', href: '#/training', icon: '🚑', text: 'Selbst handeln und üben.', items: [
           ['Fälle', 'Mit Live-Monitor – von der Alarmierung bis zur Übergabe, mit Auswertung; dazu der Ordner ⚖️ Recht, Organisation & Kommunikation mit Entscheidungs-Szenarien (Geschichte in Abschnitten, nach jedem eine Frage)'],
           ['Megacode', 'Reanimation nach ALS und PLS; bei der Rhythmusanalyse liest du den Rhythmus selbst am Monitor ab – das Protokoll nennt ihn erst nach deiner Entscheidung'],
-          ['EKG-Trainer', 'Rhythmus erkennen, schockbar oder nicht, STEMI lokalisieren'],
+          ['EKG-Trainer', 'Rhythmus erkennen, schockbar oder nicht, STEMI lokalisieren; nach einer falschen Antwort siehst du, warum deine Wahl nicht passt'],
           ['Skill-Trainer', 'Maßnahmen Schritt für Schritt, mit den typischen Fallen; Heute und der Lernplan öffnen einen neuen Skill zuerst im Lernmodus'],
           ['Sichtung (MANV)', 'viele Verletzte nacheinander nach PRIOR einstufen: Rot, Gelb oder Grün; Lernen mit Begründung oder Prüfung mit Uhr; dazu ein Busunfall als ganzer Einsatz von der ersten Meldung bis zur Übergabe'],
           ['Quiz gemischt', '10 Fragen aus allen Themenfeldern'],
@@ -38571,7 +38590,7 @@ window.ET = window.ET || {};
     const OPEN = store.get('et-lernstand-open', ['fortschritt']);
     if (focus && !OPEN.includes(focus)) { OPEN.push(focus); store.set('et-lernstand-open', OPEN); }
     const op = (id) => OPEN.includes(id) ? 'open' : '';
-    const bar = (p) => `<span class="meter sm"><i class="${p >= 85 ? 'good' : p >= 50 ? 'warn' : ''}" style="width:${Math.max(0, Math.min(100, p))}%"></i></span>`;
+    const bar = (p) => `<span class="meter sm"><i style="width:${Math.max(0, Math.min(100, p))}%"></i></span>`;
     // Kennzahlen je Bereich für die Kopfzeile des aufklappbaren Abschnitts
     const oldBest = (P.runs || []).some(r => !r.v);   // Durchgänge vor 1.77 (ohne Pflichtpunkte Ersteindruck, Lagerung, SAMPLER, Absaugbereitschaft)
     const played = CASES.filter(c => P.best[c.id] != null), avg = played.length ? Math.round(played.reduce((s, c) => s + P.best[c.id], 0) / played.length) : 0;
@@ -38581,6 +38600,9 @@ window.ET = window.ET || {};
     const SKL = ET.SKILLS || [], skDone = SKL.filter(s => (P.skills || {})[s.id]), skOk = skDone.filter(s => P.skills[s.id].ok).length;
     const exams = P.exams || [], lastExam = exams[exams.length - 1];
     const sec = (id, icon, title, sumTxt, pct, body) => `<details class="lsec" data-o="${id}" ${op(id)}><summary><span class="lsi" aria-hidden="true">${ET.ico(icon)}</span><b>${title}</b><span class="lsn">${sumTxt}</span>${pct != null ? bar(pct) : ''}</summary><div class="lsb">${body}</div></details>`;
+    // Kritik 20, F16: ganze Zeile antippbar (Link deckt sie ab), Quiz als eigener Knopf; gespielte Fälle offen, der Rest zugeklappt
+    const fallZeile = (c) => { const b = P.best[c.id], n = P.runs.filter(r => r.id === c.id).length, q = b != null && ET.fqHas && ET.fqHas(c.id), qb = q ? ET.fqBest(c.id) : null;
+      return `<li class="${b == null ? 'none' : b >= 85 ? 'ok' : b >= 65 ? 'part' : 'no'}"><span class="ic">${b == null ? '○' : b >= 85 ? '✓' : '◐'}</span><span><a href="#/fall/${c.id}">${esc(c.title)}</a>${b == null ? '' : `<span class="why">${n}× gespielt · Bestwert ${b}\u00a0%</span>`}</span>${q ? `<a class="btn sm" href="#/fallquiz/${c.id}" aria-label="Fachwissen-Quiz: ${esc(c.title)}">Quiz${qb != null ? ` ${qb}\u00a0%` : ''}</a>` : ''}</li>`; };
     const days = daysSinceBackup(), bkTxt = days == null ? 'noch nie gesichert' : days === 0 ? 'heute gesichert' : `vor ${days} ${days === 1 ? 'Tag' : 'Tagen'} gesichert`;
     const got = (ET.BADGES || []).filter(b => (P.badges || {})[b[0]]).length, st = ET.streak ? ET.streak() : { n: 0 };
     const fresh = !played.length && !tfK && !Object.keys(P.days || {}).length && !Object.keys(P.runde || {}).length;   // Kritik 8, F16: ohne Daten keine leeren Balken; Kritik 19, F4: jede Lernaktivität zählt (core.js: P.days), auch eine angefangene Runde
@@ -38593,22 +38615,22 @@ window.ET = window.ET || {};
         <div class="lsecs">
         ${oldBest ? '<p class="note lsold">Einige Bestwerte stammen aus einer älteren, einfacheren Bewertung (ohne Ersteindruck, Lagerung, SAMPLER und Absaugbereitschaft) und bleiben erhalten.</p>' : ''}
         ${sec('faelle', '🚑', 'Fälle', `${played.length}/${CASES.length} gespielt${played.length ? ` · Ø ${avg} %` : ''}`, played.length / CASES.length * 100,
-          `<ul class="checks">${CASES.map(c => { const b = P.best[c.id], n = P.runs.filter(r => r.id === c.id).length; const cl = b == null ? 'none' : b >= 85 ? 'ok' : b >= 65 ? 'part' : 'no'; return `<li class="${cl}"><span class="ic">${b == null ? '○' : b >= 85 ? '✓' : '◐'}</span><span><a href="#/fall/${c.id}">${esc(c.title)}</a><span class="why">${n}× gespielt${ET.fqHas && ET.fqHas(c.id) ? ` · <a href="#/fallquiz/${c.id}">Quiz${ET.fqBest(c.id) != null ? ' ' + ET.fqBest(c.id) + ' %' : ''}</a>` : ''}</span></span><span class="pts">${b == null ? '–' : b + ' %'}</span></li>`; }).join('')}</ul>`)}
+          `${played.length ? `<ul class="checks zl zq">${played.map(fallZeile).join('')}</ul>` : ''}${played.length < CASES.length ? `<details class="adv zoffen"><summary>Noch nicht gespielt (${CASES.length - played.length})</summary><ul class="checks zl">${CASES.filter(c => P.best[c.id] == null).map(fallZeile).join('')}</ul></details>` : ''}`)}
         ${sec('themen', '🎓', 'Themenfelder', `${tfP} % sicher gelernt · ${gapDue().length} Lücken fällig`, tfP,
-          `<ul class="checks">${L.felder.map(f => { const m = mastery(f.id), p = m.n ? Math.round(m.k / m.n * 100) : 0; return `<li class="${!m.k ? 'none' : p >= 80 ? 'ok' : 'part'}"><span class="ic">${f.n}</span><span><a href="#/themenfelder">${esc(f.name)}</a></span><span class="pts">${p} %</span></li>`; }).join('')}</ul><p class="note">Wissenslücke: ${gapDue().length} fällig · ${gapList().filter(g => !(g.s && g.s.c.state === ET.SRS.F.State.Review)).length} in Arbeit · ${gapList().filter(g => g.s && g.s.c.state === ET.SRS.F.State.Review).length} gelernt · <a href="#/karten">Karten wiederholen</a>: ${ET.SRS.summary().learned} von ${ET.SRS.summary().total} gelernt</p>`)}
+          `<ul class="checks zl">${L.felder.map(f => { const m = mastery(f.id), p = m.n ? Math.round(m.k / m.n * 100) : 0; return `<li class="${!m.k ? 'none' : p >= 80 ? 'ok' : 'part'}"><span class="ic">${f.n}</span><span><a href="#/themenfelder">${esc(f.name)}</a></span><span class="pts">${p} %</span></li>`; }).join('')}</ul><p class="note">Wissenslücke: ${gapDue().length} fällig · ${gapList().filter(g => !(g.s && g.s.c.state === ET.SRS.F.State.Review)).length} in Arbeit · ${gapList().filter(g => g.s && g.s.c.state === ET.SRS.F.State.Review).length} gelernt · <a href="#/karten">Karten wiederholen</a>: ${ET.SRS.summary().learned} von ${ET.SRS.summary().total} gelernt</p>`)}
         ${sec('mega', '⚡', 'Reanimation (Megacode)', `${cprDone.length}/${CPR_SCEN.length} gespielt · ${cprGood} sicher`, cprDone.length / CPR_SCEN.length * 100,
-          `<ul class="checks">${CPR_SCEN.map(c => { const b = P.cpr[c.id]; const cl = b == null ? 'none' : b >= 85 ? 'ok' : b >= 65 ? 'part' : 'no'; return `<li class="${cl}"><span class="ic">${b == null ? '○' : b >= 85 ? '✓' : '◐'}</span><span><a href="#/reanimation/megacode/${c.id}">${esc(c.title)}</a></span><span class="pts">${b == null ? '–' : b + ' %'}</span></li>`; }).join('')}</ul>`)}
+          `<ul class="checks zl">${CPR_SCEN.map(c => { const b = P.cpr[c.id]; const cl = b == null ? 'none' : b >= 85 ? 'ok' : b >= 65 ? 'part' : 'no'; return `<li class="${cl}"><span class="ic">${b == null ? '○' : b >= 85 ? '✓' : '◐'}</span><span><a href="#/reanimation/megacode/${c.id}">${esc(c.title)}</a></span><span class="pts">${b == null ? '–' : b + ' %'}</span></li>`; }).join('')}</ul>`)}
         ${sec('skills', '🖐️', 'Skill-Trainer', `${skOk}/${SKL.length} bestanden${skDone.length ? ` · ${skDone.length} geübt` : ''}`, SKL.length ? skOk / SKL.length * 100 : 0,
-          `<ul class="checks">${SKL.map(s => { const r = (P.skills || {})[s.id]; const cl = !r ? 'none' : r.ok ? 'ok' : 'part'; return `<li class="${cl}"><span class="ic">${!r ? '○' : r.ok ? '✓' : '◐'}</span><span><a href="#/skills/${s.id}">${esc(s.name)}</a><span class="why">${r ? r.n + '× geübt' : 'noch nicht geübt'}</span></span><span class="pts">${r ? r.best + ' %' : '–'}</span></li>`; }).join('')}</ul>`)}
-        ${ET.SICHT ? sec('sichtung', '🚨', 'Sichtung', `${ET.siGut()}/${ET.SICHT.lagen.length} Lagen am Trainingsziel`, ET.siGut() / ET.SICHT.lagen.length * 100, `<ul class="checks">${ET.SICHT.lagen.concat([{ id: 'mix', t: 'Gemischt' }], (ET.MANV || []).map(e => ({ id: e.id, t: e.t, h: 'einsatz/' + e.id }))).map(l => { const r = ((P.sichtung || {}).r || {})[l.id]; return `<li class="${!r ? 'none' : r.ok ? 'ok' : 'part'}"><span class="ic">${!r ? '○' : r.ok ? '✓' : '◐'}</span><span><a href="#/sichtung/${l.h || l.id}">${esc(l.t)}</a><span class="why">${r ? r.n + '× geprüft' : 'noch nicht geprüft'}</span></span><span class="pts">${r ? r.best + ' %' : '–'}</span></li>`; }).join('')}</ul>`) : ''}
+          `<ul class="checks zl">${SKL.map(s => { const r = (P.skills || {})[s.id]; const cl = !r ? 'none' : r.ok ? 'ok' : 'part'; return `<li class="${cl}"><span class="ic">${!r ? '○' : r.ok ? '✓' : '◐'}</span><span><a href="#/skills/${s.id}">${esc(s.name)}</a><span class="why">${r ? r.n + '× geübt' : 'noch nicht geübt'}</span></span><span class="pts">${r ? r.best + ' %' : '–'}</span></li>`; }).join('')}</ul>`)}
+        ${ET.SICHT ? sec('sichtung', '🚨', 'Sichtung', `${ET.siGut()}/${ET.SICHT.lagen.length} Lagen am Trainingsziel`, ET.siGut() / ET.SICHT.lagen.length * 100, `<ul class="checks zl">${ET.SICHT.lagen.concat([{ id: 'mix', t: 'Gemischt' }], (ET.MANV || []).map(e => ({ id: e.id, t: e.t, h: 'einsatz/' + e.id }))).map(l => { const r = ((P.sichtung || {}).r || {})[l.id]; return `<li class="${!r ? 'none' : r.ok ? 'ok' : 'part'}"><span class="ic">${!r ? '○' : r.ok ? '✓' : '◐'}</span><span><a href="#/sichtung/${l.h || l.id}">${esc(l.t)}</a><span class="why">${r ? r.n + '× geprüft' : 'noch nicht geprüft'}</span></span><span class="pts">${r ? r.best + ' %' : '–'}</span></li>`; }).join('')}</ul>`) : ''}
         ${sec('ekg', '📈', 'EKG-Trainer', `${ekgDone.length}/${ekgModes.length} Modi${ekgDone.length ? ` · Ø ${ekgBest} %` : ''}`, ekgDone.length ? ekgBest : 0,
-          `<ul class="checks">${ekgModes.map(([k, m]) => `<li class="${P.ekg[k] == null ? 'none' : P.ekg[k] >= 8 ? 'ok' : 'part'}"><span class="ic">${P.ekg[k] == null ? '○' : '✓'}</span><span><a href="#/ekg/${k}">${m.t}</a></span><span class="pts">${P.ekg[k] == null ? '–' : P.ekg[k] + '/' + ROUND}</span></li>`).join('')}</ul>`)}
+          `<ul class="checks zl">${ekgModes.map(([k, m]) => `<li class="${P.ekg[k] == null ? 'none' : P.ekg[k] >= 8 ? 'ok' : 'part'}"><span class="ic">${P.ekg[k] == null ? '○' : '✓'}</span><span><a href="#/ekg/${k}">${m.t}</a></span><span class="pts">${P.ekg[k] == null ? '–' : P.ekg[k] + '/' + ROUND}</span></li>`).join('')}</ul>`)}
         ${(() => { const t = (P.klausur || {}).t || {}, ids = Object.keys(t), all = Object.values((window.ET_PRUEF || { module: {} }).module).reduce((s, m) => s + (m.n || 0), 0), si = ids.filter(k => (t[k].g || []).length >= 2).length;
           return sec('aufgaben', '⚖️', 'Offene Prüfungsaufgaben', `${ids.length}/${all} geübt · ${si} sicher`, all ? si / all * 100 : 0, `<p>Sicher ist eine Aufgabe, wenn du sie an zwei Tagen mit mindestens 70 % gelöst hast.</p><p><a href="#/pruefung">Zum Tab Prüfung</a></p>`); })()}
         ${sec('pruefung', '📝', 'Schnelltest', lastExam ? `zuletzt ${lastExam.total} % · ${lastExam.pass ? 'am Trainingsziel' : 'noch nicht am Trainingsziel'}` : 'noch keine', lastExam ? lastExam.total : null,
           exams.length ? `<ul class="checks">${exams.slice().reverse().slice(0, 5).map(h => `<li class="${h.pass ? 'ok' : 'no'}"><span class="ic">${h.pass ? '✓' : '✗'}</span><span>${new Date(h.at).toLocaleDateString('de-DE')}<span class="why">Fall ${h.case} % · Fragen ${h.quiz} % · Megacode ${h.cpr} %</span></span><span class="pts">${h.total} %</span></li>`).join('')}</ul>` : '<p class="empty">Noch keine Simulation. <a href="#/pruefung">Jetzt starten</a></p>')}
         ${sec('letzte', '📋', 'Letzte Fälle', runs.length ? `${runs.length} zuletzt gespielt` : 'noch keine', null,
-          runs.length ? `<ul class="checks">${runs.map(r => { const c = CASES.find(x => x.id === r.id); return `<li class="${r.pct >= 85 ? 'ok' : r.pct >= 65 ? 'part' : 'no'}"><span class="ic">•</span><span>${c && ET.fcDebAt && ET.fcDebAt(r.id, r.at) ? `<a href="#/fall/${r.id}/auswertung/${r.at}">${esc(c.title)}</a>` : esc(c ? c.title : r.id)}<span class="why">${new Date(r.at).toLocaleString('de-DE', { dateStyle: 'short', timeStyle: 'short' })} · ${r.t} min · ${r.err} Fehler</span></span><span class="pts">${r.pct} %</span></li>`; }).join('')}</ul>` : '<p class="empty">Noch keine Fälle gespielt.</p>')}
+          runs.length ? `<ul class="checks zl">${runs.map(r => { const c = CASES.find(x => x.id === r.id); return `<li class="${r.pct >= 85 ? 'ok' : r.pct >= 65 ? 'part' : 'no'}"><span class="ic">•</span><span>${c && ET.fcDebAt && ET.fcDebAt(r.id, r.at) ? `<a href="#/fall/${r.id}/auswertung/${r.at}">${esc(c.title)}</a>` : esc(c ? c.title : r.id)}<span class="why">${new Date(r.at).toLocaleString('de-DE', { dateStyle: 'short', timeStyle: 'short' })} · ${r.t} min · ${r.err} Fehler</span></span><span class="pts">${r.pct} %</span></li>`; }).join('')}</ul>` : '<p class="empty">Noch keine Fälle gespielt.</p>')}
         </div>
       </details>`}
       <div class="folders lsfold">

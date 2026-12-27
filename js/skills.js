@@ -72,7 +72,7 @@ window.ET = window.ET || {};
     }
     const oP = offen(s, true), oL = offen(s, false), erstP = oP || (!oL && learned(s.id));   // Angefangenes zuerst
     const bP = `<a class="btn${erstP ? ' primary' : ''}" href="#/skills/${s.id}/pruefung">${oP ? `Prüfung weitermachen, Schritt ${oP.done.length + 1}` : 'Prüfungsmodus starten'}</a>`, bL = `<a class="btn${erstP ? '' : ' primary'}" href="#/skills/${s.id}/ueben">${oL ? `Weiterüben, Schritt ${oL.done.length + 1}` : 'Üben im Lernmodus'}</a>`;
-    app().innerHTML = head(s, esc(s.kurz) + ' · ' + recTxt(s)) + `
+    app().innerHTML = head(s, esc(s.kurz.replace(/\.$/, '')) + ' · ' + recTxt(s)) + `
       <div class="row">${erstP ? bP + bL : bL + bP}${s.inv ? `<a class="btn ghost sm" href="#/invasiv/${s.inv}">SAA-Seite</a>` : ''}</div>
       ${learned(s.id)   // Kritik 10, F33: geübter Skill → Prüfung ist der Hauptknopf, der Ablauf steht nicht offen direkt darunter
         ? `<details class="panel dmore skab"><summary><h2 class="sh">Ablauf ansehen <small>${s.steps.length} Schritte</small></h2></summary><ol class="skflow">${li}</ol><p class="note">⚠ = kritischer Schritt: übersprungen oder zu spät → Abbruch im Prüfungsmodus.</p></details>`

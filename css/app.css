@@ -1420,7 +1420,7 @@ body>header.top,body>footer.site{flex:0 0 auto}
 .welcome p,.welcome .note{max-width:72ch}   /* F21: Lesezeile im Willkommen */
 .kbdh{display:none}   /* F22: Tastenkürzel nur am Computer zeigen */
 @media (min-width:900px) and (hover:hover){.kbdh{display:block;margin:0 0 8px}}
-.kbdh kbd{font:600 .78rem/1 var(--f);padding:2px 6px;border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;background:var(--card,#fff);color:var(--ink)}
+.kbdh kbd{font:600 .78rem/1 var(--f);padding:2px 6px;border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;background:var(--surface-2);color:var(--ink)}
 /* Kritik 12, F44: Falltitel ist die oberste Stufe auch auf dem Handy (vorher 16,5 px < Abschnitts-h2 17,6 px) */
 .playbar .pt .hb{font-size:1.15rem;line-height:1.15}
 body.playing #app :is(h2.sh,h2.flh){font-size:1rem}
@@ -2055,10 +2055,17 @@ label.field:has(>input[type=checkbox]){min-height:44px;margin:0}
 .zoom-bar .btn.sm{min-width:44px;min-height:44px}
 #dsearch:not(:empty){margin-bottom:12px}   /* F17: Abstand zu „Üben“ */
 @media (max-width:899px){
-  .twelve .ld{font-size:8px;transform:translateY(2.5px);stroke:var(--paper);stroke-width:1.6px;paint-order:stroke;stroke-linejoin:round}
-  .twelve .ldc{font-size:7px}
+  .twelve .ld{font-size:9px;transform:translateY(2.5px);stroke:var(--paper);stroke-width:1.6px;paint-order:stroke;stroke-linejoin:round}
+  .twelve .ldc{font-size:8.5px}
   .zoom-inner .twelve .ld{font-size:5.5px;transform:none;stroke-width:1.2px}
   .zoom-inner .twelve .ldc{font-size:5px}
+}
+/* Kritik 20, F41: auch am Computer lesbar (vorher 7 px in der Auswertung) */
+@media (min-width:900px){
+  .strip .twelve .ld{font-size:6px;transform:translateY(1px);stroke:var(--paper);stroke-width:1.2px;paint-order:stroke;stroke-linejoin:round}
+  .strip .twelve .ldc{font-size:5.6px}
+  .strip.tw .twelve .ld{font-size:4px;transform:none}.strip.tw .twelve .ldc{font-size:3.4px}   /* EKG-Trainer: volle Breite */
+  .lex .strip .lds,.ekgv .lds{font-size:3.7px;transform:translateY(.5px)}
 }
 
 /* Kritik 19, Schritt 3 (1.194.0): angefangene Runde fortsetzen */
@@ -2077,3 +2084,24 @@ label.field:has(>input[type=checkbox]){min-height:44px;margin:0}
 .plh :is(p,ul,.row){margin:0}.plh ul{padding-left:20px;display:grid;gap:6px}
 /* 1.198.0 (Kritik 20, F3): „keine Kontraindikation“ als ruhige Zeile über der Dosis */
 .kikeine{margin:4px 0 10px}
+/* 1.200.0 (Kritik 20, Schritt 3) */
+/* F15: „Warum nicht …?“ nach einer falschen EKG-Antwort */
+.ekgw{border-top:1px solid var(--line);margin:12px 0;padding-top:12px;display:grid;gap:8px}.ekgw :is(h3,p,dl){margin:0}.ekgw h3{font-size:1.02rem}.ekgv{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}.ekgv .strip{margin-top:4px}@media (min-width:760px){.ekgv{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}}
+/* F16: Listen im Profil – die ganze Zeile ist der Link, Quiz ein eigener Knopf darüber */
+.checks.zl{grid-template-columns:minmax(0,1fr)}.checks.zl li{grid-template-columns:26px minmax(0,1fr) auto}.checks.zl li:has(a){position:relative;min-height:48px;align-items:center}
+.checks.zl li>span>a{color:var(--ink);text-decoration:none;font-weight:600}.checks.zl li>span>a::after{content:"";position:absolute;inset:0;border-radius:8px}
+.checks.zl li>span>a:focus-visible{outline:none}.checks.zl li>span>a:focus-visible::after{outline:3px solid var(--accent);outline-offset:1px}
+@media (hover:hover){.checks.zl li:has(>span>a:hover){background:var(--accent-soft)}}
+.checks.zl .btn{position:relative;z-index:1;min-height:44px}
+.zoffen{margin-top:8px}.zoffen>summary{min-height:44px;display:flex;align-items:center}
+/* F45: Maßstab am Streifen auf dem Handy lesbar */
+@media (max-width:599px){.strip .lds{font-size:6px;transform:translateY(1.5px)}.strip.split .lds{font-size:3.2px;transform:none}}
+.dose .dnext{margin-top:0}   /* F30 */
+.chip .cdose{white-space:nowrap}   /* F32 */
+.dplan small{font-size:.75rem}   /* F46 */
+.opt{min-height:44px}.drug .kitop>summary{min-height:44px;align-items:center}   /* F47 */
+.case-top{flex-wrap:wrap}   /* F43 */
+@media (max-width:340px){.casebar{gap:6px;padding-inline:8px}.casebar .btn{padding:0 4px;font-size:.88rem}.folder>summary .note{flex:0 1 auto}}   /* F42, F44 */
+body.read #app :is(.lmerke,.lfallen,.labw) ul,body.read #app>p.note{max-width:72ch}   /* F50 */
+.checks li>span:not(.ic,.pts){min-width:0;overflow-wrap:break-word}.result>*{min-width:0}   /* lange Fachwörter machen die Auswertung bei 320 px nicht breiter */
+@media (max-width:340px){.ptab :is(th,td){padding-inline:4px}.ptab th{white-space:normal}}

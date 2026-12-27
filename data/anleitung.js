@@ -26,7 +26,7 @@ window.ET_ANLEITUNG = {
         { name: 'Training', href: '#/training', icon: '🚑', text: 'Selbst handeln und üben.', items: [
           ['Fälle', 'Mit Live-Monitor – von der Alarmierung bis zur Übergabe, mit Auswertung; dazu der Ordner ⚖️ Recht, Organisation & Kommunikation mit Entscheidungs-Szenarien (Geschichte in Abschnitten, nach jedem eine Frage)'],
           ['Megacode', 'Reanimation nach ALS und PLS; bei der Rhythmusanalyse liest du den Rhythmus selbst am Monitor ab – das Protokoll nennt ihn erst nach deiner Entscheidung'],
-          ['EKG-Trainer', 'Rhythmus erkennen, schockbar oder nicht, STEMI lokalisieren'],
+          ['EKG-Trainer', 'Rhythmus erkennen, schockbar oder nicht, STEMI lokalisieren; nach einer falschen Antwort siehst du, warum deine Wahl nicht passt'],
           ['Skill-Trainer', 'Maßnahmen Schritt für Schritt, mit den typischen Fallen; Heute und der Lernplan öffnen einen neuen Skill zuerst im Lernmodus'],
           ['Sichtung (MANV)', 'viele Verletzte nacheinander nach PRIOR einstufen: Rot, Gelb oder Grün; Lernen mit Begründung oder Prüfung mit Uhr; dazu ein Busunfall als ganzer Einsatz von der ersten Meldung bis zur Übergabe'],
           ['Quiz gemischt', '10 Fragen aus allen Themenfeldern'],

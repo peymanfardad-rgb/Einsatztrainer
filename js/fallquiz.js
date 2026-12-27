@@ -99,7 +99,7 @@ window.ET = window.ET || {};
           $$('.mco').forEach(b => { const j = +b.dataset.j, r = k.includes(j), s = sel.has(j); b.disabled = true; b.classList.add(r && s ? 'right' : r ? 'missed' : s ? 'wrong' : 'neutral'); });
           $('#chk').hidden = true; res[i] = ok ? 1 : 0; merken();
           if (!ok) gapAdd(`fq:${c.id}:${hashId(q.q)}`, { src, top, front: q.q, back: okList(q.o, q.k) + `<p>${esc(q.e)}</p>`, mc: { q: q.q, o: q.o, k: q.k, e: q.e } });
-          $('#fb').innerHTML = `<div class="fb ${ok ? 'ok' : 'no'}"><h3>${ok ? 'Richtig!' : 'Nicht ganz – richtig ist:'}</h3>${ok ? '' : okList(q.o, q.k)}<p>${esc(q.e)}</p><p class="note">Quelle: ${esc(q.src)}</p>${kbx}
+          $('#fb').innerHTML = `<div class="fb ${ok ? 'ok' : 'no'}"><h3>${ok ? 'Richtig!' : 'Nicht ganz – richtig ist:'}</h3>${ok ? '' : okList(q.o, q.k)}<p>${esc(q.e)}</p><p class="note">Quelle: ${esc(ET.srcShow(q.src))}</p>${kbx}
             <button class="btn primary" id="nq">${i + 1 < qs.length ? 'Weiter' : 'Auswertung'}</button></div>`;
           $('#nq').onclick = () => show(i + 1); ET.softFocus($('#nq'), $('#fb h3'));
         };
@@ -110,7 +110,7 @@ window.ET = window.ET || {};
           <div id="fqans" hidden><div class="answer">${q.kb ? q.mustHtml : `<p>${esc(q.muster)}</p>`}</div>
             <p class="note"><b>Selbstcheck:</b> Welche Kernpunkte hattest du (sinngemäß)?</p>
             <div class="fqpts">${q.punkte.map((p, n) => `<label class="fqp"><input type="checkbox" data-n="${n}"><span>${pt(q, p)}</span></label>`).join('')}</div>
-            <p class="note">Quelle: ${esc(q.src)}</p>${kbx}<button class="btn primary" id="nq">${i + 1 < qs.length ? 'Weiter' : 'Auswertung'}</button></div></section>`;
+            <p class="note">Quelle: ${esc(ET.srcShow(q.src))}</p>${kbx}<button class="btn primary" id="nq">${i + 1 < qs.length ? 'Weiter' : 'Auswertung'}</button></div></section>`;
         weiterab(i); $('#rev').onclick = () => { $('#rev').hidden = true; $('#fqans').hidden = false; };
         $('#nq').onclick = () => {
           const r = $$('.fqp input:checked').length / q.punkte.length; res[i] = r; merken();

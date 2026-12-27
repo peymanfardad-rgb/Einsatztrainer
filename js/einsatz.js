@@ -273,7 +273,7 @@ window.ET = window.ET || {};
     // Nachschlagen im Dienst (Impeccable F4, F6): Suche zuerst, Patient als eine Zeile (antippen zum Ändern), Erklärung unten
     app().innerHTML = `<div class="pagehead"><h1>Medikamente & Dosisrechner</h1><p>${DRUGS.length} Medikamente (SAA/BPR 2025) · nie über der Höchstdosis</p></div>
     <div class="row msearch"><input class="search" id="dq" type="search" placeholder="Medikament oder Indikation" aria-label="Medikamente oder Indikation suchen, z.B. Krampf, Schmerz, Kind"></div>
-    <details class="panel pat patbar ${patOdd(p) ? 'patodd' : ''}"><summary class="patsum" aria-label="Patient ändern"><span class="note" id="pTxt">Berechnet für: ${esc(patTxt(p))}</span><span class="psedit" aria-hidden="true"></span></summary>${patFields(true)}
+    <details class="panel pat patbar ${patOdd(p) ? 'patodd' : ''}"><summary class="patsum"><span class="note" id="pTxt">Berechnet für: ${esc(patTxt(p))}</span><span class="psedit"></span></summary>${patFields(true)}
       <div class="patfoot"><label class="pchk sm"><input type="checkbox" data-k="hyperkap" ${S.hyperkap ? 'checked' : ''}> Hyperkapnierisiko</label><button type="button" class="btn ghost sm" id="pReset">Zurücksetzen</button></div>
     </details>
     <div class="row frow"><button type="button" class="btn sm" id="fAll">Alle Ordner öffnen</button></div>

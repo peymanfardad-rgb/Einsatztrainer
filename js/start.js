@@ -24,7 +24,7 @@ window.ET = window.ET || {};
     // noch nichts geübt: kein „schwächstes Themenfeld (0 %)“, sondern ein Einstieg (Impeccable Kritik 2, F5)
     const noData = tfs.every(t => !t.p);
     if (weak) recs.push(noData ? { i: '🎓', t: `Guter Einstieg: Themenfeld ${L.felder[0].n} – ${L.felder[0].name}`, d: 'Noch nichts geübt – 10 Fragen zum Start.', h: `#/lernen/quiz/${L.felder[0].id}/10` }
-      : { i: '🎓', t: `Quiz: Themenfeld ${weak.f.n} – ${weak.f.name}`, d: weak.p ? `Dein schwächstes Themenfeld (${Math.round(weak.p * 100)} % sicher gelernt). 10 Fragen.` : 'Hier hast du noch nichts geübt. 10 Fragen.', h: `#/lernen/quiz/${weak.f.id}/10` });   // Kritik 14, F10: nicht „schwächstes (0 %)“ nach den ersten Karten
+      : { i: '🎓', t: `Quiz: Themenfeld ${weak.f.n} – ${weak.f.name}`, d: weak.p ? `Dein schwächstes Themenfeld (${Math.round(weak.p * 100)}\u00a0% sicher gelernt). 10 Fragen.` : 'Hier hast du noch nichts geübt. 10 Fragen.', h: `#/lernen/quiz/${weak.f.id}/10` });   // Kritik 14, F10: nicht „schwächstes (0 %)“ nach den ersten Karten
     const subsOf = new Set(weak ? weak.f.subs.map(x => x[0]) : []);
     const unplayed = CASES.filter(c => P.best[c.id] == null), cats = new Set(CASES.filter(c => P.best[c.id] != null).map(c => c.cat));
     const c = unplayed.find(x => subsOf.has(caseSub(x)) && !cats.has(x.cat)) || unplayed.find(x => subsOf.has(caseSub(x))) || unplayed.sort((a, b) => a.level - b.level)[0]

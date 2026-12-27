@@ -122,7 +122,7 @@ window.ET = window.ET || {};
       const s = streak(), bk = backupDue();
       chip.innerHTML = `<span class="gpro">Profil</span><span class="gl">Level ${lv.n}</span>${bk ? '<span class="gdot">ungesichert</span>' : ''}`;   // Text statt rotem Punkt (Impeccable Kritik 4, F17)
       chip.title = `${lv.name} – ${xp} XP${bk ? ' · Sicherung fehlt oder ist älter als 7 Tage' : ''}`;
-      chip.setAttribute('aria-label', `Profil: Level ${lv.n}, ${xp} XP${bk ? ' – Lernstand sichern!' : ''}`);
+      chip.setAttribute('aria-label', `Profil Level ${lv.n}${bk ? ' ungesichert' : ''}, ${xp} XP${bk ? ' – Lernstand sichern!' : ''}`);   // beginnt mit dem sichtbaren Text (Kritik 20, F49)
     }
     return msgs;
   }

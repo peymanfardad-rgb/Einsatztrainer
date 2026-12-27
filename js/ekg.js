@@ -174,7 +174,7 @@
     return `<svg class="paper" viewBox="0 0 ${w} ${h}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="${opts.label || 'EKG-Streifen'}">${gridDefs(id)}
       <rect width="${w}" height="${h}" fill="var(--paper)"/><rect width="${w}" height="${h}" fill="url(#gb${id})"/>
       <path d="${pathFor(fn, 0, dur, 0, h * 0.6)}" fill="none" stroke="var(--trace)" stroke-width=".32" stroke-linejoin="round"/>
-      <text x="1.5" y="4" font-size="2.6" fill="var(--muted)">25 mm/s · 10 mm/mV</text></svg>`;
+      <text x="1.5" y="4" class="lds" font-size="2.6" fill="var(--muted)">25 mm/s · 10 mm/mV</text></svg>`;
   }
 
   // ---------- 12-Kanal ----------

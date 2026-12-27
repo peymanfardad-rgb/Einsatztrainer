@@ -9,9 +9,11 @@ window.ET = window.ET || {};
   const QUIZ = [], LCARDS = [];
   const srcName = (k) => (L.quellen && L.quellen[k]) || k || '';
   // Kritik 9, F19: Quellen für Leser ohne das private Kompendium – SAA/BPR zuerst, Kompendium ohne PDF-Seiten
-  const srcShow = (q) => String(q || '').replace(/Themenfeld-(\d+)-Kompendium(?:,\s*PDF-S\.\s*[\d–\-]+(?:(?:,\s*|\s+und\s+)[\d–\-]+)*)?/g, 'Kompendium TF $1')
+  const srcShow = (q) => String(q || '').replace(/Themenfeld-(\d+)-Kompendium(?:,\s*PDF-S\.\s*[\d–\-]+(?:(?:,\s*|\s+und\s+)[\d–\-]+)*)?/g, 'Themenfeld-Kompendium $1')
+    .replace(/\s*\(Sources\/[^)]*\)/g, '').replace(/A2_[A-Za-zÄÖÜäöü]+_([\wÄÖÜäöüß-]+)/g, (_, n) => 'Kompendium ' + n.replace(/_/g, ' '))   // Kritik 20, F12: keine Ordner- und Dateinamen
     .replace(/SAA\/BPR 2025,\s*PDF-S\.\s*/g, 'SAA/BPR 2025 S. ').replace(/PDF-S\.\s*/g, 'S. ')
     .split('; ').map((p, i) => [/^(SAA|BPR)/.test(p) ? 0 : 1, i, p]).sort((a, b) => a[0] - b[0] || a[1] - b[1]).map(x => x[2]).join('; ');
+  ET.srcShow = srcShow;
   const okList = (o, k) => `<ul>${k.map(i => `<li>${esc(o[i])}</li>`).join('')}</ul>`;
   // Karteikarte zu einer Quizfrage: Fragen, die nur mit Antwortauswahl Sinn ergeben („Welche Aussagen … stimmen?“), bekommen eine offene Vorderseite (data/kartenfragen.js)
   const cardFront = (q) => (window.ET_KARTEN_FRONT || {})[q] || q;
@@ -78,7 +80,7 @@ window.ET = window.ET || {};
   const mastery = (scope) => { const items = [...QUIZ, ...LCARDS.filter(c => !c.gleich)].filter(inScope(scope)); return { n: items.length, a: items.filter(x => stat(x.id)).length, k: items.filter(x => known(x.id)).length, q: QUIZ.filter(inScope(scope)).length, c: LCARDS.filter(c => !c.gleich && inScope(scope)(c)).length }; };
   // Kritik 8, F9: ohne eine einzige Antwort kein leerer 0-%-Balken, sondern „neu“
   // Kritik 9, F15: „neu“ nur, wenn anderswo schon Fortschritt da ist – sonst trägt es keine Information
-  const meter = (m) => { if (m.a === 0) return Object.keys(P.lern || {}).length ? '<span class="pct tfnew">neu</span>' : ''; const p = m.n ? Math.round(m.k / m.n * 100) : 0; return `<div class="meter sm" title="${p} % zuletzt richtig"><i class="${p >= 80 ? 'good' : p >= 50 ? 'warn' : 'bad'}" style="width:${p}%"></i></div><span class="pct">${p} %</span>`; };
+  const meter = (m) => { if (m.a === 0) return Object.keys(P.lern || {}).length ? '<span class="pct tfnew">neu</span>' : ''; const p = m.n ? Math.round(m.k / m.n * 100) : 0; return `<div class="meter sm" title="${p} % zuletzt richtig"><i style="width:${p}%"></i></div><span class="pct">${p}\u00a0%</span>`; };   // Kritik 20, F11: Lernfortschritt neutral – Rot, Gelb und Grün nur für Ergebnisse
 
   // ======================= Tabs „Training“ (tun) und „Wissen“ (lesen) – Schritt 29 =======================
   route(/^\/lernen$/, () => { location.replace('#/wissen'); });   // alter Sammel-Tab „Lernen“ (bis Version 1.85)
@@ -128,7 +130,7 @@ window.ET = window.ET || {};
       <div class="esearch"><input class="search" id="wq" type="search" enterkeyhint="go" autocomplete="off" placeholder="Thema, Begriff, Krankheitsbild …" aria-label="Im Tab Wissen suchen: Lernseiten, Krankheitsbilder, Herangehensweise, Prüfungsfallen, eigene Begriffe" aria-controls="whits"></div>
       <div id="whits" aria-live="polite"></div>
       <div id="whub">${ET.hubGroup('Lernen & verstehen', [
-        ['#/themenfelder', '🎓', 'Themenfelder', `${L.felder.length} Bereiche: Lernseiten, Quiz, Karten · ${g.n ? Math.round(g.k / g.n * 100) : 0} % sicher gelernt`, '', 'hl'],
+        ['#/themenfelder', '🎓', 'Themenfelder', `${L.felder.length} Bereiche: Lernseiten, Quiz, Karten · ${g.n ? Math.round(g.k / g.n * 100) : 0}\u00a0% sicher gelernt`, '', 'hl'],
         ['#/krankheitsbilder', '📚', 'Krankheitsbilder', ET.KB ? `${ET.KB.length} Krankheitsbilder mit Prüfungsfragen` : 'Kompendium mit Prüfungsfragen'],
         ['#/herangehensweise', '🧭', 'Herangehensweise', `Sicherheit bis Übergabe · ${herSeen}/${her.length} gelesen`],
         ['#/karten', '🃏', 'Karteikarten', 'Alle Karten der App in einem Plan, fällige zuerst', 'srs']

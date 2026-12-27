@@ -17,7 +17,7 @@ window.ET = window.ET || {};
     const best = (k) => ET.runde.get('ekg/' + k) ? `Angefangen: ${ET.runde.get('ekg/' + k).d}` : P.ekg[k] != null ? `Bestwert ${P.ekg[k]}/${ROUND}` : 'noch nicht gespielt';
     const IC = { rhythm: '💓', shock: '⚡', stemi: '📈' };
     app().innerHTML = `<div class="pagehead"><h1>EKG-Trainer</h1><p>Die Streifen werden jedes Mal neu erzeugt – du lernst die Kriterien, nicht die Bilder. 10 Fragen pro Runde.</p></div>
-    ${ET.hubGroup('Üben', ['rhythm', 'shock', 'stemi'].map(k => ['#/ekg/' + k, IC[k], MODES[k].t, `${MODES[k].d} · ${best(k)}`]))}
+    ${ET.hubGroup('Üben', ['rhythm', 'shock', 'stemi'].map(k => ['#/ekg/' + k, IC[k], MODES[k].t, `${MODES[k].d.replace(/\.$/, '')} · ${best(k)}`]))}
     ${ET.hubGroup('Nachschlagen', [['#/ekg/lex', '📖', 'Rhythmus-Lexikon', MODES.lex.d]])}`;
   });
   route(/^\/ekg\/lex$/, () => {
@@ -104,6 +104,21 @@ window.ET = window.ET || {};
     bindZoom(app()); if ($('#rneu')) $('#rneu').onclick = () => { ET.runde.del('ekg/' + Q.mode); Q = { mode: Q.mode, n: 0, ok: 0 }; nextQ(); };
     $$('.ans').forEach(b => b.onclick = () => answer(b.dataset.o));
   }
+  // Kritik 20, F15: warum die gewählte Antwort nicht passt – Unterschiede aus den Kriterien (EKG.INFO), gleichbedeutende Angaben zählen als gleich
+  const GLEICH = [['60–100/min', 'normal', 'meist normal'], ['vorhanden, vor jedem QRS', 'vorhanden', 'vor jedem QRS'], ['0,12–0,20 s', 'normal', 'normal, konstant', 'normal bis kurz'],
+    ['schmal (< 0,12 s)', 'schmal', 'schmal (wie Normalschlag)'], ['breit (> 0,12 s)', 'breit (≥ 0,12 s)', 'breit (Kammerersatzrhythmus)'], ['keine', 'keine Komplexe', 'nicht bestimmbar', 'nicht sichtbar', 'nicht erkennbar', '–']];
+  const TQ = { hyperk: 'hohe, spitze T-Wellen', hypok: 'flache T-Welle, deutliche U-Welle', lqt: 'QT-Zeit deutlich verlängert' };
+  const gegen = (da, wahl) => { const a = EKG.INFO[da], b = EKG.INFO[wahl], gl = (x, y) => x === y || GLEICH.some(g => g.includes(x) && g.includes(y));
+    return [['Frequenz', 'f'], ['Rhythmus', 'r'], ['P-Wellen', 'p'], ['PQ', 'pq'], ['QRS', 'qrs']].filter(([, k]) => !gl(a[k], b[k])).map(([n, k]) => [n, a[k], b[k]])
+      .concat(TQ[da] || TQ[wahl] ? [['T-Welle / QT', TQ[da] || 'unauffällig', TQ[wahl] || 'unauffällig']] : []); };
+  const klein = (svg) => `<div class="strip zoomable" tabindex="0" aria-label="EKG-Streifen, antippen zum Vergrößern">${ET.zoomCopy(svg)}</div>`;
+  function warumNicht(o) {
+    const c = Q.cur, R = EKG.RHYTHMS;
+    if (Q.mode === 'shock') return `<div class="ekgw"><h3>Warum nicht „${esc(c.label(o))}“?</h3><p>${o === 'ja' ? `Geschockt werden nur Kammerflimmern (auch feines), Kammerflattern, Torsade de pointes und pulslose ventrikuläre Tachykardie. ${esc(R[c.key].name)} gehört nicht dazu.` : `${esc(R[c.key].name)} gehört zu den schockbaren Rhythmen: Kammerflimmern (auch feines), Kammerflattern, Torsade de pointes und pulslose ventrikuläre Tachykardie.`}</p></div>`;
+    if (Q.mode === 'stemi') return `<div class="ekgw"><h3>Warum nicht „${esc(c.label(o))}“?</h3><p><b>Dann sähst du:</b> ${esc(stemiText(o) || 'Keine ST-Hebungen, keine spiegelbildlichen Senkungen.')}</p></div>`;
+    return `<div class="ekgw"><h3>Warum nicht „${esc(R[o].name)}“?</h3><div class="ekgv"><div><p class="note">Dein Streifen</p>${klein(c.svg)}</div><div><p class="note">So sieht ${esc(R[o].name)} aus</p>${klein(EKG.stripSVG(o))}</div></div>
+      <dl class="facts">${gegen(c.key, o).map(([n, a, b]) => `<dt>${n}</dt><dd><b>Hier:</b> ${esc(a)}<br><b>Deine Wahl:</b> ${esc(b)}</dd>`).join('')}</dl></div>`;
+  }
   function answer(o) {
     if (Q.answered) return; Q.answered = true;
     const c = Q.cur, right = Q.mode === 'shock' ? c.ans : c.key, ok = o === right;
@@ -118,8 +133,8 @@ window.ET = window.ET || {};
     $$('.ans').forEach(b => { b.disabled = true; if (b.dataset.o === right) b.classList.add('right'); else if (b.dataset.o === o) b.classList.add('wrong'); });
     const R = EKG.RHYTHMS;
     const expl = Q.mode === 'stemi' ? `<p>${esc(EKG.INFARCT[c.key].name)}. ${esc(stemiText(c.key) || 'Keine ST-Hebungen, keine spiegelbildlichen Senkungen.')}</p>` : `<p><b>${esc(R[c.key].name)}</b></p>${crit(c.key)}`;
-    $('#fb').innerHTML = `<section class="panel fb ${ok ? 'ok' : 'no'}"><h2 id="fbh">${ok ? 'Richtig!' : 'Leider falsch.'}</h2>${expl}<button class="btn primary" id="nq" aria-describedby="fbh">${Q.n >= ROUND ? 'Auswertung' : 'Nächste Frage'}</button></section>`;
-    $('#nq').onclick = nextQ; ET.softFocus($('#nq'), $('#fbh'));
+    $('#fb').innerHTML = `<section class="panel fb ${ok ? 'ok' : 'no'}"><h2 id="fbh">${ok ? 'Richtig!' : 'Leider falsch.'}</h2>${expl}${ok ? '' : warumNicht(o)}<button class="btn primary" id="nq" aria-describedby="fbh">${Q.n >= ROUND ? 'Auswertung' : 'Nächste Frage'}</button></section>`;
+    bindZoom($('#fb')); $('#nq').onclick = nextQ; ET.softFocus($('#nq'), $('#fbh'));
   }
   function roundEnd() {
     const prev = P.ekg[Q.mode]; if (prev == null || Q.ok > prev) P.ekg[Q.mode] = Q.ok; ET.runde.del('ekg/' + Q.mode); ET.zaehle('ekg'); save();   // jede ganze Runde ist Lernaktivität, nicht nur ein neuer Bestwert
@@ -130,5 +145,5 @@ window.ET = window.ET || {};
     $('#again').onclick = (e) => { e.preventDefault(); Q = { mode: Q.mode, n: 0, ok: 0 }; nextQ(); };
   }
 
-  Object.assign(ET, { MODES, ROUND, Q, crit, EKG_BEFUND, EKG_DX, stemiText, nextQ, drawQ, answer, roundEnd });
+  Object.assign(ET, { ekgGegen: gegen, MODES, ROUND, Q, crit, EKG_BEFUND, EKG_DX, stemiText, nextQ, drawQ, answer, roundEnd });
 })(window.ET);

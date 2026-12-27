@@ -428,7 +428,7 @@ window.ET = window.ET || {};
           <p class="kscore" id="kscore" role="status"></p>`}
           <details class="kmust" open><summary>So könnte eine gute Antwort klingen</summary><p>${esc(a.muster)}</p></details>
           ${a.nach ? `<h3 class="kh">Die Prüferin fragt nach</h3><p class="knq">${esc(a.nach.q)}</p><details class="kmust kant"><summary>Antwort zeigen</summary><p>${esc(a.nach.m)}</p></details>` : ''}
-          <p class="note">Quelle: ${esc(a.src)}</p></section>`
+          <p class="note">Quelle: ${esc(ET.srcShow(a.src))}</p></section>`
         + bar(`${exam ? (L.i ? '<button type="button" class="btn" id="cprev">Zurück</button>' : '') : `<button type="button" class="btn" id="cback">${oral ? 'Nochmal' : 'Antwort ändern'}</button>`}<button type="button" class="btn primary" id="cnext">${last ? 'Ergebnis' : exam ? 'Nächste Auswertung' : 'Nächste ' + W}</button>`);
       bindLage();
       if ($('#kdoch')) $('#kdoch').onclick = () => { (L.pap = L.pap || {})[a.id] = 1; keep(); check(); up(); };

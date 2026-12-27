@@ -341,6 +341,7 @@ window.ET = window.ET || {};
   // ist das versteckt (zugeklappt, <template>), fehlt im Zoom das mm-Raster
   let zoomN = 0;
   const zoomCopy = (html) => { const k = '-z' + (++zoomN); return html.replace(/\bid="([^"]+)"/g, `id="$1${k}"`).replace(/url\(#([^)]+)\)/g, `url(#$1${k})`).replace(/href="#([^"]+)"/g, (m, i) => html.includes(`id="${i}"`) ? `href="#${i}${k}"` : m); };
+  ET.zoomCopy = zoomCopy;
   function bindZoom(root) {
     $$('.zoomable', root).forEach(el => {
       const open = () => {

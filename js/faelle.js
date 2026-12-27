@@ -395,6 +395,7 @@ window.ET = window.ET || {};
     // Kritik 12, F1: deutlich zu viel (≥ doppelte erwartete Dosis oder ≥ 1,5 × Höchstdosis) → Überdosis-Wirkung im Fall
     const severe = !res.stop && ((j === 'high' && !exp.none && dz.val >= 2 * exp.hi - 1e-9) || (res.maxTot != null && tot >= 1.5 * res.maxTot - 1e-9) || (exp.none && !res.maxTot && dz.val >= (res.hi || Infinity)));
     const cc = (res.scheme.calc(p).conc || [])[0], vol = cc ? `≙ ${n(dz.val / cc[1])} ${res.per || 'ml'} bei ${cc[0]}` : '';
+    msgs.forEach(x => { x[1] = x[1].replace(/I\.E\.\./g, 'I.E.'); });   // Kritik 20, F29: kein doppelter Punkt nach „I.E.“
     return { j, msgs, given, should, name: drug.name, scheme: `${res.scheme.l} · ${nr}`, stop: res.stop, severe, vol };
   }
 
@@ -471,7 +472,7 @@ window.ET = window.ET || {};
       if (cnt && repMax != null && reps > repMax) msgs.push(`⛔ Anzahl der Repetitionen überschritten: ${reps} gegeben, erlaubt ${repMax === 0 ? 'keine' : repMax + ' ×'}.`);
       else if (cnt && repMax != null && reps >= repMax) msgs.push(`⛔ ${repMax === 0 ? 'Laut SAA keine Repetition' : `Alle ${repMax} erlaubte${repMax > 1 ? 'n' : ''} Repetition${repMax > 1 ? 'en' : ''} gegeben`} – keine weitere Gabe auf diesem Weg.`);
       const pct = max ? Math.min(100, tot / max * 100) : 0;   // Kritik 19, F3: Höchstdosis erst nach der ersten Gabe – sonst steht die Antwort unter dem leeren Feld
-      $('#dstat').innerHTML = `<div class="dsum"><span class="dnext">${cnt ? cnt + '. Repetition' : '1. Gabe'}${repMax != null && res.rep ? ` <i>· ${repMax === 0 ? 'keine' : repMax} Repetition${repMax === 1 ? '' : 'en'} erlaubt</i>` : ''}</span><span class="dtot">${!tot ? 'noch nichts gegeben' : `${n(tot)}${max != null ? ` / ${n(max)}` : ''} ${esc(u)}${max != null ? ' max.' : ' bisher'}`}</span>${tot && max != null ? `<span class="dbar"><i class="${tot > max + 1e-9 ? 'over' : pct >= 100 ? 'full' : ''}" style="width:${pct}%"></i></span>` : ''}</div>${msgs.map(x => `<p class="dstop">${esc(x)}</p>`).join('')}`;
+      $('#dstat').innerHTML = `<div class="dsum"><span class="dnext">${cnt ? cnt + '. Repetition' : '1. Gabe'}${repMax != null && res.rep ? ` <i>· ${repMax === 0 ? 'keine' : repMax} Repetition${repMax === 1 ? '' : 'en'} erlaubt</i>` : ''}</span><span class="dtot">${!tot ? 'noch nichts gegeben' : `${n(tot)}${max != null ? ` / ${n(max)}` : ''} ${esc(u)}${max != null ? ' max.' : ' bisher'}`}</span>${tot && max != null ? `<span class="dbar"><i class="${tot > max + 1e-9 ? 'over' : pct >= 100 ? 'full' : ''}" style="width:${pct}%"></i></span>` : ''}</div>${msgs.map(x => `<p class="dstop">${esc(x.replace(/I\.E\.\./g, 'I.E.'))}</p>`).join('')}`;
     };
     status();
     $$('input[name=sch]', d).forEach(x => x.onchange = () => { sid = x.value; $('#dunit').textContent = unitOf(sid); volHint(); status(); });
@@ -1591,7 +1592,7 @@ window.ET = window.ET || {};
     return `<svg class="trend" viewBox="0 0 ${W} ${H}" role="img" aria-label="Verlauf ${k}"><rect x="6" y="${Y(hi)}" width="${W - 12}" height="${Y(lo) - Y(hi)}" fill="var(--good-soft)"/>
       <path d="${d}" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linejoin="round"/>
       ${meds.map(t => `<path d="M${X(t)} ${H - 2}l-3 -5h6z" fill="var(--warn)"/>`).join('')}
-      <text x="${W - 6}" y="12" text-anchor="end" font-size="10" fill="var(--muted)">${Math.round(vals[vals.length - 1])}</text></svg>`;
+      <text x="${W - 6}" y="13" text-anchor="end" font-size="12" fill="var(--muted)">${Math.round(vals[vals.length - 1])}</text></svg>`;
   }
 
   Object.assign(ET, { logFits, listCat, lvlDots, RUN, CASE, NORMAL, BOUNDS, clampV, out, shown, startCase, isDone, tgt, tick, logIt, fireEvents, val, fill, doAction, askDose, pressAct, judgeDose, doseAsk, SEEN_NAME, missing, V, fmt, ageOf, needMsg, SCALC, MON, curGroup, showLog, monitorRhythm, renderPlay, drawActs, tile, updatePlay, openHandover, openED, needED, judgeFL, judgeED, evaluate, finishCase, bprPanel, trendSVG, fcHasDebrief: hasDebrief, fcDebAt: debAt, lastDebrief, lastDebLink, run: () => RUN, curCase: () => CASE, numClaims, numOff, FL_NAME });
