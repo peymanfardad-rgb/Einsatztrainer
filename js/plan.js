@@ -79,7 +79,7 @@ window.ET = window.ET || {};
   };
   const ICON = { karten: '🃏', lesen: '📖', quiz: '🎓', aufgaben: '📝', pfall: '📝', gespr: '🗣️', fall: '🚑', praxis: '🚑', mega: '⚡', skill: '🖐️', klausur: '📝', muendl: '🗣️', prtag: '🚑' };
   const href = (o) => ({ karten: '#/karten/lernen', lesen: '#/lernen/thema/' + o.ref, quiz: `#/lernen/quiz/${o.ref}/10`, aufgaben: '#/pruefung/modul/' + o.ref, pfall: '#/pruefung/start/45/' + o.ref, gespr: '#/pruefung/modul/' + o.ref, fall: '#/fall/' + o.ref,
-    praxis: '#/pruefung/praxis', mega: '#/reanimation/megacode/' + o.ref, skill: `#/skills/${o.ref}/pruefung`, klausur: '#/pruefung/start/120/' + o.ref, muendl: '#/pruefung/start/m', prtag: '#/pruefung/praxis' }[o.k]);
+    praxis: '#/pruefung/praxis', mega: '#/reanimation/megacode/' + o.ref, skill: o.k === 'skill' && ET.skillHref(o.ref), klausur: '#/pruefung/start/120/' + o.ref, muendl: '#/pruefung/start/m', prtag: '#/pruefung/praxis' }[o.k]);
   // Erledigt? Aus dem Lernstand seit t (Tagesbeginn bzw. Montag) gelesen
   function done(o, t) {
     const runs = K().runs || [], since = (x) => (x || 0) >= t;
@@ -93,7 +93,7 @@ window.ET = window.ET || {};
       case 'fall': return P.runs.some(r => r.id === o.ref && since(r.at));
       case 'praxis': return (K().praxisH || []).some(e => since(e.end));
       case 'mega': return (P.cprRuns || []).some(r => r.id === o.ref && since(r.at));
-      case 'skill': return since(((P.skills || {})[o.ref] || {}).at);
+      case 'skill': return since(((P.skills || {})[o.ref] || {}).at) || since((P.skillsL || {})[o.ref]);
       case 'klausur': return runs.some(r => r.min === 120 && since(r.at));
       case 'muendl': return runs.some(r => r.m && !r.mod && since(r.at));
       case 'prtag': return (K().praxisH || []).some(e => !e.one && since(e.end));

@@ -30983,7 +30983,7 @@ window.ET = window.ET || {};
     if (fid) requestAnimationFrame(() => { if (document.activeElement !== document.body) return; const n = document.getElementById(fid); if (n && n.matches('button,a,select,summary')) n.focus({ preventScroll: true }); if (document.activeElement === document.body) focusPage(); });
     // Abzeichen / Level zuerst prüfen, damit die Seite schon den neuen Stand zeigt
     if (ET.gameCheck) ET.gameCheck();
-    for (const [re, fn] of routes) { const m = path.match(re); if (m) { const tb = tabFor(path); if (tb) curTab = tb; fn(...m.slice(1).map(decodeURIComponent)); crumb(path); if (!PROFIL.some(p => path.startsWith(p))) lastMain = path; navState(path); requestAnimationFrame(() => setTitle()); if (ET.updateGapBadge) ET.updateGapBadge(); if (ET.updateSrsBadge) ET.updateSrsBadge(); return; } }
+    for (const [re, fn] of routes) { const m = path.match(re); if (m) { const tb = tabFor(path); if (tb) curTab = tb; if (/^\/pruefung(\/(teil|modul|bericht)\/[\w-]+|\/(plan|ergebnis|simulation|praxis(\/bericht\/\d+)?))?$/.test(path)) ET.prOrt = path; fn(...m.slice(1).map(decodeURIComponent)); crumb(path); if (!PROFIL.some(p => path.startsWith(p))) lastMain = path; navState(path); requestAnimationFrame(() => setTitle()); if (ET.updateGapBadge) ET.updateGapBadge(); if (ET.updateSrsBadge) ET.updateSrsBadge(); return; } }
     location.hash = '#/';
   }
   // 5 Tabs (Schritt 29; „Prüfung“ seit 1.165.0): „tun“ = Training, „lesen“ = Wissen, „im Einsatz nachschlagen“ = Einsatz, „wiederholen“ = Heute.
@@ -32232,7 +32232,7 @@ window.ET = window.ET || {};
     const finds = findsOf();
     const P0 = DOSIS.casePatient(c);
     d.innerHTML = `<form method="dialog" class="ho scd">
-      <div class="scres" id="scres"><span class="scn">${esc(def.name)}</span><b id="scbig">–</b><span id="sctxt"></span></div>
+      <header class="hohead"><h2 tabindex="-1">${esc(def.name)}</h2><button class="dx" id="sccancel" aria-label="Schließen ohne Ergebnis">×</button></header>
       ${applies ? '' : `<p class="dwarn">${esc(def.na || 'Hier nicht anwendbar.')}</p>`}
       <details class="dinstr" open><summary>Informationen aus dem Einsatz</summary><div class="scinfo">
         <p><b>Patient:</b> ${P0.ageKnown ? DOSIS.ageTxt(P0.age) : 'Alter unbekannt'}${/weiblich/.test(c.alarm) ? ', weiblich' : /männlich/.test(c.alarm) ? ', männlich' : ''}${pt.o2 ? ' · erhält Sauerstoff' : ''}${pt.copd ? ' · COPD (SpO₂-Skala 2)' : ''}</p>
@@ -32243,7 +32243,8 @@ window.ET = window.ET || {};
       <div class="scitems">${def.type === 'toggle' ? items.map(it => `<button type="button" class="scb" data-k="${it.k}" aria-pressed="false">${esc(it.l)}<small>${it.pts > 0 ? '+' : ''}${String(it.pts).replace('.', ',')}</small></button>`).join('')
         : def.type === 'levels' ? items.map(it => `<div class="sclev"><span>${esc(it.l)}</span><div class="scopts">${it.opts.map((o, i) => `<button type="button" class="scb sm" data-k="${it.k}" data-i="${i}" aria-pressed="false">${esc(o[0])}<small>${o[1]}</small></button>`).join('')}</div></div>`).join('')
         : `<label class="dinp"><span>${esc(items[0].l)}</span><span class="pin"><input id="scval" inputmode="decimal" autocomplete="off" placeholder="z.B. 0,8"></span></label>`}</div>
-      <div class="row end"><button class="btn ghost" id="sccancel">Abbrechen</button><button class="btn" id="scauto" ${applies ? '' : 'disabled'}>Automatisch ausfüllen</button><button class="btn primary" id="scok">Übernehmen</button></div>
+      <div class="hofoot"><div class="scres" id="scres" role="status"><b id="scbig">–</b><span id="sctxt"></span></div>
+        <div class="row end"><button class="btn" id="scauto" ${applies ? '' : 'disabled'}>Ausfüllen lassen</button><button class="btn primary" id="scok">Übernehmen</button></div></div>
     </form>`;
     const draw = () => {
       if (def.type === 'input') { const v = parseFloat(($('#scval').value || '').replace(',', '.')); sel.si = isNaN(v) ? null : v; }
@@ -32268,7 +32269,7 @@ window.ET = window.ET || {};
       e.preventDefault(); d.close();
       doAction(id, null, applies ? gradeScore(def, items, sel, pt, auto) : []);
     };
-    draw(); d.showModal();
+    draw(); d.showModal(); d.scrollTop = 0; ET.softFocus(null, d.querySelector('h2'));   // Kritik 20, F8: „×“ oben, Ergebnis und Knöpfe kleben unten
   }
   // Eigene Berechnung mit der Musterlösung vergleichen
   function gradeScore(def, items, sel, pt, auto) {
@@ -32500,7 +32501,7 @@ window.ET = window.ET || {};
         <div class="acts" id="acts"></div>
         <details class="casesets"><summary>Fall-Einstellungen</summary>
         <label class="pchk hint"><input type="checkbox" id="doseAsk" ${doseAsk() ? 'checked' : ''}> Bei Medikamenten die Dosis abfragen (Anweisung lesen, Dosis eingeben – überspringbar)</label>
-        <label class="pchk hint"><input type="checkbox" id="scoreAsk" ${scoreAsk() ? 'checked' : ''}> Scores & Schemata selbst ausfüllen (mit „Automatisch ausfüllen“, ★ = passt zum Fall)</label>
+        <label class="pchk hint"><input type="checkbox" id="scoreAsk" ${scoreAsk() ? 'checked' : ''}> Scores & Schemata selbst ausfüllen (mit „Ausfüllen lassen“, ★ = passt zum Fall)</label>
         <label class="pchk hint"><input type="checkbox" id="flAsk" ${firstLook() ? 'checked' : ''}> Patient selbst einschätzen: Ersteindruck zu Beginn, kritisch / nicht kritisch nach dem xABCDE</label>
         <label class="pchk hint"><input type="checkbox" id="enAsk" ${energyAsk() ? 'checked' : ''}> Energie bei Kardioversion / Pacing selbst eingeben (Joule, Frequenz, mA)</label>
         <div class="row"><button type="button" class="btn ghost sm" id="restart">Fall neu starten</button><button type="button" class="btn ghost sm" id="discard">Abbrechen ohne Wertung</button></div>
@@ -32734,11 +32735,12 @@ window.ET = window.ET || {};
     updatePlay();
   }
   // Endgültige Einschätzung; then = danach weiter zur Übergabe
-  function openED(then) {
+  function openED(then) {   // Kritik 20, F13: kommt die Frage nach dem Antippen von „Übergabe“, sagt sie das
     const d = $('#edlg'); if (!d || !needED()) return;
     const miss = edMissing(), fb = $('#fbt'); if (fb) { clearTimeout(fb._t); fb.hidden = true; }   // Erinnerung weg, sobald die Frage offen ist
     d.innerHTML = `<form method="dialog" class="ho edf">
-      <header class="hohead"><h2 tabindex="-1">Kritisch oder nicht kritisch?</h2><button class="dx" value="cancel" aria-label="Schließen und weiter untersuchen">×</button></header>
+      <header class="hohead"><h2 tabindex="-1">${then ? 'Vor der Übergabe: kritisch oder nicht?' : 'Kritisch oder nicht kritisch?'}</h2><button class="dx" value="cancel" aria-label="Schließen und weiter untersuchen">×</button></header>
+      ${then ? '<p class="note edvor">Schritt 1 von 2. Danach wählst du Diagnose und Transportziel.</p>' : ''}
       <p class="edq">Wie stufst du den Patienten nach dem xABCDE ein (Zustand beim Eintreffen)?</p>
       ${miss.length ? `<div class="edmiss" id="edmiss"><p><b>Noch nicht untersucht:</b></p><ul>${miss.map(([L, , h]) => `<li><b>${L}</b> ${h}</li>`).join('')}</ul>
         <div class="askact"><button class="btn primary" value="cancel">Weiter untersuchen</button><button type="button" class="btn" id="edForce">Trotzdem entscheiden</button></div></div>` : ''}
@@ -32763,7 +32765,7 @@ window.ET = window.ET || {};
       <p class="ednext"><b>Das heißt für dich:</b> ${FL_NEXT[c.krit]}</p>
       <div class="row end"><button class="btn primary" value="ok" id="edGo">${then ? 'Weiter zur Übergabe' : 'Weiter versorgen'}</button></div>
     </form>`;
-    if (then) $('#edGo').onclick = (e) => { e.preventDefault(); d.close(); then(); };
+    if (then) $('#edGo').onclick = (e) => { e.preventDefault(); d.close(); then(true); };
     ET.softFocus(null, d.querySelector('h2'));
   }
   // Zeile über den Maßnahmen: Knopf zur endgültigen Einschätzung, danach das Ergebnis; A bis E untersucht → Hauptknopf + einmalige Erinnerung
@@ -32958,12 +32960,12 @@ window.ET = window.ET || {};
     </div></details>`;
   }
   // Kritik 14, F23: der Dialog sagt, was er ist (Diagnose + Ziel); SINNHAFT folgt in der Auswertung
-  function openHandover() {
+  function openHandover(s2) {   // s2 === true: direkt nach der Einschätzung (Schritt 2 von 2)
     if (needED()) return openED(openHandover);   // endgültige Einschätzung spätestens vor der Übergabe
     const c = CASE, d = $('#handover');
     d.innerHTML = `<form method="dialog" class="ho">
       <header class="hohead"><h2 tabindex="-1">Übergabe: Diagnose & Transportziel</h2><button class="dx" value="cancel" aria-label="Schließen und weiter versorgen">×</button></header>
-      <p class="note hosinn">Hier legst du Verdachtsdiagnose und Zielklinik fest. Die mündliche Übergabe nach <b>SINNHAFT</b> übst du direkt danach in der Auswertung.</p>
+      <p class="note hosinn">${s2 === true ? 'Schritt 2 von 2. ' : ''}Hier legst du Verdachtsdiagnose und Zielklinik fest. Die mündliche Übergabe nach <b>SINNHAFT</b> übst du direkt danach in der Auswertung.</p>
       ${hoBefunde()}
       <fieldset><legend>Verdachtsdiagnose</legend>${dxOrder().map(i => `<label class="opt"><input type="radio" name="dx" value="${i}" ${RUN.dx === i ? 'checked' : ''}><span>${esc(c.dx.opts[i])}</span></label>`).join('')}</fieldset>
       <fieldset class="tgset"><legend>Transportziel</legend>${tgGroups()}</fieldset>
@@ -34548,9 +34550,11 @@ window.ET = window.ET || {};
     return `<section class="df ueben"><h3>Üben</h3><div class="row"><a class="btn primary sm" href="#/medikamente/karten/${d.id}">${esc(d.name)} üben</a><span class="note">${n} Karten inkl. Dosis-Fragen · ${k}/${n} gelernt · freies Üben, ändert keine Termine</span></div></section>`;
   }
   const HITOPEN = new Set();   // Schritt 36.1: in der Suche geöffnete Medikamente (nur diese Sitzung) – zurück aus einem Link → wieder offen
+  // Kritik 20, F6: alle Indikationen statt der ersten zwei; nur Beispiele und Nebenangaben in Klammern fallen weg (Einschränkungen wie „keine routinemäßige Gabe“ bleiben)
+  const indKurz = (d) => (d.ind || []).filter(x => !x.startsWith('## ')).map(x => x.replace(/\s*\((?:z\.\s?B\.|möglichst|Erwachsene)[^)]*\)/g, '')).join('\u00a0· ');
   const drugDetails = (d, fid, fs, note, tn) => {   // tn: Handelsname, über den die Suche es gefunden hat
     const key = fid + ':' + d.id, sch = fs && (X.D[d.id] || []).find(s => s.id === fs);
-    const sub = [sch ? sch.l : '', note ? 'BPR: ' + note : ''].filter(Boolean).join(' · ') || (d.ind || []).filter(x => !x.startsWith('## ')).slice(0, 2).join(' · ');
+    const sub = [sch ? sch.l : '', note ? 'BPR: ' + note : ''].filter(Boolean).join(' · ') || indKurz(d);
     return `<details class="panel drug" data-id="${d.id}" data-f="${fid}" data-fs="${fs || ''}" id="d-${fid}-${d.id}" ${S.open.includes(key) || (fid === 'suche' && HITOPEN.has(d.id)) ? 'open' : ''}><summary><h${fid === 'alle' ? 3 : 4} class="hb">${esc(d.name)}${tn ? ` (${esc(tn)})` : ''}</h${fid === 'alle' ? 3 : 4}>${dnMark(d.id)}<span>${esc(sub)}</span></summary><div class="dbody"></div></details>`;
   };
   // Bereich → Indikationen (BPR mit Seite) → Medikamente; zusätzlich „Alle Medikamente (A–Z)“
@@ -34976,6 +34980,7 @@ window.ET = window.ET || {};
   const rec = (id) => P.skills[id] || null;
   P.skillsL = P.skillsL || {};                       // Lernmodus einmal durchgespielt (Kritik 9, F4)
   const learned = (id) => !!(rec(id) || P.skillsL[id]);
+  ET.skillHref = (id) => `#/skills/${id}/${learned(id) ? 'pruefung' : 'ueben'}`;   // Heute und Lernplan: nie Geübtes zuerst im Lernmodus (Kritik 20, F5)
 
   // Datenprüfung (Selbsttest)
   function validate(s) {
@@ -35138,7 +35143,7 @@ window.ET = window.ET || {};
         if (st.abort) gapAdd(`sk:${s.id}:a:${hashId(st.abort.front)}`, { src, top, front: st.abort.front, back: `<p><b>${esc(st.abort.skipped ? st.abort.t : 'Falsch – Abbruch')}</b></p><p>${esc(st.abort.why)}</p>` });
         save();
         saved = nb ? ' <span class="tag good">Neuer Bestwert</span>' : '';
-      } else if (!st.abort) { P.skillsL[s.id] = 1; save(); }
+      } else if (!st.abort) { P.skillsL[s.id] = Date.now(); save(); }   // Zeitpunkt seit 1.199.0 (vorher 1): der Lernplan hakt auch den Lernmodus ab
       const verdict = st.abort ? 'Abbruch – nicht bestanden' : passed ? 'Bestanden' : 'Nicht bestanden (mehr als 1 Fehler)';
       app().innerHTML = head(s, exam ? 'Prüfungsmodus – Auswertung' : 'Lernmodus – zählt nicht für den Bestwert') + `
         <section class="panel"><h2 class="sh">Ergebnis</h2><div class="score">${pct}<small> %</small></div>
@@ -36207,11 +36212,12 @@ window.ET = window.ET || {};
   // Ein Abschnitt der Lernseite (auch in js/klausur.js bei „Erst kurz lesen“, dort ohne Sprungmarke)
   const lernAbschnitt = (a, i) => `<section class="panel lab"${i == null ? '' : ` id="ls-${i}"`}><h2 class="sh">${rt(a.t)}</h2>${a.p && a.p.length ? `<ul class="teach">${a.p.map(x => `<li>${rt(x)}</li>`).join('')}</ul>` : ''}${a.tab ? tblHTML(a.tab) : ''}${a.q ? `<p class="note">Quelle: ${esc(srcShow(a.q))}</p>` : ''}</section>`;
   ET.lernAbschnitt = lernAbschnitt;
+  const zurueck = () => (ET.prBack && ET.prBack()) || ['#/themenfelder', 'Themenfelder'], zurueckBtn = () => { const [h, l] = zurueck(); return `<a class="btn ghost sm" href="${h}">← ${esc(l)}</a>`; };   // Kritik 20, F10
   route(/^\/lernen\/thema\/([\w-]+)(?:\/(ls-[\w-]+))?$/, (sub, jump) => {
     const S = SUBS[sub]; if (!S) { location.hash = '#/themenfelder'; return; }
     const t = THEMEN[sub], m = mastery(sub), links = subLinks(sub);
     const i = S.tf.subs.findIndex(([id]) => id === sub), prev = S.tf.subs[i - 1], next = S.tf.subs[i + 1];
-    app().innerHTML = `<div class="pagehead"><a class="btn ghost sm" href="#/themenfelder">← Themenfelder</a><h1>${esc(S.name)}</h1><p>Themenfeld ${S.tf.n}: ${esc(S.tf.name)}${t && t.stand ? ` · Stand ${esc(t.stand)}` : ''}</p></div>
+    app().innerHTML = `<div class="pagehead">${zurueckBtn()}<h1>${esc(S.name)}</h1><p>Themenfeld ${S.tf.n}: ${esc(S.tf.name)}${t && t.stand ? ` · Stand ${esc(t.stand)}` : ''}</p></div>
       ${t && (t.abschnitte || []).length >= 3 ? `<nav class="ljump" aria-label="Auf dieser Seite"><details class="ljtoc"><summary>Inhalt · ${(t.abschnitte || []).length} Abschnitte</summary><div class="ljchips">${(t.abschnitte || []).map((a, i) => `<button type="button" class="chip" data-jump="ls-${i}">${esc(a.t.replace(/\*\*/g, '').replace(/\s*\(.*\)\s*$/, ''))}</button>`).join('')}${t.merke && t.merke.length ? '<button type="button" class="chip" data-jump="ls-merke">Merke</button>' : ''}${t.fallen && t.fallen.length ? '<button type="button" class="chip" data-jump="ls-fallen">Prüfungsfallen</button>' : ''}${t.abw && t.abw.length ? '<button type="button" class="chip" data-jump="ls-abw">Abweichungen im Lehrbuch</button>' : ''}</div></details><button type="button" class="btn primary sm" data-jump="ls-ueben">Üben ↓</button></nav>` : ''}
       ${t ? `${t.kurz ? `<section class="panel lkurz"><p>${rt(t.kurz)}</p></section>` : ''}
         ${(t.abschnitte || []).map((a, i) => lernAbschnitt(a, i)).join('')}
@@ -36286,7 +36292,7 @@ window.ET = window.ET || {};
     if (ET.drillKeys) ET.drillKeys('.mco', '#nq, #chk');   // Kritik 9, F20
     // Kritik 10, F23: Quiz zu einem Unterthema führt zurück zu dessen Lernseite (Name = deren Überschrift)
     const back = SUBS[scope] ? `<a class="btn ghost sm" href="#/lernen/thema/${scope}">← ${esc(SUBS[scope].name)}</a>`
-      : ET.navTab && ET.navTab() === 'training' ? '<a class="btn ghost sm" href="#/training">← Training</a>' : '<a class="btn ghost sm" href="#/themenfelder">← Themenfelder</a>';   // Kritik 9, F3
+      : ET.navTab && ET.navTab() === 'training' ? '<a class="btn ghost sm" href="#/training">← Training</a>' : zurueckBtn();   // Kritik 9, F3
     // Kritik 14, F18: Thema nicht dreimal – Eyebrow nur, wenn das Quiz mehrere Unterthemen mischt (im Themenfeld ohne TF-Namen)
     const show = () => {
       if (i >= pool.length) return end();
@@ -36322,7 +36328,7 @@ window.ET = window.ET || {};
   });
 
   // Karteikarten eines Themenfelds / Unterthemas: fällige + neue Karten aus dem gemeinsamen FSRS-Speicher (js/karten.js)
-  route(/^\/lernen\/karten\/([\w-]+)$/, (scope) => ET.study({ filter: (x) => !!x.sub && inScope(scope)(x), title: 'Karteikarten: ' + scopeName(scope), backHref: SUBS[scope] ? '#/lernen/thema/' + scope : '#/themenfelder', backLabel: SUBS[scope] ? SUBS[scope].name : 'Themenfelder' }));
+  route(/^\/lernen\/karten\/([\w-]+)$/, (scope) => ET.study({ filter: (x) => !!x.sub && inScope(scope)(x), title: 'Karteikarten: ' + scopeName(scope), backHref: SUBS[scope] ? '#/lernen/thema/' + scope : zurueck()[0], backLabel: SUBS[scope] ? SUBS[scope].name : zurueck()[1] }));
 
   updateGapBadge();
 
@@ -36883,7 +36889,7 @@ window.ET = window.ET || {};
     const seite = weak && !noData && weak.f.subs.map(x => x[0]).find(s => ET.THEMEN && ET.THEMEN[s] && !(P.lernSeen || {})[s]);
     if (seite) vor({ i: '📖', t: `Lesen: ${ET.SUBS[seite].name}`, d: 'Lernseite aus deinem schwächsten Themenfeld, noch ungelesen.', h: '#/lernen/thema/' + seite });
     const sk = ET.planNextSkill && P.runs.length ? ET.planNextSkill() : null, skAt = sk && ((P.skills || {})[sk.id] || {}).at;
-    if (sk && (!skAt || Date.now() - skAt > 21 * 864e5)) vor({ i: '🖐️', t: `Skill: ${sk.name}`, d: skAt ? 'Über drei Wochen nicht geübt.' : (P.skills || {})[sk.id] ? 'Länger nicht geübt.' : 'Noch nicht geübt.', h: `#/skills/${sk.id}/pruefung` });
+    if (sk && (!skAt || Date.now() - skAt > 21 * 864e5)) vor({ i: '🖐️', t: `Skill: ${sk.name}`, d: skAt ? 'Über drei Wochen nicht geübt.' : (P.skills || {})[sk.id] ? 'Länger nicht geübt.' : (P.skillsL || {})[sk.id] ? 'Im Lernmodus geübt, jetzt als Prüfung.' : 'Noch nicht geübt, Start im Lernmodus.', h: ET.skillHref(sk.id) });
     const tag = Math.floor(DAY0() / 864e5) % Math.max(1, wechsel.length), wahl = P.runs.length ? [...wechsel.slice(tag), ...wechsel.slice(0, tag)] : wechsel;   // ohne ersten Fall: Fall zuerst
     recs.splice(fest, 0, ...wahl);
     return recs.slice(0, 6);   // Heute zeigt höchstens 3 (Karten / Erster Fall werden dort ausgefiltert)
@@ -37207,6 +37213,12 @@ window.ET = window.ET || {};
   const teilOf = (mod) => PR.teile.find(t => t.module.includes(mod));
   const isM = (mod) => (teilOf(mod) || {}).art === 'Mündlich';
   const plain = (s) => String(s).replace(/\*\*/g, '');
+  // Kritik 20, F10: Lernseite, Quiz und Karten aus dem Tab Prüfung führen dorthin zurück, wo man herkam (ET.prOrt setzt der Router); sonst null
+  ET.prBack = () => {
+    if (ET.navTab() !== 'pruefung' || !ET.prOrt) return null;
+    const [, , a, b] = ET.prOrt.split('/'), t = a === 'teil' && PR.teile.find(x => x.id === b), m = a === 'modul' && PR.module[b];
+    return ['#' + ET.prOrt, t ? t.n : m ? plain(m.t) : a === 'plan' ? 'Lernplan' : a === 'simulation' ? 'Schnelltest' : a === 'ergebnis' || a === 'bericht' || (a === 'praxis' && b) ? 'Auswertung' : a === 'praxis' ? 'Praktische Prüfung' : 'Prüfung'];
+  };
 
   // ---------- Daten bei Bedarf laden (offline aus dem Speicher der App) ----------
   function load(dat) {
@@ -38004,7 +38016,7 @@ window.ET = window.ET || {};
   };
   const ICON = { karten: '🃏', lesen: '📖', quiz: '🎓', aufgaben: '📝', pfall: '📝', gespr: '🗣️', fall: '🚑', praxis: '🚑', mega: '⚡', skill: '🖐️', klausur: '📝', muendl: '🗣️', prtag: '🚑' };
   const href = (o) => ({ karten: '#/karten/lernen', lesen: '#/lernen/thema/' + o.ref, quiz: `#/lernen/quiz/${o.ref}/10`, aufgaben: '#/pruefung/modul/' + o.ref, pfall: '#/pruefung/start/45/' + o.ref, gespr: '#/pruefung/modul/' + o.ref, fall: '#/fall/' + o.ref,
-    praxis: '#/pruefung/praxis', mega: '#/reanimation/megacode/' + o.ref, skill: `#/skills/${o.ref}/pruefung`, klausur: '#/pruefung/start/120/' + o.ref, muendl: '#/pruefung/start/m', prtag: '#/pruefung/praxis' }[o.k]);
+    praxis: '#/pruefung/praxis', mega: '#/reanimation/megacode/' + o.ref, skill: o.k === 'skill' && ET.skillHref(o.ref), klausur: '#/pruefung/start/120/' + o.ref, muendl: '#/pruefung/start/m', prtag: '#/pruefung/praxis' }[o.k]);
   // Erledigt? Aus dem Lernstand seit t (Tagesbeginn bzw. Montag) gelesen
   function done(o, t) {
     const runs = K().runs || [], since = (x) => (x || 0) >= t;
@@ -38018,7 +38030,7 @@ window.ET = window.ET || {};
       case 'fall': return P.runs.some(r => r.id === o.ref && since(r.at));
       case 'praxis': return (K().praxisH || []).some(e => since(e.end));
       case 'mega': return (P.cprRuns || []).some(r => r.id === o.ref && since(r.at));
-      case 'skill': return since(((P.skills || {})[o.ref] || {}).at);
+      case 'skill': return since(((P.skills || {})[o.ref] || {}).at) || since((P.skillsL || {})[o.ref]);
       case 'klausur': return runs.some(r => r.min === 120 && since(r.at));
       case 'muendl': return runs.some(r => r.m && !r.mod && since(r.at));
       case 'prtag': return (K().praxisH || []).some(e => !e.one && since(e.end));
@@ -38444,7 +38456,7 @@ window.ET_ANLEITUNG = {
           ['Fälle', 'Mit Live-Monitor – von der Alarmierung bis zur Übergabe, mit Auswertung; dazu der Ordner ⚖️ Recht, Organisation & Kommunikation mit Entscheidungs-Szenarien (Geschichte in Abschnitten, nach jedem eine Frage)'],
           ['Megacode', 'Reanimation nach ALS und PLS; bei der Rhythmusanalyse liest du den Rhythmus selbst am Monitor ab – das Protokoll nennt ihn erst nach deiner Entscheidung'],
           ['EKG-Trainer', 'Rhythmus erkennen, schockbar oder nicht, STEMI lokalisieren'],
-          ['Skill-Trainer', 'Maßnahmen Schritt für Schritt, mit den typischen Fallen'],
+          ['Skill-Trainer', 'Maßnahmen Schritt für Schritt, mit den typischen Fallen; Heute und der Lernplan öffnen einen neuen Skill zuerst im Lernmodus'],
           ['Sichtung (MANV)', 'viele Verletzte nacheinander nach PRIOR einstufen: Rot, Gelb oder Grün; Lernen mit Begründung oder Prüfung mit Uhr; dazu ein Busunfall als ganzer Einsatz von der ersten Meldung bis zur Übergabe'],
           ['Quiz gemischt', '10 Fragen aus allen Themenfeldern'],
           ['Verdachtsdiagnose üben', 'kurze Fallvignette → Verdachtsdiagnose']
@@ -38480,7 +38492,7 @@ window.ET_ANLEITUNG = {
       id: 'lernen', icon: '🔁', t: 'So lernst du mit der App',
       schritte: [
         '**Fall spielen:** Alarmierung lesen, Patient untersuchen (<c>ABCDE), Maßnahmen und Medikamente wählen, übergeben nach SINNHAFT. Thorax und Abdomen untersuchst du Schritt für Schritt: „Thorax untersuchen (IPPAF)“ unter B, „Abdomen untersuchen (IAPPF)“ unter E – jeder Schritt einzeln, der Befund steht direkt beim Schritt. Beim Bauch erst hören, dann tasten. Medikamente stehen nach Indikation gruppiert, oben die zuletzt gegebenen; ob die Dosis abgefragt wird, stellst du unter Fall-Einstellungen ein. Braucht ein Medikament einen Zugang und es liegt noch keiner, bietet die App „Zugang legen“ an. Am Handy steht das Ergebnis der letzten Maßnahme oben neben der Uhr; Antippen öffnet das ganze Protokoll. Der Monitor zeigt Kurven, sobald EKG, SpO₂ oder Kapnografie angeschlossen sind; das „?“ beim SpO₂-Wert erklärt die blaue Pulskurve (Pleth). Während Fall, Megacode und schriftlicher Prüfung ist die Tab-Leiste ausgeblendet. Auf dem Handy zeigt die Leiste oben neue Befunde (sie blinkt kurz; Hinweise und Fehler erscheinen zusätzlich unten über der Fall-Leiste – Antippen öffnet das Protokoll) und die Vitalwerte, sobald der Monitor aus dem Bild scrollt, und die Leiste unten hat Rückgängig, den Sprung zwischen Monitor und Maßnahmen und die Übergabe („Fall neu starten“ steht unter Fall-Einstellungen); fehlen bei der Übergabe Verdachtsdiagnose oder Transportziel, fragt die App einmal nach. „Abbrechen ohne Wertung“ (in der Übergabe und unter Fall-Einstellungen) beendet den Fall, ohne dass er zählt. Am Computer gehen Tasten: / Maßnahme suchen, Z Rückgängig, P Protokoll, E Einschätzung, U Übergabe.',
-        '**Kritisch oder nicht?** Du entscheidest zweimal. Zu Beginn der Ersteindruck: „potenziell kritisch“ oder „potenziell nicht kritisch“ – nur nach dem, was du siehst. Nach dem xABCDE legst du dich mit dem Knopf „Einschätzung“ über den Maßnahmen fest: kritisch, zeitkritisch oder nicht kritisch. Gemeint ist der Zustand beim Eintreffen. Erst dann kommt die Auflösung für beides. Spätestens vor der Übergabe fragt die App danach. Ausschalten kannst du beide Fragen unter Fall-Einstellungen.',
+        '**Kritisch oder nicht?** Du entscheidest zweimal. Zu Beginn der Ersteindruck: „potenziell kritisch“ oder „potenziell nicht kritisch“ – nur nach dem, was du siehst. Nach dem xABCDE legst du dich mit dem Knopf „Einschätzung“ über den Maßnahmen fest: kritisch, zeitkritisch oder nicht kritisch. Gemeint ist der Zustand beim Eintreffen. Erst dann kommt die Auflösung für beides. Spätestens nach dem Antippen von „Übergabe“ fragt die App danach; dann ist es Schritt 1 von 2, Diagnose und Transportziel folgen. Ausschalten kannst du beide Fragen unter Fall-Einstellungen.',
         '**Auswertung lesen:** oben dein Ergebnis mit „Nochmal spielen“ (ab 65 %: Fachwissen-Quiz) und „Nächster Fall“; Quiz, Zufallsfall und passende Skills stehen unter „Weiter üben“. Darunter „Gut gemacht“ (bis zu drei erfüllte Punkte), dann „Beim nächsten Mal zuerst“ – zuerst, was dem Patienten geschadet hat, dann die bis zu drei Punkte, die am meisten gekostet haben; alle Bewertungspunkte zum Aufklappen. Dazu die Musterübergabe. Die Auswertung bleibt gespeichert (auch nach Neuladen); ältere öffnest du im Profil unter „Letzte Fälle“.',
         '**Unterbrechen:** Fall, Quiz, Szenario, EKG-Runde, Skill, Sichtung und Prüfungsaufgaben kannst du jederzeit verlassen. Beim nächsten Öffnen geht es an derselben Stelle weiter; die zuletzt angefangene Runde (Quiz, Szenario, EKG oder Skill) steht auf Heute unter „Weitermachen“. Nach 7 Tagen beginnt sie neu. Von den Fällen bleibt immer einer offen: Startest du einen anderen, fragt die App, ob du den offenen fortsetzen oder verwerfen willst.',
         '**Wissenslücke:** Jeder Fehler aus Fällen, Quiz und Prüfung landet automatisch dort und kommt wieder, bis er sitzt.',

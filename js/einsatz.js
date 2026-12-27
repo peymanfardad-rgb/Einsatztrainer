@@ -237,9 +237,11 @@ window.ET = window.ET || {};
     return `<section class="df ueben"><h3>Üben</h3><div class="row"><a class="btn primary sm" href="#/medikamente/karten/${d.id}">${esc(d.name)} üben</a><span class="note">${n} Karten inkl. Dosis-Fragen · ${k}/${n} gelernt · freies Üben, ändert keine Termine</span></div></section>`;
   }
   const HITOPEN = new Set();   // Schritt 36.1: in der Suche geöffnete Medikamente (nur diese Sitzung) – zurück aus einem Link → wieder offen
+  // Kritik 20, F6: alle Indikationen statt der ersten zwei; nur Beispiele und Nebenangaben in Klammern fallen weg (Einschränkungen wie „keine routinemäßige Gabe“ bleiben)
+  const indKurz = (d) => (d.ind || []).filter(x => !x.startsWith('## ')).map(x => x.replace(/\s*\((?:z\.\s?B\.|möglichst|Erwachsene)[^)]*\)/g, '')).join('\u00a0· ');
   const drugDetails = (d, fid, fs, note, tn) => {   // tn: Handelsname, über den die Suche es gefunden hat
     const key = fid + ':' + d.id, sch = fs && (X.D[d.id] || []).find(s => s.id === fs);
-    const sub = [sch ? sch.l : '', note ? 'BPR: ' + note : ''].filter(Boolean).join(' · ') || (d.ind || []).filter(x => !x.startsWith('## ')).slice(0, 2).join(' · ');
+    const sub = [sch ? sch.l : '', note ? 'BPR: ' + note : ''].filter(Boolean).join(' · ') || indKurz(d);
     return `<details class="panel drug" data-id="${d.id}" data-f="${fid}" data-fs="${fs || ''}" id="d-${fid}-${d.id}" ${S.open.includes(key) || (fid === 'suche' && HITOPEN.has(d.id)) ? 'open' : ''}><summary><h${fid === 'alle' ? 3 : 4} class="hb">${esc(d.name)}${tn ? ` (${esc(tn)})` : ''}</h${fid === 'alle' ? 3 : 4}>${dnMark(d.id)}<span>${esc(sub)}</span></summary><div class="dbody"></div></details>`;
   };
   // Bereich → Indikationen (BPR mit Seite) → Medikamente; zusätzlich „Alle Medikamente (A–Z)“

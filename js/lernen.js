@@ -258,11 +258,12 @@ window.ET = window.ET || {};
   // Ein Abschnitt der Lernseite (auch in js/klausur.js bei „Erst kurz lesen“, dort ohne Sprungmarke)
   const lernAbschnitt = (a, i) => `<section class="panel lab"${i == null ? '' : ` id="ls-${i}"`}><h2 class="sh">${rt(a.t)}</h2>${a.p && a.p.length ? `<ul class="teach">${a.p.map(x => `<li>${rt(x)}</li>`).join('')}</ul>` : ''}${a.tab ? tblHTML(a.tab) : ''}${a.q ? `<p class="note">Quelle: ${esc(srcShow(a.q))}</p>` : ''}</section>`;
   ET.lernAbschnitt = lernAbschnitt;
+  const zurueck = () => (ET.prBack && ET.prBack()) || ['#/themenfelder', 'Themenfelder'], zurueckBtn = () => { const [h, l] = zurueck(); return `<a class="btn ghost sm" href="${h}">← ${esc(l)}</a>`; };   // Kritik 20, F10
   route(/^\/lernen\/thema\/([\w-]+)(?:\/(ls-[\w-]+))?$/, (sub, jump) => {
     const S = SUBS[sub]; if (!S) { location.hash = '#/themenfelder'; return; }
     const t = THEMEN[sub], m = mastery(sub), links = subLinks(sub);
     const i = S.tf.subs.findIndex(([id]) => id === sub), prev = S.tf.subs[i - 1], next = S.tf.subs[i + 1];
-    app().innerHTML = `<div class="pagehead"><a class="btn ghost sm" href="#/themenfelder">← Themenfelder</a><h1>${esc(S.name)}</h1><p>Themenfeld ${S.tf.n}: ${esc(S.tf.name)}${t && t.stand ? ` · Stand ${esc(t.stand)}` : ''}</p></div>
+    app().innerHTML = `<div class="pagehead">${zurueckBtn()}<h1>${esc(S.name)}</h1><p>Themenfeld ${S.tf.n}: ${esc(S.tf.name)}${t && t.stand ? ` · Stand ${esc(t.stand)}` : ''}</p></div>
       ${t && (t.abschnitte || []).length >= 3 ? `<nav class="ljump" aria-label="Auf dieser Seite"><details class="ljtoc"><summary>Inhalt · ${(t.abschnitte || []).length} Abschnitte</summary><div class="ljchips">${(t.abschnitte || []).map((a, i) => `<button type="button" class="chip" data-jump="ls-${i}">${esc(a.t.replace(/\*\*/g, '').replace(/\s*\(.*\)\s*$/, ''))}</button>`).join('')}${t.merke && t.merke.length ? '<button type="button" class="chip" data-jump="ls-merke">Merke</button>' : ''}${t.fallen && t.fallen.length ? '<button type="button" class="chip" data-jump="ls-fallen">Prüfungsfallen</button>' : ''}${t.abw && t.abw.length ? '<button type="button" class="chip" data-jump="ls-abw">Abweichungen im Lehrbuch</button>' : ''}</div></details><button type="button" class="btn primary sm" data-jump="ls-ueben">Üben ↓</button></nav>` : ''}
       ${t ? `${t.kurz ? `<section class="panel lkurz"><p>${rt(t.kurz)}</p></section>` : ''}
         ${(t.abschnitte || []).map((a, i) => lernAbschnitt(a, i)).join('')}
@@ -337,7 +338,7 @@ window.ET = window.ET || {};
     if (ET.drillKeys) ET.drillKeys('.mco', '#nq, #chk');   // Kritik 9, F20
     // Kritik 10, F23: Quiz zu einem Unterthema führt zurück zu dessen Lernseite (Name = deren Überschrift)
     const back = SUBS[scope] ? `<a class="btn ghost sm" href="#/lernen/thema/${scope}">← ${esc(SUBS[scope].name)}</a>`
-      : ET.navTab && ET.navTab() === 'training' ? '<a class="btn ghost sm" href="#/training">← Training</a>' : '<a class="btn ghost sm" href="#/themenfelder">← Themenfelder</a>';   // Kritik 9, F3
+      : ET.navTab && ET.navTab() === 'training' ? '<a class="btn ghost sm" href="#/training">← Training</a>' : zurueckBtn();   // Kritik 9, F3
     // Kritik 14, F18: Thema nicht dreimal – Eyebrow nur, wenn das Quiz mehrere Unterthemen mischt (im Themenfeld ohne TF-Namen)
     const show = () => {
       if (i >= pool.length) return end();
@@ -373,7 +374,7 @@ window.ET = window.ET || {};
   });
 
   // Karteikarten eines Themenfelds / Unterthemas: fällige + neue Karten aus dem gemeinsamen FSRS-Speicher (js/karten.js)
-  route(/^\/lernen\/karten\/([\w-]+)$/, (scope) => ET.study({ filter: (x) => !!x.sub && inScope(scope)(x), title: 'Karteikarten: ' + scopeName(scope), backHref: SUBS[scope] ? '#/lernen/thema/' + scope : '#/themenfelder', backLabel: SUBS[scope] ? SUBS[scope].name : 'Themenfelder' }));
+  route(/^\/lernen\/karten\/([\w-]+)$/, (scope) => ET.study({ filter: (x) => !!x.sub && inScope(scope)(x), title: 'Karteikarten: ' + scopeName(scope), backHref: SUBS[scope] ? '#/lernen/thema/' + scope : zurueck()[0], backLabel: SUBS[scope] ? SUBS[scope].name : zurueck()[1] }));
 
   updateGapBadge();
 

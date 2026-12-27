@@ -588,7 +588,7 @@ window.ET = window.ET || {};
     const finds = findsOf();
     const P0 = DOSIS.casePatient(c);
     d.innerHTML = `<form method="dialog" class="ho scd">
-      <div class="scres" id="scres"><span class="scn">${esc(def.name)}</span><b id="scbig">–</b><span id="sctxt"></span></div>
+      <header class="hohead"><h2 tabindex="-1">${esc(def.name)}</h2><button class="dx" id="sccancel" aria-label="Schließen ohne Ergebnis">×</button></header>
       ${applies ? '' : `<p class="dwarn">${esc(def.na || 'Hier nicht anwendbar.')}</p>`}
       <details class="dinstr" open><summary>Informationen aus dem Einsatz</summary><div class="scinfo">
         <p><b>Patient:</b> ${P0.ageKnown ? DOSIS.ageTxt(P0.age) : 'Alter unbekannt'}${/weiblich/.test(c.alarm) ? ', weiblich' : /männlich/.test(c.alarm) ? ', männlich' : ''}${pt.o2 ? ' · erhält Sauerstoff' : ''}${pt.copd ? ' · COPD (SpO₂-Skala 2)' : ''}</p>
@@ -599,7 +599,8 @@ window.ET = window.ET || {};
       <div class="scitems">${def.type === 'toggle' ? items.map(it => `<button type="button" class="scb" data-k="${it.k}" aria-pressed="false">${esc(it.l)}<small>${it.pts > 0 ? '+' : ''}${String(it.pts).replace('.', ',')}</small></button>`).join('')
         : def.type === 'levels' ? items.map(it => `<div class="sclev"><span>${esc(it.l)}</span><div class="scopts">${it.opts.map((o, i) => `<button type="button" class="scb sm" data-k="${it.k}" data-i="${i}" aria-pressed="false">${esc(o[0])}<small>${o[1]}</small></button>`).join('')}</div></div>`).join('')
         : `<label class="dinp"><span>${esc(items[0].l)}</span><span class="pin"><input id="scval" inputmode="decimal" autocomplete="off" placeholder="z.B. 0,8"></span></label>`}</div>
-      <div class="row end"><button class="btn ghost" id="sccancel">Abbrechen</button><button class="btn" id="scauto" ${applies ? '' : 'disabled'}>Automatisch ausfüllen</button><button class="btn primary" id="scok">Übernehmen</button></div>
+      <div class="hofoot"><div class="scres" id="scres" role="status"><b id="scbig">–</b><span id="sctxt"></span></div>
+        <div class="row end"><button class="btn" id="scauto" ${applies ? '' : 'disabled'}>Ausfüllen lassen</button><button class="btn primary" id="scok">Übernehmen</button></div></div>
     </form>`;
     const draw = () => {
       if (def.type === 'input') { const v = parseFloat(($('#scval').value || '').replace(',', '.')); sel.si = isNaN(v) ? null : v; }
@@ -624,7 +625,7 @@ window.ET = window.ET || {};
       e.preventDefault(); d.close();
       doAction(id, null, applies ? gradeScore(def, items, sel, pt, auto) : []);
     };
-    draw(); d.showModal();
+    draw(); d.showModal(); d.scrollTop = 0; ET.softFocus(null, d.querySelector('h2'));   // Kritik 20, F8: „×“ oben, Ergebnis und Knöpfe kleben unten
   }
   // Eigene Berechnung mit der Musterlösung vergleichen
   function gradeScore(def, items, sel, pt, auto) {
@@ -856,7 +857,7 @@ window.ET = window.ET || {};
         <div class="acts" id="acts"></div>
         <details class="casesets"><summary>Fall-Einstellungen</summary>
         <label class="pchk hint"><input type="checkbox" id="doseAsk" ${doseAsk() ? 'checked' : ''}> Bei Medikamenten die Dosis abfragen (Anweisung lesen, Dosis eingeben – überspringbar)</label>
-        <label class="pchk hint"><input type="checkbox" id="scoreAsk" ${scoreAsk() ? 'checked' : ''}> Scores & Schemata selbst ausfüllen (mit „Automatisch ausfüllen“, ★ = passt zum Fall)</label>
+        <label class="pchk hint"><input type="checkbox" id="scoreAsk" ${scoreAsk() ? 'checked' : ''}> Scores & Schemata selbst ausfüllen (mit „Ausfüllen lassen“, ★ = passt zum Fall)</label>
         <label class="pchk hint"><input type="checkbox" id="flAsk" ${firstLook() ? 'checked' : ''}> Patient selbst einschätzen: Ersteindruck zu Beginn, kritisch / nicht kritisch nach dem xABCDE</label>
         <label class="pchk hint"><input type="checkbox" id="enAsk" ${energyAsk() ? 'checked' : ''}> Energie bei Kardioversion / Pacing selbst eingeben (Joule, Frequenz, mA)</label>
         <div class="row"><button type="button" class="btn ghost sm" id="restart">Fall neu starten</button><button type="button" class="btn ghost sm" id="discard">Abbrechen ohne Wertung</button></div>
@@ -1090,11 +1091,12 @@ window.ET = window.ET || {};
     updatePlay();
   }
   // Endgültige Einschätzung; then = danach weiter zur Übergabe
-  function openED(then) {
+  function openED(then) {   // Kritik 20, F13: kommt die Frage nach dem Antippen von „Übergabe“, sagt sie das
     const d = $('#edlg'); if (!d || !needED()) return;
     const miss = edMissing(), fb = $('#fbt'); if (fb) { clearTimeout(fb._t); fb.hidden = true; }   // Erinnerung weg, sobald die Frage offen ist
     d.innerHTML = `<form method="dialog" class="ho edf">
-      <header class="hohead"><h2 tabindex="-1">Kritisch oder nicht kritisch?</h2><button class="dx" value="cancel" aria-label="Schließen und weiter untersuchen">×</button></header>
+      <header class="hohead"><h2 tabindex="-1">${then ? 'Vor der Übergabe: kritisch oder nicht?' : 'Kritisch oder nicht kritisch?'}</h2><button class="dx" value="cancel" aria-label="Schließen und weiter untersuchen">×</button></header>
+      ${then ? '<p class="note edvor">Schritt 1 von 2. Danach wählst du Diagnose und Transportziel.</p>' : ''}
       <p class="edq">Wie stufst du den Patienten nach dem xABCDE ein (Zustand beim Eintreffen)?</p>
       ${miss.length ? `<div class="edmiss" id="edmiss"><p><b>Noch nicht untersucht:</b></p><ul>${miss.map(([L, , h]) => `<li><b>${L}</b> ${h}</li>`).join('')}</ul>
         <div class="askact"><button class="btn primary" value="cancel">Weiter untersuchen</button><button type="button" class="btn" id="edForce">Trotzdem entscheiden</button></div></div>` : ''}
@@ -1119,7 +1121,7 @@ window.ET = window.ET || {};
       <p class="ednext"><b>Das heißt für dich:</b> ${FL_NEXT[c.krit]}</p>
       <div class="row end"><button class="btn primary" value="ok" id="edGo">${then ? 'Weiter zur Übergabe' : 'Weiter versorgen'}</button></div>
     </form>`;
-    if (then) $('#edGo').onclick = (e) => { e.preventDefault(); d.close(); then(); };
+    if (then) $('#edGo').onclick = (e) => { e.preventDefault(); d.close(); then(true); };
     ET.softFocus(null, d.querySelector('h2'));
   }
   // Zeile über den Maßnahmen: Knopf zur endgültigen Einschätzung, danach das Ergebnis; A bis E untersucht → Hauptknopf + einmalige Erinnerung
@@ -1314,12 +1316,12 @@ window.ET = window.ET || {};
     </div></details>`;
   }
   // Kritik 14, F23: der Dialog sagt, was er ist (Diagnose + Ziel); SINNHAFT folgt in der Auswertung
-  function openHandover() {
+  function openHandover(s2) {   // s2 === true: direkt nach der Einschätzung (Schritt 2 von 2)
     if (needED()) return openED(openHandover);   // endgültige Einschätzung spätestens vor der Übergabe
     const c = CASE, d = $('#handover');
     d.innerHTML = `<form method="dialog" class="ho">
       <header class="hohead"><h2 tabindex="-1">Übergabe: Diagnose & Transportziel</h2><button class="dx" value="cancel" aria-label="Schließen und weiter versorgen">×</button></header>
-      <p class="note hosinn">Hier legst du Verdachtsdiagnose und Zielklinik fest. Die mündliche Übergabe nach <b>SINNHAFT</b> übst du direkt danach in der Auswertung.</p>
+      <p class="note hosinn">${s2 === true ? 'Schritt 2 von 2. ' : ''}Hier legst du Verdachtsdiagnose und Zielklinik fest. Die mündliche Übergabe nach <b>SINNHAFT</b> übst du direkt danach in der Auswertung.</p>
       ${hoBefunde()}
       <fieldset><legend>Verdachtsdiagnose</legend>${dxOrder().map(i => `<label class="opt"><input type="radio" name="dx" value="${i}" ${RUN.dx === i ? 'checked' : ''}><span>${esc(c.dx.opts[i])}</span></label>`).join('')}</fieldset>
       <fieldset class="tgset"><legend>Transportziel</legend>${tgGroups()}</fieldset>

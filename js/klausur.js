@@ -17,6 +17,12 @@ window.ET = window.ET || {};
   const teilOf = (mod) => PR.teile.find(t => t.module.includes(mod));
   const isM = (mod) => (teilOf(mod) || {}).art === 'Mündlich';
   const plain = (s) => String(s).replace(/\*\*/g, '');
+  // Kritik 20, F10: Lernseite, Quiz und Karten aus dem Tab Prüfung führen dorthin zurück, wo man herkam (ET.prOrt setzt der Router); sonst null
+  ET.prBack = () => {
+    if (ET.navTab() !== 'pruefung' || !ET.prOrt) return null;
+    const [, , a, b] = ET.prOrt.split('/'), t = a === 'teil' && PR.teile.find(x => x.id === b), m = a === 'modul' && PR.module[b];
+    return ['#' + ET.prOrt, t ? t.n : m ? plain(m.t) : a === 'plan' ? 'Lernplan' : a === 'simulation' ? 'Schnelltest' : a === 'ergebnis' || a === 'bericht' || (a === 'praxis' && b) ? 'Auswertung' : a === 'praxis' ? 'Praktische Prüfung' : 'Prüfung'];
+  };
 
   // ---------- Daten bei Bedarf laden (offline aus dem Speicher der App) ----------
   function load(dat) {

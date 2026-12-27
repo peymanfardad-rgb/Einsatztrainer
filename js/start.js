@@ -41,7 +41,7 @@ window.ET = window.ET || {};
     const seite = weak && !noData && weak.f.subs.map(x => x[0]).find(s => ET.THEMEN && ET.THEMEN[s] && !(P.lernSeen || {})[s]);
     if (seite) vor({ i: '📖', t: `Lesen: ${ET.SUBS[seite].name}`, d: 'Lernseite aus deinem schwächsten Themenfeld, noch ungelesen.', h: '#/lernen/thema/' + seite });
     const sk = ET.planNextSkill && P.runs.length ? ET.planNextSkill() : null, skAt = sk && ((P.skills || {})[sk.id] || {}).at;
-    if (sk && (!skAt || Date.now() - skAt > 21 * 864e5)) vor({ i: '🖐️', t: `Skill: ${sk.name}`, d: skAt ? 'Über drei Wochen nicht geübt.' : (P.skills || {})[sk.id] ? 'Länger nicht geübt.' : 'Noch nicht geübt.', h: `#/skills/${sk.id}/pruefung` });
+    if (sk && (!skAt || Date.now() - skAt > 21 * 864e5)) vor({ i: '🖐️', t: `Skill: ${sk.name}`, d: skAt ? 'Über drei Wochen nicht geübt.' : (P.skills || {})[sk.id] ? 'Länger nicht geübt.' : (P.skillsL || {})[sk.id] ? 'Im Lernmodus geübt, jetzt als Prüfung.' : 'Noch nicht geübt, Start im Lernmodus.', h: ET.skillHref(sk.id) });
     const tag = Math.floor(DAY0() / 864e5) % Math.max(1, wechsel.length), wahl = P.runs.length ? [...wechsel.slice(tag), ...wechsel.slice(0, tag)] : wechsel;   // ohne ersten Fall: Fall zuerst
     recs.splice(fest, 0, ...wahl);
     return recs.slice(0, 6);   // Heute zeigt höchstens 3 (Karten / Erster Fall werden dort ausgefiltert)

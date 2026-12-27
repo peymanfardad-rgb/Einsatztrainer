@@ -98,7 +98,7 @@ window.ET = window.ET || {};
     if (fid) requestAnimationFrame(() => { if (document.activeElement !== document.body) return; const n = document.getElementById(fid); if (n && n.matches('button,a,select,summary')) n.focus({ preventScroll: true }); if (document.activeElement === document.body) focusPage(); });
     // Abzeichen / Level zuerst prüfen, damit die Seite schon den neuen Stand zeigt
     if (ET.gameCheck) ET.gameCheck();
-    for (const [re, fn] of routes) { const m = path.match(re); if (m) { const tb = tabFor(path); if (tb) curTab = tb; fn(...m.slice(1).map(decodeURIComponent)); crumb(path); if (!PROFIL.some(p => path.startsWith(p))) lastMain = path; navState(path); requestAnimationFrame(() => setTitle()); if (ET.updateGapBadge) ET.updateGapBadge(); if (ET.updateSrsBadge) ET.updateSrsBadge(); return; } }
+    for (const [re, fn] of routes) { const m = path.match(re); if (m) { const tb = tabFor(path); if (tb) curTab = tb; if (/^\/pruefung(\/(teil|modul|bericht)\/[\w-]+|\/(plan|ergebnis|simulation|praxis(\/bericht\/\d+)?))?$/.test(path)) ET.prOrt = path; fn(...m.slice(1).map(decodeURIComponent)); crumb(path); if (!PROFIL.some(p => path.startsWith(p))) lastMain = path; navState(path); requestAnimationFrame(() => setTitle()); if (ET.updateGapBadge) ET.updateGapBadge(); if (ET.updateSrsBadge) ET.updateSrsBadge(); return; } }
     location.hash = '#/';
   }
   // 5 Tabs (Schritt 29; „Prüfung“ seit 1.165.0): „tun“ = Training, „lesen“ = Wissen, „im Einsatz nachschlagen“ = Einsatz, „wiederholen“ = Heute.

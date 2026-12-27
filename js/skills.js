@@ -16,6 +16,7 @@ window.ET = window.ET || {};
   const rec = (id) => P.skills[id] || null;
   P.skillsL = P.skillsL || {};                       // Lernmodus einmal durchgespielt (Kritik 9, F4)
   const learned = (id) => !!(rec(id) || P.skillsL[id]);
+  ET.skillHref = (id) => `#/skills/${id}/${learned(id) ? 'pruefung' : 'ueben'}`;   // Heute und Lernplan: nie Geübtes zuerst im Lernmodus (Kritik 20, F5)
 
   // Datenprüfung (Selbsttest)
   function validate(s) {
@@ -178,7 +179,7 @@ window.ET = window.ET || {};
         if (st.abort) gapAdd(`sk:${s.id}:a:${hashId(st.abort.front)}`, { src, top, front: st.abort.front, back: `<p><b>${esc(st.abort.skipped ? st.abort.t : 'Falsch – Abbruch')}</b></p><p>${esc(st.abort.why)}</p>` });
         save();
         saved = nb ? ' <span class="tag good">Neuer Bestwert</span>' : '';
-      } else if (!st.abort) { P.skillsL[s.id] = 1; save(); }
+      } else if (!st.abort) { P.skillsL[s.id] = Date.now(); save(); }   // Zeitpunkt seit 1.199.0 (vorher 1): der Lernplan hakt auch den Lernmodus ab
       const verdict = st.abort ? 'Abbruch – nicht bestanden' : passed ? 'Bestanden' : 'Nicht bestanden (mehr als 1 Fehler)';
       app().innerHTML = head(s, exam ? 'Prüfungsmodus – Auswertung' : 'Lernmodus – zählt nicht für den Bestwert') + `
         <section class="panel"><h2 class="sh">Ergebnis</h2><div class="score">${pct}<small> %</small></div>
