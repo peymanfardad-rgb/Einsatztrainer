@@ -32,7 +32,7 @@ window.ET_LERN.themen.push(
         '**Myokardischämie** (Brustschmerz, Ischämiezeichen im EKG)',
         '**schwere Herzinsuffizienz** (Lungenödem, Orthopnoe, gestaute Halsvenen)',
         'Schon **ein** Zeichen = instabiler Patient: Notarzt nachfordern, zügig handeln, engmaschig re-evaluieren.'
-      ], q: 'SAA/BPR 2025, PDF-S. 76 (Instabilitäten); Themenfeld-2-Kompendium, PDF-S. 3' },
+      ], q: 'SAA/BPR 2025, PDF-S. 137 und 139–140 (instabile Bradykardie / Tachykardie); Themenfeld-2-Kompendium, PDF-S. 3' },
       { t: 'Grenzwerte: Wann ist der Patient instabil? (BPR)', tab: [['Schritt', 'Zeichen und Grenzwerte'],
         ['<c>', 'anhaltend spritzende Blutung, ausgeprägte Blässe'],
         ['A', 'gefährdeter Atemweg, Schnarchen, Gurgeln, Stridor, Verlegung durch Erbrochenes, Blut oder Fremdkörper'],
@@ -164,7 +164,10 @@ window.ET_LERN.themen.push(
     quellen: ['Themenfeld-2-Kompendium, PDF-S. 6–8', 'Notfallsanitäter Heute Kap. 28', 'Arbeitstechniken Kap. 1.5', 'SAA Sauerstoff (App-Daten)', 'Kompendium „Präklinische Vitalparameter & Richtwerte“ (Sources/Schemas, Drive-Eingang 21.12.2026), S. 1–4', 'SAA/BPR 2025: BPR Sepsis, BPR Post-ROSC, BPR hypertensiver Notfall, SAA Glucose, SAA Morphin']
   },
   {
-    sub: 'tf2-anam', stand: '23.11.2026',
+    sub: 'tf2-anam', stand: '27.12.2026',
+    abw: [
+      { gilt: 'BPR Polytrauma: Nach einem Trauma gehört der Patient schon ab **GCS ≤ 12** in den Schockraum (S3-Leitlinie).', lb: '„Zwingende Schockraum-Voranmeldung: GCS ≤ 8“' }
+    ],
     kurz: 'Unter Stress gehen bei Übergaben leicht **bis zu 70 %** der Informationen verloren. Feste Schemata – **SAMPLER(S)**, **OPQRST**, **Voranmeldung** und **SINNHAFT** – entlasten das Gedächtnis und machen die Übergabe vollständig.',
     abschnitte: [
       { t: 'SAMPLER(S)', tab: [['Buchstabe', 'Frage', 'warum wichtig'],
@@ -202,11 +205,11 @@ window.ET_LERN.themen.push(
       ], q: 'SAA/BPR 2025, PDF-S. 83 (Übergabe SINNHAFT)' },
       { t: 'Voranmeldung', p: [
         'Früh und knapp: Alter/Geschlecht, Verdachtsdiagnose, <c>ABCDE-Status, Maßnahmen, **Ankunftszeit**.',
-        '**Schockraum:** z. B. RRsys < 90 mmHg nach Trauma, GCS ≤ 8, penetrierende Rumpfverletzung, instabiles Becken/Thorax.',
+        '**Schockraum** nach Trauma: z. B. RRsys < 90 mmHg, **GCS ≤ 12**, SpO₂ < 90 %, penetrierende Verletzung an Rumpf oder Hals, instabiles Becken / instabiler Thorax.',
         '**Herzkatheter:** STEMI im 12-Kanal-EKG, kardiogener Schock.',
         '**Stroke Unit:** positiver BE-FAST mit **„zuletzt gesund gesehen“**-Zeit (nicht die Auffindezeit!).',
         'Ausführlich: Lernen → Herangehensweise → Patientenanmeldung (ZOABCDE).'
-      ], q: 'Themenfeld-2-Kompendium, PDF-S. 10; SAA/BPR 2025, PDF-S. 82' }
+      ], q: 'SAA/BPR 2025, PDF-S. 82 und 154; Themenfeld-2-Kompendium, PDF-S. 10' }
     ],
     merke: [
       'M im SAMPLER: immer nach Gerinnungshemmern fragen – beim Sturz auf den Kopf lebenswichtig.',
@@ -225,7 +228,7 @@ window.ET_LERN.themen.push(
     quellen: ['Themenfeld-2-Kompendium, PDF-S. 9–11', 'SAA/BPR 2025, PDF-S. 78–79, 82–83']
   },
   {
-    sub: 'tf2-scores', stand: '23.11.2026',
+    sub: 'tf2-scores', stand: '27.12.2026',
     kurz: 'Scores machen Befunde **vergleichbar** und lösen **Pfade** aus: GCS und WASB fürs Bewusstsein, BE-FAST für den Schlaganfall, APGAR beim Neugeborenen, NEWS2 und qSOFA für die Sepsis, NEXUS für die HWS, Wells und sPESI für die Lungenembolie.',
     abschnitte: [
       { t: 'Bewusstsein: WASB und GCS', p: [
@@ -253,8 +256,8 @@ window.ET_LERN.themen.push(
       { t: 'NEXUS und Polytrauma', p: [
         'HWS-Immobilisation ist nur verzichtbar, wenn **alle fünf** NEXUS-Fragen mit Nein beantwortet sind: kein Mittellinien-Druckschmerz, keine Neurologie, **wach und orientiert** (GCS 15), **keine Intoxikation**, **keine ablenkende Verletzung**.',
         'Ein „Ja“ oder Unklarheit → achsengerecht immobilisieren.',
-        'Schockraum-Kriterien (S3 Polytrauma) u. a.: RRsys < 90 mmHg, GCS ≤ 8, Atemstörung, penetrierende Rumpfverletzung, instabiler Thorax oder Becken, Sturz aus großer Höhe, Einklemmung.'
-      ], q: 'Themenfeld-2-Kompendium, PDF-S. 16; Schemata & Scores (SAA/BPR 2025)' },
+        'Schockraum-Kriterien nach Trauma (BPR Polytrauma, S3-Leitlinie) u. a.: RRsys < 90 mmHg, Herzfrequenz > 120/min, Schockindex > 0,9, **GCS ≤ 12**, SpO₂ < 90 %, Atemfrequenz < 10 oder > 29/min, < 35,0 °C, penetrierende Verletzung an Rumpf oder Hals, instabiler Thorax oder instabiles Becken, Sturz aus über 3 m.'
+      ], q: 'SAA/BPR 2025, PDF-S. 154; Themenfeld-2-Kompendium, PDF-S. 16; Schemata & Scores (SAA/BPR 2025)' },
       { t: 'Lungenembolie: Wells und sPESI', p: [
         '**Wells (LAE):** TVT-Zeichen 3 · andere Diagnose unwahrscheinlicher 3 · HF > 100 1,5 · OP/Immobilisation 1,5 · frühere TVT/LAE 1,5 · Hämoptyse 1 · Krebs 1. **≥ 5 = LAE wahrscheinlich.**',
         '**sPESI:** Alter > 80, Krebs, chronische Herz-/Lungenerkrankung, **HF ≥ 110**, RRsys < 100, SpO₂ < 90 % – je 1 Punkt.',
@@ -280,7 +283,7 @@ window.ET_LERN.themen.push(
     quellen: ['Themenfeld-2-Kompendium, PDF-S. 12–17', 'Schemata & Scores (SAA/BPR 2025)', 'SAA/BPR 2025, PDF-S. 77']
   },
   {
-    sub: 'tf2-ls', stand: '23.12.2026',
+    sub: 'tf2-ls', stand: '27.12.2026',
     kurz: 'Leitsymptome sind der Einstieg, wenn die Diagnose noch offen ist. Die BPR geben je Leitsymptom einen Pfad vor: **Dyspnoe, kritische Blutung, Schock, kurzzeitige Bewusstlosigkeit, nichttraumatischer Brustschmerz, Schmerzen, neurologisches Defizit**. Ziel: die lebensbedrohlichen Ursachen zuerst ausschließen.',
     abschnitte: [
       { t: 'BPR und SAA: So arbeitest du damit', p: [
@@ -330,7 +333,7 @@ window.ET_LERN.themen.push(
       { t: 'Vor Nitro: drei Fragen', p: [
         'PDE-5-Hemmer in den letzten Tagen?',
         'Blutdruck zu niedrig? (SAA: keine Gabe bei RRsys < 100 mmHg)',
-        'Rechtsherz-/Hinterwandinfarkt? (dann kein Nitro – Vorlast-abhängig)'
+        'Inferiorer Infarkt mit Rechtsherzbeteiligung? (dann kein Nitro – das rechte Herz braucht die Vorlast). Bei jedem Hinterwandinfarkt zuerst **V2R–V4R** ableiten.'
       ], q: 'SAA Glyceroltrinitrat (App-Daten); Themenfeld-2-Kompendium, PDF-S. 22' }
     ],
     merke: [
@@ -354,10 +357,10 @@ window.ET_LERN.fragen.push(
   // ---- tf2-abcde
   ['tf2-abcde', 'Warum steht im <c>ABCDE-Schema die kritische Blutung noch vor dem Atemweg?', ['Eine starke arterielle Blutung kann in 1–2 Minuten zum Tod führen', 'Weil Blutungen leichter zu erkennen sind', 'Weil der Atemweg erst nach dem Notarzt gesichert wird', 'Nur bei Kindern'], [0], 'Treat first what kills first: Verbluten geht schneller als Ersticken.', 'TF2'],
   ['tf2-abcde', 'Welche Ziel-SpO₂ gilt nach SAA Sauerstoff für Patienten ohne Hyperkapnierisiko?', ['92–96 %', '94–98 %', '88–92 %', '100 %'], [0], 'SAA Sauerstoff: 92–96 %; mit Hyperkapnierisiko 88–92 %. 94–98 % nennen die BPR nur für Sonderfälle (Schlaganfall, nach ROSC / Beatmung).', 'SAA Sauerstoff'],
-  ['tf2-abcde', 'In welchen Situationen gibt man laut SAA 15 l/min Sauerstoff ohne Zielwert?', ['CO-Vergiftung', 'Tauchunfall', 'schwere Atemnot / Reanimation', 'jede COPD-Exazerbation'], [0, 1, 2], 'COPD: titriert auf 88–92 %.', 'SAA Sauerstoff'],
-  ['tf2-abcde', 'Welche Zeichen gehören zu den Instabilitätskriterien?', ['Schock', 'Bewusstseinsstörung', 'Myokardischämie', 'Fieber über 38 °C'], [0, 1, 2], 'Dazu Synkope und schwere Herzinsuffizienz. Fieber allein ist kein Instabilitätszeichen.', 'SAA/BPR 2025, PDF-S. 76'],
+  ['tf2-abcde', 'In welchen Situationen gibt man laut SAA 15 l/min Sauerstoff ohne Zielwert?', ['CO-Vergiftung', 'Schlaganfall mit SpO₂ 95 %', 'Tauchunfall', 'akutes Koronarsyndrom ohne Atemnot mit SpO₂ 95 %'], [0, 2], 'SAA: 15 l/min ohne Zielwert bei schwerer Atemnot, CO-Vergiftung, Tauchunfall und bei kritisch Kranken ohne SpO₂-Signal (z. B. Reanimation). Schlaganfall: Ziel 94–98 % (BPR). ACS: über 90 % keine routinemäßige Gabe (BPR).', 'SAA Sauerstoff'],
+  ['tf2-abcde', 'Welche Zeichen gehören zu den Instabilitätskriterien?', ['Synkope', 'Herzfrequenz über 100/min', 'Myokardischämie', 'Fieber über 38 °C'], [0, 2], 'Die fünf Zeichen nach BPR (instabile Bradykardie / Tachykardie): Schock, Bewusstseinsstörung, Synkope, Myokardischämie, schwere Herzinsuffizienz. Eine schnelle Herzfrequenz allein macht einen Patienten nicht instabil.', 'SAA/BPR 2025, PDF-S. 137 und 139–140'],
   ['tf2-abcde', 'Ein Instabilitätszeichen liegt vor. Was folgt daraus?', ['Notarzt nachfordern', 'Zügig handeln und engmaschig re-evaluieren', 'Erst die vollständige Anamnese abwarten', 'Kein Transport bis zur Stabilisierung vor Ort'], [0, 1], 'Instabil = Notarzt, kurze Versorgungszeit, laufende Neubewertung.', 'TF2'],
-  ['tf2-abcde', 'Was gehört unter D zwingend zur Erstuntersuchung?', ['Blutzuckermessung', 'Pupillenkontrolle', 'Bewusstsein (WASB/GCS)', 'Blutdruck an beiden Armen'], [0, 1, 2], 'Hypoglykämie imitiert Schlaganfall und Intoxikation – BZ immer messen.', 'TF2'],
+  ['tf2-abcde', 'Was gehört unter D zwingend zur Erstuntersuchung?', ['Blutzuckermessung', 'Pupillenkontrolle', 'Bewusstsein (WASB/GCS)', 'Körpertemperatur'], [0, 1, 2], 'Dazu Motorik und Sensibilität. Die Temperatur gehört zu E. Hypoglykämie imitiert Schlaganfall und Intoxikation – BZ immer messen.', 'SAA/BPR 2025, PDF-S. 75'],
   ['tf2-abcde', 'Wie wird ein Patient mit kardialem Lungenödem gelagert?', ['Oberkörper hoch, Beine tief', 'Schocklage', 'flach auf dem Rücken', 'stabile Seitenlage'], [0], 'Herzbett: weniger venöser Rückstrom, leichteres Atmen.', 'TF2'],
   ['tf2-abcde', 'Welche Lagerung ist beim akuten arteriellen Verschluss eines Beines richtig?', ['Bein tief und weich lagern', 'Bein hochlagern', 'Bein kühlen', 'Bein warm einpacken und komprimieren'], [0], 'Tief lagern fördert die Restdurchblutung; nicht wärmen, kühlen oder komprimieren.', 'TF2'],
   ['tf2-abcde', 'Was gilt beim Polytrauma mit Schädel-Hirn-Trauma für den Blutdruck?', ['Keine permissive Hypotension – das Gehirn braucht seinen Perfusionsdruck', 'RRsys 70 mmHg reichen', 'Blutdruck immer medikamentös senken', 'Blutdruck spielt keine Rolle'], [0], 'Ohne SHT: permissive Hypotension bis zur Blutstillung; mit SHT normoton.', 'TF2'],
@@ -371,12 +374,12 @@ window.ET_LERN.fragen.push(
   ['tf2-unters', 'Was ist der früheste Warnwert für Schock, Sepsis und Azidose?', ['erhöhte Atemfrequenz', 'erniedrigter Blutdruck', 'erniedrigte SpO₂', 'Fieber'], [0], 'Die Tachypnoe kommt vor dem Blutdruckabfall.', 'TF2'],
   ['tf2-unters', 'Ein normal atmender Patient hat plötzlich ein etCO₂ von 18 mmHg. Woran denkst du?', ['Schock mit verminderter Lungendurchblutung', 'Lungenembolie', 'harmlose Hyperventilation – Rückatmung anleiten', 'Messfehler, ignorieren'], [0, 1], 'etCO₂ hängt von Stoffwechsel, Perfusion und Belüftung ab – bei gleicher Atmung sinkt es durch Perfusionsabfall.', 'TF2'],
   ['tf2-unters', 'Was zeigt ein plötzlicher etCO₂-Anstieg unter Reanimation an?', ['wahrscheinlich ROSC', 'Tubusfehllage', 'zu tiefe Kompression', 'Hyperventilation'], [0], 'Mit wiederkehrendem Kreislauf wird CO₂ wieder zur Lunge transportiert.', 'TF2'],
-  ['tf2-unters', 'Wann ist die Pulsoxymetrie unzuverlässig?', ['CO-Vergiftung', 'Zentralisation im Schock', 'starke Kälte', 'normale Raumtemperatur bei warmen Fingern'], [0, 1, 2], 'CO-Hb täuscht hohe Werte vor; schlechte Durchblutung stört das Signal.', 'TF2'],
+  ['tf2-unters', 'Wann ist die Pulsoxymetrie unzuverlässig?', ['CO-Vergiftung', 'Zentralisation im Schock', 'starke Kälte', 'Fieber mit warmen Händen'], [0, 1, 2], 'CO-Hb täuscht hohe Werte vor; schlechte Durchblutung stört das Signal. Warme, gut durchblutete Finger messen gut.', 'TF2'],
   ['tf2-unters', 'Wie berechnet man den Schockindex und ab wann ist er auffällig?', ['Herzfrequenz geteilt durch RRsys, auffällig ab 1', 'RRsys geteilt durch HF, auffällig ab 2', 'Atemfrequenz mal HF', 'RRdia geteilt durch RRsys'], [0], 'Norm 0,5–0,7; ≥ 1 spricht für Volumenmangel.', 'TF2'],
   ['tf2-unters', 'Wie berechnest du den mittleren arteriellen Druck (MAD) näherungsweise?', ['RRdiast + ⅓ × (RRsys − RRdiast)', '(RRsys + RRdiast) ÷ 2', 'RRsys − RRdiast', 'RRsys ÷ Herzfrequenz'], [0], 'Die Diastole dauert länger als die Systole, darum liegt der MAD näher am diastolischen Wert: 120/80 → ca. 93 mmHg. RRsys − RRdiast ist die Blutdruckamplitude, RRsys ÷ HF nichts Gebräuchliches.', 'Kompendium Vitalparameter & Richtwerte, S. 3'],
   ['tf2-unters', 'Welchen mittleren arteriellen Druck (MAD) soll die Volumengabe nach BPR Sepsis erreichen?', ['≥ 65 mmHg', '≥ 90 mmHg', '≥ 50 mmHg', '≥ 110 mmHg'], [0], 'BPR Sepsis: VEL mit Zielwert MAD ≥ 65 mmHg; reicht das nicht, erwägt der Notarzt Vasopressoren. Unter 65 mmHg bricht die Autoregulation von Gehirn, Niere und Herz zusammen.', 'SAA/BPR 2025, BPR Sepsis (Erläuterungen)'],
   ['tf2-unters', 'Ein 4-jähriges Kind hat einen systolischen Blutdruck von 75 mmHg. Wie bewertest du den Wert?', ['Hypotonie – Grenze 70 + 2 × Alter = 78 mmHg', 'normal – Kinder haben immer niedrige Werte', 'normal – die Grenze liegt bei 60 mmHg für alle Kinder', 'leicht erhöht'], [0], 'Normal wäre etwa 90 + 2 × Alter = 98 mmHg, Hypotonie unter 70 + 2 × Alter = 78 mmHg (1–10 Jahre). Beim Kind ist der RR-Abfall ein Spätzeichen des Schocks.', 'Kompendium Vitalparameter & Richtwerte, S. 1; Lernseite PBD'],
-  ['tf2-unters', 'Was kann die Rekapillarisierungszeit verlängern, ohne dass ein Schock vorliegt?', ['Kälte', 'pAVK', 'hohes Alter', 'Fieber'], [0, 1, 2], 'Die Rekap ist ein grobes Zeichen – Umgebung und Gefäßstatus beachten.', 'TF2'],
+  ['tf2-unters', 'Was kann die Rekapillarisierungszeit verlängern, ohne dass ein Schock vorliegt?', ['Kälte', 'pAVK', 'gefäßverengende Medikamente', 'Fieber mit warmer, geröteter Haut'], [0, 1, 2], 'Auch im hohen Alter ist sie oft länger. Fieber weitet die Hautgefäße. Die Rekap ist ein grobes Zeichen – Umgebung und Gefäße beachten.', 'TF2'],
   ['tf2-unters', 'Warum ist ein Blutdruckabfall beim Kind ein Alarmzeichen?', ['Kinder kompensieren lange über Tachykardie – der Abfall kommt spät', 'Kinder haben immer niedrigen Blutdruck', 'Der Blutdruck ist bei Kindern nicht messbar', 'Weil Kinder keine Schockzeichen haben'], [0], 'Ein RR-Abfall zeigt die Dekompensation kurz vor dem Kollaps.', 'TF2'],
   ['tf2-unters', 'Der Monitor zeigt Asystolie, der Patient spricht mit dir. Was liegt vor?', ['Elektrodenproblem / Artefakt', 'Asystolie – sofort reanimieren', 'PEA', 'Kammerflimmern'], [0], '„Trust the patient, not the monitor.“', 'TF2'],
   ['tf2-unters', 'Was prüfst du vor und nach jeder Schienung?', ['Durchblutung, Motorik, Sensibilität (DMS)', 'nur den Puls am Hals', 'den Blutzucker', 'die Pupillen'], [0], 'DMS-Verlust nach Schienung droht durch Druck oder Dislokation.', 'TF2'],
@@ -384,14 +387,14 @@ window.ET_LERN.fragen.push(
   ['tf2-anam', 'Wofür steht das M im SAMPLER-Schema und was ist dabei besonders wichtig?', ['Medikamente – vor allem Gerinnungshemmer', 'Mahlzeit – nüchtern?', 'Mobilität – kann der Patient gehen?', 'Mutterpass'], [0], 'Antikoagulanzien sind bei Trauma und Kopfschmerz lebenswichtig.', 'TF2'],
   ['tf2-anam', 'Warum fragst du nach PDE-5-Hemmern (z. B. Sildenafil)?', ['Zusammen mit Nitraten droht ein schwerer Blutdruckabfall', 'Sie verstärken die Wirkung von ASS', 'Sie verursachen Hypoglykämien', 'Sie sind Gerinnungshemmer'], [0], 'Vor Nitro immer nach PDE-5-Hemmern fragen.', 'TF2'],
   ['tf2-anam', 'Warum ist das L (letzte Mahlzeit) bei kritisch Kranken wichtig?', ['Aspirationsgefahr bei Bewusstlosigkeit oder Narkose', 'Für die Berechnung der Dosis', 'Wegen der Laborwerte', 'Für das Transportziel'], [0], 'Nicht nüchtern = höheres Risiko der Aspiration.', 'TF2'],
-  ['tf2-anam', 'Welche Angaben im OPQRST sprechen eher für eine Aortendissektion als für ein ACS?', ['schlagartiger Beginn', 'reißender Schmerz', 'Ausstrahlung in den Rücken / zwischen die Schulterblätter', 'langsam zunehmender Druck'], [0, 1, 2], 'ACS: eher drückend, zunehmend, Ausstrahlung Arm/Kiefer.', 'TF2'],
+  ['tf2-anam', 'Welche Angaben im OPQRST sprechen eher für eine Aortendissektion als für ein ACS?', ['schlagartiger, reißender Schmerz', 'drückender Schmerz wie ein Ring um die Brust', 'Schmerz, der zwischen den Schulterblättern beginnt und wandert', 'Ausstrahlung in Unterkiefer und linken Arm'], [0, 2], 'Dissektion: schlagartig, reißend, oft im Rücken, oft wandernd. ACS: eher drückend, zunehmend, Ausstrahlung in Arm, Kiefer oder Oberbauch.', 'SAA/BPR 2025, PDF-S. 103; Themenfeld-2-Kompendium'],
   ['tf2-anam', 'Ein Brustschmerz verstärkt sich deutlich beim Atmen. Wofür spricht das eher?', ['Pleura, Perikard oder Pneumothorax', 'typisches ACS', 'Aortendissektion', 'Hypoglykämie'], [0], 'Atemabhängigkeit spricht gegen einen myokardialen Schmerz.', 'TF2'],
   ['tf2-anam', 'Wie unterscheidet sich viszeraler von somatischem Schmerz?', ['Viszeral: dumpf, schlecht lokalisierbar, oft mit Übelkeit/Schweiß', 'Somatisch: hell, stechend, gut lokalisierbar', 'Viszeral: immer stechend und punktgenau', 'Somatisch: läuft über C-Fasern'], [0, 1], 'Somatisch über schnelle Aδ-Fasern, viszeral über langsame C-Fasern.', 'TF2'],
   ['tf2-anam', 'Wofür stehen die beiden N im SINNHAFT-Schema nach SAA?', ['Notfallereignis und Notfallpriorität', 'Name und Nebendiagnosen', 'Notarzt und Nachforderung', 'Normalwerte und Nachblutung'], [0], 'Notfallereignis (was, wie, wann) und Notfallpriorität (<c>ABCDE mit Befunden).', 'SAA/BPR 2025, PDF-S. 83'],
   ['tf2-anam', 'Was passiert beim F („Fazit“) der SINNHAFT-Übergabe?', ['Das aufnehmende Team wiederholt das Wichtigste, Fehler werden sofort korrigiert', 'Der RD verabschiedet sich', 'Die Transportzeit wird genannt', 'Das Formular wird unterschrieben'], [0], 'Closed Loop: Wiederholung durch den Empfänger.', 'SAA/BPR 2025, PDF-S. 83'],
   ['tf2-anam', 'Welche Zeit meldest du beim Schlaganfall?', ['Wann der Patient zuletzt gesund gesehen wurde', 'Wann er gefunden wurde', 'Wann der Notruf kam', 'Wann ihr eingetroffen seid'], [0], 'Für Lyse und Thrombektomie zählt „last seen well“.', 'TF2'],
-  ['tf2-anam', 'Was gehört in eine Voranmeldung?', ['Alter/Geschlecht und Verdachtsdiagnose', 'Vitalstatus / <c>ABCDE', 'voraussichtliche Ankunftszeit', 'vollständige Sozialanamnese'], [0, 1, 2], 'Knapp, damit die Klinik Ressourcen bereitstellen kann.', 'TF2'],
-  ['tf2-anam', 'Wann wird ein Schockraum vorangemeldet?', ['RRsys < 90 mmHg nach Trauma', 'GCS ≤ 8', 'penetrierende Rumpfverletzung', 'isolierte Fingerfraktur'], [0, 1, 2], 'Schockraum-Kriterien nach S3 Polytrauma.', 'TF2'],
+  ['tf2-anam', 'Was gehört in eine Voranmeldung?', ['Alter/Geschlecht und Verdachtsdiagnose', 'Vitalstatus / <c>ABCDE', 'voraussichtliche Ankunftszeit', 'vollständige Liste der Dauermedikamente'], [0, 1, 2], 'Knapp, damit die Klinik Ressourcen bereitstellen kann. Von den Medikamenten nur, was sofort wichtig ist, vor allem Gerinnungshemmer.', 'SAA/BPR 2025, PDF-S. 82'],
+  ['tf2-anam', 'Wann wird ein Schockraum vorangemeldet?', ['nach Trauma mit GCS 11', 'nach Trauma mit geschlossener Unterarmfraktur, sonst unauffällig', 'bei einer Stichverletzung am Rumpf', 'nach Trauma mit Schockindex 0,6, sonst unauffällig'], [0, 2], 'Kriterien nach BPR (S3-Leitlinie) u. a.: GCS ≤ 12, RRsys < 90 mmHg, Herzfrequenz > 120/min, Schockindex > 0,9, SpO₂ < 90 %, Atemfrequenz < 10 oder > 29/min, < 35,0 °C, penetrierende Verletzung an Rumpf oder Hals, instabiler Thorax oder instabiles Becken.', 'SAA/BPR 2025, PDF-S. 154'],
   ['tf2-anam', 'Welche Frageform ist bei der Schmerzanamnese am besten?', ['offene W-Fragen', 'Suggestivfragen', 'nur Ja/Nein-Fragen', 'gar nicht fragen, nur messen'], [0], '„Wohin strahlt der Schmerz?“ statt „Er strahlt nicht in den Rücken, oder?“', 'TF2'],
   // ---- tf2-scores
   ['tf2-scores', 'Wie teilt die SAA/BPR das Schädel-Hirn-Trauma nach GCS ein?', ['15–13 leicht, 12–9 mittelschwer, 8–3 schwer', '15–12 leicht, 11–8 mittel, 7–3 schwer', '15–14 leicht, 13–10 mittel, 9–3 schwer', 'nur leicht und schwer'], [0], 'Lehrbücher teils abweichend – es gilt die SAA.', 'SAA/BPR 2025, PDF-S. 77'],
@@ -401,7 +404,7 @@ window.ET_LERN.fragen.push(
   ['tf2-scores', 'Ab welchem Blutdruck wird beim Schlaganfall präklinisch gesenkt?', ['> 220/120 mmHg', '> 180/100 mmHg', '> 160/90 mmHg', 'gar nicht'], [0], 'Urapidil nach SAA, nur moderat. Darunter braucht die Penumbra den Druck.', 'SAA Urapidil'],
   ['tf2-scores', 'Welche Urapidil-Dosierung nennt die SAA?', ['5 mg langsam i.v., Repetition möglich, maximal 25 mg', '10–25 mg, maximal 50 mg', '25 mg als Bolus', '1 mg/kg'], [0], 'Das Kompendium nennt an einer Stelle 10–25 mg/max. 50 mg – das entspricht nicht der SAA.', 'SAA Urapidil'],
   ['tf2-scores', 'Wie wird ein APGAR von 5 Punkten eingeordnet?', ['mäßige Depression', 'normal', 'schwere Depression', 'nicht auswertbar'], [0], '7–10 normal, 4–6 mäßig, 0–3 schwer.', 'Schemata & Scores (SAA/BPR 2025)'],
-  ['tf2-scores', 'Welche Kriterien gehören zum qSOFA?', ['Atemfrequenz ≥ 22/min', 'RRsys ≤ 100 mmHg', 'GCS < 15', 'Temperatur > 38 °C'], [0, 1, 2], 'Fieber gehört nicht dazu – Sepsis kann auch ohne Fieber verlaufen.', 'Schemata & Scores (SAA/BPR 2025)'],
+  ['tf2-scores', 'Welche Kriterien gehören zum qSOFA?', ['Atemfrequenz ≥ 22/min', 'RRsys ≤ 100 mmHg', 'GCS < 15', 'Herzfrequenz > 90/min'], [0, 1, 2], 'Die Herzfrequenz zählt im NEWS2, nicht im qSOFA. Auch Fieber gehört nicht dazu – Sepsis kann ohne Fieber verlaufen.', 'Schemata & Scores (SAA/BPR 2025)'],
   ['tf2-scores', 'Was löst den BPR Sepsis aus?', ['NEWS2 ≥ 5', 'qSOFA ≥ 2', 'jede Temperatur über 37,5 °C', 'NEWS2 ≥ 1'], [0, 1], 'NEWS2 ≥ 5 und/oder qSOFA ≥ 2.', 'Schemata & Scores (SAA/BPR 2025)'],
   ['tf2-scores', 'Wie viele Punkte gibt der NEWS2 für zusätzlichen Sauerstoff?', ['2', '1', '3', '0'], [0], 'Sauerstoffbedarf ist selbst ein Warnzeichen.', 'Schemata & Scores (SAA/BPR 2025)'],
   ['tf2-scores', 'Wann ist nach NEXUS ein Verzicht auf die HWS-Immobilisation möglich?', ['Wenn alle fünf Kriterien mit Nein beantwortet sind', 'Wenn der Patient keine Schmerzen angibt', 'Wenn der GCS mindestens 13 ist', 'Wenn der Patient gehen kann'], [0], 'Kein Druckschmerz, keine Neurologie, GCS 15, keine Intoxikation, keine ablenkende Verletzung.', 'TF2'],
@@ -414,10 +417,10 @@ window.ET_LERN.fragen.push(
   ['tf2-ls', 'Schock mit gestauten Halsvenen – welche Formen kommen in Frage?', ['kardiogen', 'obstruktiv (Spannungspneu, LAE, Tamponade)', 'hypovolämisch', 'anaphylaktisch in der Frühphase'], [0, 1], 'Beim Volumenmangel sind die Halsvenen flach.', 'TF2'],
   ['tf2-ls', 'Wie lautet die Stufenfolge bei einer starken Extremitätenblutung?', ['Druck – Druckverband – Tourniquet', 'Tourniquet – Druckverband – Druck', 'Hochlagern – Kühlen – Druck', 'Abwarten – Druckverband'], [0], 'Bei lebensbedrohlicher Blutung sofort Tourniquet.', 'TF2'],
   ['tf2-ls', 'Wo wird die Beckenschlinge angelegt?', ['in Höhe der großen Rollhügel (Trochanter major)', 'über dem Beckenkamm', 'um die Taille', 'um die Oberschenkelmitte'], [0], 'Zu hoch angelegt wirkt sie nicht.', 'SAA Beckenschlinge'],
-  ['tf2-ls', 'Was gehört zur „tödlichen Trias“ beim Trauma?', ['Unterkühlung', 'Azidose', 'Gerinnungsstörung', 'Hyperglykämie'], [0, 1, 2], 'Darum früh Wärmeerhalt und Blutstillung.', 'TF2'],
-  ['tf2-ls', 'Welche Erkrankungen gehören zu den lebensbedrohlichen Ursachen des Brustschmerzes?', ['akutes Koronarsyndrom', 'Aortendissektion', 'Lungenembolie', 'Interkostalneuralgie'], [0, 1, 2], 'Dazu Spannungspneumothorax und Perikardtamponade/Boerhaave.', 'TF2'],
+  ['tf2-ls', 'Was gehört zur „tödlichen Trias“ beim Trauma?', ['Unterkühlung', 'Azidose', 'Gerinnungsstörung', 'Hypotonie'], [0, 1, 2], 'Die drei verstärken sich gegenseitig. Hypotonie ist oft dabei, gehört aber nicht zur Trias. Darum früh Wärmeerhalt und Blutstillung.', 'TF2'],
+  ['tf2-ls', 'Welche Erkrankungen gehören zu den lebensbedrohlichen Ursachen des Brustschmerzes?', ['akutes Koronarsyndrom', 'Perikardtamponade', 'Ösophagusruptur (Boerhaave-Syndrom)', 'Gürtelrose (Herpes zoster)'], [0, 1, 2], 'Dazu Aortendissektion, Lungenembolie und Spannungspneumothorax. Eine Gürtelrose schmerzt stark, ist aber nicht akut lebensbedrohlich.', 'TF2'],
   ['tf2-ls', 'Innerhalb welcher Zeit soll bei Brustschmerz ein 12-Kanal-EKG vorliegen?', ['10 Minuten', '30 Minuten', '60 Minuten', 'erst in der Klinik'], [0], 'STEMI früh erkennen und Katheterlabor voranmelden.', 'TF2'],
-  ['tf2-ls', 'Wann ist Nitro nach SAA nicht erlaubt?', ['RRsys < 100 mmHg', 'Einnahme von PDE-5-Hemmern', 'Rechtsherz-/Hinterwandinfarkt', 'Blutdruck 160/90 mmHg'], [0, 1, 2], 'Vor Nitro immer die drei Fragen prüfen.', 'SAA Glyceroltrinitrat'],
+  ['tf2-ls', 'Wann ist Nitro nach SAA nicht erlaubt?', ['RRsys < 100 mmHg', 'Einnahme von PDE-5-Hemmern', 'inferiorer Infarkt mit rechtsventrikulärer Beteiligung', 'RRsys 130 mmHg bei kardialem Lungenödem'], [0, 1, 2], 'Das kardiale Lungenödem ist eine Indikation. Schwangerschaft und RRsys bis 120 mmHg: sorgfältig abwägen. Weitere Kontraindikationen: Schock, schwere Klappenstenose, HOCM, Verdacht auf erhöhten Hirndruck, Alter unter 12 Jahren.', 'SAA Glyceroltrinitrat'],
   ['tf2-ls', 'Welche Synkope ist besonders gefährlich?', ['Synkope unter Belastung', 'Synkope mit vorherigem Herzrasen', 'Synkope beim langen Stehen in warmer Umgebung', 'Synkope beim Blutabnehmen'], [0, 1], 'Kardiale Synkopen (Rhythmus, Klappen) haben eine schlechte Prognose.', 'TF2'],
   ['tf2-ls', 'Ab wann spricht man vom Status epilepticus?', ['Anfall länger als 5 Minuten', 'Anfall länger als 30 Sekunden', 'Anfall länger als 30 Minuten', 'nur bei zwei Anfällen am Tag'], [0], 'Ab 5 Minuten medikamentös durchbrechen (SAA Midazolam).', 'TF2'],
   ['tf2-ls', 'Warum ist viel Volumen bei der fulminanten Lungenembolie gefährlich?', ['Der rechte Ventrikel wird überdehnt und drückt das Septum nach links', 'Volumen löst Thromben auf', 'Volumen senkt den Blutdruck', 'Es gibt keine Gefahr'], [0], 'Nur vorsichtige, kleine Boli.', 'TF2']
@@ -425,7 +428,7 @@ window.ET_LERN.fragen.push(
 window.ET_LERN.karten.push(
   // ---- tf2-abcde
   ['tf2-abcde', '<c>ABCDE: Was steckt hinter jedem Buchstaben?', ['<c> kritische Blutung', 'A Atemweg', 'B Belüftung/Atmung', 'C Kreislauf', 'D Neurologie (inkl. Blutzucker)', 'E Exposure/Umgebung, Wärme'], 'TF2'],
-  ['tf2-abcde', 'Die 5 Instabilitätszeichen?', ['Schock', 'Bewusstseinsstörung', 'Synkope', 'Myokardischämie', 'schwere Herzinsuffizienz', '→ Notarzt'], 'SAA/BPR 2025, PDF-S. 76'],
+  ['tf2-abcde', 'Die 5 Instabilitätszeichen?', ['Schock', 'Bewusstseinsstörung', 'Synkope', 'Myokardischämie', 'schwere Herzinsuffizienz', '→ Notarzt'], 'SAA/BPR 2025, PDF-S. 137 und 139–140'],
   ['tf2-abcde', 'Sauerstoff-Zielwerte nach SAA?', ['ohne Hyperkapnierisiko 92–96 %', 'mit Hyperkapnierisiko 88–92 %', '15 l/min ohne Ziel: Reanimation/kritisch krank, schwere Atemnot, CO, Tauchunfall', 'Sonderfälle laut BPR (Schlaganfall, nach ROSC / Beatmung): 94–98 %'], 'SAA Sauerstoff; BPR Schlaganfall / Post-ROSC'],
   ['tf2-abcde', 'Was zählt als Hyperkapnierisiko (SAA)?', ['COPD', 'Mukoviszidose', 'Thoraxdeformität', 'neuromuskuläre Erkrankungen', 'Adipositas mit BMI > 40'], 'SAA Sauerstoff'],
   ['tf2-abcde', 'Lagerung nach Leitbefund?', ['Atemnot/Lungenödem: Oberkörper hoch, Beine tief', 'Bewusstlos mit Atmung: stabile Seitenlage', 'Volumenmangel ohne Trauma: Schocklage', 'arterieller Verschluss: tief und weich'], 'TF2'],
@@ -468,7 +471,7 @@ window.ET_LERN.karten.push(
   ['tf2-ls', 'Big Five beim Brustschmerz?', ['akutes Koronarsyndrom', 'Aortendissektion', 'Lungenembolie', 'Spannungspneumothorax', 'Perikardtamponade / Boerhaave'], 'TF2'],
   ['tf2-ls', 'Blutstillung an der Extremität – Stufen?', ['Druck', 'Druckverband', 'Tourniquet (handbreit oberhalb, nicht über Gelenk)', 'Rumpfübergang: Wundpacking'], 'TF2'],
   ['tf2-ls', 'Tödliche Trias?', ['Unterkühlung (< 35 °C)', 'Azidose', 'Gerinnungsstörung'], 'TF2'],
-  ['tf2-ls', 'Drei Fragen vor Nitro?', ['PDE-5-Hemmer?', 'RRsys < 100 mmHg?', 'Rechtsherz-/Hinterwandinfarkt?'], 'SAA Glyceroltrinitrat'],
+  ['tf2-ls', 'Drei Fragen vor Nitro?', ['PDE-5-Hemmer?', 'RRsys < 100 mmHg?', 'inferiorer Infarkt mit Rechtsherzbeteiligung? (V2R–V4R)'], 'SAA Glyceroltrinitrat'],
   ['tf2-ls', 'Dyspnoe – vier Mechanismen?', ['Obstruktion (Asthma/COPD)', 'Lungenödem', 'Spannungspneumothorax', 'Lungenembolie'], 'TF2'],
   ['tf2-ls', 'Gefährliche Synkope – Warnzeichen?', ['unter Belastung', 'mit Herzrasen/Palpitationen', 'im Liegen', 'bekannte Herzerkrankung'], 'TF2'],
   ['tf2-ls', 'Leitsymptom-Pfade der BPR?', ['Dyspnoe', 'kritische Blutung', 'Schock', 'kurzzeitige Bewusstlosigkeit', 'nichttraumatischer Brustschmerz', 'Schmerzen', 'zentrales neurologisches Defizit'], 'SAA/BPR 2025']
