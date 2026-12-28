@@ -88,7 +88,7 @@ window.ET_ALGOS = [
       { q: 'PLS: Energie für die Defibrillation?', a: ['4 J/kg biphasisch', 'refraktär (> 6 Schocks): schrittweise bis max. 8 J/kg'] },
       { q: 'PLS: Wann CPR trotz tastbarem Puls?', a: ['bei hämodynamisch relevanter Bradykardie (HF < 60/min) durch Hypoxie oder Ischämie'] },
       { q: 'PLS: Epinephrin-Dosis?', a: ['0,01 mg/kg i.v. / i.o.', 'Asystolie / PEA so früh wie möglich, dann alle 4 min', 'VF nach dem 3. Schock'] },
-      { q: 'PLS: Amiodaron- bzw. Lidocain-Dosis?', a: ['Amiodaron 5 mg/kg nach dem 3. und 5. Schock (max. 300 / 150 mg)', 'Lidocain 1 mg/kg nach dem 3., 0,5 mg/kg nach dem 5. Schock'] },
+      { q: 'PLS: Amiodaron- bzw. Lidocain-Dosis?', a: ['Amiodaron 5 mg/kg nach dem 3. und 5. Schock (max. 300 / 150 mg), nicht unter 3 Jahren', 'Lidocain 1 mg/kg nach dem 3., 0,5 mg/kg nach dem 5. Schock'] },
       { q: 'PLS: Beatmungsfrequenz nach Intubation?', a: ['Säugling 25/min', '1–8 Jahre 20/min', '8–12 Jahre 15/min', '> 12 Jahre 10/min'] },
       { q: 'PLS: Wann i.o.-Zugang?', a: ['wenn i.v. nach zwei Versuchen in höchstens 5 min nicht möglich oder ohne Erfolgsaussicht'] }
     ]
@@ -152,11 +152,11 @@ window.ET_ALGOS = [
     id: 'postrosc', name: 'Postreanimationstherapie (Post-ROSC)', gruppe: 'Reanimation', kurz: 'Nach Rückkehr des Spontankreislaufs', s: '93–94',
     def: 'Die Qualität der Postreanimationsbehandlung ist entscheidend für Überleben und Lebensqualität. Sie beginnt unmittelbar nach ROSC am Einsatzort.',
     tabellen: [{ titel: 'Ziele nach ABCDE', kopf: ['', 'Maßnahme / Ziel'], zeilen: [
-      ['A', 'Atemweg frei? Lagekontrolle EGA / Tubus; durch NA endotracheale Umintubation erwägen'],
-      ['B', 'Normoventilation etCO₂ 35–45 mmHg; Normoxämie SpO₂ 94–98 %; AZV 6 ml/kg, PEEP 5, AF 12/min'],
+      ['A', 'Atemweg frei? Lagekontrolle EGA / Tubus'],
+      ['B', 'Normoventilation etCO₂ 35–45 mmHg; Normoxämie SpO₂ 94–98 %; AZV 6 ml/kg, PEEP 5, AF 12/min; durch NA endotracheale Umintubation erwägen'],
       ['C', 'RR alle 1–3 min, Ziel RRsys > 100 mmHg; 12-Kanal-EKG (STEMI / OMI?), ggf. an Zielklinik; Normovolämie (Kristalloide)'],
-      ['D', 'Normoglykämie 70–180 mg/dl; Oberkörper 30° (bei RRsys > 100)'],
-      ['E', 'Körpertemperatur messen, Ziel 32–36 °C; Fieber > 38 °C behandeln']
+      ['D', 'Normoglykämie 70–180 mg/dl'],
+      ['E', 'Körpertemperatur messen, Ziel 32–36 °C; Fieber > 38 °C behandeln; Oberkörper 30° hoch (bei RRsys > 100 mmHg)']
     ] }],
     vorgehen: ['spontanes Erwachen? → BPR Basismaßnahmen', 'sonst ABCDE nach Tabelle, (Analgo-)Sedierung und Relaxierung durch NA optimieren', 'Transport in geeignete Klinik nach regionalem Zuweisungskonzept'],
     merke: ['BZ-Messung bei jeder Reanimation', 'Neurologische Prognose ist im Rettungsdienst in der Regel nicht möglich', 'Grundeinstellungen stetig kontrollieren und anpassen'],
