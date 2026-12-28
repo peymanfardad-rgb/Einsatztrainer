@@ -15,6 +15,7 @@ window.ET_KB.push({
   saa: [
     'Sauerstoff: Block 1 nennt als „Ziel-SpO₂ (SAA 2025) 94–98 %“, Block 2 94–98 % bei Hypoxie / Schock / LAE. **SAA Sauerstoff:** Ziel allgemein **92–96 %** (mit Hyperkapnierisiko 88–92 %); 94–96 % gilt nach **BPR ACS**, 94–98 % nach **BPR Schlaganfall**. Die Lösungen A4 / B5 von Block 1 nennen richtig 92–96 %.',
     'Atropin: Die Tabellen nennen „Repetition alle 3–5 min bis max. 3 mg“. **SAA Atropin:** Repetition nach 3–5 min nur **bei nachweisbarer, aber nicht ausreichender Wirkung** (max. 3 mg); wirkungslos → keine weitere Gabe, **Wechsel auf Epinephrin**; keine Anwendung < 18 J.',
+    'Asystoliegefahr: Tabellen, Lösungen und Musterübergaben geben auch bei AV-Block II° Mobitz und AV-Block III° zuerst Atropin. **BPR Instabile Bradykardie (S. 137):** bei Asystoliegefahr (kürzliche Asystolie, AV-Block II° Mobitz, AV-Block III° mit breitem QRS, Pausen > 3 s) **kein Atropin, direkt Epinephrin**, Pads kleben – in der App korrigiert.',
     'Vollelektrolytlösung: Block 1 nennt „akute Herzinsuffizienz“ als absolute KI. **SAA VEL:** keine Anwendung bei **Hypervolämie** (kardiale Dekompensation, Lungenödem) und Niereninsuffizienz mit Oligo-/Anurie; **Herzinsuffizienz / pulmonale Stauung = Nutzen-Risiko-Abwägung**. Dosis > 12 J. 500–1.000 ml, ≤ 12 J. 10 ml/kgKG.'
   ],
   info: {
@@ -53,7 +54,7 @@ window.ET_KB.push({
       'Bewusstlos mit Atmung: stabile Seitenlage; wach + Hypotonie bei vagal / orthostatisch: **flach**, ggf. Beine hoch; kardial / Dyspnoe: 30° OK hoch; Trauma: achsengerecht.',
       'O₂ nur bei SpO₂ < 90 %, Dyspnoe oder Schock – Ziel nach SAA **92–96 %** (ACS 94–96 %, COPD 88–92 %).',
       'i.v.-Zugang (High-Risk, Hypotonie, Exsikkose); **VEL 500–1.000 ml** (> 12 J.), bei Herzinsuffizienz vorsichtig fraktioniert mit Auskultation.',
-      'Instabile Bradykardie: **Atropin 0,5 mg i.v.** (max. 3 mg; wirkungslos → sofort Epinephrin) → **Epinephrin 5 µg/min** → **Pacing** (Demand 70/min, Start 25 mA, +10 mA bis Capture, **+15 mA**, Puls tasten).',
+      'Instabile Bradykardie: bei **Asystoliegefahr** (Mobitz, AV-Block III° mit breitem QRS, Pausen > 3 s) **direkt Epinephrin**; sonst **Atropin 0,5 mg i.v.** (max. 3 mg; wirkungslos → sofort Epinephrin) → **Epinephrin 5 µg/min** → **Pacing** (Demand 70/min, Start 25 mA, +10 mA bis Capture, **+15 mA**, Puls tasten).',
       'Instabile Tachykardie + Bewusstlosigkeit: **SYNC-Kardioversion 150 J** (QRS-Marker prüfen, bis 3 Schocks); Amiodaron außerhalb der CPR nur Notarzt. ACS: ASS 250 mg + Heparin 5.000 I.E. nach Ausschluss Aortensyndrom.'
     ],
     redflags: [
@@ -209,7 +210,7 @@ window.ET_KB.push({
     { h: 'Block 2 · 6. Behandlungsablauf als Flussdiagramm (High-Risk-Synkope)', t: [
       '(Im PDF: Flussdiagramm mit vier Ursachen-Spalten.) Die Schritte:',
       '• **HIGH-RISK TLOC / SYNKOPE** (CHESS ≥ 1 | fehlende Prodromi | Belastung/Liegen) → <c>ABCDE + Basismonitoring: 12-Kanal-EKG, RR beidseitig, BZ, SpO₂, NA-Ruf; Defibrillationsbereitschaft & i.v.-Zugang; Reanimationsbereitschaft (plötzl. Herztod!) → Klinische & EKG-Weiche: Welche Ursache liegt vor?',
-      '• **1. Rhythmogen (MAS):** AV-Block ≥ IIb / VT / SVT, Pausen > 3 s, Long-QT → Bradykardie: Atropin 0,5 mg i.v. (max. 3 mg) → Epinephrin → ext. Pacer (Demand 70); Tachykardie: SYNC 150 J → Anschluss-BPR Instab. Brady-/Tachykardie (S. 137/139).',
+      '• **1. Rhythmogen (MAS):** AV-Block ≥ IIb / VT / SVT, Pausen > 3 s, Long-QT → Bradykardie: Atropin 0,5 mg i.v. (max. 3 mg) [BPR: bei Asystoliegefahr kein Atropin] → Epinephrin → ext. Pacer (Demand 70); Tachykardie: SYNC 150 J → Anschluss-BPR Instab. Brady-/Tachykardie (S. 137/139).',
       '• **2. Ischämisch / embolisch:** ACS (STEMI/NSTE-ACS) oder LAE (Wells + sPESI) → ACS: ASS 250 mg + Heparin 5.000 I.E. (NACH Aorten-Ausschluss!); LAE: 10–15 l O₂ [BPR LAE: O₂ bedarfsgerecht, Ziel nach SAA 92–96 %]; Heparin nur bei Wells ≥ 5 UND sPESI ≥ 1 → Anschluss-BPR ACS (PCI) / BPR LAE (S. 116/149).',
       '• **3. Mechanisch / Aorta:** Aortenstenose / HOCM, Tamponade / Aortensyndrom → Klappenstenose / HOCM: GTN & Urapidil KI! (Vorlast!); Aortensyndrom: ASS/Hep. KI!, Urapidil Ziel-RR 100–120 → Anschluss-BPR Akutes Aortensyndrom / Schock (S. 114/106).',
       '• **4. Zerebrovaskulär / Mimics:** Subclavian-Steal / SAB, Krampfanfall / Pseudosynkope → BE-FAST + BZ (< 60 mg/dl?); Krampf > 5 min: Midazolam; Pseudosynkope: erst High-Risk sicher ausschließen! → Anschluss-BPR Krampfanfall / Schlaganfall (S. 145/155).',
@@ -226,7 +227,7 @@ window.ET_KB.push({
       '**I:** NotSan Müller, RTW 1/83-1, Übergabe Herr T., 76 Jahre.',
       '**S:** Rezidivierende kardiale Synkopen (Adams-Stokes-Anfälle) bei intermittierendem AV-Block III° mit kardiogenem Schock.',
       '**B:** KHK, Z. n. Stent, Bisoprolol; vor 15 min schlagartiger Kollaps im Sitzen ohne Prodromi mit 20 s Zucken und sofortigem Erwachen.',
-      '**A:** Initial HF 30/min, RR 70/45 mmHg, GCS 11. Atropin wirkungslos; unter Epinephrin fraktioniert und ext. Pacing (Demand 70/min, 65 mA) Puls tastbar, RR 105/70 mmHg, GCS 14.',
+      '**A:** Initial HF 30/min, RR 70/45 mmHg, GCS 11. Atropin wegen Asystoliegefahr übersprungen (BPR); unter Epinephrin fraktioniert und ext. Pacing (Demand 70/min, 65 mA) Puls tastbar, RR 105/70 mmHg, GCS 14.',
       '**R:** Direkte Übernahme in den kardiologischen Schockraum / Intensivstation zur Anlage eines passageren/permanenten Schrittmachers.'
     ] },
     { h: 'Block 2 · Verwendete Quellen', t: [
@@ -279,14 +280,14 @@ window.ET_KB.push({
         '**VEL:** Volumenmangel, Dehydratation, Schock; > 12 J. **500–1.000 ml**; KI Hypervolämie (Dekompensation, Lungenödem), Oligo-/Anurie; Herzinsuffizienz = Abwägung.',
         '**Atropin:** **0,5 mg i.v.**, max. **3 mg**; KI Überempfindlichkeit, Engwinkelglaukom, < 18 J.',
         '**Epinephrin:** 1 mg / 100 ml (10 µg/ml), **5 µg/min** i.v. (Perfusor 30 ml/h).',
-        'Wechsel: Atropin **wirkungslos** (z. B. Mobitz II / AV-Block III°) → keine weitere Gabe, sofort Epinephrin (ggf. Pacing).'],
+        'Wechsel: Atropin **wirkungslos** → keine weitere Gabe, sofort Epinephrin (ggf. Pacing). **Asystoliegefahr** (z. B. Mobitz, AV-Block III° mit breitem QRS) → **gar kein Atropin**, direkt Epinephrin.'],
       lang: [
         '• Sauerstoff (SAA S. 68): Indikation: Hypoxie (SpO₂ < 90 %), schwere Atemnot, Schock/kritisch krank.',
         '**Dosierung:** 0,5–15 l/min; Ziel-SpO₂ 92–96 % (bzw. 94–98 % je nach BPR; bei COPD/Hyperkapnierisiko 88–92 %). Keine Routinegabe bei SpO₂ ≥ 90 %! KI: Entfällt bei vitaler Hypoxie (Hyperoxie vermeiden).',
         '• Vollelektrolytlösung (VEL, SAA S. 71): Indikation: Volumenmangel, Dehydratation, Schock. Dosierung Erw. (> 12 J.): 500–1.000 ml i.v. (Repetition möglich). Absolute KI: Hypervolämie (kardiale Dekompensation, Lungenödem), Niereninsuffizienz mit Oligo-/Anurie (strenge Nutzen-Risiko-Abwägung bei Herzinsuffizienz).',
         '• Atropin (SAA S. 45): Indikation: Instabile Bradykardie. Dosierung: 0,5 mg i.v. Bolus; Repetition alle 3–5 min bis adäquaten HF-Anstieg (Maximaldosis 3 mg) [SAA: Repetition nur bei nachweisbarer, aber nicht ausreichender Wirkung; wirkungslos → Epinephrin]. Absolute KI: Überempfindlichkeit, Engwinkelglaukom, Alter < 18 Jahre.',
         '• Epinephrin (SAA S. 49): Indikation: Atropin-refraktäre instabile Bradykardie. Dosierung: 1 mg auf 100 ml NaCl 0,9 % (10 µg/ml); davon 0,5 ml (5 µg) jede Minute i.v. bis adäquatem HF-Anstieg (alternativ Perfusor 30 ml/h). Absolute KI: Entfällt bei vitaler Gefährdung.',
-        '**Wechselregel:** Bleibt Atropin wirkungslos (z. B. bei infranodalem AV-Block II° Mobitz / III°), erfolgt keine weitere Atropingabe, sondern der sofortige Wechsel auf Epinephrin (und ggf. externes Pacing).'
+        '**Wechselregel:** Bleibt Atropin wirkungslos, erfolgt keine weitere Atropingabe, sondern der sofortige Wechsel auf Epinephrin (und ggf. externes Pacing). Bei Asystoliegefahr (z. B. AV-Block II° Mobitz, AV-Block III° mit breitem QRS) entfällt Atropin ganz (BPR S. 137).'
       ] },
     { n: 'b5', typ: 'Theorie', q: 'Erkläre das Vena-cava-Kompressionssyndrom ab der 20. SSW mit Sofortmaßnahme und nenne die Synkopen-Risiken bei geriatrischen Patienten und beim Hängesyndrom.',
       a: ['Uterus drückt in Rückenlage die V. cava inferior ab → Rückstrom / HZV **−30–50 %** → mütterliche Synkope, fetale Bradykardie → **15–30° Linksseitenlage** (oder Uterus manuell verschieben).',
@@ -355,13 +356,13 @@ window.ET_KB.push({
       ] },
     { n: 'c7', typ: 'Fallfrage', fall: 'c1', q: 'Herr K. entwickelt einen AV-Block II° Mobitz mit HF 36 und RR 72/45. Wie gehst du nach BPR Instabile Bradykardie vor?',
       a: ['O₂ bedarfsgerecht, **Defi-/Pacer-Pads** kleben.',
-        '**Atropin 0,5 mg i.v.** – bei Mobitz II oft wirkungslos; ohne Effekt keine weitere Gabe.',
+        'Mobitz = **Asystoliegefahr** → **kein Atropin**, direkt Epinephrin.',
         '**Epinephrin** 1 mg / 100 ml, **5 µg/min** i.v. (oder 30 ml/h) bis adäquater HF-Anstieg.',
         'Versagen / Schock: **externes Pacing** (Demand ~70/min, mA bis Capture + Sicherheitszuschlag, Puls tasten; Analgosedierung durch NA).'],
       lang: [
         'Mit HF 36/min, RR 72/45 mmHg und erneuter Präsynkope/Schwindel liegen eindeutige Instabilitätszeichen vor -> sofortiger Einstieg in den BPR Instabile Bradykardie (SAA/BPR 2025, S. 137–138):',
         '1. Basismaßnahmen & O₂: Bedarfsgerechte O₂-Gabe bei Schock/Instabilität, Defi-/Pacer-Pads kleben (a.p. oder a.l. für sofortige Pacing-/CPR-Bereitschaft).',
-        '2. Atropin (SAA S. 45): Initial 0,5 mg i.v. (Engwinkelglaukom ausgeschlossen). Prüfer-Fallstrick: Beim AV-Block II° Typ Mobitz (infranodale Blockierung, Asystoliegefahr!) wirkt Atropin häufig nicht oder kann die Überleitung verschlechtern. Bleibt der Effekt aus -> keine weitere Atropingabe, sondern sofortiger Wechsel auf Epinephrin!',
+        '2. Kein Atropin: Der AV-Block II° Typ Mobitz bedeutet Asystoliegefahr. Der BPR führt dann ohne Atropin direkt zu Epinephrin. Prüfer-Fallstrick: Atropin wirkt beim infranodalen Block häufig nicht oder kann die Überleitung verschlechtern. [Korrektur der App: Die Kompendium-Lösung gab hier zuerst 0,5 mg Atropin – das ist nur der Weg ohne Asystoliegefahr.]',
         '3. Epinephrin (SAA S. 49): 1 mg auf 100 ml NaCl 0,9 % (10 µg/ml); davon 0,5 ml (5 µg) jede Minute i.v. (oder Perfusor 30 ml/h) titrieren bis HF > 50/min bzw. adäquatem Anstieg.',
         '4. Externes Schrittmacher-Pacing (SAA S. 35): Bei Versagen der Pharmakotherapie und Bewusstlosigkeit/Schock (Demand-Modus, Frequenz ca. 70/min, Stromstärke steigern bis elektr./mech. Capture + Sicherheitszuschlag; bei wachem Patienten Analgosedierung über NA).'
       ] },
@@ -375,21 +376,21 @@ window.ET_KB.push({
       ] },
     { n: 'c9', typ: 'Fallfrage', fall: 'c1', q: 'Wann forderst du bei Herrn K. den Notarzt nach, und stabilisierst du vor Ort oder transportierst du zügig?',
       a: ['NA **schon initial** (2 CHESS-Kriterien), spätestens beim Twist (instabile Bradykardie, Asystolierisiko).',
-        'NEF 10 min, Klinik 12 min → im RTW sofort stabilisieren (Zugang, Atropin / Epinephrin, Pads), dann NEF entgegen bzw. zügig mit NA-Begleitung.'],
+        'NEF 10 min, Klinik 12 min → im RTW sofort stabilisieren (Zugang, Epinephrin, Pads), dann NEF entgegen bzw. zügig mit NA-Begleitung.'],
       lang: [
         '**NA-Indikation:** Bereits initial wegen der zwei erfüllten CHESS-Kriterien (Herzerkrankung + RR < 90 mmHg) zwingend indiziert; spätestens beim Twist (instabile Bradykardie HF 36/min mit AV-Block II° Mobitz und RR 72/45 mmHg) besteht akute Lebensgefahr/Asystolierisiko.',
-        '**Taktik:** Da das NEF ca. 10 min Anfahrt hat und die Zielklinik 12 min entfernt ist, wird im RTW umgehend stabilisiert (i.v.-Zugang, Atropin/Epinephrin, Pacer-Pads) und dem NEF ggf. nach Rücksprache entgegengefahren bzw. nach Stabilisierung zügig unter NA-Begleitung transportiert.'
+        '**Taktik:** Da das NEF ca. 10 min Anfahrt hat und die Zielklinik 12 min entfernt ist, wird im RTW umgehend stabilisiert (i.v.-Zugang, Epinephrin, Pacer-Pads) und dem NEF ggf. nach Rücksprache entgegengefahren bzw. nach Stabilisierung zügig unter NA-Begleitung transportiert.'
       ] },
     { n: 'c10', typ: 'Fallfrage', fall: 'c1', q: 'Welche Zielklinik wählst du für Herrn K., und wie lautet deine ISBAR-Übergabe?',
       a: ['Innere / Kardiologie / CPU mit **Schrittmachertherapie** und Überwachungs- / Intensivstation; bei anhaltender Instabilität Schockraum.',
-        'ISBAR: High-Risk-Synkope bei Hitze / Exsikkose, Twist instabile Bradykardie bei Mobitz II; Hypertonie, Herzinsuffizienz, Ramipril / Furosemid / Bisoprolol, Stirnwunde; 250 ml VEL, Atropin ohne Effekt, Epinephrin → HF 64, RR 105/65.'],
+        'ISBAR: High-Risk-Synkope bei Hitze / Exsikkose, Twist instabile Bradykardie bei Mobitz II; Hypertonie, Herzinsuffizienz, Ramipril / Furosemid / Bisoprolol, Stirnwunde; 250 ml VEL, Epinephrin (Atropin wegen Asystoliegefahr übersprungen) → HF 64, RR 105/65.'],
       lang: [
         '**Zielklinik:** Geeignete Klinik mit Innerer Medizin / Kardiologie / Chest Pain Unit (CPU) und Möglichkeit zur Schrittmachertherapie sowie Überwachungs-/Intensivstation (Schockraum-Voranmeldung bei anhaltender Instabilität).',
         '**Muster-Übergabe (ISBAR):**',
         '• **I (Identify):** „NotSan [Name], RTW [Funkrufname]. Ich übergebe Herrn K., 72 Jahre.“',
         '• **S (Situation):** „High-Risk-Synkope bei Hitze/Exsikkose mit Verlaufskomplikation: instabile Bradykardie bei AV-Block II° Typ Mobitz.“',
         '• **B (Background):** „Bekannte art. Hypertonie und leichte Herzinsuffizienz unter Ramipril, Furosemid und Bisoprolol; leichte Stirnschürfwunde nach Sturz, GCS durchgehend 15.“',
-        '• **A (Assessment):** „Initial RR 86/54 mmHg, HF 58/min, BZ 94 mg/dl. Im Verlauf Abfall auf HF 36/min, RR 72/45 mmHg. Nach i.v.-Zugang, vorsichtig 250 ml VEL, 0,5 mg Atropin (ohne Effekt) und titriertem Epinephrin i.v. aktuell stabil bei HF 64/min, RR 105/65 mmHg, SpO₂ 96 %.“',
+        '• **A (Assessment):** „Initial RR 86/54 mmHg, HF 58/min, BZ 94 mg/dl. Im Verlauf Abfall auf HF 36/min, RR 72/45 mmHg. Nach i.v.-Zugang, vorsichtig 250 ml VEL und titriertem Epinephrin i.v. (Atropin wegen Asystoliegefahr nach BPR übersprungen) aktuell stabil bei HF 64/min, RR 105/65 mmHg, SpO₂ 96 %.“',
         '• **R (Recommendation):** „Übernahme auf Überwachungsstation/Kardiologie zur Schrittmacherabklärung und Abklärung eines Sturz-SHT.“'
       ] },
     { n: 'd1', typ: 'Warum-Frage', q: 'Warum führen sowohl extreme Bradykardie als auch extreme Tachykardie zur kardialen Synkope, und was kennzeichnet einen Adams-Stokes-Anfall?',
@@ -537,7 +538,7 @@ window.ET_KB.push({
     { n: 'k3', typ: 'Kurzabfrage', q: 'Synkope beim Erwachsenen: Was machst du nach BPR und SAA bei vagaler / orthostatischer und bei bradykarder kardialer Synkope?',
       a: ['Jeder TLOC: <c>ABCDE, **12-Kanal-EKG**, **BZ**, Neurostatus, Sturz-Check.',
         'Vagal / orthostatisch: **flach**, Wärme, bei Hypotonie / Exsikkose **VEL 500–1.000 ml i.v.** (Herzinsuffizienz: vorsichtig).',
-        'Instabile Bradykardie: **Atropin 0,5 mg i.v.** (max. 3 mg) → **Epinephrin 5 µg/min i.v.** → **Pacing** (Demand 70, +15 mA).',
+        'Instabile Bradykardie: **Atropin 0,5 mg i.v.** (max. 3 mg; bei Asystoliegefahr überspringen) → **Epinephrin 5 µg/min i.v.** → **Pacing** (Demand 70, +15 mA).',
         'Instabile VT + bewusstlos: **SYNC 150 J**.'] },
     { n: 'k4', typ: 'Kurzabfrage', q: 'Synkope: Welche Prüfungsfallen gibt es beim wachen Patienten mit GCS 15, beim inferioren STEMI, bei Aortenstenose / HOCM und bei der Transportverweigerung?',
       a: ['**GCS 15 ≠ harmlos:** Adams-Stokes / 15 %-Synkope möglich – immer 12-Kanal-EKG und Klinik.',

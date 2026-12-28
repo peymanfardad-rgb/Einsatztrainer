@@ -740,7 +740,7 @@
       bpr: {
         t: 'Instabile Bradykardie', s: '137–138',
         zeichen: ['Bradykardie HF < 60/min', 'Instabilitätszeichen: HF < 40/min und / oder Schock, Bewusstseinsstörung, Synkope, Myokardischämie, schwere Herzinsuffizienz', 'Asystoliegefahr: kürzliche Asystolie, AV-Block II° Typ 2 (Mobitz), AV-Block III° mit breitem QRS, ventrikuläre Pausen > 3 s'],
-        vorgehen: ['Basismaßnahmen, bedarfsgerechte Sauerstoffgabe, 12-Kanal-EKG sobald möglich', 'instabil → i.v.-Zugang', 'Asystoliegefahr → Schrittmachertherapie', 'sonst Atropin; HF steigt nicht → Epinephrin; anhaltende Bewusstseinsstörung → Schrittmachertherapie', 'Fortsetzung Basismaßnahmen, reversible Ursachen (insbes. Hyperkaliämie), regelmäßige ABCDE-Re-Evaluation, ggf. Schmerztherapie'],
+        vorgehen: ['Basismaßnahmen, bedarfsgerechte Sauerstoffgabe, 12-Kanal-EKG sobald möglich', 'instabil → i.v.-Zugang', 'Asystoliegefahr → Pacer-Elektroden kleben, direkt Epinephrin', 'sonst Atropin; HF steigt nicht → Epinephrin; anhaltende Bewusstseinsstörung → Schrittmachertherapie', 'Fortsetzung Basismaßnahmen, reversible Ursachen (insbes. Hyperkaliämie), regelmäßige ABCDE-Re-Evaluation, ggf. Schmerztherapie'],
         merke: ['Nicht jede Bradykardie ist instabil: hohe individuelle Frequenztoleranz.', 'Schwere Herzinsuffizienz = manifestes Lungenödem und / oder deutliche Halsvenenstauung.', 'Bei Instabilität auch an kardiale Ischämie als Ursache denken.']
       }
     },

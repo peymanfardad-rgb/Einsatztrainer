@@ -58,7 +58,7 @@ window.ET_KB.push({
       '**ST-Hebungs-Falle:** Perimyokarditis ähnelt dem STEMI – bis zum Beweis des Gegenteils wie STEMI behandeln.',
       '**Belastungsverbot:** nie laufen lassen – Katecholaminanstieg kann Kammerflimmern auslösen.',
       '**Kardiogener Schock:** keine Schocklage, kein Volumenschwall (max. 125–250 ml Testbolus).',
-      '**Atropin-Falle:** bei AV-Block III° mit breitem Ersatzrhythmus wirkungslos → früh Epinephrin und Pacing.',
+      '**Atropin-Falle:** bei AV-Block III° mit breitem Ersatzrhythmus wirkungslos → nach BPR kein Atropin, direkt Epinephrin, ggf. Pacing.',
       'NA: Instabilität (RRsys < 90, Schock), Lungenödem, instabile Arrhythmien, Synkope, ST-Hebungen. Junge Sportler mit Synkope / Brustschmerz nach Infekt = hochverdächtig.'
     ],
     transport: [
@@ -126,7 +126,7 @@ window.ET_KB.push({
       '1. ST-Hebungs-Falle: Eine Perimyokarditis kann ST-Hebungen im EKG verursachen, die einem STEMI ähneln. Präklinisch ist ein Infarkt nicht sicher auszuschließen -> Therapie bis zum Beweis des Gegenteils wie STEMI!',
       '2. Belastungsverbot: Patienten mit V. a. Myokarditis niemals laufen lassen (akute Kammerflimmer-Gefahr unter Katecholaminanstieg)!',
       '3. Schocklage & Volumen: Bei kardiogenem Schock ist die Schocklage kontraindiziert; maximal 125–250 ml VEL als Testbolus unter Auskultationskontrolle!',
-      '4. Atropin-Falle: Bei einem myokarditisbedingten AV-Block III° mit breitem Ersatzrhythmus wirkt Atropin meist nicht -> frühzeitig Epinephrin und externes Pacing einleiten.'
+      '4. Atropin-Falle: Bei einem myokarditisbedingten AV-Block III° mit breitem Ersatzrhythmus wirkt Atropin meist nicht -> nach BPR kein Atropin (Asystoliegefahr), direkt Epinephrin, bei anhaltender Bewusstseinsstörung externes Pacing.'
     ] },
     { h: '8. Transportziel, Taktik & Übergabe (ISBAR)', t: [
       '**Einsatztaktik & Zielklinik:** Bei hämodynamischer Instabilität, Lungenödem oder malignen Arrhythmien gilt ein zügiger, erschütterungsarmer Transport (Load-and-Treat) ohne Eigenbewegung des Patienten. Zielklinik ist ein Krankenhaus der Maximal- oder Schwerpunktversorgung mit kardiologischer Fachabteilung, Intensivstation und bei ST-Hebungen direkter 24/7-Herzkatheter-Bereitschaft (PCI / Chest Pain Unit).',
@@ -338,7 +338,7 @@ window.ET_KB.push({
       a: ['**ST-Hebungs-Falle:** wie STEMI behandeln.',
         '**Belastungsverbot:** nie laufen lassen.',
         '**Schocklage / Volumen:** im kardiogenen Schock keine Schocklage, max. 125–250 ml VEL.',
-        '**Atropin-Falle:** AV-Block III° mit breitem Ersatzrhythmus → früh Epinephrin i.v. + Pacing.'] },
+        '**Atropin-Falle:** AV-Block III° mit breitem Ersatzrhythmus → kein Atropin, direkt Epinephrin i.v., ggf. Pacing (BPR).'] },
     { n: 'k5', typ: 'Kurzabfrage', q: 'Myokarditis beim Erwachsenen: Wie viel VEL gibst du laut Kompendium im kardiogenen Schock höchstens als Testbolus, mit welcher Energie kardiovertierst du nach SAA Kardioversion eine instabile VT, und welchen Modus, welche Frequenz und welchen mA-Aufschlag wählst du nach SAA Schrittmacher?',
       a: ['VEL-Testbolus **max. 125–250 ml** (nur ohne Stauungszeichen, danach auskultieren).',
         'SYNC-Kardioversion **150 J** (bis 3 Schocks).',

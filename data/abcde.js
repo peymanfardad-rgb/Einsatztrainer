@@ -52,7 +52,7 @@ window.ET_ABCDE = {
       b: { pruef: ['feuchte Rasselgeräusche, schaumiges Sputum, Orthopnoe (**Lungenödem**)'],
         sofort: ['Lungenödem: Oberkörper hoch, Beine tief, **CPAP** nach BPR', { t: '**ACS: kein Sauerstoff bei SpO₂ über 90 %** (BPR ACS)', nicht: ['kind'] }] },
       c2: { pruef: [{ t: '**12-Kanal-EKG** innerhalb 10 min (STEMI?)', nicht: ['kind'] }, 'Brady- / Tachykardie: **Instabilitätskriterien** – Schock, Bewusstseinsstörung, Synkope, Myokardischämie, schwere Herzinsuffizienz (BPR)', 'RR an beiden Armen (Aortensyndrom, hypertensiver Notfall)', 'Schmerz nach OPQRST'],
-        sofort: [{ t: 'ACS: ASS 250 mg i.v., Heparin 5.000 I.E. i.v. (BPR ACS)', nicht: ['kind'] }, { t: 'Nitro 0,4 mg s.l. nur bei RRsys ≥ 100 mmHg', nicht: ['kind'] }, 'instabile Brady- / Tachykardie → BPR (Medikamente, Schrittmacher, Kardioversion durch NA)'] },
+        sofort: [{ t: 'ACS: ASS 250 mg i.v.; bei STEMI / OMI / NSTE-ACS mit Risikofaktoren dazu Heparin 5.000 I.E. i.v. (BPR ACS)', nicht: ['kind'] }, { t: 'Nitro 0,4 mg s.l. nur bei RRsys ≥ 100 mmHg', nicht: ['kind'] }, 'instabile Brady- / Tachykardie → BPR (Medikamente, Schrittmacher, Kardioversion durch NA)'] },
       d: { pruef: ['Synkope? Verwirrtheit durch Minderdurchblutung'] },
       e: { pruef: ['Beinödeme (Herzinsuffizienz), einseitig geschwollenes Bein (Thrombose → LAE)'] }
     },
