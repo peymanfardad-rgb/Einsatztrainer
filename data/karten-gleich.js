@@ -8,6 +8,8 @@
 window.ET_KARTEN_GLEICH = [
   ['kt1oftkg8', 'kqz64893', 'kq1ta8yx2'],    // CPAP / NIV Kontraindikationen (ganze SAA-Liste)
   ['kqq66s28', 'kq1clmo2', 'kq1dt3rmc'],     // Silent Chest
+  ['kt1tkrrcl', 'kq5tm4i4', 'kq1dywox'],     // Lagekontrolle Tubus / EGA: sicher nur Kapnografie
+  ['kqaqkov8', 'kqpp5biq'],                 // Kardiales Lungenödem: Zeichen
   ['kquafz7p', 'kqgwvyde'],                  // EKG bei Hyperkaliämie (mit P-Verlust, Sinuswelle)
   ['ktoq82hz', 'kq14wfgwf'],                 // Instabilitätszeichen Brady / Tachy (BPR, mit HF < 40)
   ['kq1w9t0ey', 'kqfoap6g'],                 // Status epilepticus
