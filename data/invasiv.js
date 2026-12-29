@@ -20,15 +20,15 @@
   window.ET_INVASIV = [
     { id: 'standard', name: 'Standardvorgehen bei invasiven Maßnahmen', s: 20, gruppe: 'grund',
       flow: [
-        ['Geplante Maßnahme', 'Alternativen laut BPR? → ja: Alternative nutzen'],
+        ['Geplante Maßnahme', ''],
         ['Indikation bestätigt?', 'nein → Abbruch der Maßnahme'],
-        ['Kontraindikationen ausgeschlossen?', 'nein → Abbruch der Maßnahme'],
+        ['Kontraindikationen ausgeschlossen?', 'nein → Alternative laut BPR nutzen; gibt es keine: Abbruch der Maßnahme'],
         ['Aufklärung', ''],
         ['Einwilligung erteilt?', 'nein → Abbruch der Maßnahme'],
         ['Durchführung', ''],
-        ['Erfolgreich?', 'nein → Gegenmaßnahmen; Gründe für ausbleibenden Erfolg bedenken und dokumentieren'],
+        ['Erfolgreich?', 'nein → Gegenmaßnahmen, Indikation neu prüfen; Gründe für ausbleibenden Erfolg bedenken und dokumentieren'],
         ['Verlaufskontrolle', 'bei Erfolg'],
-        ['Dokumentation', 'z.B. Einsatzprotokoll']
+        ['Dokumentation', 'z.B. Einsatzprotokoll – auch bei Abbruch']
       ] },
 
     { id: 'iv', name: 'i.v.-Zugang', s: 21, gruppe: 'zugang', routes: ['i.v.'],

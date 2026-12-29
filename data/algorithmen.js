@@ -293,7 +293,8 @@ window.ET_ALGOS = [
       'ABCDE, unter E bereits eingenommene Schmerzmittel erfassen; OPQRST; Lagerung',
       'NRS ≥ 3 → i.v.-Zugang, Behandlung je nach Ursache',
       'kolikartig → ggf. Butylscopolamin',
-      'nichttraumatischer Brustschmerz: ACS → Morphin',
+      'ACS: kein Paracetamol / Ibuprofen; NRS ≥ 6 → Morphin',
+      'nichttraumatischer Brustschmerz ohne ACS: Paracetamol oder Ibuprofen; NRS ≥ 6 zusätzlich Opioid',
       'Trauma / andere Ursache: Paracetamol oder Ibuprofen; NRS ≥ 6 zusätzlich Opioid oder Esketamin / Midazolam (bei Trauma ggf. Kühlung)',
       'abdominell: Paracetamol oder Ibuprofen; NRS ≥ 6 zusätzlich Opioid',
       'Sauerstoffgabe prüfen, Atemfrequenz überwachen; ggf. weitere (notärztliche) Versorgung'
