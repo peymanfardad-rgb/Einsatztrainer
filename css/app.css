@@ -2094,6 +2094,16 @@ label.field:has(>input[type=checkbox]){min-height:44px;margin:0}
 @media (hover:hover){.checks.zl li:has(>span>a:hover){background:var(--accent-soft)}}
 .checks.zl .btn{position:relative;z-index:1;min-height:44px}
 .zoffen{margin-top:8px}.zoffen>summary{min-height:44px;display:flex;align-items:center}
+/* Schritt 18: Lernfortschritt je Themenfeld (Profil). Handy: Name über die ganze Breite, darunter die drei Werte mit Beschriftung */
+.lft{width:100%;border-collapse:collapse;font-size:.94rem;line-height:1.35}
+.lfhow{margin-bottom:10px}.lft caption{text-align:left;color:var(--muted);font-size:.86rem;padding:0 0 6px}
+.lft th{text-align:left;font-weight:400}.lft thead th{font-size:.8rem;font-weight:700;color:var(--muted);padding:6px 10px;border-bottom:1px solid var(--line)}.lft thead th:first-child,.lft tbody th,.lft tfoot th{padding-left:0}
+.lft tbody th,.lft tfoot th{padding:8px 10px 0 0}.lft td{padding:8px 10px;white-space:nowrap;vertical-align:top;font-variant-numeric:tabular-nums}
+.lft tbody tr+tr,.lft tfoot tr{border-top:1px solid var(--line)}.lft tfoot :is(th,td){font-weight:700;padding-bottom:8px}
+.lft .lfn{display:block;font-weight:600}.lft th a{display:inline-flex;align-items:center;min-height:44px;padding:6px 0;box-sizing:border-box}.lft .lfok{display:block;padding:6px 0 10px;color:var(--good)}
+.lft .lfk{display:none}.lft td.ok .lfw{color:var(--good);font-weight:700}.lft td.none .lfw{color:var(--muted)}
+.lfdef{margin:12px 0 8px;padding-left:18px;max-width:65ch}.lfdef li+li{margin-top:4px}
+@media (max-width:599px){.lft,.lft :is(caption,tbody,tfoot){display:block}.lft thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.lft tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 8px}.lft tr>th{grid-column:1/-1}.lft td{padding:0 0 10px}.lft .lfk{display:block;font-size:.8rem;font-weight:400;color:var(--muted)}}
 /* F45: Maßstab am Streifen auf dem Handy lesbar */
 @media (max-width:599px){.strip .lds{font-size:6px;transform:translateY(1.5px)}.strip.split .lds{font-size:3.2px;transform:none}}
 .dose .dnext{margin-top:0}   /* F30 */

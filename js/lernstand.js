@@ -2,7 +2,7 @@
 window.ET = window.ET || {};
 (function (ET) {
   'use strict';
-  const { $, esc, app, EKG, CASES, DRUGS, store, P, save, SET, applyTheme, route, render, gapList, gapDue, updateGapBadge, MODES, ROUND, CPR_SCEN, L, mastery, exportProgress, shareProgress, canShareFile, daysSinceBackup, needsBackup } = ET;
+  const { $, esc, app, EKG, CASES, DRUGS, store, P, save, SET, applyTheme, route, render, gapList, gapDue, updateGapBadge, MODES, ROUND, CPR_SCEN, L, mastery, tfStand, exportProgress, shareProgress, canShareFile, daysSinceBackup, needsBackup } = ET;
   // ======================= Profil (Schritt 29 Teil 2): Level · Lernfortschritt · Erfolge · Sicherung · Einstellungen · Installieren =======================
   // Erreichbar über den Chip oben; #/profil/<ordner> öffnet einen Ordner (erfolge, sicherung, einstellungen, install, fortschritt).
   route(/^\/lernstand$/, () => { location.replace('#/profil'); });   // alte Seite „Lernstand“ (bis Version 1.86)
@@ -16,7 +16,15 @@ window.ET = window.ET || {};
     // Kennzahlen je Bereich für die Kopfzeile des aufklappbaren Abschnitts
     const oldBest = (P.runs || []).some(r => !r.v);   // Durchgänge vor 1.77 (ohne Pflichtpunkte Ersteindruck, Lagerung, SAMPLER, Absaugbereitschaft)
     const played = CASES.filter(c => P.best[c.id] != null), avg = played.length ? Math.round(played.reduce((s, c) => s + P.best[c.id], 0) / played.length) : 0;
-    const tfAll = L.felder.map(f => mastery(f.id)), tfK = tfAll.reduce((s, m) => s + m.k, 0), tfN = tfAll.reduce((s, m) => s + m.n, 0), tfP = tfN ? Math.round(tfK / tfN * 100) : 0;
+    const tfAll = L.felder.map(f => mastery(f.id)), tfK = tfAll.reduce((s, m) => s + m.k, 0);
+    // Schritt 18: Tabelle wie in der Lern-Grundstruktur (S. 4), Unterthemen je Themenfeld gezählt (js/lernen.js tfStand)
+    const gapKeys = new Set(gapDue().map(g => g.key)), STUFEN = [['aus', 'Ausgearbeitet'], ['wdh', 'Wiederholt'], ['reif', 'Prüfungsreif']];
+    const lfZeilen = L.felder.map(f => { const s = f.subs.map(([id]) => tfStand(id, gapKeys)); return { f, n: s.length, next: (s.find(x => x.next) || {}).next, z: STUFEN.map(([k]) => s.filter(x => x[k]).length) }; });
+    const lfN = lfZeilen.reduce((s, r) => s + r.n, 0), lfSum = STUFEN.map((_, i) => lfZeilen.reduce((s, r) => s + r.z[i], 0));
+    const lfZelle = (z, n, i) => `<td role="cell" class="${z === n ? 'ok' : z ? '' : 'none'}"><span class="lfk" aria-hidden="true">${STUFEN[i][1]}</span><span class="lfw">${z === n ? '✓ ' : ''}${z}/${n}</span></td>`;
+    const lfTab = () => `<details class="adv lfhow"><summary>So wird gezählt</summary><ul class="lfdef"><li><b>Ausgearbeitet:</b> Lernseite gelesen.</li><li><b>Wiederholt:</b> mindestens 10 verschiedene Fragen beantwortet, im Quiz oder als Karteikarte. Gibt es weniger, dann alle.</li><li><b>Prüfungsreif:</b> beides, dazu mindestens die Hälfte aller Fragen beantwortet, davon 80\u00a0% zuletzt richtig, und keine Lücke daraus fällig.</li></ul><p class="note">Der Link in jeder Zeile führt zum nächsten Schritt. Fälle, Skills und Prüfungsaufgaben zählen hier nicht mit.</p></details><table class="lft" role="table"><caption>Unterthemen je Themenfeld</caption><thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Themenfeld</th>${STUFEN.map(x => `<th role="columnheader" scope="col">${x[1]}</th>`).join('')}</tr></thead>
+      <tbody role="rowgroup">${lfZeilen.map(r => `<tr role="row"><th role="rowheader" scope="row"><span class="lfn">${r.f.n}. ${esc(r.f.name)}</span>${r.next ? `<a href="${r.next[1]}">${esc(r.next[0])}</a>` : '<span class="lfok">alles prüfungsreif</span>'}</th>${r.z.map((z, i) => lfZelle(z, r.n, i)).join('')}</tr>`).join('')}</tbody>
+      <tfoot role="rowgroup"><tr role="row"><th role="rowheader" scope="row">Alle Themenfelder</th>${lfSum.map((z, i) => lfZelle(z, lfN, i)).join('')}</tr></tfoot></table>`;
     const cprDone = CPR_SCEN.filter(c => P.cpr[c.id] != null), cprGood = CPR_SCEN.filter(c => P.cpr[c.id] >= 85).length;
     const ekgModes = Object.entries(MODES).filter(([k]) => k !== 'lex'), ekgDone = ekgModes.filter(([k]) => P.ekg[k] != null), ekgBest = ekgDone.length ? Math.round(ekgDone.reduce((s, [k]) => s + P.ekg[k], 0) / ekgDone.length / ROUND * 100) : 0;
     const SKL = ET.SKILLS || [], skDone = SKL.filter(s => (P.skills || {})[s.id]), skOk = skDone.filter(s => P.skills[s.id].ok).length;
@@ -38,8 +46,8 @@ window.ET = window.ET || {};
         ${oldBest ? '<p class="note lsold">Einige Bestwerte stammen aus einer älteren, einfacheren Bewertung (ohne Ersteindruck, Lagerung, SAMPLER und Absaugbereitschaft) und bleiben erhalten.</p>' : ''}
         ${sec('faelle', '🚑', 'Fälle', `${played.length}/${CASES.length} gespielt${played.length ? ` · Ø ${avg} %` : ''}`, played.length / CASES.length * 100,
           `${played.length ? `<ul class="checks zl zq">${played.map(fallZeile).join('')}</ul>` : ''}${played.length < CASES.length ? `<details class="adv zoffen"><summary>Noch nicht gespielt (${CASES.length - played.length})</summary><ul class="checks zl">${CASES.filter(c => P.best[c.id] == null).map(fallZeile).join('')}</ul></details>` : ''}`)}
-        ${sec('themen', '🎓', 'Themenfelder', `${tfP} % sicher gelernt · ${gapDue().length} Lücken fällig`, tfP,
-          `<ul class="checks zl">${L.felder.map(f => { const m = mastery(f.id), p = m.n ? Math.round(m.k / m.n * 100) : 0; return `<li class="${!m.k ? 'none' : p >= 80 ? 'ok' : 'part'}"><span class="ic">${f.n}</span><span><a href="#/themenfelder">${esc(f.name)}</a></span><span class="pts">${p} %</span></li>`; }).join('')}</ul><p class="note">Wissenslücke: ${gapDue().length} fällig · ${gapList().filter(g => !(g.s && g.s.c.state === ET.SRS.F.State.Review)).length} in Arbeit · ${gapList().filter(g => g.s && g.s.c.state === ET.SRS.F.State.Review).length} gelernt · <a href="#/karten">Karten wiederholen</a>: ${ET.SRS.summary().learned} von ${ET.SRS.summary().total} gelernt</p>`)}
+        ${sec('themen', '🎓', 'Themenfelder', `${lfSum[0]}/${lfN} ausgearbeitet · ${lfSum[2]} prüfungsreif · ${gapKeys.size} ${gapKeys.size === 1 ? 'Lücke' : 'Lücken'} fällig`, lfSum[0] / lfN * 100,
+          `${lfTab()}<p class="note">Wissenslücke: ${gapKeys.size} fällig · ${gapList().filter(g => !(g.s && g.s.c.state === ET.SRS.F.State.Review)).length} in Arbeit · ${gapList().filter(g => g.s && g.s.c.state === ET.SRS.F.State.Review).length} gelernt · <a href="#/karten">Karten wiederholen</a>: ${ET.SRS.summary().learned} von ${ET.SRS.summary().total} gelernt</p>`)}
         ${sec('mega', '⚡', 'Reanimation (Megacode)', `${cprDone.length}/${CPR_SCEN.length} gespielt · ${cprGood} sicher`, cprDone.length / CPR_SCEN.length * 100,
           `<ul class="checks zl">${CPR_SCEN.map(c => { const b = P.cpr[c.id]; const cl = b == null ? 'none' : b >= 85 ? 'ok' : b >= 65 ? 'part' : 'no'; return `<li class="${cl}"><span class="ic">${b == null ? '○' : b >= 85 ? '✓' : '◐'}</span><span><a href="#/reanimation/megacode/${c.id}">${esc(c.title)}</a></span><span class="pts">${b == null ? '–' : b + ' %'}</span></li>`; }).join('')}</ul>`)}
         ${sec('skills', '🖐️', 'Skill-Trainer', `${skOk}/${SKL.length} bestanden${skDone.length ? ` · ${skDone.length} geübt` : ''}`, SKL.length ? skOk / SKL.length * 100 : 0,

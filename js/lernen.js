@@ -187,6 +187,15 @@ window.ET = window.ET || {};
   P.lernSeen = P.lernSeen || {};
   const seen = (sub) => !!P.lernSeen[sub];
   const rt = ET.rt;   // **fett** im Lerntext
+  // Schritt 18: Lernfortschritt je Unterthema wie in der Lern-Grundstruktur (S. 4: Ausgearbeitet · Wiederholt · Prüfungsreif), nur gelesen, nichts gespeichert.
+  // aus = Lernseite gelesen · wdh = 10 verschiedene Fragen beantwortet (gibt es weniger: alle) · reif = beides, dazu mindestens die Hälfte der Fragen
+  // beantwortet, davon 80 % zuletzt richtig, keine Lücke aus diesen Fragen fällig. next = [Text, Link] zum nächsten Schritt.
+  const tfStand = (sub, due = new Set(ET.gapDue().map(g => g.key))) => {
+    const q = QUIZ.filter(inScope(sub)), a = q.filter(x => stat(x.id)).length, k = q.filter(x => known(x.id)).length, S = SUBS[sub];
+    const aus = seen(sub), wdh = a >= Math.min(10, q.length), genug = a >= q.length / 2, richtig = k >= a * .8, luecke = q.some(x => due.has('q:' + x.id));
+    const reif = aus && wdh && genug && richtig && !luecke;
+    return { aus, wdh, reif, next: reif ? null : !aus ? [`Lernseite: ${S.name}`, '#/lernen/thema/' + sub] : luecke && wdh && genug ? ['Fällige Wissenslücken wiederholen', '#/luecken/lernen'] : [`Quiz: ${S.name}`, `#/lernen/quiz/${sub}/10`] };
+  };
   // Kritik 14, F12: Lehrbuch-Abweichungen (abw: [{ gilt, lb }]) als eigener Block nach den Prüfungsfallen, SAA/BPR-Wert zuerst
   const abwHTML = (abw) => `<section class="panel labw" id="ls-abw"><h2 class="sh">Abweichungen im Lehrbuch</h2><p class="abwi">Hier sagt das Lehrbuch (ein Kompendium aus deinen Quellen) etwas anderes. Es gilt jeweils die obere Zeile: SAA/BPR 2025 bzw. geltendes Recht.</p><ul class="abwl">${abw.map(x => `<li><p class="abwg">${rt(x.gilt)}</p><p class="abwlb"><span class="abwk">Lehrbuch:</span> ${rt(x.lb)}</p></li>`).join('')}</ul></section>`;
   const algoHref = (a) => '#/' + (a.gruppe === 'Reanimation' ? 'reanimation' : 'leitsymptome') + '/zeige/' + a.id;
@@ -380,5 +389,5 @@ window.ET = window.ET || {};
 
   updateGapBadge();
 
-  Object.assign(ET, { wissenIndex, THEMEN, subLinks, resolveLink, L, SUBS, QUIZ, LCARDS, srcName, okList, clean, pickN, ALGO_SUB, rhyKeys, CASE_SUB, CASE_SUB_ID, caseSub, inScope, scopeName, stat, known, record, prio, mastery, meter });
+  Object.assign(ET, { wissenIndex, THEMEN, subLinks, resolveLink, L, SUBS, QUIZ, LCARDS, srcName, okList, clean, pickN, ALGO_SUB, rhyKeys, CASE_SUB, CASE_SUB_ID, caseSub, inScope, scopeName, stat, known, record, prio, mastery, meter, tfStand });
 })(window.ET);

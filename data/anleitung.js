@@ -68,7 +68,8 @@ window.ET_ANLEITUNG = {
         '**Unterbrechen:** Fall, Quiz, Szenario, EKG-Runde, Skill, Sichtung und Prüfungsaufgaben kannst du jederzeit verlassen. Beim nächsten Öffnen geht es an derselben Stelle weiter; die zuletzt angefangene Runde (Quiz, Szenario, EKG oder Skill) steht auf Heute unter „Weitermachen“. Nach 7 Tagen beginnt sie neu. Von den Fällen bleibt immer einer offen: Startest du einen anderen, fragt die App, ob du den offenen fortsetzen oder verwerfen willst.',
         '**Wissenslücke:** Jeder Fehler aus Fällen, Quiz und Prüfung landet automatisch dort und kommt wieder, bis er sitzt.',
         '**Karteikarten:** Planung wie bei Anki (FSRS). Nach „Antwort zeigen“ bewertest du mit Nochmal / Schwer / Gut / Einfach – die App plant die nächste Wiederholung. Alle Karten der App stehen in einem gemeinsamen Plan: unter Heute → „Wiederholen“ und unter Wissen → „Karteikarten“; im Themenfeld lernst du nur die Karten dieses Themenfelds.',
-        '**XP und Level:** Für Fälle, Quiz und Karten gibt es XP. Level, Abzeichen und deine Lernserie (Flamme = Tage in Folge – nur Tage, an denen du wirklich gelernt hast) siehst du im Profil.'
+        '**XP und Level:** Für Fälle, Quiz und Karten gibt es XP. Level, Abzeichen und deine Lernserie (Flamme = Tage in Folge – nur Tage, an denen du wirklich gelernt hast) siehst du im Profil.',
+        '**Wie weit bin ich?** Profil → „Lernfortschritt“ → „Themenfelder“ zeigt für alle zehn Themenfelder, wie viele Unterthemen ausgearbeitet (Lernseite gelesen), wiederholt (Fragen beantwortet) und prüfungsreif sind. Der Link in jeder Zeile führt zum nächsten Schritt.'
       ],
       p: [
         '**Meine Begriffe:** Auf einer Wissen-Seite oder in einer Prüfungsaufgabe ein Wort markieren (am Handy gedrückt halten) → „Notiz“ → eigene Erklärung schreiben. Oder unten „+ Eigene Notiz zu einem Begriff“ tippen. Das Wort ist danach auf den Wissen-Seiten und im Tab Prüfung markiert; antippen zeigt deine Notiz.',
