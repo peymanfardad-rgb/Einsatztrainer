@@ -1387,7 +1387,7 @@
     hypo: {
       t: 'Hypoglykämie', s: '133–134',
       def: 'Blutzucker unter 60 mg/dl bzw. 3,3 mmol/l. Bei klinischen Symptomen kann auch bei höheren Werten eine Therapie nötig sein.',
-      vorgehen: ['Basismaßnahmen', 'wach und Schluckfähigkeit erhalten → orale Glucose', 'sonst i.v.-Zugang und Glucose i.v. (ggf. Glucagon, wenn kein Zugang)', 'BZ-Kontrolle nach ca. 5 bzw. 10 min, Ziel > 90 mg/dl (5 mmol/l)', 'nicht erreicht → weitere (ggf. notärztliche) Versorgung; regelmäßige Re-Evaluation, Transport'],
+      vorgehen: ['Basismaßnahmen', 'wach und Schluckfähigkeit erhalten → orale Glucose', 'sonst i.v.-Zugang und Glucose i.v. (ggf. Glucagon, wenn kein Zugang)', 'BZ-Kontrolle nach ca. 5 bzw. 10 min, Ziel > 90 mg/dl (5 mmol/l)', 'nicht erreicht → Glucose erneut geben (oral bzw. i.v.) und wieder messen; danach weitere (ggf. notärztliche) Versorgung, regelmäßige Re-Evaluation, Transport'],
       merke: ['Glucose: Erwachsene und Kinder > 30 kg 8–10 g i.v., Kinder 0,2 g/kg; max. 20 %ige Lösung, mit laufender VEL – auf dem RTW Glucose 10 %: 80–100 ml (Kinder 2 ml/kg).', 'Glucagon: 1 mg i.m. (Kinder < 25 kg 0,5 mg) oder 3 mg nasal.', 'Klart der Pat. nicht auf, unbedingt andere Ursachen der Bewusstseinsstörung erwägen.']
     },
     asthma: {

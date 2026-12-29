@@ -68,7 +68,7 @@ window.ET_ABCDE = {
     stoff: {
       b: { pruef: ['tiefe, schnelle **Kussmaul-Atmung**, Azetongeruch (Ketoazidose)', 'Sepsis: AF **≥ 22/min** = qSOFA-Punkt'] },
       c2: { pruef: ['Exsikkose: stehende Hautfalten, trockene Schleimhäute', 'Sepsis: marmorierte oder warme Haut, Rekap > 2 s, RRsys **≤ 100** = qSOFA-Punkt'],
-        sofort: ['Sepsis: Volumen nach BPR Sepsis, früh Voranmeldung', 'Hyperglykämie: großzügig VEL (BPR Hyperglykämie)'] },
+        sofort: ['Sepsis: Volumen nach BPR Sepsis, früh Voranmeldung', 'Hyperglykämie: angepasst VEL (BPR Hyperglykämie)'] },
       d: { pruef: ['**BZ immer** messen', 'Sepsis: GCS < 15 = qSOFA-Punkt', 'Hypoglykämie: Schwitzen, Unruhe, Krampf, auch Halbseitenlähmung möglich'] },
       e: { pruef: ['Temperatur: Fieber **> 38 °C** oder Hypothermie', 'Infektfokus: Haut, Wunden, Katheter, Urin, Lunge'] }
     },
