@@ -1369,7 +1369,7 @@
         t: 'Thermische Verletzungen', s: '161–162',
         def: 'Schwere Schädigung von Haut und tieferen Geweben durch Flammen, heiße Flüssigkeiten, Dampf, Gase, Strahlung, heiße Stoffe, Explosionen, Reibung, Strom oder Chemikalien.',
         zeichen: ['Inhalationstrauma: Gesichtsverbrennung, versengte Gesichts- / Nasenbehaarung, Ruß im Gesicht oder Sputum, Stridor, Ödem, Schleimhautschäden'],
-        vorgehen: ['Kühlung beenden, Unterkühlung vermeiden, Wärmeerhalt', 'Abschätzung der VKOF (Handflächenregel)', 'steriles, trockenes Abdecken der Wunden', 'i.v.-Zugang (unverbrannte Haut, ggf. i.o.), VEL', 'NA bei Inhalationstrauma oder ab 30 % VKOF', 'ggf. Schmerztherapie, regionale Zuweisungskonzepte beachten'],
+        vorgehen: ['Kühlung beenden, Unterkühlung vermeiden, Wärmeerhalt', 'Abschätzung der VKOF (Handflächenregel)', 'steriles, trockenes Abdecken der Wunden', 'i.v.-Zugang (unverbrannte Haut, ggf. i.o.), VEL', 'bei Inhalationstrauma oder ab 30 % VKOF besonders vor Unterkühlung schützen', 'ggf. Schmerztherapie, regionale Zuweisungskonzepte beachten'],
         merke: ['Volumen: Erwachsene max. 1 l/h, Kinder max. 10 ml/kgKG/h; Kinder < 10 % VKOF: Zugang verzichtbar, wenn nicht sofort möglich und Klinik < 30 min.', 'Keine Cortison-Gabe in jeglicher Form.', 'Thermomonitoring, Ziel > 36 °C, kurze Versorgungszeiten.']
       }
     }

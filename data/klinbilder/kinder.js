@@ -221,7 +221,7 @@ window.ET_KV.push(
     id: 'verbrkind', name: 'Verbrennung / Verbrühung beim Kind', bereich: 5, kurz: 'Thermische Verletzung beim Kind – Kleinkinder meist durch heiße Flüssigkeit',
     leit: ['Kleinkinder: Verbrühung (Tasse, Wasserkocher, Topf) – Ablaufmuster Kinn, Hals, Brust, Arm, Spritzer', 'Ältere Kinder: Flammen, Brandbeschleuniger, Grill', 'Haut dünner → tiefer; Kopf ist ein großer Anteil der Körperoberfläche', 'VKOF: Handfläche des Kindes inkl. Finger = 1 %; Grad I zählt nicht'],
     dd: ['Misshandlung (scharfe Grenzen, symmetrisch, Strumpf- / Handschuhmuster, Geschichte passt nicht)', 'Stromunfall', 'Verätzung', 'Hautinfektion'],
-    red: ['Keine Kühlung durch den Rettungsdienst, Laienkühlung beenden – Kinder kühlen schnell aus', 'VEL ab 30 % VKOF oder Inhalationstrauma: max. 10 ml/kg/h (BPR); < 10 % VKOF: Zugang verzichtbar, wenn nicht sofort möglich und Klinik < 30 min', 'Analgesie nach SAA', 'Misshandlungsverdacht: Befund genau dokumentieren, nicht konfrontieren, Klinik informieren'],
+    red: ['Keine Kühlung durch den Rettungsdienst, Laienkühlung beenden – Kinder kühlen schnell aus', 'VEL vorgewärmt, max. 10 ml/kg/h (BPR); < 10 % VKOF: Zugang verzichtbar, wenn nicht sofort möglich und Klinik < 30 min', 'Analgesie nach SAA', 'Misshandlungsverdacht: Befund genau dokumentieren, nicht konfrontieren, Klinik informieren'],
     faelle: ['verbrennung_kind'], src: 'Krankheitsbild „Verbrennungstrauma & Inhalationstrauma“ (Kompendium) · BPR 2025 Verbrennung · Themenfeld 8 · Fall „Spiritus in den Grill – 10-jähriger Junge“',
     v: [
       { n: 'v1', typ: 'typisch', richtig: 'Verbrühung beim Kleinkind',

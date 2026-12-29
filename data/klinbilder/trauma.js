@@ -1,7 +1,7 @@
 /* Klinische Bilder – Paket 4: Trauma & Umwelt (Fahrplan 28 Teil 6). Format: js/klinbilder.js.
  * Grundlage: Krankheitsbilder (data/krankheitsbilder: thorax, polytrauma, sht, organtrauma, hypothermie, verbrennung, traumamed – gegen SAA/BPR 2025 geprüft),
  * Themenfeld 7, SAA 2025 (Thoraxentlastung > 8 cm 2. ICR MCL / 4. ICR VAL, Beckenschlinge über den Trochanteren, Tranexamsäure 15 mg/kg max. 1 g ≤ 3 h),
- * BPR Hypothermie (Swiss Staging), BPR Verbrennung (keine Kühlung durch den RD, VEL ab 30 % VKOF max. 1 l/h, kein Cortison), S3-LL Polytrauma
+ * BPR Hypothermie (Swiss Staging), BPR Verbrennung (keine Kühlung durch den RD, VEL max. 1 l/h, kein Cortison), S3-LL Polytrauma
  * (permissive Hypotonie 80–90 mmHg, mit SHT / Spinaltrauma ≥ 90–100) und die Fälle der App. Blitzunfall: Lehrbuchwissen.
  * Verbrennung beim Kind → Paket 5. Karten-id kv-<id>-<n>: n nie ändern. */
 window.ET_KV = window.ET_KV || [];
@@ -157,7 +157,7 @@ window.ET_KV.push(
     id: 'verbrennung', name: 'Verbrennung', bereich: 4, kurz: 'Thermische Verletzung – Tiefe, Ausdehnung (VKOF) und Inhalationstrauma',
     leit: ['Grad I: Rötung (zählt nicht zur VKOF) · IIa: pralle Blasen, feucht-roter Grund, wegdrückbar, sehr schmerzhaft · IIb: blass, kaum wegdrückbar, weniger Schmerz · III: weiß bis lederartig, schmerzlos', 'VKOF: Handfläche inkl. Finger = 1 %, Neunerregel', 'Inhalationstrauma: geschlossener Raum, Gesichtsverbrennung, versengte Nasenhaare, Ruß im Mund / Sputum, Heiserkeit, Stridor', 'Brandrauch: an CO und Zyanid denken'],
     dd: ['Verbrühung (heiße Flüssigkeit)', 'Stromunfall', 'Verätzung (Säure, Lauge)', 'CO- / Zyanidintoxikation'],
-    red: ['Keine Kühlung durch den Rettungsdienst, Laienkühlung beenden; Wärmeerhalt > 36 °C, RTW 25–28 °C', 'VEL ab 30 % VKOF oder Inhalationstrauma: Erwachsene max. 1 l/h (BPR)', 'Kein Cortison (BPR); Stridor → Notarzt, Atemweg früh sichern', 'Zirkuläre tiefe Verbrennungen an Thorax oder Extremität, Gesicht, Hände, Genitale → Verbrennungszentrum'],
+    red: ['Keine Kühlung durch den Rettungsdienst, Laienkühlung beenden; Wärmeerhalt > 36 °C, RTW 25–28 °C', 'VEL vorgewärmt, Erwachsene max. 1 l/h (BPR)', 'Kein Cortison (BPR); Stridor → Notarzt, Atemweg früh sichern', 'Zirkuläre tiefe Verbrennungen an Thorax oder Extremität, Gesicht, Hände, Genitale → Verbrennungszentrum'],
     faelle: ['verbrennung'], src: 'Krankheitsbild „Verbrennungstrauma & Inhalationstrauma“ (Kompendium) · BPR 2025 Verbrennung · Fall „Grillunfall mit Brandbeschleuniger“',
     v: [
       { n: 'v1', typ: 'typisch', richtig: 'Verbrennung Grad II, ca. 20–25 % VKOF, mit V.a. Inhalationstrauma',
