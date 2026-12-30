@@ -578,7 +578,7 @@ details.ind .drug{background:var(--surface)}
 @media (prefers-reduced-motion: reduce){.fbtoast.show,.log li.new{animation:none}}
 
 /* ===== Gestaltung 1.31 (frontend-design) – steht bewusst am Ende und überschreibt Älteres ===== */
-body{font-family:var(--f);font-size:16.5px;line-height:1.5;-webkit-font-smoothing:antialiased}
+body{font-family:var(--f);font-size:1.03125rem;line-height:1.5;-webkit-font-smoothing:antialiased}
 h1,h2,h3,.brand,.tileh,.gtxt b,.scres b,.dbig b,.score{font-family:var(--fd)}
 h1{font-size:clamp(1.65rem,4.6vw,2.25rem);font-weight:700;letter-spacing:-.005em;line-height:1.1}
 h2{font-size:1.3rem;font-weight:700}
@@ -2136,3 +2136,34 @@ details.tf>summary{display:grid;grid-template-columns:28px minmax(0,1fr) auto au
 .tffold :is(.tfin,.tfl){grid-template-columns:minmax(0,1fr)}.tffold .tfl>.tf{min-width:0}
 .tffold .subl{grid-template-columns:minmax(0,1fr)}.tffold .subl .sn{min-width:0;overflow-wrap:break-word;hyphens:auto}
 .tffold .subl a.subrow{min-width:0}
+/* Kritik 21, Schritt 49.3 (F38): Kopfzeile passt immer. Reicht der Platz nicht, fällt der App-Name in eine unsichtbare zweite Zeile (das Zeichen bleibt, der Name bleibt für Screenreader). */
+.mark,.offline{flex:none}
+.brand{flex:0 1 auto;min-width:32px;height:44px;min-height:0;flex-wrap:wrap;row-gap:0;overflow:hidden;font-size:min(1.2rem,24px)}
+.brand>span:last-child{line-height:44px;white-space:nowrap}.brand>.mark{margin:6px 0}
+.gchip,.offline{flex:none;font-size:min(.8rem,16px);white-space:nowrap}.gchip .gdot{font-size:min(.75rem,15px)}
+@media (max-width:759px){.top .wrap{gap:10px}.nav ~ .offline{margin-left:-2px}}
+@media (max-width:345px){.brand{font-size:1rem;column-gap:6px}.gchip{padding:0 8px}}
+@media (max-width:479px){.wrap:has(>#offline:not([hidden])) .gchip .gl{display:none}
+  .wrap:has(>#offline:not([hidden])) .gchip .gdot{width:10px;height:10px;padding:0;font-size:0;border-radius:50%;background:var(--warn)}}   /* Text bleibt im aria-label */
+/* F39: große Schrift im Browser (bis 200 %) – Leisten wachsen begrenzt mit, der Rest bricht um statt seitlich zu laufen */
+.tabbar{grid-auto-columns:minmax(0,1fr)}.tabbar a{font-size:min(.78rem,4.2vw)}
+.casebar .btn{font-size:min(1em,4.4vw)}
+.chip{max-width:100%}
+/* < 20em = Schrift größer als für die Breite üblich (em folgt der Schriftgröße im Browser; 320 px bei 100 % sind genau 20em und bleiben wie bisher) */
+@media (max-width:19.9em){
+  #app{overflow-wrap:anywhere;hyphens:auto}
+  #app :is(.stack,.cards,.lsecs,.folders,.hubl,.recs,.tfl,.tfin,.subl,.lex,.plform,.checks,.scitems,.scinfo,.sclev){grid-template-columns:minmax(0,1fr)}
+  #app :is(section,details,fieldset,summary>b,summary>h2,summary>h3,.panel,.row,.hubg,.hubl,label,li>*,dd,dt,h1,h2,h3){min-width:0}
+  #app :is(.btn,.chip){max-width:100%;min-width:0;white-space:normal;height:auto;flex-shrink:1}
+  #app :is(.row,.chips,.patf,.pin,.field,.casetools){flex-wrap:wrap}
+  h1{font-size:min(1.65rem,12.5vw)}h2{font-size:min(1.3rem,10.5vw)}.lsec summary b{font-size:min(1.05rem,8vw)}
+  .tffold .tfall{grid-template-columns:minmax(0,1fr)}.playbar .logbar{flex:1 1 100%}
+  .tabbar .badge{left:auto;right:1px}
+  details.folder>summary,#folders details.folder>summary,#szfolders details.folder>summary{display:grid;grid-template-columns:36px minmax(0,1fr) 1em}details.folder>summary::after{grid-area:1/3}
+  .folder>summary .note,#folders details.folder>summary .note,#szfolders details.folder>summary .note{grid-column:1/-1;max-width:none;text-align:left;margin:0;padding:0}
+  .hrow{grid-template-columns:36px minmax(0,1fr) auto}
+  .cchip{display:inline-block;padding:10px 12px;white-space:normal}.pin{max-width:100%}.pin input{min-width:0;max-width:100%}.patf label,.dinp{min-width:0;max-width:100%}
+  details.lsec>summary{grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"i t c" "n n n" "m m m"}.lsec summary .meter.sm{width:auto}
+  .lft tr{grid-template-columns:minmax(0,1fr)}.lft td{display:flex;justify-content:space-between;gap:12px}
+  .facts,.pfacts{grid-template-columns:minmax(0,1fr)}.facts dd{margin-bottom:6px}
+}

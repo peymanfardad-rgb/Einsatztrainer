@@ -344,8 +344,10 @@ window.ET = window.ET || {};
   ET.zoomCopy = zoomCopy;
   function bindZoom(root) {
     $$('.zoomable', root).forEach(el => {
+      el.tabIndex = 0; el.setAttribute('role', 'button'); el.setAttribute('aria-haspopup', 'dialog');   // Kritik 21, F40: Art und Name an einer Stelle, der Name verrät im Quiz nichts
+      el.setAttribute('aria-label', (el.querySelector('svg.twelve') ? '12-Kanal-EKG' : 'EKG-Streifen') + ' vergrößern');
       const open = () => {
-        const d = document.createElement('dialog'); d.className = 'dlg zoom';
+        const d = document.createElement('dialog'); d.className = 'dlg zoom'; d.setAttribute('aria-label', 'EKG vergrößert');
         d.innerHTML = `<div class="zoom-bar"><b>EKG</b><span><button class="btn sm" data-z="-1" aria-label="Kleiner">−</button><button class="btn sm" data-z="1" aria-label="Größer">+</button><button class="btn sm" data-x>Schließen</button></span></div><div class="zoom-body"><div class="zoom-inner">${zoomCopy((el.querySelector('template.zfull') || el).innerHTML)}</div></div>`;
         document.body.appendChild(d); d.showModal();
         let z = 1.5; const inner = d.querySelector('.zoom-inner'); const ap = () => inner.style.width = (z * 100) + '%'; ap();

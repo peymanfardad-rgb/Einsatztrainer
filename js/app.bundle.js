@@ -31310,8 +31310,10 @@ window.ET = window.ET || {};
   ET.zoomCopy = zoomCopy;
   function bindZoom(root) {
     $$('.zoomable', root).forEach(el => {
+      el.tabIndex = 0; el.setAttribute('role', 'button'); el.setAttribute('aria-haspopup', 'dialog');   // Kritik 21, F40: Art und Name an einer Stelle, der Name verrät im Quiz nichts
+      el.setAttribute('aria-label', (el.querySelector('svg.twelve') ? '12-Kanal-EKG' : 'EKG-Streifen') + ' vergrößern');
       const open = () => {
-        const d = document.createElement('dialog'); d.className = 'dlg zoom';
+        const d = document.createElement('dialog'); d.className = 'dlg zoom'; d.setAttribute('aria-label', 'EKG vergrößert');
         d.innerHTML = `<div class="zoom-bar"><b>EKG</b><span><button class="btn sm" data-z="-1" aria-label="Kleiner">−</button><button class="btn sm" data-z="1" aria-label="Größer">+</button><button class="btn sm" data-x>Schließen</button></span></div><div class="zoom-body"><div class="zoom-inner">${zoomCopy((el.querySelector('template.zfull') || el).innerHTML)}</div></div>`;
         document.body.appendChild(d); d.showModal();
         let z = 1.5; const inner = d.querySelector('.zoom-inner'); const ap = () => inner.style.width = (z * 100) + '%'; ap();
@@ -33927,7 +33929,7 @@ window.ET = window.ET || {};
     const c = Q.cur, m = MODES[Q.mode];
     app().innerHTML = `<div class="pagehead"><a class="btn ghost sm" href="#/ekg">← EKG-Trainer</a><h1>${m.t}</h1><p>Frage ${Q.n} von ${ROUND} · ${Q.ok} richtig</p></div>
     <div class="qprog"><i style="width:${(Q.n - 1) / ROUND * 100}%"></i></div>${Q.n - 1 === Q.ab ? ET.runde.hinweis(`Du machst bei Frage ${Q.n} weiter.`) : ''}
-    <section class="panel ekgq">${!c.twelve && narrow() ? `<div class="strip zoomable split" tabindex="0" aria-label="EKG-Streifen, antippen zum Vergrößern">${splitSVG(c.svg)}</div>` : `<div class="strip zoomable ${c.twelve ? 'tw' : ''}" tabindex="0">${c.svg}</div><p class="note">Antippen zum Vergrößern.</p>`}</section>
+    <section class="panel ekgq">${!c.twelve && narrow() ? `<div class="strip zoomable split" tabindex="0">${splitSVG(c.svg)}</div>` : `<div class="strip zoomable ${c.twelve ? 'tw' : ''}" tabindex="0">${c.svg}</div><p class="note">Antippen zum Vergrößern.</p>`}</section>
     <div class="answers">${c.opts.map(o => `<button class="ans" data-o="${o}">${esc(c.label(o))}</button>`).join('')}</div>
     <div id="fb" role="status" aria-live="polite"></div><p class="hint kbdh">Tastatur: <kbd>1</kbd>–<kbd>${c.opts.length}</kbd> Antwort · <kbd>Enter</kbd> nächste Frage</p>`;
     bindZoom(app()); if ($('#rneu')) $('#rneu').onclick = () => { ET.runde.del('ekg/' + Q.mode); Q = { mode: Q.mode, n: 0, ok: 0 }; nextQ(); };
@@ -33940,7 +33942,7 @@ window.ET = window.ET || {};
   const gegen = (da, wahl) => { const a = EKG.INFO[da], b = EKG.INFO[wahl], gl = (x, y) => x === y || GLEICH.some(g => g.includes(x) && g.includes(y));
     return [['Frequenz', 'f'], ['Rhythmus', 'r'], ['P-Wellen', 'p'], ['PQ', 'pq'], ['QRS', 'qrs']].filter(([, k]) => !gl(a[k], b[k])).map(([n, k]) => [n, a[k], b[k]])
       .concat(TQ[da] || TQ[wahl] ? [['T-Welle / QT', TQ[da] || 'unauffällig', TQ[wahl] || 'unauffällig']] : []); };
-  const klein = (svg) => `<div class="strip zoomable" tabindex="0" aria-label="EKG-Streifen, antippen zum Vergrößern">${ET.zoomCopy(svg)}</div>`;
+  const klein = (svg) => `<div class="strip zoomable" tabindex="0">${ET.zoomCopy(svg)}</div>`;
   function warumNicht(o) {
     const c = Q.cur, R = EKG.RHYTHMS;
     if (Q.mode === 'shock') return `<div class="ekgw"><h3>Warum nicht „${esc(c.label(o))}“?</h3><p>${o === 'ja' ? `Geschockt werden nur Kammerflimmern (auch feines), Kammerflattern, Torsade de pointes und pulslose ventrikuläre Tachykardie. ${esc(R[c.key].name)} gehört nicht dazu.` : `${esc(R[c.key].name)} gehört zu den schockbaren Rhythmen: Kammerflimmern (auch feines), Kammerflattern, Torsade de pointes und pulslose ventrikuläre Tachykardie.`}</p></div>`;
