@@ -5688,7 +5688,7 @@ window.ET_SZENARIEN = [
       { id: 'analgo', l: 'Analgosedierung mit Esketamin – i.v.', calc: (p) => {
         const d = !adult(p) && p.kg <= 50 ? 1 : (p.kg > 50 && p.age <= 60) ? 2 : 1;
         return { stop: underKg(p, 10, 'bei Analgosedierung keine Anwendung < 10 kgKG (ca. 12 Monate)') || pregKI(p), unit: 'mg', first: d, firstTxt: d === 2 ? 'Erwachsene / Jugendliche > 50 kgKG: 2 mg' : !adult(p) && p.kg <= 50 ? 'Kinder > 10 kgKG: 1 mg' : 'Pat. > 60 Jahre und / oder < 50 kgKG: 1 mg',
-          rep: NOREP, maxTot: d, maxTxt: 'SAA nennt keine Repetition', how: 'langsam i.v., zusammen mit Esketamin', conc: [['1 mg/ml', 1]] };
+          rep: NOREP, maxTot: d, maxTxt: 'SAA nennt keine Repetition', how: 'langsam i.v., zusammen mit Esketamin', conc: [['1 mg/ml', 1], ['5 mg/ml', 5]] };
       } }
     ],
     morphin: [
@@ -5895,7 +5895,7 @@ window.ET_SZENARIEN = [
       }
     }
     return { ...r, scheme: sc, unit: r.unit, lo, hi, capped, maxTot: max, repRaw, repMaxN, plan,
-      vols: (r.conc || []).map(([l, c]) => ({ l, from: lo / c, to: hi / c })) };
+      vols: (r.conc || []).map(([l, c]) => ({ l, c, from: lo / c, to: hi / c })) };
   }
   // Erwartete Dosis für die k-te Gabe (0 = 1. Gabe) bei bisher gegebener Menge prev → [lo, hi] oder Grund
   function expectedDose(res, k, prev) {
@@ -6896,12 +6896,15 @@ window.ET_RTW = {
     ibuprofen: 'Ibuprofen ist nicht auf dem RTW (Medikamentenliste RTW). Für Kinder: Paracetamol-Zäpfchen 125 mg / 250 mg.',
     glucagon: 'Nur Glucagon 1 mg i.m. (Pulver + 1 ml Lösungsmittel), kein nasales Glucagon.',
     glukose: 'Glukose 10 % (10 g / 100 ml) und Glukose 5 % (5 g / 100 ml, nur als Trägerlösung für Amiodaron oder Magnesium).',
-    midazolam: 'Midazolam nur 5 mg/ml (Ampullen und Applikationsspritze) sowie buccale Fertigspritzen 2,5 mg / 0,5 ml – keine 1-mg/ml-Ampulle an Bord.',
+    midazolam: 'Midazolam nur 5 mg/ml (Ampullen und Applikationsspritze) sowie buccale Fertigspritzen 2,5 mg / 0,5 ml – keine 1-mg/ml-Ampulle an Bord. Die SAA nennt 1 mg/ml für i.v. und 5 mg/ml für nasal / i.m. – mit 5 mg/ml ist das Volumen i.v. nur ein Fünftel.',
     paracetamol: 'Paracetamol 10 mg/ml i.v. sowie Zäpfchen 125 mg und 250 mg.',
     predni: 'Prednisolon 250 mg (Pulver + 5 ml) und Prednison-Zäpfchen 100 mg.',
     ipra: 'Ipratropiumbromid 0,25 mg/ml (Fertiginhalat).',
     lidocain: 'Lidocain 2 % (100 mg / 5 ml).'
   },
+  // Kritik 21, F1/F3: welche Konzentration (Menge je ml, wie conc in data/dosis.js) an Bord ist – nur wo die SAA mehrere nennt.
+  // Der Dosisrechner zeigt dieses Volumen zuerst („bei 5 mg/ml (RTW)“) und die anderen als „nicht an Bord“.
+  conc: { atropin: 0.5, esketamin: 25, heparin: 5000, ipra: 0.25, midazolam: 5 },
   // Kritik 14, F3: nicht an Bord → Alternativen auf dem RTW (Chips direkt unter der Dosis); l = Beschriftung vor den Chips
   alt: {
     fentanyl: { l: 'Analgesie auf dem RTW', ids: ['nalbuphin', 'esketamin', 'paracetamol'] },
@@ -6920,6 +6923,68 @@ window.ET_RTW = {
     entlastung: 'Thoraxdekompressionsnadel und Chest Seal im Rucksack Beatmung; 2 weitere Chest Seals in Fach 15.',
     achse: 'Schaufeltrage, Vakuummatratze, Rettungskorsett und Halskrausen (Außenfach G2) – kein Spineboard in der Liste.'
   }
+};
+
+
+;// ---- data/suchworte.js ----
+/* Suchwörter für die Suche im Tab Einsatz und bei den Medikamenten (Kritik 21, F2 / F4 / F15).
+ * Problem: Im SAA-Text steht „Bronchialobstruktion“ oder „ACS“, gesucht wird „Asthma“ oder „STEMI“.
+ *
+ * THEMEN: je BPR (s = Seite in SAA/BPR 2025) die Alltagswörter und die Treffer in der Reihenfolge des BPR.
+ *   w  Hauptwörter (eines davon muss gesucht sein; der Anfang ab 3 Buchstaben genügt)
+ *   z  Zusatzwörter, die allein nichts auslösen („Kind“, „Säugling“)
+ *   l  Medikament 'id' oder 'id:anwendung' (Anwendung aus data/dosis.js, wird am Treffer gleich geöffnet: „Asthma“ → Prednisolon 80 mg,
+ *      nicht die 250 mg der Anaphylaxie) oder ein Link '#/…' (Algorithmus, Score, Maßnahme, Krankheitsbild; steht vor den Medikamenten).
+ *      Jedes Medikament, das im BPR dieser Seite genannt ist (data/drugs.js, Liste BPR), steht hier – der Selbsttest prüft das.
+ * MEHR: weitere Suchwörter für einzelne Einträge (Link → Wörter).
+ * FREMD: Wirkstoffe ohne SAA, die ähnlich klingen – statt „Meintest du …“ kommt ein klarer Hinweis.
+ */
+window.ET_SUCH = {
+  THEMEN: [
+    { s: 85, w: 'Reanimation Kreislaufstillstand Herzstillstand Herz-Kreislauf-Stillstand CPR ALS Kammerflimmern VF pVT Asystolie PEA', z: 'Erwachsene', l: ['#/reanimation/zeige/als', 'adre:rea', 'amiodaron:rea', 'lidocain:rea'] },
+    { s: 87, w: 'Reanimation Kinderreanimation Kreislaufstillstand Herzstillstand Herz-Kreislauf-Stillstand CPR PLS', z: 'Kind Kinder Säugling Saeugling Baby', l: ['#/reanimation/zeige/pls', 'sauerstoff', 'adre:rea', 'amiodaron:rea', 'lidocain:rea'] },
+    { s: 91, w: 'Reanimation Neugeborenenreanimation Kreislaufstillstand CPR NLS', z: 'Neugeborenes Neugeborene Säugling Saeugling Baby', l: ['#/reanimation/zeige/nls', 'adre:rea'] },
+    { s: 96, w: 'Dyspnoe Atemnot Luftnot', l: ['#/leitsymptome/zeige/dyspnoe', 'sauerstoff'] },
+    { s: 98, w: 'Blutung Blutungen Verbluten Hämorrhagie hämorrhagischer', z: 'Kritische Starke Schock Trauma', l: ['#/leitsymptome/zeige/blutung', 'vel', 'txa'] },
+    { s: 104, w: 'Schmerz Schmerzen Analgesie Schmerztherapie', z: 'Starke', l: ['#/leitsymptome/zeige/schmerzen', 'paracetamol:iv', 'ibuprofen', 'butylscopolamin', 'morphin', 'nalbuphin', 'fentanyl', 'esketamin', 'midazolam:analgo', 'dimenhydrinat:iv', 'sauerstoff'] },
+    { s: 106, w: 'Schock Volumenmangel Hypovolämie', l: ['#/leitsymptome/zeige/schock', 'vel'] },
+    { s: 113, w: 'A-Problem Atemwegsverlegung Zungenschwellung', z: 'Erwachsene', l: ['sauerstoff', 'adre:neb'] },
+    { s: 114, w: 'Aortensyndrom Aortendissektion Dissektion Aortenaneurysma', z: 'Akutes', l: ['sauerstoff', 'urapidil'] },
+    { s: 116, w: 'ACS STEMI NSTEMI OMI Herzinfarkt Myokardinfarkt Infarkt Koronarsyndrom Angina', z: 'Akutes Pectoris', l: ['ass:iv', 'heparin', 'morphin', 'dimenhydrinat:iv', 'metoprolol', 'midazolam:analgo', 'sauerstoff'] },
+    { s: 118, w: 'Anaphylaxie Allergie allergisch allergische anaphylaktischer Insektenstich Wespenstich Bienenstich', z: 'Schock Reaktion', l: ['adre:im', 'sauerstoff', 'vel', 'dimetinden', 'predni:anaph', 'salbu'] },
+    { s: 120, w: 'Gefäßverschluss Beinischämie', z: 'Arterieller Verschluss', l: ['heparin'] },
+    { s: 121, w: 'Tracheostoma Trachealkanüle', l: ['sauerstoff'] },
+    { s: 123, w: 'Bronchialobstruktion Asthma Asthmaanfall COPD Bronchospasmus Bronchospastik Spastik Giemen', z: 'Exazerbation exazerbierte Anfall Kind', l: ['salbu', 'ipra', 'predni:obstr', 'adre:neb', 'sauerstoff'] },
+    { s: 125, w: 'Dehydratation Dehydrierung Exsikkose Austrocknung', l: ['vel'] },
+    { s: 127, w: 'Geburt Geburtsbegleitung Entbindung', l: ['vel'] },
+    { s: 129, w: 'Hyperglykämie Überzucker Überzuckerung Ueberzucker Ketoazidose DKA', l: ['vel'] },
+    { s: 131, w: 'Hypertensiver Hypertensive Hypertonie Bluthochdruck Hochdruckkrise Blutdruckkrise', z: 'Krise Notfall Entgleisung', l: ['urapidil', 'sauerstoff'] },
+    { s: 133, w: 'Hypoglykämie Unterzucker Unterzuckerung Hypo', l: ['glukose', 'glucagon'] },
+    { s: 135, w: 'Hypothermie Unterkühlung Unterkuehlung', l: ['vel', 'sauerstoff'] },
+    { s: 137, w: 'Bradykardie AV-Block', z: 'Instabile', l: ['#/invasiv/pacer', 'atropin', 'adre:brady', 'sauerstoff'] },
+    { s: 139, w: 'Tachykardie SVT Kammertachykardie Breitkomplextachykardie Schmalkomplextachykardie', z: 'Instabile ventrikuläre supraventrikuläre', l: ['#/invasiv/kardioversion', 'sauerstoff'] },
+    { s: 141, w: 'Intoxikation Vergiftung Überdosis Überdosierung Ueberdosis Opioidintoxikation Heroin', z: 'Opioid Opiat Drogen', l: ['naloxon', 'sauerstoff'] },
+    { s: 141, w: 'Rauchgas Rauchgasvergiftung Rauchvergiftung Kohlenmonoxid CO CO-Vergiftung CO-Intoxikation', z: 'Vergiftung Intoxikation', l: ['sauerstoff'] },
+    { s: 143, w: 'Lungenödem Lungenoedem Herzinsuffizienz Linksherzinsuffizienz', z: 'Kardiales Dekompensierte Akute', l: ['#/invasiv/cpap', 'sauerstoff', 'nitro', 'furosemid'] },
+    { s: 145, w: 'Krampfanfall Krampf Epilepsie epileptischer Epilepticus', z: 'Status Anfall Erwachsene', l: ['midazolam:nasal', 'vel'] },
+    { s: 147, w: 'Fieberkrampf Krampfanfall Krampf Epilepsie epileptischer', z: 'Kind Kinder Anfall', l: ['midazolam:buccal', 'paracetamol:rektal', 'ibuprofen:po', 'vel'] },
+    { s: 149, w: 'Lungenarterienembolie Lungenembolie LAE Embolie', l: ['#/einsatz-scores/wells', '#/einsatz-scores/spesi', 'heparin', 'sauerstoff'] },
+    { s: 151, w: 'Pseudokrupp Krupp Krupphusten Laryngotracheobronchitis', z: 'Kind Kleinkind Säugling', l: ['predni:krupp', 'adre:neb', 'sauerstoff'] },
+    { s: 153, w: 'Polytrauma Schwerverletzter Schwerverletzt', l: ['vel', 'sauerstoff'] },
+    { s: 155, w: 'Schlaganfall Apoplex Stroke Hirninfarkt Insult', l: ['#/einsatz-scores/befast', 'sauerstoff', 'urapidil', 'vel', 'glukose'] },
+    { s: 157, w: 'Sepsis Blutvergiftung septischer', z: 'Schock', l: ['#/einsatz-scores/qsofa', '#/einsatz-scores/news2', 'sauerstoff', 'vel'] },
+    { s: 161, w: 'Verbrennung Verbrennungen Verbrühung Brandverletzung VKOF', z: 'Thermische Verletzung', l: ['vel', '#/krankheitsbilder/zeige/verbrennung'] }
+  ],
+  MEHR: {
+    '#/invasiv/pacer': 'Pacer Pacing Schrittmacher',
+    '#/invasiv/kardioversion': 'Kardioversion Cardioversion',
+    '#/invasiv/nasal': 'MAD nasal Zerstäuber',
+    '#/invasiv/entlastung': 'Spannungspneumothorax Spannungspneu',
+    '#/invasiv/io': 'intraossär EZ-IO'
+  },
+  FREMD: [
+    { w: ['noradrenalin', 'norepinephrin', 'arterenol'], t: 'Noradrenalin (Norepinephrin) hat keine SAA für Notfallsanitäter. Nicht mit Adrenalin (Epinephrin) verwechseln.' }
+  ]
 };
 
 
@@ -34358,6 +34423,16 @@ window.ET = window.ET || {};
   const S = Object.assign({ age: '', unit: 'j', kg: '', preg: false, hyperkap: false, pick: {}, open: [], fopen: [] }, store.get(KEY, {}));
   S.fopen = S.fopen || [];
   const saveS = () => store.set(KEY, S);
+  // Kritik 21, F5: Der eingestellte Patient bleibt, aber nach einer Stunde ohne Änderung fragt die App nach (Entscheidung des Nutzers 30.12.2026).
+  // S.at = letzte Änderung an Alter, Gewicht, Risiko oder „Kind“; fehlt es (Stand vor 1.212.0), wird ebenfalls gefragt.
+  const STALE = 36e5;
+  const patSet = () => !!(String(S.age).trim() || String(S.kg).trim() || S.preg || S.hyperkap || Object.keys(S.kid || {}).length);
+  const patStale = () => patSet() && !(Date.now() - (S.at || 0) < STALE);
+  const touchPat = () => { S.at = Date.now(); saveS(); };
+  const newPat = () => { Object.assign(S, { age: '', unit: 'j', kg: '', preg: false, hyperkap: false, kid: {}, at: 0 }); saveS(); };
+  // Seite nach langer Pause wieder im Vordergrund (Handy in der Tasche): Frage auch ohne Neuladen zeigen
+  let patHook = null;
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && patHook) patHook(); });
   const byName = (a, b) => a.name.localeCompare(b.name, 'de');
   const items = DRUGS.slice().sort(byName);
   const drugName = (id) => (DRUGS.find(d => d.id === id) || { name: id }).name;
@@ -34415,15 +34490,19 @@ window.ET = window.ET || {};
   const FOLDERS = AREAS.flatMap(a => a.inds.map(i => ({ id: 's' + i.s, area: a.id, name: i.t, entries: i.entries })))
     .concat([{ id: 'alle', area: 'alle', name: 'Alle Medikamente (A–Z)', entries: items.map(d => ({ d, s: null })) }]);
 
+  // Eingabe als Zahl: leer → null, keine reine Zahl („-3“, „abc“) → NaN
+  const numIn = (v) => { const t = String(v == null ? '' : v).trim(); return !t ? null : /^(\d+([.,]\d*)?|[.,]\d+)$/.test(t) ? parseFloat(t.replace(',', '.')) : NaN; };
   // Patient aus den Eingaben (leeres Gewicht → aus dem Alter geschätzt)
+  // Kritik 21, F7: außerhalb von 0–120 Jahren / 0,3–300 kg oder keine Zahl → bad (Meldung am Feld, keine Dosis) statt still weiterzurechnen
   function patient() {
-    const a = parseFloat(String(S.age).replace(',', '.'));
-    const age = isNaN(a) ? null : S.unit === 'm' ? a / 12 : a;
-    const k = parseFloat(String(S.kg).replace(',', '.'));
+    const aIn = numIn(S.age), kIn = numIn(S.kg), aJ = aIn == null ? null : S.unit === 'm' ? aIn / 12 : aIn, bad = [];
+    if (aJ != null && !(aJ >= 0 && aJ <= 120)) bad.push({ k: 'age', t: 'Alter prüfen: eine Zahl von 0 bis 120 Jahren, z. B. 4.' });
+    if (kIn != null && !(kIn >= 0.3 && kIn <= 300)) bad.push({ k: 'kg', t: 'Gewicht prüfen: eine Zahl von 0,3 bis 300 kg, z. B. 16.' });
+    const age = bad.some(b => b.k === 'age') ? null : aJ, k = kIn == null || bad.some(b => b.k === 'kg') ? NaN : kIn;
     const kg = !isNaN(k) && k > 0 ? k : X.estKg(age == null ? 40 : age);
     // nur Gewicht eingegeben (< 45 kg): Alter daraus schätzen, damit Alters-Stufen der SAA automatisch greifen
     const ageEst = age == null && !isNaN(k) && k > 0 ? X.estAge(k) : null;
-    return { age: age != null ? age : ageEst != null ? ageEst : 40, ageKnown: age != null, ageEst: ageEst != null, kg, kgEst: isNaN(k) || k <= 0, preg: !!S.preg, hyperkap: !!S.hyperkap };
+    return { age: age != null ? age : ageEst != null ? ageEst : 40, ageKnown: age != null, ageEst: ageEst != null, kg, kgEst: isNaN(k) || k <= 0, preg: !!S.preg, hyperkap: !!S.hyperkap, bad };
   }
   // Patient für ein bestimmtes Medikament: Häkchen „Kind“ (S.kid[id]) überschreibt Erwachsener / Kind.
   // Ohne Altersangabe wird für die Kinderdosis ein Schulkind (8 Jahre) angenommen – Gewicht eintragen!
@@ -34431,7 +34510,7 @@ window.ET = window.ET || {};
   // 16 und 17 Jahre: Kind oder Erwachsener? Bei Anwendungen ohne Altersgrenze in der SAA wird nachgefragt
   const greyAge = (p) => p.ageKnown && p.age >= 16 && p.age < 18;
   const mustAsk = (d, sid) => { const s = (X.D[d.id] || []).find(x => x.id === sid); return !!(s && s.kidBox && !(S.kid && S.kid[d.id] != null) && greyAge(patient())); };
-  const resultOrAsk = (d, sid) => mustAsk(d, sid) ? `<p class="dwarn">Bitte zuerst oben wählen: Kinder- oder Erwachsenendosis.</p>` : resultHTML(d, sid, patientFor(d.id));
+  const resultOrAsk = (d, sid) => patient().bad.length ? `<p class="dwarn">Keine Dosis, solange die Angaben zum Patienten nicht stimmen. ${esc(patient().bad.map(b => b.t).join(' '))}</p>` : mustAsk(d, sid) ? `<p class="dwarn">Bitte zuerst oben wählen: Kinder- oder Erwachsenendosis.</p>` : resultHTML(d, sid, patientFor(d.id));
   function patientFor(id) {
     const p = patient(), k = S.kid && S.kid[id];
     if (k == null) return p;
@@ -34439,15 +34518,21 @@ window.ET = window.ET || {};
     return { ...p, kid: false, age: Math.max(p.age, 18) };
   }
   // Alter und eingetragenes Gewicht passen nicht zusammen (Kind: < 60 % oder > 160 % des Schätzgewichts, Erwachsener: < 40 kg) → Leiste ocker (Impeccable Kritik 7)
-  const patOdd = (p) => p.ageKnown && !p.kgEst && (p.age < 18 ? (p.kg < 0.6 * X.estKg(p.age) || p.kg > 1.6 * X.estKg(p.age)) : p.kg < 40);
+  const patOdd = (p) => !!p.bad.length || p.ageKnown && !p.kgEst && (p.age < 18 ? (p.kg < 0.6 * X.estKg(p.age) || p.kg > 1.6 * X.estKg(p.age)) : p.kg < 40);
   const patTxt = (p) => `${p.ageKnown ? X.ageTxt(p.age) : p.ageEst ? `ca. ${X.ageTxt(p.age)} (aus dem Gewicht geschätzt)` : 'Erwachsener (Alter nicht angegeben)'} · ${X.n(p.kg)} kg${p.kgEst ? ' (geschätzt)' : ''}${p.preg ? ' · schwanger' : ''}${p.hyperkap ? ' · Hyperkapnierisiko' : ''}${patOdd(p) ? ' – Alter und Gewicht prüfen' : ''}`;
 
+  const patLine = (p) => p.bad.length ? 'Keine Dosis: ' + p.bad.map(b => b.k === 'age' ? 'Alter' : 'Gewicht').join(' und ') + ' prüfen' : 'Berechnet für: ' + patTxt(p);
+  // „Noch derselbe Patient?“ (F5) – auf der Medikamentenseite an Stelle der Patientenzeile, auf der Startseite des Tabs auch vor Ablauf der Stunde als kurze Zeile
+  const kidTxt = () => { const l = Object.keys(S.kid || {}).filter(id => DRUGS.some(d => d.id === id)); return l.length ? ` · Kinder- oder Erwachsenendosis gewählt bei ${l.map(drugName).join(', ')}` : ''; };
+  const patNow = (p) => p.bad.length ? p.bad.map(b => b.t).join(' ') : patTxt(p) + kidTxt();
+  const patAskHTML = () => `<p id="patqt"><b>Noch derselbe Patient?</b> <span>${esc(patNow(patient()))}</span></p><div class="row"><button type="button" class="btn sm" data-pat="neu">Neuer Patient</button><button type="button" class="btn sm" data-pat="ja">Ja, derselbe</button></div>`;
   // Patientenfelder – oben und in jedem geöffneten Medikament, alle synchron (data-k)
   const patFields = (compact) => {
     const p = patient();
     return `<div class="patf ${compact ? 'compact' : ''}">
-      <label><span>Alter</span><span class="pin"><input data-k="age" inputmode="decimal" placeholder="z.B. 4" value="${esc(S.age)}" aria-label="Alter"><select data-k="unit" aria-label="Einheit"><option value="j" ${S.unit === 'j' ? 'selected' : ''}>Jahre</option><option value="m" ${S.unit === 'm' ? 'selected' : ''}>Monate</option></select></span></label>
-      <label><span>Gewicht</span><span class="pin"><input data-k="kg" inputmode="decimal" placeholder="≈ ${X.n(p.kg)}" value="${esc(S.kg)}" aria-label="Gewicht in kg"><b>kg</b></span></label>
+      <label><span>Alter</span><span class="pin"><input data-k="age" inputmode="decimal" placeholder="z.B. 4" value="${esc(S.age)}" aria-label="Alter" aria-describedby="patErr" aria-invalid="${p.bad.some(b => b.k === 'age')}"><select data-k="unit" aria-label="Einheit"><option value="j" ${S.unit === 'j' ? 'selected' : ''}>Jahre</option><option value="m" ${S.unit === 'm' ? 'selected' : ''}>Monate</option></select></span></label>
+      <label><span>Gewicht</span><span class="pin"><input data-k="kg" inputmode="decimal" placeholder="≈ ${X.n(p.kg)}" value="${esc(S.kg)}" aria-label="Gewicht in kg" aria-describedby="patErr" aria-invalid="${p.bad.some(b => b.k === 'kg')}"><b>kg</b></span></label>
+      <p class="dwarn paterr" id="patErr" role="alert"${p.bad.length ? '' : ' hidden'}>${esc(p.bad.map(b => b.t).join(' '))}</p>
       <label class="pchk"><input type="checkbox" data-k="preg" ${S.preg ? 'checked' : ''}> Schwangerschaft</label>
       ${compact ? '' : `<label class="pchk"><input type="checkbox" data-k="hyperkap" ${S.hyperkap ? 'checked' : ''}> Hyperkapnierisiko (COPD …)</label>`}
     </div>`;
@@ -34478,6 +34563,12 @@ window.ET = window.ET || {};
     return `<b>${esc(dose)}</b>${r.every ? ` · ${esc(r.every)}` : ''} · ${nTxt}${r.txt && !r.seq ? `<span class="dcalc">${esc(r.txt)}${cut ? ` → begrenzt auf den Rest bis zur Höchstdosis: ${X.n(e.hi)} ${u}` : ''}</span>` : ''}`;
   }
 
+  // Kritik 21, F1/F3: nennt die SAA mehrere Konzentrationen, steht das Volumen für die Ampulle auf dem RTW zuerst, die anderen sind als „nicht an Bord“ markiert
+  function volHTML(d, res) {
+    const on = ((window.ET_RTW || {}).conc || {})[d.id], mark = on != null && res.vols.length > 1 && res.vols.some(v => v.c === on);
+    const vs = mark ? res.vols.slice().sort((a, b) => (b.c === on) - (a.c === on)) : res.vols;
+    return vs.map(v => mark && v.c !== on ? `<span class="muted voff">${esc(X.fmtVol(v, res.per))} bei ${esc(v.l)} – nicht an Bord</span>` : `<b>${esc(X.fmtVol(v, res.per))}</b> <span class="muted">bei ${esc(v.l)}${mark ? ' (RTW)' : ''}</span>`).join('<br>');
+  }
   function resultHTML(d, sid, p) {
     const res = X.doseFor(d.id, sid, p); if (!res) return '';
     if (res.info) return `<div class="dres"><ul class="dlist">${res.info.map(t => `<li>${esc(t)}</li>`).join('')}</ul></div>`;
@@ -34493,7 +34584,7 @@ window.ET = window.ET || {};
       ${preg.map(x => `<p class="${x.ki ? 'dstop' : 'dwarn'}">${x.ki ? '⛔' : '⚠️'} ${esc(x.t)}</p>`).join('')}
       <div class="dbig"><span class="dlab">${res.stop ? '1. Gabe laut Schema (hier nicht anwendbar)' : '1. Gabe (Initialdosis)'}</span><b>${esc(X.fmtDose(res))}</b></div>
       ${res.firstTxt ? `<p class="dcalc">${esc(res.firstTxt)}${res.capped ? ` → begrenzt auf die Höchstdosis ${X.n(res.maxTot)} ${u}` : ''}</p>` : ''}
-      ${res.vols.length ? row('Volumen', res.vols.map(v => `<b>${esc(X.fmtVol(v, res.per))}</b> <span class="muted">bei ${esc(v.l)}</span>`).join('<br>'), true) : ''}
+      ${res.vols.length ? row('Volumen', volHTML(d, res), true) : ''}
       ${row('Repetition', repHTML(res), true)}
       ${row('Höchstdosis gesamt', res.maxTot != null ? `<b>${X.n(res.maxTot)} ${esc(u)}</b>${res.maxTxt ? ` <span class="muted">(${esc(res.maxTxt)})</span>` : ''}` : esc(res.maxTxt || 'SAA nennt keine Höchstdosis'), true)}
       ${plan}
@@ -34510,14 +34601,16 @@ window.ET = window.ET || {};
   const einsatzLink = (o) => `<a class="chip cchip" href="#/einsatz/${o.id}${o.s ? '/' + o.s : ''}">→ ${esc(drugName(o.id))}</a>`;
 
   // gewählte Anwendung: im Ordner gewählt > vom Ordner vorgegeben > zuletzt gewählt > erste
+  // Suche mit vorgegebener Anwendung („Asthma“ → Prednisolon bei Bronchialobstruktion): eigener Merker, sonst gälte die Wahl aus einer anderen Suche
+  const pickKey = (fid, id, fs) => fid + ':' + id + (fid === 'suche' && fs ? ':' + fs : '');
   const schemeOf = (d, fid, fs) => {
     const sch = X.D[d.id] || [], ok = (s) => s && sch.some(x => x.id === s);
-    const k = fid + ':' + d.id;
+    const k = pickKey(fid, d.id, fs);
     return ok(S.pick[k]) ? S.pick[k] : ok(fs) ? fs : ok(S.pick[d.id]) ? S.pick[d.id] : (sch[0] || {}).id;
   };
   // Häkchen „Kind“ nur bei Anwendungen, deren Kinderdosis in der SAA keine Altersgrenze hat
   const kidBoxHTML = (d, sid) => {
-    const s = (X.D[d.id] || []).find(x => x.id === sid); if (!s || !s.kidBox) return '';
+    const s = (X.D[d.id] || []).find(x => x.id === sid); if (!s || !s.kidBox || patient().bad.length) return '';
     if (mustAsk(d, sid)) return `<div class="kidrow kidask"><p><b>Patient ${X.ageTxt(patient().age)}:</b> Für ${esc(d.name)} (${esc(s.l)}) nennt die SAA keine Altersgrenze zwischen Kinder- und Erwachsenendosis. Welche Dosis soll gelten?</p>
       <div class="row"><button type="button" class="btn sm" data-kidset="1" data-d="${d.id}">Kinderdosis</button><button type="button" class="btn sm" data-kidset="0" data-d="${d.id}">Erwachsenendosis</button></div></div>`;
     const p = patient(), on = kidOf(d.id, p), q = patientFor(d.id);
@@ -34555,7 +34648,7 @@ window.ET = window.ET || {};
   const kiTop = (d) => { const l = kiEcht(d), n = l.filter(x => !x.startsWith('## ')).length;
     return n ? `<details class="df df-ki kitop" open><summary><h3><span class="ii">${ET.ico('⚠')}</span> Erst prüfen: keine Anwendung, wenn … <small>${n} ${n === 1 ? 'Kontraindikation' : 'Kontraindikationen'}</small></h3></summary>${ET.listHTML(l)}</details>` : kiKeine(d) ? `<p class="note kikeine">Keine Kontraindikation ${esc(kiKeine(d))} (SAA).</p>` : ''; };
   // Kritik 7, F7: Dosis der 1. Gabe schon im Anwendungs-Chip (die Kontraindikationen bleiben darunter offen und vor der Dosisbox)
-  const chipDose = (d, sid) => { if (!sid || mustAsk(d, sid)) return ''; const res = X.doseFor(d.id, sid, patientFor(d.id));
+  const chipDose = (d, sid) => { if (!sid || patient().bad.length || mustAsk(d, sid)) return ''; const res = X.doseFor(d.id, sid, patientFor(d.id));
     return res && !res.stop && !res.info && res.lo != null ? `<span class="cdose"> · ${esc(X.fmtDose(res))}</span>` : ''; };
   // Kritik 14, F3: RTW-Köln-Bestückung direkt unter der Dosis statt ~3.000 px tiefer – fehlt das Medikament an Bord,
   // warm getönt mit Chips zu den Alternativen auf dem RTW (Bestückungsliste, keine SAA-Regel)
@@ -34619,8 +34712,9 @@ window.ET = window.ET || {};
     // Nachschlagen im Dienst (Impeccable F4, F6): Suche zuerst, Patient als eine Zeile (antippen zum Ändern), Erklärung unten
     app().innerHTML = `<div class="pagehead"><h1>Medikamente & Dosisrechner</h1><p>${DRUGS.length} Medikamente (SAA/BPR 2025) · nie über der Höchstdosis</p></div>
     <div class="row msearch"><input class="search" id="dq" type="search" placeholder="Medikament oder Indikation" aria-label="Medikamente oder Indikation suchen, z.B. Krampf, Schmerz, Kind"></div>
-    <details class="panel pat patbar ${patOdd(p) ? 'patodd' : ''}"><summary class="patsum"><span class="note" id="pTxt">Berechnet für: ${esc(patTxt(p))}</span><span class="psedit"></span></summary>${patFields(true)}
-      <div class="patfoot"><label class="pchk sm"><input type="checkbox" data-k="hyperkap" ${S.hyperkap ? 'checked' : ''}> Hyperkapnierisiko</label><button type="button" class="btn ghost sm" id="pReset">Zurücksetzen</button></div>
+    <div class="panel patq" id="patq" role="group" aria-labelledby="patqt" hidden></div>
+    <details class="panel pat patbar ${patOdd(p) ? 'patodd' : patSet() ? 'patset' : ''}"><summary class="patsum"><span class="note" id="pTxt">${esc(patLine(p))}</span><span class="psedit"></span></summary>${patFields(true)}
+      <div class="patfoot"><label class="pchk sm"><input type="checkbox" data-k="hyperkap" ${S.hyperkap ? 'checked' : ''}> Hyperkapnierisiko</label><button type="button" class="btn ghost sm" id="pReset">Neuer Patient</button></div>
     </details>
     <div class="row frow"><button type="button" class="btn sm" id="fAll">Alle Ordner öffnen</button></div>
     <div id="dsearch" class="drugs"></div>
@@ -34633,22 +34727,22 @@ window.ET = window.ET || {};
         S[el.dataset.k] = el.type === 'checkbox' ? el.checked : el.value;
         // neues Alter / Gewicht: Häkchen „Kind“ wieder automatisch aus Alter / Gewicht ableiten
         if (['age', 'kg', 'unit'].includes(el.dataset.k)) S.kid = {};
-        saveS(); refresh(el);
+        touchPat(); refresh(el);
       });
     });
     // Antwort auf die Rückfrage (16–17 Jahre): gilt für dieses Medikament, alle offenen Stellen neu
     const bindKidSet = (root) => $$('[data-kidset]', root).forEach(b => b.onclick = () => {
-      S.kid = S.kid || {}; S.kid[b.dataset.d] = b.dataset.kidset === '1'; saveS();
+      S.kid = S.kid || {}; S.kid[b.dataset.d] = b.dataset.kidset === '1'; touchPat();
       $$(`details.drug[open][data-id="${b.dataset.d}"]`).forEach(fillBody);
     });
     const fillBody = (el) => {
       const d = DRUGS.find(x => x.id === el.dataset.id), body = el.querySelector('.dbody'), fid = el.dataset.f;
       body.innerHTML = el.open ? drugBody(d, patient(), fid, el.dataset.fs || null) : '';
-      $$('.dsch .chip', body).forEach(b => b.onclick = () => { S.pick[fid + ':' + d.id] = b.dataset.s; S.pick[d.id] = b.dataset.s; saveS(); fillBody(el); });
+      $$('.dsch .chip', body).forEach(b => b.onclick = () => { S.pick[pickKey(fid, d.id, el.dataset.fs)] = b.dataset.s; S.pick[d.id] = b.dataset.s; saveS(); fillBody(el); });
       bindPat(body);
       // „Kind“ gilt für dieses Medikament überall (alle offenen Stellen neu berechnen)
       $$('[data-kid]', body).forEach(cb => cb.onchange = () => {
-        S.kid = S.kid || {}; S.kid[d.id] = cb.checked; saveS();
+        S.kid = S.kid || {}; S.kid[d.id] = cb.checked; touchPat();
         $$(`details.drug[open][data-id="${d.id}"]`).forEach(fillBody);
       });
       bindKidSet(body);
@@ -34662,7 +34756,9 @@ window.ET = window.ET || {};
     // Eingabe geändert: alle anderen Felder angleichen, Ergebnisse neu rechnen (Fokus bleibt im Feld)
     function refresh(src) {
       const p = patient();
-      $('#pTxt').textContent = `Berechnet für: ${patTxt(p)}`; const pb = $('#pTxt').closest('.patbar'); if (pb) pb.classList.toggle('patodd', patOdd(p));
+      $('#pTxt').textContent = patLine(p); const pb = $('#pTxt').closest('.patbar'), er = $('#patErr'); if (pb) { pb.classList.toggle('patodd', patOdd(p)); pb.classList.toggle('patset', !patOdd(p) && patSet()); }
+      if (er) { const t = p.bad.map(b => b.t).join(' '); er.hidden = !t; if (er.textContent !== t) er.textContent = t; }
+      ['age', 'kg'].forEach(k => $$(`[data-k="${k}"]`).forEach(el => el.setAttribute('aria-invalid', p.bad.some(b => b.k === k))));
       $$('[data-k]').forEach(el => {
         if (el === src) return; const v = S[el.dataset.k];
         if (el.type === 'checkbox') el.checked = !!v; else el.value = v == null ? '' : v;
@@ -34675,7 +34771,7 @@ window.ET = window.ET || {};
           // Häkchen / Rückfrage neu zeichnen (Alter kann sich geändert haben)
           const kb = el.querySelector('.kidrow'), html = kidBoxHTML(d, w.dataset.s);
           if (kb) kb.outerHTML = html || ''; else if (html) w.insertAdjacentHTML('beforebegin', html);
-          $$('[data-kid]', el).forEach(cb => cb.onchange = () => { S.kid = S.kid || {}; S.kid[d.id] = cb.checked; saveS(); $$(`details.drug[open][data-id="${d.id}"]`).forEach(fillBody); });
+          $$('[data-kid]', el).forEach(cb => cb.onchange = () => { S.kid = S.kid || {}; S.kid[d.id] = cb.checked; touchPat(); $$(`details.drug[open][data-id="${d.id}"]`).forEach(fillBody); });
           bindKidSet(el);
         }
         $$('.dsch .chip, .dsch1', el).forEach(b => { const o = b.querySelector('.cdose'), h = chipDose(d, b.dataset.s); if (o) o.outerHTML = h; else if (h) b.insertAdjacentHTML('beforeend', h); });   // Chip-Dosis nach Patientenänderung
@@ -34691,25 +34787,34 @@ window.ET = window.ET || {};
       });
     };
     bindPat($('.pat'));
+    // F5: nach einer Stunde fragt die Zeile nach, bis eine Antwort kommt; der alte Patient gilt solange weiter
+    const askPat = () => { const q = $('#patq'), bar = $('details.patbar'); if (!q || !bar) { patHook = null; return; }
+      const on = patStale(); if (on === !q.hidden) return;
+      q.innerHTML = on ? patAskHTML() : ''; q.hidden = !on; bar.hidden = on;
+      $$('[data-pat]', q).forEach(b => b.onclick = () => { if (b.dataset.pat === 'neu') { newPat(); bar.open = true; } else touchPat();
+        refresh(null); askPat(); const s = bar.querySelector('summary'); if (s) s.focus({ preventScroll: true }); }); };
+    patHook = askPat; askPat();
     $$('#dfold details.drug').forEach(bindDrug);
     $$('#dfold details.folder, #dfold details.ind').forEach(f => f.addEventListener('toggle', () => { S.fopen = S.fopen.filter(x => x !== f.dataset.f); if (f.open) S.fopen.push(f.dataset.f); saveS(); }));
-    $('#pReset').onclick = () => { Object.assign(S, { age: '', unit: 'j', kg: '', preg: false, hyperkap: false, kid: {} }); saveS(); ET.render(); };
+    $('#pReset').onclick = () => { newPat(); ET.render(); };
     // „Alle Ordner öffnen“ öffnet Bereiche und Indikationen
     const setAll = (on) => { $$('#dfold details.folder, #dfold details.ind').forEach(f => { f.open = on; }); S.fopen = on ? $$('#dfold [data-f]').filter(x => x.matches('.folder, .ind')).map(x => x.dataset.f) : []; saveS(); };
     const anyShut = () => $$('#dfold details.folder, #dfold details.ind').some(f => !f.open), fLbl = () => { $('#fAll').textContent = anyShut() ? 'Alle Ordner öffnen' : 'Alle schließen'; };   // ein Umschalter (Impeccable Kritik 5, F41)
     $('#fAll').onclick = () => { setAll(anyShut()); fLbl(); }; fLbl();
     $$('#dfold details.folder, #dfold details.ind').forEach(f => f.addEventListener('toggle', fLbl));
-    // Suche: flache Trefferliste A–Z (jedes Medikament einmal), Ordner ausgeblendet
+    // Suche: flache Trefferliste (jedes Medikament einmal), Ordner ausgeblendet. Seit Kritik 21 (F2) dieselbe Suche wie im Tab Einsatz: mehrere Wörter,
+    // Alltagswörter („Asthma“, „STEMI“) → alle Medikamente des BPR in dessen Reihenfolge, mit der passenden Anwendung
+    const MIDX = drugIndex();
     $('#dq').oninput = () => {
-      const q = $('#dq').value.trim().toLowerCase().replace(/glukos/g, 'glucos');   // „Glukose“ findet „Glucose“
+      const q = $('#dq').value.trim();
       $('#dfold').hidden = !!q; $('.msearch').classList.toggle('searching', !!q);
-      const hits = q ? items.filter(d => [d.name, d.wirkstoff, d.gruppe, ...(d.ind || []), ...(d.bpr || []).map(b => b.t), ...(X.D[d.id] || []).map(s => s.l), dnote(d.id)].join(' ').toLowerCase().includes(q) || ET.tradeName(d, q)).sort((a, b) => !!ET.tradeName(b, q) - !!ET.tradeName(a, q)) : [];
+      const hits = q ? searchHits(MIDX, q).map(e => ({ d: e.drug, t: themeOf(q, e) || {} })) : [];
       // keine Treffer: ähnliche Namen vorschlagen und zurück zur Liste A–Z (Impeccable F18)
-      const near = () => { const w = q.slice(0, 3), tok = (d) => [d.name, d.wirkstoff, ...d.handel].join(' ').toLowerCase().split(/[\s(),/-]+/);
+      const near = () => { if (foreign(q)) return []; const w = fold(q).slice(0, 3), tok = (d) => [d.name, d.wirkstoff, ...d.handel].join(' ').toLowerCase().split(/[\s(),/-]+/);
         const st = items.filter(d => tok(d).some(t => t.startsWith(w)));
         return (st.length ? st : w.length > 2 ? items.filter(d => tok(d).some(t => t.includes(w))) : []).slice(0, 5); };
-      const none = () => { const n = near(); return `<div class="empty dnone"><p>Kein Medikament zu „${esc($('#dq').value.trim())}“ gefunden.</p>${n.length ? `<p>Meintest du: ${n.map(d => `<button type="button" class="chip" data-dq="${esc(d.name)}">${esc(d.name)}</button>`).join(' ')}</p>` : ''}<button type="button" class="btn sm" id="dqAll">Alle Medikamente A–Z zeigen</button></div>`; };
-      $('#dsearch').innerHTML = q ? (hits.length ? hits.map(d => drugDetails(d, 'suche', null, '', ET.tradeName(d, q))).join('') : none()) : '';
+      const none = () => { const n = near(); return `<div class="empty dnone"><p>${esc(foreign(q) || `Kein Medikament zu „${q}“ gefunden.`)}</p>${n.length ? `<p>Meintest du: ${n.map(d => `<button type="button" class="chip" data-dq="${esc(d.name)}">${esc(d.name)}</button>`).join(' ')}</p>` : ''}<button type="button" class="btn sm" id="dqAll">Alle Medikamente A–Z zeigen</button></div>`; };
+      $('#dsearch').innerHTML = q ? (hits.length ? hits.map(({ d, t }) => drugDetails(d, 'suche', t.a, t.note, ET.tradeName(d, q))).join('') : none()) : '';
       $$('#dsearch details.drug').forEach(bindDrug);
       $$('#dsearch [data-dq]').forEach(b => b.onclick = () => { $('#dq').value = b.dataset.dq; $('#dq').oninput(); });
       const all = $('#dqAll'); if (all) all.onclick = () => { $('#dq').value = ''; $('#dq').oninput(); const f = $('#dfold details.folder[data-f="alle"]'); if (f) { f.open = true; f.scrollIntoView({ block: 'start' }); } };
@@ -34795,10 +34900,23 @@ window.ET = window.ET || {};
   route(/^\/anwendung$/, () => { location.replace('#/einsatz-ordner'); }); // alter Link (Version 1.26)
   // ======================= Einsatz-Suche (Schritt 29 Teil 6): eine Suche über Medikamente, Scores, Algorithmen und Invasiv =======================
   // Index wird beim Öffnen des Tabs gebaut (Daten sind dann alle geladen). Treffer: Name beginnt mit … > Name enthält … > Inhalt enthält …
-  const fold = (t) => String(t || '').toLowerCase().replace(/ß/g, 'ss').normalize('NFD').replace(/[̀-ͯ]/g, '');
+  const fold = (t) => String(t || '').toLowerCase().replace(/ß/g, 'ss').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/glukos/g, 'glucos');   // „Glukose“ findet „Glucose“ (wie wFold in js/lernen.js)
   const flat = (v) => Array.isArray(v) ? v.join(' ') : v || '';
+  // Kritik 21, F2/F4: Alltagswörter je BPR (data/suchworte.js). th = [{ w, z, s, l: [{ k: Link, a: Anwendung, note }] }]
+  const SU = window.ET_SUCH || { THEMEN: [], MEHR: {}, FREMD: [] }, sTok = (t) => fold(t).split(/\s+/).filter(Boolean);
+  const TH = SU.THEMEN.map(t => ({ s: t.s, w: sTok(t.w), z: sTok(t.z), l: t.l.map(x => { if (x[0] === '#') return { k: x };
+    const [id, a] = x.split(':'), d = DRUGS.find(y => y.id === id); return { k: '#/einsatz/' + id, a: a || null, note: d && ((d.bpr || []).find(b => b.s === t.s) || {}).note || '' }; }) }));
+  const hitTok = (q, l) => l.some(w => w === q || (q.length > 2 && w.startsWith(q)));
+  // Themen zur Eingabe: jedes Wort gehört zum Thema, mindestens eines davon ist ein Hauptwort
+  const themes = (q) => { const ws = sTok(q); return ws.length ? TH.filter(t => ws.some(w => hitTok(w, t.w)) && ws.every(w => hitTok(w, t.w) || hitTok(w, t.z))) : []; };
+  const themeOf = (q, e) => { for (const t of themes(q)) { const x = t.l.find(y => y.k === e.href); if (x) return x; } return null; };
+  // Reihenfolge: zuerst Algorithmen, Scores und Maßnahmen, dann die Medikamente in der Reihenfolge des BPR
+  const themeRank = (q) => { const m = new Map(), l = themes(q).flatMap(t => t.l), dr = (x) => x.k.startsWith('#/einsatz/'); l.filter(x => !dr(x)).concat(l.filter(dr)).forEach(x => { if (!m.has(x.k)) m.set(x.k, m.size); }); return m; };
+  const themeWords = (href) => TH.filter(t => t.l.some(x => x.k === href)).map(t => t.w.concat(t.z).join(' ')).concat(SU.MEHR[href] || []).join(' ');
+  const foreign = (q) => { const w = fold(q).trim(); return (SU.FREMD.find(f => f.w.some(x => w.length > 4 && (x.startsWith(w) || w.startsWith(x)))) || {}).t || ''; };
+  const drugIndex = () => searchIndex().filter(e => e.drug);
   function searchIndex() {
-    const out = [], add = (type, icon, name, sub, href, extra, low) => out.push({ type, icon, name, sub, href, low, n: fold(name), t: fold([name, sub, extra].join(' ')) });
+    const out = [], add = (type, icon, name, sub, href, extra, low) => out.push({ type, icon, name, sub, href, low, n: fold(name), t: fold([name, sub, extra, themeWords(href)].join(' ')) });
     DRUGS.forEach(d => add('Medikament', '💊', d.name, d.gruppe || '', '#/einsatz/' + d.id, [d.wirkstoff, flat(d.ind), (d.bpr || []).map(b => b.t).join(' '), (X.D[d.id] || []).map(s => s.l).join(' '), dnote(d.id), d.handel.join(' '), d.handel.map(ET.nameKey).join(' ')].join(' ')));
     out.forEach((e, i) => { e.drug = DRUGS[i]; });   // für den Handelsnamen am Treffer
     const SCH = (window.ET_SCHEMATA || { S: [] }).S, REF = window.ET_SCORES || [];
@@ -34813,11 +34931,11 @@ window.ET = window.ET || {};
     return out;
   }
   function searchHits(IDX, q) {
-    const words = fold(q).split(/\s+/).filter(Boolean); if (!words.length) return [];
+    const words = fold(q).split(/\s+/).filter(Boolean), rank = themeRank(q), pos = (e) => rank.has(e.href) ? rank.get(e.href) : 99; if (!words.length) return [];
     return IDX.filter(e => words.every(w => e.t.includes(w)) || (words.length === 1 && e.drug && ET.tradeName(e.drug, q)))
       // Gleichstand: wie oft die Suchwörter im Inhalt vorkommen (zentrale Treffer zuerst, z.B. „Krampf“ → Midazolam vor Ibuprofen), dann A–Z
-      .map(e => ({ e, r: e.n.startsWith(words[0]) || (e.drug && ET.tradeName(e.drug, q)) ? 3 : words.every(w => e.n.includes(w)) ? 2 : 1, k: words.reduce((s, w) => s + e.t.split(w).length - 1, 0) }))
-      .sort((a, b) => (a.e.low ? 1 : 0) - (b.e.low ? 1 : 0) || b.r - a.r || b.k - a.k || a.e.name.localeCompare(b.e.name, 'de')).map(x => x.e);
+      .map(e => ({ e, r: e.n.startsWith(words[0]) || (e.drug && ET.tradeName(e.drug, q)) ? 3 : rank.has(e.href) ? 2.5 : words.every(w => e.n.includes(w)) ? 2 : 1, k: words.reduce((s, w) => s + e.t.split(w).length - 1, 0) }))
+      .sort((a, b) => (a.e.low ? 1 : 0) - (b.e.low ? 1 : 0) || b.r - a.r || pos(a.e) - pos(b.e) || b.k - a.k || a.e.name.localeCompare(b.e.name, 'de')).map(x => x.e);
   }
   // Kritik 14, F11: keine Treffer → ähnliche Wörter aus den Titeln vorschlagen („morfin“ → Morphin, „adrenalni“ → Adrenalin).
   // Abstand = Tippfehler (ersetzen, einfügen, löschen, zwei Buchstaben vertauscht); nur Vorschläge, die selbst Treffer bringen.
@@ -34848,7 +34966,7 @@ window.ET = window.ET || {};
       if (!res.some(r => fold(r) === fold(s)) && searchHits(IDX, s).length) res.push(s); if (res.length >= max) break; }
     return res;
   }
-  const noneHTML = (IDX, q, hint, more) => { const s = suggest(IDX, q, 3, more);
+  const noneHTML = (IDX, q, hint, more) => { const fr = foreign(q); if (fr) return `<p class="empty">${esc(fr)}</p>`; const s = suggest(IDX, q, 3, more);
     return `<p class="empty">Nichts gefunden zu „${esc(q)}“.${s.length ? '' : ' ' + hint}</p>` + (s.length ? `<p class="esugg"><span>Meintest du:</span> ${s.map(x => `<button type="button" class="chip" data-sq="${esc(x)}">${esc(x)}</button>`).join('')}</p>` : ''); };
   const bindSugg = (box, inp, draw) => box.querySelectorAll('[data-sq]').forEach(b => b.onclick = () => { inp.value = b.dataset.sq; draw(); });
   route(/^\/einsatz-ordner$/, () => {
@@ -34858,6 +34976,7 @@ window.ET = window.ET || {};
       <div class="esearch"><input class="search" id="eq" type="search" enterkeyhint="go" autocomplete="off" placeholder="Medikament, Score, Maßnahme …" aria-label="Im Einsatz-Tab suchen" aria-controls="ehits"></div>
       <div id="ehits" aria-live="polite"></div>
       <div id="ehub">
+      <div class="epat" id="epat" role="group" aria-label="Eingestellter Patient" hidden></div>
       ${(() => { const rec = (ET.P.recent || []).map(h => IDX.find(e => e.href === h)).filter(Boolean).slice(0, 4);   // „Zuletzt“ (Impeccable Kritik 2, F16)
         return rec.length ? `<nav class="erecent" aria-label="Zuletzt nachgeschlagen"><span class="note">Zuletzt</span>${rec.map(e => `<a class="chip" href="${e.href}"><span class="ii" aria-hidden="true">${ET.ico(e.icon)}</span> ${esc(e.name)}</a>`).join('')}</nav>` : ''; })()}
       ${ET.hubGroup('Medikamente & Scores', [
@@ -34873,12 +34992,20 @@ window.ET = window.ET || {};
       ])}</div>`;
     const inp = $('#eq');
     let hits = [], WIDX = null;
+    const goTo = (e) => { const t = e.drug && themeOf(inp.value, e); return e.href + (t && t.a ? '/' + t.a : ''); };
+    // F5: eingestellten Patienten schon hier zeigen; nach einer Stunde als Frage
+    const showPat = () => { const b = $('#epat'); if (!b) { patHook = null; return; }
+      b.hidden = !patSet(); b.classList.toggle('patq', patStale());
+      b.innerHTML = b.hidden ? '' : patStale() ? patAskHTML() : `<a href="#/einsatz">Eingestellter Patient: ${esc(patNow(patient()))}</a><button type="button" class="btn sm" data-pat="neu">Neuer Patient</button>`;
+      $$('[data-pat]', b).forEach(x => x.onclick = () => { if (x.dataset.pat === 'neu') newPat(); else touchPat(); showPat(); const f = $('a', b) || $('#ehub a'); if (f) f.focus({ preventScroll: true }); }); };
+    patHook = showPat; showPat();
     const draw = () => {
       const q = inp.value.trim();
       $('#ehub').hidden = !!q;
       hits = q ? searchHits(IDX, q) : [];
       // Kritik 13, F19: Krankheitsbilder (BPR-Vorgehen) als eigene Gruppe unter den Treffern, höchstens 3 – Medikamente / Scores bleiben oben
-      const mainH = hits.filter(e => !e.low), kbH = hits.filter(e => e.low).slice(0, 3), tn = (e) => e.drug && ET.tradeName(e.drug, q), row = (e) => [e.href, e.icon, e.name + (tn(e) ? ` (${tn(e)})` : ''), e.type + (e.sub ? ' · ' + e.sub : '')];
+      const mainH = hits.filter(e => !e.low), kbH = hits.filter(e => e.low).slice(0, 3), tn = (e) => e.drug && ET.tradeName(e.drug, q), row = (e) => { const t = e.drug && themeOf(q, e), an = t && t.a && (X.D[e.drug.id].find(s => s.id === t.a) || {}).l, sub = t ? [an, t.note].filter(Boolean).join(' · ') : '';   // Alltagswort: gleich die passende Anwendung („Asthma“ → Bronchialobstruktion)
+        return [goTo(e), e.icon, e.name + (tn(e) ? ` (${tn(e)})` : ''), e.type + (sub || e.sub ? ' · ' + (sub || e.sub) : '')]; };
       $('#ehits').innerHTML = !q ? '' : hits.length
         ? ET.hubRows(mainH.slice(0, MAX).map(row)) + (mainH.length > MAX ? `<p class="note">${mainH.length - MAX} weitere Treffer – genauer suchen.</p>` : '')
           + (kbH.length ? `<h2 class="sh ekbh">Krankheitsbilder</h2>${ET.hubRows(kbH.map(e => [...row(e), '', 'xk']))}` : '')
@@ -34889,7 +35016,7 @@ window.ET = window.ET || {};
     };
     inp.oninput = draw;
     inp.onkeydown = (e) => {
-      if (e.key === 'Enter' && hits[0]) { e.preventDefault(); location.hash = hits[0].href; }
+      if (e.key === 'Enter' && hits[0]) { e.preventDefault(); location.hash = goTo(hits[0]); }
       else if (e.key === 'Escape') { inp.value = ''; draw(); }
     };
     const back = ET.keepSearch(inp, draw);   // Schritt 36.1: Begriff bleibt nach „Treffer → zurück“
@@ -34897,7 +35024,7 @@ window.ET = window.ET || {};
     if (!back && window.matchMedia && matchMedia('(pointer: fine)').matches) inp.focus({ preventScroll: true });
   });
 
-  Object.assign(ET, { drugNote: dnote, einsatzSearch: { searchIndex, searchHits, suggest, noneHTML, bindSugg }, comboHTML, einsatzLink, einsatzPatient: patient, doseQuiz, EINSATZ_FOLDERS: FOLDERS, EINSATZ_AREAS: AREAS });
+  Object.assign(ET, { drugNote: dnote, einsatzSearch: { searchIndex, searchHits, suggest, noneHTML, bindSugg, themeOf }, comboHTML, einsatzLink, einsatzPatient: patient, doseQuiz, EINSATZ_FOLDERS: FOLDERS, EINSATZ_AREAS: AREAS });
 })(window.ET);
 
 
@@ -38522,8 +38649,8 @@ window.ET_ANLEITUNG = {
           ['Eigene Notizen zu Fachwörtern', 'in Falltext, Frage, Kernpunkten und Musterlösung ein Wort markieren und „Notiz“ tippen; alle Notizen stehen unter Wissen → „Meine Begriffe“'],
           ['Schnelltest', 'Fall, 30 Fragen und Megacode mit Bericht']
         ] },
-        { name: 'Einsatz', href: '#/einsatz-ordner', icon: '💊', text: 'Schnell nachschlagen im Dienst. Die Suche oben findet Medikamente (auch über gängige Handelsnamen, z. B. Dormicum), Scores, Algorithmen und Maßnahmen; bei einem Tippfehler schlägt sie vor, was du meintest („Meintest du: …“). Jede Suche merkt sich deinen Begriff, solange die App offen ist: Treffer öffnen, zurück – Begriff und Treffer stehen noch da. Antippen markiert ihn, Tippen ersetzt ihn.', items: [
-          ['Medikamente & Dosisrechner', 'jede Anwendung nach SAA/BPR 2025, Dosis für Alter und Gewicht – nie über der Höchstdosis; die Kontraindikationen stehen offen über der Dosis; fehlt ein Medikament auf dem RTW Köln, steht das gleich darüber, mit Knöpfen zu den Alternativen an Bord'],
+        { name: 'Einsatz', href: '#/einsatz-ordner', icon: '💊', text: 'Schnell nachschlagen im Dienst. Die Suche oben findet Medikamente (auch über gängige Handelsnamen, z. B. Dormicum, und Alltagswörter: „Asthma“ oder „STEMI“ zeigt alle Medikamente des BPR in dessen Reihenfolge), Scores, Algorithmen und Maßnahmen; bei einem Tippfehler schlägt sie vor, was du meintest („Meintest du: …“). Jede Suche merkt sich deinen Begriff, solange die App offen ist: Treffer öffnen, zurück – Begriff und Treffer stehen noch da. Antippen markiert ihn, Tippen ersetzt ihn.', items: [
+          ['Medikamente & Dosisrechner', 'jede Anwendung nach SAA/BPR 2025, Dosis für Alter und Gewicht – nie über der Höchstdosis; die Kontraindikationen stehen offen über der Dosis; fehlt ein Medikament auf dem RTW Köln, steht das gleich darüber, mit Knöpfen zu den Alternativen an Bord; das Volumen für die Ampulle auf dem RTW steht zuerst. Alter und Gewicht bleiben eingestellt – nach einer Stunde fragt die App „Noch derselbe Patient?“'],
           ['Scores & Schemata', 'Schnellrechner: GCS, BE-FAST, NEXUS, qSOFA, NEWS2 und mehr; ganz oben <c>ABCDE nach Notfallart mit Normwerten'],
           ['Reanimation', 'ALS, PLS, Neugeborene, Post-ROSC'],
           ['Leitsymptome (BPR)', 'Dyspnoe, Brustschmerz, Synkope, Blutung, Schock, Neuro …'],

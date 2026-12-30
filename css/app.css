@@ -2104,6 +2104,18 @@ label.field:has(>input[type=checkbox]){min-height:44px;margin:0}
 .lft .lfk{display:none}.lft td.ok .lfw{color:var(--good);font-weight:700}.lft td.none .lfw{color:var(--muted)}
 .lfdef{margin:12px 0 8px;padding-left:18px;max-width:65ch}.lfdef li+li{margin-top:4px}
 @media (max-width:599px){.lft,.lft :is(caption,tbody,tfoot){display:block}.lft thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.lft tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 8px}.lft tr>th{grid-column:1/-1}.lft td{padding:0 0 10px}.lft .lfk{display:block;font-size:.8rem;font-weight:400;color:var(--muted)}}
+/* Kritik 21, Schritt 49.1: Patient im Dosisrechner – eingestellt (blau), alt (Frage statt Zeile), ungültig (ocker mit Meldung am Feld) */
+.patbar.patset{background:var(--accent-soft);border-color:color-mix(in srgb,var(--accent) 45%,var(--line))}
+.patbar .patf .paterr{flex:1 1 100%;grid-column:1/-1;font-size:.88rem}
+.pin input[aria-invalid="true"]{border-color:var(--warn);outline:1px solid var(--warn)}
+.patq{background:var(--warn-soft);border-color:color-mix(in srgb,var(--warn) 45%,var(--line));color:var(--ink)}
+#patq{position:sticky;top:calc(61px + env(safe-area-inset-top));z-index:12;padding:10px 12px;margin-bottom:12px;box-shadow:0 6px 18px rgba(20,35,43,.10)}
+.patq p{margin:0 0 8px;font-size:.94rem;line-height:1.4;overflow-wrap:anywhere}.patq .row{gap:8px;margin:0}.patq .btn{min-height:44px}
+.epat{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;margin:0 0 14px;padding:6px 12px;border:1px solid color-mix(in srgb,var(--accent) 45%,var(--line));border-radius:12px;background:var(--accent-soft);font-size:.94rem}
+.epat>a{flex:1 1 200px;display:flex;align-items:center;min-height:44px;color:var(--ink);font-weight:600;overflow-wrap:anywhere}.epat .btn{min-height:44px}
+.epat.patq{display:block;padding:10px 12px;border-color:color-mix(in srgb,var(--warn) 45%,var(--line));background:var(--warn-soft)}
+#app:has(#patq:not([hidden])) .panel.drug{scroll-margin-top:calc(230px + env(safe-area-inset-top))}
+.voff{font-size:.94em}
 /* F45: Maßstab am Streifen auf dem Handy lesbar */
 @media (max-width:599px){.strip .lds{font-size:6px;transform:translateY(1.5px)}.strip.split .lds{font-size:3.2px;transform:none}}
 .dose .dnext{margin-top:0}   /* F30 */

@@ -156,7 +156,7 @@
       { id: 'analgo', l: 'Analgosedierung mit Esketamin – i.v.', calc: (p) => {
         const d = !adult(p) && p.kg <= 50 ? 1 : (p.kg > 50 && p.age <= 60) ? 2 : 1;
         return { stop: underKg(p, 10, 'bei Analgosedierung keine Anwendung < 10 kgKG (ca. 12 Monate)') || pregKI(p), unit: 'mg', first: d, firstTxt: d === 2 ? 'Erwachsene / Jugendliche > 50 kgKG: 2 mg' : !adult(p) && p.kg <= 50 ? 'Kinder > 10 kgKG: 1 mg' : 'Pat. > 60 Jahre und / oder < 50 kgKG: 1 mg',
-          rep: NOREP, maxTot: d, maxTxt: 'SAA nennt keine Repetition', how: 'langsam i.v., zusammen mit Esketamin', conc: [['1 mg/ml', 1]] };
+          rep: NOREP, maxTot: d, maxTxt: 'SAA nennt keine Repetition', how: 'langsam i.v., zusammen mit Esketamin', conc: [['1 mg/ml', 1], ['5 mg/ml', 5]] };
       } }
     ],
     morphin: [
@@ -363,7 +363,7 @@
       }
     }
     return { ...r, scheme: sc, unit: r.unit, lo, hi, capped, maxTot: max, repRaw, repMaxN, plan,
-      vols: (r.conc || []).map(([l, c]) => ({ l, from: lo / c, to: hi / c })) };
+      vols: (r.conc || []).map(([l, c]) => ({ l, c, from: lo / c, to: hi / c })) };
   }
   // Erwartete Dosis für die k-te Gabe (0 = 1. Gabe) bei bisher gegebener Menge prev → [lo, hi] oder Grund
   function expectedDose(res, k, prev) {

@@ -18,12 +18,15 @@ window.ET_RTW = {
     ibuprofen: 'Ibuprofen ist nicht auf dem RTW (Medikamentenliste RTW). Für Kinder: Paracetamol-Zäpfchen 125 mg / 250 mg.',
     glucagon: 'Nur Glucagon 1 mg i.m. (Pulver + 1 ml Lösungsmittel), kein nasales Glucagon.',
     glukose: 'Glukose 10 % (10 g / 100 ml) und Glukose 5 % (5 g / 100 ml, nur als Trägerlösung für Amiodaron oder Magnesium).',
-    midazolam: 'Midazolam nur 5 mg/ml (Ampullen und Applikationsspritze) sowie buccale Fertigspritzen 2,5 mg / 0,5 ml – keine 1-mg/ml-Ampulle an Bord.',
+    midazolam: 'Midazolam nur 5 mg/ml (Ampullen und Applikationsspritze) sowie buccale Fertigspritzen 2,5 mg / 0,5 ml – keine 1-mg/ml-Ampulle an Bord. Die SAA nennt 1 mg/ml für i.v. und 5 mg/ml für nasal / i.m. – mit 5 mg/ml ist das Volumen i.v. nur ein Fünftel.',
     paracetamol: 'Paracetamol 10 mg/ml i.v. sowie Zäpfchen 125 mg und 250 mg.',
     predni: 'Prednisolon 250 mg (Pulver + 5 ml) und Prednison-Zäpfchen 100 mg.',
     ipra: 'Ipratropiumbromid 0,25 mg/ml (Fertiginhalat).',
     lidocain: 'Lidocain 2 % (100 mg / 5 ml).'
   },
+  // Kritik 21, F1/F3: welche Konzentration (Menge je ml, wie conc in data/dosis.js) an Bord ist – nur wo die SAA mehrere nennt.
+  // Der Dosisrechner zeigt dieses Volumen zuerst („bei 5 mg/ml (RTW)“) und die anderen als „nicht an Bord“.
+  conc: { atropin: 0.5, esketamin: 25, heparin: 5000, ipra: 0.25, midazolam: 5 },
   // Kritik 14, F3: nicht an Bord → Alternativen auf dem RTW (Chips direkt unter der Dosis); l = Beschriftung vor den Chips
   alt: {
     fentanyl: { l: 'Analgesie auf dem RTW', ids: ['nalbuphin', 'esketamin', 'paracetamol'] },
