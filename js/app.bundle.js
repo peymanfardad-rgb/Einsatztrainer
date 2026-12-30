@@ -5918,8 +5918,26 @@ window.ET_SZENARIEN = [
   const fmtRange = (lo, hi, u) => Math.abs(lo - hi) < 1e-9 ? `${n(lo)} ${u}` : `${n(lo)}–${n(hi)} ${u}`;
   const fmtDose = (res) => fmtRange(res.lo, res.hi, res.unit);
   const fmtVol = (v, per = 'ml') => Math.abs(v.from - v.to) < 1e-9 ? `${n(v.from)} ${per}` : `${n(v.from)}–${n(v.to)} ${per}`;
+  // Kritik 21, F27: Volumen, das man aufziehen kann (nur Anzeige, die mg-Dosis bleibt genau).
+  // Schritte wie auf der Spritze: < 1 ml 0,01 · 1–10 ml 0,1 · > 10 ml ganze ml. Nie über max (Höchstdosis als Volumen), dann abrunden.
+  // Weicht das um mehr als 5 % ab, zählt der halbe Schritt (1,08 → 1,05 ml); reicht auch das nicht, bleibt der genaue Wert stehen (0,055 ml).
+  function drawVol(x, max) {
+    if (!(x > 0)) return x;
+    const st = x < 1 ? 0.01 : x <= 10 ? 0.1 : 1;
+    for (const s of [st, st / 2]) {
+      const q = exact(x / s); let y = exact(Math.round(q) * s); if (max != null && y > max + 1e-9) y = exact(Math.floor(q) * s);
+      if (Math.abs(y - x) <= 0.05 * x + 1e-9) return y;
+    }
+    return exact(x);
+  }
+  // Volumen als Text: { t: '≈ 0,38 ml', genau: '0,375 ml' }, bei glatten Werten { t: '0,4 ml', genau: '' }; v = { from, to, c }, max = Höchstdosis (Menge)
+  function drawTxt(v, per = 'ml', max = null) {
+    if (per !== 'ml') return { t: fmtVol(v, per), genau: '' };
+    const m = max != null && v.c ? max / v.c : null, a = drawVol(v.from, m), b = drawVol(v.to, m), g = fmtVol(v, per), t = fmtVol({ from: a, to: b }, per);
+    return t === g ? { t, genau: '' } : { t: '≈ ' + t, genau: g };
+  }
 
-  window.ET_DOSIS = { D, IND, ROUTES, ACT_DOSE, COMBOS, COMBO_KIND, combosFor, estKg, estAge, casePatient, doseFor, expectedDose, judge, fmtDose, fmtRange, fmtVol, n, ageTxt };
+  window.ET_DOSIS = { drawVol, drawTxt, D, IND, ROUTES, ACT_DOSE, COMBOS, COMBO_KIND, combosFor, estKg, estAge, casePatient, doseFor, expectedDose, judge, fmtDose, fmtRange, fmtVol, n, ageTxt };
 })();
 
 
@@ -31324,6 +31342,18 @@ window.ET = window.ET || {};
   const tradeName = (d, q) => { const own = nameKey(d.name + ' ' + (d.wirkstoff || '')), ws = [q].concat(String(q).split(/\s+/)).map(nameKey).filter(w => w.length > 1);
     for (const w of ws) { if (own.includes(w)) return ''; const h = (d.handel || []).find(x => nameKey(x).startsWith(w)); if (h) return h; } return ''; };
   const hashId = (s) => { let h = 0; for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0; return (h >>> 0).toString(36); };
+  // ---------- Doppeltipp (Kritik 21, F37) ----------
+  // Im Fall und im Megacode: Nach einer Maßnahme oder einem geschlossenen Fenster zählt ein weiteres Tippen 350 ms lang nicht –
+  // sonst läuft „Blutdruck messen“ zweimal oder der zweite Tipp auf „Geben“ trifft den Knopf dahinter. Tastatur (detail 0) bleibt frei.
+  // Zeit = Zeitstempel des Ereignisses, also auch richtig, wenn das Zeichnen dazwischen lange dauert.
+  ET.tapSperre = 350; ET.tapTest = false;   // tapTest: der Selbsttest klickt per Skript, sonst zählen nur echte Klicks
+  let tapT = -1e9;
+  document.addEventListener('click', (e) => {
+    if (!(ET.tapTest || (e.isTrusted && e.detail > 0)) || !e.target.closest || !$('#acts, #cacts')) return;
+    if (e.timeStamp - tapT < ET.tapSperre) { e.preventDefault(); e.stopImmediatePropagation(); return; }
+    if (e.target.closest('#acts [data-a], #cacts [data-c], #cmain button, [data-step]')) tapT = e.timeStamp;
+  }, true);
+  document.addEventListener('close', (e) => { if (e.target.tagName === 'DIALOG') tapT = e.timeStamp; }, true);
   // ---------- EKG vergrößern ----------
   // Kritik 14, F13: die Kopie im Zoom bekommt eigene ids (Raster-Muster gs/gb), sonst zeigt url(#gs40) auf das Original –
   // ist das versteckt (zugeklappt, <template>), fehlt im Zoom das mm-Raster
@@ -32177,11 +32207,13 @@ window.ET = window.ET || {};
     if (!res.stop && j === 'ok' && res.maxTot != null && tot > res.maxTot * 1.1 + 1e-9) msgs.push(['err', `Höchstdosis überschritten: insgesamt ${n(tot)} ${u} (SAA: max. ${n(res.maxTot)} ${u}).`]);
     // Kritik 12, F1: deutlich zu viel (≥ doppelte erwartete Dosis oder ≥ 1,5 × Höchstdosis) → Überdosis-Wirkung im Fall
     const severe = !res.stop && ((j === 'high' && !exp.none && dz.val >= 2 * exp.hi - 1e-9) || (res.maxTot != null && tot >= 1.5 * res.maxTot - 1e-9) || (exp.none && !res.maxTot && dz.val >= (res.hi || Infinity)));
-    const cc = (res.scheme.calc(p).conc || [])[0], vol = cc ? `≙ ${n(dz.val / cc[1])} ${res.per || 'ml'} bei ${cc[0]}` : '';
+    const cc = (res.scheme.calc(p).conc || [])[0], vol = cc ? volTxt(dz.val, cc, res) : '';
     msgs.forEach(x => { x[1] = x[1].replace(/I\.E\.\./g, 'I.E.'); });   // Kritik 20, F29: kein doppelter Punkt nach „I.E.“
     return { j, msgs, given, should, name: drug.name, scheme: `${res.scheme.l} · ${nr}`, stop: res.stop, severe, vol };
   }
 
+  // Volumen zur eingegebenen Dosis, aufziehbar gerundet (Kritik 21, F27); über der Höchstdosis gilt deren Grenze nicht mehr
+  const volTxt = (val, cc, res) => { const x = val / cc[1], y = DOSIS.drawTxt({ from: x, to: x, c: cc[1] }, res.per, res.maxTot != null && val <= res.maxTot ? res.maxTot : null); return `${y.genau ? '' : '≙ '}${y.t} bei ${cc[0]}`; };
   // Kombinationen im Dialog: Sprung zum Dosis-Dialog des anderen Medikaments in diesem Fall
   function comboAct(o) {
     const vis = (id) => { const a = ACT[id]; return a && (!a.kit || [].concat(a.kit).some(k => (CASE.kits || []).includes(k))); };
@@ -32238,7 +32270,7 @@ window.ET = window.ET || {};
     const volHint = () => {
       const v = parseFloat(($('#dval').value || '').replace(',', '.')), res = DOSIS.doseFor(m.d, sid, p);
       const cc = res && (res.scheme.calc(p).conc || [])[0];
-      $('#dvol').textContent = !isNaN(v) && cc ? `≙ ${DOSIS.n(v / cc[1])} ${res.per || 'ml'} bei ${cc[0]}` : '';
+      $('#dvol').textContent = !isNaN(v) && cc ? volTxt(v, cc, res) : '';
     };
     // Gesamtmenge bisher (alle Wege dieses Medikaments, gleiche Einheit) + Hinweis bei erreichter /
     // überschrittener Höchstdosis bzw. Anzahl der Repetitionen (für die gewählte Anwendung)
@@ -33150,7 +33182,7 @@ window.ET = window.ET || {};
       const m = DOSIS.ACT_DOSE[id], sid = (typeof m.s === 'function' ? m.s(c) : m.s)[0]; if (seen.has(m.d + sid)) continue; seen.add(m.d + sid);
       const res = DOSIS.doseFor(m.d, sid, DOSIS.casePatient(c)); if (!res || res.stop || res.info || res.lo == null) continue;
       const v = (res.vols || [])[0]; const kl = v && ((/\(([^()]*\d[^()]*\/\s*ml)\)\s*$/.exec(v.l) || [])[1] || v.l);
-      out.push(`${m.lk.replace(/\s*\(.*\)$/, '')} ${DOSIS.fmtDose(res)}${v ? ` = ${DOSIS.fmtVol(v)} (${kl})` : ''}`);
+      out.push(`${m.lk.replace(/\s*\(.*\)$/, '')} ${DOSIS.fmtDose(res)}${v ? ` = ${DOSIS.drawTxt(v, res.per, res.maxTot).t} (${kl})` : ''}`);
     }
     return out.length ? ` SAA-Dosis für diesen Patienten: ${out.join('; ')}${ids.length > 1 && !s.all ? ' (eine der Möglichkeiten)' : ''}.` : '';
   }
@@ -34640,7 +34672,8 @@ window.ET = window.ET || {};
   function volHTML(d, res) {
     const on = ((window.ET_RTW || {}).conc || {})[d.id], mark = on != null && res.vols.length > 1 && res.vols.some(v => v.c === on);
     const vs = mark ? res.vols.slice().sort((a, b) => (b.c === on) - (a.c === on)) : res.vols;
-    return vs.map(v => mark && v.c !== on ? `<span class="muted voff">${esc(X.fmtVol(v, res.per))} bei ${esc(v.l)} – nicht an Bord</span>` : `<b>${esc(X.fmtVol(v, res.per))}</b> <span class="muted">bei ${esc(v.l)}${mark ? ' (RTW)' : ''}</span>`).join('<br>');
+    return vs.map(v => { const x = X.drawTxt(v, res.per, res.maxTot), g = x.genau ? `(genau ${esc(x.genau)}) ` : '';   // F27: aufziehbarer Wert zuerst
+      return mark && v.c !== on ? `<span class="muted voff">${esc(x.t)} ${g}bei ${esc(v.l)} – nicht an Bord</span>` : `<b>${esc(x.t)}</b> <span class="muted">${g}bei ${esc(v.l)}${mark ? ' (RTW)' : ''}</span>`; }).join('<br>');
   }
   function resultHTML(d, sid, p) {
     const res = X.doseFor(d.id, sid, p); if (!res) return '';
@@ -36020,6 +36053,12 @@ window.ET = window.ET || {};
     cprDraw();
     cJump($('#cmain'));   // Kritik 13, F1: Rhythmus + Entscheidung sichtbar über der unteren Leiste
   }
+  // Kritik 21, F16: nach einem falschen Schock sagen, was jetzt zu tun ist (BPR ALS / PLS: Asystolie / PEA → Epinephrin so früh wie möglich, dann alle 4 min)
+  function nachFehlschock(rh) {
+    const r = CR, adre = r.adre.length ? 'Adrenalin alle 4 min.' : `${r.access ? '' : 'Zugang legen, dann '}${cprDose('adre')} so früh wie möglich.`;
+    if (rh === 'rosc') return 'Jetzt sofort weiterdrücken. Bei organisiertem Rhythmus zuerst Puls tasten (< 10 s), nicht schocken.';
+    return `Jetzt sofort 2 min weiterdrücken. ${rh === 'pea' ? 'Bei regelmäßigen Komplexen zuerst Puls tasten; ohne Puls (PEA): ' : ''}${adre}`;
+  }
   function cprDecide(d) {
     const r = CR, rh = r.rh; cSnap({ shock: 'Defibrillieren', noshock: 'Kein Schock', pulse: 'Puls tasten', wechsel: 'Positionswechsel' }[d] || d);
     if (d === 'wechsel') { r.wechsel++; cLog('info', 'Positionswechsel', 'Neuer Drücker übernimmt nach der Analyse.'); return cprDraw(); }
@@ -36032,7 +36071,7 @@ window.ET = window.ET || {};
     if (d === 'shock') {
       r.t += 3;
       if (rh === 'vf') { r.shocks++; cLog('info', `${r.shocks}. Defibrillation`, `${RH_INFO.vf[2]}: schockbar ✓. ` + (r.s.mode === 'pls' ? `Schock mit 4 J/kg (${4 * r.s.kg} J). Sofort weiterdrücken.` : 'Schock abgegeben. Sofort weiterdrücken.')); }
-      else { r.wrong++; cErr(`Schock bei nicht schockbarem Rhythmus (${RH_INFO[rh][2]}).`); }
+      else { r.wrong++; cErr(`Schock bei nicht schockbarem Rhythmus (${RH_INFO[rh][2]}). ${nachFehlschock(rh)}`); }
     } else {
       if (rh === 'vf') { r.missed++; cErr('Kammerflimmern nicht defibrilliert!'); }
       else if (rh === 'rosc') cErr('Organisierter Rhythmus: Puls tasten (< 10 s), um einen ROSC zu erkennen.', 'warn');
@@ -36062,7 +36101,7 @@ window.ET = window.ET || {};
     const inCyc = r.phase === 'cpr' ? r.t - r.cycStart : 0;
     const ck = $('#cclock'); if (ck) ck.textContent = mmss(r.t);
     $('#cnums').innerHTML = tile('cn', 'Zyklus', r.phase === 'pre' ? '–' : r.cyc + 1, r.phase === 'cpr' && r.firstAnalysis != null ? mmss(inCyc) + ' / 2:00' : '', inCyc > 150) +
-      tile('cn', 'Schocks', r.shocks, '', false) + tile('cn', 'Adrenalin', r.adre.length, r.adre.length ? 'zuletzt ' + mmss(r.t - r.adre[r.adre.length - 1].t) + ' her' : '', false);
+      tile('cn', 'Schocks', r.shocks, r.wrong ? `+ ${r.wrong} falsch` : '', false) + tile('cn', 'Adrenalin', r.adre.length, r.adre.length ? 'zuletzt ' + mmss(r.t - r.adre[r.adre.length - 1].t) + ' her' : '', false);
     const mon = $('.cpr .monitor'); if (mon) mon.classList.toggle('nocurve', !r.shown && r.phase !== 'rosc');   // Kritik 10, F18
     const ph = r.phase;
     let main = '';
@@ -36170,7 +36209,7 @@ window.ET = window.ET || {};
       <section class="panel"><h2 class="sh">Ergebnis</h2><div class="score">${pts}<small> / ${max} Punkte</small></div>
         <div class="meter"><i class="${pct >= 85 ? 'good' : pct >= 65 ? 'warn' : 'bad'}" style="width:${pct}%"></i></div>
         <div class="verdict">${pct} %${nb ? ' <span class="tag good">Neuer Bestwert</span>' : erst ? ' <span class="tag">Erster Versuch</span>' : ''}</div>
-        <p class="note">Ausgangsrhythmus: ${({ vf: 'Kammerflimmern (schockbar)', asys: 'Asystolie (nicht schockbar)', pea: 'PEA (nicht schockbar)' })[s.rh] || s.rh} · ${r.roscT != null ? `ROSC nach ${mmss(r.roscT)}` : 'Kein ROSC'} · ${r.shocks} Schocks · ${r.adre.length}× Adrenalin · ${r.cyc} Zyklen${errN ? ` · ${errN} Fehler (je −2)` : ''}</p>
+        <p class="note">Ausgangsrhythmus: ${({ vf: 'Kammerflimmern (schockbar)', asys: 'Asystolie (nicht schockbar)', pea: 'PEA (nicht schockbar)' })[s.rh] || s.rh} · ${r.roscT != null ? `ROSC nach ${mmss(r.roscT)}` : 'Kein ROSC'} · ${r.shocks} Schocks${r.wrong ? ` + ${r.wrong} falsch` : ''} · ${r.adre.length}× Adrenalin · ${r.cyc} Zyklen${errN ? ` · ${errN} Fehler (je −2)` : ''}</p>
         <div class="row"><a class="btn primary" href="#/reanimation/megacode/${s.id}" id="cagain">Nochmal</a><a class="btn" href="#/reanimation/megacode">Andere Szenarien</a></div></section>
       ${algo ? `<details class="panel"><summary><b>${esc(algo.name)}</b> (BPR S. ${esc(algo.s)})</summary>${algoFacts(algo)}</details>` : ''}
     </div><div class="stack">
@@ -38752,7 +38791,7 @@ window.ET_ANLEITUNG = {
           ['Schnelltest', 'Fall, 30 Fragen und Megacode mit Bericht']
         ] },
         { name: 'Einsatz', href: '#/einsatz-ordner', icon: '💊', text: 'Schnell nachschlagen im Dienst. Die Suche oben findet Medikamente (auch über gängige Handelsnamen, z. B. Dormicum, und Alltagswörter: „Asthma“ oder „STEMI“ zeigt alle Medikamente des BPR in dessen Reihenfolge), Scores, Algorithmen und Maßnahmen; bei einem Tippfehler schlägt sie vor, was du meintest („Meintest du: …“). Jede Suche merkt sich deinen Begriff, solange die App offen ist: Treffer öffnen, zurück – Begriff und Treffer stehen noch da. Antippen markiert ihn, Tippen ersetzt ihn.', items: [
-          ['Medikamente & Dosisrechner', 'jede Anwendung nach SAA/BPR 2025, Dosis für Alter und Gewicht – nie über der Höchstdosis; die Kontraindikationen stehen offen über der Dosis; fehlt ein Medikament auf dem RTW Köln, steht das gleich darüber, mit Knöpfen zu den Alternativen an Bord; das Volumen für die Ampulle auf dem RTW steht zuerst. Alter und Gewicht bleiben eingestellt – nach einer Stunde fragt die App „Noch derselbe Patient?“'],
+          ['Medikamente & Dosisrechner', 'jede Anwendung nach SAA/BPR 2025, Dosis für Alter und Gewicht – nie über der Höchstdosis; die Kontraindikationen stehen offen über der Dosis; fehlt ein Medikament auf dem RTW Köln, steht das gleich darüber, mit Knöpfen zu den Alternativen an Bord; das Volumen für die Ampulle auf dem RTW steht zuerst, gerundet auf das, was du aufziehen kannst („≈ 0,38 ml“), der genaue Wert daneben. Alter und Gewicht bleiben eingestellt – nach einer Stunde fragt die App „Noch derselbe Patient?“'],
           ['Scores & Schemata', 'Schnellrechner: GCS, BE-FAST, NEXUS, qSOFA, NEWS2 und mehr; ganz oben <c>ABCDE nach Notfallart mit Normwerten'],
           ['Reanimation', 'ALS, PLS, Neugeborene, Post-ROSC'],
           ['Leitsymptome (BPR)', 'Dyspnoe, Brustschmerz, Synkope, Blutung, Schock, Neuro …'],

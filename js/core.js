@@ -336,6 +336,18 @@ window.ET = window.ET || {};
   const tradeName = (d, q) => { const own = nameKey(d.name + ' ' + (d.wirkstoff || '')), ws = [q].concat(String(q).split(/\s+/)).map(nameKey).filter(w => w.length > 1);
     for (const w of ws) { if (own.includes(w)) return ''; const h = (d.handel || []).find(x => nameKey(x).startsWith(w)); if (h) return h; } return ''; };
   const hashId = (s) => { let h = 0; for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0; return (h >>> 0).toString(36); };
+  // ---------- Doppeltipp (Kritik 21, F37) ----------
+  // Im Fall und im Megacode: Nach einer Maßnahme oder einem geschlossenen Fenster zählt ein weiteres Tippen 350 ms lang nicht –
+  // sonst läuft „Blutdruck messen“ zweimal oder der zweite Tipp auf „Geben“ trifft den Knopf dahinter. Tastatur (detail 0) bleibt frei.
+  // Zeit = Zeitstempel des Ereignisses, also auch richtig, wenn das Zeichnen dazwischen lange dauert.
+  ET.tapSperre = 350; ET.tapTest = false;   // tapTest: der Selbsttest klickt per Skript, sonst zählen nur echte Klicks
+  let tapT = -1e9;
+  document.addEventListener('click', (e) => {
+    if (!(ET.tapTest || (e.isTrusted && e.detail > 0)) || !e.target.closest || !$('#acts, #cacts')) return;
+    if (e.timeStamp - tapT < ET.tapSperre) { e.preventDefault(); e.stopImmediatePropagation(); return; }
+    if (e.target.closest('#acts [data-a], #cacts [data-c], #cmain button, [data-step]')) tapT = e.timeStamp;
+  }, true);
+  document.addEventListener('close', (e) => { if (e.target.tagName === 'DIALOG') tapT = e.timeStamp; }, true);
   // ---------- EKG vergrößern ----------
   // Kritik 14, F13: die Kopie im Zoom bekommt eigene ids (Raster-Muster gs/gb), sonst zeigt url(#gs40) auf das Original –
   // ist das versteckt (zugeklappt, <template>), fehlt im Zoom das mm-Raster

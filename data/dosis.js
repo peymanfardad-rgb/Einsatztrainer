@@ -386,6 +386,24 @@
   const fmtRange = (lo, hi, u) => Math.abs(lo - hi) < 1e-9 ? `${n(lo)} ${u}` : `${n(lo)}–${n(hi)} ${u}`;
   const fmtDose = (res) => fmtRange(res.lo, res.hi, res.unit);
   const fmtVol = (v, per = 'ml') => Math.abs(v.from - v.to) < 1e-9 ? `${n(v.from)} ${per}` : `${n(v.from)}–${n(v.to)} ${per}`;
+  // Kritik 21, F27: Volumen, das man aufziehen kann (nur Anzeige, die mg-Dosis bleibt genau).
+  // Schritte wie auf der Spritze: < 1 ml 0,01 · 1–10 ml 0,1 · > 10 ml ganze ml. Nie über max (Höchstdosis als Volumen), dann abrunden.
+  // Weicht das um mehr als 5 % ab, zählt der halbe Schritt (1,08 → 1,05 ml); reicht auch das nicht, bleibt der genaue Wert stehen (0,055 ml).
+  function drawVol(x, max) {
+    if (!(x > 0)) return x;
+    const st = x < 1 ? 0.01 : x <= 10 ? 0.1 : 1;
+    for (const s of [st, st / 2]) {
+      const q = exact(x / s); let y = exact(Math.round(q) * s); if (max != null && y > max + 1e-9) y = exact(Math.floor(q) * s);
+      if (Math.abs(y - x) <= 0.05 * x + 1e-9) return y;
+    }
+    return exact(x);
+  }
+  // Volumen als Text: { t: '≈ 0,38 ml', genau: '0,375 ml' }, bei glatten Werten { t: '0,4 ml', genau: '' }; v = { from, to, c }, max = Höchstdosis (Menge)
+  function drawTxt(v, per = 'ml', max = null) {
+    if (per !== 'ml') return { t: fmtVol(v, per), genau: '' };
+    const m = max != null && v.c ? max / v.c : null, a = drawVol(v.from, m), b = drawVol(v.to, m), g = fmtVol(v, per), t = fmtVol({ from: a, to: b }, per);
+    return t === g ? { t, genau: '' } : { t: '≈ ' + t, genau: g };
+  }
 
-  window.ET_DOSIS = { D, IND, ROUTES, ACT_DOSE, COMBOS, COMBO_KIND, combosFor, estKg, estAge, casePatient, doseFor, expectedDose, judge, fmtDose, fmtRange, fmtVol, n, ageTxt };
+  window.ET_DOSIS = { drawVol, drawTxt, D, IND, ROUTES, ACT_DOSE, COMBOS, COMBO_KIND, combosFor, estKg, estAge, casePatient, doseFor, expectedDose, judge, fmtDose, fmtRange, fmtVol, n, ageTxt };
 })();

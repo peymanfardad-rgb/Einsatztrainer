@@ -156,7 +156,8 @@ window.ET = window.ET || {};
   function volHTML(d, res) {
     const on = ((window.ET_RTW || {}).conc || {})[d.id], mark = on != null && res.vols.length > 1 && res.vols.some(v => v.c === on);
     const vs = mark ? res.vols.slice().sort((a, b) => (b.c === on) - (a.c === on)) : res.vols;
-    return vs.map(v => mark && v.c !== on ? `<span class="muted voff">${esc(X.fmtVol(v, res.per))} bei ${esc(v.l)} – nicht an Bord</span>` : `<b>${esc(X.fmtVol(v, res.per))}</b> <span class="muted">bei ${esc(v.l)}${mark ? ' (RTW)' : ''}</span>`).join('<br>');
+    return vs.map(v => { const x = X.drawTxt(v, res.per, res.maxTot), g = x.genau ? `(genau ${esc(x.genau)}) ` : '';   // F27: aufziehbarer Wert zuerst
+      return mark && v.c !== on ? `<span class="muted voff">${esc(x.t)} ${g}bei ${esc(v.l)} – nicht an Bord</span>` : `<b>${esc(x.t)}</b> <span class="muted">${g}bei ${esc(v.l)}${mark ? ' (RTW)' : ''}</span>`; }).join('<br>');
   }
   function resultHTML(d, sid, p) {
     const res = X.doseFor(d.id, sid, p); if (!res) return '';

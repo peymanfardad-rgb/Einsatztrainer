@@ -175,6 +175,12 @@ window.ET = window.ET || {};
     cprDraw();
     cJump($('#cmain'));   // Kritik 13, F1: Rhythmus + Entscheidung sichtbar über der unteren Leiste
   }
+  // Kritik 21, F16: nach einem falschen Schock sagen, was jetzt zu tun ist (BPR ALS / PLS: Asystolie / PEA → Epinephrin so früh wie möglich, dann alle 4 min)
+  function nachFehlschock(rh) {
+    const r = CR, adre = r.adre.length ? 'Adrenalin alle 4 min.' : `${r.access ? '' : 'Zugang legen, dann '}${cprDose('adre')} so früh wie möglich.`;
+    if (rh === 'rosc') return 'Jetzt sofort weiterdrücken. Bei organisiertem Rhythmus zuerst Puls tasten (< 10 s), nicht schocken.';
+    return `Jetzt sofort 2 min weiterdrücken. ${rh === 'pea' ? 'Bei regelmäßigen Komplexen zuerst Puls tasten; ohne Puls (PEA): ' : ''}${adre}`;
+  }
   function cprDecide(d) {
     const r = CR, rh = r.rh; cSnap({ shock: 'Defibrillieren', noshock: 'Kein Schock', pulse: 'Puls tasten', wechsel: 'Positionswechsel' }[d] || d);
     if (d === 'wechsel') { r.wechsel++; cLog('info', 'Positionswechsel', 'Neuer Drücker übernimmt nach der Analyse.'); return cprDraw(); }
@@ -187,7 +193,7 @@ window.ET = window.ET || {};
     if (d === 'shock') {
       r.t += 3;
       if (rh === 'vf') { r.shocks++; cLog('info', `${r.shocks}. Defibrillation`, `${RH_INFO.vf[2]}: schockbar ✓. ` + (r.s.mode === 'pls' ? `Schock mit 4 J/kg (${4 * r.s.kg} J). Sofort weiterdrücken.` : 'Schock abgegeben. Sofort weiterdrücken.')); }
-      else { r.wrong++; cErr(`Schock bei nicht schockbarem Rhythmus (${RH_INFO[rh][2]}).`); }
+      else { r.wrong++; cErr(`Schock bei nicht schockbarem Rhythmus (${RH_INFO[rh][2]}). ${nachFehlschock(rh)}`); }
     } else {
       if (rh === 'vf') { r.missed++; cErr('Kammerflimmern nicht defibrilliert!'); }
       else if (rh === 'rosc') cErr('Organisierter Rhythmus: Puls tasten (< 10 s), um einen ROSC zu erkennen.', 'warn');
@@ -217,7 +223,7 @@ window.ET = window.ET || {};
     const inCyc = r.phase === 'cpr' ? r.t - r.cycStart : 0;
     const ck = $('#cclock'); if (ck) ck.textContent = mmss(r.t);
     $('#cnums').innerHTML = tile('cn', 'Zyklus', r.phase === 'pre' ? '–' : r.cyc + 1, r.phase === 'cpr' && r.firstAnalysis != null ? mmss(inCyc) + ' / 2:00' : '', inCyc > 150) +
-      tile('cn', 'Schocks', r.shocks, '', false) + tile('cn', 'Adrenalin', r.adre.length, r.adre.length ? 'zuletzt ' + mmss(r.t - r.adre[r.adre.length - 1].t) + ' her' : '', false);
+      tile('cn', 'Schocks', r.shocks, r.wrong ? `+ ${r.wrong} falsch` : '', false) + tile('cn', 'Adrenalin', r.adre.length, r.adre.length ? 'zuletzt ' + mmss(r.t - r.adre[r.adre.length - 1].t) + ' her' : '', false);
     const mon = $('.cpr .monitor'); if (mon) mon.classList.toggle('nocurve', !r.shown && r.phase !== 'rosc');   // Kritik 10, F18
     const ph = r.phase;
     let main = '';
@@ -325,7 +331,7 @@ window.ET = window.ET || {};
       <section class="panel"><h2 class="sh">Ergebnis</h2><div class="score">${pts}<small> / ${max} Punkte</small></div>
         <div class="meter"><i class="${pct >= 85 ? 'good' : pct >= 65 ? 'warn' : 'bad'}" style="width:${pct}%"></i></div>
         <div class="verdict">${pct} %${nb ? ' <span class="tag good">Neuer Bestwert</span>' : erst ? ' <span class="tag">Erster Versuch</span>' : ''}</div>
-        <p class="note">Ausgangsrhythmus: ${({ vf: 'Kammerflimmern (schockbar)', asys: 'Asystolie (nicht schockbar)', pea: 'PEA (nicht schockbar)' })[s.rh] || s.rh} · ${r.roscT != null ? `ROSC nach ${mmss(r.roscT)}` : 'Kein ROSC'} · ${r.shocks} Schocks · ${r.adre.length}× Adrenalin · ${r.cyc} Zyklen${errN ? ` · ${errN} Fehler (je −2)` : ''}</p>
+        <p class="note">Ausgangsrhythmus: ${({ vf: 'Kammerflimmern (schockbar)', asys: 'Asystolie (nicht schockbar)', pea: 'PEA (nicht schockbar)' })[s.rh] || s.rh} · ${r.roscT != null ? `ROSC nach ${mmss(r.roscT)}` : 'Kein ROSC'} · ${r.shocks} Schocks${r.wrong ? ` + ${r.wrong} falsch` : ''} · ${r.adre.length}× Adrenalin · ${r.cyc} Zyklen${errN ? ` · ${errN} Fehler (je −2)` : ''}</p>
         <div class="row"><a class="btn primary" href="#/reanimation/megacode/${s.id}" id="cagain">Nochmal</a><a class="btn" href="#/reanimation/megacode">Andere Szenarien</a></div></section>
       ${algo ? `<details class="panel"><summary><b>${esc(algo.name)}</b> (BPR S. ${esc(algo.s)})</summary>${algoFacts(algo)}</details>` : ''}
     </div><div class="stack">
