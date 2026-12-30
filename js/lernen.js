@@ -111,7 +111,7 @@ window.ET = window.ET || {};
   const wFlat = (x) => Array.isArray(x) ? x.map(wFlat).join(' ') : x && typeof x === 'object' ? Object.values(x).map(wFlat).join(' ') : String(x == null ? '' : x);
   const wClean = (s) => String(s || '').replace(/\*\*/g, '');
   function wissenIndex() {
-    const out = [], add = (type, icon, name, sub, href, extra) => out.push({ type, icon, name: wClean(name), sub: wClean(sub), href, n: wFold(wClean(name)), t: wFold([name, sub, extra].map(wClean).join(' ')) });
+    const out = [], add = (type, icon, name, sub, href, extra, syn) => out.push({ type, icon, name: wClean(name), sub: wClean(sub), href, n: wFold(wClean(name)), t: wFold([name, sub, syn, extra].map(wClean).join(' ')), syn: syn ? wFold(syn).split(/\s+/) : null });
     Object.keys(SUBS).forEach(sid => {
       const S = SUBS[sid], t = THEMEN[sid], pg = `Themenfeld ${S.tf.n}`;
       add('Lernseite', '🎓', S.name, pg, '#/lernen/thema/' + sid, t ? [t.kurz, (t.abschnitte || []).map(a => a.t)].join(' ') : '');
@@ -124,6 +124,7 @@ window.ET = window.ET || {};
     (ET.KB || []).forEach(k => add('Krankheitsbild', '📚', k.name, k.kurz || '', '#/krankheitsbilder/zeige/' + k.id, wFlat(k)));
     (ET.KV || []).forEach(k => add('Verdachtsdiagnose', '🔎', k.name, 'Leitbefunde, DD, Red Flags', '#/klinische-bilder/zeige/' + k.id, wFlat([k.kurz, k.leit, k.dd, k.red])));   // Kritik 13, F6
     (ET.HERAN ? ET.HERAN.topics : []).forEach(h => add('Herangehensweise', '🧭', h.t, h.kurz || '', '#/herangehensweise/' + h.id, wFlat(h.abschnitte) + ' ' + (h.such || '')));
+    (ET.ekgLex ? ET.ekgLex() : []).forEach(x => add('EKG-Lexikon', '📈', x.name, x.sub, '#/ekg/lex/' + x.id, x.text, x.syn));   // Kritik 21, F11
     const fa = SCORES.find(x => x.id === 'fallen'); if (fa) add('Prüfungsfallen', '📝', fa.name, fa.kurz || '', '#/wissen/pruefungsfallen', wFlat(fa));
     Object.values(P.notizen || {}).forEach(nz => add('Mein Begriff', '🔖', nz.t, nz.n || '', '#/wissen/begriffe', ''));
     if (ET.anleitung) add('Anleitung', '📖', "So funktioniert's", 'Anleitung: Tabs, Lernen, Sicherung', '#/anleitung', ET.anleitung.plain());   // Schritt 34
@@ -133,7 +134,7 @@ window.ET = window.ET || {};
   route(/^\/wissen$/, () => {
     const her = ET.HERAN ? ET.HERAN.topics : [], herSeen = her.filter(t => (P.heranSeen || {})[t.id]).length, due = gapSet(), tf = L.felder.map(f => tfStufen(f, due)), reif = tf.reduce((s, x) => s + x.z[2], 0), nSub = tf.reduce((s, x) => s + x.n, 0);
     app().innerHTML = `<div class="pagehead"><h1>Wissen</h1><p>Nachlesen und verstehen.</p></div>
-      <div class="esearch"><input class="search" id="wq" type="search" enterkeyhint="go" autocomplete="off" placeholder="Thema, Begriff, Krankheitsbild …" aria-label="Im Tab Wissen suchen: Lernseiten, Krankheitsbilder, Herangehensweise, Prüfungsfallen, eigene Begriffe" aria-controls="whits"></div>
+      <div class="esearch"><input class="search" id="wq" type="search" enterkeyhint="go" autocomplete="off" placeholder="Thema, Begriff, Krankheitsbild …" aria-label="Im Tab Wissen suchen: Lernseiten, Krankheitsbilder, EKG-Lexikon, Herangehensweise, Prüfungsfallen, eigene Begriffe" aria-controls="whits"></div>
       <div id="whits" aria-live="polite"></div>
       <div id="whub">${ET.hubGroup('Lernen & verstehen', [
         ['#/themenfelder', '🎓', 'Themenfelder', `${L.felder.length} Bereiche: Lernseiten, Quiz, Karten · ${reif} von ${nSub} Unterthemen prüfungsreif`, '', 'hl'],
@@ -148,7 +149,7 @@ window.ET = window.ET || {};
     const inp = $('#wq'), MAX = 12, srch = ET.einsatzSearch;
     let IDX = null, EIDX = null, hits = [];
     const draw = () => {
-      const q = inp.value.trim();
+      const q = inp.value.trim(), rat = /\s/.test(q) ? 'Weniger Wörter versuchen.' : 'Andere Schreibweise versuchen.';   // Kritik 21, F18
       $('#whub').hidden = !!q;
       if (q && !IDX) IDX = wissenIndex();   // erst beim ersten Tippen aufbauen
       hits = q && srch ? srch.searchHits(IDX, q) : [];
@@ -156,7 +157,7 @@ window.ET = window.ET || {};
         hits.forEach(e => ((per[e.type] = (per[e.type] || 0) + 1) <= MAX / 2 && top.length < MAX ? top : rest).push(e)); hits = top.concat(rest); }
       $('#whits').innerHTML = !q ? '' : hits.length
         ? ET.hubRows(hits.slice(0, MAX).map(e => [e.href, e.icon, e.name, e.type + (e.sub ? ' · ' + e.sub : '')])) + (hits.length > MAX ? `<p class="note">${hits.length - MAX} weitere Treffer – genauer suchen.</p>` : '')
-        : srch && srch.noneHTML ? srch.noneHTML(IDX, q, 'Weniger Wörter versuchen.', [EIDX || (EIDX = srch.searchIndex())]) : `<p class="empty">Nichts gefunden zu „${esc(q)}“. Weniger Wörter versuchen.</p>`;
+        : srch && srch.noneHTML ? srch.noneHTML(IDX, q, rat, [EIDX || (EIDX = srch.searchIndex())]) : `<p class="empty">Nichts gefunden zu „${esc(q)}“. ${rat}</p>`;
       if (srch && srch.bindSugg) srch.bindSugg($('#whits'), inp, draw);
       if (q && srch) { if (!EIDX) EIDX = srch.searchIndex(); const n = srch.searchHits(EIDX, q).length;
         $('#whits').insertAdjacentHTML('beforeend', ET.crossSearch($('#whits'), q, n, { k: 'eq', href: '#/einsatz-ordner', tab: 'Einsatz', icon: '💊', sub: 'Medikamente, Dosis, Scores, Algorithmen, Maßnahmen' })); }

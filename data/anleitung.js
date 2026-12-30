@@ -5,7 +5,7 @@
  * Aufbau: abschnitte[] mit t (Überschrift), icon, p[] (Absätze), optional tabs[] (Rundgang), schritte[] (nummeriert),
  * links[] ([href, Text]), install: true (Installationshilfe für das aktuelle Gerät einfügen). **fett** ist erlaubt. */
 window.ET_ANLEITUNG = {
-  intro: 'Der EinsatzTrainer ist dein Übungs-Rettungswagen: Fälle wie echte Einsätze spielen, Wissen nachlesen und im Dienst schnell nachschlagen – alles nach SAA/BPR 2025 und komplett offline. Hier siehst du in drei Minuten, wie alles zusammenhängt.',
+  intro: 'Der EinsatzTrainer ist dein Übungs-Rettungswagen: Fälle wie echte Einsätze spielen, Wissen nachlesen und im Dienst schnell nachschlagen – alles nach SAA/BPR 2025 und komplett offline. Hier siehst du, wie alles zusammenhängt; tippe unten an, was dich interessiert.',
   abschnitte: [
     {
       id: 'start', icon: '📲', t: 'Installieren, offline, Updates',
@@ -20,11 +20,11 @@ window.ET_ANLEITUNG = {
     },
     {
       id: 'tabs', icon: '🧭', t: 'Die fünf Tabs',
-      p: ['Unten (am PC oben) wechselst du zwischen fünf Bereichen. Oben rechts ist dein **Profil** (auch ganz unten auf „Heute“).'],
+      p: ['Unten (am PC oben) wechselst du zwischen fünf Bereichen. Oben rechts ist dein **Profil**.'],
       tabs: [
         { name: 'Heute', href: '#/', icon: '☀️', text: 'Dein Startpunkt: beim allerersten Öffnen eine kurze Begrüßung, die verschwindet, sobald du irgendetwas lernst (Fall, Quiz, Karten …); solange du noch keinen Fall gespielt hast, steht „Ersten Fall spielen“ oben. Danach: Fall fortsetzen, Zufallsfall (ohne Titel – wie eine echte Alarmierung) – nach einem schwachen Fall zuerst „Nochmal“ –, Empfehlungen für heute und „Wiederholen“ mit Wissenslücke und fälligen Karten.' },
         { name: 'Training', href: '#/training', icon: '🚑', text: 'Selbst handeln und üben.', items: [
-          ['Fälle', 'Mit Live-Monitor – von der Alarmierung bis zur Übergabe, mit Auswertung; dazu der Ordner ⚖️ Recht, Organisation & Kommunikation mit Entscheidungs-Szenarien (Geschichte in Abschnitten, nach jedem eine Frage)'],
+          ['Fälle', 'Mit Live-Monitor – von der Alarmierung bis zur Übergabe, mit Auswertung; dazu der Ordner ⚖️ Recht, Organisation & Kommunikation mit Entscheidungs-Szenarien (Geschichte in Abschnitten, nach jedem eine Frage). Die Suche findet Fälle auch über Diagnose und Alltagswörter („Herzinfarkt“, „Unterzucker“)'],
           ['Megacode', 'Reanimation nach ALS und PLS; bei der Rhythmusanalyse liest du den Rhythmus selbst am Monitor ab – das Protokoll nennt ihn erst nach deiner Entscheidung. Du kannst jederzeit unterbrechen und später weitermachen'],
           ['EKG-Trainer', 'Rhythmus erkennen, schockbar oder nicht, STEMI lokalisieren; nach einer falschen Antwort siehst du, warum deine Wahl nicht passt'],
           ['Skill-Trainer', 'Maßnahmen Schritt für Schritt, mit den typischen Fallen; Heute und der Lernplan öffnen einen neuen Skill zuerst im Lernmodus'],
@@ -32,7 +32,7 @@ window.ET_ANLEITUNG = {
           ['Quiz gemischt', '10 Fragen aus allen Themenfeldern'],
           ['Verdachtsdiagnose üben', 'kurze Fallvignette → Verdachtsdiagnose']
         ] },
-        { name: 'Wissen', href: '#/wissen', icon: '📖', text: 'Nachlesen und verstehen. Die Suche oben findet Lernseiten, Abschnitte, Krankheitsbilder und deine eigenen Notizen.', items: [
+        { name: 'Wissen', href: '#/wissen', icon: '📖', text: 'Nachlesen und verstehen. Die Suche oben findet Lernseiten, Abschnitte, Krankheitsbilder, die Bilder im EKG-Lexikon („Kammerflimmern“, „WPW“) und deine eigenen Notizen.', items: [
           ['Themenfelder', 'Lernseiten, Quiz und Karteikarten je Themenfeld der Ausbildung; auf langen Lernseiten bleibt beim Scrollen oben eine Leiste „Inhalt“ – sie zeigt, in welchem Abschnitt du bist, und springt zu jedem anderen. Wo das Lehrbuch (Themenfeld-Kompendium) von der SAA/BPR abweicht, steht das am Ende der Lernseite unter „Abweichungen im Lehrbuch“ – oben der SAA/BPR-Wert, darunter die Lehrbuch-Angabe'],
           ['Karteikarten', 'alle Karten der App in einem Plan: fällige zuerst, dann neue; im Themenfeld nur die Karten dieses Themenfelds. Jede Frage gibt es nur einmal – passt sie zu mehreren Themenfeldern, steht sie in jedem davon und zählt überall mit'],
           ['Krankheitsbilder', 'Kompendium mit Prüfungsfragen'],

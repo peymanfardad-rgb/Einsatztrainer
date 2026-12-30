@@ -6937,6 +6937,8 @@ window.ET_RTW = {
  *      nicht die 250 mg der Anaphylaxie) oder ein Link '#/…' (Algorithmus, Score, Maßnahme, Krankheitsbild; steht vor den Medikamenten).
  *      Jedes Medikament, das im BPR dieser Seite genannt ist (data/drugs.js, Liste BPR), steht hier – der Selbsttest prüft das.
  * MEHR: weitere Suchwörter für einzelne Einträge (Link → Wörter).
+ * FAELLE: Suchwörter je Fall (id → Kürzel, Zweitnamen, Alltagswörter), nur für die Suche im Tab Training → Fälle. Titel, Alarmierung,
+ *   Szene, Diagnose und BPR-Name sind schon im Index – hier steht nur, was dort fehlt.
  * FREMD: Wirkstoffe ohne SAA, die ähnlich klingen – statt „Meintest du …“ kommt ein klarer Hinweis.
  */
 window.ET_SUCH = {
@@ -6981,6 +6983,26 @@ window.ET_SUCH = {
     '#/invasiv/nasal': 'MAD nasal Zerstäuber',
     '#/invasiv/entlastung': 'Spannungspneumothorax Spannungspneu',
     '#/invasiv/io': 'intraossär EZ-IO'
+  },
+  FAELLE: {
+    stemi: 'Herzinfarkt Myokardinfarkt ACS OMI Hinterwandinfarkt', rechtsherz: 'Herzinfarkt Myokardinfarkt ACS OMI Hinterwandinfarkt Rechtsherzinfarkt', kardiogen: 'Herzinfarkt Myokardinfarkt ACS Vorderwandinfarkt Lungenödem',
+    hypo: 'Unterzucker Unterzuckerung Diabetes', hyperglyk: 'Überzucker Überzuckerung DKA Diabetes', dka2: 'Überzucker Überzuckerung DKA Diabetes Hyperglykämie Kind Kinder Jugendlicher',
+    asthma: 'Bronchialobstruktion Bronchospastik Giemen', copd: 'Bronchialobstruktion Asthma Bronchospastik', pflegeheim: 'Lungenentzündung Bronchialobstruktion Vorhofflimmern Dehydratation',
+    anaphylaxie: 'Allergie allergische Reaktion Insektenstich anaphylaktischer Schock', aproblem: 'Quincke-Ödem Zungenschwellung Atemwegsverlegung Bradykinin',
+    fremdkoerper: 'Verschlucken Bolus Aspiration Ersticken Heimlich', tracheo: 'Atemwegsverlegung Trachealkanüle Kanüle',
+    stroke: 'Apoplex Stroke Hirninfarkt Insult Aphasie', stroke2: 'Apoplex Stroke Hirninfarkt Insult', icb: 'Hirnblutung Schlaganfall Apoplex Stroke ICB', sab: 'Hirnblutung SAB Aneurysma',
+    trauma: 'Verkehrsunfall Blutung Volumenmangel Oberschenkelbruch', becken: 'Beckenbruch Volumenmangel Blutung', beifahrerin: 'Verkehrsunfall Blutung Volumenmangel Unterschenkelbruch Tourniquet', lenker: 'Verkehrsunfall Milzriss Milzruptur Kindertrauma Kinder Volumenmangel',
+    unterschenkel: 'Verkehrsunfall Unterschenkelbruch Knochenbruch', leiter: 'Schwerverletzter Schädel-Hirn-Trauma Spannungspneu', spannungspneu: 'Pneu Spannungspneu Thoraxtrauma Entlastungspunktion Verkehrsunfall',
+    sht: 'Schädel-Hirn-Trauma Kopfverletzung Hirndruck', wirbelsaeule: 'Querschnitt Halswirbelsäule spinaler Schock Badeunfall', reiter: 'Querschnitt Brustwirbelsäule Reitunfall',
+    aorta: 'Aortendissektion Aortenaneurysma', arterie: 'Beinischämie Gefäßverschluss', lae: 'Lungenembolie LAE Thrombose', lae2: 'Lungenembolie LAE Thrombose Reanimation',
+    dehydratation: 'Dehydrierung Austrocknung Hitze Volumenmangel', hypertensiv: 'Bluthochdruck Hypertonie Hochdruckkrise Blutdruckkrise', hypothermie: 'Unterkühlung',
+    brady: 'AV-Block Schrittmacher Pacing langsamer Puls', tachy: 'VT Kammertachykardie Kardioversion', lungenoedem: 'Herzschwäche CPAP Linksherzinsuffizienz',
+    opioid: 'Überdosis Überdosierung Heroin Vergiftung Drogen Naloxon', kindopioid: 'Überdosis Überdosierung Vergiftung Naloxon Kinder', co: 'CO Rauchgas Intoxikation', alkylphosphat: 'E605 Insektizid Intoxikation',
+    krampf: 'Epilepsie epileptischer Anfall', fieberkrampf: 'Epilepsie epileptischer Anfall Kind Kinder', eklampsie: 'Krampfanfall Schwangerschaft HELLP',
+    krupp: 'Krupp Krupphusten Kind Kinder Stridor', epiglottitis: 'Kinder Kehldeckelentzündung Stridor', verbrennung: 'Brandverletzung Verbrühung', verbrennung_kind: 'Brandverletzung Verbrühung Kinder',
+    sepsis: 'Harnwegsinfekt', sepsis2: 'Sepsis Lungenentzündung', strom: 'Elektrounfall Rhythmusstörung', kolik: 'Gallensteine Gallenblase Bauchschmerzen',
+    geburt: 'Entbindung Hausgeburt Schwangerschaft', geburt2: 'Entbindung Hausgeburt Schwangerschaft', venacava: 'Schwangerschaft Synkope', atonie: 'Nachblutung Entbindung PPH', praevia: 'Schwangerschaft Plazenta', eug: 'EUG Eileiterschwangerschaft Bauchhöhlenschwangerschaft', nabelschnur: 'Schwangerschaft Geburt',
+    hypervent: 'Hyperventilation Panikattacke Angst', tamponade: 'Perikarderguss Herzbeuteltamponade Perikarditis', myokarditis: 'Myokarditis Herzmuskelentzündung Kammertachykardie', endokarditis: 'Herzinnenhautentzündung'
   },
   FREMD: [
     { w: ['noradrenalin', 'norepinephrin', 'arterenol'], t: 'Noradrenalin (Norepinephrin) hat keine SAA für Notfallsanitäter. Nicht mit Adrenalin (Epinephrin) verwechseln.' }
@@ -31782,7 +31804,7 @@ window.ET = window.ET || {};
     <p class="note">${CASES.length} Fälle${(window.ET_SZENARIEN || []).length ? ` und ${window.ET_SZENARIEN.length} Szenarien` : ''} in ${groups.length + ((window.ET_SZENARIEN || []).length ? 1 : 0)} Ordnern · ${played} gespielt${lastDebrief() ? ' · ' + lastDebLink() : ''}</p>
     <div class="chips ffilt" role="group" aria-label="Fälle filtern"><button type="button" class="chip" data-ff="neu" aria-pressed="false">Ungespielt</button>${[1, 2, 3].map(l => `<button type="button" class="chip" data-ff="l${l}" aria-pressed="false">${LVL[l][0].toUpperCase() + LVL[l].slice(1)}</button>`).join('')}</div>
     <div class="row frow"><button type="button" class="btn sm" id="fopen">Alle Ordner öffnen</button></div>
-    <div id="fsearch"></div>
+    <p class="sr-only" id="fqs" role="status"></p><div id="fsearch"></div>
     <div class="folders" id="folders">${groups.map(f => {
       const done = f.list.filter(c => P.best[c.id] != null), avg = done.length ? Math.round(done.reduce((s, c) => s + P.best[c.id], 0) / done.length) : null;
       return `<details class="panel folder" data-f="${f.id}" ${open.has(f.id) ? 'open' : ''}><summary><span class="fic" aria-hidden="true">${ET.ico(f.icon)}</span><h2 class="hb">${esc(f.name)}</h2><span class="note">${f.list.length} ${f.list.length === 1 ? 'Fall' : 'Fälle'}${done.length ? ` · ${done.length} gespielt` : ''}${avg != null ? ` · Ø ${avg} %` : ''}</span></summary>
@@ -31796,19 +31818,38 @@ window.ET = window.ET || {};
     // Kritik 12, F38: Filter (bleiben in der Sitzung) – „Noch nicht gespielt“ und eine Schwierigkeit; Szenarien nur ohne Filter
     $$('.ffilt [data-ff]').forEach(b => { const on = b.dataset.ff === 'neu' ? FFILT.neu : FFILT.lvl === +b.dataset.ff.slice(1); b.classList.toggle('on', on); b.setAttribute('aria-pressed', on);
       b.onclick = () => { if (b.dataset.ff === 'neu') FFILT.neu = !FFILT.neu; else { const l = +b.dataset.ff.slice(1); FFILT.lvl = FFILT.lvl === l ? null : l; }
-        $$('.ffilt [data-ff]').forEach(x => { const o = x.dataset.ff === 'neu' ? FFILT.neu : FFILT.lvl === +x.dataset.ff.slice(1); x.classList.toggle('on', o); x.setAttribute('aria-pressed', o); }); $('#fq').oninput(); }; });
+        chipsZeigen(); $('#fq').oninput(); }; });
+    const chipsZeigen = () => $$('.ffilt [data-ff]').forEach(x => { const o = x.dataset.ff === 'neu' ? FFILT.neu : FFILT.lvl === +x.dataset.ff.slice(1); x.classList.toggle('on', o); x.setAttribute('aria-pressed', o); });
     $('#fq').oninput = () => {
-      const q = $('#fq').value.trim().toLowerCase(), fil = FFILT.neu || FFILT.lvl != null, flat = !!q || fil;
+      const q = $('#fq').value.trim(), fil = FFILT.neu || FFILT.lvl != null, flat = !!q || fil, srch = ET.einsatzSearch;
       $('#folders').hidden = flat; $('#szfolders').hidden = flat; $('.frow').hidden = flat;
-      const hits = flat ? CASES.filter(c => (!q || [c.title, c.alarm, c.scene, c.cat, (c.dx && c.dx.opts[c.dx.ok]) || ''].join(' ').toLowerCase().includes(q)) && (!FFILT.neu || P.best[c.id] == null) && (FFILT.lvl == null || c.level === FFILT.lvl))
+      // Kritik 21, F12: gleiche Suche wie in Einsatz und Wissen – mehrere Wörter, Umlaute, Alltagswörter (data/suchworte.js, FAELLE), „Meintest du …“
+      if (q && !FIDX) FIDX = fallIndex();
+      const alle = q ? srch.searchHits(FIDX.idx, q) : [], szHits = fil ? [] : alle.filter(e => e.sz).map(e => e.sz);
+      const hits = flat ? (q ? alle.filter(e => e.c).map(e => e.c) : CASES).filter(c => (!FFILT.neu || P.best[c.id] == null) && (FFILT.lvl == null || c.level === FFILT.lvl))
         .sort((a, b) => a.level - b.level || a.title.localeCompare(b.title, 'de')) : [];
-      const szHits = q && !fil && ET.szSearch ? ET.szSearch(q) : [];
-      $('#fsearch').innerHTML = flat ? (hits.length + szHits.length ? `<p class="note" aria-live="polite">${hits.length + szHits.length} Treffer</p><div class="cards">${hits.map(caseCard).join('')}${szHits.map(ET.szCard).join('')}</div>` : '<p class="empty">Kein Fall gefunden.</p>') : '';
+      const n = hits.length + szHits.length, nur = !n && fil && (!q || alle.length);   // nur = allein der Filter verhindert Treffer
+      const treffer = (k) => k + ' Treffer';
+      $('#fsearch').innerHTML = !flat ? '' : n ? `<p class="note">${treffer(n)}</p><div class="cards">${hits.map(caseCard).join('')}${szHits.map(ET.szCard).join('')}</div>`
+        : nur ? `<div class="empty dnone"><p>${q ? `Zu „${esc(q)}“ passt mit diesem Filter kein Fall. Ohne Filter: ${treffer(alle.length)}.` : 'Kein Fall passt zu diesem Filter.'}</p><button type="button" class="btn sm" id="ffaus">Filter aufheben</button></div>`
+          : srch.noneHTML(FIDX.idx, q, /\s/.test(q) ? 'Weniger Wörter versuchen.' : 'Andere Schreibweise oder ein Symptom versuchen.', [FIDX.worte]);
+      $('#fqs').textContent = !flat ? '' : n ? treffer(n) : ($('#fsearch p') || {}).textContent || '';
+      srch.bindSugg($('#fsearch'), $('#fq'), $('#fq').oninput);
+      const aus = $('#ffaus'); if (aus) aus.onclick = () => { FFILT.neu = false; FFILT.lvl = null; chipsZeigen(); $('#fq').oninput(); const b = $('.ffilt [data-ff]'); if (b) b.focus({ preventScroll: true }); };
     };
+    $('#fq').onkeydown = (e) => { if (e.key === 'Escape') { $('#fq').value = ''; $('#fq').oninput(); } };   // wie in Einsatz und Wissen
     if (FFILT.neu || FFILT.lvl != null) $('#fq').oninput();
     ET.keepSearch($('#fq'), $('#fq').oninput);   // Schritt 36.1: Begriff bleibt nach „Fall öffnen → zurück“
   });
   const FFILT = { neu: false, lvl: null };   // Fälle-Filter (Kritik 12, F38), gilt für die Sitzung
+  // Index der Fälle-Suche (beim ersten Tippen gebaut). worte = zusätzliche Wortquelle für „Meintest du …“ (Diagnose, Alltagswörter)
+  let FIDX = null;
+  const fallIndex = () => {
+    const f = ET.searchFold, W = (window.ET_SUCH || {}).FAELLE || {}, idx = [], worte = [];
+    CASES.forEach(c => { const dx = (c.dx && c.dx.opts[c.dx.ok]) || '', w = W[c.id] || ''; idx.push({ c, name: c.title, n: f(c.title), t: f([c.title, c.alarm, c.scene, c.cat, dx, c.bpr && c.bpr.t, w].join(' ')) }); worte.push({ name: [c.cat, dx, w].join(' ') }); });
+    (window.ET_SZENARIEN || []).forEach(s => { idx.push({ sz: s, name: s.title, n: f(s.title), t: f([s.title, s.kurz, s.thema, s.szene, 'Szenario'].join(' ')) }); worte.push({ name: s.thema + ' ' + s.kurz }); });
+    return { idx, worte };
+  };
   const lvlDots = (n) => `<span class="lvl" title="Schwierigkeit: ${LVL[n]}"><span class="dots">${[1, 2, 3].map(i => `<i class="${i <= n ? 'on' : ''}"></i>`).join('')}</span>${LVL[n]}</span>`;
 
   // ======================= Fall-Engine =======================
@@ -33752,7 +33793,6 @@ window.ET = window.ET || {};
       <p class="note">Entscheidungs-Szenarien: Die Geschichte geht Schritt für Schritt weiter, nach jedem Abschnitt entscheidest du oder begründest wie in der mündlichen Prüfung.</p>
       <div class="cards">${SZ.map(card).join('')}</div></details>`;
   }
-  const search = (q) => SZ.filter(s => [s.title, s.kurz, s.thema, s.szene].join(' ').toLowerCase().includes(q));
 
   route(/^\/szenario\/([\w-]+)$/, (id) => {
     const s = byId(id);
@@ -33824,7 +33864,7 @@ window.ET = window.ET || {};
     if ($('#rneu')) $('#rneu').onclick = () => { ET.runde.del(rk); render(); };
   });
 
-  Object.assign(ET, { SZENARIEN: SZ, szValidate: validate, szFolderHTML: folderHTML, szSearch: search, szCard: card, szBest: best });
+  Object.assign(ET, { SZENARIEN: SZ, szValidate: validate, szFolderHTML: folderHTML, szCard: card, szBest: best });
 })(window.ET);
 
 
@@ -33851,22 +33891,39 @@ window.ET = window.ET || {};
     ${ET.hubGroup('Üben', ['rhythm', 'shock', 'stemi'].map(k => ['#/ekg/' + k, IC[k], MODES[k].t, `${MODES[k].d.replace(/\.$/, '')} · ${best(k)}`]))}
     ${ET.hubGroup('Nachschlagen', [['#/ekg/lex', '📖', 'Rhythmus-Lexikon', MODES.lex.d]])}`;
   });
-  route(/^\/ekg\/lex$/, () => {
+  // Kritik 21, F11: jedes Bild im Lexikon hat eine Adresse (#/ekg/lex/vf, /12-inferior, /dx-4) und steht im Index der Wissen-Suche.
+  // syn = Kürzel und Zweitnamen, die nicht im Titel stehen; EKG-Diagnosen, die es schon als Rhythmusstreifen oder 12-Kanal-Bild gibt, nur einmal
+  const LEX_SYN = { afib: 'VHF AF', afibslow: 'VHF BAA', svt: 'AVNRT Schmalkomplextachykardie', wpw: 'Delta-Welle Wolff-Parkinson-White', vt: 'VT pVT Kammertachykardie Breitkomplextachykardie', vf: 'VF KF', vffine: 'VF', asys: 'Nulllinie', pasys: 'Nulllinie', torsade: 'Spitzenumkehrtachykardie', sves: 'Supraventrikuläre Extrasystole Extrasystolen', ves: 'Ventrikuläre Extrasystole Extrasystolen', bbb: 'Rechtsschenkelblock Linksschenkelblock RSB LSB', pace: 'Schrittmacher Schrittmacher-EKG Pacer', lqt: 'QT-Verlängerung', avb2w: 'Mobitz 1', avb2m: 'Mobitz 2' };
+  const LEX_DOPPELT = /^(AV-Block|Hyperkali|Hypokali|WPW|Long-QT|Perikarditis|ST-Hebungsinfarkt)/;
+  const lexEintraege = () => {
+    const R = EKG.RHYTHMS, I = EKG.INFO, out = [];
+    (EKG.GROUPS || []).forEach(g => g[1].filter(k => I[k] && k !== 'stemi').forEach(k => out.push({ id: k, name: R[k].name, sub: g[0].split(':')[0] + (I[k].shock ? ' · schockbar' : ''), syn: LEX_SYN[k] || '', text: [I[k].f, I[k].r, I[k].p, I[k].pq, I[k].qrs, I[k].merke].join(' ') })));
+    Object.entries(EKG.INFARCT).filter(([k]) => k !== 'normal').forEach(([k, v]) => out.push({ id: '12-' + k, name: (k === 'perikard' ? '' : 'STEMI: ') + v.name, sub: '12-Kanal-EKG', syn: k === 'perikard' ? '' : 'Infarkt Herzinfarkt', text: stemiText(k) || '' }));
+    EKG_DX.forEach(([t, c, m], i) => { if (!LEX_DOPPELT.test(t)) out.push({ id: 'dx-' + i, name: t, sub: 'EKG-Diagnose', syn: '', text: c + ' ' + m }); });
+    return out;
+  };
+  ET.ekgLex = lexEintraege;
+  route(/^\/ekg\/lex(?:\/([\w-]+))?$/, (ziel) => {
     const R = EKG.RHYTHMS, I = EKG.INFO;
     app().innerHTML = `<div class="pagehead"><a class="btn ghost sm" href="#/ekg">← EKG-Trainer</a><h1>Rhythmus-Lexikon</h1></div>
     <nav class="chips lexnav">${(EKG.GROUPS || []).map((g, i) => `<button type="button" class="chip" data-lx="lx${i}">${esc(g[0])}</button>`).join('')}<button type="button" class="chip" data-lx="lx12">12-Kanal</button><button type="button" class="chip" data-lx="lxbef">Befundung</button><button type="button" class="chip" data-lx="lxdx">EKG-Diagnosen</button></nav>
-    ${(EKG.GROUPS || []).map((g, i) => `<h2 class="lexh" id="lx${i}">${esc(g[0])}</h2><div class="lex">${g[1].filter(k => I[k] && k !== 'stemi').map(k => `<section class="panel"><h3>${esc(R[k].name)} ${I[k].shock ? '<span class="tag bad">schockbar</span>' : ''}</h3><div class="strip zoomable" tabindex="0">${EKG.stripSVG(k)}</div>${crit(k)}</section>`).join('')}</div>`).join('')}
+    ${(EKG.GROUPS || []).map((g, i) => `<h2 class="lexh" id="lx${i}">${esc(g[0])}</h2><div class="lex">${g[1].filter(k => I[k] && k !== 'stemi').map(k => `<section class="panel" id="ek-${k}"><h3>${esc(R[k].name)} ${I[k].shock ? '<span class="tag bad">schockbar</span>' : ''}</h3><div class="strip zoomable" tabindex="0">${EKG.stripSVG(k)}</div>${crit(k)}</section>`).join('')}</div>`).join('')}
     <h2 class="lexh" id="lx12">12-Kanal-EKG: Infarkte und Differenzialdiagnose</h2>
     <p class="note"><b>Merke:</b> Das 12-Kanal-EKG läuft hier mit <b>50 mm/s</b> (Standard in Deutschland): 1 mm = 0,02 s, HF = 600 / große Kästchen zwischen zwei R-Zacken. Monitor- und Rhythmusstreifen laufen mit 25 mm/s: 1 mm = 0,04 s, HF = 300 / große Kästchen. Erst die Geschwindigkeit ablesen, dann messen.</p>
     <div class="lex">
-    ${Object.entries(EKG.INFARCT).filter(([k]) => k !== 'normal').map(([k, v]) => `<section class="panel"><h3>${k === 'perikard' ? '' : 'STEMI: '}${esc(v.name)}</h3><div class="strip zoomable" tabindex="0">${EKG.twelveSVG(k)}</div><p class="note">${esc(stemiText(k))}</p></section>`).join('')}</div>
+    ${Object.entries(EKG.INFARCT).filter(([k]) => k !== 'normal').map(([k, v]) => `<section class="panel" id="ek-12-${k}"><h3>${k === 'perikard' ? '' : 'STEMI: '}${esc(v.name)}</h3><div class="strip zoomable" tabindex="0">${EKG.twelveSVG(k)}</div><p class="note">${esc(stemiText(k))}</p></section>`).join('')}</div>
     <h2 class="lexh" id="lxbef">EKG systematisch befunden</h2>
     <section class="panel"><ol class="teach">${EKG_BEFUND.map(x => `<li>${esc(x)}</li>`).join('')}</ol><p class="note">Nach „Die 50 wichtigsten Fälle EKG“ (Checkliste für die EKG-Auswertung). Normwerte: PQ 0,12–0,20 s, QRS &lt; 0,12 s, HF 60–100/min.</p></section>
     <h2 class="lexh" id="lxdx">EKG-Diagnosen aus dem 12-Kanal-EKG</h2>
-    <div class="lex">${EKG_DX.map(([t, c, m]) => `<section class="panel"><h3>${esc(t)}</h3><dl class="facts"><dt>Kriterien</dt><dd>${esc(c)}</dd><dt>Merke</dt><dd class="hl">${esc(m)}</dd></dl></section>`).join('')}</div>
+    <div class="lex">${EKG_DX.map(([t, c, m], i) => `<section class="panel" id="ek-dx-${i}"><h3>${esc(t)}</h3><dl class="facts"><dt>Kriterien</dt><dd>${esc(c)}</dd><dt>Merke</dt><dd class="hl">${esc(m)}</dd></dl></section>`).join('')}</div>
     <p class="note">Quelle der Kriterien: „Die 50 wichtigsten Fälle EKG“ (Elsevier) und SAA/BPR 2025. Die Streifen werden von der App erzeugt (Schemabilder, keine Originalaufnahmen).</p>`;
     bindZoom(app());
-    $$('[data-lx]').forEach(b => b.onclick = () => { const el = document.getElementById(b.dataset.lx); if (el) el.scrollIntoView({ behavior: 'smooth' }); });
+    $$('[data-lx]').forEach(b => b.onclick = () => { const el = document.getElementById(b.dataset.lx); if (el) el.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); });
+    // Direktlink: Bild markieren, hinscrollen und die Überschrift fokussieren (zweimal, die Seite kann beim Start neu gezeichnet werden); „Zurück“ behält die Scrollposition
+    const el = ziel && document.getElementById('ek-' + ziel);
+    if (el) { el.classList.add('lexhit'); const h = location.hash, kopf = el.querySelector('h3'); kopf.setAttribute('tabindex', '-1');
+      [30, 300].forEach(ms => setTimeout(() => { if (location.hash !== h || !el.isConnected) return; const tp = el.getBoundingClientRect().top; if (tp < 0 || tp > innerHeight * 0.4) el.scrollIntoView({ block: 'start' });
+        const a = document.activeElement; if (!a || a === document.body || a.tagName === 'H1') kopf.focus({ preventScroll: true }); }, ms)); }
   });
   const crit = (k) => { const i = EKG.INFO[k]; return `<dl class="facts"><dt>Frequenz</dt><dd>${esc(i.f)}</dd><dt>Rhythmus</dt><dd>${esc(i.r)}</dd><dt>P-Wellen</dt><dd>${esc(i.p)}</dd><dt>PQ</dt><dd>${esc(i.pq)}</dd><dt>QRS</dt><dd>${esc(i.qrs)}</dd><dt>Merke</dt><dd class="hl">${esc(i.merke)}</dd></dl>`; };
   const EKG_BEFUND = [
@@ -34829,7 +34886,7 @@ window.ET = window.ET || {};
       const near = () => { if (foreign(q)) return []; const w = fold(q).slice(0, 3), tok = (d) => [d.name, d.wirkstoff, ...d.handel].join(' ').toLowerCase().split(/[\s(),/-]+/);
         const st = items.filter(d => tok(d).some(t => t.startsWith(w)));
         return (st.length ? st : w.length > 2 ? items.filter(d => tok(d).some(t => t.includes(w))) : []).slice(0, 5); };
-      const none = () => { const n = near(); return `<div class="empty dnone"><p>${esc(foreign(q) || `Kein Medikament zu „${q}“ gefunden.`)}</p>${n.length ? `<p>Meintest du: ${n.map(d => `<button type="button" class="chip" data-dq="${esc(d.name)}">${esc(d.name)}</button>`).join(' ')}</p>` : ''}<button type="button" class="btn sm" id="dqAll">Alle Medikamente A–Z zeigen</button></div>`; };
+      const none = () => { const nm = near().map(d => d.name), n = nm.length || foreign(q) ? nm : suggest(MIDX, q); return `<div class="empty dnone"><p>${esc(foreign(q) || `Kein Medikament zu „${q}“ gefunden.`)}</p>${n.length ? `<p>Meintest du: ${n.map(x => `<button type="button" class="chip" data-dq="${esc(x)}">${esc(x)}</button>`).join(' ')}</p>` : ''}<button type="button" class="btn sm" id="dqAll">Alle Medikamente A–Z zeigen</button></div>`; };
       $('#dsearch').innerHTML = q ? (hits.length ? hits.map(({ d, t }) => drugDetails(d, 'suche', t.a, t.note, ET.tradeName(d, q))).join('') : none()) : '';
       $$('#dsearch details.drug').forEach(bindDrug);
       $$('#dsearch [data-dq]').forEach(b => b.onclick = () => { $('#dq').value = b.dataset.dq; $('#dq').oninput(); });
@@ -34950,7 +35007,7 @@ window.ET = window.ET || {};
     const words = fold(q).split(/\s+/).filter(Boolean), rank = themeRank(q), pos = (e) => rank.has(e.href) ? rank.get(e.href) : 99; if (!words.length) return [];
     return IDX.filter(e => words.every(w => e.t.includes(w)) || (words.length === 1 && e.drug && ET.tradeName(e.drug, q)))
       // Gleichstand: wie oft die Suchwörter im Inhalt vorkommen (zentrale Treffer zuerst, z.B. „Krampf“ → Midazolam vor Ibuprofen), dann A–Z
-      .map(e => ({ e, r: e.n.startsWith(words[0]) || (e.drug && ET.tradeName(e.drug, q)) ? 3 : rank.has(e.href) ? 2.5 : words.every(w => e.n.includes(w)) ? 2 : 1, k: words.reduce((s, w) => s + e.t.split(w).length - 1, 0) }))
+      .map(e => ({ e, r: e.n.startsWith(words[0]) || (e.drug && ET.tradeName(e.drug, q)) || (e.syn && words.every(w => e.syn.includes(w))) ? 3 : rank.has(e.href) ? 2.5 : words.every(w => e.n.includes(w)) ? 2 : 1, k: words.reduce((s, w) => s + e.t.split(w).length - 1, 0) }))
       .sort((a, b) => (a.e.low ? 1 : 0) - (b.e.low ? 1 : 0) || b.r - a.r || pos(a.e) - pos(b.e) || b.k - a.k || a.e.name.localeCompare(b.e.name, 'de')).map(x => x.e);
   }
   // Kritik 14, F11: keine Treffer → ähnliche Wörter aus den Titeln vorschlagen („morfin“ → Morphin, „adrenalni“ → Adrenalin).
@@ -34964,7 +35021,7 @@ window.ET = window.ET || {};
     }
     return d[m][n];
   };
-  const TOK = new WeakMap();
+  const TOK = new WeakMap(), ALLTAG = SU.THEMEN.map(t => ({ name: t.w }));   // Kritik 21, F12: auch Alltagswörter vorschlagen („herzinfakt“ → Herzinfarkt)
   const idxTokens = (IDX) => { if (!TOK.has(IDX)) { const m = new Map();
     IDX.forEach(e => [e.name].concat(e.drug ? e.drug.handel : []).join(' ').split(/[^\p{L}\p{N}]+/u).forEach(raw => { const t = fold(raw); if (t.length < 4) return; const x = m.get(t); if (x) x.n++; else m.set(t, { raw, n: 1 }); }));
     TOK.set(IDX, m); } return TOK.get(IDX); };
@@ -34972,7 +35029,7 @@ window.ET = window.ET || {};
     const orig = q.trim().split(/\s+/), words = orig.map(fold), bad = words.findIndex(w => !IDX.some(e => e.t.includes(w)));
     if (bad < 0 || words[bad].length < 4) return [];
     const w = words[bad], lim = w.length <= 5 ? 1 : w.length <= 8 ? 2 : 3, out = [];
-    const toks = new Map(); [IDX, ...more].forEach(I => idxTokens(I).forEach((x, t) => { const y = toks.get(t); toks.set(t, y ? { raw: y.raw, n: y.n + x.n } : x); }));
+    const toks = new Map(); [IDX, ...more, ALLTAG].forEach(I => idxTokens(I).forEach((x, t) => { const y = toks.get(t); toks.set(t, y ? { raw: y.raw, n: y.n + x.n } : x); }));
     toks.forEach((x, t) => { if (Math.abs(t.length - w.length) > lim && !(t.length > w.length && w.length >= 5)) return;
       const d = Math.min(osa(w, t), t.length > w.length && w.length >= 5 ? osa(w, t.slice(0, w.length)) : 99);
       if (d <= lim) out.push({ d, n: x.n, raw: x.raw }); });
@@ -35040,7 +35097,7 @@ window.ET = window.ET || {};
     if (!back && window.matchMedia && matchMedia('(pointer: fine)').matches) inp.focus({ preventScroll: true });
   });
 
-  Object.assign(ET, { drugNote: dnote, einsatzSearch: { searchIndex, searchHits, suggest, noneHTML, bindSugg, themeOf }, comboHTML, einsatzLink, einsatzPatient: patient, doseQuiz, EINSATZ_FOLDERS: FOLDERS, EINSATZ_AREAS: AREAS });
+  Object.assign(ET, { searchFold: fold, drugNote: dnote, einsatzSearch: { searchIndex, searchHits, suggest, noneHTML, bindSugg, themeOf }, comboHTML, einsatzLink, einsatzPatient: patient, doseQuiz, EINSATZ_FOLDERS: FOLDERS, EINSATZ_AREAS: AREAS });
 })(window.ET);
 
 
@@ -36254,7 +36311,7 @@ window.ET = window.ET || {};
   const wFlat = (x) => Array.isArray(x) ? x.map(wFlat).join(' ') : x && typeof x === 'object' ? Object.values(x).map(wFlat).join(' ') : String(x == null ? '' : x);
   const wClean = (s) => String(s || '').replace(/\*\*/g, '');
   function wissenIndex() {
-    const out = [], add = (type, icon, name, sub, href, extra) => out.push({ type, icon, name: wClean(name), sub: wClean(sub), href, n: wFold(wClean(name)), t: wFold([name, sub, extra].map(wClean).join(' ')) });
+    const out = [], add = (type, icon, name, sub, href, extra, syn) => out.push({ type, icon, name: wClean(name), sub: wClean(sub), href, n: wFold(wClean(name)), t: wFold([name, sub, syn, extra].map(wClean).join(' ')), syn: syn ? wFold(syn).split(/\s+/) : null });
     Object.keys(SUBS).forEach(sid => {
       const S = SUBS[sid], t = THEMEN[sid], pg = `Themenfeld ${S.tf.n}`;
       add('Lernseite', '🎓', S.name, pg, '#/lernen/thema/' + sid, t ? [t.kurz, (t.abschnitte || []).map(a => a.t)].join(' ') : '');
@@ -36267,6 +36324,7 @@ window.ET = window.ET || {};
     (ET.KB || []).forEach(k => add('Krankheitsbild', '📚', k.name, k.kurz || '', '#/krankheitsbilder/zeige/' + k.id, wFlat(k)));
     (ET.KV || []).forEach(k => add('Verdachtsdiagnose', '🔎', k.name, 'Leitbefunde, DD, Red Flags', '#/klinische-bilder/zeige/' + k.id, wFlat([k.kurz, k.leit, k.dd, k.red])));   // Kritik 13, F6
     (ET.HERAN ? ET.HERAN.topics : []).forEach(h => add('Herangehensweise', '🧭', h.t, h.kurz || '', '#/herangehensweise/' + h.id, wFlat(h.abschnitte) + ' ' + (h.such || '')));
+    (ET.ekgLex ? ET.ekgLex() : []).forEach(x => add('EKG-Lexikon', '📈', x.name, x.sub, '#/ekg/lex/' + x.id, x.text, x.syn));   // Kritik 21, F11
     const fa = SCORES.find(x => x.id === 'fallen'); if (fa) add('Prüfungsfallen', '📝', fa.name, fa.kurz || '', '#/wissen/pruefungsfallen', wFlat(fa));
     Object.values(P.notizen || {}).forEach(nz => add('Mein Begriff', '🔖', nz.t, nz.n || '', '#/wissen/begriffe', ''));
     if (ET.anleitung) add('Anleitung', '📖', "So funktioniert's", 'Anleitung: Tabs, Lernen, Sicherung', '#/anleitung', ET.anleitung.plain());   // Schritt 34
@@ -36276,7 +36334,7 @@ window.ET = window.ET || {};
   route(/^\/wissen$/, () => {
     const her = ET.HERAN ? ET.HERAN.topics : [], herSeen = her.filter(t => (P.heranSeen || {})[t.id]).length, due = gapSet(), tf = L.felder.map(f => tfStufen(f, due)), reif = tf.reduce((s, x) => s + x.z[2], 0), nSub = tf.reduce((s, x) => s + x.n, 0);
     app().innerHTML = `<div class="pagehead"><h1>Wissen</h1><p>Nachlesen und verstehen.</p></div>
-      <div class="esearch"><input class="search" id="wq" type="search" enterkeyhint="go" autocomplete="off" placeholder="Thema, Begriff, Krankheitsbild …" aria-label="Im Tab Wissen suchen: Lernseiten, Krankheitsbilder, Herangehensweise, Prüfungsfallen, eigene Begriffe" aria-controls="whits"></div>
+      <div class="esearch"><input class="search" id="wq" type="search" enterkeyhint="go" autocomplete="off" placeholder="Thema, Begriff, Krankheitsbild …" aria-label="Im Tab Wissen suchen: Lernseiten, Krankheitsbilder, EKG-Lexikon, Herangehensweise, Prüfungsfallen, eigene Begriffe" aria-controls="whits"></div>
       <div id="whits" aria-live="polite"></div>
       <div id="whub">${ET.hubGroup('Lernen & verstehen', [
         ['#/themenfelder', '🎓', 'Themenfelder', `${L.felder.length} Bereiche: Lernseiten, Quiz, Karten · ${reif} von ${nSub} Unterthemen prüfungsreif`, '', 'hl'],
@@ -36291,7 +36349,7 @@ window.ET = window.ET || {};
     const inp = $('#wq'), MAX = 12, srch = ET.einsatzSearch;
     let IDX = null, EIDX = null, hits = [];
     const draw = () => {
-      const q = inp.value.trim();
+      const q = inp.value.trim(), rat = /\s/.test(q) ? 'Weniger Wörter versuchen.' : 'Andere Schreibweise versuchen.';   // Kritik 21, F18
       $('#whub').hidden = !!q;
       if (q && !IDX) IDX = wissenIndex();   // erst beim ersten Tippen aufbauen
       hits = q && srch ? srch.searchHits(IDX, q) : [];
@@ -36299,7 +36357,7 @@ window.ET = window.ET || {};
         hits.forEach(e => ((per[e.type] = (per[e.type] || 0) + 1) <= MAX / 2 && top.length < MAX ? top : rest).push(e)); hits = top.concat(rest); }
       $('#whits').innerHTML = !q ? '' : hits.length
         ? ET.hubRows(hits.slice(0, MAX).map(e => [e.href, e.icon, e.name, e.type + (e.sub ? ' · ' + e.sub : '')])) + (hits.length > MAX ? `<p class="note">${hits.length - MAX} weitere Treffer – genauer suchen.</p>` : '')
-        : srch && srch.noneHTML ? srch.noneHTML(IDX, q, 'Weniger Wörter versuchen.', [EIDX || (EIDX = srch.searchIndex())]) : `<p class="empty">Nichts gefunden zu „${esc(q)}“. Weniger Wörter versuchen.</p>`;
+        : srch && srch.noneHTML ? srch.noneHTML(IDX, q, rat, [EIDX || (EIDX = srch.searchIndex())]) : `<p class="empty">Nichts gefunden zu „${esc(q)}“. ${rat}</p>`;
       if (srch && srch.bindSugg) srch.bindSugg($('#whits'), inp, draw);
       if (q && srch) { if (!EIDX) EIDX = srch.searchIndex(); const n = srch.searchHits(EIDX, q).length;
         $('#whits').insertAdjacentHTML('beforeend', ET.crossSearch($('#whits'), q, n, { k: 'eq', href: '#/einsatz-ordner', tab: 'Einsatz', icon: '💊', sub: 'Medikamente, Dosis, Scores, Algorithmen, Maßnahmen' })); }
@@ -38649,7 +38707,7 @@ window.ET = window.ET || {};
  * Aufbau: abschnitte[] mit t (Überschrift), icon, p[] (Absätze), optional tabs[] (Rundgang), schritte[] (nummeriert),
  * links[] ([href, Text]), install: true (Installationshilfe für das aktuelle Gerät einfügen). **fett** ist erlaubt. */
 window.ET_ANLEITUNG = {
-  intro: 'Der EinsatzTrainer ist dein Übungs-Rettungswagen: Fälle wie echte Einsätze spielen, Wissen nachlesen und im Dienst schnell nachschlagen – alles nach SAA/BPR 2025 und komplett offline. Hier siehst du in drei Minuten, wie alles zusammenhängt.',
+  intro: 'Der EinsatzTrainer ist dein Übungs-Rettungswagen: Fälle wie echte Einsätze spielen, Wissen nachlesen und im Dienst schnell nachschlagen – alles nach SAA/BPR 2025 und komplett offline. Hier siehst du, wie alles zusammenhängt; tippe unten an, was dich interessiert.',
   abschnitte: [
     {
       id: 'start', icon: '📲', t: 'Installieren, offline, Updates',
@@ -38664,11 +38722,11 @@ window.ET_ANLEITUNG = {
     },
     {
       id: 'tabs', icon: '🧭', t: 'Die fünf Tabs',
-      p: ['Unten (am PC oben) wechselst du zwischen fünf Bereichen. Oben rechts ist dein **Profil** (auch ganz unten auf „Heute“).'],
+      p: ['Unten (am PC oben) wechselst du zwischen fünf Bereichen. Oben rechts ist dein **Profil**.'],
       tabs: [
         { name: 'Heute', href: '#/', icon: '☀️', text: 'Dein Startpunkt: beim allerersten Öffnen eine kurze Begrüßung, die verschwindet, sobald du irgendetwas lernst (Fall, Quiz, Karten …); solange du noch keinen Fall gespielt hast, steht „Ersten Fall spielen“ oben. Danach: Fall fortsetzen, Zufallsfall (ohne Titel – wie eine echte Alarmierung) – nach einem schwachen Fall zuerst „Nochmal“ –, Empfehlungen für heute und „Wiederholen“ mit Wissenslücke und fälligen Karten.' },
         { name: 'Training', href: '#/training', icon: '🚑', text: 'Selbst handeln und üben.', items: [
-          ['Fälle', 'Mit Live-Monitor – von der Alarmierung bis zur Übergabe, mit Auswertung; dazu der Ordner ⚖️ Recht, Organisation & Kommunikation mit Entscheidungs-Szenarien (Geschichte in Abschnitten, nach jedem eine Frage)'],
+          ['Fälle', 'Mit Live-Monitor – von der Alarmierung bis zur Übergabe, mit Auswertung; dazu der Ordner ⚖️ Recht, Organisation & Kommunikation mit Entscheidungs-Szenarien (Geschichte in Abschnitten, nach jedem eine Frage). Die Suche findet Fälle auch über Diagnose und Alltagswörter („Herzinfarkt“, „Unterzucker“)'],
           ['Megacode', 'Reanimation nach ALS und PLS; bei der Rhythmusanalyse liest du den Rhythmus selbst am Monitor ab – das Protokoll nennt ihn erst nach deiner Entscheidung. Du kannst jederzeit unterbrechen und später weitermachen'],
           ['EKG-Trainer', 'Rhythmus erkennen, schockbar oder nicht, STEMI lokalisieren; nach einer falschen Antwort siehst du, warum deine Wahl nicht passt'],
           ['Skill-Trainer', 'Maßnahmen Schritt für Schritt, mit den typischen Fallen; Heute und der Lernplan öffnen einen neuen Skill zuerst im Lernmodus'],
@@ -38676,7 +38734,7 @@ window.ET_ANLEITUNG = {
           ['Quiz gemischt', '10 Fragen aus allen Themenfeldern'],
           ['Verdachtsdiagnose üben', 'kurze Fallvignette → Verdachtsdiagnose']
         ] },
-        { name: 'Wissen', href: '#/wissen', icon: '📖', text: 'Nachlesen und verstehen. Die Suche oben findet Lernseiten, Abschnitte, Krankheitsbilder und deine eigenen Notizen.', items: [
+        { name: 'Wissen', href: '#/wissen', icon: '📖', text: 'Nachlesen und verstehen. Die Suche oben findet Lernseiten, Abschnitte, Krankheitsbilder, die Bilder im EKG-Lexikon („Kammerflimmern“, „WPW“) und deine eigenen Notizen.', items: [
           ['Themenfelder', 'Lernseiten, Quiz und Karteikarten je Themenfeld der Ausbildung; auf langen Lernseiten bleibt beim Scrollen oben eine Leiste „Inhalt“ – sie zeigt, in welchem Abschnitt du bist, und springt zu jedem anderen. Wo das Lehrbuch (Themenfeld-Kompendium) von der SAA/BPR abweicht, steht das am Ende der Lernseite unter „Abweichungen im Lehrbuch“ – oben der SAA/BPR-Wert, darunter die Lehrbuch-Angabe'],
           ['Karteikarten', 'alle Karten der App in einem Plan: fällige zuerst, dann neue; im Themenfeld nur die Karten dieses Themenfelds. Jede Frage gibt es nur einmal – passt sie zu mehreren Themenfeldern, steht sie in jedem davon und zählt überall mit'],
           ['Krankheitsbilder', 'Kompendium mit Prüfungsfragen'],

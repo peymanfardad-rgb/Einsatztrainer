@@ -8,6 +8,8 @@
  *      nicht die 250 mg der Anaphylaxie) oder ein Link '#/…' (Algorithmus, Score, Maßnahme, Krankheitsbild; steht vor den Medikamenten).
  *      Jedes Medikament, das im BPR dieser Seite genannt ist (data/drugs.js, Liste BPR), steht hier – der Selbsttest prüft das.
  * MEHR: weitere Suchwörter für einzelne Einträge (Link → Wörter).
+ * FAELLE: Suchwörter je Fall (id → Kürzel, Zweitnamen, Alltagswörter), nur für die Suche im Tab Training → Fälle. Titel, Alarmierung,
+ *   Szene, Diagnose und BPR-Name sind schon im Index – hier steht nur, was dort fehlt.
  * FREMD: Wirkstoffe ohne SAA, die ähnlich klingen – statt „Meintest du …“ kommt ein klarer Hinweis.
  */
 window.ET_SUCH = {
@@ -52,6 +54,26 @@ window.ET_SUCH = {
     '#/invasiv/nasal': 'MAD nasal Zerstäuber',
     '#/invasiv/entlastung': 'Spannungspneumothorax Spannungspneu',
     '#/invasiv/io': 'intraossär EZ-IO'
+  },
+  FAELLE: {
+    stemi: 'Herzinfarkt Myokardinfarkt ACS OMI Hinterwandinfarkt', rechtsherz: 'Herzinfarkt Myokardinfarkt ACS OMI Hinterwandinfarkt Rechtsherzinfarkt', kardiogen: 'Herzinfarkt Myokardinfarkt ACS Vorderwandinfarkt Lungenödem',
+    hypo: 'Unterzucker Unterzuckerung Diabetes', hyperglyk: 'Überzucker Überzuckerung DKA Diabetes', dka2: 'Überzucker Überzuckerung DKA Diabetes Hyperglykämie Kind Kinder Jugendlicher',
+    asthma: 'Bronchialobstruktion Bronchospastik Giemen', copd: 'Bronchialobstruktion Asthma Bronchospastik', pflegeheim: 'Lungenentzündung Bronchialobstruktion Vorhofflimmern Dehydratation',
+    anaphylaxie: 'Allergie allergische Reaktion Insektenstich anaphylaktischer Schock', aproblem: 'Quincke-Ödem Zungenschwellung Atemwegsverlegung Bradykinin',
+    fremdkoerper: 'Verschlucken Bolus Aspiration Ersticken Heimlich', tracheo: 'Atemwegsverlegung Trachealkanüle Kanüle',
+    stroke: 'Apoplex Stroke Hirninfarkt Insult Aphasie', stroke2: 'Apoplex Stroke Hirninfarkt Insult', icb: 'Hirnblutung Schlaganfall Apoplex Stroke ICB', sab: 'Hirnblutung SAB Aneurysma',
+    trauma: 'Verkehrsunfall Blutung Volumenmangel Oberschenkelbruch', becken: 'Beckenbruch Volumenmangel Blutung', beifahrerin: 'Verkehrsunfall Blutung Volumenmangel Unterschenkelbruch Tourniquet', lenker: 'Verkehrsunfall Milzriss Milzruptur Kindertrauma Kinder Volumenmangel',
+    unterschenkel: 'Verkehrsunfall Unterschenkelbruch Knochenbruch', leiter: 'Schwerverletzter Schädel-Hirn-Trauma Spannungspneu', spannungspneu: 'Pneu Spannungspneu Thoraxtrauma Entlastungspunktion Verkehrsunfall',
+    sht: 'Schädel-Hirn-Trauma Kopfverletzung Hirndruck', wirbelsaeule: 'Querschnitt Halswirbelsäule spinaler Schock Badeunfall', reiter: 'Querschnitt Brustwirbelsäule Reitunfall',
+    aorta: 'Aortendissektion Aortenaneurysma', arterie: 'Beinischämie Gefäßverschluss', lae: 'Lungenembolie LAE Thrombose', lae2: 'Lungenembolie LAE Thrombose Reanimation',
+    dehydratation: 'Dehydrierung Austrocknung Hitze Volumenmangel', hypertensiv: 'Bluthochdruck Hypertonie Hochdruckkrise Blutdruckkrise', hypothermie: 'Unterkühlung',
+    brady: 'AV-Block Schrittmacher Pacing langsamer Puls', tachy: 'VT Kammertachykardie Kardioversion', lungenoedem: 'Herzschwäche CPAP Linksherzinsuffizienz',
+    opioid: 'Überdosis Überdosierung Heroin Vergiftung Drogen Naloxon', kindopioid: 'Überdosis Überdosierung Vergiftung Naloxon Kinder', co: 'CO Rauchgas Intoxikation', alkylphosphat: 'E605 Insektizid Intoxikation',
+    krampf: 'Epilepsie epileptischer Anfall', fieberkrampf: 'Epilepsie epileptischer Anfall Kind Kinder', eklampsie: 'Krampfanfall Schwangerschaft HELLP',
+    krupp: 'Krupp Krupphusten Kind Kinder Stridor', epiglottitis: 'Kinder Kehldeckelentzündung Stridor', verbrennung: 'Brandverletzung Verbrühung', verbrennung_kind: 'Brandverletzung Verbrühung Kinder',
+    sepsis: 'Harnwegsinfekt', sepsis2: 'Sepsis Lungenentzündung', strom: 'Elektrounfall Rhythmusstörung', kolik: 'Gallensteine Gallenblase Bauchschmerzen',
+    geburt: 'Entbindung Hausgeburt Schwangerschaft', geburt2: 'Entbindung Hausgeburt Schwangerschaft', venacava: 'Schwangerschaft Synkope', atonie: 'Nachblutung Entbindung PPH', praevia: 'Schwangerschaft Plazenta', eug: 'EUG Eileiterschwangerschaft Bauchhöhlenschwangerschaft', nabelschnur: 'Schwangerschaft Geburt',
+    hypervent: 'Hyperventilation Panikattacke Angst', tamponade: 'Perikarderguss Herzbeuteltamponade Perikarditis', myokarditis: 'Myokarditis Herzmuskelentzündung Kammertachykardie', endokarditis: 'Herzinnenhautentzündung'
   },
   FREMD: [
     { w: ['noradrenalin', 'norepinephrin', 'arterenol'], t: 'Noradrenalin (Norepinephrin) hat keine SAA für Notfallsanitäter. Nicht mit Adrenalin (Epinephrin) verwechseln.' }

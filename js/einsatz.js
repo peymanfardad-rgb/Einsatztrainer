@@ -402,7 +402,7 @@ window.ET = window.ET || {};
       const near = () => { if (foreign(q)) return []; const w = fold(q).slice(0, 3), tok = (d) => [d.name, d.wirkstoff, ...d.handel].join(' ').toLowerCase().split(/[\s(),/-]+/);
         const st = items.filter(d => tok(d).some(t => t.startsWith(w)));
         return (st.length ? st : w.length > 2 ? items.filter(d => tok(d).some(t => t.includes(w))) : []).slice(0, 5); };
-      const none = () => { const n = near(); return `<div class="empty dnone"><p>${esc(foreign(q) || `Kein Medikament zu „${q}“ gefunden.`)}</p>${n.length ? `<p>Meintest du: ${n.map(d => `<button type="button" class="chip" data-dq="${esc(d.name)}">${esc(d.name)}</button>`).join(' ')}</p>` : ''}<button type="button" class="btn sm" id="dqAll">Alle Medikamente A–Z zeigen</button></div>`; };
+      const none = () => { const nm = near().map(d => d.name), n = nm.length || foreign(q) ? nm : suggest(MIDX, q); return `<div class="empty dnone"><p>${esc(foreign(q) || `Kein Medikament zu „${q}“ gefunden.`)}</p>${n.length ? `<p>Meintest du: ${n.map(x => `<button type="button" class="chip" data-dq="${esc(x)}">${esc(x)}</button>`).join(' ')}</p>` : ''}<button type="button" class="btn sm" id="dqAll">Alle Medikamente A–Z zeigen</button></div>`; };
       $('#dsearch').innerHTML = q ? (hits.length ? hits.map(({ d, t }) => drugDetails(d, 'suche', t.a, t.note, ET.tradeName(d, q))).join('') : none()) : '';
       $$('#dsearch details.drug').forEach(bindDrug);
       $$('#dsearch [data-dq]').forEach(b => b.onclick = () => { $('#dq').value = b.dataset.dq; $('#dq').oninput(); });
@@ -523,7 +523,7 @@ window.ET = window.ET || {};
     const words = fold(q).split(/\s+/).filter(Boolean), rank = themeRank(q), pos = (e) => rank.has(e.href) ? rank.get(e.href) : 99; if (!words.length) return [];
     return IDX.filter(e => words.every(w => e.t.includes(w)) || (words.length === 1 && e.drug && ET.tradeName(e.drug, q)))
       // Gleichstand: wie oft die Suchwörter im Inhalt vorkommen (zentrale Treffer zuerst, z.B. „Krampf“ → Midazolam vor Ibuprofen), dann A–Z
-      .map(e => ({ e, r: e.n.startsWith(words[0]) || (e.drug && ET.tradeName(e.drug, q)) ? 3 : rank.has(e.href) ? 2.5 : words.every(w => e.n.includes(w)) ? 2 : 1, k: words.reduce((s, w) => s + e.t.split(w).length - 1, 0) }))
+      .map(e => ({ e, r: e.n.startsWith(words[0]) || (e.drug && ET.tradeName(e.drug, q)) || (e.syn && words.every(w => e.syn.includes(w))) ? 3 : rank.has(e.href) ? 2.5 : words.every(w => e.n.includes(w)) ? 2 : 1, k: words.reduce((s, w) => s + e.t.split(w).length - 1, 0) }))
       .sort((a, b) => (a.e.low ? 1 : 0) - (b.e.low ? 1 : 0) || b.r - a.r || pos(a.e) - pos(b.e) || b.k - a.k || a.e.name.localeCompare(b.e.name, 'de')).map(x => x.e);
   }
   // Kritik 14, F11: keine Treffer → ähnliche Wörter aus den Titeln vorschlagen („morfin“ → Morphin, „adrenalni“ → Adrenalin).
@@ -537,7 +537,7 @@ window.ET = window.ET || {};
     }
     return d[m][n];
   };
-  const TOK = new WeakMap();
+  const TOK = new WeakMap(), ALLTAG = SU.THEMEN.map(t => ({ name: t.w }));   // Kritik 21, F12: auch Alltagswörter vorschlagen („herzinfakt“ → Herzinfarkt)
   const idxTokens = (IDX) => { if (!TOK.has(IDX)) { const m = new Map();
     IDX.forEach(e => [e.name].concat(e.drug ? e.drug.handel : []).join(' ').split(/[^\p{L}\p{N}]+/u).forEach(raw => { const t = fold(raw); if (t.length < 4) return; const x = m.get(t); if (x) x.n++; else m.set(t, { raw, n: 1 }); }));
     TOK.set(IDX, m); } return TOK.get(IDX); };
@@ -545,7 +545,7 @@ window.ET = window.ET || {};
     const orig = q.trim().split(/\s+/), words = orig.map(fold), bad = words.findIndex(w => !IDX.some(e => e.t.includes(w)));
     if (bad < 0 || words[bad].length < 4) return [];
     const w = words[bad], lim = w.length <= 5 ? 1 : w.length <= 8 ? 2 : 3, out = [];
-    const toks = new Map(); [IDX, ...more].forEach(I => idxTokens(I).forEach((x, t) => { const y = toks.get(t); toks.set(t, y ? { raw: y.raw, n: y.n + x.n } : x); }));
+    const toks = new Map(); [IDX, ...more, ALLTAG].forEach(I => idxTokens(I).forEach((x, t) => { const y = toks.get(t); toks.set(t, y ? { raw: y.raw, n: y.n + x.n } : x); }));
     toks.forEach((x, t) => { if (Math.abs(t.length - w.length) > lim && !(t.length > w.length && w.length >= 5)) return;
       const d = Math.min(osa(w, t), t.length > w.length && w.length >= 5 ? osa(w, t.slice(0, w.length)) : 99);
       if (d <= lim) out.push({ d, n: x.n, raw: x.raw }); });
@@ -613,5 +613,5 @@ window.ET = window.ET || {};
     if (!back && window.matchMedia && matchMedia('(pointer: fine)').matches) inp.focus({ preventScroll: true });
   });
 
-  Object.assign(ET, { drugNote: dnote, einsatzSearch: { searchIndex, searchHits, suggest, noneHTML, bindSugg, themeOf }, comboHTML, einsatzLink, einsatzPatient: patient, doseQuiz, EINSATZ_FOLDERS: FOLDERS, EINSATZ_AREAS: AREAS });
+  Object.assign(ET, { searchFold: fold, drugNote: dnote, einsatzSearch: { searchIndex, searchHits, suggest, noneHTML, bindSugg, themeOf }, comboHTML, einsatzLink, einsatzPatient: patient, doseQuiz, EINSATZ_FOLDERS: FOLDERS, EINSATZ_AREAS: AREAS });
 })(window.ET);

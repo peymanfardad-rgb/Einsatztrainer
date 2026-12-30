@@ -55,7 +55,6 @@ window.ET = window.ET || {};
       <p class="note">Entscheidungs-Szenarien: Die Geschichte geht Schritt für Schritt weiter, nach jedem Abschnitt entscheidest du oder begründest wie in der mündlichen Prüfung.</p>
       <div class="cards">${SZ.map(card).join('')}</div></details>`;
   }
-  const search = (q) => SZ.filter(s => [s.title, s.kurz, s.thema, s.szene].join(' ').toLowerCase().includes(q));
 
   route(/^\/szenario\/([\w-]+)$/, (id) => {
     const s = byId(id);
@@ -127,5 +126,5 @@ window.ET = window.ET || {};
     if ($('#rneu')) $('#rneu').onclick = () => { ET.runde.del(rk); render(); };
   });
 
-  Object.assign(ET, { SZENARIEN: SZ, szValidate: validate, szFolderHTML: folderHTML, szSearch: search, szCard: card, szBest: best });
+  Object.assign(ET, { SZENARIEN: SZ, szValidate: validate, szFolderHTML: folderHTML, szCard: card, szBest: best });
 })(window.ET);

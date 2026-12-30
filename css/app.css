@@ -1117,7 +1117,7 @@ details.lsec>summary{padding:10px 2px}
 
 /* Feinschliff Runde 2 1.99.16 (Impeccable Kritik 2, F10/F11 + Pfeil) */
 /* Pfeil ▾ bleibt rechts mittig, auch wenn die Beschreibung zweizeilig umbricht */
-.drug>summary{position:relative;padding-right:24px}
+.drug>summary{position:relative;padding-right:24px;overflow:clip}   /* clip: der Pfeil ist so hoch wie die Zeile und ragt beim Drehen sonst seitlich über den Rand */
 .drug>summary::after{position:absolute;right:2px;top:0;bottom:0;display:flex;align-items:center}
 
 /* Audit 2 1.99.17: kein Querscrollen durch lange Chips, keine Überlappung im Ordnerkopf, Zahlenfeld groß genug */
@@ -2148,8 +2148,10 @@ details.tf>summary{display:grid;grid-template-columns:28px minmax(0,1fr) auto au
 /* F39: große Schrift im Browser (bis 200 %) – Leisten wachsen begrenzt mit, der Rest bricht um statt seitlich zu laufen */
 .tabbar{grid-auto-columns:minmax(0,1fr)}.tabbar a{font-size:min(.78rem,4.2vw)}
 .casebar .btn{font-size:min(1em,4.4vw)}
-.chip{max-width:100%}
+.chip{max-width:100%}.lexnav .chip{max-width:none;white-space:nowrap}
 /* < 20em = Schrift größer als für die Breite üblich (em folgt der Schriftgröße im Browser; 320 px bei 100 % sind genau 20em und bleiben wie bisher) */
+/* Kritik 21, F11: aus der Wissen-Suche angesprungenes Bild im EKG-Lexikon */
+.lex>.panel{scroll-margin-top:calc(118px + env(safe-area-inset-top))}.lex>.panel.lexhit{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}.lexhit h3:focus{outline:none}
 @media (max-width:19.9em){
   #app{overflow-wrap:anywhere;hyphens:auto}
   #app :is(.stack,.cards,.lsecs,.folders,.hubl,.recs,.tfl,.tfin,.subl,.lex,.plform,.checks,.scitems,.scinfo,.sclev){grid-template-columns:minmax(0,1fr)}

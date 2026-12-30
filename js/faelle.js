@@ -40,7 +40,7 @@ window.ET = window.ET || {};
     <p class="note">${CASES.length} Fälle${(window.ET_SZENARIEN || []).length ? ` und ${window.ET_SZENARIEN.length} Szenarien` : ''} in ${groups.length + ((window.ET_SZENARIEN || []).length ? 1 : 0)} Ordnern · ${played} gespielt${lastDebrief() ? ' · ' + lastDebLink() : ''}</p>
     <div class="chips ffilt" role="group" aria-label="Fälle filtern"><button type="button" class="chip" data-ff="neu" aria-pressed="false">Ungespielt</button>${[1, 2, 3].map(l => `<button type="button" class="chip" data-ff="l${l}" aria-pressed="false">${LVL[l][0].toUpperCase() + LVL[l].slice(1)}</button>`).join('')}</div>
     <div class="row frow"><button type="button" class="btn sm" id="fopen">Alle Ordner öffnen</button></div>
-    <div id="fsearch"></div>
+    <p class="sr-only" id="fqs" role="status"></p><div id="fsearch"></div>
     <div class="folders" id="folders">${groups.map(f => {
       const done = f.list.filter(c => P.best[c.id] != null), avg = done.length ? Math.round(done.reduce((s, c) => s + P.best[c.id], 0) / done.length) : null;
       return `<details class="panel folder" data-f="${f.id}" ${open.has(f.id) ? 'open' : ''}><summary><span class="fic" aria-hidden="true">${ET.ico(f.icon)}</span><h2 class="hb">${esc(f.name)}</h2><span class="note">${f.list.length} ${f.list.length === 1 ? 'Fall' : 'Fälle'}${done.length ? ` · ${done.length} gespielt` : ''}${avg != null ? ` · Ø ${avg} %` : ''}</span></summary>
@@ -54,19 +54,38 @@ window.ET = window.ET || {};
     // Kritik 12, F38: Filter (bleiben in der Sitzung) – „Noch nicht gespielt“ und eine Schwierigkeit; Szenarien nur ohne Filter
     $$('.ffilt [data-ff]').forEach(b => { const on = b.dataset.ff === 'neu' ? FFILT.neu : FFILT.lvl === +b.dataset.ff.slice(1); b.classList.toggle('on', on); b.setAttribute('aria-pressed', on);
       b.onclick = () => { if (b.dataset.ff === 'neu') FFILT.neu = !FFILT.neu; else { const l = +b.dataset.ff.slice(1); FFILT.lvl = FFILT.lvl === l ? null : l; }
-        $$('.ffilt [data-ff]').forEach(x => { const o = x.dataset.ff === 'neu' ? FFILT.neu : FFILT.lvl === +x.dataset.ff.slice(1); x.classList.toggle('on', o); x.setAttribute('aria-pressed', o); }); $('#fq').oninput(); }; });
+        chipsZeigen(); $('#fq').oninput(); }; });
+    const chipsZeigen = () => $$('.ffilt [data-ff]').forEach(x => { const o = x.dataset.ff === 'neu' ? FFILT.neu : FFILT.lvl === +x.dataset.ff.slice(1); x.classList.toggle('on', o); x.setAttribute('aria-pressed', o); });
     $('#fq').oninput = () => {
-      const q = $('#fq').value.trim().toLowerCase(), fil = FFILT.neu || FFILT.lvl != null, flat = !!q || fil;
+      const q = $('#fq').value.trim(), fil = FFILT.neu || FFILT.lvl != null, flat = !!q || fil, srch = ET.einsatzSearch;
       $('#folders').hidden = flat; $('#szfolders').hidden = flat; $('.frow').hidden = flat;
-      const hits = flat ? CASES.filter(c => (!q || [c.title, c.alarm, c.scene, c.cat, (c.dx && c.dx.opts[c.dx.ok]) || ''].join(' ').toLowerCase().includes(q)) && (!FFILT.neu || P.best[c.id] == null) && (FFILT.lvl == null || c.level === FFILT.lvl))
+      // Kritik 21, F12: gleiche Suche wie in Einsatz und Wissen – mehrere Wörter, Umlaute, Alltagswörter (data/suchworte.js, FAELLE), „Meintest du …“
+      if (q && !FIDX) FIDX = fallIndex();
+      const alle = q ? srch.searchHits(FIDX.idx, q) : [], szHits = fil ? [] : alle.filter(e => e.sz).map(e => e.sz);
+      const hits = flat ? (q ? alle.filter(e => e.c).map(e => e.c) : CASES).filter(c => (!FFILT.neu || P.best[c.id] == null) && (FFILT.lvl == null || c.level === FFILT.lvl))
         .sort((a, b) => a.level - b.level || a.title.localeCompare(b.title, 'de')) : [];
-      const szHits = q && !fil && ET.szSearch ? ET.szSearch(q) : [];
-      $('#fsearch').innerHTML = flat ? (hits.length + szHits.length ? `<p class="note" aria-live="polite">${hits.length + szHits.length} Treffer</p><div class="cards">${hits.map(caseCard).join('')}${szHits.map(ET.szCard).join('')}</div>` : '<p class="empty">Kein Fall gefunden.</p>') : '';
+      const n = hits.length + szHits.length, nur = !n && fil && (!q || alle.length);   // nur = allein der Filter verhindert Treffer
+      const treffer = (k) => k + ' Treffer';
+      $('#fsearch').innerHTML = !flat ? '' : n ? `<p class="note">${treffer(n)}</p><div class="cards">${hits.map(caseCard).join('')}${szHits.map(ET.szCard).join('')}</div>`
+        : nur ? `<div class="empty dnone"><p>${q ? `Zu „${esc(q)}“ passt mit diesem Filter kein Fall. Ohne Filter: ${treffer(alle.length)}.` : 'Kein Fall passt zu diesem Filter.'}</p><button type="button" class="btn sm" id="ffaus">Filter aufheben</button></div>`
+          : srch.noneHTML(FIDX.idx, q, /\s/.test(q) ? 'Weniger Wörter versuchen.' : 'Andere Schreibweise oder ein Symptom versuchen.', [FIDX.worte]);
+      $('#fqs').textContent = !flat ? '' : n ? treffer(n) : ($('#fsearch p') || {}).textContent || '';
+      srch.bindSugg($('#fsearch'), $('#fq'), $('#fq').oninput);
+      const aus = $('#ffaus'); if (aus) aus.onclick = () => { FFILT.neu = false; FFILT.lvl = null; chipsZeigen(); $('#fq').oninput(); const b = $('.ffilt [data-ff]'); if (b) b.focus({ preventScroll: true }); };
     };
+    $('#fq').onkeydown = (e) => { if (e.key === 'Escape') { $('#fq').value = ''; $('#fq').oninput(); } };   // wie in Einsatz und Wissen
     if (FFILT.neu || FFILT.lvl != null) $('#fq').oninput();
     ET.keepSearch($('#fq'), $('#fq').oninput);   // Schritt 36.1: Begriff bleibt nach „Fall öffnen → zurück“
   });
   const FFILT = { neu: false, lvl: null };   // Fälle-Filter (Kritik 12, F38), gilt für die Sitzung
+  // Index der Fälle-Suche (beim ersten Tippen gebaut). worte = zusätzliche Wortquelle für „Meintest du …“ (Diagnose, Alltagswörter)
+  let FIDX = null;
+  const fallIndex = () => {
+    const f = ET.searchFold, W = (window.ET_SUCH || {}).FAELLE || {}, idx = [], worte = [];
+    CASES.forEach(c => { const dx = (c.dx && c.dx.opts[c.dx.ok]) || '', w = W[c.id] || ''; idx.push({ c, name: c.title, n: f(c.title), t: f([c.title, c.alarm, c.scene, c.cat, dx, c.bpr && c.bpr.t, w].join(' ')) }); worte.push({ name: [c.cat, dx, w].join(' ') }); });
+    (window.ET_SZENARIEN || []).forEach(s => { idx.push({ sz: s, name: s.title, n: f(s.title), t: f([s.title, s.kurz, s.thema, s.szene, 'Szenario'].join(' ')) }); worte.push({ name: s.thema + ' ' + s.kurz }); });
+    return { idx, worte };
+  };
   const lvlDots = (n) => `<span class="lvl" title="Schwierigkeit: ${LVL[n]}"><span class="dots">${[1, 2, 3].map(i => `<i class="${i <= n ? 'on' : ''}"></i>`).join('')}</span>${LVL[n]}</span>`;
 
   // ======================= Fall-Engine =======================

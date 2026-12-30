@@ -20,22 +20,39 @@ window.ET = window.ET || {};
     ${ET.hubGroup('Üben', ['rhythm', 'shock', 'stemi'].map(k => ['#/ekg/' + k, IC[k], MODES[k].t, `${MODES[k].d.replace(/\.$/, '')} · ${best(k)}`]))}
     ${ET.hubGroup('Nachschlagen', [['#/ekg/lex', '📖', 'Rhythmus-Lexikon', MODES.lex.d]])}`;
   });
-  route(/^\/ekg\/lex$/, () => {
+  // Kritik 21, F11: jedes Bild im Lexikon hat eine Adresse (#/ekg/lex/vf, /12-inferior, /dx-4) und steht im Index der Wissen-Suche.
+  // syn = Kürzel und Zweitnamen, die nicht im Titel stehen; EKG-Diagnosen, die es schon als Rhythmusstreifen oder 12-Kanal-Bild gibt, nur einmal
+  const LEX_SYN = { afib: 'VHF AF', afibslow: 'VHF BAA', svt: 'AVNRT Schmalkomplextachykardie', wpw: 'Delta-Welle Wolff-Parkinson-White', vt: 'VT pVT Kammertachykardie Breitkomplextachykardie', vf: 'VF KF', vffine: 'VF', asys: 'Nulllinie', pasys: 'Nulllinie', torsade: 'Spitzenumkehrtachykardie', sves: 'Supraventrikuläre Extrasystole Extrasystolen', ves: 'Ventrikuläre Extrasystole Extrasystolen', bbb: 'Rechtsschenkelblock Linksschenkelblock RSB LSB', pace: 'Schrittmacher Schrittmacher-EKG Pacer', lqt: 'QT-Verlängerung', avb2w: 'Mobitz 1', avb2m: 'Mobitz 2' };
+  const LEX_DOPPELT = /^(AV-Block|Hyperkali|Hypokali|WPW|Long-QT|Perikarditis|ST-Hebungsinfarkt)/;
+  const lexEintraege = () => {
+    const R = EKG.RHYTHMS, I = EKG.INFO, out = [];
+    (EKG.GROUPS || []).forEach(g => g[1].filter(k => I[k] && k !== 'stemi').forEach(k => out.push({ id: k, name: R[k].name, sub: g[0].split(':')[0] + (I[k].shock ? ' · schockbar' : ''), syn: LEX_SYN[k] || '', text: [I[k].f, I[k].r, I[k].p, I[k].pq, I[k].qrs, I[k].merke].join(' ') })));
+    Object.entries(EKG.INFARCT).filter(([k]) => k !== 'normal').forEach(([k, v]) => out.push({ id: '12-' + k, name: (k === 'perikard' ? '' : 'STEMI: ') + v.name, sub: '12-Kanal-EKG', syn: k === 'perikard' ? '' : 'Infarkt Herzinfarkt', text: stemiText(k) || '' }));
+    EKG_DX.forEach(([t, c, m], i) => { if (!LEX_DOPPELT.test(t)) out.push({ id: 'dx-' + i, name: t, sub: 'EKG-Diagnose', syn: '', text: c + ' ' + m }); });
+    return out;
+  };
+  ET.ekgLex = lexEintraege;
+  route(/^\/ekg\/lex(?:\/([\w-]+))?$/, (ziel) => {
     const R = EKG.RHYTHMS, I = EKG.INFO;
     app().innerHTML = `<div class="pagehead"><a class="btn ghost sm" href="#/ekg">← EKG-Trainer</a><h1>Rhythmus-Lexikon</h1></div>
     <nav class="chips lexnav">${(EKG.GROUPS || []).map((g, i) => `<button type="button" class="chip" data-lx="lx${i}">${esc(g[0])}</button>`).join('')}<button type="button" class="chip" data-lx="lx12">12-Kanal</button><button type="button" class="chip" data-lx="lxbef">Befundung</button><button type="button" class="chip" data-lx="lxdx">EKG-Diagnosen</button></nav>
-    ${(EKG.GROUPS || []).map((g, i) => `<h2 class="lexh" id="lx${i}">${esc(g[0])}</h2><div class="lex">${g[1].filter(k => I[k] && k !== 'stemi').map(k => `<section class="panel"><h3>${esc(R[k].name)} ${I[k].shock ? '<span class="tag bad">schockbar</span>' : ''}</h3><div class="strip zoomable" tabindex="0">${EKG.stripSVG(k)}</div>${crit(k)}</section>`).join('')}</div>`).join('')}
+    ${(EKG.GROUPS || []).map((g, i) => `<h2 class="lexh" id="lx${i}">${esc(g[0])}</h2><div class="lex">${g[1].filter(k => I[k] && k !== 'stemi').map(k => `<section class="panel" id="ek-${k}"><h3>${esc(R[k].name)} ${I[k].shock ? '<span class="tag bad">schockbar</span>' : ''}</h3><div class="strip zoomable" tabindex="0">${EKG.stripSVG(k)}</div>${crit(k)}</section>`).join('')}</div>`).join('')}
     <h2 class="lexh" id="lx12">12-Kanal-EKG: Infarkte und Differenzialdiagnose</h2>
     <p class="note"><b>Merke:</b> Das 12-Kanal-EKG läuft hier mit <b>50 mm/s</b> (Standard in Deutschland): 1 mm = 0,02 s, HF = 600 / große Kästchen zwischen zwei R-Zacken. Monitor- und Rhythmusstreifen laufen mit 25 mm/s: 1 mm = 0,04 s, HF = 300 / große Kästchen. Erst die Geschwindigkeit ablesen, dann messen.</p>
     <div class="lex">
-    ${Object.entries(EKG.INFARCT).filter(([k]) => k !== 'normal').map(([k, v]) => `<section class="panel"><h3>${k === 'perikard' ? '' : 'STEMI: '}${esc(v.name)}</h3><div class="strip zoomable" tabindex="0">${EKG.twelveSVG(k)}</div><p class="note">${esc(stemiText(k))}</p></section>`).join('')}</div>
+    ${Object.entries(EKG.INFARCT).filter(([k]) => k !== 'normal').map(([k, v]) => `<section class="panel" id="ek-12-${k}"><h3>${k === 'perikard' ? '' : 'STEMI: '}${esc(v.name)}</h3><div class="strip zoomable" tabindex="0">${EKG.twelveSVG(k)}</div><p class="note">${esc(stemiText(k))}</p></section>`).join('')}</div>
     <h2 class="lexh" id="lxbef">EKG systematisch befunden</h2>
     <section class="panel"><ol class="teach">${EKG_BEFUND.map(x => `<li>${esc(x)}</li>`).join('')}</ol><p class="note">Nach „Die 50 wichtigsten Fälle EKG“ (Checkliste für die EKG-Auswertung). Normwerte: PQ 0,12–0,20 s, QRS &lt; 0,12 s, HF 60–100/min.</p></section>
     <h2 class="lexh" id="lxdx">EKG-Diagnosen aus dem 12-Kanal-EKG</h2>
-    <div class="lex">${EKG_DX.map(([t, c, m]) => `<section class="panel"><h3>${esc(t)}</h3><dl class="facts"><dt>Kriterien</dt><dd>${esc(c)}</dd><dt>Merke</dt><dd class="hl">${esc(m)}</dd></dl></section>`).join('')}</div>
+    <div class="lex">${EKG_DX.map(([t, c, m], i) => `<section class="panel" id="ek-dx-${i}"><h3>${esc(t)}</h3><dl class="facts"><dt>Kriterien</dt><dd>${esc(c)}</dd><dt>Merke</dt><dd class="hl">${esc(m)}</dd></dl></section>`).join('')}</div>
     <p class="note">Quelle der Kriterien: „Die 50 wichtigsten Fälle EKG“ (Elsevier) und SAA/BPR 2025. Die Streifen werden von der App erzeugt (Schemabilder, keine Originalaufnahmen).</p>`;
     bindZoom(app());
-    $$('[data-lx]').forEach(b => b.onclick = () => { const el = document.getElementById(b.dataset.lx); if (el) el.scrollIntoView({ behavior: 'smooth' }); });
+    $$('[data-lx]').forEach(b => b.onclick = () => { const el = document.getElementById(b.dataset.lx); if (el) el.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); });
+    // Direktlink: Bild markieren, hinscrollen und die Überschrift fokussieren (zweimal, die Seite kann beim Start neu gezeichnet werden); „Zurück“ behält die Scrollposition
+    const el = ziel && document.getElementById('ek-' + ziel);
+    if (el) { el.classList.add('lexhit'); const h = location.hash, kopf = el.querySelector('h3'); kopf.setAttribute('tabindex', '-1');
+      [30, 300].forEach(ms => setTimeout(() => { if (location.hash !== h || !el.isConnected) return; const tp = el.getBoundingClientRect().top; if (tp < 0 || tp > innerHeight * 0.4) el.scrollIntoView({ block: 'start' });
+        const a = document.activeElement; if (!a || a === document.body || a.tagName === 'H1') kopf.focus({ preventScroll: true }); }, ms)); }
   });
   const crit = (k) => { const i = EKG.INFO[k]; return `<dl class="facts"><dt>Frequenz</dt><dd>${esc(i.f)}</dd><dt>Rhythmus</dt><dd>${esc(i.r)}</dd><dt>P-Wellen</dt><dd>${esc(i.p)}</dd><dt>PQ</dt><dd>${esc(i.pq)}</dd><dt>QRS</dt><dd>${esc(i.qrs)}</dd><dt>Merke</dt><dd class="hl">${esc(i.merke)}</dd></dl>`; };
   const EKG_BEFUND = [
