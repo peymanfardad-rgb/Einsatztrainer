@@ -405,5 +405,12 @@
     return t === g ? { t, genau: '' } : { t: '≈ ' + t, genau: g };
   }
 
-  window.ET_DOSIS = { drawVol, drawTxt, D, IND, ROUTES, ACT_DOSE, COMBOS, COMBO_KIND, combosFor, estKg, estAge, casePatient, doseFor, expectedDose, judge, fmtDose, fmtRange, fmtVol, n, ageTxt };
+  // Ampulle auf dem RTW zuerst (data/rtw-koeln.js, conc): nennt die SAA mehrere Konzentrationen, steht die an Bord vorn.
+  // → { vs: Volumen in dieser Reihenfolge, on: Konzentration an Bord, mark: true = RTW kennzeichnen }; für Dosisrechner und Fälle
+  function rtwVols(drugId, vols = []) {
+    const on = ((window.ET_RTW || {}).conc || {})[drugId], mark = on != null && vols.length > 1 && vols.some(v => v.c === on);
+    return { on, mark, vs: mark ? vols.slice().sort((a, b) => (b.c === on) - (a.c === on)) : vols };
+  }
+
+  window.ET_DOSIS = { rtwVols, drawVol, drawTxt, D, IND, ROUTES, ACT_DOSE, COMBOS, COMBO_KIND, combosFor, estKg, estAge, casePatient, doseFor, expectedDose, judge, fmtDose, fmtRange, fmtVol, n, ageTxt };
 })();

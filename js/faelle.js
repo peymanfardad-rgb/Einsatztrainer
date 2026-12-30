@@ -413,13 +413,15 @@ window.ET = window.ET || {};
     if (!res.stop && j === 'ok' && res.maxTot != null && tot > res.maxTot * 1.1 + 1e-9) msgs.push(['err', `Höchstdosis überschritten: insgesamt ${n(tot)} ${u} (SAA: max. ${n(res.maxTot)} ${u}).`]);
     // Kritik 12, F1: deutlich zu viel (≥ doppelte erwartete Dosis oder ≥ 1,5 × Höchstdosis) → Überdosis-Wirkung im Fall
     const severe = !res.stop && ((j === 'high' && !exp.none && dz.val >= 2 * exp.hi - 1e-9) || (res.maxTot != null && tot >= 1.5 * res.maxTot - 1e-9) || (exp.none && !res.maxTot && dz.val >= (res.hi || Infinity)));
-    const cc = (res.scheme.calc(p).conc || [])[0], vol = cc ? volTxt(dz.val, cc, res) : '';
+    const vol = volTxt(dz.d, dz.val, res);
     msgs.forEach(x => { x[1] = x[1].replace(/I\.E\.\./g, 'I.E.'); });   // Kritik 20, F29: kein doppelter Punkt nach „I.E.“
     return { j, msgs, given, should, name: drug.name, scheme: `${res.scheme.l} · ${nr}`, stop: res.stop, severe, vol };
   }
 
   // Volumen zur eingegebenen Dosis, aufziehbar gerundet (Kritik 21, F27); über der Höchstdosis gilt deren Grenze nicht mehr
-  const volTxt = (val, cc, res) => { const x = val / cc[1], y = DOSIS.drawTxt({ from: x, to: x, c: cc[1] }, res.per, res.maxTot != null && val <= res.maxTot ? res.maxTot : null); return `${y.genau ? '' : '≙ '}${y.t} bei ${cc[0]}`; };
+  // Ampulle auf dem RTW zuerst, wie im Dosisrechner (1.217.0)
+  const volTxt = (d, val, res) => { const { vs, mark } = DOSIS.rtwVols(d, res.vols), v = vs[0]; if (!v) return '';
+    const x = val / v.c, y = DOSIS.drawTxt({ from: x, to: x, c: v.c }, res.per, res.maxTot != null && val <= res.maxTot ? res.maxTot : null); return `${y.genau ? '' : '≙ '}${y.t} bei ${v.l}${mark ? ' (RTW)' : ''}`; };
   // Kombinationen im Dialog: Sprung zum Dosis-Dialog des anderen Medikaments in diesem Fall
   function comboAct(o) {
     const vis = (id) => { const a = ACT[id]; return a && (!a.kit || [].concat(a.kit).some(k => (CASE.kits || []).includes(k))); };
@@ -475,8 +477,7 @@ window.ET = window.ET || {};
     $$('input[name=kidq]', d).forEach(x => { x.checked = false; });
     const volHint = () => {
       const v = parseFloat(($('#dval').value || '').replace(',', '.')), res = DOSIS.doseFor(m.d, sid, p);
-      const cc = res && (res.scheme.calc(p).conc || [])[0];
-      $('#dvol').textContent = !isNaN(v) && cc ? volTxt(v, cc, res) : '';
+      $('#dvol').textContent = !isNaN(v) && res ? volTxt(m.d, v, res) : '';
     };
     // Gesamtmenge bisher (alle Wege dieses Medikaments, gleiche Einheit) + Hinweis bei erreichter /
     // überschrittener Höchstdosis bzw. Anzahl der Repetitionen (für die gewählte Anwendung)
@@ -1387,7 +1388,7 @@ window.ET = window.ET || {};
     for (const id of s.all ? ids : ids.slice(0, 1)) {
       const m = DOSIS.ACT_DOSE[id], sid = (typeof m.s === 'function' ? m.s(c) : m.s)[0]; if (seen.has(m.d + sid)) continue; seen.add(m.d + sid);
       const res = DOSIS.doseFor(m.d, sid, DOSIS.casePatient(c)); if (!res || res.stop || res.info || res.lo == null) continue;
-      const v = (res.vols || [])[0]; const kl = v && ((/\(([^()]*\d[^()]*\/\s*ml)\)\s*$/.exec(v.l) || [])[1] || v.l);
+      const { vs, mark } = DOSIS.rtwVols(m.d, res.vols), v = vs[0]; const kl = v && ((/\(([^()]*\d[^()]*\/\s*ml)\)\s*$/.exec(v.l) || /^([\d.,]+ \S+\/ml) \(/.exec(v.l) || [])[1] || v.l) + (mark ? ', RTW' : '');
       out.push(`${m.lk.replace(/\s*\(.*\)$/, '')} ${DOSIS.fmtDose(res)}${v ? ` = ${DOSIS.drawTxt(v, res.per, res.maxTot).t} (${kl})` : ''}`);
     }
     return out.length ? ` SAA-Dosis für diesen Patienten: ${out.join('; ')}${ids.length > 1 && !s.all ? ' (eine der Möglichkeiten)' : ''}.` : '';
@@ -1616,5 +1617,5 @@ window.ET = window.ET || {};
       <text x="${W - 6}" y="13" text-anchor="end" font-size="12" fill="var(--muted)">${Math.round(vals[vals.length - 1])}</text></svg>`;
   }
 
-  Object.assign(ET, { logFits, listCat, lvlDots, RUN, CASE, NORMAL, BOUNDS, clampV, out, shown, startCase, isDone, tgt, tick, logIt, fireEvents, val, fill, doAction, askDose, pressAct, judgeDose, doseAsk, SEEN_NAME, missing, V, fmt, ageOf, needMsg, SCALC, MON, curGroup, showLog, monitorRhythm, renderPlay, drawActs, tile, updatePlay, openHandover, openED, needED, judgeFL, judgeED, evaluate, finishCase, bprPanel, trendSVG, fcHasDebrief: hasDebrief, fcDebAt: debAt, lastDebrief, lastDebLink, run: () => RUN, curCase: () => CASE, numClaims, numOff, FL_NAME });
+  Object.assign(ET, { doseHint, logFits, listCat, lvlDots, RUN, CASE, NORMAL, BOUNDS, clampV, out, shown, startCase, isDone, tgt, tick, logIt, fireEvents, val, fill, doAction, askDose, pressAct, judgeDose, doseAsk, SEEN_NAME, missing, V, fmt, ageOf, needMsg, SCALC, MON, curGroup, showLog, monitorRhythm, renderPlay, drawActs, tile, updatePlay, openHandover, openED, needED, judgeFL, judgeED, evaluate, finishCase, bprPanel, trendSVG, fcHasDebrief: hasDebrief, fcDebAt: debAt, lastDebrief, lastDebLink, run: () => RUN, curCase: () => CASE, numClaims, numOff, FL_NAME });
 })(window.ET);

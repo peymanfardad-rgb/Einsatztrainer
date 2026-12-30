@@ -154,8 +154,7 @@ window.ET = window.ET || {};
 
   // Kritik 21, F1/F3: nennt die SAA mehrere Konzentrationen, steht das Volumen für die Ampulle auf dem RTW zuerst, die anderen sind als „nicht an Bord“ markiert
   function volHTML(d, res) {
-    const on = ((window.ET_RTW || {}).conc || {})[d.id], mark = on != null && res.vols.length > 1 && res.vols.some(v => v.c === on);
-    const vs = mark ? res.vols.slice().sort((a, b) => (b.c === on) - (a.c === on)) : res.vols;
+    const { on, mark, vs } = X.rtwVols(d.id, res.vols);
     return vs.map(v => { const x = X.drawTxt(v, res.per, res.maxTot), g = x.genau ? `(genau ${esc(x.genau)}) ` : '';   // F27: aufziehbarer Wert zuerst
       return mark && v.c !== on ? `<span class="muted voff">${esc(x.t)} ${g}bei ${esc(v.l)} – nicht an Bord</span>` : `<b>${esc(x.t)}</b> <span class="muted">${g}bei ${esc(v.l)}${mark ? ' (RTW)' : ''}</span>`; }).join('<br>');
   }

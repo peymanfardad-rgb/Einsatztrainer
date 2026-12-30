@@ -5937,7 +5937,14 @@ window.ET_SZENARIEN = [
     return t === g ? { t, genau: '' } : { t: '≈ ' + t, genau: g };
   }
 
-  window.ET_DOSIS = { drawVol, drawTxt, D, IND, ROUTES, ACT_DOSE, COMBOS, COMBO_KIND, combosFor, estKg, estAge, casePatient, doseFor, expectedDose, judge, fmtDose, fmtRange, fmtVol, n, ageTxt };
+  // Ampulle auf dem RTW zuerst (data/rtw-koeln.js, conc): nennt die SAA mehrere Konzentrationen, steht die an Bord vorn.
+  // → { vs: Volumen in dieser Reihenfolge, on: Konzentration an Bord, mark: true = RTW kennzeichnen }; für Dosisrechner und Fälle
+  function rtwVols(drugId, vols = []) {
+    const on = ((window.ET_RTW || {}).conc || {})[drugId], mark = on != null && vols.length > 1 && vols.some(v => v.c === on);
+    return { on, mark, vs: mark ? vols.slice().sort((a, b) => (b.c === on) - (a.c === on)) : vols };
+  }
+
+  window.ET_DOSIS = { rtwVols, drawVol, drawTxt, D, IND, ROUTES, ACT_DOSE, COMBOS, COMBO_KIND, combosFor, estKg, estAge, casePatient, doseFor, expectedDose, judge, fmtDose, fmtRange, fmtVol, n, ageTxt };
 })();
 
 
@@ -32207,13 +32214,15 @@ window.ET = window.ET || {};
     if (!res.stop && j === 'ok' && res.maxTot != null && tot > res.maxTot * 1.1 + 1e-9) msgs.push(['err', `Höchstdosis überschritten: insgesamt ${n(tot)} ${u} (SAA: max. ${n(res.maxTot)} ${u}).`]);
     // Kritik 12, F1: deutlich zu viel (≥ doppelte erwartete Dosis oder ≥ 1,5 × Höchstdosis) → Überdosis-Wirkung im Fall
     const severe = !res.stop && ((j === 'high' && !exp.none && dz.val >= 2 * exp.hi - 1e-9) || (res.maxTot != null && tot >= 1.5 * res.maxTot - 1e-9) || (exp.none && !res.maxTot && dz.val >= (res.hi || Infinity)));
-    const cc = (res.scheme.calc(p).conc || [])[0], vol = cc ? volTxt(dz.val, cc, res) : '';
+    const vol = volTxt(dz.d, dz.val, res);
     msgs.forEach(x => { x[1] = x[1].replace(/I\.E\.\./g, 'I.E.'); });   // Kritik 20, F29: kein doppelter Punkt nach „I.E.“
     return { j, msgs, given, should, name: drug.name, scheme: `${res.scheme.l} · ${nr}`, stop: res.stop, severe, vol };
   }
 
   // Volumen zur eingegebenen Dosis, aufziehbar gerundet (Kritik 21, F27); über der Höchstdosis gilt deren Grenze nicht mehr
-  const volTxt = (val, cc, res) => { const x = val / cc[1], y = DOSIS.drawTxt({ from: x, to: x, c: cc[1] }, res.per, res.maxTot != null && val <= res.maxTot ? res.maxTot : null); return `${y.genau ? '' : '≙ '}${y.t} bei ${cc[0]}`; };
+  // Ampulle auf dem RTW zuerst, wie im Dosisrechner (1.217.0)
+  const volTxt = (d, val, res) => { const { vs, mark } = DOSIS.rtwVols(d, res.vols), v = vs[0]; if (!v) return '';
+    const x = val / v.c, y = DOSIS.drawTxt({ from: x, to: x, c: v.c }, res.per, res.maxTot != null && val <= res.maxTot ? res.maxTot : null); return `${y.genau ? '' : '≙ '}${y.t} bei ${v.l}${mark ? ' (RTW)' : ''}`; };
   // Kombinationen im Dialog: Sprung zum Dosis-Dialog des anderen Medikaments in diesem Fall
   function comboAct(o) {
     const vis = (id) => { const a = ACT[id]; return a && (!a.kit || [].concat(a.kit).some(k => (CASE.kits || []).includes(k))); };
@@ -32269,8 +32278,7 @@ window.ET = window.ET || {};
     $$('input[name=kidq]', d).forEach(x => { x.checked = false; });
     const volHint = () => {
       const v = parseFloat(($('#dval').value || '').replace(',', '.')), res = DOSIS.doseFor(m.d, sid, p);
-      const cc = res && (res.scheme.calc(p).conc || [])[0];
-      $('#dvol').textContent = !isNaN(v) && cc ? volTxt(v, cc, res) : '';
+      $('#dvol').textContent = !isNaN(v) && res ? volTxt(m.d, v, res) : '';
     };
     // Gesamtmenge bisher (alle Wege dieses Medikaments, gleiche Einheit) + Hinweis bei erreichter /
     // überschrittener Höchstdosis bzw. Anzahl der Repetitionen (für die gewählte Anwendung)
@@ -33181,7 +33189,7 @@ window.ET = window.ET || {};
     for (const id of s.all ? ids : ids.slice(0, 1)) {
       const m = DOSIS.ACT_DOSE[id], sid = (typeof m.s === 'function' ? m.s(c) : m.s)[0]; if (seen.has(m.d + sid)) continue; seen.add(m.d + sid);
       const res = DOSIS.doseFor(m.d, sid, DOSIS.casePatient(c)); if (!res || res.stop || res.info || res.lo == null) continue;
-      const v = (res.vols || [])[0]; const kl = v && ((/\(([^()]*\d[^()]*\/\s*ml)\)\s*$/.exec(v.l) || [])[1] || v.l);
+      const { vs, mark } = DOSIS.rtwVols(m.d, res.vols), v = vs[0]; const kl = v && ((/\(([^()]*\d[^()]*\/\s*ml)\)\s*$/.exec(v.l) || /^([\d.,]+ \S+\/ml) \(/.exec(v.l) || [])[1] || v.l) + (mark ? ', RTW' : '');
       out.push(`${m.lk.replace(/\s*\(.*\)$/, '')} ${DOSIS.fmtDose(res)}${v ? ` = ${DOSIS.drawTxt(v, res.per, res.maxTot).t} (${kl})` : ''}`);
     }
     return out.length ? ` SAA-Dosis für diesen Patienten: ${out.join('; ')}${ids.length > 1 && !s.all ? ' (eine der Möglichkeiten)' : ''}.` : '';
@@ -33410,7 +33418,7 @@ window.ET = window.ET || {};
       <text x="${W - 6}" y="13" text-anchor="end" font-size="12" fill="var(--muted)">${Math.round(vals[vals.length - 1])}</text></svg>`;
   }
 
-  Object.assign(ET, { logFits, listCat, lvlDots, RUN, CASE, NORMAL, BOUNDS, clampV, out, shown, startCase, isDone, tgt, tick, logIt, fireEvents, val, fill, doAction, askDose, pressAct, judgeDose, doseAsk, SEEN_NAME, missing, V, fmt, ageOf, needMsg, SCALC, MON, curGroup, showLog, monitorRhythm, renderPlay, drawActs, tile, updatePlay, openHandover, openED, needED, judgeFL, judgeED, evaluate, finishCase, bprPanel, trendSVG, fcHasDebrief: hasDebrief, fcDebAt: debAt, lastDebrief, lastDebLink, run: () => RUN, curCase: () => CASE, numClaims, numOff, FL_NAME });
+  Object.assign(ET, { doseHint, logFits, listCat, lvlDots, RUN, CASE, NORMAL, BOUNDS, clampV, out, shown, startCase, isDone, tgt, tick, logIt, fireEvents, val, fill, doAction, askDose, pressAct, judgeDose, doseAsk, SEEN_NAME, missing, V, fmt, ageOf, needMsg, SCALC, MON, curGroup, showLog, monitorRhythm, renderPlay, drawActs, tile, updatePlay, openHandover, openED, needED, judgeFL, judgeED, evaluate, finishCase, bprPanel, trendSVG, fcHasDebrief: hasDebrief, fcDebAt: debAt, lastDebrief, lastDebLink, run: () => RUN, curCase: () => CASE, numClaims, numOff, FL_NAME });
 })(window.ET);
 
 
@@ -34670,8 +34678,7 @@ window.ET = window.ET || {};
 
   // Kritik 21, F1/F3: nennt die SAA mehrere Konzentrationen, steht das Volumen für die Ampulle auf dem RTW zuerst, die anderen sind als „nicht an Bord“ markiert
   function volHTML(d, res) {
-    const on = ((window.ET_RTW || {}).conc || {})[d.id], mark = on != null && res.vols.length > 1 && res.vols.some(v => v.c === on);
-    const vs = mark ? res.vols.slice().sort((a, b) => (b.c === on) - (a.c === on)) : res.vols;
+    const { on, mark, vs } = X.rtwVols(d.id, res.vols);
     return vs.map(v => { const x = X.drawTxt(v, res.per, res.maxTot), g = x.genau ? `(genau ${esc(x.genau)}) ` : '';   // F27: aufziehbarer Wert zuerst
       return mark && v.c !== on ? `<span class="muted voff">${esc(x.t)} ${g}bei ${esc(v.l)} – nicht an Bord</span>` : `<b>${esc(x.t)}</b> <span class="muted">${g}bei ${esc(v.l)}${mark ? ' (RTW)' : ''}</span>`; }).join('<br>');
   }
@@ -38791,7 +38798,7 @@ window.ET_ANLEITUNG = {
           ['Schnelltest', 'Fall, 30 Fragen und Megacode mit Bericht']
         ] },
         { name: 'Einsatz', href: '#/einsatz-ordner', icon: '💊', text: 'Schnell nachschlagen im Dienst. Die Suche oben findet Medikamente (auch über gängige Handelsnamen, z. B. Dormicum, und Alltagswörter: „Asthma“ oder „STEMI“ zeigt alle Medikamente des BPR in dessen Reihenfolge), Scores, Algorithmen und Maßnahmen; bei einem Tippfehler schlägt sie vor, was du meintest („Meintest du: …“). Jede Suche merkt sich deinen Begriff, solange die App offen ist: Treffer öffnen, zurück – Begriff und Treffer stehen noch da. Antippen markiert ihn, Tippen ersetzt ihn.', items: [
-          ['Medikamente & Dosisrechner', 'jede Anwendung nach SAA/BPR 2025, Dosis für Alter und Gewicht – nie über der Höchstdosis; die Kontraindikationen stehen offen über der Dosis; fehlt ein Medikament auf dem RTW Köln, steht das gleich darüber, mit Knöpfen zu den Alternativen an Bord; das Volumen für die Ampulle auf dem RTW steht zuerst, gerundet auf das, was du aufziehen kannst („≈ 0,38 ml“), der genaue Wert daneben. Alter und Gewicht bleiben eingestellt – nach einer Stunde fragt die App „Noch derselbe Patient?“'],
+          ['Medikamente & Dosisrechner', 'jede Anwendung nach SAA/BPR 2025, Dosis für Alter und Gewicht – nie über der Höchstdosis; die Kontraindikationen stehen offen über der Dosis; fehlt ein Medikament auf dem RTW Köln, steht das gleich darüber, mit Knöpfen zu den Alternativen an Bord; das Volumen für die Ampulle auf dem RTW steht zuerst, gerundet auf das, was du aufziehen kannst („≈ 0,38 ml“), der genaue Wert daneben – im Fall genauso. Alter und Gewicht bleiben eingestellt – nach einer Stunde fragt die App „Noch derselbe Patient?“'],
           ['Scores & Schemata', 'Schnellrechner: GCS, BE-FAST, NEXUS, qSOFA, NEWS2 und mehr; ganz oben <c>ABCDE nach Notfallart mit Normwerten'],
           ['Reanimation', 'ALS, PLS, Neugeborene, Post-ROSC'],
           ['Leitsymptome (BPR)', 'Dyspnoe, Brustschmerz, Synkope, Blutung, Schock, Neuro …'],
