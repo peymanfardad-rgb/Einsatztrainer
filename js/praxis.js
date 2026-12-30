@@ -42,6 +42,7 @@ window.ET = window.ET || {};
     const st = arten.map(k => ({ k, id: waehle(k) }));
     // § 17 Abs. 2: mindestens ein Fall mit Zielklinik, Leitstelle, Anmeldung und Übergabe
     const kl = shuffle(st.filter(s => s.k !== 'rea' && (CASES.find(c => c.id === s.id) || {}).target !== 'none'))[0]; if (kl) kl.kl = 1;
+    st.forEach(s => { if (s.k === 'rea') ET.megaNeu(s.id); });   // Prüfung beginnt von vorn, nicht mit einem angefangenen Megacode
     K().praxis = { at: Date.now(), st, g: {}, ...(arten.length === 1 ? { one: 1 } : { skill: shuffle(ET.SKILLS.slice())[0].id }) }; save(false);
     if (location.hash === '#/pruefung/praxis') render(); else location.hash = '#/pruefung/praxis';
   }

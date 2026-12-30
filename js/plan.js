@@ -153,6 +153,13 @@ window.ET = window.ET || {};
     if (!p.day || p.day.d !== d || (ph === 'ruhe' && p.day.ph !== ph)) { if (!p.voll && zuWenig()) p.kurz = 1; else delete p.kurz; p.day = { d, ph, it: baue(ph, p.min) }; save(false); }
     return p.day.it.map(o => ({ ...o, ok: done(o, t0()) }));
   }
+  // Neue Karteikarten zuerst zum Lernstoff von heute (Kritik 21, F8): Unterthemen der heutigen Liste, noch ohne Liste das nächste offene Modul. Nur in der Lernphase, sonst gemischt
+  ET.SRS.setVorrang(() => {
+    const p = plan(); if (!p) return null;
+    const d = p.day && p.day.d === ET.SRS.dayKey() ? p.day : null; if ((d ? d.ph : phase()) !== 'lernen') return null;
+    const it = d ? d.it : [], subs = it.filter(o => o.k === 'lesen' || o.k === 'quiz').map(o => o.ref), m = it.filter(o => o.k === 'aufgaben').map(o => o.ref).concat(subs.length ? [] : offen().slice(0, 1));
+    return new Set(subs.concat(m.flatMap(x => PR.module[x].lern || [])));
+  });
   const karten = (o) => { const q = ET.SRS.queue(null), g = o.n - (q.learn.length + q.review.length + q.fresh.length); return g > 0 ? `${Math.min(g, o.z)} von ${o.z} geschafft` : o.d; };   // o.n = Karten zu Tagesbeginn
   const row = (o) => [href(o), o.ok ? '✅' : ICON[o.k], o.t, o.ok ? 'erledigt' : `${o.k === 'karten' ? karten(o) : o.d} · etwa ${o.min} Minuten`, null, o.ok ? 'pldone' : ''];
   // Antippen startet Prüfungsaufgaben direkt (ohne Umweg über die Modulseite)

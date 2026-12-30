@@ -78,9 +78,15 @@ window.ET = window.ET || {};
   // Auswahl: Ungesehenes und zuletzt Falsches zuerst, dann der Rest gemischt
   const prio = (list) => shuffle(list).sort((a, b) => { const sa = stat(a.id), sb = stat(b.id); const pa = !sa ? 0 : sa.ok ? 2 : 1, pb = !sb ? 0 : sb.ok ? 2 : 1; return pa - pb; });
   const mastery = (scope) => { const items = [...QUIZ, ...LCARDS.filter(c => !c.gleich)].filter(inScope(scope)); return { n: items.length, a: items.filter(x => stat(x.id)).length, k: items.filter(x => known(x.id)).length, q: QUIZ.filter(inScope(scope)).length, c: LCARDS.filter(c => !c.gleich && inScope(scope)(c)).length }; };
-  // Kritik 8, F9: ohne eine einzige Antwort kein leerer 0-%-Balken, sondern „neu“
+  // Kritik 21, F9: überall dieselben drei Stufen wie im Profil (tfStand) statt eines eigenen Prozentwerts
+  const STUFEN = [['aus', 'Ausgearbeitet'], ['wdh', 'Wiederholt'], ['reif', 'Prüfungsreif']];
+  const gapSet = () => new Set(ET.gapDue().map(g => g.key));
+  const tfStufen = (f, due = gapSet()) => { const s = f.subs.map(([id]) => tfStand(id, due)); return { n: s.length, z: STUFEN.map(([k]) => s.filter(x => x[k]).length), next: (s.find(x => x.next) || {}).next }; };
   // Kritik 9, F15: „neu“ nur, wenn anderswo schon Fortschritt da ist – sonst trägt es keine Information
-  const meter = (m) => { if (m.a === 0) return Object.keys(P.lern || {}).length ? '<span class="pct tfnew">neu</span>' : ''; const p = m.n ? Math.round(m.k / m.n * 100) : 0; return `<div class="meter sm" title="${p} % zuletzt richtig"><i style="width:${p}%"></i></div><span class="pct">${p}\u00a0%</span>`; };   // Kritik 20, F11: Lernfortschritt neutral – Rot, Gelb und Grün nur für Ergebnisse
+  const neuTag = () => Object.keys(P.lern || {}).length ? '<span class="pct tfnew">neu</span>' : '';
+  const tfZeile = (f, due) => { const { n, z } = tfStufen(f, due); return z[2] === n ? '<span class="tfst ok">✓ alles prüfungsreif</span>' : z.some(Boolean) || mastery(f.id).a ? `<span class="tfst">${STUFEN.map(([, t], i) => `<span>${z[i]}/${n} ${t.toLowerCase()}</span>`).join(' · ')}</span>` : neuTag(); };
+  const subStufe = (sub, m, due) => { const s = tfStand(sub, due), t = s.reif ? '✓ Prüfungsreif' : s.wdh ? 'Wiederholt' : s.aus ? 'Ausgearbeitet' : m.a ? 'Angefangen' : ''; return t ? `<span class="tfs${s.reif ? ' ok' : ''}">${t}</span>` : neuTag(); };
+  const tfHow = (extra = '') => `<details class="adv lfhow"><summary>So wird gezählt</summary><ul class="lfdef"><li><b>Ausgearbeitet:</b> Lernseite gelesen.</li><li><b>Wiederholt:</b> mindestens 10 verschiedene Fragen beantwortet, im Quiz oder als Karteikarte. Gibt es weniger, dann alle.</li><li><b>Prüfungsreif:</b> beides, dazu mindestens die Hälfte aller Fragen beantwortet, davon 80\u00a0% zuletzt richtig, und keine Lücke daraus fällig.</li></ul><p class="note">Fälle, Skills und Prüfungsaufgaben zählen hier nicht mit.${extra}</p></details>`;
 
   // ======================= Tabs „Training“ (tun) und „Wissen“ (lesen) – Schritt 29 =======================
   route(/^\/lernen$/, () => { location.replace('#/wissen'); });   // alter Sammel-Tab „Lernen“ (bis Version 1.85)
@@ -125,12 +131,12 @@ window.ET = window.ET || {};
     return out;
   }
   route(/^\/wissen$/, () => {
-    const her = ET.HERAN ? ET.HERAN.topics : [], herSeen = her.filter(t => (P.heranSeen || {})[t.id]).length, g = mastery('alle');
+    const her = ET.HERAN ? ET.HERAN.topics : [], herSeen = her.filter(t => (P.heranSeen || {})[t.id]).length, due = gapSet(), tf = L.felder.map(f => tfStufen(f, due)), reif = tf.reduce((s, x) => s + x.z[2], 0), nSub = tf.reduce((s, x) => s + x.n, 0);
     app().innerHTML = `<div class="pagehead"><h1>Wissen</h1><p>Nachlesen und verstehen.</p></div>
       <div class="esearch"><input class="search" id="wq" type="search" enterkeyhint="go" autocomplete="off" placeholder="Thema, Begriff, Krankheitsbild …" aria-label="Im Tab Wissen suchen: Lernseiten, Krankheitsbilder, Herangehensweise, Prüfungsfallen, eigene Begriffe" aria-controls="whits"></div>
       <div id="whits" aria-live="polite"></div>
       <div id="whub">${ET.hubGroup('Lernen & verstehen', [
-        ['#/themenfelder', '🎓', 'Themenfelder', `${L.felder.length} Bereiche: Lernseiten, Quiz, Karten · ${g.n ? Math.round(g.k / g.n * 100) : 0}\u00a0% sicher gelernt`, '', 'hl'],
+        ['#/themenfelder', '🎓', 'Themenfelder', `${L.felder.length} Bereiche: Lernseiten, Quiz, Karten · ${reif} von ${nSub} Unterthemen prüfungsreif`, '', 'hl'],
         ['#/krankheitsbilder', '📚', 'Krankheitsbilder', ET.KB ? `${ET.KB.length} Krankheitsbilder mit Prüfungsfragen` : 'Kompendium mit Prüfungsfragen'],
         ['#/herangehensweise', '🧭', 'Herangehensweise', `Sicherheit bis Übergabe · ${herSeen}/${her.length} gelesen`],
         ['#/karten', '🃏', 'Karteikarten', 'Alle Karten der App in einem Plan, fällige zuerst', 'srs']
@@ -172,13 +178,13 @@ window.ET = window.ET || {};
 
   // Themenfelder: eigene Seite (im Tab Wissen)
   route(/^\/themenfelder$/, () => {
-    const g = mastery('alle');
+    const g = mastery('alle'), due = gapSet();
     app().innerHTML = `<div class="pagehead"><h1>Themenfelder</h1><p>${L.felder.length} Bereiche der Prüfung · ${g.q} Fragen · Quiz, Lernseiten und Karteikarten.</p></div>
       <div class="tffold tfpage"><div class="tfin">
-        <div class="row tfall"><a class="btn primary" href="#/lernen/quiz/alle/10">Quiz · 10 Fragen gemischt</a><a class="btn" href="#/lernen/quiz/alle/30">Quiz · 30 Fragen</a><a class="btn" href="#/lernen/karten/alle">Karteikarten: alle Themenfelder</a></div>
-      <div class="tfl">${L.felder.map(f => { const m = mastery(f.id); return `<details class="panel tf"><summary><span class="tfn">${f.n}</span><b>${esc(f.name)}</b>${meter(m)}</summary>
+        <div class="row tfall"><a class="btn primary" href="#/lernen/quiz/alle/10">Quiz · 10 Fragen gemischt</a><a class="btn" href="#/lernen/quiz/alle/30">Quiz · 30 Fragen</a><a class="btn" href="#/lernen/karten/alle">Karteikarten: alle Themenfelder</a></div>${tfHow()}
+      <div class="tfl">${L.felder.map(f => { const m = mastery(f.id); return `<details class="panel tf"><summary><span class="tfn">${f.n}</span><b>${esc(f.name)}</b>${tfZeile(f, due)}</summary>
         <div class="row"><a class="btn sm" href="#/lernen/quiz/${f.id}/10">Quiz · 10 Fragen</a><a class="btn sm" href="#/lernen/quiz/${f.id}/20">Quiz · 20 Fragen</a><a class="btn sm" href="#/lernen/karten/${f.id}">Karteikarten zum Themenfeld</a><span class="note">${m.q} Fragen · ${m.c} Karten · ${f.subs.filter(([id]) => THEMEN[id]).length} von ${f.subs.length} Lernseiten</span></div>
-        <ul class="subl">${f.subs.map(([id, name]) => { const s = mastery(id); return `<li><a class="subrow" href="#/lernen/thema/${id}"><span class="sn">${esc(name)}<span class="why">${THEMEN[id] ? '' : 'nur Quiz + Karten · '}${seen(id) ? 'gelesen ✓ · ' : ''}${s.q} Fragen · ${s.c} Karten</span></span>${meter(s)}<span class="chev" aria-hidden="true">›</span></a></li>`; }).join('')}</ul></details>`; }).join('')}</div>
+        <ul class="subl">${f.subs.map(([id, name]) => { const s = mastery(id); return `<li><a class="subrow" href="#/lernen/thema/${id}"><span class="sn">${esc(name)}<span class="why">${THEMEN[id] ? '' : 'nur Quiz + Karten · '}${seen(id) ? 'gelesen ✓ · ' : ''}${s.q} Fragen · ${s.c} Karten</span></span>${subStufe(id, s, due)}<span class="chev" aria-hidden="true">›</span></a></li>`; }).join('')}</ul></details>`; }).join('')}</div>
       </div></div>`;
   });
 
@@ -190,11 +196,11 @@ window.ET = window.ET || {};
   // Schritt 18: Lernfortschritt je Unterthema wie in der Lern-Grundstruktur (S. 4: Ausgearbeitet · Wiederholt · Prüfungsreif), nur gelesen, nichts gespeichert.
   // aus = Lernseite gelesen · wdh = 10 verschiedene Fragen beantwortet (gibt es weniger: alle) · reif = beides, dazu mindestens die Hälfte der Fragen
   // beantwortet, davon 80 % zuletzt richtig, keine Lücke aus diesen Fragen fällig. next = [Text, Link] zum nächsten Schritt.
-  const tfStand = (sub, due = new Set(ET.gapDue().map(g => g.key))) => {
+  const tfStand = (sub, due = gapSet()) => {
     const q = QUIZ.filter(inScope(sub)), a = q.filter(x => stat(x.id)).length, k = q.filter(x => known(x.id)).length, S = SUBS[sub];
     const aus = seen(sub), wdh = a >= Math.min(10, q.length), genug = a >= q.length / 2, richtig = k >= a * .8, luecke = q.some(x => due.has('q:' + x.id));
     const reif = aus && wdh && genug && richtig && !luecke;
-    return { aus, wdh, reif, next: reif ? null : !aus ? [`Lernseite: ${S.name}`, '#/lernen/thema/' + sub] : luecke && wdh && genug ? ['Fällige Wissenslücken wiederholen', '#/luecken/lernen'] : [`Quiz: ${S.name}`, `#/lernen/quiz/${sub}/10`] };
+    return { aus, wdh, reif, next: reif ? null : !aus ? [`Lernseite „${S.name}“`, '#/lernen/thema/' + sub] : luecke && wdh && genug ? ['Fällige Wissenslücken wiederholen', '#/luecken/lernen'] : [`Quiz „${S.name}“`, `#/lernen/quiz/${sub}/10`] };
   };
   // Kritik 14, F12: Lehrbuch-Abweichungen (abw: [{ gilt, lb }]) als eigener Block nach den Prüfungsfallen, SAA/BPR-Wert zuerst
   const abwHTML = (abw) => `<section class="panel labw" id="ls-abw"><h2 class="sh">Abweichungen im Lehrbuch</h2><p class="abwi">Hier sagt das Lehrbuch (ein Kompendium aus deinen Quellen) etwas anderes. Es gilt jeweils die obere Zeile: SAA/BPR 2025 bzw. geltendes Recht.</p><ul class="abwl">${abw.map(x => `<li><p class="abwg">${rt(x.gilt)}</p><p class="abwlb"><span class="abwk">Lehrbuch:</span> ${rt(x.lb)}</p></li>`).join('')}</ul></section>`;
@@ -283,7 +289,7 @@ window.ET = window.ET || {};
         ${t.abw && t.abw.length ? abwHTML(t.abw) : ''}
         ${t.quellen && t.quellen.length ? `<p class="note">Quellen: ${t.quellen.map(q => esc(srcShow(q))).join(' · ')}. Bei Abweichungen gilt die SAA/BPR 2025.</p>` : ''}`
       : `<section class="panel"><p><b>Zu diesem Unterthema gibt es noch keine Lernseite.</b> Unten findest du alles, was die App zum Thema schon hat: Quiz, Karteikarten und passende Inhalte.</p></section>`}
-      <section class="panel" id="ls-ueben"><h2 class="sh">Üben</h2><div class="row">${m.q ? `<a class="btn primary" href="#/lernen/quiz/${sub}/10">Quiz · ${Math.min(10, m.q)} von ${m.q} Fragen</a>` : ''}${m.c ? `<a class="btn" href="#/lernen/karten/${sub}">Karteikarten zum Thema (${m.c})</a>` : ''}${!m.q && !m.c ? '<span class="note">Noch keine Fragen oder Karten.</span>' : ''}</div>${m.a ? meter(m) : ''}</section>
+      <section class="panel" id="ls-ueben"><h2 class="sh">Üben</h2><div class="row">${m.q ? `<a class="btn primary" href="#/lernen/quiz/${sub}/10">Quiz · ${Math.min(10, m.q)} von ${m.q} Fragen</a>` : ''}${m.c ? `<a class="btn" href="#/lernen/karten/${sub}">Karteikarten zum Thema (${m.c})</a>` : ''}${!m.q && !m.c ? '<span class="note">Noch keine Fragen oder Karten.</span>' : ''}</div>${m.a ? `<p class="note tfnow"><span>Stand:</span> ${subStufe(sub, m)}<span>${m.k} von ${m.n} Fragen und Karten zuletzt richtig</span></p>` : ''}</section>
       ${links.length ? `<section class="panel"><h2 class="sh">Passt dazu in der App</h2>${linkGroups(links).map(([g, ls]) => `<div class="lgrp"><h3 class="lgh">${g}</h3><div class="chips llinks">${ls.map(([l, h]) => `<a class="chip" href="${h}">${esc(l.replace(/^(Fall|Megacode|Score): /, ''))}</a>`).join('')}</div></div>`).join('')}</section>` : ''}
       <div class="row lsend" id="lsend"></div>
       <nav class="row lsnav" aria-label="Unterthemen">${prev ? `<a class="btn ghost" href="#/lernen/thema/${prev[0]}">← ${esc(prev[1])}</a>` : ''}${next ? `<a class="btn primary lsnext" href="#/lernen/thema/${next[0]}">Weiter: ${esc(next[1])} →</a>` : ''}</nav>`;
@@ -343,8 +349,8 @@ window.ET = window.ET || {};
     const altP = alt && alt.p.map(y => { const x = QUIZ.find(q => q.id === y.id); return !x || !!x.gen !== !!y.o ? null : x.gen ? { ...x, o: y.o, k: y.k } : y.r.length === x.o.length ? misch(x, x, y.r) : null; }), da = altP && altP.every(Boolean) ? alt : null;
     const pool = da ? altP : prio(QUIZ.filter(inScope(scope))).slice(0, n).map(x => { const g = x.gen ? x.gen() : x; return misch(x, g, shuffle(g.o.map((_, i) => i))); });
     if (!pool.length) { location.hash = '#/themenfelder'; return; }
-    let i = da ? da.i : 0, right = da ? da.right : 0; const wrongs = da ? da.w.map(j => pool[j]) : [], ab = da ? i : -1;
-    const merken = () => ET.runde.set(key, { i: i + 1, right, w: wrongs.map(x => pool.indexOf(x)), p: pool.map(x => x.gen ? { id: x.id, o: x.o, k: x.k } : { id: x.id, r: x.r }),
+    let i = da ? da.i : 0, right = da ? da.right : 0; const wrongs = da ? da.w.map((j, n) => { pool[j].own = (da.own || [])[n]; return pool[j]; }) : [], ab = da ? i : -1;
+    const merken = () => ET.runde.set(key, { i: i + 1, right, w: wrongs.map(x => pool.indexOf(x)), own: wrongs.map(x => x.own), p: pool.map(x => x.gen ? { id: x.id, o: x.o, k: x.k } : { id: x.id, r: x.r }),
       t: 'Quiz: ' + scopeName(scope), d: i + 1 < pool.length ? `Frage ${i + 2} von ${pool.length}` : 'Alle Fragen beantwortet, Auswertung ansehen', ic: '🎓' });
     if (ET.drillKeys) ET.drillKeys('.mco', '#nq, #chk');   // Kritik 9, F20
     // Kritik 10, F23: Quiz zu einem Unterthema führt zurück zu dessen Lernseite (Name = deren Überschrift)
@@ -366,7 +372,7 @@ window.ET = window.ET || {};
       $('#chk').onclick = () => {
         const ok = x.k.length === sel.size && x.k.every(j => sel.has(j));
         $$('.mco').forEach(b => { const j = +b.dataset.j, c = x.k.includes(j), s = sel.has(j); b.disabled = true; b.classList.add(c && s ? 'right' : c ? 'missed' : s ? 'wrong' : 'neutral'); });
-        record(x.id, ok); if (ok) { right++; $('#qright').textContent = right + ' richtig'; } else { wrongs.push(x); gapAdd('q:' + x.id, { src: 'Quiz: ' + SUBS[x.sub].name, top: SUBS[x.sub].name, front: x.q, back: okList(x.o, x.k) + (x.e ? `<p>${esc(x.e)}</p>` : '') }); }
+        record(x.id, ok); if (ok) { right++; $('#qright').textContent = right + ' richtig'; } else { x.own = [...sel]; wrongs.push(x); gapAdd('q:' + x.id, { src: 'Quiz: ' + SUBS[x.sub].name, top: SUBS[x.sub].name, front: x.q, back: okList(x.o, x.k) + (x.e ? `<p>${esc(x.e)}</p>` : '') }); }
         merken(); $('#chk').hidden = true;
         $('#fb').innerHTML = `<div class="fb ${ok ? 'ok' : 'no'}"><h3>${ok ? 'Richtig!' : 'Nicht ganz – richtig ist:'}</h3>${ok ? '' : okList(x.o, x.k)}${x.e ? `<p>${esc(x.e)}</p>` : ''}<p class="note">Quelle: ${esc(srcShow(x.src))}${ok ? '' : ' · in die Wissenslücke aufgenommen'}</p><button class="btn primary" id="nq">${i + 1 >= pool.length ? 'Auswertung' : 'Nächste Frage'}</button></div>`;
         $('#nq').onclick = () => { i++; show(); }; ET.softFocus($('#nq'), $('#fb h3'));
@@ -376,9 +382,9 @@ window.ET = window.ET || {};
       ET.runde.del(key); const pct = Math.round(right / pool.length * 100);
       app().innerHTML = `<div class="pagehead">${back}<h1>Quiz-Ergebnis</h1><p>${esc(scopeName(scope))}</p></div>
         <section class="panel center"><div class="score">${right}<small> / ${pool.length} richtig</small></div><div class="meter"><i class="${pct >= 80 ? 'good' : pct >= 60 ? 'warn' : 'bad'}" style="width:${pct}%"></i></div>
-        <p>${pct >= 90 ? 'Prüfungsreif!' : pct >= 70 ? 'Gut, an den Lücken weiterarbeiten.' : 'Wiederholen lohnt sich.'}</p>
+        <p>${pct >= 90 ? 'Sehr gut!' : pct >= 70 ? 'Gut, an den Lücken weiterarbeiten.' : 'Wiederholen lohnt sich.'}</p>
         <div class="row center"><a class="btn primary" href="#/lernen/quiz/${scope}/${pool.length}" id="again">Neues Quiz</a>${wrongs.length ? `<a class="btn" href="#/luecken/lernen">Wissenslücke lernen</a>` : ''}<a class="btn ghost" href="#/themenfelder">Übersicht</a></div></section>
-        ${wrongs.length ? `<section class="panel qfalsch"><h2 class="sh">Falsch beantwortet (${wrongs.length})</h2><ul class="teach">${wrongs.map(x => `<li><b>${esc(x.q)}</b><br>Richtig: ${x.k.map(j => esc(x.o[j])).join(' · ')}</li>`).join('')}</ul></section>` : ''}`;
+        ${wrongs.length ? `<section class="panel qfalsch"><h2 class="sh">Falsch beantwortet (${wrongs.length})</h2><ul class="teach">${wrongs.map(x => `<li><b>${esc(x.q)}</b>${x.own ? `<br>Deine Antwort: ${x.own.map(j => esc(x.o[j])).join(' · ')}` : ''}<br>Richtig: ${x.k.map(j => esc(x.o[j])).join(' · ')}${THEMEN[x.sub] && !SUBS[scope] ? `<br><a class="qfl" href="#/lernen/thema/${x.sub}">Nachlesen: ${esc(SUBS[x.sub].name)}</a>` : ''}</li>`).join('')}</ul></section>` : ''}`;
       $('#again').onclick = (e) => { e.preventDefault(); render(); };
     };
     show();
@@ -389,5 +395,5 @@ window.ET = window.ET || {};
 
   updateGapBadge();
 
-  Object.assign(ET, { wissenIndex, THEMEN, subLinks, resolveLink, L, SUBS, QUIZ, LCARDS, srcName, okList, clean, pickN, ALGO_SUB, rhyKeys, CASE_SUB, CASE_SUB_ID, caseSub, inScope, scopeName, stat, known, record, prio, mastery, meter, tfStand });
+  Object.assign(ET, { wissenIndex, THEMEN, subLinks, resolveLink, L, SUBS, QUIZ, LCARDS, srcName, okList, clean, pickN, ALGO_SUB, rhyKeys, CASE_SUB, CASE_SUB_ID, caseSub, inScope, scopeName, stat, known, record, prio, mastery, tfStand, tfStufen, tfHow, STUFEN });
 })(window.ET);

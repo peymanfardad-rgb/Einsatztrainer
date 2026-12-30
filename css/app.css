@@ -2127,3 +2127,12 @@ label.field:has(>input[type=checkbox]){min-height:44px;margin:0}
 body.read #app :is(.lmerke,.lfallen,.labw) ul,body.read #app>p.note{max-width:72ch}   /* F50 */
 .checks li>span:not(.ic,.pts){min-width:0;overflow-wrap:break-word}.result>*{min-width:0}   /* lange Fachwörter machen die Auswertung bei 320 px nicht breiter */
 @media (max-width:340px){.ptab :is(th,td){padding-inline:4px}.ptab th{white-space:normal}}
+/* Kritik 21, Schritt 49.2: drei Stufen auf der Seite Themenfelder und den Lernseiten wie im Profil */
+details.tf>summary{display:grid;grid-template-columns:28px minmax(0,1fr) auto auto;gap:2px 10px}details.tf>summary .tfnew{grid-column:3}details.tf>summary::after{grid-area:1/4;margin:0}
+.tfst{grid-area:2/2/auto/-1;font-size:.86rem;line-height:1.4;color:var(--muted);font-variant-numeric:tabular-nums}.tfst>span{white-space:nowrap}
+.tfs{flex:none;font-size:.82rem;font-weight:600;color:var(--muted)}:is(.tfst,.tfs).ok{color:var(--good);font-weight:700}
+.tfnow{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;margin:10px 0 0}
+.qfl{display:inline-flex;align-items:center;min-height:44px}
+.tffold :is(.tfin,.tfl){grid-template-columns:minmax(0,1fr)}.tffold .tfl>.tf{min-width:0}
+.tffold .subl{grid-template-columns:minmax(0,1fr)}.tffold .subl .sn{min-width:0;overflow-wrap:break-word;hyphens:auto}
+.tffold .subl a.subrow{min-width:0}

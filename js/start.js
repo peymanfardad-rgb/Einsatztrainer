@@ -24,7 +24,7 @@ window.ET = window.ET || {};
     // noch nichts geübt: kein „schwächstes Themenfeld (0 %)“, sondern ein Einstieg (Impeccable Kritik 2, F5)
     const noData = tfs.every(t => !t.p);
     if (weak) recs.push(noData ? { i: '🎓', t: `Guter Einstieg: Themenfeld ${L.felder[0].n} – ${L.felder[0].name}`, d: 'Noch nichts geübt – 10 Fragen zum Start.', h: `#/lernen/quiz/${L.felder[0].id}/10` }
-      : { i: '🎓', t: `Quiz: Themenfeld ${weak.f.n} – ${weak.f.name}`, d: weak.p ? `Dein schwächstes Themenfeld (${Math.round(weak.p * 100)}\u00a0% sicher gelernt). 10 Fragen.` : 'Hier hast du noch nichts geübt. 10 Fragen.', h: `#/lernen/quiz/${weak.f.id}/10` });   // Kritik 14, F10: nicht „schwächstes (0 %)“ nach den ersten Karten
+      : { i: '🎓', t: `Quiz: Themenfeld ${weak.f.n} – ${weak.f.name}`, d: weak.p ? `Dein schwächstes Themenfeld (${Math.round(weak.p * 100)}\u00a0% der Fragen und Karten zuletzt richtig). 10 Fragen.` : 'Hier hast du noch nichts geübt. 10 Fragen.', h: `#/lernen/quiz/${weak.f.id}/10` });   // Kritik 14, F10: nicht „schwächstes (0 %)“ nach den ersten Karten
     const subsOf = new Set(weak ? weak.f.subs.map(x => x[0]) : []);
     const unplayed = CASES.filter(c => P.best[c.id] == null), cats = new Set(CASES.filter(c => P.best[c.id] != null).map(c => c.cat));
     const c = unplayed.find(x => subsOf.has(caseSub(x)) && !cats.has(x.cat)) || unplayed.find(x => subsOf.has(caseSub(x))) || unplayed.sort((a, b) => a.level - b.level)[0]
@@ -60,7 +60,8 @@ window.ET = window.ET || {};
     const w = ET.runde.neueste(), wr = w && [w.h, w.ic, 'Weitermachen: ' + w.t, w.d];
     // Lernplan (js/plan.js): eigene Tagesliste statt der Empfehlungen; nach einem schwachen Fall bleibt „Nacharbeiten“ dabei
     const na = recommendations().find(r => r.x === 'nach'), pl = ET.planToday && ET.planToday(erl, [na && [na.h, na.i, na.t, na.d], wr].filter(Boolean)); if (pl) { PLAN = pl; return pl.html; }
-    const recs = recommendations().filter(r => r.h !== '#/karten/lernen' && r.h !== '#/luecken/lernen' && r.h !== skip && !(w && r.h === w.h)).slice(0, first ? 1 : w ? 2 : 3);
+    const sv = ET.savedCase && ET.savedCase();   // Kritik 21, F26: der laufende Fall steht schon oben als „Fall fortsetzen“
+    const recs = recommendations().filter(r => r.h !== '#/karten/lernen' && r.h !== '#/luecken/lernen' && r.h !== skip && !(sv && r.h === sv.href) && !(w && r.h === w.h)).slice(0, first ? 1 : w ? 2 : 3);
     return `<section class="panel today"><h2>${first ? 'Als Nächstes' : 'Heute empfohlen'}</h2>
       ${erl}
       ${recs.length || wr ? `<div class="recs">${ET.hubRows(((z) => { if (wr) z.splice(recs[0] && recs[0].x === 'nach' ? 1 : 0, 0, wr); return z; })(recs.map(r => [r.h, r.i, r.t, r.d])))}</div>` : '<p class="note">Für heute ist alles erledigt.</p>'}${first || !ET.planToday ? '' : '<p class="note">Prüfung in Sicht? <a href="#/pruefung/plan">Lernplan erstellen →</a></p>'}</section>`;

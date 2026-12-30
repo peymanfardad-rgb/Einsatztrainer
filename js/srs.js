@@ -22,7 +22,7 @@ window.ET = window.ET || {};
     retention: Math.max(0.7, Math.min(0.97, SET.retention == null ? 0.9 : SET.retention))
   });
   function setConfig(c) {
-    if (c.newPerDay != null) SET.newPerDay = Math.max(0, Math.min(200, Math.round(+c.newPerDay || 0)));
+    if (c.newPerDay != null && String(c.newPerDay).trim() !== '') SET.newPerDay = Math.max(0, Math.min(200, Math.round(+c.newPerDay || 0)));
     if (c.retention != null) SET.retention = Math.max(0.7, Math.min(0.97, +c.retention));
     store.set('et-settings', SET);
   }
@@ -46,8 +46,20 @@ window.ET = window.ET || {};
   // dann bleibt das erste Deck, weitere Felder (sub) werden ergänzt. Nur angemeldete Karten kommen in die Warteschlange.
   // noNew: Karte ist nie „neu“ (Wissenslücke: entsteht erst durch einen Fehler und startet mit „Nochmal“).
   const REG = new Map();
+  // Reihenfolge neuer Karten (Kritik 21, F8): reihum aus jedem Deck, im Deck nach Hash der id gemischt – vorher Anmelde-Reihenfolge
+  // (tagelang nur „In welchen Krankheitsbildern …“ von A bis Z). Fest je Karte, damit sie sich beim Lernen und beim Neuladen nicht ändert.
+  // vorrang() → Set der Unterthemen, deren neue Karten zuerst kommen (js/plan.js: heutiger Lernstoff), oder null.
+  let FOLGE = null, vorrang = null;
+  const misch = (s) => { let h = 2166136261; for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619); h = Math.imul(h ^ (h >>> 15), 2246822507); h = Math.imul(h ^ (h >>> 13), 3266489909); return (h ^ (h >>> 16)) >>> 0; };
+  function folge() {
+    if (FOLGE) return FOLGE;
+    const decks = new Map(); REG.forEach(x => { if (x.noNew) return; if (!decks.has(x.deck)) decks.set(x.deck, []); decks.get(x.deck).push([misch(x.id), x.id]); });
+    const alle = []; let d = 0;
+    decks.forEach(l => { l.sort((a, b) => a[0] - b[0] || (a[1] < b[1] ? -1 : 1)).forEach(([, id], i) => alle.push([i, d, id])); d++; });
+    return (FOLGE = alle.sort((a, b) => a[0] - b[0] || a[1] - b[1]).map(x => x[2]));
+  }
   function register(deck, items) {
-    items.forEach(it => { const old = REG.get(it.id); REG.set(it.id, old ? { ...it, ...old, sub: old.sub || it.sub } : { ...it, deck, grp: it.grp || it.id }); });
+    items.forEach(it => { const old = REG.get(it.id); if (!old && !it.noNew) FOLGE = null; REG.set(it.id, old ? { ...it, ...old, sub: old.sub || it.sub } : { ...it, deck, grp: it.grp || it.id }); });
   }
   const unregister = (id) => REG.delete(id);
   // Schritt 36.3: zusammengelegte Karte gehört zu mehreren Decks (decks) und Themenfeldern (subs)
@@ -90,10 +102,12 @@ window.ET = window.ET || {};
     learn.forEach(id => { used[info(id).grp] = 1; });
     for (const id of rev) { const g = info(id).grp; if (used[g]) continue; used[g] = 1; out.push(id); }
     const left = Math.max(0, cfg().newPerDay - day.nNew);
-    for (const x of REG.values()) {
+    const vor = left && vorrang ? vorrang() : null;
+    for (const zuerst of vor && vor.size ? [true, false] : [false]) for (const id of left ? folge() : []) {
       if (fresh.length >= left) break;
-      if (x.noNew || !m(x) || !isNew(x.id) || used[x.grp]) continue;
-      used[x.grp] = 1; fresh.push(x.id);
+      const x = REG.get(id); if (!x || x.noNew || !m(x) || !isNew(id) || used[x.grp]) continue;
+      if (zuerst && !(x.subs || [x.sub]).some(s => vor.has(s))) continue;
+      used[x.grp] = 1; fresh.push(id);
     }
     return { learn, review: out.slice(learn.length), fresh, all: out.concat(fresh) };
   }
@@ -209,5 +223,5 @@ window.ET = window.ET || {};
     return csv;
   }
 
-  ET.SRS = { F, cfg, setConfig, dayKey, dayEnd, today, register, unregister, inDeck, alias, REG, info, isNew, stateOf, queue, next, nextLearnIn, summary, fmtIvl, RATINGS, preview, rate, fail, forget, logAdd, logAll, logCount, logDelete, logClear, logImport, backupPut, backupGet, backupDel, toCSV, exportCSV, CSV_COLS, version: F.FSRSVersion };
+  ET.SRS = { F, cfg, setConfig, dayKey, dayEnd, today, register, unregister, inDeck, alias, REG, info, isNew, stateOf, queue, setVorrang: (fn) => { vorrang = fn; }, next, nextLearnIn, summary, fmtIvl, RATINGS, preview, rate, fail, forget, logAdd, logAll, logCount, logDelete, logClear, logImport, backupPut, backupGet, backupDel, toCSV, exportCSV, CSV_COLS, version: F.FSRSVersion };
 })(window.ET);

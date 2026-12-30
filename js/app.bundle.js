@@ -31386,7 +31386,7 @@ window.ET = window.ET || {};
     retention: Math.max(0.7, Math.min(0.97, SET.retention == null ? 0.9 : SET.retention))
   });
   function setConfig(c) {
-    if (c.newPerDay != null) SET.newPerDay = Math.max(0, Math.min(200, Math.round(+c.newPerDay || 0)));
+    if (c.newPerDay != null && String(c.newPerDay).trim() !== '') SET.newPerDay = Math.max(0, Math.min(200, Math.round(+c.newPerDay || 0)));
     if (c.retention != null) SET.retention = Math.max(0.7, Math.min(0.97, +c.retention));
     store.set('et-settings', SET);
   }
@@ -31410,8 +31410,20 @@ window.ET = window.ET || {};
   // dann bleibt das erste Deck, weitere Felder (sub) werden ergänzt. Nur angemeldete Karten kommen in die Warteschlange.
   // noNew: Karte ist nie „neu“ (Wissenslücke: entsteht erst durch einen Fehler und startet mit „Nochmal“).
   const REG = new Map();
+  // Reihenfolge neuer Karten (Kritik 21, F8): reihum aus jedem Deck, im Deck nach Hash der id gemischt – vorher Anmelde-Reihenfolge
+  // (tagelang nur „In welchen Krankheitsbildern …“ von A bis Z). Fest je Karte, damit sie sich beim Lernen und beim Neuladen nicht ändert.
+  // vorrang() → Set der Unterthemen, deren neue Karten zuerst kommen (js/plan.js: heutiger Lernstoff), oder null.
+  let FOLGE = null, vorrang = null;
+  const misch = (s) => { let h = 2166136261; for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619); h = Math.imul(h ^ (h >>> 15), 2246822507); h = Math.imul(h ^ (h >>> 13), 3266489909); return (h ^ (h >>> 16)) >>> 0; };
+  function folge() {
+    if (FOLGE) return FOLGE;
+    const decks = new Map(); REG.forEach(x => { if (x.noNew) return; if (!decks.has(x.deck)) decks.set(x.deck, []); decks.get(x.deck).push([misch(x.id), x.id]); });
+    const alle = []; let d = 0;
+    decks.forEach(l => { l.sort((a, b) => a[0] - b[0] || (a[1] < b[1] ? -1 : 1)).forEach(([, id], i) => alle.push([i, d, id])); d++; });
+    return (FOLGE = alle.sort((a, b) => a[0] - b[0] || a[1] - b[1]).map(x => x[2]));
+  }
   function register(deck, items) {
-    items.forEach(it => { const old = REG.get(it.id); REG.set(it.id, old ? { ...it, ...old, sub: old.sub || it.sub } : { ...it, deck, grp: it.grp || it.id }); });
+    items.forEach(it => { const old = REG.get(it.id); if (!old && !it.noNew) FOLGE = null; REG.set(it.id, old ? { ...it, ...old, sub: old.sub || it.sub } : { ...it, deck, grp: it.grp || it.id }); });
   }
   const unregister = (id) => REG.delete(id);
   // Schritt 36.3: zusammengelegte Karte gehört zu mehreren Decks (decks) und Themenfeldern (subs)
@@ -31454,10 +31466,12 @@ window.ET = window.ET || {};
     learn.forEach(id => { used[info(id).grp] = 1; });
     for (const id of rev) { const g = info(id).grp; if (used[g]) continue; used[g] = 1; out.push(id); }
     const left = Math.max(0, cfg().newPerDay - day.nNew);
-    for (const x of REG.values()) {
+    const vor = left && vorrang ? vorrang() : null;
+    for (const zuerst of vor && vor.size ? [true, false] : [false]) for (const id of left ? folge() : []) {
       if (fresh.length >= left) break;
-      if (x.noNew || !m(x) || !isNew(x.id) || used[x.grp]) continue;
-      used[x.grp] = 1; fresh.push(x.id);
+      const x = REG.get(id); if (!x || x.noNew || !m(x) || !isNew(id) || used[x.grp]) continue;
+      if (zuerst && !(x.subs || [x.sub]).some(s => vor.has(s))) continue;
+      used[x.grp] = 1; fresh.push(id);
     }
     return { learn, review: out.slice(learn.length), fresh, all: out.concat(fresh) };
   }
@@ -31573,7 +31587,7 @@ window.ET = window.ET || {};
     return csv;
   }
 
-  ET.SRS = { F, cfg, setConfig, dayKey, dayEnd, today, register, unregister, inDeck, alias, REG, info, isNew, stateOf, queue, next, nextLearnIn, summary, fmtIvl, RATINGS, preview, rate, fail, forget, logAdd, logAll, logCount, logDelete, logClear, logImport, backupPut, backupGet, backupDel, toCSV, exportCSV, CSV_COLS, version: F.FSRSVersion };
+  ET.SRS = { F, cfg, setConfig, dayKey, dayEnd, today, register, unregister, inDeck, alias, REG, info, isNew, stateOf, queue, setVorrang: (fn) => { vorrang = fn; }, next, nextLearnIn, summary, fmtIvl, RATINGS, preview, rate, fail, forget, logAdd, logAll, logCount, logDelete, logClear, logImport, backupPut, backupGet, backupDel, toCSV, exportCSV, CSV_COLS, version: F.FSRSVersion };
 })(window.ET);
 
 
@@ -35291,7 +35305,7 @@ window.ET = window.ET || {};
       const pct = st.abort ? 0 : Math.round((N - st.miss.length) / N * 100), passed = !st.abort && st.miss.length <= 1;
       let saved = '';
       if (exam) {
-        const r = rec(s.id) || { best: 0, ok: false, n: 0 }, nb = !P.skills[s.id] || pct > r.best;
+        const r = rec(s.id) || { best: 0, ok: false, n: 0 }, erst = !P.skills[s.id], nb = !erst && pct > r.best;
         P.skills[s.id] = { best: Math.max(r.best, pct), ok: r.ok || passed, n: r.n + 1, l: pct, at: Date.now() };   // l / at: letzter Versuch (praktische Prüfung, js/praxis.js)
         const src = 'Skill-Trainer: ' + s.name, top = 'Skill: ' + s.name;
         st.miss.forEach(e => {
@@ -35302,14 +35316,14 @@ window.ET = window.ET || {};
         });
         if (st.abort) gapAdd(`sk:${s.id}:a:${hashId(st.abort.front)}`, { src, top, front: st.abort.front, back: `<p><b>${esc(st.abort.skipped ? st.abort.t : 'Falsch – Abbruch')}</b></p><p>${esc(st.abort.why)}</p>` });
         save();
-        saved = nb ? ' <span class="tag good">Neuer Bestwert</span>' : '';
+        saved = st.abort ? '' : nb ? ' <span class="tag good">Neuer Bestwert</span>' : erst ? ' <span class="tag">Erster Versuch</span>' : '';   // Kritik 21, F14: kein Lob nach einem Abbruch
       } else if (!st.abort) { P.skillsL[s.id] = Date.now(); save(); }   // Zeitpunkt seit 1.199.0 (vorher 1): der Lernplan hakt auch den Lernmodus ab
       const verdict = st.abort ? 'Abbruch – nicht bestanden' : passed ? 'Bestanden' : 'Nicht bestanden (mehr als 1 Fehler)';
       app().innerHTML = head(s, exam ? 'Prüfungsmodus – Auswertung' : 'Lernmodus – zählt nicht für den Bestwert') + `
         <section class="panel"><h2 class="sh">Ergebnis</h2><div class="score">${pct}<small> %</small></div>
           <div class="meter"><i class="${passed ? 'good' : pct >= 65 ? 'warn' : 'bad'}" style="width:${pct}%"></i></div>
           <div class="verdict">${verdict}${saved}</div>
-          <p class="note">${st.miss.length} ${st.miss.length === 1 ? 'Fehler' : 'Fehler'}${exam && (st.miss.length || st.abort) ? ' · in der Wissenslücke gespeichert' : ''}</p>
+          <p class="note">${st.abort ? (st.abort.skipped ? 'Abbruch: Pflichtschritt übersprungen' : 'Abbruch durch eine Falle') + (st.miss.length ? ` · davor ${st.miss.length} Fehler` : '') : st.miss.length + ' Fehler'}${exam && (st.miss.length || st.abort) ? ' · in der Wissenslücke gespeichert' : ''}</p>
           <div class="row"><a class="btn primary" href="#/skills/${s.id}/pruefung" id="skagain">Nochmal (Prüfung)</a><a class="btn" href="#/skills/${s.id}">Ablauf ansehen</a></div></section>
         ${st.abort ? `<section class="panel"><h2 class="sh">✗ Abbruch</h2><p><b>${esc(st.abort.skipped ? '⚠ übersprungen: ' + st.abort.t : st.abort.t)}</b></p><p>${esc(st.abort.why)}</p></section>` : ''}
         <section class="panel"><h2 class="sh">Richtiger Ablauf</h2><ol class="skflow">${s.steps.map((x, i) => `<li class="${st.miss.includes(i) ? 'skmiss' : ''}">${x.crit ? '<span class="skcrit">⚠</span> ' : ''}${esc(x.t)}${st.miss.includes(i) ? `<span class="why">${esc(x.why)}</span>` : ''}</li>`).join('')}</ol></section>`;
@@ -35849,6 +35863,16 @@ window.ET = window.ET || {};
     CR.sagt = CR.log.length; const fb = $('#cfbt'); if (fb) { clearTimeout(fb._t); fb.hidden = true; }
     cprDraw(); const l = $('#clive'); if (l) l.textContent = `Rückgängig: ${u.label}. Zeit zurück auf ${mmss(CR.t)}.`;
   }
+  // Kritik 21, F6: Stand nach jeder Maßnahme sichern (ET.runde, wie Quiz und Skill) – Zurück, Tab-Wechsel oder Neuladen beenden den Megacode nicht mehr.
+  // Rückgängig reicht nach der Rückkehr nur bis dorthin (wie beim Fall). neu(id) = beim Start einer Prüfung nichts Angefangenes weiterspielen.
+  const rKey = (id) => 'reanimation/megacode/' + id;
+  const megaStand = (id) => { const a = ET.runde.get(rKey(id)); return a && a.cr && Array.isArray(a.cr.log) && a.cr.log.length && !a.cr.fin ? a : null; };
+  const megaNeu = (id) => ET.runde.del(rKey(id));
+  function cprMerken() {
+    const r = CR; if (r.fin) return; if (!r.log.length) return megaNeu(r.s.id);
+    ET.runde.set(rKey(r.s.id), { cr: { ...r, s: null }, t: 'Megacode: ' + r.s.title, d: `${r.phase === 'rosc' ? 'Nach ROSC' : r.phase === 'pre' ? 'Beginn' : 'Zyklus ' + (r.cyc + 1)}, Einsatzzeit ${mmss(r.t)}`, ic: '⚡' });
+  }
+  function cprWeiter(s) { const a = megaStand(s.id); if (!a) return false; CUNDO = []; CR = JSON.parse(JSON.stringify(a.cr)); CR.s = s; CR.sagt = CR.log.length; CR.ab = CR.log.length; return true; }
   function cprStart(s) {
     CUNDO = [];
     CR = { s, t: 0, phase: 'pre', cyc: 0, cycStart: 0, shocks: 0, missed: 0, wrong: 0, pulseErr: 0, wechsel: 0, done: {}, adre: [], amio: [], lido: [], log: [], errs: [], rh: s.rh, shown: false, ivTries: 0, access: false, firstAnalysis: null, accessT: null, roscT: null, fin: false };
@@ -36003,7 +36027,8 @@ window.ET = window.ET || {};
     const last = r.log[r.log.length - 1], lb = $('#clogbar');
     if (lb) { lb.className = 'logbar ' + (last ? (last.kind === 'good' ? 'info' : last.kind) + ' has' : ''); $('#clast').innerHTML = last ? `<span class="lr">${esc(String(last.x).replace(/\.\s*$/, ''))}</span>${last.b ? ` <span class="ln">– ${esc(last.b)}</span>` : ''}` : 'Noch nichts passiert.'; }
     const sc = $('.cpr .scene'); if (sc && r.log.length && !r.scShut) { sc.open = false; r.scShut = 1; }
-    cprSay();
+    const wh = $('.cpr .rweiter'); if (wh && r.log.length !== r.ab) wh.remove();   // Hinweis „Du machst weiter“ nur bis zur nächsten Maßnahme
+    cprMerken(); cprSay();
   }
   function cprRender() {
     const s = CR.s;
@@ -36015,7 +36040,7 @@ window.ET = window.ET || {};
       <details class="panel scene" ${CR.log.length ? '' : 'open'}><summary><b>Alarmierung</b><span class="scsum">${esc(s.alarm)}</span></summary><p class="alarm">${esc(s.alarm)}</p><p>${esc(s.scene)}</p><p class="note">${s.mode === 'pls' ? 'BPR Reanimation Kinder – PLS' : 'BPR Reanimation Erwachsene – ALS'} · ca. ${s.kg} kg</p></details>
       <section class="monitor" aria-label="Defibrillator-Monitor"><canvas id="mon" role="img" aria-label="EKG-Kurve am Defibrillator"></canvas><p class="monnc">Die Kurve erscheint, sobald die Defi-Elektroden kleben.</p><div class="nums" id="cnums"></div></section>
       </div>
-      <div class="stack c-b"><div class="casetools"><button type="button" class="btn sm" id="cundo" aria-keyshortcuts="Z" disabled>Rückgängig</button></div><div class="sr-only" id="clive" role="status" aria-live="polite"></div><p class="hint kbdh">Tastatur: <kbd>Z</kbd> Rückgängig · <kbd>P</kbd> Protokoll</p><div id="cmain"></div><div class="acts" id="cacts"></div><p class="hint">Jede Maßnahme kostet Zeit; während eines Zyklus laufen die Kompressionen weiter. Medikamente brauchen einen Zugang.</p></div>
+      <div class="stack c-b"><div class="casetools"><button type="button" class="btn sm" id="cundo" aria-keyshortcuts="Z" disabled>Rückgängig</button></div><div class="sr-only" id="clive" role="status" aria-live="polite"></div><p class="hint kbdh">Tastatur: <kbd>Z</kbd> Rückgängig · <kbd>P</kbd> Protokoll</p>${CR.ab ? ET.runde.hinweis(`Du machst bei ${mmss(CR.t)} weiter.`) : ''}<div id="cmain"></div><div class="acts" id="cacts"></div><p class="hint">Jede Maßnahme kostet Zeit; während eines Zyklus laufen die Kompressionen weiter. Medikamente brauchen einen Zugang.</p></div>
       <section class="panel log c-c" id="clogp"><h2 class="sh">Protokoll</h2><ol id="clog"></ol></section>
       <nav class="casebar cprbar" aria-label="Megacode-Steuerung"><button type="button" class="btn" id="cundo2" disabled>Rückgängig</button><button type="button" class="btn" id="cjact">Maßnahmen</button><button type="button" class="btn" id="cjlog">Protokoll</button></nav></div>
     <div class="fbtoast" id="cfbt" aria-live="polite" hidden></div>`;
@@ -36024,6 +36049,7 @@ window.ET = window.ET || {};
     $('#cjlog').onclick = $('#clogbar').onclick = () => jumpTo($('#clogp'));
     $('#clogbar').onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); jumpTo($('#clogp')); } };
     $('#cundo').onclick = $('#cundo2').onclick = cprUndo;
+    if ($('#rneu')) $('#rneu').onclick = () => { ET.runCleanup(); megaNeu(s.id); cprStart(s); cprRender(); window.scrollTo(0, 0); };
     if (ZKEY) document.removeEventListener('keydown', ZKEY);
     const zKey = ZKEY = (e) => { const k = (e.key || '').toLowerCase(); if ((k === 'z' || k === 'p') && !e.ctrlKey && !e.metaKey && !e.altKey && !/^(INPUT|TEXTAREA|SELECT)$/.test((e.target || {}).tagName || '') && !document.querySelector('dialog[open]')) { e.preventDefault(); if (k === 'z') cprUndo(); else jumpTo($('#clogp')); } };
     document.addEventListener('keydown', zKey);
@@ -36064,7 +36090,7 @@ window.ET = window.ET || {};
     return it;
   }
   function cprFinish(rosc) {
-    const r = CR, s = r.s; r.fin = true; document.body.classList.remove('playing');   // Auswertung wieder mit Tab-Leiste
+    const r = CR, s = r.s; r.fin = true; megaNeu(s.id); document.body.classList.remove('playing');   // Auswertung wieder mit Tab-Leiste
     if (!rosc) cLog('warn', 'Ende', 'Nach 20 Minuten kein ROSC. Die Reanimation wird im Team mit dem NA beendet bzw. fortgeführt.');
     const items = cprEval(); const max = items.reduce((a, i) => a + i.max, 0);
     {
@@ -36074,7 +36100,7 @@ window.ET = window.ET || {};
     }
     const errN = r.errs.filter(e => e.sev === 'err').length;
     const pts = Math.max(0, items.reduce((a, i) => a + i.pts, 0) - 2 * errN), pct = Math.round(pts / max * 100);
-    const nb = P.cpr[s.id] == null || pct > P.cpr[s.id]; if (nb) P.cpr[s.id] = pct;
+    const erst = P.cpr[s.id] == null, nb = !erst && pct > P.cpr[s.id]; if (erst || nb) P.cpr[s.id] = pct;   // Kritik 21, F14: der erste Versuch ist kein „neuer Bestwert“ (wie im Fall)
     P.cprRuns.push({ id: s.id, pct, at: Date.now() }); if (P.cprRuns.length > 200) P.cprRuns.shift(); save();
     setTimeout(() => { if (ET.gameCheck) ET.gameCheck(); }, 50); // Abzeichen nach der Auswertung melden
     ET.runCleanup();
@@ -36084,7 +36110,7 @@ window.ET = window.ET || {};
     <div class="result"><div class="stack">
       <section class="panel"><h2 class="sh">Ergebnis</h2><div class="score">${pts}<small> / ${max} Punkte</small></div>
         <div class="meter"><i class="${pct >= 85 ? 'good' : pct >= 65 ? 'warn' : 'bad'}" style="width:${pct}%"></i></div>
-        <div class="verdict">${pct} %${nb ? ' <span class="tag good">Neuer Bestwert</span>' : ''}</div>
+        <div class="verdict">${pct} %${nb ? ' <span class="tag good">Neuer Bestwert</span>' : erst ? ' <span class="tag">Erster Versuch</span>' : ''}</div>
         <p class="note">Ausgangsrhythmus: ${({ vf: 'Kammerflimmern (schockbar)', asys: 'Asystolie (nicht schockbar)', pea: 'PEA (nicht schockbar)' })[s.rh] || s.rh} · ${r.roscT != null ? `ROSC nach ${mmss(r.roscT)}` : 'Kein ROSC'} · ${r.shocks} Schocks · ${r.adre.length}× Adrenalin · ${r.cyc} Zyklen${errN ? ` · ${errN} Fehler (je −2)` : ''}</p>
         <div class="row"><a class="btn primary" href="#/reanimation/megacode/${s.id}" id="cagain">Nochmal</a><a class="btn" href="#/reanimation/megacode">Andere Szenarien</a></div></section>
       ${algo ? `<details class="panel"><summary><b>${esc(algo.name)}</b> (BPR S. ${esc(algo.s)})</summary>${algoFacts(algo)}</details>` : ''}
@@ -36099,15 +36125,16 @@ window.ET = window.ET || {};
   }
   route(/^\/reanimation\/megacode$/, () => {
     app().innerHTML = `<div class="pagehead"><a class="btn ghost sm" href="#/training">← Training</a><h1>Megacode</h1><p>Reanimation üben nach BPR ALS / PLS: Zyklen à 2 Minuten, Rhythmusanalyse, Defibrillation, Medikamente nach SAA, reversible Ursachen und Post-ROSC-Therapie.</p></div>
-    <div class="cards">${CPR_SCEN.map(s => { const b = P.cpr[s.id]; return `<a class="case" href="#/reanimation/megacode/${s.id}"><div class="case-top"><span class="tag">${s.mode === 'pls' ? 'PLS Kind' : 'ALS'}</span>${lvlDots(s.lvl)}</div><h2 class="sh">${esc(s.title)}</h2><p>${esc(s.alarm.replace(/^[^:]+:\s*/, ''))}</p><div class="case-bot">${b != null ? `<span class="best ${b >= 85 ? 'good' : b >= 65 ? 'warn' : 'bad'}">Bestwert ${b} %</span>` : '<span class="best none">Noch nicht gespielt</span>'}<span class="go">Starten</span></div></a>`; }).join('')}</div>`;
+    <div class="cards">${CPR_SCEN.map(s => { const b = P.cpr[s.id], w = megaStand(s.id); return `<a class="case" href="#/reanimation/megacode/${s.id}"><div class="case-top"><span class="tag">${s.mode === 'pls' ? 'PLS Kind' : 'ALS'}</span>${lvlDots(s.lvl)}</div><h2 class="sh">${esc(s.title)}</h2><p>${esc(s.alarm.replace(/^[^:]+:\s*/, ''))}</p><div class="case-bot">${w ? `<span class="tag">Angefangen · ${mmss(w.cr.t)}</span>` : b != null ? `<span class="best ${b >= 85 ? 'good' : b >= 65 ? 'warn' : 'bad'}">Bestwert ${b} %</span>` : '<span class="best none">Noch nicht gespielt</span>'}<span class="go">${w ? 'Weitermachen' : 'Starten'}</span></div></a>`; }).join('')}</div>`;
   });
   route(/^\/reanimation\/megacode\/([\w-]+)$/, (id) => {
     const s = CPR_SCEN.find(x => x.id === id); if (!s) { location.hash = '#/reanimation/megacode'; return; }
-    cprStart(s); cprRender();
+    if (!cprWeiter(s)) cprStart(s);
+    cprRender();
     document.body.classList.add('playing');   // Kritik 10, F17: während des Megacodes keine Tab-Leiste (wie im Fall)
   });
 
-  Object.assign(ET, { CPR_SCEN, mmss, CR, CMON, RH_INFO, cprDose, CACT, cprStart, cLog, cErr, cprReady, cprAct, cprAnalyse, cprDecide, cprDraw, cprRender, cprEval, cprFinish });
+  Object.assign(ET, { CPR_SCEN, mmss, CR, CMON, RH_INFO, cprDose, CACT, cprStart, cLog, cErr, cprReady, cprAct, cprAnalyse, cprDecide, cprDraw, cprRender, cprEval, cprFinish, megaNeu });
 })(window.ET);
 
 
@@ -36192,9 +36219,15 @@ window.ET = window.ET || {};
   // Auswahl: Ungesehenes und zuletzt Falsches zuerst, dann der Rest gemischt
   const prio = (list) => shuffle(list).sort((a, b) => { const sa = stat(a.id), sb = stat(b.id); const pa = !sa ? 0 : sa.ok ? 2 : 1, pb = !sb ? 0 : sb.ok ? 2 : 1; return pa - pb; });
   const mastery = (scope) => { const items = [...QUIZ, ...LCARDS.filter(c => !c.gleich)].filter(inScope(scope)); return { n: items.length, a: items.filter(x => stat(x.id)).length, k: items.filter(x => known(x.id)).length, q: QUIZ.filter(inScope(scope)).length, c: LCARDS.filter(c => !c.gleich && inScope(scope)(c)).length }; };
-  // Kritik 8, F9: ohne eine einzige Antwort kein leerer 0-%-Balken, sondern „neu“
+  // Kritik 21, F9: überall dieselben drei Stufen wie im Profil (tfStand) statt eines eigenen Prozentwerts
+  const STUFEN = [['aus', 'Ausgearbeitet'], ['wdh', 'Wiederholt'], ['reif', 'Prüfungsreif']];
+  const gapSet = () => new Set(ET.gapDue().map(g => g.key));
+  const tfStufen = (f, due = gapSet()) => { const s = f.subs.map(([id]) => tfStand(id, due)); return { n: s.length, z: STUFEN.map(([k]) => s.filter(x => x[k]).length), next: (s.find(x => x.next) || {}).next }; };
   // Kritik 9, F15: „neu“ nur, wenn anderswo schon Fortschritt da ist – sonst trägt es keine Information
-  const meter = (m) => { if (m.a === 0) return Object.keys(P.lern || {}).length ? '<span class="pct tfnew">neu</span>' : ''; const p = m.n ? Math.round(m.k / m.n * 100) : 0; return `<div class="meter sm" title="${p} % zuletzt richtig"><i style="width:${p}%"></i></div><span class="pct">${p}\u00a0%</span>`; };   // Kritik 20, F11: Lernfortschritt neutral – Rot, Gelb und Grün nur für Ergebnisse
+  const neuTag = () => Object.keys(P.lern || {}).length ? '<span class="pct tfnew">neu</span>' : '';
+  const tfZeile = (f, due) => { const { n, z } = tfStufen(f, due); return z[2] === n ? '<span class="tfst ok">✓ alles prüfungsreif</span>' : z.some(Boolean) || mastery(f.id).a ? `<span class="tfst">${STUFEN.map(([, t], i) => `<span>${z[i]}/${n} ${t.toLowerCase()}</span>`).join(' · ')}</span>` : neuTag(); };
+  const subStufe = (sub, m, due) => { const s = tfStand(sub, due), t = s.reif ? '✓ Prüfungsreif' : s.wdh ? 'Wiederholt' : s.aus ? 'Ausgearbeitet' : m.a ? 'Angefangen' : ''; return t ? `<span class="tfs${s.reif ? ' ok' : ''}">${t}</span>` : neuTag(); };
+  const tfHow = (extra = '') => `<details class="adv lfhow"><summary>So wird gezählt</summary><ul class="lfdef"><li><b>Ausgearbeitet:</b> Lernseite gelesen.</li><li><b>Wiederholt:</b> mindestens 10 verschiedene Fragen beantwortet, im Quiz oder als Karteikarte. Gibt es weniger, dann alle.</li><li><b>Prüfungsreif:</b> beides, dazu mindestens die Hälfte aller Fragen beantwortet, davon 80\u00a0% zuletzt richtig, und keine Lücke daraus fällig.</li></ul><p class="note">Fälle, Skills und Prüfungsaufgaben zählen hier nicht mit.${extra}</p></details>`;
 
   // ======================= Tabs „Training“ (tun) und „Wissen“ (lesen) – Schritt 29 =======================
   route(/^\/lernen$/, () => { location.replace('#/wissen'); });   // alter Sammel-Tab „Lernen“ (bis Version 1.85)
@@ -36239,12 +36272,12 @@ window.ET = window.ET || {};
     return out;
   }
   route(/^\/wissen$/, () => {
-    const her = ET.HERAN ? ET.HERAN.topics : [], herSeen = her.filter(t => (P.heranSeen || {})[t.id]).length, g = mastery('alle');
+    const her = ET.HERAN ? ET.HERAN.topics : [], herSeen = her.filter(t => (P.heranSeen || {})[t.id]).length, due = gapSet(), tf = L.felder.map(f => tfStufen(f, due)), reif = tf.reduce((s, x) => s + x.z[2], 0), nSub = tf.reduce((s, x) => s + x.n, 0);
     app().innerHTML = `<div class="pagehead"><h1>Wissen</h1><p>Nachlesen und verstehen.</p></div>
       <div class="esearch"><input class="search" id="wq" type="search" enterkeyhint="go" autocomplete="off" placeholder="Thema, Begriff, Krankheitsbild …" aria-label="Im Tab Wissen suchen: Lernseiten, Krankheitsbilder, Herangehensweise, Prüfungsfallen, eigene Begriffe" aria-controls="whits"></div>
       <div id="whits" aria-live="polite"></div>
       <div id="whub">${ET.hubGroup('Lernen & verstehen', [
-        ['#/themenfelder', '🎓', 'Themenfelder', `${L.felder.length} Bereiche: Lernseiten, Quiz, Karten · ${g.n ? Math.round(g.k / g.n * 100) : 0}\u00a0% sicher gelernt`, '', 'hl'],
+        ['#/themenfelder', '🎓', 'Themenfelder', `${L.felder.length} Bereiche: Lernseiten, Quiz, Karten · ${reif} von ${nSub} Unterthemen prüfungsreif`, '', 'hl'],
         ['#/krankheitsbilder', '📚', 'Krankheitsbilder', ET.KB ? `${ET.KB.length} Krankheitsbilder mit Prüfungsfragen` : 'Kompendium mit Prüfungsfragen'],
         ['#/herangehensweise', '🧭', 'Herangehensweise', `Sicherheit bis Übergabe · ${herSeen}/${her.length} gelesen`],
         ['#/karten', '🃏', 'Karteikarten', 'Alle Karten der App in einem Plan, fällige zuerst', 'srs']
@@ -36286,13 +36319,13 @@ window.ET = window.ET || {};
 
   // Themenfelder: eigene Seite (im Tab Wissen)
   route(/^\/themenfelder$/, () => {
-    const g = mastery('alle');
+    const g = mastery('alle'), due = gapSet();
     app().innerHTML = `<div class="pagehead"><h1>Themenfelder</h1><p>${L.felder.length} Bereiche der Prüfung · ${g.q} Fragen · Quiz, Lernseiten und Karteikarten.</p></div>
       <div class="tffold tfpage"><div class="tfin">
-        <div class="row tfall"><a class="btn primary" href="#/lernen/quiz/alle/10">Quiz · 10 Fragen gemischt</a><a class="btn" href="#/lernen/quiz/alle/30">Quiz · 30 Fragen</a><a class="btn" href="#/lernen/karten/alle">Karteikarten: alle Themenfelder</a></div>
-      <div class="tfl">${L.felder.map(f => { const m = mastery(f.id); return `<details class="panel tf"><summary><span class="tfn">${f.n}</span><b>${esc(f.name)}</b>${meter(m)}</summary>
+        <div class="row tfall"><a class="btn primary" href="#/lernen/quiz/alle/10">Quiz · 10 Fragen gemischt</a><a class="btn" href="#/lernen/quiz/alle/30">Quiz · 30 Fragen</a><a class="btn" href="#/lernen/karten/alle">Karteikarten: alle Themenfelder</a></div>${tfHow()}
+      <div class="tfl">${L.felder.map(f => { const m = mastery(f.id); return `<details class="panel tf"><summary><span class="tfn">${f.n}</span><b>${esc(f.name)}</b>${tfZeile(f, due)}</summary>
         <div class="row"><a class="btn sm" href="#/lernen/quiz/${f.id}/10">Quiz · 10 Fragen</a><a class="btn sm" href="#/lernen/quiz/${f.id}/20">Quiz · 20 Fragen</a><a class="btn sm" href="#/lernen/karten/${f.id}">Karteikarten zum Themenfeld</a><span class="note">${m.q} Fragen · ${m.c} Karten · ${f.subs.filter(([id]) => THEMEN[id]).length} von ${f.subs.length} Lernseiten</span></div>
-        <ul class="subl">${f.subs.map(([id, name]) => { const s = mastery(id); return `<li><a class="subrow" href="#/lernen/thema/${id}"><span class="sn">${esc(name)}<span class="why">${THEMEN[id] ? '' : 'nur Quiz + Karten · '}${seen(id) ? 'gelesen ✓ · ' : ''}${s.q} Fragen · ${s.c} Karten</span></span>${meter(s)}<span class="chev" aria-hidden="true">›</span></a></li>`; }).join('')}</ul></details>`; }).join('')}</div>
+        <ul class="subl">${f.subs.map(([id, name]) => { const s = mastery(id); return `<li><a class="subrow" href="#/lernen/thema/${id}"><span class="sn">${esc(name)}<span class="why">${THEMEN[id] ? '' : 'nur Quiz + Karten · '}${seen(id) ? 'gelesen ✓ · ' : ''}${s.q} Fragen · ${s.c} Karten</span></span>${subStufe(id, s, due)}<span class="chev" aria-hidden="true">›</span></a></li>`; }).join('')}</ul></details>`; }).join('')}</div>
       </div></div>`;
   });
 
@@ -36304,11 +36337,11 @@ window.ET = window.ET || {};
   // Schritt 18: Lernfortschritt je Unterthema wie in der Lern-Grundstruktur (S. 4: Ausgearbeitet · Wiederholt · Prüfungsreif), nur gelesen, nichts gespeichert.
   // aus = Lernseite gelesen · wdh = 10 verschiedene Fragen beantwortet (gibt es weniger: alle) · reif = beides, dazu mindestens die Hälfte der Fragen
   // beantwortet, davon 80 % zuletzt richtig, keine Lücke aus diesen Fragen fällig. next = [Text, Link] zum nächsten Schritt.
-  const tfStand = (sub, due = new Set(ET.gapDue().map(g => g.key))) => {
+  const tfStand = (sub, due = gapSet()) => {
     const q = QUIZ.filter(inScope(sub)), a = q.filter(x => stat(x.id)).length, k = q.filter(x => known(x.id)).length, S = SUBS[sub];
     const aus = seen(sub), wdh = a >= Math.min(10, q.length), genug = a >= q.length / 2, richtig = k >= a * .8, luecke = q.some(x => due.has('q:' + x.id));
     const reif = aus && wdh && genug && richtig && !luecke;
-    return { aus, wdh, reif, next: reif ? null : !aus ? [`Lernseite: ${S.name}`, '#/lernen/thema/' + sub] : luecke && wdh && genug ? ['Fällige Wissenslücken wiederholen', '#/luecken/lernen'] : [`Quiz: ${S.name}`, `#/lernen/quiz/${sub}/10`] };
+    return { aus, wdh, reif, next: reif ? null : !aus ? [`Lernseite „${S.name}“`, '#/lernen/thema/' + sub] : luecke && wdh && genug ? ['Fällige Wissenslücken wiederholen', '#/luecken/lernen'] : [`Quiz „${S.name}“`, `#/lernen/quiz/${sub}/10`] };
   };
   // Kritik 14, F12: Lehrbuch-Abweichungen (abw: [{ gilt, lb }]) als eigener Block nach den Prüfungsfallen, SAA/BPR-Wert zuerst
   const abwHTML = (abw) => `<section class="panel labw" id="ls-abw"><h2 class="sh">Abweichungen im Lehrbuch</h2><p class="abwi">Hier sagt das Lehrbuch (ein Kompendium aus deinen Quellen) etwas anderes. Es gilt jeweils die obere Zeile: SAA/BPR 2025 bzw. geltendes Recht.</p><ul class="abwl">${abw.map(x => `<li><p class="abwg">${rt(x.gilt)}</p><p class="abwlb"><span class="abwk">Lehrbuch:</span> ${rt(x.lb)}</p></li>`).join('')}</ul></section>`;
@@ -36397,7 +36430,7 @@ window.ET = window.ET || {};
         ${t.abw && t.abw.length ? abwHTML(t.abw) : ''}
         ${t.quellen && t.quellen.length ? `<p class="note">Quellen: ${t.quellen.map(q => esc(srcShow(q))).join(' · ')}. Bei Abweichungen gilt die SAA/BPR 2025.</p>` : ''}`
       : `<section class="panel"><p><b>Zu diesem Unterthema gibt es noch keine Lernseite.</b> Unten findest du alles, was die App zum Thema schon hat: Quiz, Karteikarten und passende Inhalte.</p></section>`}
-      <section class="panel" id="ls-ueben"><h2 class="sh">Üben</h2><div class="row">${m.q ? `<a class="btn primary" href="#/lernen/quiz/${sub}/10">Quiz · ${Math.min(10, m.q)} von ${m.q} Fragen</a>` : ''}${m.c ? `<a class="btn" href="#/lernen/karten/${sub}">Karteikarten zum Thema (${m.c})</a>` : ''}${!m.q && !m.c ? '<span class="note">Noch keine Fragen oder Karten.</span>' : ''}</div>${m.a ? meter(m) : ''}</section>
+      <section class="panel" id="ls-ueben"><h2 class="sh">Üben</h2><div class="row">${m.q ? `<a class="btn primary" href="#/lernen/quiz/${sub}/10">Quiz · ${Math.min(10, m.q)} von ${m.q} Fragen</a>` : ''}${m.c ? `<a class="btn" href="#/lernen/karten/${sub}">Karteikarten zum Thema (${m.c})</a>` : ''}${!m.q && !m.c ? '<span class="note">Noch keine Fragen oder Karten.</span>' : ''}</div>${m.a ? `<p class="note tfnow"><span>Stand:</span> ${subStufe(sub, m)}<span>${m.k} von ${m.n} Fragen und Karten zuletzt richtig</span></p>` : ''}</section>
       ${links.length ? `<section class="panel"><h2 class="sh">Passt dazu in der App</h2>${linkGroups(links).map(([g, ls]) => `<div class="lgrp"><h3 class="lgh">${g}</h3><div class="chips llinks">${ls.map(([l, h]) => `<a class="chip" href="${h}">${esc(l.replace(/^(Fall|Megacode|Score): /, ''))}</a>`).join('')}</div></div>`).join('')}</section>` : ''}
       <div class="row lsend" id="lsend"></div>
       <nav class="row lsnav" aria-label="Unterthemen">${prev ? `<a class="btn ghost" href="#/lernen/thema/${prev[0]}">← ${esc(prev[1])}</a>` : ''}${next ? `<a class="btn primary lsnext" href="#/lernen/thema/${next[0]}">Weiter: ${esc(next[1])} →</a>` : ''}</nav>`;
@@ -36457,8 +36490,8 @@ window.ET = window.ET || {};
     const altP = alt && alt.p.map(y => { const x = QUIZ.find(q => q.id === y.id); return !x || !!x.gen !== !!y.o ? null : x.gen ? { ...x, o: y.o, k: y.k } : y.r.length === x.o.length ? misch(x, x, y.r) : null; }), da = altP && altP.every(Boolean) ? alt : null;
     const pool = da ? altP : prio(QUIZ.filter(inScope(scope))).slice(0, n).map(x => { const g = x.gen ? x.gen() : x; return misch(x, g, shuffle(g.o.map((_, i) => i))); });
     if (!pool.length) { location.hash = '#/themenfelder'; return; }
-    let i = da ? da.i : 0, right = da ? da.right : 0; const wrongs = da ? da.w.map(j => pool[j]) : [], ab = da ? i : -1;
-    const merken = () => ET.runde.set(key, { i: i + 1, right, w: wrongs.map(x => pool.indexOf(x)), p: pool.map(x => x.gen ? { id: x.id, o: x.o, k: x.k } : { id: x.id, r: x.r }),
+    let i = da ? da.i : 0, right = da ? da.right : 0; const wrongs = da ? da.w.map((j, n) => { pool[j].own = (da.own || [])[n]; return pool[j]; }) : [], ab = da ? i : -1;
+    const merken = () => ET.runde.set(key, { i: i + 1, right, w: wrongs.map(x => pool.indexOf(x)), own: wrongs.map(x => x.own), p: pool.map(x => x.gen ? { id: x.id, o: x.o, k: x.k } : { id: x.id, r: x.r }),
       t: 'Quiz: ' + scopeName(scope), d: i + 1 < pool.length ? `Frage ${i + 2} von ${pool.length}` : 'Alle Fragen beantwortet, Auswertung ansehen', ic: '🎓' });
     if (ET.drillKeys) ET.drillKeys('.mco', '#nq, #chk');   // Kritik 9, F20
     // Kritik 10, F23: Quiz zu einem Unterthema führt zurück zu dessen Lernseite (Name = deren Überschrift)
@@ -36480,7 +36513,7 @@ window.ET = window.ET || {};
       $('#chk').onclick = () => {
         const ok = x.k.length === sel.size && x.k.every(j => sel.has(j));
         $$('.mco').forEach(b => { const j = +b.dataset.j, c = x.k.includes(j), s = sel.has(j); b.disabled = true; b.classList.add(c && s ? 'right' : c ? 'missed' : s ? 'wrong' : 'neutral'); });
-        record(x.id, ok); if (ok) { right++; $('#qright').textContent = right + ' richtig'; } else { wrongs.push(x); gapAdd('q:' + x.id, { src: 'Quiz: ' + SUBS[x.sub].name, top: SUBS[x.sub].name, front: x.q, back: okList(x.o, x.k) + (x.e ? `<p>${esc(x.e)}</p>` : '') }); }
+        record(x.id, ok); if (ok) { right++; $('#qright').textContent = right + ' richtig'; } else { x.own = [...sel]; wrongs.push(x); gapAdd('q:' + x.id, { src: 'Quiz: ' + SUBS[x.sub].name, top: SUBS[x.sub].name, front: x.q, back: okList(x.o, x.k) + (x.e ? `<p>${esc(x.e)}</p>` : '') }); }
         merken(); $('#chk').hidden = true;
         $('#fb').innerHTML = `<div class="fb ${ok ? 'ok' : 'no'}"><h3>${ok ? 'Richtig!' : 'Nicht ganz – richtig ist:'}</h3>${ok ? '' : okList(x.o, x.k)}${x.e ? `<p>${esc(x.e)}</p>` : ''}<p class="note">Quelle: ${esc(srcShow(x.src))}${ok ? '' : ' · in die Wissenslücke aufgenommen'}</p><button class="btn primary" id="nq">${i + 1 >= pool.length ? 'Auswertung' : 'Nächste Frage'}</button></div>`;
         $('#nq').onclick = () => { i++; show(); }; ET.softFocus($('#nq'), $('#fb h3'));
@@ -36490,9 +36523,9 @@ window.ET = window.ET || {};
       ET.runde.del(key); const pct = Math.round(right / pool.length * 100);
       app().innerHTML = `<div class="pagehead">${back}<h1>Quiz-Ergebnis</h1><p>${esc(scopeName(scope))}</p></div>
         <section class="panel center"><div class="score">${right}<small> / ${pool.length} richtig</small></div><div class="meter"><i class="${pct >= 80 ? 'good' : pct >= 60 ? 'warn' : 'bad'}" style="width:${pct}%"></i></div>
-        <p>${pct >= 90 ? 'Prüfungsreif!' : pct >= 70 ? 'Gut, an den Lücken weiterarbeiten.' : 'Wiederholen lohnt sich.'}</p>
+        <p>${pct >= 90 ? 'Sehr gut!' : pct >= 70 ? 'Gut, an den Lücken weiterarbeiten.' : 'Wiederholen lohnt sich.'}</p>
         <div class="row center"><a class="btn primary" href="#/lernen/quiz/${scope}/${pool.length}" id="again">Neues Quiz</a>${wrongs.length ? `<a class="btn" href="#/luecken/lernen">Wissenslücke lernen</a>` : ''}<a class="btn ghost" href="#/themenfelder">Übersicht</a></div></section>
-        ${wrongs.length ? `<section class="panel qfalsch"><h2 class="sh">Falsch beantwortet (${wrongs.length})</h2><ul class="teach">${wrongs.map(x => `<li><b>${esc(x.q)}</b><br>Richtig: ${x.k.map(j => esc(x.o[j])).join(' · ')}</li>`).join('')}</ul></section>` : ''}`;
+        ${wrongs.length ? `<section class="panel qfalsch"><h2 class="sh">Falsch beantwortet (${wrongs.length})</h2><ul class="teach">${wrongs.map(x => `<li><b>${esc(x.q)}</b>${x.own ? `<br>Deine Antwort: ${x.own.map(j => esc(x.o[j])).join(' · ')}` : ''}<br>Richtig: ${x.k.map(j => esc(x.o[j])).join(' · ')}${THEMEN[x.sub] && !SUBS[scope] ? `<br><a class="qfl" href="#/lernen/thema/${x.sub}">Nachlesen: ${esc(SUBS[x.sub].name)}</a>` : ''}</li>`).join('')}</ul></section>` : ''}`;
       $('#again').onclick = (e) => { e.preventDefault(); render(); };
     };
     show();
@@ -36503,7 +36536,7 @@ window.ET = window.ET || {};
 
   updateGapBadge();
 
-  Object.assign(ET, { wissenIndex, THEMEN, subLinks, resolveLink, L, SUBS, QUIZ, LCARDS, srcName, okList, clean, pickN, ALGO_SUB, rhyKeys, CASE_SUB, CASE_SUB_ID, caseSub, inScope, scopeName, stat, known, record, prio, mastery, meter, tfStand });
+  Object.assign(ET, { wissenIndex, THEMEN, subLinks, resolveLink, L, SUBS, QUIZ, LCARDS, srcName, okList, clean, pickN, ALGO_SUB, rhyKeys, CASE_SUB, CASE_SUB_ID, caseSub, inScope, scopeName, stat, known, record, prio, mastery, tfStand, tfStufen, tfHow, STUFEN });
 })(window.ET);
 
 
@@ -37043,7 +37076,7 @@ window.ET = window.ET || {};
     // noch nichts geübt: kein „schwächstes Themenfeld (0 %)“, sondern ein Einstieg (Impeccable Kritik 2, F5)
     const noData = tfs.every(t => !t.p);
     if (weak) recs.push(noData ? { i: '🎓', t: `Guter Einstieg: Themenfeld ${L.felder[0].n} – ${L.felder[0].name}`, d: 'Noch nichts geübt – 10 Fragen zum Start.', h: `#/lernen/quiz/${L.felder[0].id}/10` }
-      : { i: '🎓', t: `Quiz: Themenfeld ${weak.f.n} – ${weak.f.name}`, d: weak.p ? `Dein schwächstes Themenfeld (${Math.round(weak.p * 100)}\u00a0% sicher gelernt). 10 Fragen.` : 'Hier hast du noch nichts geübt. 10 Fragen.', h: `#/lernen/quiz/${weak.f.id}/10` });   // Kritik 14, F10: nicht „schwächstes (0 %)“ nach den ersten Karten
+      : { i: '🎓', t: `Quiz: Themenfeld ${weak.f.n} – ${weak.f.name}`, d: weak.p ? `Dein schwächstes Themenfeld (${Math.round(weak.p * 100)}\u00a0% der Fragen und Karten zuletzt richtig). 10 Fragen.` : 'Hier hast du noch nichts geübt. 10 Fragen.', h: `#/lernen/quiz/${weak.f.id}/10` });   // Kritik 14, F10: nicht „schwächstes (0 %)“ nach den ersten Karten
     const subsOf = new Set(weak ? weak.f.subs.map(x => x[0]) : []);
     const unplayed = CASES.filter(c => P.best[c.id] == null), cats = new Set(CASES.filter(c => P.best[c.id] != null).map(c => c.cat));
     const c = unplayed.find(x => subsOf.has(caseSub(x)) && !cats.has(x.cat)) || unplayed.find(x => subsOf.has(caseSub(x))) || unplayed.sort((a, b) => a.level - b.level)[0]
@@ -37079,7 +37112,8 @@ window.ET = window.ET || {};
     const w = ET.runde.neueste(), wr = w && [w.h, w.ic, 'Weitermachen: ' + w.t, w.d];
     // Lernplan (js/plan.js): eigene Tagesliste statt der Empfehlungen; nach einem schwachen Fall bleibt „Nacharbeiten“ dabei
     const na = recommendations().find(r => r.x === 'nach'), pl = ET.planToday && ET.planToday(erl, [na && [na.h, na.i, na.t, na.d], wr].filter(Boolean)); if (pl) { PLAN = pl; return pl.html; }
-    const recs = recommendations().filter(r => r.h !== '#/karten/lernen' && r.h !== '#/luecken/lernen' && r.h !== skip && !(w && r.h === w.h)).slice(0, first ? 1 : w ? 2 : 3);
+    const sv = ET.savedCase && ET.savedCase();   // Kritik 21, F26: der laufende Fall steht schon oben als „Fall fortsetzen“
+    const recs = recommendations().filter(r => r.h !== '#/karten/lernen' && r.h !== '#/luecken/lernen' && r.h !== skip && !(sv && r.h === sv.href) && !(w && r.h === w.h)).slice(0, first ? 1 : w ? 2 : 3);
     return `<section class="panel today"><h2>${first ? 'Als Nächstes' : 'Heute empfohlen'}</h2>
       ${erl}
       ${recs.length || wr ? `<div class="recs">${ET.hubRows(((z) => { if (wr) z.splice(recs[0] && recs[0].x === 'nach' ? 1 : 0, 0, wr); return z; })(recs.map(r => [r.h, r.i, r.t, r.d])))}</div>` : '<p class="note">Für heute ist alles erledigt.</p>'}${first || !ET.planToday ? '' : '<p class="note">Prüfung in Sicht? <a href="#/pruefung/plan">Lernplan erstellen →</a></p>'}</section>`;
@@ -37232,7 +37266,7 @@ window.ET = window.ET || {};
     const cand = CASES.filter(LVL3);
     const fresh = cand.filter(c => P.best[c.id] == null || P.best[c.id] < 85);
     const c = pick(fresh.length ? fresh : cand), s = pick(CPR_SCEN);
-    P.exam = { at: Date.now(), caseId: c.id, cprId: s.id, quiz: null };
+    P.exam = { at: Date.now(), caseId: c.id, cprId: s.id, quiz: null }; ET.megaNeu(s.id);
     save();
   }
 
@@ -37937,6 +37971,7 @@ window.ET = window.ET || {};
     const st = arten.map(k => ({ k, id: waehle(k) }));
     // § 17 Abs. 2: mindestens ein Fall mit Zielklinik, Leitstelle, Anmeldung und Übergabe
     const kl = shuffle(st.filter(s => s.k !== 'rea' && (CASES.find(c => c.id === s.id) || {}).target !== 'none'))[0]; if (kl) kl.kl = 1;
+    st.forEach(s => { if (s.k === 'rea') ET.megaNeu(s.id); });   // Prüfung beginnt von vorn, nicht mit einem angefangenen Megacode
     K().praxis = { at: Date.now(), st, g: {}, ...(arten.length === 1 ? { one: 1 } : { skill: shuffle(ET.SKILLS.slice())[0].id }) }; save(false);
     if (location.hash === '#/pruefung/praxis') render(); else location.hash = '#/pruefung/praxis';
   }
@@ -38261,6 +38296,13 @@ window.ET = window.ET || {};
     if (!p.day || p.day.d !== d || (ph === 'ruhe' && p.day.ph !== ph)) { if (!p.voll && zuWenig()) p.kurz = 1; else delete p.kurz; p.day = { d, ph, it: baue(ph, p.min) }; save(false); }
     return p.day.it.map(o => ({ ...o, ok: done(o, t0()) }));
   }
+  // Neue Karteikarten zuerst zum Lernstoff von heute (Kritik 21, F8): Unterthemen der heutigen Liste, noch ohne Liste das nächste offene Modul. Nur in der Lernphase, sonst gemischt
+  ET.SRS.setVorrang(() => {
+    const p = plan(); if (!p) return null;
+    const d = p.day && p.day.d === ET.SRS.dayKey() ? p.day : null; if ((d ? d.ph : phase()) !== 'lernen') return null;
+    const it = d ? d.it : [], subs = it.filter(o => o.k === 'lesen' || o.k === 'quiz').map(o => o.ref), m = it.filter(o => o.k === 'aufgaben').map(o => o.ref).concat(subs.length ? [] : offen().slice(0, 1));
+    return new Set(subs.concat(m.flatMap(x => PR.module[x].lern || [])));
+  });
   const karten = (o) => { const q = ET.SRS.queue(null), g = o.n - (q.learn.length + q.review.length + q.fresh.length); return g > 0 ? `${Math.min(g, o.z)} von ${o.z} geschafft` : o.d; };   // o.n = Karten zu Tagesbeginn
   const row = (o) => [href(o), o.ok ? '✅' : ICON[o.k], o.t, o.ok ? 'erledigt' : `${o.k === 'karten' ? karten(o) : o.d} · etwa ${o.min} Minuten`, null, o.ok ? 'pldone' : ''];
   // Antippen startet Prüfungsaufgaben direkt (ohne Umweg über die Modulseite)
@@ -38625,7 +38667,7 @@ window.ET_ANLEITUNG = {
         { name: 'Heute', href: '#/', icon: '☀️', text: 'Dein Startpunkt: beim allerersten Öffnen eine kurze Begrüßung, die verschwindet, sobald du irgendetwas lernst (Fall, Quiz, Karten …); solange du noch keinen Fall gespielt hast, steht „Ersten Fall spielen“ oben. Danach: Fall fortsetzen, Zufallsfall (ohne Titel – wie eine echte Alarmierung) – nach einem schwachen Fall zuerst „Nochmal“ –, Empfehlungen für heute und „Wiederholen“ mit Wissenslücke und fälligen Karten.' },
         { name: 'Training', href: '#/training', icon: '🚑', text: 'Selbst handeln und üben.', items: [
           ['Fälle', 'Mit Live-Monitor – von der Alarmierung bis zur Übergabe, mit Auswertung; dazu der Ordner ⚖️ Recht, Organisation & Kommunikation mit Entscheidungs-Szenarien (Geschichte in Abschnitten, nach jedem eine Frage)'],
-          ['Megacode', 'Reanimation nach ALS und PLS; bei der Rhythmusanalyse liest du den Rhythmus selbst am Monitor ab – das Protokoll nennt ihn erst nach deiner Entscheidung'],
+          ['Megacode', 'Reanimation nach ALS und PLS; bei der Rhythmusanalyse liest du den Rhythmus selbst am Monitor ab – das Protokoll nennt ihn erst nach deiner Entscheidung. Du kannst jederzeit unterbrechen und später weitermachen'],
           ['EKG-Trainer', 'Rhythmus erkennen, schockbar oder nicht, STEMI lokalisieren; nach einer falschen Antwort siehst du, warum deine Wahl nicht passt'],
           ['Skill-Trainer', 'Maßnahmen Schritt für Schritt, mit den typischen Fallen; Heute und der Lernplan öffnen einen neuen Skill zuerst im Lernmodus'],
           ['Sichtung (MANV)', 'viele Verletzte nacheinander nach PRIOR einstufen: Rot, Gelb oder Grün; Lernen mit Begründung oder Prüfung mit Uhr; dazu ein Busunfall als ganzer Einsatz von der ersten Meldung bis zur Übergabe'],
@@ -38667,9 +38709,9 @@ window.ET_ANLEITUNG = {
         '**Auswertung lesen:** oben dein Ergebnis mit „Nochmal spielen“ (ab 65 %: Fachwissen-Quiz) und „Nächster Fall“; Quiz, Zufallsfall und passende Skills stehen unter „Weiter üben“. Darunter „Gut gemacht“ (bis zu drei erfüllte Punkte), dann „Beim nächsten Mal zuerst“ – zuerst, was dem Patienten geschadet hat, dann die bis zu drei Punkte, die am meisten gekostet haben; alle Bewertungspunkte zum Aufklappen. Dazu die Musterübergabe. Die Auswertung bleibt gespeichert (auch nach Neuladen); ältere öffnest du im Profil unter „Letzte Fälle“.',
         '**Unterbrechen:** Fall, Quiz, Szenario, EKG-Runde, Skill, Sichtung und Prüfungsaufgaben kannst du jederzeit verlassen. Beim nächsten Öffnen geht es an derselben Stelle weiter; die zuletzt angefangene Runde (Quiz, Szenario, EKG oder Skill) steht auf Heute unter „Weitermachen“. Nach 7 Tagen beginnt sie neu. Von den Fällen bleibt immer einer offen: Startest du einen anderen, fragt die App, ob du den offenen fortsetzen oder verwerfen willst.',
         '**Wissenslücke:** Jeder Fehler aus Fällen, Quiz und Prüfung landet automatisch dort und kommt wieder, bis er sitzt.',
-        '**Karteikarten:** Planung wie bei Anki (FSRS). Nach „Antwort zeigen“ bewertest du mit Nochmal / Schwer / Gut / Einfach – die App plant die nächste Wiederholung. Alle Karten der App stehen in einem gemeinsamen Plan: unter Heute → „Wiederholen“ und unter Wissen → „Karteikarten“; im Themenfeld lernst du nur die Karten dieses Themenfelds.',
+        '**Karteikarten:** Planung wie bei Anki (FSRS). Nach „Antwort zeigen“ bewertest du mit Nochmal / Schwer / Gut / Einfach – die App plant die nächste Wiederholung. Alle Karten der App stehen in einem gemeinsamen Plan: unter Heute → „Wiederholen“ und unter Wissen → „Karteikarten“; im Themenfeld lernst du nur die Karten dieses Themenfelds. Neue Karten kommen gemischt aus allen Bereichen; mit Lernplan zuerst die zum heutigen Stoff.',
         '**XP und Level:** Für Fälle, Quiz und Karten gibt es XP. Level, Abzeichen und deine Lernserie (Flamme = Tage in Folge – nur Tage, an denen du wirklich gelernt hast) siehst du im Profil.',
-        '**Wie weit bin ich?** Profil → „Lernfortschritt“ → „Themenfelder“ zeigt für alle zehn Themenfelder, wie viele Unterthemen ausgearbeitet (Lernseite gelesen), wiederholt (Fragen beantwortet) und prüfungsreif sind. Der Link in jeder Zeile führt zum nächsten Schritt.'
+        '**Wie weit bin ich?** Profil → „Lernfortschritt“ → „Themenfelder“ zeigt für alle zehn Themenfelder, wie viele Unterthemen ausgearbeitet (Lernseite gelesen), wiederholt (Fragen beantwortet) und prüfungsreif sind. Der Link in jeder Zeile führt zum nächsten Schritt. Dieselben Stufen stehen unter Wissen → „Themenfelder“ an jedem Unterthema.'
       ],
       p: [
         '**Meine Begriffe:** Auf einer Wissen-Seite oder in einer Prüfungsaufgabe ein Wort markieren (am Handy gedrückt halten) → „Notiz“ → eigene Erklärung schreiben. Oder unten „+ Eigene Notiz zu einem Begriff“ tippen. Das Wort ist danach auf den Wissen-Seiten und im Tab Prüfung markiert; antippen zeigt deine Notiz.',
@@ -38733,7 +38775,7 @@ window.ET_ANLEITUNG = {
 window.ET = window.ET || {};
 (function (ET) {
   'use strict';
-  const { $, esc, app, EKG, CASES, DRUGS, store, P, save, SET, applyTheme, route, render, gapList, gapDue, updateGapBadge, MODES, ROUND, CPR_SCEN, L, mastery, tfStand, exportProgress, shareProgress, canShareFile, daysSinceBackup, needsBackup } = ET;
+  const { $, esc, app, EKG, CASES, DRUGS, store, P, save, SET, applyTheme, route, render, gapList, gapDue, updateGapBadge, MODES, ROUND, CPR_SCEN, L, mastery, exportProgress, shareProgress, canShareFile, daysSinceBackup, needsBackup } = ET;
   // ======================= Profil (Schritt 29 Teil 2): Level · Lernfortschritt · Erfolge · Sicherung · Einstellungen · Installieren =======================
   // Erreichbar über den Chip oben; #/profil/<ordner> öffnet einen Ordner (erfolge, sicherung, einstellungen, install, fortschritt).
   route(/^\/lernstand$/, () => { location.replace('#/profil'); });   // alte Seite „Lernstand“ (bis Version 1.86)
@@ -38749,12 +38791,12 @@ window.ET = window.ET || {};
     const played = CASES.filter(c => P.best[c.id] != null), avg = played.length ? Math.round(played.reduce((s, c) => s + P.best[c.id], 0) / played.length) : 0;
     const tfAll = L.felder.map(f => mastery(f.id)), tfK = tfAll.reduce((s, m) => s + m.k, 0);
     // Schritt 18: Tabelle wie in der Lern-Grundstruktur (S. 4), Unterthemen je Themenfeld gezählt (js/lernen.js tfStand)
-    const gapKeys = new Set(gapDue().map(g => g.key)), STUFEN = [['aus', 'Ausgearbeitet'], ['wdh', 'Wiederholt'], ['reif', 'Prüfungsreif']];
-    const lfZeilen = L.felder.map(f => { const s = f.subs.map(([id]) => tfStand(id, gapKeys)); return { f, n: s.length, next: (s.find(x => x.next) || {}).next, z: STUFEN.map(([k]) => s.filter(x => x[k]).length) }; });
+    const gapKeys = new Set(gapDue().map(g => g.key)), STUFEN = ET.STUFEN;
+    const lfZeilen = L.felder.map(f => ({ f, ...ET.tfStufen(f, gapKeys) }));
     const lfN = lfZeilen.reduce((s, r) => s + r.n, 0), lfSum = STUFEN.map((_, i) => lfZeilen.reduce((s, r) => s + r.z[i], 0));
     const lfZelle = (z, n, i) => `<td role="cell" class="${z === n ? 'ok' : z ? '' : 'none'}"><span class="lfk" aria-hidden="true">${STUFEN[i][1]}</span><span class="lfw">${z === n ? '✓ ' : ''}${z}/${n}</span></td>`;
-    const lfTab = () => `<details class="adv lfhow"><summary>So wird gezählt</summary><ul class="lfdef"><li><b>Ausgearbeitet:</b> Lernseite gelesen.</li><li><b>Wiederholt:</b> mindestens 10 verschiedene Fragen beantwortet, im Quiz oder als Karteikarte. Gibt es weniger, dann alle.</li><li><b>Prüfungsreif:</b> beides, dazu mindestens die Hälfte aller Fragen beantwortet, davon 80\u00a0% zuletzt richtig, und keine Lücke daraus fällig.</li></ul><p class="note">Der Link in jeder Zeile führt zum nächsten Schritt. Fälle, Skills und Prüfungsaufgaben zählen hier nicht mit.</p></details><table class="lft" role="table"><caption>Unterthemen je Themenfeld</caption><thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Themenfeld</th>${STUFEN.map(x => `<th role="columnheader" scope="col">${x[1]}</th>`).join('')}</tr></thead>
-      <tbody role="rowgroup">${lfZeilen.map(r => `<tr role="row"><th role="rowheader" scope="row"><span class="lfn">${r.f.n}. ${esc(r.f.name)}</span>${r.next ? `<a href="${r.next[1]}">${esc(r.next[0])}</a>` : '<span class="lfok">alles prüfungsreif</span>'}</th>${r.z.map((z, i) => lfZelle(z, r.n, i)).join('')}</tr>`).join('')}</tbody>
+    const lfTab = () => `<p class="note">Gezählt werden nur Lernseiten und Quizfragen. Den Stand jedes Unterthemas siehst du unter <a href="#/themenfelder">Themenfelder</a>.</p>${ET.tfHow(' Der Link in jeder Zeile führt zum nächsten Schritt.')}<table class="lft" role="table"><caption>Unterthemen je Themenfeld</caption><thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Themenfeld</th>${STUFEN.map(x => `<th role="columnheader" scope="col">${x[1]}</th>`).join('')}</tr></thead>
+      <tbody role="rowgroup">${lfZeilen.map(r => `<tr role="row"><th role="rowheader" scope="row"><span class="lfn">${r.f.n}. ${esc(r.f.name)}</span>${r.next ? `<a href="${r.next[1]}">Weiter: ${esc(r.next[0])}</a>` : '<span class="lfok">alles prüfungsreif</span>'}</th>${r.z.map((z, i) => lfZelle(z, r.n, i)).join('')}</tr>`).join('')}</tbody>
       <tfoot role="rowgroup"><tr role="row"><th role="rowheader" scope="row">Alle Themenfelder</th>${lfSum.map((z, i) => lfZelle(z, lfN, i)).join('')}</tr></tfoot></table>`;
     const cprDone = CPR_SCEN.filter(c => P.cpr[c.id] != null), cprGood = CPR_SCEN.filter(c => P.cpr[c.id] >= 85).length;
     const ekgModes = Object.entries(MODES).filter(([k]) => k !== 'lex'), ekgDone = ekgModes.filter(([k]) => P.ekg[k] != null), ekgBest = ekgDone.length ? Math.round(ekgDone.reduce((s, [k]) => s + P.ekg[k], 0) / ekgDone.length / ROUND * 100) : 0;

@@ -167,7 +167,7 @@ window.ET = window.ET || {};
       const pct = st.abort ? 0 : Math.round((N - st.miss.length) / N * 100), passed = !st.abort && st.miss.length <= 1;
       let saved = '';
       if (exam) {
-        const r = rec(s.id) || { best: 0, ok: false, n: 0 }, nb = !P.skills[s.id] || pct > r.best;
+        const r = rec(s.id) || { best: 0, ok: false, n: 0 }, erst = !P.skills[s.id], nb = !erst && pct > r.best;
         P.skills[s.id] = { best: Math.max(r.best, pct), ok: r.ok || passed, n: r.n + 1, l: pct, at: Date.now() };   // l / at: letzter Versuch (praktische Prüfung, js/praxis.js)
         const src = 'Skill-Trainer: ' + s.name, top = 'Skill: ' + s.name;
         st.miss.forEach(e => {
@@ -178,14 +178,14 @@ window.ET = window.ET || {};
         });
         if (st.abort) gapAdd(`sk:${s.id}:a:${hashId(st.abort.front)}`, { src, top, front: st.abort.front, back: `<p><b>${esc(st.abort.skipped ? st.abort.t : 'Falsch – Abbruch')}</b></p><p>${esc(st.abort.why)}</p>` });
         save();
-        saved = nb ? ' <span class="tag good">Neuer Bestwert</span>' : '';
+        saved = st.abort ? '' : nb ? ' <span class="tag good">Neuer Bestwert</span>' : erst ? ' <span class="tag">Erster Versuch</span>' : '';   // Kritik 21, F14: kein Lob nach einem Abbruch
       } else if (!st.abort) { P.skillsL[s.id] = Date.now(); save(); }   // Zeitpunkt seit 1.199.0 (vorher 1): der Lernplan hakt auch den Lernmodus ab
       const verdict = st.abort ? 'Abbruch – nicht bestanden' : passed ? 'Bestanden' : 'Nicht bestanden (mehr als 1 Fehler)';
       app().innerHTML = head(s, exam ? 'Prüfungsmodus – Auswertung' : 'Lernmodus – zählt nicht für den Bestwert') + `
         <section class="panel"><h2 class="sh">Ergebnis</h2><div class="score">${pct}<small> %</small></div>
           <div class="meter"><i class="${passed ? 'good' : pct >= 65 ? 'warn' : 'bad'}" style="width:${pct}%"></i></div>
           <div class="verdict">${verdict}${saved}</div>
-          <p class="note">${st.miss.length} ${st.miss.length === 1 ? 'Fehler' : 'Fehler'}${exam && (st.miss.length || st.abort) ? ' · in der Wissenslücke gespeichert' : ''}</p>
+          <p class="note">${st.abort ? (st.abort.skipped ? 'Abbruch: Pflichtschritt übersprungen' : 'Abbruch durch eine Falle') + (st.miss.length ? ` · davor ${st.miss.length} Fehler` : '') : st.miss.length + ' Fehler'}${exam && (st.miss.length || st.abort) ? ' · in der Wissenslücke gespeichert' : ''}</p>
           <div class="row"><a class="btn primary" href="#/skills/${s.id}/pruefung" id="skagain">Nochmal (Prüfung)</a><a class="btn" href="#/skills/${s.id}">Ablauf ansehen</a></div></section>
         ${st.abort ? `<section class="panel"><h2 class="sh">✗ Abbruch</h2><p><b>${esc(st.abort.skipped ? '⚠ übersprungen: ' + st.abort.t : st.abort.t)}</b></p><p>${esc(st.abort.why)}</p></section>` : ''}
         <section class="panel"><h2 class="sh">Richtiger Ablauf</h2><ol class="skflow">${s.steps.map((x, i) => `<li class="${st.miss.includes(i) ? 'skmiss' : ''}">${x.crit ? '<span class="skcrit">⚠</span> ' : ''}${esc(x.t)}${st.miss.includes(i) ? `<span class="why">${esc(x.why)}</span>` : ''}</li>`).join('')}</ol></section>`;

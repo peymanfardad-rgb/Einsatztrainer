@@ -77,6 +77,16 @@ window.ET = window.ET || {};
     CR.sagt = CR.log.length; const fb = $('#cfbt'); if (fb) { clearTimeout(fb._t); fb.hidden = true; }
     cprDraw(); const l = $('#clive'); if (l) l.textContent = `Rückgängig: ${u.label}. Zeit zurück auf ${mmss(CR.t)}.`;
   }
+  // Kritik 21, F6: Stand nach jeder Maßnahme sichern (ET.runde, wie Quiz und Skill) – Zurück, Tab-Wechsel oder Neuladen beenden den Megacode nicht mehr.
+  // Rückgängig reicht nach der Rückkehr nur bis dorthin (wie beim Fall). neu(id) = beim Start einer Prüfung nichts Angefangenes weiterspielen.
+  const rKey = (id) => 'reanimation/megacode/' + id;
+  const megaStand = (id) => { const a = ET.runde.get(rKey(id)); return a && a.cr && Array.isArray(a.cr.log) && a.cr.log.length && !a.cr.fin ? a : null; };
+  const megaNeu = (id) => ET.runde.del(rKey(id));
+  function cprMerken() {
+    const r = CR; if (r.fin) return; if (!r.log.length) return megaNeu(r.s.id);
+    ET.runde.set(rKey(r.s.id), { cr: { ...r, s: null }, t: 'Megacode: ' + r.s.title, d: `${r.phase === 'rosc' ? 'Nach ROSC' : r.phase === 'pre' ? 'Beginn' : 'Zyklus ' + (r.cyc + 1)}, Einsatzzeit ${mmss(r.t)}`, ic: '⚡' });
+  }
+  function cprWeiter(s) { const a = megaStand(s.id); if (!a) return false; CUNDO = []; CR = JSON.parse(JSON.stringify(a.cr)); CR.s = s; CR.sagt = CR.log.length; CR.ab = CR.log.length; return true; }
   function cprStart(s) {
     CUNDO = [];
     CR = { s, t: 0, phase: 'pre', cyc: 0, cycStart: 0, shocks: 0, missed: 0, wrong: 0, pulseErr: 0, wechsel: 0, done: {}, adre: [], amio: [], lido: [], log: [], errs: [], rh: s.rh, shown: false, ivTries: 0, access: false, firstAnalysis: null, accessT: null, roscT: null, fin: false };
@@ -231,7 +241,8 @@ window.ET = window.ET || {};
     const last = r.log[r.log.length - 1], lb = $('#clogbar');
     if (lb) { lb.className = 'logbar ' + (last ? (last.kind === 'good' ? 'info' : last.kind) + ' has' : ''); $('#clast').innerHTML = last ? `<span class="lr">${esc(String(last.x).replace(/\.\s*$/, ''))}</span>${last.b ? ` <span class="ln">– ${esc(last.b)}</span>` : ''}` : 'Noch nichts passiert.'; }
     const sc = $('.cpr .scene'); if (sc && r.log.length && !r.scShut) { sc.open = false; r.scShut = 1; }
-    cprSay();
+    const wh = $('.cpr .rweiter'); if (wh && r.log.length !== r.ab) wh.remove();   // Hinweis „Du machst weiter“ nur bis zur nächsten Maßnahme
+    cprMerken(); cprSay();
   }
   function cprRender() {
     const s = CR.s;
@@ -243,7 +254,7 @@ window.ET = window.ET || {};
       <details class="panel scene" ${CR.log.length ? '' : 'open'}><summary><b>Alarmierung</b><span class="scsum">${esc(s.alarm)}</span></summary><p class="alarm">${esc(s.alarm)}</p><p>${esc(s.scene)}</p><p class="note">${s.mode === 'pls' ? 'BPR Reanimation Kinder – PLS' : 'BPR Reanimation Erwachsene – ALS'} · ca. ${s.kg} kg</p></details>
       <section class="monitor" aria-label="Defibrillator-Monitor"><canvas id="mon" role="img" aria-label="EKG-Kurve am Defibrillator"></canvas><p class="monnc">Die Kurve erscheint, sobald die Defi-Elektroden kleben.</p><div class="nums" id="cnums"></div></section>
       </div>
-      <div class="stack c-b"><div class="casetools"><button type="button" class="btn sm" id="cundo" aria-keyshortcuts="Z" disabled>Rückgängig</button></div><div class="sr-only" id="clive" role="status" aria-live="polite"></div><p class="hint kbdh">Tastatur: <kbd>Z</kbd> Rückgängig · <kbd>P</kbd> Protokoll</p><div id="cmain"></div><div class="acts" id="cacts"></div><p class="hint">Jede Maßnahme kostet Zeit; während eines Zyklus laufen die Kompressionen weiter. Medikamente brauchen einen Zugang.</p></div>
+      <div class="stack c-b"><div class="casetools"><button type="button" class="btn sm" id="cundo" aria-keyshortcuts="Z" disabled>Rückgängig</button></div><div class="sr-only" id="clive" role="status" aria-live="polite"></div><p class="hint kbdh">Tastatur: <kbd>Z</kbd> Rückgängig · <kbd>P</kbd> Protokoll</p>${CR.ab ? ET.runde.hinweis(`Du machst bei ${mmss(CR.t)} weiter.`) : ''}<div id="cmain"></div><div class="acts" id="cacts"></div><p class="hint">Jede Maßnahme kostet Zeit; während eines Zyklus laufen die Kompressionen weiter. Medikamente brauchen einen Zugang.</p></div>
       <section class="panel log c-c" id="clogp"><h2 class="sh">Protokoll</h2><ol id="clog"></ol></section>
       <nav class="casebar cprbar" aria-label="Megacode-Steuerung"><button type="button" class="btn" id="cundo2" disabled>Rückgängig</button><button type="button" class="btn" id="cjact">Maßnahmen</button><button type="button" class="btn" id="cjlog">Protokoll</button></nav></div>
     <div class="fbtoast" id="cfbt" aria-live="polite" hidden></div>`;
@@ -252,6 +263,7 @@ window.ET = window.ET || {};
     $('#cjlog').onclick = $('#clogbar').onclick = () => jumpTo($('#clogp'));
     $('#clogbar').onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); jumpTo($('#clogp')); } };
     $('#cundo').onclick = $('#cundo2').onclick = cprUndo;
+    if ($('#rneu')) $('#rneu').onclick = () => { ET.runCleanup(); megaNeu(s.id); cprStart(s); cprRender(); window.scrollTo(0, 0); };
     if (ZKEY) document.removeEventListener('keydown', ZKEY);
     const zKey = ZKEY = (e) => { const k = (e.key || '').toLowerCase(); if ((k === 'z' || k === 'p') && !e.ctrlKey && !e.metaKey && !e.altKey && !/^(INPUT|TEXTAREA|SELECT)$/.test((e.target || {}).tagName || '') && !document.querySelector('dialog[open]')) { e.preventDefault(); if (k === 'z') cprUndo(); else jumpTo($('#clogp')); } };
     document.addEventListener('keydown', zKey);
@@ -292,7 +304,7 @@ window.ET = window.ET || {};
     return it;
   }
   function cprFinish(rosc) {
-    const r = CR, s = r.s; r.fin = true; document.body.classList.remove('playing');   // Auswertung wieder mit Tab-Leiste
+    const r = CR, s = r.s; r.fin = true; megaNeu(s.id); document.body.classList.remove('playing');   // Auswertung wieder mit Tab-Leiste
     if (!rosc) cLog('warn', 'Ende', 'Nach 20 Minuten kein ROSC. Die Reanimation wird im Team mit dem NA beendet bzw. fortgeführt.');
     const items = cprEval(); const max = items.reduce((a, i) => a + i.max, 0);
     {
@@ -302,7 +314,7 @@ window.ET = window.ET || {};
     }
     const errN = r.errs.filter(e => e.sev === 'err').length;
     const pts = Math.max(0, items.reduce((a, i) => a + i.pts, 0) - 2 * errN), pct = Math.round(pts / max * 100);
-    const nb = P.cpr[s.id] == null || pct > P.cpr[s.id]; if (nb) P.cpr[s.id] = pct;
+    const erst = P.cpr[s.id] == null, nb = !erst && pct > P.cpr[s.id]; if (erst || nb) P.cpr[s.id] = pct;   // Kritik 21, F14: der erste Versuch ist kein „neuer Bestwert“ (wie im Fall)
     P.cprRuns.push({ id: s.id, pct, at: Date.now() }); if (P.cprRuns.length > 200) P.cprRuns.shift(); save();
     setTimeout(() => { if (ET.gameCheck) ET.gameCheck(); }, 50); // Abzeichen nach der Auswertung melden
     ET.runCleanup();
@@ -312,7 +324,7 @@ window.ET = window.ET || {};
     <div class="result"><div class="stack">
       <section class="panel"><h2 class="sh">Ergebnis</h2><div class="score">${pts}<small> / ${max} Punkte</small></div>
         <div class="meter"><i class="${pct >= 85 ? 'good' : pct >= 65 ? 'warn' : 'bad'}" style="width:${pct}%"></i></div>
-        <div class="verdict">${pct} %${nb ? ' <span class="tag good">Neuer Bestwert</span>' : ''}</div>
+        <div class="verdict">${pct} %${nb ? ' <span class="tag good">Neuer Bestwert</span>' : erst ? ' <span class="tag">Erster Versuch</span>' : ''}</div>
         <p class="note">Ausgangsrhythmus: ${({ vf: 'Kammerflimmern (schockbar)', asys: 'Asystolie (nicht schockbar)', pea: 'PEA (nicht schockbar)' })[s.rh] || s.rh} · ${r.roscT != null ? `ROSC nach ${mmss(r.roscT)}` : 'Kein ROSC'} · ${r.shocks} Schocks · ${r.adre.length}× Adrenalin · ${r.cyc} Zyklen${errN ? ` · ${errN} Fehler (je −2)` : ''}</p>
         <div class="row"><a class="btn primary" href="#/reanimation/megacode/${s.id}" id="cagain">Nochmal</a><a class="btn" href="#/reanimation/megacode">Andere Szenarien</a></div></section>
       ${algo ? `<details class="panel"><summary><b>${esc(algo.name)}</b> (BPR S. ${esc(algo.s)})</summary>${algoFacts(algo)}</details>` : ''}
@@ -327,13 +339,14 @@ window.ET = window.ET || {};
   }
   route(/^\/reanimation\/megacode$/, () => {
     app().innerHTML = `<div class="pagehead"><a class="btn ghost sm" href="#/training">← Training</a><h1>Megacode</h1><p>Reanimation üben nach BPR ALS / PLS: Zyklen à 2 Minuten, Rhythmusanalyse, Defibrillation, Medikamente nach SAA, reversible Ursachen und Post-ROSC-Therapie.</p></div>
-    <div class="cards">${CPR_SCEN.map(s => { const b = P.cpr[s.id]; return `<a class="case" href="#/reanimation/megacode/${s.id}"><div class="case-top"><span class="tag">${s.mode === 'pls' ? 'PLS Kind' : 'ALS'}</span>${lvlDots(s.lvl)}</div><h2 class="sh">${esc(s.title)}</h2><p>${esc(s.alarm.replace(/^[^:]+:\s*/, ''))}</p><div class="case-bot">${b != null ? `<span class="best ${b >= 85 ? 'good' : b >= 65 ? 'warn' : 'bad'}">Bestwert ${b} %</span>` : '<span class="best none">Noch nicht gespielt</span>'}<span class="go">Starten</span></div></a>`; }).join('')}</div>`;
+    <div class="cards">${CPR_SCEN.map(s => { const b = P.cpr[s.id], w = megaStand(s.id); return `<a class="case" href="#/reanimation/megacode/${s.id}"><div class="case-top"><span class="tag">${s.mode === 'pls' ? 'PLS Kind' : 'ALS'}</span>${lvlDots(s.lvl)}</div><h2 class="sh">${esc(s.title)}</h2><p>${esc(s.alarm.replace(/^[^:]+:\s*/, ''))}</p><div class="case-bot">${w ? `<span class="tag">Angefangen · ${mmss(w.cr.t)}</span>` : b != null ? `<span class="best ${b >= 85 ? 'good' : b >= 65 ? 'warn' : 'bad'}">Bestwert ${b} %</span>` : '<span class="best none">Noch nicht gespielt</span>'}<span class="go">${w ? 'Weitermachen' : 'Starten'}</span></div></a>`; }).join('')}</div>`;
   });
   route(/^\/reanimation\/megacode\/([\w-]+)$/, (id) => {
     const s = CPR_SCEN.find(x => x.id === id); if (!s) { location.hash = '#/reanimation/megacode'; return; }
-    cprStart(s); cprRender();
+    if (!cprWeiter(s)) cprStart(s);
+    cprRender();
     document.body.classList.add('playing');   // Kritik 10, F17: während des Megacodes keine Tab-Leiste (wie im Fall)
   });
 
-  Object.assign(ET, { CPR_SCEN, mmss, CR, CMON, RH_INFO, cprDose, CACT, cprStart, cLog, cErr, cprReady, cprAct, cprAnalyse, cprDecide, cprDraw, cprRender, cprEval, cprFinish });
+  Object.assign(ET, { CPR_SCEN, mmss, CR, CMON, RH_INFO, cprDose, CACT, cprStart, cLog, cErr, cprReady, cprAct, cprAnalyse, cprDecide, cprDraw, cprRender, cprEval, cprFinish, megaNeu });
 })(window.ET);

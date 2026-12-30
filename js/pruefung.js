@@ -19,7 +19,7 @@ window.ET = window.ET || {};
     const cand = CASES.filter(LVL3);
     const fresh = cand.filter(c => P.best[c.id] == null || P.best[c.id] < 85);
     const c = pick(fresh.length ? fresh : cand), s = pick(CPR_SCEN);
-    P.exam = { at: Date.now(), caseId: c.id, cprId: s.id, quiz: null };
+    P.exam = { at: Date.now(), caseId: c.id, cprId: s.id, quiz: null }; ET.megaNeu(s.id);
     save();
   }
 

@@ -2,7 +2,7 @@
 window.ET = window.ET || {};
 (function (ET) {
   'use strict';
-  const { $, esc, app, EKG, CASES, DRUGS, store, P, save, SET, applyTheme, route, render, gapList, gapDue, updateGapBadge, MODES, ROUND, CPR_SCEN, L, mastery, tfStand, exportProgress, shareProgress, canShareFile, daysSinceBackup, needsBackup } = ET;
+  const { $, esc, app, EKG, CASES, DRUGS, store, P, save, SET, applyTheme, route, render, gapList, gapDue, updateGapBadge, MODES, ROUND, CPR_SCEN, L, mastery, exportProgress, shareProgress, canShareFile, daysSinceBackup, needsBackup } = ET;
   // ======================= Profil (Schritt 29 Teil 2): Level · Lernfortschritt · Erfolge · Sicherung · Einstellungen · Installieren =======================
   // Erreichbar über den Chip oben; #/profil/<ordner> öffnet einen Ordner (erfolge, sicherung, einstellungen, install, fortschritt).
   route(/^\/lernstand$/, () => { location.replace('#/profil'); });   // alte Seite „Lernstand“ (bis Version 1.86)
@@ -18,12 +18,12 @@ window.ET = window.ET || {};
     const played = CASES.filter(c => P.best[c.id] != null), avg = played.length ? Math.round(played.reduce((s, c) => s + P.best[c.id], 0) / played.length) : 0;
     const tfAll = L.felder.map(f => mastery(f.id)), tfK = tfAll.reduce((s, m) => s + m.k, 0);
     // Schritt 18: Tabelle wie in der Lern-Grundstruktur (S. 4), Unterthemen je Themenfeld gezählt (js/lernen.js tfStand)
-    const gapKeys = new Set(gapDue().map(g => g.key)), STUFEN = [['aus', 'Ausgearbeitet'], ['wdh', 'Wiederholt'], ['reif', 'Prüfungsreif']];
-    const lfZeilen = L.felder.map(f => { const s = f.subs.map(([id]) => tfStand(id, gapKeys)); return { f, n: s.length, next: (s.find(x => x.next) || {}).next, z: STUFEN.map(([k]) => s.filter(x => x[k]).length) }; });
+    const gapKeys = new Set(gapDue().map(g => g.key)), STUFEN = ET.STUFEN;
+    const lfZeilen = L.felder.map(f => ({ f, ...ET.tfStufen(f, gapKeys) }));
     const lfN = lfZeilen.reduce((s, r) => s + r.n, 0), lfSum = STUFEN.map((_, i) => lfZeilen.reduce((s, r) => s + r.z[i], 0));
     const lfZelle = (z, n, i) => `<td role="cell" class="${z === n ? 'ok' : z ? '' : 'none'}"><span class="lfk" aria-hidden="true">${STUFEN[i][1]}</span><span class="lfw">${z === n ? '✓ ' : ''}${z}/${n}</span></td>`;
-    const lfTab = () => `<details class="adv lfhow"><summary>So wird gezählt</summary><ul class="lfdef"><li><b>Ausgearbeitet:</b> Lernseite gelesen.</li><li><b>Wiederholt:</b> mindestens 10 verschiedene Fragen beantwortet, im Quiz oder als Karteikarte. Gibt es weniger, dann alle.</li><li><b>Prüfungsreif:</b> beides, dazu mindestens die Hälfte aller Fragen beantwortet, davon 80\u00a0% zuletzt richtig, und keine Lücke daraus fällig.</li></ul><p class="note">Der Link in jeder Zeile führt zum nächsten Schritt. Fälle, Skills und Prüfungsaufgaben zählen hier nicht mit.</p></details><table class="lft" role="table"><caption>Unterthemen je Themenfeld</caption><thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Themenfeld</th>${STUFEN.map(x => `<th role="columnheader" scope="col">${x[1]}</th>`).join('')}</tr></thead>
-      <tbody role="rowgroup">${lfZeilen.map(r => `<tr role="row"><th role="rowheader" scope="row"><span class="lfn">${r.f.n}. ${esc(r.f.name)}</span>${r.next ? `<a href="${r.next[1]}">${esc(r.next[0])}</a>` : '<span class="lfok">alles prüfungsreif</span>'}</th>${r.z.map((z, i) => lfZelle(z, r.n, i)).join('')}</tr>`).join('')}</tbody>
+    const lfTab = () => `<p class="note">Gezählt werden nur Lernseiten und Quizfragen. Den Stand jedes Unterthemas siehst du unter <a href="#/themenfelder">Themenfelder</a>.</p>${ET.tfHow(' Der Link in jeder Zeile führt zum nächsten Schritt.')}<table class="lft" role="table"><caption>Unterthemen je Themenfeld</caption><thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Themenfeld</th>${STUFEN.map(x => `<th role="columnheader" scope="col">${x[1]}</th>`).join('')}</tr></thead>
+      <tbody role="rowgroup">${lfZeilen.map(r => `<tr role="row"><th role="rowheader" scope="row"><span class="lfn">${r.f.n}. ${esc(r.f.name)}</span>${r.next ? `<a href="${r.next[1]}">Weiter: ${esc(r.next[0])}</a>` : '<span class="lfok">alles prüfungsreif</span>'}</th>${r.z.map((z, i) => lfZelle(z, r.n, i)).join('')}</tr>`).join('')}</tbody>
       <tfoot role="rowgroup"><tr role="row"><th role="rowheader" scope="row">Alle Themenfelder</th>${lfSum.map((z, i) => lfZelle(z, lfN, i)).join('')}</tr></tfoot></table>`;
     const cprDone = CPR_SCEN.filter(c => P.cpr[c.id] != null), cprGood = CPR_SCEN.filter(c => P.cpr[c.id] >= 85).length;
     const ekgModes = Object.entries(MODES).filter(([k]) => k !== 'lex'), ekgDone = ekgModes.filter(([k]) => P.ekg[k] != null), ekgBest = ekgDone.length ? Math.round(ekgDone.reduce((s, [k]) => s + P.ekg[k], 0) / ekgDone.length / ROUND * 100) : 0;
