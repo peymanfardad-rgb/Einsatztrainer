@@ -5,6 +5,7 @@ window.ET = window.ET || {};
   const { $, esc, app, EKG, CASES, DRUGS, store, P, save, SET, applyTheme, route, render, gapList, gapDue, updateGapBadge, MODES, ROUND, CPR_SCEN, L, mastery, exportProgress, shareProgress, canShareFile, daysSinceBackup, needsBackup } = ET;
   // ======================= Profil (Schritt 29 Teil 2): Level · Lernfortschritt · Erfolge · Sicherung · Einstellungen · Installieren =======================
   // Erreichbar über den Chip oben; #/profil/<ordner> öffnet einen Ordner (erfolge, sicherung, einstellungen, install, fortschritt).
+  const nullTxt = () => ET.SRS.cfg().newPerDay === 0 ? '0 heißt: Es kommen keine neuen Karten dazu, du wiederholst nur schon gelernte.' : 'Bei 0 kommen keine neuen dazu, nur Wiederholungen.';   // Kritik 21, F28
   route(/^\/lernstand$/, () => { location.replace('#/profil'); });   // alte Seite „Lernstand“ (bis Version 1.86)
   route(/^\/profil(?:\/(\w+))?$/, (focus) => {
     const runs = P.runs.slice().reverse().slice(0, 20);
@@ -75,7 +76,8 @@ window.ET = window.ET || {};
           <label class="field">Darstellung <select id="theme"><option value="auto">Wie das Gerät</option><option value="light">Hell</option><option value="dark">Dunkel</option></select></label>
           <label class="field"><input type="checkbox" id="beepSet" ${SET.beep ? 'checked' : ''}> Monitor-Ton standardmäßig an</label>
           <h4>Karteikarten</h4>
-          <label class="field">Neue Karten pro Tag <input type="number" id="srsNew" min="0" max="200" step="1" inputmode="numeric" value="${ET.SRS.cfg().newPerDay}"></label>
+          <label class="field">Neue Karten pro Tag <input type="number" id="srsNew" min="0" max="200" step="1" inputmode="numeric" value="${ET.SRS.cfg().newPerDay}" aria-describedby="srsNull"></label>
+          <p class="note" id="srsNull">${nullTxt()}</p>
           <label class="field">Gewünschte Merkquote <select id="srsRet">${[70, 75, 80, 85, 88, 90, 92, 94, 95, 97].map(p => `<option value="${p}" ${Math.round(ET.SRS.cfg().retention * 100) === p ? 'selected' : ''}>${p} %</option>`).join('')}</select></label>
           <p class="note">Merkquote = wie viel Prozent der Karten du beim Wiederholen noch wissen sollst. Höher = Karten kommen früher wieder, also mehr Wiederholungen pro Tag. Gilt ab der nächsten Bewertung.</p>
           <details class="adv"><summary>Für Fortgeschrittene</summary>
@@ -94,7 +96,7 @@ window.ET = window.ET || {};
     $('#theme').value = SET.theme;
     $('#theme').onchange = (e) => { SET.theme = e.target.value; store.set('et-settings', SET); applyTheme(); };
     $('#beepSet').onchange = (e) => { SET.beep = e.target.checked; store.set('et-settings', SET); };
-    $('#srsNew').onchange = (e) => { ET.SRS.setConfig({ newPerDay: e.target.value }); e.target.value = ET.SRS.cfg().newPerDay; };
+    $('#srsNew').onchange = (e) => { ET.SRS.setConfig({ newPerDay: e.target.value }); e.target.value = ET.SRS.cfg().newPerDay; $('#srsNull').textContent = nullTxt(); };
     $('#srsRet').onchange = (e) => { ET.SRS.setConfig({ retention: +e.target.value / 100 }); };
     $('#srsCsv').onclick = () => ET.SRS.exportCSV();
     ET.SRS.logCount().then(n => { const el = $('#srsLogN'); if (el) el.textContent = `${n} Bewertungen gespeichert`; });

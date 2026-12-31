@@ -91,7 +91,7 @@ window.ET = window.ET || {};
       const left = S.nextLearnIn(filter), sm = S.summary(filter), more = sm.total - sm.learned > 0 && sm.fresh === 0;
       app().innerHTML = head(done ? `${done} ${done === 1 ? 'Karte' : 'Karten'} in dieser Runde` : 'Nichts fällig') + `<section class="panel center">
         <div class="score">${done}<small> ${done === 1 ? 'Karte' : 'Karten'} wiederholt</small></div>
-        <p>${left != null ? `Die nächste Lernkarte ist in ${S.fmtIvl(left)} wieder dran.` : 'Für heute ist hier alles erledigt.'}${more && S.cfg().newPerDay > 0 ? ` Das Tageslimit für neue Karten (${S.cfg().newPerDay}) ist erreicht – einstellbar im <a href="#/lernstand">Lernstand</a>.` : ''}</p>
+        <p>${left != null ? `Die nächste Lernkarte ist in ${S.fmtIvl(left)} wieder dran.` : 'Für heute ist hier alles erledigt.'}${more && S.cfg().newPerDay > 0 ? ` Das Tageslimit für neue Karten (${S.cfg().newPerDay}) ist erreicht – einstellbar im <a href="#/lernstand">Lernstand</a>.` : ''}${S.cfg().newPerDay === 0 && sm.total > sm.learned ? ' Neue Karten sind ausgeschaltet (0 pro Tag) – einstellbar im <a href="#/profil/einstellungen">Profil</a>.' : ''}</p>
         <div class="row center">${left != null ? '<button class="btn primary" id="again">Weiter lernen</button>' : ''}<a class="btn" href="#/karten">Karten-Übersicht</a><a class="btn ghost" href="${opts.backHref}">${esc(opts.backLabel)}</a></div></section>`;
       if ($('#again')) $('#again').onclick = () => show();
     };

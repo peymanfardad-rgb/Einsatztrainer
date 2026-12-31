@@ -239,6 +239,10 @@ window.ET = window.ET || {};
   // Kritik 7, F7: Dosis der 1. Gabe schon im Anwendungs-Chip (die Kontraindikationen bleiben darunter offen und vor der Dosisbox)
   const chipDose = (d, sid) => { if (!sid || patient().bad.length || mustAsk(d, sid)) return ''; const res = X.doseFor(d.id, sid, patientFor(d.id));
     return res && !res.stop && !res.info && res.lo != null ? `<span class="cdose"> · ${esc(X.fmtDose(res))}</span>` : ''; };
+  // Kritik 21, F29: das Volumen in der gewählten Anwendung – nie ohne die Konzentration und nur, wenn die Ampulle eindeutig ist
+  // (nicht: Medikament fehlt auf dem RTW oder mehrere Konzentrationen / Verdünnungen möglich; dann nur unten in der Dosisbox)
+  const chipVol = (d, sid) => { if (!chipDose(d, sid) || ((window.ET_RTW || {}).alt || {})[d.id]) return ''; const res = X.doseFor(d.id, sid, patientFor(d.id)), { vs, mark } = X.rtwVols(d.id, res.vols);
+    return vs.length === 1 || mark ? `<span class="cvol">${esc(X.drawTxt(vs[0], res.per, res.maxTot).t)} bei ${esc(vs[0].l)}${mark ? ' (RTW)' : ''}</span>` : ''; };
   // Kritik 14, F3: RTW-Köln-Bestückung direkt unter der Dosis statt ~3.000 px tiefer – fehlt das Medikament an Bord,
   // warm getönt mit Chips zu den Alternativen auf dem RTW (Bestückungsliste, keine SAA-Regel)
   // fehlt es an Bord: vor Kontraindikationen und Dosis (die Dosisbox ist bis ~700 px hoch); sonst (nur andere Konzentration/Form) direkt nach der Dosis
@@ -247,7 +251,7 @@ window.ET = window.ET || {};
     return `<div class="rtwtop${alt ? ' miss' : ''}"><span class="ii">${ET.ico('🚑')}</span><div><p><b>${esc(R.name)}:</b> ${esc(t)}</p>${alt ? `<div class="chips llinks rtwalt" role="group" aria-label="${esc(alt.l)}"><span>${esc(alt.l)}:</span>${alt.ids.map(i => einsatzLink({ id: i })).join('')}</div>` : ''}<p class="rtwsrc">Bestückungsliste, keine SAA-Regel</p></div></div>`; };
   function drugBody(d, p, fid, fs) {
     const sch = X.D[d.id] || [], sid = schemeOf(d, fid, fs);
-    return `${sch.length > 1 ? `<div class="chips llinks dsch" role="group" aria-label="Anwendung">${sch.map(s => `<button type="button" class="chip ${s.id === sid ? 'on' : ''}" data-s="${s.id}">${esc(s.l)}${chipDose(d, s.id)}</button>`).join('')}</div>` : sch.length ? `<p class="dsch1" data-s="${sch[0].id}">${esc(sch[0].l)}${chipDose(d, sch[0].id)}</p>` : ''}
+    return `${sch.length > 1 ? `<div class="chips llinks dsch" role="group" aria-label="Anwendung">${sch.map(s => `<button type="button" class="chip ${s.id === sid ? 'on' : ''}" data-s="${s.id}">${esc(s.l)}${chipDose(d, s.id)}${s.id === sid ? chipVol(d, s.id) : ''}</button>`).join('')}</div>` : sch.length ? `<p class="dsch1" data-s="${sch[0].id}">${esc(sch[0].l)}${chipDose(d, sch[0].id)}${chipVol(d, sch[0].id)}</p>` : ''}
       ${rtwTop(d, true)}
       ${kiTop(d)}
       ${kidBoxHTML(d, sid)}
@@ -363,7 +367,7 @@ window.ET = window.ET || {};
           $$('[data-kid]', el).forEach(cb => cb.onchange = () => { S.kid = S.kid || {}; S.kid[d.id] = cb.checked; touchPat(); $$(`details.drug[open][data-id="${d.id}"]`).forEach(fillBody); });
           bindKidSet(el);
         }
-        $$('.dsch .chip, .dsch1', el).forEach(b => { const o = b.querySelector('.cdose'), h = chipDose(d, b.dataset.s); if (o) o.outerHTML = h; else if (h) b.insertAdjacentHTML('beforeend', h); });   // Chip-Dosis nach Patientenänderung
+        $$('.dsch .chip, .dsch1', el).forEach(b => { b.querySelectorAll('.cdose, .cvol').forEach(o => o.remove()); b.insertAdjacentHTML('beforeend', chipDose(d, b.dataset.s) + (b.matches('.on, .dsch1') ? chipVol(d, b.dataset.s) : '')); });   // Chip-Dosis nach Patientenänderung
       });
     }
     const bindDrug = (el) => {

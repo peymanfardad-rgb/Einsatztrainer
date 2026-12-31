@@ -46,6 +46,8 @@ window.ET = window.ET || {};
     recs.splice(fest, 0, ...wahl);
     return recs.slice(0, 6);   // Heute zeigt höchstens 3 (Karten / Erster Fall werden dort ausgefiltert)
   }
+  // zuletzt angefangene Runde; die Sichtung hat einen eigenen Zwischenstand (Kritik 21, F22)
+  const angefangen = () => [ET.runde.neueste(), ET.siOffen ? ET.siOffen() : null].filter(Boolean).sort((a, b) => b.at - a.at)[0] || null;
   let PLAN = null;
   function todayHTML(first, skip) {   PLAN = null;   // first = erster Besuch: nur eine Empfehlung (Impeccable Kritik 2, F4); skip = Link, der schon als Knopf oben steht
     const t0 = DAY0();
@@ -56,8 +58,8 @@ window.ET = window.ET || {};
     const hz = P.heute && P.heute.k === new Date().toDateString() ? P.heute : {}, auf = Object.values((P.klausur || {}).t || {}).filter(x => x.at >= t0).length, ex = (P.exams || []).filter(x => x.at >= t0).length;
     const teile = [[runs, 'Fall', 'Fälle'], [cpr, 'Megacode', 'Megacodes'], [hz.ekg, 'EKG-Runde', 'EKG-Runden'], [hz.skill, 'Skill', 'Skills'], [hz.sicht, 'Sichtung', 'Sichtungen'], [auf, 'Prüfungsaufgabe', 'Prüfungsaufgaben'], [ex, 'Schnelltest', 'Schnelltests'], [ans, 'Frage / Karte', 'Fragen / Karten']].filter(x => x[0]).map(([z, e, m]) => `${z} ${z === 1 ? e : m}`);
     const erl = teile.length ? `<p class="note">Heute erledigt: ${teile.join(' · ')}</p>` : '';
-    // angefangene Runde (Quiz, EKG, Skill) zuerst, nur „Nacharbeiten“ nach einem schwachen Fall steht davor (Kritik 19, F5)
-    const w = ET.runde.neueste(), wr = w && [w.h, w.ic, 'Weitermachen: ' + w.t, w.d];
+    // angefangene Runde (Quiz, EKG, Skill, Sichtung …) zuerst, nur „Nacharbeiten“ nach einem schwachen Fall steht davor (Kritik 19, F5)
+    const w = angefangen(), wr = w && [w.h, w.ic, 'Weitermachen: ' + w.t, w.d];
     // Lernplan (js/plan.js): eigene Tagesliste statt der Empfehlungen; nach einem schwachen Fall bleibt „Nacharbeiten“ dabei
     const na = recommendations().find(r => r.x === 'nach'), pl = ET.planToday && ET.planToday(erl, [na && [na.h, na.i, na.t, na.d], wr].filter(Boolean)); if (pl) { PLAN = pl; return pl.html; }
     const sv = ET.savedCase && ET.savedCase();   // Kritik 21, F26: der laufende Fall steht schon oben als „Fall fortsetzen“
@@ -92,7 +94,7 @@ window.ET = window.ET || {};
     const firstCase = CASES.filter(c => !c.kits || !c.kits.length).sort((a, b) => a.level - b.level)[0] || CASES[0];
     // Kritik 14, F10: jede Lernaktivität zählt (Quiz, Karten, Megacode, EKG – core.js zählt sie in P.days), nicht nur ein Fall;
     // wer schon gelernt, aber noch keinen Fall gespielt hat, sieht das normale Heute (fällige Karten) mit „Ersten Fall spielen“ als Hauptknopf
-    const active = P.runs.length || Object.keys(P.days || {}).length || ET.runde.neueste();
+    const active = P.runs.length || Object.keys(P.days || {}).length || angefangen();
     const tl = ET.klDaysLeft ? ET.klDaysLeft() : null, ptag = tl != null && tl >= 0 && tl <= 2 && ET.planTag; document.body.classList.toggle('ptag', !!ptag && tl === 0);   // Prüfungstag und die zwei Tage davor (Kritik 15, F9)
     const kr = ET.klResume ? ET.klResume() : '';   // angefangene Prüfungsübung: dann ist „Weitermachen“ der einzige blaue Knopf
     const welcome = !active && !P.welcomeDone && !sv && firstCase && !ptag && !kr && !(P.klausur && P.klausur.plan);

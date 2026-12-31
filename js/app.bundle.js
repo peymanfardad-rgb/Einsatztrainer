@@ -34763,6 +34763,10 @@ window.ET = window.ET || {};
   // Kritik 7, F7: Dosis der 1. Gabe schon im Anwendungs-Chip (die Kontraindikationen bleiben darunter offen und vor der Dosisbox)
   const chipDose = (d, sid) => { if (!sid || patient().bad.length || mustAsk(d, sid)) return ''; const res = X.doseFor(d.id, sid, patientFor(d.id));
     return res && !res.stop && !res.info && res.lo != null ? `<span class="cdose"> · ${esc(X.fmtDose(res))}</span>` : ''; };
+  // Kritik 21, F29: das Volumen in der gewählten Anwendung – nie ohne die Konzentration und nur, wenn die Ampulle eindeutig ist
+  // (nicht: Medikament fehlt auf dem RTW oder mehrere Konzentrationen / Verdünnungen möglich; dann nur unten in der Dosisbox)
+  const chipVol = (d, sid) => { if (!chipDose(d, sid) || ((window.ET_RTW || {}).alt || {})[d.id]) return ''; const res = X.doseFor(d.id, sid, patientFor(d.id)), { vs, mark } = X.rtwVols(d.id, res.vols);
+    return vs.length === 1 || mark ? `<span class="cvol">${esc(X.drawTxt(vs[0], res.per, res.maxTot).t)} bei ${esc(vs[0].l)}${mark ? ' (RTW)' : ''}</span>` : ''; };
   // Kritik 14, F3: RTW-Köln-Bestückung direkt unter der Dosis statt ~3.000 px tiefer – fehlt das Medikament an Bord,
   // warm getönt mit Chips zu den Alternativen auf dem RTW (Bestückungsliste, keine SAA-Regel)
   // fehlt es an Bord: vor Kontraindikationen und Dosis (die Dosisbox ist bis ~700 px hoch); sonst (nur andere Konzentration/Form) direkt nach der Dosis
@@ -34771,7 +34775,7 @@ window.ET = window.ET || {};
     return `<div class="rtwtop${alt ? ' miss' : ''}"><span class="ii">${ET.ico('🚑')}</span><div><p><b>${esc(R.name)}:</b> ${esc(t)}</p>${alt ? `<div class="chips llinks rtwalt" role="group" aria-label="${esc(alt.l)}"><span>${esc(alt.l)}:</span>${alt.ids.map(i => einsatzLink({ id: i })).join('')}</div>` : ''}<p class="rtwsrc">Bestückungsliste, keine SAA-Regel</p></div></div>`; };
   function drugBody(d, p, fid, fs) {
     const sch = X.D[d.id] || [], sid = schemeOf(d, fid, fs);
-    return `${sch.length > 1 ? `<div class="chips llinks dsch" role="group" aria-label="Anwendung">${sch.map(s => `<button type="button" class="chip ${s.id === sid ? 'on' : ''}" data-s="${s.id}">${esc(s.l)}${chipDose(d, s.id)}</button>`).join('')}</div>` : sch.length ? `<p class="dsch1" data-s="${sch[0].id}">${esc(sch[0].l)}${chipDose(d, sch[0].id)}</p>` : ''}
+    return `${sch.length > 1 ? `<div class="chips llinks dsch" role="group" aria-label="Anwendung">${sch.map(s => `<button type="button" class="chip ${s.id === sid ? 'on' : ''}" data-s="${s.id}">${esc(s.l)}${chipDose(d, s.id)}${s.id === sid ? chipVol(d, s.id) : ''}</button>`).join('')}</div>` : sch.length ? `<p class="dsch1" data-s="${sch[0].id}">${esc(sch[0].l)}${chipDose(d, sch[0].id)}${chipVol(d, sch[0].id)}</p>` : ''}
       ${rtwTop(d, true)}
       ${kiTop(d)}
       ${kidBoxHTML(d, sid)}
@@ -34887,7 +34891,7 @@ window.ET = window.ET || {};
           $$('[data-kid]', el).forEach(cb => cb.onchange = () => { S.kid = S.kid || {}; S.kid[d.id] = cb.checked; touchPat(); $$(`details.drug[open][data-id="${d.id}"]`).forEach(fillBody); });
           bindKidSet(el);
         }
-        $$('.dsch .chip, .dsch1', el).forEach(b => { const o = b.querySelector('.cdose'), h = chipDose(d, b.dataset.s); if (o) o.outerHTML = h; else if (h) b.insertAdjacentHTML('beforeend', h); });   // Chip-Dosis nach Patientenänderung
+        $$('.dsch .chip, .dsch1', el).forEach(b => { b.querySelectorAll('.cdose, .cvol').forEach(o => o.remove()); b.insertAdjacentHTML('beforeend', chipDose(d, b.dataset.s) + (b.matches('.on, .dsch1') ? chipVol(d, b.dataset.s) : '')); });   // Chip-Dosis nach Patientenänderung
       });
     }
     const bindDrug = (el) => {
@@ -35488,9 +35492,17 @@ window.ET = window.ET || {};
 
   // ---------- Übersicht ----------
   // Ein Vorschlag für alle, die schon geübt haben: Angefangenes, dann die nächste Lage ohne Trainingsziel, dann der ganze Einsatz
+  // Angefangenes, zuletzt Geübtes zuerst; Stände von vor 1.218.0 haben noch keine Zeit (at) und bekommen sie hier
+  function angefangen() {
+    const s = S(), o = [], zeit = (u) => u.at || (u.at = Date.now());
+    D.lagen.concat(MIX).forEach(l => [['pruefung', 'Prüfung'], ['lernen', 'Lernen']].forEach(([m, w]) => { const k = offen(l.id, m); if (k) o.push({ at: zeit(s.u[l.id + ':' + m]), n: l.t, h: `#/sichtung/${l.id}/${m}`, d: voll(l.id, m) ? w + ' fertig, Auswertung ansehen' : `${w}, Patient ${k} von ${s.u[l.id + ':' + m].p.length}` }); }));
+    (ET.MANV || []).forEach(e => { const u = (s.e || {})[e.id]; if (u) o.push({ at: zeit(u), n: e.t, h: `#/sichtung/einsatz/${e.id}/lauf`, d: u.i >= e.schritte.length ? 'Alle Schritte fertig, Ergebnis ansehen' : `Ganzer Einsatz, Schritt ${u.i + 1} von ${e.schritte.length}` }); });
+    return o.sort((a, b) => b.at - a.at);
+  }
+  // „Weitermachen“ auf Heute (Kritik 21, F22), wie ET.runde.neueste(): nach 7 Tagen nur noch hier in der Sichtung
+  const siOffen = () => { const a = angefangen()[0]; return a && Date.now() - a.at < 7 * 864e5 ? { at: a.at, h: a.h, ic: '🚨', t: 'Sichtung: ' + a.n, d: a.d } : null; };
   function vorschlag() {
-    const s = S(), alle = D.lagen.concat(MIX), da = alle.find(l => offen(l.id, 'pruefung') || offen(l.id, 'lernen')), M = ET.MANV || [], ein = M.find(e => (s.e || {})[e.id]);
-    if (da) return ['Weitermachen: ' + da.t, `#/sichtung/${da.id}/${offen(da.id, 'pruefung') ? 'pruefung' : 'lernen'}`]; if (ein) return ['Weitermachen: ' + ein.t, `#/sichtung/einsatz/${ein.id}/lauf`];
+    const s = S(), M = ET.MANV || [], da = angefangen()[0]; if (da) return ['Weitermachen: ' + da.n, da.h];
     const l = D.lagen.find(x => !(s.r[x.id] || {}).ok); if (l) return [(s.l[l.id] || s.r[l.id] ? 'Prüfung: ' : 'Nächste Lage: ') + l.t, '#/sichtung/' + l.id];
     const e = M.find(x => !(s.r[x.id] || {}).ok); return e ? ['Ganzer Einsatz: ' + e.t, '#/sichtung/einsatz/' + e.id] : ['Gemischt üben', '#/sichtung/mix'];
   }
@@ -35558,7 +35570,7 @@ window.ET = window.ET || {};
     const pat = ext.pat || (alt ? altP : waehle(l.id)), n = pat.length, ant = ext.ant ? ext.ant.slice() : alt ? alt.a.map(([f, m]) => ({ f, m })) : []; let i = ant.length, a = {}, auf = false, ms = alt ? alt.sec * 1000 : 0, seg = document.hidden ? 0 : Date.now(); const rueck = exam ? -1 : i;
     document.body.classList.add('playing');
     const sek = () => Math.round((ms + (seg ? Date.now() - seg : 0)) / 1000);   // hält an, solange die App im Hintergrund ist (F10)
-    const halt = () => { if (ext.halt) return ext.halt(ant); S().u[key] = { p: pat.map(p => p.id), a: ant.map(x => [x.f, x.m || '']), sec: sek() }; save(false); };
+    const halt = () => { if (ext.halt) return ext.halt(ant); S().u[key] = { p: pat.map(p => p.id), a: ant.map(x => [x.f, x.m || '']), sec: sek(), at: Date.now() }; save(false); };
     const opt = (p, zu) => Object.keys(FARBE).map(f => { const r = f === p.f, on = a.f === f, w = !zu ? '' : r ? (on ? '✓ Richtig' : 'Richtig wäre') : on ? '✕ Deine Wahl' : ''; return `<button type="button" class="sic${on ? ' on' : ''}${zu ? (r ? ' right' : on ? ' wrong' : ' neutral') : ''}" data-f="${f}" aria-pressed="${on}" ${zu ? 'disabled' : ''}>${punkt(f)}<span>${FARBE[f]}</span>${w ? `<span class="sicw">${w}</span>` : ''}</button>`; }).join('');
     // nach der Antwort: erste Maßnahme in p.m = richtig, weitere = auch vertretbar (F13)
     const tunCls = (p, k) => { const on = a.m === k, j = p.m.indexOf(k); return j === 0 ? (on ? ' right' : gutM(p, a) ? ' missed besser' : ' missed') : j > 0 ? (on ? ' right auch' : ' neutral auch') : on ? ' wrong' : ' neutral'; };
@@ -35625,7 +35637,7 @@ window.ET = window.ET || {};
     if (frisch) { frisch = false; if (ET.gameCheck) ET.gameCheck(); }
   });
 
-  Object.assign(ET, { SICHT: D, siValidate: validate, siPruefPat: pruefPat, siRun: run, siMerke: merke, siWert: wertung, siBloecke: bloecke, siPrior: priorHTML, siKarten: kartenTxt, SI_TASTEN: TASTEN, siRecTxt: recTxt, siGut: () => D.lagen.filter(l => (S().r[l.id] || {}).ok).length });
+  Object.assign(ET, { SICHT: D, siOffen, siValidate: validate, siPruefPat: pruefPat, siRun: run, siMerke: merke, siWert: wertung, siBloecke: bloecke, siPrior: priorHTML, siKarten: kartenTxt, SI_TASTEN: TASTEN, siRecTxt: recTxt, siGut: () => D.lagen.filter(l => (S().r[l.id] || {}).ok).length });
 })(window.ET);
 
 
@@ -35677,7 +35689,7 @@ window.ET = window.ET || {};
   function lauf(E) {
     const st = S().e[E.id] || { i: 0, res: [], f: {} }, n = E.schritte.length; st.a = st.a || {}; st.m = st.m || {}; st.k = st.k || 0; let i = st.i, offenAb = 0; const rueck = i;
     document.body.classList.add('playing');
-    const halt = () => { S().e[E.id] = st; save(false); };
+    const halt = () => { st.at = Date.now(); S().e[E.id] = st; save(false); };
     const head = () => `<div class="pagehead"><a class="btn ghost sm" href="#/sichtung/einsatz/${E.id}">← Unterbrechen</a><h1>${esc(E.t)}</h1></div>
       <div class="qsticky schmal"><p class="qclk">Schritt ${i + 1} von ${n} · ${NAME[E.schritte[i].t]}</p><div class="qprog" role="progressbar" aria-label="Fortschritt" aria-valuemin="0" aria-valuemax="${n}" aria-valuenow="${i}"><i style="width:${i / n * 100}%"></i></div></div>`;
     const seite = (s, html, btn, an) => { const sz = s.text || s.karte, v = i && i === rueck && E.schritte[i - 1].t !== 'sicht' ? E.schritte[i - 1] : null; offenAb = Date.now() + ET.siSperre;   // Doppeltipp auf „Weiter“ löst den Knopf der neuen Seite nicht aus
@@ -36949,7 +36961,7 @@ window.ET = window.ET || {};
       const left = S.nextLearnIn(filter), sm = S.summary(filter), more = sm.total - sm.learned > 0 && sm.fresh === 0;
       app().innerHTML = head(done ? `${done} ${done === 1 ? 'Karte' : 'Karten'} in dieser Runde` : 'Nichts fällig') + `<section class="panel center">
         <div class="score">${done}<small> ${done === 1 ? 'Karte' : 'Karten'} wiederholt</small></div>
-        <p>${left != null ? `Die nächste Lernkarte ist in ${S.fmtIvl(left)} wieder dran.` : 'Für heute ist hier alles erledigt.'}${more && S.cfg().newPerDay > 0 ? ` Das Tageslimit für neue Karten (${S.cfg().newPerDay}) ist erreicht – einstellbar im <a href="#/lernstand">Lernstand</a>.` : ''}</p>
+        <p>${left != null ? `Die nächste Lernkarte ist in ${S.fmtIvl(left)} wieder dran.` : 'Für heute ist hier alles erledigt.'}${more && S.cfg().newPerDay > 0 ? ` Das Tageslimit für neue Karten (${S.cfg().newPerDay}) ist erreicht – einstellbar im <a href="#/lernstand">Lernstand</a>.` : ''}${S.cfg().newPerDay === 0 && sm.total > sm.learned ? ' Neue Karten sind ausgeschaltet (0 pro Tag) – einstellbar im <a href="#/profil/einstellungen">Profil</a>.' : ''}</p>
         <div class="row center">${left != null ? '<button class="btn primary" id="again">Weiter lernen</button>' : ''}<a class="btn" href="#/karten">Karten-Übersicht</a><a class="btn ghost" href="${opts.backHref}">${esc(opts.backLabel)}</a></div></section>`;
       if ($('#again')) $('#again').onclick = () => show();
     };
@@ -37204,6 +37216,8 @@ window.ET = window.ET || {};
     recs.splice(fest, 0, ...wahl);
     return recs.slice(0, 6);   // Heute zeigt höchstens 3 (Karten / Erster Fall werden dort ausgefiltert)
   }
+  // zuletzt angefangene Runde; die Sichtung hat einen eigenen Zwischenstand (Kritik 21, F22)
+  const angefangen = () => [ET.runde.neueste(), ET.siOffen ? ET.siOffen() : null].filter(Boolean).sort((a, b) => b.at - a.at)[0] || null;
   let PLAN = null;
   function todayHTML(first, skip) {   PLAN = null;   // first = erster Besuch: nur eine Empfehlung (Impeccable Kritik 2, F4); skip = Link, der schon als Knopf oben steht
     const t0 = DAY0();
@@ -37214,8 +37228,8 @@ window.ET = window.ET || {};
     const hz = P.heute && P.heute.k === new Date().toDateString() ? P.heute : {}, auf = Object.values((P.klausur || {}).t || {}).filter(x => x.at >= t0).length, ex = (P.exams || []).filter(x => x.at >= t0).length;
     const teile = [[runs, 'Fall', 'Fälle'], [cpr, 'Megacode', 'Megacodes'], [hz.ekg, 'EKG-Runde', 'EKG-Runden'], [hz.skill, 'Skill', 'Skills'], [hz.sicht, 'Sichtung', 'Sichtungen'], [auf, 'Prüfungsaufgabe', 'Prüfungsaufgaben'], [ex, 'Schnelltest', 'Schnelltests'], [ans, 'Frage / Karte', 'Fragen / Karten']].filter(x => x[0]).map(([z, e, m]) => `${z} ${z === 1 ? e : m}`);
     const erl = teile.length ? `<p class="note">Heute erledigt: ${teile.join(' · ')}</p>` : '';
-    // angefangene Runde (Quiz, EKG, Skill) zuerst, nur „Nacharbeiten“ nach einem schwachen Fall steht davor (Kritik 19, F5)
-    const w = ET.runde.neueste(), wr = w && [w.h, w.ic, 'Weitermachen: ' + w.t, w.d];
+    // angefangene Runde (Quiz, EKG, Skill, Sichtung …) zuerst, nur „Nacharbeiten“ nach einem schwachen Fall steht davor (Kritik 19, F5)
+    const w = angefangen(), wr = w && [w.h, w.ic, 'Weitermachen: ' + w.t, w.d];
     // Lernplan (js/plan.js): eigene Tagesliste statt der Empfehlungen; nach einem schwachen Fall bleibt „Nacharbeiten“ dabei
     const na = recommendations().find(r => r.x === 'nach'), pl = ET.planToday && ET.planToday(erl, [na && [na.h, na.i, na.t, na.d], wr].filter(Boolean)); if (pl) { PLAN = pl; return pl.html; }
     const sv = ET.savedCase && ET.savedCase();   // Kritik 21, F26: der laufende Fall steht schon oben als „Fall fortsetzen“
@@ -37250,7 +37264,7 @@ window.ET = window.ET || {};
     const firstCase = CASES.filter(c => !c.kits || !c.kits.length).sort((a, b) => a.level - b.level)[0] || CASES[0];
     // Kritik 14, F10: jede Lernaktivität zählt (Quiz, Karten, Megacode, EKG – core.js zählt sie in P.days), nicht nur ein Fall;
     // wer schon gelernt, aber noch keinen Fall gespielt hat, sieht das normale Heute (fällige Karten) mit „Ersten Fall spielen“ als Hauptknopf
-    const active = P.runs.length || Object.keys(P.days || {}).length || ET.runde.neueste();
+    const active = P.runs.length || Object.keys(P.days || {}).length || angefangen();
     const tl = ET.klDaysLeft ? ET.klDaysLeft() : null, ptag = tl != null && tl >= 0 && tl <= 2 && ET.planTag; document.body.classList.toggle('ptag', !!ptag && tl === 0);   // Prüfungstag und die zwei Tage davor (Kritik 15, F9)
     const kr = ET.klResume ? ET.klResume() : '';   // angefangene Prüfungsübung: dann ist „Weitermachen“ der einzige blaue Knopf
     const welcome = !active && !P.welcomeDone && !sv && firstCase && !ptag && !kr && !(P.klausur && P.klausur.plan);
@@ -38798,7 +38812,7 @@ window.ET_ANLEITUNG = {
           ['Schnelltest', 'Fall, 30 Fragen und Megacode mit Bericht']
         ] },
         { name: 'Einsatz', href: '#/einsatz-ordner', icon: '💊', text: 'Schnell nachschlagen im Dienst. Die Suche oben findet Medikamente (auch über gängige Handelsnamen, z. B. Dormicum, und Alltagswörter: „Asthma“ oder „STEMI“ zeigt alle Medikamente des BPR in dessen Reihenfolge), Scores, Algorithmen und Maßnahmen; bei einem Tippfehler schlägt sie vor, was du meintest („Meintest du: …“). Jede Suche merkt sich deinen Begriff, solange die App offen ist: Treffer öffnen, zurück – Begriff und Treffer stehen noch da. Antippen markiert ihn, Tippen ersetzt ihn.', items: [
-          ['Medikamente & Dosisrechner', 'jede Anwendung nach SAA/BPR 2025, Dosis für Alter und Gewicht – nie über der Höchstdosis; die Kontraindikationen stehen offen über der Dosis; fehlt ein Medikament auf dem RTW Köln, steht das gleich darüber, mit Knöpfen zu den Alternativen an Bord; das Volumen für die Ampulle auf dem RTW steht zuerst, gerundet auf das, was du aufziehen kannst („≈ 0,38 ml“), der genaue Wert daneben – im Fall genauso. Alter und Gewicht bleiben eingestellt – nach einer Stunde fragt die App „Noch derselbe Patient?“'],
+          ['Medikamente & Dosisrechner', 'jede Anwendung nach SAA/BPR 2025, Dosis für Alter und Gewicht – nie über der Höchstdosis; die Kontraindikationen stehen offen über der Dosis; fehlt ein Medikament auf dem RTW Köln, steht das gleich darüber, mit Knöpfen zu den Alternativen an Bord; das Volumen für die Ampulle auf dem RTW steht zuerst, gerundet auf das, was du aufziehen kannst („≈ 0,38 ml“), der genaue Wert daneben – im Fall genauso. Ist die Ampulle eindeutig, steht das Volumen mit der Konzentration schon oben in der gewählten Anwendung. Alter und Gewicht bleiben eingestellt – nach einer Stunde fragt die App „Noch derselbe Patient?“'],
           ['Scores & Schemata', 'Schnellrechner: GCS, BE-FAST, NEXUS, qSOFA, NEWS2 und mehr; ganz oben <c>ABCDE nach Notfallart mit Normwerten'],
           ['Reanimation', 'ALS, PLS, Neugeborene, Post-ROSC'],
           ['Leitsymptome (BPR)', 'Dyspnoe, Brustschmerz, Synkope, Blutung, Schock, Neuro …'],
@@ -38813,7 +38827,7 @@ window.ET_ANLEITUNG = {
         '**Fall spielen:** Alarmierung lesen, Patient untersuchen (<c>ABCDE), Maßnahmen und Medikamente wählen, übergeben nach SINNHAFT. Thorax und Abdomen untersuchst du Schritt für Schritt: „Thorax untersuchen (IPPAF)“ unter B, „Abdomen untersuchen (IAPPF)“ unter E – jeder Schritt einzeln, der Befund steht direkt beim Schritt. Beim Bauch erst hören, dann tasten. Medikamente stehen nach Indikation gruppiert, oben die zuletzt gegebenen; ob die Dosis abgefragt wird, stellst du unter Fall-Einstellungen ein. Braucht ein Medikament einen Zugang und es liegt noch keiner, bietet die App „Zugang legen“ an. Am Handy steht das Ergebnis der letzten Maßnahme oben neben der Uhr; Antippen öffnet das ganze Protokoll. Der Monitor zeigt Kurven, sobald EKG, SpO₂ oder Kapnografie angeschlossen sind; das „?“ beim SpO₂-Wert erklärt die blaue Pulskurve (Pleth). Während Fall, Megacode und schriftlicher Prüfung ist die Tab-Leiste ausgeblendet. Auf dem Handy zeigt die Leiste oben neue Befunde (sie blinkt kurz; Hinweise und Fehler erscheinen zusätzlich unten über der Fall-Leiste – Antippen öffnet das Protokoll) und die Vitalwerte, sobald der Monitor aus dem Bild scrollt, und die Leiste unten hat Rückgängig, den Sprung zwischen Monitor und Maßnahmen und die Übergabe („Fall neu starten“ steht unter Fall-Einstellungen); fehlen bei der Übergabe Verdachtsdiagnose oder Transportziel, fragt die App einmal nach. „Abbrechen ohne Wertung“ (in der Übergabe und unter Fall-Einstellungen) beendet den Fall, ohne dass er zählt. Am Computer gehen Tasten: / Maßnahme suchen, Z Rückgängig, P Protokoll, E Einschätzung, U Übergabe.',
         '**Kritisch oder nicht?** Du entscheidest zweimal. Zu Beginn der Ersteindruck: „potenziell kritisch“ oder „potenziell nicht kritisch“ – nur nach dem, was du siehst. Nach dem xABCDE legst du dich mit dem Knopf „Einschätzung“ über den Maßnahmen fest: kritisch, zeitkritisch oder nicht kritisch. Gemeint ist der Zustand beim Eintreffen. Erst dann kommt die Auflösung für beides. Spätestens nach dem Antippen von „Übergabe“ fragt die App danach; dann ist es Schritt 1 von 2, Diagnose und Transportziel folgen. Ausschalten kannst du beide Fragen unter Fall-Einstellungen.',
         '**Auswertung lesen:** oben dein Ergebnis mit „Nochmal spielen“ (ab 65 %: Fachwissen-Quiz) und „Nächster Fall“; Quiz, Zufallsfall und passende Skills stehen unter „Weiter üben“. Darunter „Gut gemacht“ (bis zu drei erfüllte Punkte), dann „Beim nächsten Mal zuerst“ – zuerst, was dem Patienten geschadet hat, dann die bis zu drei Punkte, die am meisten gekostet haben; alle Bewertungspunkte zum Aufklappen. Dazu die Musterübergabe. Die Auswertung bleibt gespeichert (auch nach Neuladen); ältere öffnest du im Profil unter „Letzte Fälle“.',
-        '**Unterbrechen:** Fall, Quiz, Szenario, EKG-Runde, Skill, Sichtung und Prüfungsaufgaben kannst du jederzeit verlassen. Beim nächsten Öffnen geht es an derselben Stelle weiter; die zuletzt angefangene Runde (Quiz, Szenario, EKG oder Skill) steht auf Heute unter „Weitermachen“. Nach 7 Tagen beginnt sie neu. Von den Fällen bleibt immer einer offen: Startest du einen anderen, fragt die App, ob du den offenen fortsetzen oder verwerfen willst.',
+        '**Unterbrechen:** Fall, Quiz, Szenario, EKG-Runde, Skill, Sichtung und Prüfungsaufgaben kannst du jederzeit verlassen. Beim nächsten Öffnen geht es an derselben Stelle weiter; die zuletzt angefangene Runde (Quiz, Szenario, EKG, Skill, Megacode oder Sichtung) steht auf Heute unter „Weitermachen“. Nach 7 Tagen beginnt sie neu. Von den Fällen bleibt immer einer offen: Startest du einen anderen, fragt die App, ob du den offenen fortsetzen oder verwerfen willst.',
         '**Wissenslücke:** Jeder Fehler aus Fällen, Quiz und Prüfung landet automatisch dort und kommt wieder, bis er sitzt.',
         '**Karteikarten:** Planung wie bei Anki (FSRS). Nach „Antwort zeigen“ bewertest du mit Nochmal / Schwer / Gut / Einfach – die App plant die nächste Wiederholung. Alle Karten der App stehen in einem gemeinsamen Plan: unter Heute → „Wiederholen“ und unter Wissen → „Karteikarten“; im Themenfeld lernst du nur die Karten dieses Themenfelds. Neue Karten kommen gemischt aus allen Bereichen; mit Lernplan zuerst die zum heutigen Stoff.',
         '**XP und Level:** Für Fälle, Quiz und Karten gibt es XP. Level, Abzeichen und deine Lernserie (Flamme = Tage in Folge – nur Tage, an denen du wirklich gelernt hast) siehst du im Profil.',
@@ -38884,6 +38898,7 @@ window.ET = window.ET || {};
   const { $, esc, app, EKG, CASES, DRUGS, store, P, save, SET, applyTheme, route, render, gapList, gapDue, updateGapBadge, MODES, ROUND, CPR_SCEN, L, mastery, exportProgress, shareProgress, canShareFile, daysSinceBackup, needsBackup } = ET;
   // ======================= Profil (Schritt 29 Teil 2): Level · Lernfortschritt · Erfolge · Sicherung · Einstellungen · Installieren =======================
   // Erreichbar über den Chip oben; #/profil/<ordner> öffnet einen Ordner (erfolge, sicherung, einstellungen, install, fortschritt).
+  const nullTxt = () => ET.SRS.cfg().newPerDay === 0 ? '0 heißt: Es kommen keine neuen Karten dazu, du wiederholst nur schon gelernte.' : 'Bei 0 kommen keine neuen dazu, nur Wiederholungen.';   // Kritik 21, F28
   route(/^\/lernstand$/, () => { location.replace('#/profil'); });   // alte Seite „Lernstand“ (bis Version 1.86)
   route(/^\/profil(?:\/(\w+))?$/, (focus) => {
     const runs = P.runs.slice().reverse().slice(0, 20);
@@ -38954,7 +38969,8 @@ window.ET = window.ET || {};
           <label class="field">Darstellung <select id="theme"><option value="auto">Wie das Gerät</option><option value="light">Hell</option><option value="dark">Dunkel</option></select></label>
           <label class="field"><input type="checkbox" id="beepSet" ${SET.beep ? 'checked' : ''}> Monitor-Ton standardmäßig an</label>
           <h4>Karteikarten</h4>
-          <label class="field">Neue Karten pro Tag <input type="number" id="srsNew" min="0" max="200" step="1" inputmode="numeric" value="${ET.SRS.cfg().newPerDay}"></label>
+          <label class="field">Neue Karten pro Tag <input type="number" id="srsNew" min="0" max="200" step="1" inputmode="numeric" value="${ET.SRS.cfg().newPerDay}" aria-describedby="srsNull"></label>
+          <p class="note" id="srsNull">${nullTxt()}</p>
           <label class="field">Gewünschte Merkquote <select id="srsRet">${[70, 75, 80, 85, 88, 90, 92, 94, 95, 97].map(p => `<option value="${p}" ${Math.round(ET.SRS.cfg().retention * 100) === p ? 'selected' : ''}>${p} %</option>`).join('')}</select></label>
           <p class="note">Merkquote = wie viel Prozent der Karten du beim Wiederholen noch wissen sollst. Höher = Karten kommen früher wieder, also mehr Wiederholungen pro Tag. Gilt ab der nächsten Bewertung.</p>
           <details class="adv"><summary>Für Fortgeschrittene</summary>
@@ -38973,7 +38989,7 @@ window.ET = window.ET || {};
     $('#theme').value = SET.theme;
     $('#theme').onchange = (e) => { SET.theme = e.target.value; store.set('et-settings', SET); applyTheme(); };
     $('#beepSet').onchange = (e) => { SET.beep = e.target.checked; store.set('et-settings', SET); };
-    $('#srsNew').onchange = (e) => { ET.SRS.setConfig({ newPerDay: e.target.value }); e.target.value = ET.SRS.cfg().newPerDay; };
+    $('#srsNew').onchange = (e) => { ET.SRS.setConfig({ newPerDay: e.target.value }); e.target.value = ET.SRS.cfg().newPerDay; $('#srsNull').textContent = nullTxt(); };
     $('#srsRet').onchange = (e) => { ET.SRS.setConfig({ retention: +e.target.value / 100 }); };
     $('#srsCsv').onclick = () => ET.SRS.exportCSV();
     ET.SRS.logCount().then(n => { const el = $('#srsLogN'); if (el) el.textContent = `${n} Bewertungen gespeichert`; });

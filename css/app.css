@@ -2169,3 +2169,6 @@ details.tf>summary{display:grid;grid-template-columns:28px minmax(0,1fr) auto au
   .lft tr{grid-template-columns:minmax(0,1fr)}.lft td{display:flex;justify-content:space-between;gap:12px}
   .facts,.pfacts{grid-template-columns:minmax(0,1fr)}.facts dd{margin-bottom:6px}
 }
+/* 1.218.0 (Kritik 21, F29): Volumen als zweite Zeile in der gewählten Anwendung */
+.dsch .chip.on{display:block;border-radius:22px}.dsch .chip.on .cdose{display:inline-block}
+.cvol{display:block;font-weight:500;line-height:1.3;margin-top:2px}

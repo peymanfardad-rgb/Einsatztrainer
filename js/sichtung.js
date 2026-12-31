@@ -44,9 +44,17 @@ window.ET = window.ET || {};
 
   // ---------- Übersicht ----------
   // Ein Vorschlag für alle, die schon geübt haben: Angefangenes, dann die nächste Lage ohne Trainingsziel, dann der ganze Einsatz
+  // Angefangenes, zuletzt Geübtes zuerst; Stände von vor 1.218.0 haben noch keine Zeit (at) und bekommen sie hier
+  function angefangen() {
+    const s = S(), o = [], zeit = (u) => u.at || (u.at = Date.now());
+    D.lagen.concat(MIX).forEach(l => [['pruefung', 'Prüfung'], ['lernen', 'Lernen']].forEach(([m, w]) => { const k = offen(l.id, m); if (k) o.push({ at: zeit(s.u[l.id + ':' + m]), n: l.t, h: `#/sichtung/${l.id}/${m}`, d: voll(l.id, m) ? w + ' fertig, Auswertung ansehen' : `${w}, Patient ${k} von ${s.u[l.id + ':' + m].p.length}` }); }));
+    (ET.MANV || []).forEach(e => { const u = (s.e || {})[e.id]; if (u) o.push({ at: zeit(u), n: e.t, h: `#/sichtung/einsatz/${e.id}/lauf`, d: u.i >= e.schritte.length ? 'Alle Schritte fertig, Ergebnis ansehen' : `Ganzer Einsatz, Schritt ${u.i + 1} von ${e.schritte.length}` }); });
+    return o.sort((a, b) => b.at - a.at);
+  }
+  // „Weitermachen“ auf Heute (Kritik 21, F22), wie ET.runde.neueste(): nach 7 Tagen nur noch hier in der Sichtung
+  const siOffen = () => { const a = angefangen()[0]; return a && Date.now() - a.at < 7 * 864e5 ? { at: a.at, h: a.h, ic: '🚨', t: 'Sichtung: ' + a.n, d: a.d } : null; };
   function vorschlag() {
-    const s = S(), alle = D.lagen.concat(MIX), da = alle.find(l => offen(l.id, 'pruefung') || offen(l.id, 'lernen')), M = ET.MANV || [], ein = M.find(e => (s.e || {})[e.id]);
-    if (da) return ['Weitermachen: ' + da.t, `#/sichtung/${da.id}/${offen(da.id, 'pruefung') ? 'pruefung' : 'lernen'}`]; if (ein) return ['Weitermachen: ' + ein.t, `#/sichtung/einsatz/${ein.id}/lauf`];
+    const s = S(), M = ET.MANV || [], da = angefangen()[0]; if (da) return ['Weitermachen: ' + da.n, da.h];
     const l = D.lagen.find(x => !(s.r[x.id] || {}).ok); if (l) return [(s.l[l.id] || s.r[l.id] ? 'Prüfung: ' : 'Nächste Lage: ') + l.t, '#/sichtung/' + l.id];
     const e = M.find(x => !(s.r[x.id] || {}).ok); return e ? ['Ganzer Einsatz: ' + e.t, '#/sichtung/einsatz/' + e.id] : ['Gemischt üben', '#/sichtung/mix'];
   }
@@ -114,7 +122,7 @@ window.ET = window.ET || {};
     const pat = ext.pat || (alt ? altP : waehle(l.id)), n = pat.length, ant = ext.ant ? ext.ant.slice() : alt ? alt.a.map(([f, m]) => ({ f, m })) : []; let i = ant.length, a = {}, auf = false, ms = alt ? alt.sec * 1000 : 0, seg = document.hidden ? 0 : Date.now(); const rueck = exam ? -1 : i;
     document.body.classList.add('playing');
     const sek = () => Math.round((ms + (seg ? Date.now() - seg : 0)) / 1000);   // hält an, solange die App im Hintergrund ist (F10)
-    const halt = () => { if (ext.halt) return ext.halt(ant); S().u[key] = { p: pat.map(p => p.id), a: ant.map(x => [x.f, x.m || '']), sec: sek() }; save(false); };
+    const halt = () => { if (ext.halt) return ext.halt(ant); S().u[key] = { p: pat.map(p => p.id), a: ant.map(x => [x.f, x.m || '']), sec: sek(), at: Date.now() }; save(false); };
     const opt = (p, zu) => Object.keys(FARBE).map(f => { const r = f === p.f, on = a.f === f, w = !zu ? '' : r ? (on ? '✓ Richtig' : 'Richtig wäre') : on ? '✕ Deine Wahl' : ''; return `<button type="button" class="sic${on ? ' on' : ''}${zu ? (r ? ' right' : on ? ' wrong' : ' neutral') : ''}" data-f="${f}" aria-pressed="${on}" ${zu ? 'disabled' : ''}>${punkt(f)}<span>${FARBE[f]}</span>${w ? `<span class="sicw">${w}</span>` : ''}</button>`; }).join('');
     // nach der Antwort: erste Maßnahme in p.m = richtig, weitere = auch vertretbar (F13)
     const tunCls = (p, k) => { const on = a.m === k, j = p.m.indexOf(k); return j === 0 ? (on ? ' right' : gutM(p, a) ? ' missed besser' : ' missed') : j > 0 ? (on ? ' right auch' : ' neutral auch') : on ? ' wrong' : ' neutral'; };
@@ -181,5 +189,5 @@ window.ET = window.ET || {};
     if (frisch) { frisch = false; if (ET.gameCheck) ET.gameCheck(); }
   });
 
-  Object.assign(ET, { SICHT: D, siValidate: validate, siPruefPat: pruefPat, siRun: run, siMerke: merke, siWert: wertung, siBloecke: bloecke, siPrior: priorHTML, siKarten: kartenTxt, SI_TASTEN: TASTEN, siRecTxt: recTxt, siGut: () => D.lagen.filter(l => (S().r[l.id] || {}).ok).length });
+  Object.assign(ET, { SICHT: D, siOffen, siValidate: validate, siPruefPat: pruefPat, siRun: run, siMerke: merke, siWert: wertung, siBloecke: bloecke, siPrior: priorHTML, siKarten: kartenTxt, SI_TASTEN: TASTEN, siRecTxt: recTxt, siGut: () => D.lagen.filter(l => (S().r[l.id] || {}).ok).length });
 })(window.ET);

@@ -45,7 +45,7 @@ window.ET = window.ET || {};
   function lauf(E) {
     const st = S().e[E.id] || { i: 0, res: [], f: {} }, n = E.schritte.length; st.a = st.a || {}; st.m = st.m || {}; st.k = st.k || 0; let i = st.i, offenAb = 0; const rueck = i;
     document.body.classList.add('playing');
-    const halt = () => { S().e[E.id] = st; save(false); };
+    const halt = () => { st.at = Date.now(); S().e[E.id] = st; save(false); };
     const head = () => `<div class="pagehead"><a class="btn ghost sm" href="#/sichtung/einsatz/${E.id}">← Unterbrechen</a><h1>${esc(E.t)}</h1></div>
       <div class="qsticky schmal"><p class="qclk">Schritt ${i + 1} von ${n} · ${NAME[E.schritte[i].t]}</p><div class="qprog" role="progressbar" aria-label="Fortschritt" aria-valuemin="0" aria-valuemax="${n}" aria-valuenow="${i}"><i style="width:${i / n * 100}%"></i></div></div>`;
     const seite = (s, html, btn, an) => { const sz = s.text || s.karte, v = i && i === rueck && E.schritte[i - 1].t !== 'sicht' ? E.schritte[i - 1] : null; offenAb = Date.now() + ET.siSperre;   // Doppeltipp auf „Weiter“ löst den Knopf der neuen Seite nicht aus
