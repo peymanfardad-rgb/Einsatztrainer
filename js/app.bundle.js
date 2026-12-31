@@ -5944,7 +5944,25 @@ window.ET_SZENARIEN = [
     return { on, mark, vs: mark ? vols.slice().sort((a, b) => (b.c === on) - (a.c === on)) : vols };
   }
 
-  window.ET_DOSIS = { rtwVols, drawVol, drawTxt, D, IND, ROUTES, ACT_DOSE, COMBOS, COMBO_KIND, combosFor, estKg, estAge, casePatient, doseFor, expectedDose, judge, fmtDose, fmtRange, fmtVol, n, ageTxt };
+  // Kritik 22, F7: Milligramm, die zum aufziehbaren Volumen passen (0,38 ml × 25 mg/ml = 9,5 mg statt 9,375 mg). Nur Anzeige:
+  // Rechenweg, Bewertung im Fall und Dosis-Fragen bleiben genau. Nie über max. Eindeutige Ampulle (RTW oder nur eine) zählt,
+  // sonst die Konzentration mit der kleinsten Abweichung; ohne Volumen in ml (Tablette, Hub) bleibt der genaue Wert.
+  // Nur krumme Werte (Nachkommastelle und mindestens 3 Ziffern) und nur, wenn das Ergebnis einfacher wird: 40 mg, 6,3 mg und 945 mg bleiben.
+  const ziffern = (x) => n(x).replace(/[^\d]/g, '').replace(/^0+/, '').length;
+  function drawAmount(drugId, res, x, max = res.maxTot) {
+    if (max != null && x > max) x = exact(Math.max(0, max));   // Rest bis zur Höchstdosis nach einer aufgerundeten 1. Gabe
+    if (!(x > 0) || (res.per || 'ml') !== 'ml' || !(res.vols || []).length || Number.isInteger(exact(x)) || ziffern(x) < 3) return x;
+    const { vs, mark } = rtwVols(drugId, res.vols);
+    const y = (mark ? vs.slice(0, 1) : vs).map(v => exact(drawVol(x / v.c, max != null ? max / v.c : null) * v.c)).sort((a, b) => Math.abs(a - x) - Math.abs(b - x))[0];
+    return ziffern(y) < ziffern(x) ? y : x;
+  }
+  // → { t: '≈ 9,5 mg', genau: '9,375 mg' }, bei glatten Werten { t: '10 mg', genau: '' }
+  function drawDose(drugId, res, lo = res.lo, hi = res.hi, max = res.maxTot) {
+    const g = fmtRange(lo, hi, res.unit), t = fmtRange(drawAmount(drugId, res, lo, max), drawAmount(drugId, res, hi, max), res.unit);
+    return t === g ? { t, genau: '' } : { t: '≈ ' + t, genau: g };
+  }
+
+  window.ET_DOSIS = { drawAmount, drawDose, rtwVols, drawVol, drawTxt, D, IND, ROUTES, ACT_DOSE, COMBOS, COMBO_KIND, combosFor, estKg, estAge, casePatient, doseFor, expectedDose, judge, fmtDose, fmtRange, fmtVol, n, ageTxt };
 })();
 
 
@@ -6515,7 +6533,7 @@ window.ET_SCORES = [
   const n = (x) => (Math.round(x * 100) / 100).toLocaleString('de-DE');
 
   const S = [
-    { id: 'news2', name: 'NEWS2-Score', type: 'levels',
+    { id: 'news2', name: 'NEWS2-Score', type: 'levels', early: true,
       items: [
         { k: 'af', l: 'Atemfrequenz /min', need: 'af', opts: [['≤ 8', 3], ['9–11', 1], ['12–20', 0], ['21–24', 2], ['≥ 25', 3]] },
         { k: 'spo2', l: 'SpO₂ (Skala 1)', need: 'spo2', opts: [['≤ 91 %', 3], ['92–93 %', 2], ['94–95 %', 1], ['≥ 96 %', 0]] },
@@ -6652,7 +6670,28 @@ window.ET_SCORES = [
     if (c.cat === 'Neurologie' || /stroke|sab/.test(c.id)) out.add('befastscore');
     return [...out];
   }
-  window.ET_SCHEMATA = { S, FACTS, fits };
+  // Kritik 22, F1/F2: Ergebnis für die Anzeige. „Nicht geprüft“ darf nicht aussehen wie „geprüft und unauffällig“:
+  // - Kriterien zum Antippen: Entwarnung erst nach „Alle geprüft“ (sel._ok); ein erreichter Grenzwert steht sofort da
+  // - Werte-Scores: Urteil erst, wenn alles bewertet ist; NEWS2 kann nur steigen (early), Warnstufen stehen darum schon vorher als „mindestens“
+  // def.result bleibt das reine Rechenergebnis (Bewertung im Fall).
+  function show(def, items, sum, sel) {
+    const res = def.result(sum, sel, { ...def, items });
+    if (def.check || def.type === 'input' || res.part) return res;
+    if (def.type === 'toggle') {
+      if (sel._ok) return res;
+      const offen = items.filter(it => !sel[it.k]), weniger = offen.reduce((s, it) => s + Math.min(0, it.pts), 0);   // Minuspunkte, die noch kommen können (Wells TVT)
+      if (res.bad && (!weniger || def.result(sum + weniger, sel, { ...def, items }).bad)) return res;
+      return { big: offen.length === items.length ? '–' : res.big, txt: offen.length === items.length ? 'Kriterien prüfen und antippen' : 'Zwischenstand: übrige Kriterien prüfen', bad: false, part: true };
+    }
+    const da = items.filter(it => sel[it.k] != null).length;
+    if (da === items.length) return res;
+    if (!da) return { big: '–', txt: `Alle ${items.length} Werte bewerten`, bad: false, part: true };
+    const st = `${da} von ${items.length} bewertet`;
+    return def.early && res.bad ? { big: `mindestens ${res.big}`, txt: `${/^(mind|hohes)/.test(res.txt) ? '' : 'mindestens '}${res.txt} · ${st}`, bad: true, part: true }
+      : { big: res.big, txt: `Zwischenstand: ${st}`, bad: false, part: true };
+  }
+  const okTxt = (items, sel) => items.some(it => sel[it.k]) ? 'Übrige geprüft, treffen nicht zu' : 'Alle geprüft, keins trifft zu';
+  window.ET_SCHEMATA = { S, FACTS, fits, show, okTxt };
 })();
 
 
@@ -32430,18 +32469,20 @@ window.ET = window.ET || {};
       </div></details>
       <div class="scitems">${def.type === 'toggle' ? items.map(it => `<button type="button" class="scb" data-k="${it.k}" aria-pressed="false">${esc(it.l)}<small>${it.pts > 0 ? '+' : ''}${String(it.pts).replace('.', ',')}</small></button>`).join('')
         : def.type === 'levels' ? items.map(it => `<div class="sclev"><span>${esc(it.l)}</span><div class="scopts">${it.opts.map((o, i) => `<button type="button" class="scb sm" data-k="${it.k}" data-i="${i}" aria-pressed="false">${esc(o[0])}<small>${o[1]}</small></button>`).join('')}</div></div>`).join('')
-        : `<label class="dinp"><span>${esc(items[0].l)}</span><span class="pin"><input id="scval" inputmode="decimal" autocomplete="off" placeholder="z.B. 0,8"></span></label>`}</div>
+        : `<label class="dinp"><span>${esc(items[0].l)}</span><span class="pin"><input id="scval" inputmode="decimal" autocomplete="off" placeholder="z.B. 0,8"></span></label>`}${def.type === 'toggle' ? `<button type="button" class="scb scok" id="scallok" aria-pressed="false">${SCH.okTxt(items, sel)}</button>` : ''}</div>
       <div class="hofoot"><div class="scres" id="scres" role="status"><b id="scbig">–</b><span id="sctxt"></span></div>
         <div class="row end"><button class="btn" id="scauto" ${applies ? '' : 'disabled'}>Ausfüllen lassen</button><button class="btn primary" id="scok">Übernehmen</button></div></div>
     </form>`;
     const draw = () => {
       if (def.type === 'input') { const v = parseFloat(($('#scval').value || '').replace(',', '.')); sel.si = isNaN(v) ? null : v; }
-      $$('.scb', d).forEach(b => { const on = b.dataset.i != null ? sel[b.dataset.k] === +b.dataset.i : !!sel[b.dataset.k]; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
-      const res = def.result(sumOf(def, items, sel), sel, { ...def, items });
+      const okB = $('#scallok'); if (okB) { okB.textContent = SCH.okTxt(items, sel); okB.classList.toggle('on', !!sel._ok); okB.setAttribute('aria-pressed', !!sel._ok); }
+      $$('.scb[data-k]', d).forEach(b => { const on = b.dataset.i != null ? sel[b.dataset.k] === +b.dataset.i : !!sel[b.dataset.k]; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
+      const res = SCH.show(def, items, sumOf(def, items, sel), sel);   // Kritik 22, F1/F2: keine Entwarnung vor der Prüfung
       $('#scbig').textContent = res.big; $('#sctxt').textContent = res.txt;
       $('#scres').classList.toggle('bad', !!res.bad); $('#scres').classList.toggle('good', !res.bad && !res.part && res.big !== '–');
     };
-    $$('.scb', d).forEach(b => b.onclick = () => { auto = false; if (b.dataset.i != null) sel[b.dataset.k] = sel[b.dataset.k] === +b.dataset.i ? null : +b.dataset.i; else sel[b.dataset.k] = !sel[b.dataset.k]; draw(); });
+    if ($('#scallok')) $('#scallok').onclick = () => { sel._ok = !sel._ok; draw(); };
+    $$('.scb[data-k]', d).forEach(b => b.onclick = () => { auto = false; if (b.dataset.i != null) sel[b.dataset.k] = sel[b.dataset.k] === +b.dataset.i ? null : +b.dataset.i; else sel[b.dataset.k] = !sel[b.dataset.k]; draw(); });
     if ($('#scval')) { $('#scval').oninput = () => { auto = false; draw(); }; $('#scval').onkeydown = (e) => { if (e.key === 'Enter') { e.preventDefault(); $('#scok').click(); } }; }
     // Enter im Score-Fenster = „Übernehmen“, nicht „Abbrechen“
     d.querySelector('form').onkeydown = (e) => { if (e.key === 'Enter' && e.target.tagName !== 'BUTTON') { e.preventDefault(); $('#scok').click(); } };
@@ -32450,7 +32491,7 @@ window.ET = window.ET || {};
       e.preventDefault(); const t = def.truth(pt);
       items.forEach(it => { sel[it.k] = known(it, pt) ? t[it.k] : (def.type === 'toggle' ? false : null); });
       if (def.type === 'input') $('#scval').value = known(items[0], pt) ? String(t.si).replace('.', ',') : '';
-      auto = true; draw();
+      sel._ok = items.every(it => known(it, pt)); auto = true; draw();
     };
     $('#sccancel').onclick = (e) => { e.preventDefault(); d.close(); };
     $('#scok').onclick = (e) => {
@@ -32480,7 +32521,7 @@ window.ET = window.ET || {};
     });
     const ok = res(right), out = [];
     const missTxt = miss.length ? ` Nicht gemessen: ${[...new Set(miss)].join(', ')} – erst messen.` : '';
-    if (auto) out.push(['info', 'Schema', `${def.name} automatisch ausgefüllt: ${mine.big} – ${mine.txt}.${missTxt}`]);
+    if (auto) { const z = SCH.show(def, items, sumOf(def, items, sel), sel); out.push(['info', 'Schema', `${def.name} automatisch ausgefüllt: ${z.big === '–' ? 'noch kein Ergebnis' : `${z.big} – ${z.txt}`}.${missTxt}`]); }
     else if (!wrong.length) out.push([miss.length ? 'warn' : 'info', 'Schema', `${def.name}: deine Berechnung ${mine.big} – richtig (${mine.txt}).${missTxt}`]);
     else out.push(['warn', 'Schema', `${def.name}: deine Berechnung ${mine.big}, richtig wäre ${ok.big} (${ok.txt}). ${wrong.join('; ')}.${missTxt}`]);
     return out;
@@ -33198,7 +33239,7 @@ window.ET = window.ET || {};
       const m = DOSIS.ACT_DOSE[id], sid = (typeof m.s === 'function' ? m.s(c) : m.s)[0]; if (seen.has(m.d + sid)) continue; seen.add(m.d + sid);
       const res = DOSIS.doseFor(m.d, sid, DOSIS.casePatient(c)); if (!res || res.stop || res.info || res.lo == null) continue;
       const { vs, mark } = DOSIS.rtwVols(m.d, res.vols), v = vs[0]; const kl = v && ((/\(([^()]*\d[^()]*\/\s*ml)\)\s*$/.exec(v.l) || /^([\d.,]+ \S+\/ml) \(/.exec(v.l) || [])[1] || v.l) + (mark ? ', RTW' : '');
-      out.push(`${m.lk.replace(/\s*\(.*\)$/, '')} ${DOSIS.fmtDose(res)}${v ? ` = ${DOSIS.drawTxt(v, res.per, res.maxTot).t} (${kl})` : ''}`);
+      out.push(`${m.lk.replace(/\s*\(.*\)$/, '')} ${DOSIS.drawDose(m.d, res).t}${v ? ` = ${DOSIS.drawTxt(v, res.per, res.maxTot).t} (${kl})` : ''}`);
     }
     return out.length ? ` SAA-Dosis für diesen Patienten: ${out.join('; ')}${ids.length > 1 && !s.all ? ' (eine der Möglichkeiten)' : ''}.` : '';
   }
@@ -34541,18 +34582,24 @@ window.ET = window.ET || {};
   const { $, $$, esc, app, DRUGS, store, route, pick, gapAdd } = ET;
   const X = window.ET_DOSIS;
   const KEY = 'et-einsatz';
-  const S = Object.assign({ age: '', unit: 'j', kg: '', preg: false, hyperkap: false, pick: {}, open: [], fopen: [] }, store.get(KEY, {}));
+  const S = Object.assign({ age: '', unit: 'j', kg: '', preg: false, hyperkap: false, pick: {}, open: {}, fopen: [] }, store.get(KEY, {}));
   S.fopen = S.fopen || [];
+  // Kritik 22, F13: geöffnete Medikamente je Seite ({ '#/einsatz': [Schlüssel] }), nach einer Stunde oder „Neuer Patient“ wieder zu (bis 1.219.0 eine Liste für immer)
+  if (Array.isArray(S.open) || !S.open) S.open = {};
   const saveS = () => store.set(KEY, S);
   // Kritik 21, F5: Der eingestellte Patient bleibt, aber nach einer Stunde ohne Änderung fragt die App nach (Entscheidung des Nutzers 30.12.2026).
   // S.at = letzte Änderung an Alter, Gewicht, Risiko oder „Kind“; fehlt es (Stand vor 1.212.0), wird ebenfalls gefragt.
   const STALE = 36e5;
+  const openKeys = () => { if (!(Date.now() - (S.openAt || 0) < STALE)) S.open = {}; return S.open[location.hash] || []; };
+  const setOpen = (l) => { const h = location.hash; openKeys(); if (l.length) S.open[h] = l; else delete S.open[h];
+    const hs = Object.keys(S.open); if (hs.length > 8) delete S.open[hs.find(x => x !== h)]; S.openAt = Date.now(); saveS(); };
   const patSet = () => !!(String(S.age).trim() || String(S.kg).trim() || S.preg || S.hyperkap || Object.keys(S.kid || {}).length);
   const patStale = () => patSet() && !(Date.now() - (S.at || 0) < STALE);
   const touchPat = () => { S.at = Date.now(); saveS(); };
-  const newPat = () => { Object.assign(S, { age: '', unit: 'j', kg: '', preg: false, hyperkap: false, kid: {}, at: 0 }); saveS(); };
+  const newPat = () => { Object.assign(S, { age: '', unit: 'j', kg: '', preg: false, hyperkap: false, kid: {}, at: 0, odd: '' }); saveS(); };
   // Seite nach langer Pause wieder im Vordergrund (Handy in der Tasche): Frage auch ohne Neuladen zeigen
-  let patHook = null;
+  let patHook = null, oddHook = null;
+  document.addEventListener('click', (e) => { const b = e.target.closest && e.target.closest('[data-odd]'); if (b && oddHook) oddHook(b.dataset.odd, b); });
   document.addEventListener('visibilitychange', () => { if (!document.hidden && patHook) patHook(); });
   const byName = (a, b) => a.name.localeCompare(b.name, 'de');
   const items = DRUGS.slice().sort(byName);
@@ -34639,7 +34686,10 @@ window.ET = window.ET || {};
     return { ...p, kid: false, age: Math.max(p.age, 18) };
   }
   // Alter und eingetragenes Gewicht passen nicht zusammen (Kind: < 60 % oder > 160 % des Schätzgewichts, Erwachsener: < 40 kg) → Leiste ocker (Impeccable Kritik 7)
-  const patOdd = (p) => !!p.bad.length || p.ageKnown && !p.kgEst && (p.age < 18 ? (p.kg < 0.6 * X.estKg(p.age) || p.kg > 1.6 * X.estKg(p.age)) : p.kg < 40);
+  // Kritik 22, F10: dieselbe Warnung steht auch direkt an der Dosis; „Angaben stimmen“ gilt für genau dieses Alter und Gewicht (S.odd)
+  const oddKey = () => [S.age, S.unit, S.kg].join('|');
+  const patOdd = (p) => !!p.bad.length || S.odd !== oddKey() && patSelten(p);
+  const patSelten = (p) => p.ageKnown && !p.kgEst && (p.age < 18 ? (p.kg < 0.6 * X.estKg(p.age) || p.kg > 1.6 * X.estKg(p.age)) : p.kg < 40);
   const patTxt = (p) => `${p.ageKnown ? X.ageTxt(p.age) : p.ageEst ? `ca. ${X.ageTxt(p.age)} (aus dem Gewicht geschätzt)` : 'Erwachsener (Alter nicht angegeben)'} · ${X.n(p.kg)} kg${p.kgEst ? ' (geschätzt)' : ''}${p.preg ? ' · schwanger' : ''}${p.hyperkap ? ' · Hyperkapnierisiko' : ''}${patOdd(p) ? ' – Alter und Gewicht prüfen' : ''}`;
 
   const patLine = (p) => p.bad.length ? 'Keine Dosis: ' + p.bad.map(b => b.k === 'age' ? 'Alter' : 'Gewicht').join(' und ') + ' prüfen' : 'Berechnet für: ' + patTxt(p);
@@ -34659,26 +34709,30 @@ window.ET = window.ET || {};
     </div>`;
   };
 
+  // Zwischenüberschrift der SAA-Listen („## bei Analgosedierung:“) → Thema und ob es zur gewählten Anwendung gehört
+  const secName = (t) => t.replace(/^## /, '').replace(/:$/, '').replace(/^bei /, '');
+  const secFor = (d, sid, t) => { const s = (X.D[d.id] || []).find(x => x.id === sid); return !s || s.l.toLowerCase().includes(secName(t).toLowerCase()); };
   // Schwangerschafts-Hinweise aus den SAA-Listen (mit Zwischenüberschrift, z.B. „bei Analgosedierung“)
-  function pregNotes(d) {
+  function pregNotes(d, sid) {
     const out = [];
     [['ki', 'Keine Anwendung'], ['vorsicht', 'Nutzen-/Risiko-Abwägung']].forEach(([k, l]) => {
       let ctx = '';
       (d[k] || []).forEach(line => {
         if (line.startsWith('## ')) { ctx = line.slice(3).replace(/:$/, ''); return; }
-        if (/schwanger|trimenon|wehen/i.test(line)) out.push({ ki: k === 'ki', t: `${l}${ctx ? ' (' + ctx + ')' : ''}: ${line}` });
+        if (/schwanger|trimenon|wehen/i.test(line)) out.push(!ctx || secFor(d, sid, ctx) ? { ki: k === 'ki', t: `${l}${ctx ? ' (' + ctx + ')' : ''}: ${line}` } : { andere: true, t: `${line}: ${k === 'ki' ? 'Kontraindikation' : 'Nutzen-/Risiko-Abwägung'} nur ${ctx} (SAA)` });
       });
     });
     return out;
   }
 
   // Repetition: Dosis (schon auf den Rest bis zur Höchstdosis begrenzt), Zeitpunkt, Anzahl
-  function repHTML(res) {
+  const drawn = (d, res, x) => X.drawAmount(d.id, res, x);
+  function repHTML(d, res) {
     if (!res.rep) return '<b>keine Repetition</b> laut SAA';
     const e = X.expectedDose(res, 1, res.hi);
     if (e.none) return `<b>keine weitere Gabe</b> – ${esc(e.none)} (schon mit der 1. Gabe)`;
     const r = res.rep, u = res.unit;
-    const dose = r.seq ? res.plan.filter(s => s.k > 0).map(s => `${X.n(s.d)} ${u}`).join(', dann ') : X.fmtRange(e.lo, e.hi, u);
+    const dose = r.seq ? res.plan.filter(s => s.k > 0).map(s => `${X.n(s.d)} ${u}`).join(', dann ') : ((q) => q.t + (q.genau ? ` (genau ${q.genau})` : ''))(X.drawDose(d.id, res, e.lo, e.hi, res.maxTot != null ? res.maxTot - drawn(d, res, res.hi) : null));
     const nTxt = res.repMaxN != null ? `höchstens ${res.repMaxN}×` : res.maxTot != null ? 'bis zur Höchstdosis' : 'nach Wirkung';
     const raw = !r.seq && res.repRaw(1), cut = raw && raw[1] > e.hi + 1e-9;
     return `<b>${esc(dose)}</b>${r.every ? ` · ${esc(r.every)}` : ''} · ${nTxt}${r.txt && !r.seq ? `<span class="dcalc">${esc(r.txt)}${cut ? ` → begrenzt auf den Rest bis zur Höchstdosis: ${X.n(e.hi)} ${u}` : ''}</span>` : ''}`;
@@ -34692,24 +34746,31 @@ window.ET = window.ET || {};
   }
   function resultHTML(d, sid, p) {
     const res = X.doseFor(d.id, sid, p); if (!res) return '';
-    if (res.info) return `<div class="dres"><ul class="dlist">${res.info.map(t => `<li>${esc(t)}</li>`).join('')}</ul></div>`;
-    const preg = p.preg && !res.stop ? pregNotes(d) : [];
+    const head = `<p class="dhead"><b>${esc(d.name)}</b> · ${esc(res.scheme.l)}</p>`;   // Kritik 22, F4: Medikament und Weg stehen direkt an der Dosis
+    if (res.info) return `<div class="dres">${head}<ul class="dlist">${res.info.map(t => `<li>${esc(t)}</li>`).join('')}</ul></div>`;
+    const preg = p.preg && !res.stop ? pregNotes(d, sid) : [];
     const row = (k, v, raw) => v ? `<div class="drow"><span>${k}</span><span>${raw ? v : esc(v)}</span></div>` : '';
     const u = res.unit;
-    const plan = res.plan.length > 1 ? `<div class="tblwrap"><table class="stbl dplan"><caption>Dosierschema bis zur Höchstdosis</caption><thead><tr><th>Gabe</th><th>Dosis</th><th>Summe</th></tr></thead><tbody>${res.plan.map(s => `<tr><td>${s.k === 0 ? '1. Gabe' : s.k + '. Repetition'}</td><td>${X.n(s.d)} ${u}${s.capped ? ' <small>(Rest bis Höchstdosis)</small>' : ''}</td><td>${X.n(s.sum)} ${u}</td></tr>`).join('')}</tbody></table></div>` : '';
+    // Schema mit denselben gerundeten Mengen; jede Gabe höchstens der Rest bis zur Höchstdosis
+    let sum = 0; const gaben = res.plan.map(s => { const m = X.drawAmount(d.id, res, s.d, res.maxTot != null ? res.maxTot - sum : null); sum = Math.round((sum + m) * 1e6) / 1e6; return { ...s, d: m, sum }; }).filter(s => s.d > 0);
+    const plan = gaben.length > 1 ? `<div class="tblwrap"><table class="stbl dplan"><caption>Dosierschema bis zur Höchstdosis</caption><thead><tr><th>Gabe</th><th>Dosis</th><th>Summe</th></tr></thead><tbody>${gaben.map(s => `<tr><td>${s.k === 0 ? '1. Gabe' : s.k + '. Repetition'}</td><td>${X.n(s.d)} ${u}${s.capped ? ' <small>(Rest bis Höchstdosis)</small>' : ''}</td><td>${X.n(s.sum)} ${u}</td></tr>`).join('')}</tbody></table></div>` : '';
     // Gewicht nur geschätzt und Dosis hängt vom Gewicht ab: neutral statt grün + Hinweis (Impeccable F5); Kinder haben eigenen Hinweis
+    const dq = X.drawDose(d.id, res), P0 = patient(), selten = patSelten(P0), offen = selten && patOdd(P0);
     const est = !res.stop && p.kgEst && p.age >= 18 && /\/kg ×/.test(res.firstTxt || '');
-    return `<div class="dres ${res.stop ? 'stop' : ''}${est ? ' est' : ''}">
-      ${est ? `<p class="dwarn">⚠️ Gewicht geschätzt (${X.n(p.kg)} kg) – für die genaue Dosis oben Gewicht eintragen.</p>` : ''}
-      ${res.stop ? `<p class="dstop">⛔ Laut SAA keine Anwendung: ${esc(res.stop)}</p>` : ''}
-      ${preg.map(x => `<p class="${x.ki ? 'dstop' : 'dwarn'}">${x.ki ? '⛔' : '⚠️'} ${esc(x.t)}</p>`).join('')}
-      <div class="dbig"><span class="dlab">${res.stop ? '1. Gabe laut Schema (hier nicht anwendbar)' : '1. Gabe (Initialdosis)'}</span><b>${esc(X.fmtDose(res))}</b></div>
+    const zahl = `<div class="dbig"><span class="dlab">${res.stop ? '1. Gabe laut Schema (hier nicht anwendbar)' : '1. Gabe (Initialdosis)'}</span><b>${esc(dq.t)}</b>${dq.genau ? `<span class="muted">genau ${esc(dq.genau)}</span>` : ''}</div>
       ${res.firstTxt ? `<p class="dcalc">${esc(res.firstTxt)}${res.capped ? ` → begrenzt auf die Höchstdosis ${X.n(res.maxTot)} ${u}` : ''}</p>` : ''}
       ${res.vols.length ? row('Volumen', volHTML(d, res), true) : ''}
-      ${row('Repetition', repHTML(res), true)}
+      ${row('Repetition', repHTML(d, res), true)}
       ${row('Höchstdosis gesamt', res.maxTot != null ? `<b>${X.n(res.maxTot)} ${esc(u)}</b>${res.maxTxt ? ` <span class="muted">(${esc(res.maxTxt)})</span>` : ''}` : esc(res.maxTxt || 'SAA nennt keine Höchstdosis'), true)}
       ${plan}
-      ${row('Applikation', res.how)}
+      ${row('Applikation', res.how)}`;
+    return `<div class="dres ${res.stop ? 'stop' : ''}${est || offen ? ' est' : ''}">
+      ${head}
+      ${selten && !res.stop ? offen ? `<div class="dodd"><p class="dwarn">⚠️ ${esc(X.ageTxt(P0.age))} und ${X.n(P0.kg)} kg passen kaum zusammen${P0.age < 18 ? ` (üblich sind etwa ${X.n(X.estKg(P0.age))} kg)` : ''}. Bitte prüfen.</p><div class="row"><button type="button" class="btn sm" data-odd="ok">Angaben stimmen</button><button type="button" class="btn sm" data-odd="edit">Ändern</button></div></div>` : `<p class="note">Ungewöhnliches Gewicht für das Alter, von dir bestätigt.</p>` : ''}
+      ${est ? `<p class="dwarn">⚠️ Gewicht geschätzt (${X.n(p.kg)} kg) – für die genaue Dosis oben Gewicht eintragen.</p>` : ''}
+      ${res.stop ? `<p class="dstop">⛔ ${/keine( \S+)? Anwendung/.test(res.stop) ? 'Laut SAA:' : 'Laut SAA keine Anwendung:'} ${esc(res.stop)}</p>` : ''}
+      ${preg.map(x => x.andere ? `<p class="note">${esc(x.t)}</p>` : `<p class="${x.ki ? 'dstop' : 'dwarn'}">${x.ki ? '⛔' : '⚠️'} ${esc(x.t)}</p>`).join('')}
+      ${res.stop ? `<details class="dschema"><summary>Schema trotzdem ansehen</summary><div class="dschb">${zahl}</div></details>` : zahl}
       ${d.alter && !/^(keine|entfällt)$/i.test(d.alter) ? row('Altersgrenze', d.alter) : ''}
     </div>`;
   }
@@ -34766,11 +34827,14 @@ window.ET = window.ET || {};
   // Kritik 4, F11: die Liste selbst steht offen über der Dosis (zuklappbar), unten im Medikament nicht noch einmal
   // Kritik 20, F3: „entfällt …“ heißt: keine Kontraindikation. „entfällt bei vitaler Gefährdung“ (Epinephrin) als ruhige Zeile, nicht als rote Kontraindikation
   const kiEcht = (d) => (d.ki || []).filter(x => !/^entfällt/i.test(x)), kiKeine = (d) => (d.ki || []).map(x => (x.match(/^entfällt\s+(.+)/i) || [])[1]).find(Boolean);
-  const kiTop = (d) => { const l = kiEcht(d), n = l.filter(x => !x.startsWith('## ')).length;
-    return n ? `<details class="df df-ki kitop" open><summary><h3><span class="ii">${ET.ico('⚠')}</span> Erst prüfen: keine Anwendung, wenn … <small>${n} ${n === 1 ? 'Kontraindikation' : 'Kontraindikationen'}</small></h3></summary>${ET.listHTML(l)}</details>` : kiKeine(d) ? `<p class="note kikeine">Keine Kontraindikation ${esc(kiKeine(d))} (SAA).</p>` : ''; };
+  // Kritik 22, F5: zuerst, was für die gewählte Anwendung gilt; Punkte nur für eine andere stehen zugeklappt darunter – keiner fällt weg
+  const kiTeile = (d, sid) => { const hier = [], extra = []; let ziel = hier; kiEcht(d).forEach(x => { if (x.startsWith('## ')) { ziel = secFor(d, sid, x) ? hier : null; if (!ziel) extra.push({ t: secName(x), l: ziel = [] }); else hier.push(x); } else ziel.push(x); });
+    return { hier, extra: extra.map(e => ({ t: e.t, l: e.l })) }; };
+  const kiTop = (d, sid) => { const { hier: l, extra } = kiTeile(d, sid), n = l.filter(x => !x.startsWith('## ')).length;
+    return n ? `<details class="df df-ki kitop" open><summary><h3><span class="ii">${ET.ico('⚠')}</span> Erst prüfen: keine Anwendung, wenn … <small>${n} ${n === 1 ? 'Kontraindikation' : 'Kontraindikationen'}</small></h3></summary>${ET.listHTML(l)}${extra.map(e => `<details class="kisub"><summary>Nur bei ${esc(e.t)} (${e.l.length})</summary>${ET.listHTML(e.l)}</details>`).join('')}</details>` : kiKeine(d) ? `<p class="note kikeine">Keine Kontraindikation ${esc(kiKeine(d))} (SAA).</p>` : ''; };
   // Kritik 7, F7: Dosis der 1. Gabe schon im Anwendungs-Chip (die Kontraindikationen bleiben darunter offen und vor der Dosisbox)
   const chipDose = (d, sid) => { if (!sid || patient().bad.length || mustAsk(d, sid)) return ''; const res = X.doseFor(d.id, sid, patientFor(d.id));
-    return res && !res.stop && !res.info && res.lo != null ? `<span class="cdose"> · ${esc(X.fmtDose(res))}</span>` : ''; };
+    return res && !res.stop && !res.info && res.lo != null ? `<span class="cdose"> · ${esc(X.drawDose(d.id, res).t)}</span>` : ''; };
   // Kritik 21, F29: das Volumen in der gewählten Anwendung – nie ohne die Konzentration und nur, wenn die Ampulle eindeutig ist
   // (nicht: Medikament fehlt auf dem RTW oder mehrere Konzentrationen / Verdünnungen möglich; dann nur unten in der Dosisbox)
   const chipVol = (d, sid) => { if (!chipDose(d, sid) || ((window.ET_RTW || {}).alt || {})[d.id]) return ''; const res = X.doseFor(d.id, sid, patientFor(d.id)), { vs, mark } = X.rtwVols(d.id, res.vols);
@@ -34783,9 +34847,9 @@ window.ET = window.ET || {};
     return `<div class="rtwtop${alt ? ' miss' : ''}"><span class="ii">${ET.ico('🚑')}</span><div><p><b>${esc(R.name)}:</b> ${esc(t)}</p>${alt ? `<div class="chips llinks rtwalt" role="group" aria-label="${esc(alt.l)}"><span>${esc(alt.l)}:</span>${alt.ids.map(i => einsatzLink({ id: i })).join('')}</div>` : ''}<p class="rtwsrc">Bestückungsliste, keine SAA-Regel</p></div></div>`; };
   function drugBody(d, p, fid, fs) {
     const sch = X.D[d.id] || [], sid = schemeOf(d, fid, fs);
-    return `${sch.length > 1 ? `<div class="chips llinks dsch" role="group" aria-label="Anwendung">${sch.map(s => `<button type="button" class="chip ${s.id === sid ? 'on' : ''}" data-s="${s.id}">${esc(s.l)}${chipDose(d, s.id)}${s.id === sid ? chipVol(d, s.id) : ''}</button>`).join('')}</div>` : sch.length ? `<p class="dsch1" data-s="${sch[0].id}">${esc(sch[0].l)}${chipDose(d, sch[0].id)}${chipVol(d, sch[0].id)}</p>` : ''}
+    return `${sch.length > 1 ? `<div class="chips llinks dsch" role="group" aria-label="Anwendung">${sch.map(s => `<button type="button" class="chip ${s.id === sid ? 'on' : ''}" data-s="${s.id}" aria-pressed="${s.id === sid}">${esc(s.l)}${chipDose(d, s.id)}${s.id === sid ? chipVol(d, s.id) : ''}</button>`).join('')}</div>` : sch.length ? `<p class="dsch1" data-s="${sch[0].id}">${esc(sch[0].l)}${chipDose(d, sch[0].id)}${chipVol(d, sch[0].id)}</p>` : ''}
       ${rtwTop(d, true)}
-      ${kiTop(d)}
+      ${kiTop(d, sid)}
       ${kidBoxHTML(d, sid)}
       <div class="dresw" data-s="${sid || ''}">${sid ? resultOrAsk(d, sid) : ''}</div>
       ${rtwTop(d, false)}
@@ -34800,13 +34864,14 @@ window.ET = window.ET || {};
     const [k, n] = D.learnedOf(it);
     return `<section class="df ueben"><h3>Üben</h3><div class="row"><a class="btn primary sm" href="#/medikamente/karten/${d.id}">${esc(d.name)} üben</a><span class="note">${n} Karten inkl. Dosis-Fragen · ${k}/${n} gelernt · freies Üben, ändert keine Termine</span></div></section>`;
   }
+  let OFFEN = [];   // offene Medikamente dieser Seite, beim Zeichnen gesetzt (F13)
   const HITOPEN = new Set();   // Schritt 36.1: in der Suche geöffnete Medikamente (nur diese Sitzung) – zurück aus einem Link → wieder offen
   // Kritik 20, F6: alle Indikationen statt der ersten zwei; nur Beispiele und Nebenangaben in Klammern fallen weg (Einschränkungen wie „keine routinemäßige Gabe“ bleiben)
   const indKurz = (d) => (d.ind || []).filter(x => !x.startsWith('## ')).map(x => x.replace(/\s*\((?:z\.\s?B\.|möglichst|Erwachsene)[^)]*\)/g, '')).join('\u00a0· ');
   const drugDetails = (d, fid, fs, note, tn) => {   // tn: Handelsname, über den die Suche es gefunden hat
     const key = fid + ':' + d.id, sch = fs && (X.D[d.id] || []).find(s => s.id === fs);
     const sub = [sch ? sch.l : '', note ? 'BPR: ' + note : ''].filter(Boolean).join(' · ') || indKurz(d);
-    return `<details class="panel drug" data-id="${d.id}" data-f="${fid}" data-fs="${fs || ''}" id="d-${fid}-${d.id}" ${S.open.includes(key) || (fid === 'suche' && HITOPEN.has(d.id)) ? 'open' : ''}><summary><h${fid === 'alle' ? 3 : 4} class="hb">${esc(d.name)}${tn ? ` (${esc(tn)})` : ''}</h${fid === 'alle' ? 3 : 4}>${dnMark(d.id)}<span>${esc(sub)}</span></summary><div class="dbody"></div></details>`;
+    return `<details class="panel drug" data-id="${d.id}" data-f="${fid}" data-fs="${fs || ''}" id="d-${fid}-${d.id}" ${OFFEN.includes(key) || (fid === 'suche' && HITOPEN.has(d.id)) ? 'open' : ''}><summary><h${fid === 'alle' ? 3 : 4} class="hb">${esc(d.name)}${tn ? ` (${esc(tn)})` : ''}</h${fid === 'alle' ? 3 : 4}>${dnMark(d.id)}<span>${esc(sub)}</span></summary><div class="dbody"></div></details>`;
   };
   // Bereich → Indikationen (BPR mit Seite) → Medikamente; zusätzlich „Alle Medikamente (A–Z)“
   // Reihenfolge: „Alle Medikamente (A–Z)“ zuerst, dann Reanimation und die übrigen Bereiche
@@ -34830,15 +34895,16 @@ window.ET = window.ET || {};
       if (okS) S.pick[f.id + ':' + focus] = fsch;
       focusKey = f.id + ':' + focus;
       [f.area, f.id].forEach(x => { if (!S.fopen.includes(x)) S.fopen.push(x); });
-      if (!S.open.includes(focusKey)) S.open.push(focusKey);
     }
-    saveS();
+    OFFEN = openKeys().slice(); if (focusKey && !OFFEN.includes(focusKey)) OFFEN.push(focusKey);
+    setOpen(OFFEN);
     const p = patient();
     // Nachschlagen im Dienst (Impeccable F4, F6): Suche zuerst, Patient als eine Zeile (antippen zum Ändern), Erklärung unten
     app().innerHTML = `<div class="pagehead"><h1>Medikamente & Dosisrechner</h1><p>${DRUGS.length} Medikamente (SAA/BPR 2025) · nie über der Höchstdosis</p></div>
     <div class="row msearch"><input class="search" id="dq" type="search" placeholder="Medikament oder Indikation" aria-label="Medikamente oder Indikation suchen, z.B. Krampf, Schmerz, Kind"></div>
     <div class="panel patq" id="patq" role="group" aria-labelledby="patqt" hidden></div>
     <details class="panel pat patbar ${patOdd(p) ? 'patodd' : patSet() ? 'patset' : ''}"><summary class="patsum"><span class="note" id="pTxt">${esc(patLine(p))}</span><span class="psedit"></span></summary>${patFields(true)}
+      <p class="patdose" id="patDose" aria-live="polite" hidden></p>
       <div class="patfoot"><label class="pchk sm"><input type="checkbox" data-k="hyperkap" ${S.hyperkap ? 'checked' : ''}> Hyperkapnierisiko</label><button type="button" class="btn ghost sm" id="pReset">Neuer Patient</button></div>
     </details>
     <div class="row frow"><button type="button" class="btn sm" id="fAll">Alle Ordner öffnen</button></div>
@@ -34863,7 +34929,7 @@ window.ET = window.ET || {};
     const fillBody = (el) => {
       const d = DRUGS.find(x => x.id === el.dataset.id), body = el.querySelector('.dbody'), fid = el.dataset.f;
       body.innerHTML = el.open ? drugBody(d, patient(), fid, el.dataset.fs || null) : '';
-      $$('.dsch .chip', body).forEach(b => b.onclick = () => { S.pick[pickKey(fid, d.id, el.dataset.fs)] = b.dataset.s; S.pick[d.id] = b.dataset.s; saveS(); fillBody(el); });
+      $$('.dsch .chip', body).forEach(b => b.onclick = () => { S.pick[pickKey(fid, d.id, el.dataset.fs)] = b.dataset.s; S.pick[d.id] = b.dataset.s; saveS(); fillBody(el); const an = el.querySelector('.dsch .chip.on'); if (an) an.focus({ preventScroll: true }); zeigDose(); });
       bindPat(body);
       // „Kind“ gilt für dieses Medikament überall (alle offenen Stellen neu berechnen)
       $$('[data-kid]', body).forEach(cb => cb.onchange = () => {
@@ -34878,6 +34944,16 @@ window.ET = window.ET || {};
         $$(`.dnote[data-dn="${d.id}"] .dntext`).forEach(o => { if (o !== ta) o.value = ta.value; });   // dasselbe Medikament in einem anderen Ordner
       }));
     };
+    // Kritik 22, F6: das offene Patientenfeld verdeckt Medikament und Dosis → beides steht im Feld selbst.
+    // aktives Medikament = das, in dem die Seite gerade steht (sonst das nächste sichtbare darunter)
+    const aktiv = () => { const bar = $('details.patbar'), y = bar ? bar.querySelector('summary').getBoundingClientRect().bottom : 60, l = $$('details.drug[open]').filter(e => e.offsetHeight);
+      return l.find(e => { const r = e.getBoundingClientRect(); return r.top <= y + 1 && r.bottom > y; }) || l.find(e => { const r = e.getBoundingClientRect(); return r.top > y && r.top < window.innerHeight; }) || null; };
+    let aktEl = null;
+    const zeigDose = () => { const o = $('#patDose'), bar = $('details.patbar'); if (!o || !bar) return; const w = aktEl && aktEl.isConnected && aktEl.open ? aktEl.querySelector('.dresw') : null, d = w && DRUGS.find(x => x.id === aktEl.dataset.id), s = d && w.dataset.s && X.D[d.id].find(x => x.id === w.dataset.s);
+      let t = ''; if (bar.open && s && !patient().bad.length) { const r = X.doseFor(d.id, s.id, patientFor(d.id)), k = `${d.name} · ${s.l}: `; t = mustAsk(d, s.id) ? k + 'Kinder- oder Erwachsenendosis wählen' : !r || r.info || r.lo == null ? '' : r.stop ? k + 'laut SAA keine Anwendung' : k + X.drawDose(d.id, r).t; }
+      o.hidden = !t; if (o.textContent !== t) o.textContent = t; };
+    // „Neuer Patient“: nur das Medikament, das gerade angesehen wird, bleibt offen
+    const nurAktiv = () => { const a = aktiv(); S.open = {}; setOpen(a && a.dataset.f !== 'suche' ? [a.dataset.f + ':' + a.dataset.id] : []); $$('details.drug[open]').forEach(e => { if (e !== a) e.open = false; }); };
     // Eingabe geändert: alle anderen Felder angleichen, Ergebnisse neu rechnen (Fokus bleibt im Feld)
     function refresh(src) {
       const p = patient();
@@ -34901,27 +34977,32 @@ window.ET = window.ET || {};
         }
         $$('.dsch .chip, .dsch1', el).forEach(b => { b.querySelectorAll('.cdose, .cvol').forEach(o => o.remove()); b.insertAdjacentHTML('beforeend', chipDose(d, b.dataset.s) + (b.matches('.on, .dsch1') ? chipVol(d, b.dataset.s) : '')); });   // Chip-Dosis nach Patientenänderung
       });
+      zeigDose();
     }
     const bindDrug = (el) => {
       if (el.open) fillBody(el);
       el.addEventListener('toggle', () => {
         const key = el.dataset.f + ':' + el.dataset.id;
-        if (el.dataset.f !== 'suche') { S.open = S.open.filter(x => x !== key); if (el.open) S.open.push(key); saveS(); }
+        if (el.dataset.f !== 'suche') { if (!el.isConnected) return; const l = openKeys().filter(x => x !== key); if (el.open) l.push(key); setOpen(l); }
         else if (el.open) HITOPEN.add(el.dataset.id); else HITOPEN.delete(el.dataset.id);
         fillBody(el);
       });
     };
     bindPat($('.pat'));
+    $('details.patbar').addEventListener('toggle', (e) => { if (e.target.open) aktEl = aktiv(); zeigDose(); });
+    // „Angaben stimmen“ / „Ändern“ an der Dosis (F10)
+    oddHook = (was, el) => { if (was === 'edit') { const bar = $('details.patbar'); bar.open = true; const i = bar.querySelector('[data-k="kg"]'); i.focus(); return; }
+      S.odd = oddKey(); saveS(); const dr = el.closest('details.drug'); refresh(null); const b = dr && dr.querySelector('.dres'); if (b) { b.tabIndex = -1; b.focus({ preventScroll: true }); } };
     // F5: nach einer Stunde fragt die Zeile nach, bis eine Antwort kommt; der alte Patient gilt solange weiter
     const askPat = () => { const q = $('#patq'), bar = $('details.patbar'); if (!q || !bar) { patHook = null; return; }
       const on = patStale(); if (on === !q.hidden) return;
       q.innerHTML = on ? patAskHTML() : ''; q.hidden = !on; bar.hidden = on;
-      $$('[data-pat]', q).forEach(b => b.onclick = () => { if (b.dataset.pat === 'neu') { newPat(); bar.open = true; } else touchPat();
+      $$('[data-pat]', q).forEach(b => b.onclick = () => { if (b.dataset.pat === 'neu') { newPat(); nurAktiv(); bar.open = true; } else touchPat();
         refresh(null); askPat(); const s = bar.querySelector('summary'); if (s) s.focus({ preventScroll: true }); }); };
     patHook = askPat; askPat();
     $$('#dfold details.drug').forEach(bindDrug);
     $$('#dfold details.folder, #dfold details.ind').forEach(f => f.addEventListener('toggle', () => { S.fopen = S.fopen.filter(x => x !== f.dataset.f); if (f.open) S.fopen.push(f.dataset.f); saveS(); }));
-    $('#pReset').onclick = () => { newPat(); ET.render(); };
+    $('#pReset').onclick = () => { newPat(); nurAktiv(); ET.render(); };
     // „Alle Ordner öffnen“ öffnet Bereiche und Indikationen
     const setAll = (on) => { $$('#dfold details.folder, #dfold details.ind').forEach(f => { f.open = on; }); S.fopen = on ? $$('#dfold [data-f]').filter(x => x.matches('.folder, .ind')).map(x => x.dataset.f) : []; saveS(); };
     const anyShut = () => $$('#dfold details.folder, #dfold details.ind').some(f => !f.open), fLbl = () => { $('#fAll').textContent = anyShut() ? 'Alle Ordner öffnen' : 'Alle schließen'; };   // ein Umschalter (Impeccable Kritik 5, F41)
@@ -35841,7 +35922,7 @@ window.ET = window.ET || {};
   const refOf = (d) => REF.find(r => r.id === (d.ref || d.id));
 
   function calcHTML(d) {
-    const sel = state[d.id] = state[d.id] || { copd: false };
+    const sel = state[d.id] = state[d.id] || { copd: false }; sel._ok = false;   // Kritik 22, F1: beim Öffnen nie eine alte Entwarnung
     const items = d.id === 'news2' && sel.copd ? d.items.map(it => it.k === 'spo2' ? d.spo2Scale2 : it) : d.items;
     const body = d.check ? items.map(it => `<button type="button" class="scb sinn" data-k="${it.k}"><span class="sl">${esc(it.letter)}</span><span class="st"><b>${esc(it.l)}</b><small>${esc(it.d)}</small></span></button>`).join('')
       : d.type === 'toggle' ? items.map(it => `<button type="button" class="scb" data-k="${it.k}">${esc(it.l)}<small>${it.pts > 0 ? '+' : ''}${String(it.pts).replace('.', ',')}</small></button>`).join('')
@@ -35850,7 +35931,7 @@ window.ET = window.ET || {};
     const r = refOf(d);
     return `<div class="scres" data-res><span class="scn">${esc(d.name)}</span><b data-big>–</b><span data-txt></span></div>
       ${d.id === 'news2' ? `<label class="pchk sm"><input type="checkbox" data-copd ${sel.copd ? 'checked' : ''}> Hyperkapnierisiko / COPD (SpO₂-Skala 2)</label>` : ''}
-      <div class="scitems">${body}</div>
+      <div class="scitems">${body}${d.type === 'toggle' && !d.check ? `<button type="button" class="scb scok" data-ok aria-pressed="false">${SCH.okTxt(items, sel)}</button>` : ''}</div>
       <div class="row"><button type="button" class="btn ghost sm" data-reset>Zurücksetzen</button>${d.check ? '<a class="btn ghost sm" href="#/herangehensweise/sinnhaft">Wissen: SINNHAFT mit Erläuterungen →</a>' : ''}</div>
       ${r ? `<details class="dinstr"><summary>Bedeutung, Tabellen & Merke</summary>${ET.scoreFacts(r)}</details>` : ''}
       ${uebenHTML(r)}`;
@@ -35870,12 +35951,14 @@ window.ET = window.ET || {};
         const hf = parseFloat((el.querySelector('[data-v=hf]').value || '').replace(',', '.')), rr = parseFloat((el.querySelector('[data-v=rr]').value || '').replace(',', '.'));
         sum = hf > 0 && rr > 0 ? Math.round(hf / rr * 100) / 100 : null;
       } else sum = items().reduce((s, it) => s + (d.type === 'toggle' ? (sel[it.k] ? it.pts : 0) : (sel[it.k] != null ? it.opts[sel[it.k]][1] : 0)), 0);
-      $$('.scb', el).forEach(b => { const on = b.dataset.i != null ? sel[b.dataset.k] === +b.dataset.i : !!sel[b.dataset.k]; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
-      const res = d.result(sum, sel, { ...d, items: items() });
+      const okB = el.querySelector('[data-ok]'); if (okB) { okB.textContent = SCH.okTxt(items(), sel); okB.classList.toggle('on', !!sel._ok); okB.setAttribute('aria-pressed', !!sel._ok); }
+      $$('.scb[data-k]', el).forEach(b => { const on = b.dataset.i != null ? sel[b.dataset.k] === +b.dataset.i : !!sel[b.dataset.k]; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
+      const res = SCH.show(d, items(), sum, sel);
       el.querySelector('[data-big]').textContent = res.big; el.querySelector('[data-txt]').textContent = res.txt;
       const box = el.querySelector('[data-res]'); box.classList.toggle('bad', !!res.bad); box.classList.toggle('good', !res.bad && !res.part && res.big !== '–');   // Kritik 10, F35: Zwischenstand neutral
     };
-    $$('.scb', el).forEach(b => b.onclick = () => { if (b.dataset.i != null) sel[b.dataset.k] = sel[b.dataset.k] === +b.dataset.i ? null : +b.dataset.i; else sel[b.dataset.k] = !sel[b.dataset.k]; draw(); });
+    { const okB = el.querySelector('[data-ok]'); if (okB) okB.onclick = () => { sel._ok = !sel._ok; draw(); }; }
+    $$('.scb[data-k]', el).forEach(b => b.onclick = () => { if (b.dataset.i != null) sel[b.dataset.k] = sel[b.dataset.k] === +b.dataset.i ? null : +b.dataset.i; else sel[b.dataset.k] = !sel[b.dataset.k]; draw(); });
     $$('[data-v]', el).forEach(i => { i.oninput = draw; });
     const cp = el.querySelector('[data-copd]'); if (cp) cp.onchange = () => { sel.copd = cp.checked; delete sel.spo2; fill(el, d); };
     el.querySelector('[data-reset]').onclick = () => { state[d.id] = { copd: false }; fill(el, d); };
@@ -35890,7 +35973,7 @@ window.ET = window.ET || {};
     // #/einsatz-scores/<id>: Rechner-id oder Score-id aus data/scores.js (gcs → gcsscore, befast → befastscore)
     if (open && (ET.WISSEN_SCORES || {})[open]) { location.replace(ET.WISSEN_SCORES[open]); return; }   // z.B. Prüfungsfallen → Tab Wissen
     if (open && !def(open)) open = (SCH.S.find(s => s.ref === open) || {}).id;
-    app().innerHTML = `<div class="pagehead"><h1>Scores & Schemata</h1><p>Kriterien antippen – das Ergebnis erscheint sofort.</p></div>
+    app().innerHTML = `<div class="pagehead"><h1>Scores & Schemata</h1><p>Kriterien antippen. Eine Entwarnung erscheint erst, wenn alles geprüft ist.</p></div>
       <div class="scabcde">${ET.hubRows([['#/herangehensweise/abcde', '☑', '<c>ABCDE nach Notfallart', 'Prüfen, Normwerte, Sofortmaßnahmen – Erwachsen, Kind, Schwanger, Geriatrisch']])}</div>
       <div class="folders" id="scfold">${FOLDERS.map(f => `<details class="panel folder" data-f="${f.id}" ${f.closed && !f.ids.includes(open) ? '' : 'open'}><summary><span class="fic" aria-hidden="true">${ET.ico(f.icon)}</span><h2 class="hb">${esc(f.name)}</h2><span class="note">${f.id === 'uebergabe' ? 'Schema' : f.id === 'pruef' ? f.ids.length + ' Übersicht(en)' : f.ids.length + ' ' + (f.ids.length === 1 ? 'Score' : 'Scores')}</span></summary>
         <div class="drugs fdrugs">${f.ids.map(def).filter(Boolean).map(d => { const r = refOf(d); return `<details class="panel drug" data-id="${d.id}" id="sc-${d.id}"><summary><h3 class="hb">${esc(d.name)}</h3><span>${esc(r ? r.kurz : d.kurz || (d.id === 'si' ? 'Herzfrequenz / RR systolisch' : ''))}</span></summary><div class="dbody"></div></details>`; }).join('')}</div></details>`).join('')}</div>`;
@@ -38820,8 +38903,8 @@ window.ET_ANLEITUNG = {
           ['Schnelltest', 'Fall, 30 Fragen und Megacode mit Bericht']
         ] },
         { name: 'Einsatz', href: '#/einsatz-ordner', icon: '💊', text: 'Schnell nachschlagen im Dienst. Die Suche oben findet Medikamente (auch über gängige Handelsnamen, z. B. Dormicum, und Alltagswörter: „Asthma“ oder „STEMI“ zeigt alle Medikamente des BPR in dessen Reihenfolge), Scores, Algorithmen und Maßnahmen; bei einem Tippfehler schlägt sie vor, was du meintest („Meintest du: …“). Jede Suche merkt sich deinen Begriff, solange die App offen ist: Treffer öffnen, zurück – Begriff und Treffer stehen noch da. Antippen markiert ihn, Tippen ersetzt ihn.', items: [
-          ['Medikamente & Dosisrechner', 'jede Anwendung nach SAA/BPR 2025, Dosis für Alter und Gewicht – nie über der Höchstdosis; die Kontraindikationen stehen offen über der Dosis; fehlt ein Medikament auf dem RTW Köln, steht das gleich darüber, mit Knöpfen zu den Alternativen an Bord; das Volumen für die Ampulle auf dem RTW steht zuerst, gerundet auf das, was du aufziehen kannst („≈ 0,38 ml“), der genaue Wert daneben – im Fall genauso. Ist die Ampulle eindeutig, steht das Volumen mit der Konzentration schon oben in der gewählten Anwendung. Alter und Gewicht bleiben eingestellt – nach einer Stunde fragt die App „Noch derselbe Patient?“'],
-          ['Scores & Schemata', 'Schnellrechner: GCS, BE-FAST, NEXUS, qSOFA, NEWS2 und mehr; ganz oben <c>ABCDE nach Notfallart mit Normwerten'],
+          ['Medikamente & Dosisrechner', 'jede Anwendung nach SAA/BPR 2025, Dosis für Alter und Gewicht – nie über der Höchstdosis; die Kontraindikationen der gewählten Anwendung stehen offen über der Dosis, solche nur für eine andere Anwendung zugeklappt darunter; das Dosisfeld nennt Medikament und Weg; darf der Patient das Medikament laut SAA nicht bekommen, steht dort der Grund statt der Zahl (Rechenwert hinter „Schema trotzdem ansehen“); passen Alter und Gewicht kaum zusammen, fragt die App direkt an der Dosis nach; krumme Dosen sind passend zum Volumen gerundet („≈ 9,5 mg“, genauer Wert daneben); fehlt ein Medikament auf dem RTW Köln, steht das gleich darüber, mit Knöpfen zu den Alternativen an Bord; das Volumen für die Ampulle auf dem RTW steht zuerst, gerundet auf das, was du aufziehen kannst („≈ 0,38 ml“), der genaue Wert daneben – im Fall genauso. Ist die Ampulle eindeutig, steht das Volumen mit der Konzentration schon oben in der gewählten Anwendung. Alter und Gewicht bleiben eingestellt – nach einer Stunde fragt die App „Noch derselbe Patient?“'],
+          ['Scores & Schemata', 'Schnellrechner: GCS, BE-FAST, NEXUS, qSOFA, NEWS2 und mehr; eine Entwarnung erscheint erst, wenn alles bewertet ist oder du „Alle geprüft, keins trifft zu“ antippst; ganz oben <c>ABCDE nach Notfallart mit Normwerten'],
           ['Reanimation', 'ALS, PLS, Neugeborene, Post-ROSC'],
           ['Leitsymptome (BPR)', 'Dyspnoe, Brustschmerz, Synkope, Blutung, Schock, Neuro …'],
           ['Invasive Maßnahmen', 'Zugänge, Atemweg, Blutung, Elektrotherapie nach SAA']

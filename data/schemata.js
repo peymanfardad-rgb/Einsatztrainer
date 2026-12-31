@@ -15,7 +15,7 @@
   const n = (x) => (Math.round(x * 100) / 100).toLocaleString('de-DE');
 
   const S = [
-    { id: 'news2', name: 'NEWS2-Score', type: 'levels',
+    { id: 'news2', name: 'NEWS2-Score', type: 'levels', early: true,
       items: [
         { k: 'af', l: 'Atemfrequenz /min', need: 'af', opts: [['≤ 8', 3], ['9–11', 1], ['12–20', 0], ['21–24', 2], ['≥ 25', 3]] },
         { k: 'spo2', l: 'SpO₂ (Skala 1)', need: 'spo2', opts: [['≤ 91 %', 3], ['92–93 %', 2], ['94–95 %', 1], ['≥ 96 %', 0]] },
@@ -152,5 +152,26 @@
     if (c.cat === 'Neurologie' || /stroke|sab/.test(c.id)) out.add('befastscore');
     return [...out];
   }
-  window.ET_SCHEMATA = { S, FACTS, fits };
+  // Kritik 22, F1/F2: Ergebnis für die Anzeige. „Nicht geprüft“ darf nicht aussehen wie „geprüft und unauffällig“:
+  // - Kriterien zum Antippen: Entwarnung erst nach „Alle geprüft“ (sel._ok); ein erreichter Grenzwert steht sofort da
+  // - Werte-Scores: Urteil erst, wenn alles bewertet ist; NEWS2 kann nur steigen (early), Warnstufen stehen darum schon vorher als „mindestens“
+  // def.result bleibt das reine Rechenergebnis (Bewertung im Fall).
+  function show(def, items, sum, sel) {
+    const res = def.result(sum, sel, { ...def, items });
+    if (def.check || def.type === 'input' || res.part) return res;
+    if (def.type === 'toggle') {
+      if (sel._ok) return res;
+      const offen = items.filter(it => !sel[it.k]), weniger = offen.reduce((s, it) => s + Math.min(0, it.pts), 0);   // Minuspunkte, die noch kommen können (Wells TVT)
+      if (res.bad && (!weniger || def.result(sum + weniger, sel, { ...def, items }).bad)) return res;
+      return { big: offen.length === items.length ? '–' : res.big, txt: offen.length === items.length ? 'Kriterien prüfen und antippen' : 'Zwischenstand: übrige Kriterien prüfen', bad: false, part: true };
+    }
+    const da = items.filter(it => sel[it.k] != null).length;
+    if (da === items.length) return res;
+    if (!da) return { big: '–', txt: `Alle ${items.length} Werte bewerten`, bad: false, part: true };
+    const st = `${da} von ${items.length} bewertet`;
+    return def.early && res.bad ? { big: `mindestens ${res.big}`, txt: `${/^(mind|hohes)/.test(res.txt) ? '' : 'mindestens '}${res.txt} · ${st}`, bad: true, part: true }
+      : { big: res.big, txt: `Zwischenstand: ${st}`, bad: false, part: true };
+  }
+  const okTxt = (items, sel) => items.some(it => sel[it.k]) ? 'Übrige geprüft, treffen nicht zu' : 'Alle geprüft, keins trifft zu';
+  window.ET_SCHEMATA = { S, FACTS, fits, show, okTxt };
 })();

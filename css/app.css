@@ -1018,6 +1018,18 @@ h2.sh{font-size:1.1rem;font-weight:600}
 .frow{margin-bottom:10px}
 .patbar>.patsum::after{content:none}
 
+/* Kritik 22 (1.220.0): Dosisfeld nennt Medikament und Weg, Grund statt Zahl, Warnung an der Dosis, Dosis im Patientenfeld */
+.dhead{margin:0;font-size:.95rem;line-height:1.3;color:var(--ink);overflow-wrap:break-word}
+.dbig .muted{font-size:.9rem}
+.dodd{display:grid;gap:8px}
+.dschema>summary,.kisub>summary{min-height:44px;display:flex;align-items:center;gap:8px;cursor:pointer;font-weight:650;list-style:none}
+.dschema>summary::-webkit-details-marker,.kisub>summary::-webkit-details-marker{display:none}
+.dschema>summary::after,.kisub>summary::after{content:"▾"}
+.dschema[open]>summary::after,.kisub[open]>summary::after{content:"▴"}
+.dschb{display:grid;gap:6px}
+.patdose{margin:8px 0 0;font-size:.95rem;font-weight:650;color:var(--ink)}
+.scb.scok{justify-content:center;font-weight:700}
+
 /* Klarere Texte 1.99.3 (Impeccable F5, F8): geschätztes Gewicht neutral statt grün, „Profil“ im Chip */
 .dres.est{border-color:var(--warn);background:var(--surface-2)}
 .dres.est .dbig b{color:var(--ink)}

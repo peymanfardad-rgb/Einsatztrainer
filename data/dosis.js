@@ -412,5 +412,23 @@
     return { on, mark, vs: mark ? vols.slice().sort((a, b) => (b.c === on) - (a.c === on)) : vols };
   }
 
-  window.ET_DOSIS = { rtwVols, drawVol, drawTxt, D, IND, ROUTES, ACT_DOSE, COMBOS, COMBO_KIND, combosFor, estKg, estAge, casePatient, doseFor, expectedDose, judge, fmtDose, fmtRange, fmtVol, n, ageTxt };
+  // Kritik 22, F7: Milligramm, die zum aufziehbaren Volumen passen (0,38 ml × 25 mg/ml = 9,5 mg statt 9,375 mg). Nur Anzeige:
+  // Rechenweg, Bewertung im Fall und Dosis-Fragen bleiben genau. Nie über max. Eindeutige Ampulle (RTW oder nur eine) zählt,
+  // sonst die Konzentration mit der kleinsten Abweichung; ohne Volumen in ml (Tablette, Hub) bleibt der genaue Wert.
+  // Nur krumme Werte (Nachkommastelle und mindestens 3 Ziffern) und nur, wenn das Ergebnis einfacher wird: 40 mg, 6,3 mg und 945 mg bleiben.
+  const ziffern = (x) => n(x).replace(/[^\d]/g, '').replace(/^0+/, '').length;
+  function drawAmount(drugId, res, x, max = res.maxTot) {
+    if (max != null && x > max) x = exact(Math.max(0, max));   // Rest bis zur Höchstdosis nach einer aufgerundeten 1. Gabe
+    if (!(x > 0) || (res.per || 'ml') !== 'ml' || !(res.vols || []).length || Number.isInteger(exact(x)) || ziffern(x) < 3) return x;
+    const { vs, mark } = rtwVols(drugId, res.vols);
+    const y = (mark ? vs.slice(0, 1) : vs).map(v => exact(drawVol(x / v.c, max != null ? max / v.c : null) * v.c)).sort((a, b) => Math.abs(a - x) - Math.abs(b - x))[0];
+    return ziffern(y) < ziffern(x) ? y : x;
+  }
+  // → { t: '≈ 9,5 mg', genau: '9,375 mg' }, bei glatten Werten { t: '10 mg', genau: '' }
+  function drawDose(drugId, res, lo = res.lo, hi = res.hi, max = res.maxTot) {
+    const g = fmtRange(lo, hi, res.unit), t = fmtRange(drawAmount(drugId, res, lo, max), drawAmount(drugId, res, hi, max), res.unit);
+    return t === g ? { t, genau: '' } : { t: '≈ ' + t, genau: g };
+  }
+
+  window.ET_DOSIS = { drawAmount, drawDose, rtwVols, drawVol, drawTxt, D, IND, ROUTES, ACT_DOSE, COMBOS, COMBO_KIND, combosFor, estKg, estAge, casePatient, doseFor, expectedDose, judge, fmtDose, fmtRange, fmtVol, n, ageTxt };
 })();

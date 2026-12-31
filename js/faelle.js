@@ -625,18 +625,20 @@ window.ET = window.ET || {};
       </div></details>
       <div class="scitems">${def.type === 'toggle' ? items.map(it => `<button type="button" class="scb" data-k="${it.k}" aria-pressed="false">${esc(it.l)}<small>${it.pts > 0 ? '+' : ''}${String(it.pts).replace('.', ',')}</small></button>`).join('')
         : def.type === 'levels' ? items.map(it => `<div class="sclev"><span>${esc(it.l)}</span><div class="scopts">${it.opts.map((o, i) => `<button type="button" class="scb sm" data-k="${it.k}" data-i="${i}" aria-pressed="false">${esc(o[0])}<small>${o[1]}</small></button>`).join('')}</div></div>`).join('')
-        : `<label class="dinp"><span>${esc(items[0].l)}</span><span class="pin"><input id="scval" inputmode="decimal" autocomplete="off" placeholder="z.B. 0,8"></span></label>`}</div>
+        : `<label class="dinp"><span>${esc(items[0].l)}</span><span class="pin"><input id="scval" inputmode="decimal" autocomplete="off" placeholder="z.B. 0,8"></span></label>`}${def.type === 'toggle' ? `<button type="button" class="scb scok" id="scallok" aria-pressed="false">${SCH.okTxt(items, sel)}</button>` : ''}</div>
       <div class="hofoot"><div class="scres" id="scres" role="status"><b id="scbig">–</b><span id="sctxt"></span></div>
         <div class="row end"><button class="btn" id="scauto" ${applies ? '' : 'disabled'}>Ausfüllen lassen</button><button class="btn primary" id="scok">Übernehmen</button></div></div>
     </form>`;
     const draw = () => {
       if (def.type === 'input') { const v = parseFloat(($('#scval').value || '').replace(',', '.')); sel.si = isNaN(v) ? null : v; }
-      $$('.scb', d).forEach(b => { const on = b.dataset.i != null ? sel[b.dataset.k] === +b.dataset.i : !!sel[b.dataset.k]; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
-      const res = def.result(sumOf(def, items, sel), sel, { ...def, items });
+      const okB = $('#scallok'); if (okB) { okB.textContent = SCH.okTxt(items, sel); okB.classList.toggle('on', !!sel._ok); okB.setAttribute('aria-pressed', !!sel._ok); }
+      $$('.scb[data-k]', d).forEach(b => { const on = b.dataset.i != null ? sel[b.dataset.k] === +b.dataset.i : !!sel[b.dataset.k]; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
+      const res = SCH.show(def, items, sumOf(def, items, sel), sel);   // Kritik 22, F1/F2: keine Entwarnung vor der Prüfung
       $('#scbig').textContent = res.big; $('#sctxt').textContent = res.txt;
       $('#scres').classList.toggle('bad', !!res.bad); $('#scres').classList.toggle('good', !res.bad && !res.part && res.big !== '–');
     };
-    $$('.scb', d).forEach(b => b.onclick = () => { auto = false; if (b.dataset.i != null) sel[b.dataset.k] = sel[b.dataset.k] === +b.dataset.i ? null : +b.dataset.i; else sel[b.dataset.k] = !sel[b.dataset.k]; draw(); });
+    if ($('#scallok')) $('#scallok').onclick = () => { sel._ok = !sel._ok; draw(); };
+    $$('.scb[data-k]', d).forEach(b => b.onclick = () => { auto = false; if (b.dataset.i != null) sel[b.dataset.k] = sel[b.dataset.k] === +b.dataset.i ? null : +b.dataset.i; else sel[b.dataset.k] = !sel[b.dataset.k]; draw(); });
     if ($('#scval')) { $('#scval').oninput = () => { auto = false; draw(); }; $('#scval').onkeydown = (e) => { if (e.key === 'Enter') { e.preventDefault(); $('#scok').click(); } }; }
     // Enter im Score-Fenster = „Übernehmen“, nicht „Abbrechen“
     d.querySelector('form').onkeydown = (e) => { if (e.key === 'Enter' && e.target.tagName !== 'BUTTON') { e.preventDefault(); $('#scok').click(); } };
@@ -645,7 +647,7 @@ window.ET = window.ET || {};
       e.preventDefault(); const t = def.truth(pt);
       items.forEach(it => { sel[it.k] = known(it, pt) ? t[it.k] : (def.type === 'toggle' ? false : null); });
       if (def.type === 'input') $('#scval').value = known(items[0], pt) ? String(t.si).replace('.', ',') : '';
-      auto = true; draw();
+      sel._ok = items.every(it => known(it, pt)); auto = true; draw();
     };
     $('#sccancel').onclick = (e) => { e.preventDefault(); d.close(); };
     $('#scok').onclick = (e) => {
@@ -675,7 +677,7 @@ window.ET = window.ET || {};
     });
     const ok = res(right), out = [];
     const missTxt = miss.length ? ` Nicht gemessen: ${[...new Set(miss)].join(', ')} – erst messen.` : '';
-    if (auto) out.push(['info', 'Schema', `${def.name} automatisch ausgefüllt: ${mine.big} – ${mine.txt}.${missTxt}`]);
+    if (auto) { const z = SCH.show(def, items, sumOf(def, items, sel), sel); out.push(['info', 'Schema', `${def.name} automatisch ausgefüllt: ${z.big === '–' ? 'noch kein Ergebnis' : `${z.big} – ${z.txt}`}.${missTxt}`]); }
     else if (!wrong.length) out.push([miss.length ? 'warn' : 'info', 'Schema', `${def.name}: deine Berechnung ${mine.big} – richtig (${mine.txt}).${missTxt}`]);
     else out.push(['warn', 'Schema', `${def.name}: deine Berechnung ${mine.big}, richtig wäre ${ok.big} (${ok.txt}). ${wrong.join('; ')}.${missTxt}`]);
     return out;
@@ -1393,7 +1395,7 @@ window.ET = window.ET || {};
       const m = DOSIS.ACT_DOSE[id], sid = (typeof m.s === 'function' ? m.s(c) : m.s)[0]; if (seen.has(m.d + sid)) continue; seen.add(m.d + sid);
       const res = DOSIS.doseFor(m.d, sid, DOSIS.casePatient(c)); if (!res || res.stop || res.info || res.lo == null) continue;
       const { vs, mark } = DOSIS.rtwVols(m.d, res.vols), v = vs[0]; const kl = v && ((/\(([^()]*\d[^()]*\/\s*ml)\)\s*$/.exec(v.l) || /^([\d.,]+ \S+\/ml) \(/.exec(v.l) || [])[1] || v.l) + (mark ? ', RTW' : '');
-      out.push(`${m.lk.replace(/\s*\(.*\)$/, '')} ${DOSIS.fmtDose(res)}${v ? ` = ${DOSIS.drawTxt(v, res.per, res.maxTot).t} (${kl})` : ''}`);
+      out.push(`${m.lk.replace(/\s*\(.*\)$/, '')} ${DOSIS.drawDose(m.d, res).t}${v ? ` = ${DOSIS.drawTxt(v, res.per, res.maxTot).t} (${kl})` : ''}`);
     }
     return out.length ? ` SAA-Dosis für diesen Patienten: ${out.join('; ')}${ids.length > 1 && !s.all ? ' (eine der Möglichkeiten)' : ''}.` : '';
   }
