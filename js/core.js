@@ -295,6 +295,8 @@ window.ET = window.ET || {};
   ];
   // Einträge (Krankheitsbild, Klinisches Bild) in Fachgebiet-Ordner sortieren: fachOf(item) → FACH-id
   const fachGroups = (list, fachOf) => FACH.map(f => { const items = list.filter(it => fachOf(it) === f.id); return items.length ? { name: f.name, items, icon: f.icon } : null; }).filter(Boolean);
+  // Satzende ohne doppelten Punkt: „… i.v.“ hat schon einen (Kritik 21, F35)
+  const mitPunkt = (s) => /[.!?:…]$/.test(String(s)) ? String(s) : s + '.';
   // Kritik 12, F31: Rückfrage als App-Dialog (wie Übergabe / Dosis) statt Browser-confirm() → Promise<true|false>
   const ask = (msg, okLabel = 'OK', noLabel = 'Zurück', okCls = 'primary') => new Promise((res) => {
     let d = document.getElementById('askdlg');
@@ -405,5 +407,5 @@ window.ET = window.ET || {};
     };
     document.addEventListener('keydown', h); setCleanup(() => { document.removeEventListener('keydown', h); if (extra) extra(); });   // extra: weiteres Aufräumen der Seite (setCleanup merkt sich nur eine Funktion)
   };
-  Object.assign(ET, { $, $$, esc, rt, pad2, rnd, pick, shuffle, app, EKG, CASES, ACTIONS, GROUPS, TARGETS, DRUGS, ACT, LVL, store, P, save, SET, applyTheme, route, render, keepSearch, navState, TABS, tabOf, hubRows, hubGroup, ico, softFocus, ask, crossSearch, FACH, fachGroups, listHTML, tableHTML, runde, zaehle, tradeName, nameKey, hashId, bindZoom, setCleanup, runCleanup, META, backupData, exportProgress, shareProgress, canShareFile, daysSinceBackup, needsBackup });
+  Object.assign(ET, { $, $$, esc, rt, pad2, rnd, pick, shuffle, app, EKG, CASES, ACTIONS, GROUPS, TARGETS, DRUGS, ACT, LVL, store, P, save, SET, applyTheme, route, render, keepSearch, navState, TABS, tabOf, hubRows, hubGroup, ico, softFocus, mitPunkt, ask, crossSearch, FACH, fachGroups, listHTML, tableHTML, runde, zaehle, tradeName, nameKey, hashId, bindZoom, setCleanup, runCleanup, META, backupData, exportProgress, shareProgress, canShareFile, daysSinceBackup, needsBackup });
 })(window.ET);

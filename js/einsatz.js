@@ -247,7 +247,7 @@ window.ET = window.ET || {};
   // warm getönt mit Chips zu den Alternativen auf dem RTW (Bestückungsliste, keine SAA-Regel)
   // fehlt es an Bord: vor Kontraindikationen und Dosis (die Dosisbox ist bis ~700 px hoch); sonst (nur andere Konzentration/Form) direkt nach der Dosis
   const rtwTop = (d, first) => { const R = window.ET_RTW, t = R && R.drugs[d.id]; if (!t) return '';
-    const alt = (R.alt || {})[d.id]; if (!!alt !== first) return '';
+    const alt = (R.alt || {})[d.id]; if ((!!alt || (R.oben || []).includes(d.id)) !== first) return '';
     return `<div class="rtwtop${alt ? ' miss' : ''}"><span class="ii">${ET.ico('🚑')}</span><div><p><b>${esc(R.name)}:</b> ${esc(t)}</p>${alt ? `<div class="chips llinks rtwalt" role="group" aria-label="${esc(alt.l)}"><span>${esc(alt.l)}:</span>${alt.ids.map(i => einsatzLink({ id: i })).join('')}</div>` : ''}<p class="rtwsrc">Bestückungsliste, keine SAA-Regel</p></div></div>`; };
   function drugBody(d, p, fid, fs) {
     const sch = X.D[d.id] || [], sid = schemeOf(d, fid, fs);

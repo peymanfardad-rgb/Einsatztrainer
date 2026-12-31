@@ -75,7 +75,7 @@ window.ET = window.ET || {};
     const u = CUNDO.pop(); if (!u || !CR || CR.fin) return;
     const s = CR.s; CR = JSON.parse(u.st); CR.s = s;
     CR.sagt = CR.log.length; const fb = $('#cfbt'); if (fb) { clearTimeout(fb._t); fb.hidden = true; }
-    cprDraw(); const l = $('#clive'); if (l) l.textContent = `Rückgängig: ${u.label}. Zeit zurück auf ${mmss(CR.t)}.`;
+    cprDraw(); const l = $('#clive'); if (l) l.textContent = `Rückgängig: ${ET.mitPunkt(u.label)} Zeit zurück auf ${mmss(CR.t)}.`;
   }
   // Kritik 21, F6: Stand nach jeder Maßnahme sichern (ET.runde, wie Quiz und Skill) – Zurück, Tab-Wechsel oder Neuladen beenden den Megacode nicht mehr.
   // Rückgängig reicht nach der Rückkehr nur bis dorthin (wie beim Fall). neu(id) = beim Start einer Prüfung nichts Angefangenes weiterspielen.
@@ -207,12 +207,12 @@ window.ET = window.ET || {};
   // Kritik 20, F1: Rückmeldung wie im Fall – Fehler, Hinweise und ROSC ganz im Hinweis unten; am Handy auch lange Ergebnisse, die oben nicht in zwei Zeilen passen
   function cprSay() {
     const r = CR, neu = r.log.slice(r.sagt || 0), fb = $('#cfbt'); r.sagt = r.log.length; if (!fb || !neu.length) return;
-    const rank = { err: 0, warn: 1, good: 2 }, last = neu[neu.length - 1], t = (l) => `${l.b ? l.b + '. ' : ''}${l.x}`;
+    const rank = { err: 0, warn: 1, good: 2 }, last = neu[neu.length - 1], t = (l) => `${l.b ? ET.mitPunkt(l.b) + ' ' : ''}${l.x}`;
     const keep = neu.filter(l => l.kind !== 'info').sort((a, b) => rank[a.kind] - rank[b.kind]);
     if (last.kind === 'info' && matchMedia('(max-width:899px)').matches && !ET.logFits($('#clast'))) keep.push(last);
     clearTimeout(fb._t); const live = $('#clive'); if (live) live.textContent = keep.length ? '' : neu.map(t).join(' ');
     if (!keep.length) { fb.hidden = true; return; }
-    fb.innerHTML = keep.map(l => `<p class="${l.kind === 'good' ? 'info' : l.kind} ganz">${l.b ? `<b>${esc(l.b)}.</b> ` : ''}${esc(l.x)}</p>`).join('') + '<button type="button" class="fbx" aria-label="Schließen">×</button>';
+    fb.innerHTML = keep.map(l => `<p class="${l.kind === 'good' ? 'info' : l.kind} ganz">${l.b ? `<b>${esc(ET.mitPunkt(l.b))}</b> ` : ''}${esc(l.x)}</p>`).join('') + '<button type="button" class="fbx" aria-label="Schließen">×</button>';
     fb.hidden = false; fb.classList.remove('show'); void fb.offsetWidth; fb.classList.add('show');
     fb.querySelector('.fbx').onclick = (e) => { e.stopPropagation(); fb.hidden = true; };
     fb.onclick = () => { fb.hidden = true; cJump($('#clogp')); };
@@ -241,7 +241,7 @@ window.ET = window.ET || {};
     $$('#cmain [data-d]').forEach(b => b.onclick = () => cprDecide(b.dataset.d));
     const ce = $('#cycend'); if (ce) { ce.disabled = r.done.pads == null; ce.title = ce.disabled ? 'Zuerst Defi-Elektroden kleben' : ''; ce.onclick = cprAnalyse; }
     ['#cundo', '#cundo2'].forEach(id => { const ub = $(id); if (ub) { ub.disabled = !CUNDO.length; ub.title = CUNDO.length ? 'Rückgängig: ' + CUNDO[CUNDO.length - 1].label : 'Noch nichts rückgängig zu machen'; } });
-    $('#clog').innerHTML = r.log.map(l => `<li class="${l.kind === 'good' ? 'info' : l.kind}"><span class="m">${mmss(l.t)}</span><span>${l.b ? `<b>${esc(l.b)}.</b> ` : ''}${esc(l.x)}</span></li>`).join('') || '<li class="empty">Noch nichts passiert. Beginne mit der Prüfung von Bewusstsein und Atmung.</li>';
+    $('#clog').innerHTML = r.log.map(l => `<li class="${l.kind === 'good' ? 'info' : l.kind}"><span class="m">${mmss(l.t)}</span><span>${l.b ? `<b>${esc(ET.mitPunkt(l.b))}</b> ` : ''}${esc(l.x)}</span></li>`).join('') || '<li class="empty">Noch nichts passiert. Beginne mit der Prüfung von Bewusstsein und Atmung.</li>';
     $('#clog').scrollTop = $('#clog').scrollHeight;
     // Kritik 13, F12: Protokoll-Leiste oben wie im Fall (letzter Eintrag); Alarmierung nach der ersten Maßnahme zu (wie im Fall, F1)
     const last = r.log[r.log.length - 1], lb = $('#clogbar');
@@ -324,7 +324,7 @@ window.ET = window.ET || {};
     P.cprRuns.push({ id: s.id, pct, at: Date.now() }); if (P.cprRuns.length > 200) P.cprRuns.shift(); save();
     setTimeout(() => { if (ET.gameCheck) ET.gameCheck(); }, 50); // Abzeichen nach der Auswertung melden
     ET.runCleanup();
-    if (ET.praxisNach && ET.praxisNach(true, s.id, { mi: [...r.errs.filter(e => e.sev === 'err').map(e => e.w), ...items.filter(i => i.pts < i.max).sort((a, b) => (b.max - b.pts) - (a.max - a.pts)).map(i => i.label)].slice(0, 6), lg: r.log.slice(-60).map(l => `${mmss(l.t)} ${l.b ? l.b + '. ' : ''}${l.x}`) })) return;   // praktische Prüfung: erst das Fachgespräch
+    if (ET.praxisNach && ET.praxisNach(true, s.id, { mi: [...r.errs.filter(e => e.sev === 'err').map(e => e.w), ...items.filter(i => i.pts < i.max).sort((a, b) => (b.max - b.pts) - (a.max - a.pts)).map(i => i.label)].slice(0, 6), lg: r.log.slice(-60).map(l => `${mmss(l.t)} ${l.b ? ET.mitPunkt(l.b) + ' ' : ''}${l.x}`) })) return;   // praktische Prüfung: erst das Fachgespräch
     const algo = ALGOS.find(a => a.id === (s.mode === 'pls' ? 'pls' : 'als'));
     app().innerHTML = `<div class="pagehead"><a class="btn ghost sm" href="#/reanimation/megacode">← Megacode</a><h1>Auswertung: ${esc(s.title)}</h1></div>
     <div class="result"><div class="stack">
@@ -337,7 +337,7 @@ window.ET = window.ET || {};
     </div><div class="stack">
       <section class="panel"><h2 class="sh">Bewertung</h2><ul class="checks">${items.map(i => { const cl = i.pts === i.max ? 'ok' : i.pts > 0 ? 'part' : 'no'; return `<li class="${cl}"><span class="ic">${cl === 'ok' ? '✓' : cl === 'part' ? '◐' : '✗'}</span><span>${esc(i.label)}${i.why ? `<span class="why">${esc(i.why)}</span>` : ''}</span><span class="pts">${i.pts}/${i.max}</span></li>`; }).join('')}</ul></section>
       ${r.errs.length ? `<section class="panel"><h2 class="sh">Fehler & Hinweise</h2><ul class="checks">${r.errs.map(e => `<li class="${e.sev === 'err' ? 'no' : 'part'}"><span class="ic">${e.sev === 'err' ? '✗' : '!'}</span><span>${esc(e.w)}</span><span class="pts">${e.sev === 'err' ? '−2' : ''}</span></li>`).join('')}</ul></section>` : ''}
-      <section class="panel log"><h2 class="sh">Protokoll</h2><ol>${r.log.map(l => `<li class="${l.kind === 'good' ? 'info' : l.kind}"><span class="m">${mmss(l.t)}</span><span>${l.b ? `<b>${esc(l.b)}.</b> ` : ''}${esc(l.x)}</span></li>`).join('')}</ol></section>
+      <section class="panel log"><h2 class="sh">Protokoll</h2><ol>${r.log.map(l => `<li class="${l.kind === 'good' ? 'info' : l.kind}"><span class="m">${mmss(l.t)}</span><span>${l.b ? `<b>${esc(ET.mitPunkt(l.b))}</b> ` : ''}${esc(l.x)}</span></li>`).join('')}</ol></section>
     </div></div>`;
     $('#cagain').onclick = (e) => { e.preventDefault(); cprStart(s); cprRender(); document.body.classList.add('playing'); };
     if (ET.examBar) ET.examBar();

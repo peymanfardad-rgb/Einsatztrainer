@@ -207,7 +207,11 @@ window.ET = window.ET || {};
     if (fb) { fb.innerHTML = `<p class="info"><b>Rückgängig.</b> ${esc(u.label)} – Zeit zurück auf Minute ${RUN.t}.</p><button type="button" class="fbx" aria-label="Schließen">×</button>`; fb.hidden = false; fb.querySelector('.fbx').onclick = () => { fb.hidden = true; }; clearTimeout(fb._t); fb._t = setTimeout(() => { fb.hidden = true; }, 4000); }
   }
   function restartCase() {
-    if (RUN.log.length && !confirm('Fall neu starten? Alle bisherigen Maßnahmen und die Zeit werden zurückgesetzt.')) return;
+    // Kritik 21, F31: App-Dialog statt Browser-confirm(); nur wenn danach noch derselbe Fall offen ist
+    const r = RUN, h = location.hash; if (!r.log.length) return neuStart();
+    ET.ask('Fall neu starten? Alle bisherigen Maßnahmen und die Zeit werden zurückgesetzt.', 'Neu starten', 'Weiterspielen', 'weg').then(ok => { if (ok && RUN === r && location.hash === h) neuStart(); });
+  }
+  function neuStart() {
     const blind = RUN.blind; MON && MON.stop(); startCase(CASE); RUN.blind = blind; curGroup = 'org'; renderPlay(); window.scrollTo(0, 0);
   }
   const isDone = (id) => RUN.done[id] != null;
@@ -617,7 +621,7 @@ window.ET = window.ET || {};
         <p><b>Patient:</b> ${P0.ageKnown ? DOSIS.ageTxt(P0.age) : 'Alter unbekannt'}${/weiblich/.test(c.alarm) ? ', weiblich' : /männlich/.test(c.alarm) ? ', männlich' : ''}${pt.o2 ? ' · erhält Sauerstoff' : ''}${pt.copd ? ' · COPD (SpO₂-Skala 2)' : ''}</p>
         ${needs.length ? `<ul class="scvals">${needs.map(k => `<li class="${pt.seen[k] ? '' : 'miss'}"><span>${NEED_NAME[k]}</span><b>${pt.seen[k] ? esc(valTxt[k]) : 'nicht gemessen – erst messen'}</b></li>`).join('')}</ul>` : ''}
         <p class="note">${esc(c.alarm)} ${esc(c.scene)}</p>
-        ${finds.length ? `<ul class="scfind">${finds.slice(-12).map(l => `<li><span class="m">${pad2(l.m)}′</span> <b>${esc(l.b)}.</b> ${esc(l.x)}</li>`).join('')}</ul>` : '<p class="note">Noch keine Befunde erhoben (Untersuchung, Anamnese).</p>'}
+        ${finds.length ? `<ul class="scfind">${finds.slice(-12).map(l => `<li><span class="m">${pad2(l.m)}′</span> <b>${esc(ET.mitPunkt(l.b))}</b> ${esc(l.x)}</li>`).join('')}</ul>` : '<p class="note">Noch keine Befunde erhoben (Untersuchung, Anamnese).</p>'}
       </div></details>
       <div class="scitems">${def.type === 'toggle' ? items.map(it => `<button type="button" class="scb" data-k="${it.k}" aria-pressed="false">${esc(it.l)}<small>${it.pts > 0 ? '+' : ''}${String(it.pts).replace('.', ',')}</small></button>`).join('')
         : def.type === 'levels' ? items.map(it => `<div class="sclev"><span>${esc(it.l)}</span><div class="scopts">${it.opts.map((o, i) => `<button type="button" class="scb sm" data-k="${it.k}" data-i="${i}" aria-pressed="false">${esc(o[0])}<small>${o[1]}</small></button>`).join('')}</div></div>`).join('')
@@ -1021,7 +1025,7 @@ window.ET = window.ET || {};
       const o = opts[+v], p0 = o.pairs[0];
       pressAct(p0.a.id, p0.s, o.pairs.length > 1 ? o.pairs.map(p => ({ id: p.a.id, s: p.s, use: p.use })) : null);
     };
-    d.showModal(); if (!(window.matchMedia && matchMedia('(pointer: fine)').matches) && document.activeElement) document.activeElement.blur();
+    d.showModal(); ET.softFocus(null, d.querySelector('h2'));   // Kritik 21, F43: Überschrift statt gar kein Fokus
   }
   // ---------- Schritt 38: Untersuchung nach IPPAF (Thorax) / IAPPF (Abdomen) – jeder Schritt einzeln ----------
   const IAPPF_WARN = 'Abdomen nach IAPPF: erst auskultieren, dann palpieren und perkutieren – Tasten und Klopfen regt die Peristaltik an und verfälscht die Darmgeräusche.';
@@ -1047,7 +1051,7 @@ window.ET = window.ET || {};
       $('#xcancel').onclick = $('#xdone').onclick = (e) => { e.preventDefault(); d.close(); };
       const mo = d.querySelector('.xmore a'); if (mo) mo.onclick = () => d.close();
     };
-    draw(); d.showModal(); if (!(window.matchMedia && matchMedia('(pointer: fine)').matches) && document.activeElement) document.activeElement.blur();
+    draw(); d.showModal(); ET.softFocus(null, d.querySelector('h2'));
   }
   let actQ = '';
   const tradeOf = (dr) => { const x = (ET.DRUGS || []).find(y => y.id === dr); return x ? ET.tradeName(x, actQ) : ''; };   // „Dormicum“ findet Midazolam (Kritik 19, F2)
@@ -1244,7 +1248,7 @@ window.ET = window.ET || {};
     flash.forEach(k => { const el = map[k] && $('#nums ' + map[k]); if (el) { el.classList.add('num-flash'); el.addEventListener('animationend', () => el.classList.remove('num-flash'), { once: true }); } });   // eigene Klasse: .flash ist das Auswertungs-Panel (Impeccable Kritik 3, F1)
     // Protokoll: chronologisch, neueste Einträge unten (automatisch nach unten gescrollt)
     const fresh = r.shown || 0;
-    $('#log').innerHTML = r.log.length ? r.log.map((l, i) => `<li class="${l.kind}${i >= fresh ? ' new' : ''}"><span class="m">${pad2(l.m)}′</span><span>${l.b ? `<b>${esc(l.b)}.</b> ` : ''}${esc(l.x)}${l.ekg ? ' <button class="linkbtn" data-ekg="1">EKG ansehen</button>' : ''}</span></li>`).join('') : '<li class="empty">Noch keine Maßnahmen. Beginne mit der Lage.</li>';
+    $('#log').innerHTML = r.log.length ? r.log.map((l, i) => `<li class="${l.kind}${i >= fresh ? ' new' : ''}"><span class="m">${pad2(l.m)}′</span><span>${l.b ? `<b>${esc(ET.mitPunkt(l.b))}</b> ` : ''}${esc(l.x)}${l.ekg ? ' <button class="linkbtn" data-ekg="1">EKG ansehen</button>' : ''}</span></li>`).join('') : '<li class="empty">Noch keine Maßnahmen. Beginne mit der Lage.</li>';
     $('#log').scrollTop = $('#log').scrollHeight;
     // Leiste unter der Kopfzeile: letzter Eintrag; aufgeklappt das ganze Protokoll (neueste unten)
     const last = r.log[r.log.length - 1], lb = $('#logbar');
@@ -1253,7 +1257,7 @@ window.ET = window.ET || {};
       lb.className = 'logbar ' + (last ? last.kind + ' has' : '');
       $('#lastlog').innerHTML = last ? `<span class="lr">${esc(String(last.x || last.b).replace(/\.\s*$/, ''))}</span>${last.x && last.b ? ` <span class="ln">– ${esc(last.b)}</span>` : ''}` : 'Noch keine Maßnahmen.';
       const dr = $('#logdrop');
-      if (!dr.hidden) { dr.innerHTML = r.log.map(l => `<li class="${l.kind}"><span class="m">${pad2(l.m)}′</span><span>${l.b ? `<b>${esc(l.b)}.</b> ` : ''}${esc(l.x)}</span></li>`).join('') || '<li>Noch keine Maßnahmen.</li>'; dr.scrollTop = dr.scrollHeight; }
+      if (!dr.hidden) { dr.innerHTML = r.log.map(l => `<li class="${l.kind}"><span class="m">${pad2(l.m)}′</span><span>${l.b ? `<b>${esc(ET.mitPunkt(l.b))}</b> ` : ''}${esc(l.x)}</span></li>`).join('') || '<li>Noch keine Maßnahmen.</li>'; dr.scrollTop = dr.scrollHeight; }
     }
     $$('#log [data-ekg]').forEach(b => b.onclick = () => { const t = $('#twelve'); t.open = true; t.scrollIntoView({ behavior: 'smooth', block: 'center' }); });
     // Rückmeldung auf dem Bildschirm: was die letzte Maßnahme ergeben hat
@@ -1268,7 +1272,7 @@ window.ET = window.ET || {};
       const lang = lb && last.kind === 'info' && matchMedia('(max-width:899px)').matches && !logFits() ? last : null;   // Ergebnis länger als die Leiste oben: hier ganz zeigen (Kritik 19, F1)
       if (lang && !keep.includes(lang)) keep.push(lang);
       const more = neu.length - keep.length;
-      fb.innerHTML = keep.map(l => `<p class="${l.kind}${l.dose ? ' dose' : ''}${l === lang ? ' ganz' : ''}">${l.b ? `<b>${esc(l.b)}.</b> ` : ''}${esc(l.x)}</p>`).join('') + (more ? `<p class="fbmore">+${more} im Protokoll</p>` : '')
+      fb.innerHTML = keep.map(l => `<p class="${l.kind}${l.dose ? ' dose' : ''}${l === lang ? ' ganz' : ''}">${l.b ? `<b>${esc(ET.mitPunkt(l.b))}</b> ` : ''}${esc(l.x)}</p>`).join('') + (more ? `<p class="fbmore">+${more} im Protokoll</p>` : '')
         + (keep.some(l => l.iv) && !isDone('iv') && !isDone('io') ? '<button type="button" class="btn sm fbgo" id="fbiv">Venösen Zugang legen</button>' : '')   // Kritik 10, F8: nächster Schritt direkt im Hinweis
         + '<button type="button" class="fbx" aria-label="Schließen">×</button>';
       fb.hidden = false; fb.classList.remove('show'); void fb.offsetWidth; fb.classList.add('show');
@@ -1335,7 +1339,7 @@ window.ET = window.ET || {};
     return `<details class="dinstr hobef"><summary>Befunde ansehen</summary><div class="scinfo">
       ${mv && mv.innerHTML ? `<p class="minivit hovit">${mv.innerHTML}</p>` : ''}
       ${ek.length ? ekgHTML(ek[0], 0, ek) : ''}
-      ${bf.length ? `<ul class="scfind">${bf.slice(-10).map(l => `<li><span class="m">${pad2(l.m)}′</span> <b>${esc(l.b)}.</b> ${esc(l.x)}</li>`).join('')}</ul>` : '<p class="note">Noch keine Befunde erhoben (Untersuchung, Anamnese).</p>'}
+      ${bf.length ? `<ul class="scfind">${bf.slice(-10).map(l => `<li><span class="m">${pad2(l.m)}′</span> <b>${esc(ET.mitPunkt(l.b))}</b> ${esc(l.x)}</li>`).join('')}</ul>` : '<p class="note">Noch keine Befunde erhoben (Untersuchung, Anamnese).</p>'}
     </div></details>`;
   }
   // Kritik 14, F23: der Dialog sagt, was er ist (Diagnose + Ziel); SINNHAFT folgt in der Auswertung
@@ -1577,7 +1581,7 @@ window.ET = window.ET || {};
       <div class="stack">
         <details class="panel dall"${miss.length ? '' : ' open'}><summary><h3>Alle Bewertungspunkte <small>${items.filter(i => i.pts === i.max).length} von ${items.length} Kriterien voll erfüllt</small></h3></summary><ul class="checks">${items.map(checkLi).join('')}</ul></details>
         ${c.ekg12 && c.ekg12 !== 'normal' && EKG.INFARCT[c.ekg12] ? `<section class="panel"><h3>12-Kanal-EKG dieses Falls</h3><div class="strip zoomable" tabindex="0">${EKG.twelveSVG(c.ekg12)}</div><p class="note">${esc(EKG.INFARCT[c.ekg12].name)}</p></section>` : ''}
-        <details class="panel log dmore"><summary><h3>Dein Fallprotokoll <small>${r.log.length}</small></h3></summary><ol>${r.log.map(l => `<li class="${l.kind}"><span class="m">${pad2(l.m)}′</span><span>${l.b ? `<b>${esc(l.b)}.</b> ` : ''}${esc(l.x)}</span></li>`).join('') || '<li class="empty">Keine Maßnahmen.</li>'}</ol></details>
+        <details class="panel log dmore"><summary><h3>Dein Fallprotokoll <small>${r.log.length}</small></h3></summary><ol>${r.log.map(l => `<li class="${l.kind}"><span class="m">${pad2(l.m)}′</span><span>${l.b ? `<b>${esc(ET.mitPunkt(l.b))}</b> ` : ''}${esc(l.x)}</span></li>`).join('') || '<li class="empty">Keine Maßnahmen.</li>'}</ol></details>
         <details class="panel dmore"><summary><h3>Lernpunkte <small>${c.teach.length}</small></h3></summary><ul class="teach">${c.teach.map(t => `<li>${esc(t)}</li>`).join('')}</ul></details>
         ${r.hist.length > 1 && r.t > 0 ? `<details class="panel dmore"><summary><h3>Verlauf der Vitalwerte</h3></summary><p class="note">Tatsächliche Werte, auch wenn du sie nicht gemessen hast. Grün = Zielbereich.</p>
           <div class="lbl">Herzfrequenz /min</div>${trendSVG('hf', ...((c.ziel && c.ziel.hf) || [60, 100]))}

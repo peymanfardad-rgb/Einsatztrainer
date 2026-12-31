@@ -295,7 +295,8 @@ window.ET = window.ET || {};
         ${oral ? '' : `<p class="klab" id="kart">Wie antwortest du?</p><div class="kmode" role="group" aria-labelledby="kart">${chips()}</div>`}
         <div class="row"><button type="button" class="btn primary big" id="kstart">Jetzt starten</button></div></section>
       ${gleich(o.min) ? `<p class="note">Noch offen: ${esc(runName(gleich(o.min)))}, ${stand(gleich(o.min))}. Beim Start wirst du gefragt, ob du sie verwerfen willst.</p>` : ''}`;
-    bindChips(null); $('#kstart').onclick = async () => { if (await frei(o.min)) setze(o); };
+    bindChips(null); if (ET.pageChanged) ET.pageChanged();   // Kritik 21, F41: Titel und Fokus auch, wenn die Daten erst geladen werden
+    $('#kstart').onclick = async () => { if (await frei(o.min)) setze(o); };
   });
   // „In der App / Auf Papier“; nach dem Umschalten bleibt der Fokus auf dem gewählten Knopf (F65)
   const chips = () => `<button type="button" class="chip${K().papier ? '' : ' on'}" aria-pressed="${!K().papier}" data-pap="0">In der App</button><button type="button" class="chip${K().papier ? ' on' : ''}" aria-pressed="${!!K().papier}" data-pap="1">Auf Papier</button>`;

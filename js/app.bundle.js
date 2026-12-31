@@ -6912,7 +6912,7 @@ window.ET_RTW = {
   name: 'RTW Köln',
   src: 'Bestückungslisten BF Köln (Medikamentenliste RTW V.2.6, Bestückung RTW V.2.2, Notfallrucksack V.1.3, Kindernotfalltasche V.1.3)',
   drugs: {
-    ass: 'ASS 500 mg als Granulat bzw. Kautablette (bevorzugt) und als Pulver i.v. – i.v. nur, wenn oral nicht möglich.',
+    ass: 'ASS 500 mg als Granulat, Kautablette und Pulver i.v. Die Kölner Medikamentenliste bevorzugt oral (i.v. nur, wenn oral nicht möglich ist). Die BPR ACS nennt ASS i.v. (S. 117), die SAA beides (S. 43). Für 200 mg oral ist nur 500 mg an Bord: Klär auf der Wache, wie ihr abmesst.',
     atropin: 'Atropin 0,5 mg/ml.',
     dimenhydrinat: 'Dimenhydrinat nur als Ampulle 62 mg / 10 ml, keine Zäpfchen.',
     esketamin: 'Esketamin nur 50 mg / 2 ml (25 mg/ml) – in der Liste als „neue Konzentration“ markiert; keine 5-mg/ml-Ampulle an Bord.',
@@ -6930,6 +6930,8 @@ window.ET_RTW = {
   // Kritik 21, F1/F3: welche Konzentration (Menge je ml, wie conc in data/dosis.js) an Bord ist – nur wo die SAA mehrere nennt.
   // Der Dosisrechner zeigt dieses Volumen zuerst („bei 5 mg/ml (RTW)“) und die anderen als „nicht an Bord“.
   conc: { atropin: 0.5, esketamin: 25, heparin: 5000, ipra: 0.25, midazolam: 5 },
+  // Kritik 21, F36: Hinweis schon an der Wahl des Weges (vor Kontraindikationen und Dosis), weil er den Weg betrifft
+  oben: ['ass'],
   // Kritik 14, F3: nicht an Bord → Alternativen auf dem RTW (Chips direkt unter der Dosis); l = Beschriftung vor den Chips
   alt: {
     fentanyl: { l: 'Analgesie auf dem RTW', ids: ['nalbuphin', 'esketamin', 'paracetamol'] },
@@ -31308,6 +31310,8 @@ window.ET = window.ET || {};
   ];
   // Einträge (Krankheitsbild, Klinisches Bild) in Fachgebiet-Ordner sortieren: fachOf(item) → FACH-id
   const fachGroups = (list, fachOf) => FACH.map(f => { const items = list.filter(it => fachOf(it) === f.id); return items.length ? { name: f.name, items, icon: f.icon } : null; }).filter(Boolean);
+  // Satzende ohne doppelten Punkt: „… i.v.“ hat schon einen (Kritik 21, F35)
+  const mitPunkt = (s) => /[.!?:…]$/.test(String(s)) ? String(s) : s + '.';
   // Kritik 12, F31: Rückfrage als App-Dialog (wie Übergabe / Dosis) statt Browser-confirm() → Promise<true|false>
   const ask = (msg, okLabel = 'OK', noLabel = 'Zurück', okCls = 'primary') => new Promise((res) => {
     let d = document.getElementById('askdlg');
@@ -31418,7 +31422,7 @@ window.ET = window.ET || {};
     };
     document.addEventListener('keydown', h); setCleanup(() => { document.removeEventListener('keydown', h); if (extra) extra(); });   // extra: weiteres Aufräumen der Seite (setCleanup merkt sich nur eine Funktion)
   };
-  Object.assign(ET, { $, $$, esc, rt, pad2, rnd, pick, shuffle, app, EKG, CASES, ACTIONS, GROUPS, TARGETS, DRUGS, ACT, LVL, store, P, save, SET, applyTheme, route, render, keepSearch, navState, TABS, tabOf, hubRows, hubGroup, ico, softFocus, ask, crossSearch, FACH, fachGroups, listHTML, tableHTML, runde, zaehle, tradeName, nameKey, hashId, bindZoom, setCleanup, runCleanup, META, backupData, exportProgress, shareProgress, canShareFile, daysSinceBackup, needsBackup });
+  Object.assign(ET, { $, $$, esc, rt, pad2, rnd, pick, shuffle, app, EKG, CASES, ACTIONS, GROUPS, TARGETS, DRUGS, ACT, LVL, store, P, save, SET, applyTheme, route, render, keepSearch, navState, TABS, tabOf, hubRows, hubGroup, ico, softFocus, mitPunkt, ask, crossSearch, FACH, fachGroups, listHTML, tableHTML, runde, zaehle, tradeName, nameKey, hashId, bindZoom, setCleanup, runCleanup, META, backupData, exportProgress, shareProgress, canShareFile, daysSinceBackup, needsBackup });
 })(window.ET);
 
 
@@ -31771,7 +31775,7 @@ window.ET = window.ET || {};
         : (ET.srsPanel ? ET.srsPanel(isGap, '#/luecken/lernen', 'Wissenslücke') : '')}
       ${hard.length ? `<details class="panel" id="hardp"><summary><b>Schwierige Karten (${hard.length})</b><span class="note"> · alle Karten, die du mindestens 2× vergessen hast</span></summary>
         <ul class="gapl">${hard.map(id => `<li><span>${esc(label(id))}<span class="why">${esc(deckName(id))} · ${P.srs[id].c.lapses}× vergessen · ${relDue(P.srs[id].c.due)}</span></span></li>`).join('')}</ul></details>` : ''}
-      <div id="gaplist">${Object.entries(bySrc).map(([s, list]) => `<section class="panel"><h2 class="sh">${esc(s)} <small>${list.length}</small></h2><ul class="gapl">${list.map(g => `<li><span>${esc(g.front)}<span class="why">${isQuizGap(g.key) ? 'Quiz · ' : ''}${esc(g.src || '')} · ${statusOf(g)}${g.n > 1 ? ` · ${g.n}× falsch` : ''}</span></span><button type="button" class="btn ghost sm gapdel" data-del="${esc(g.key)}" aria-label="Karte löschen: ${esc(g.front)}">Löschen</button></li>`).join('')}</ul></section>`).join('')}</div>
+      <div id="gaplist">${Object.entries(bySrc).map(([s, list]) => `<section class="panel"><h2 class="sh">${esc(s)} <small>${list.length}</small></h2><ul class="gapl">${list.map(g => `<li><span>${esc(g.front)}<span class="why">${isQuizGap(g.key) && !/quiz/i.test(g.src || '') ? 'Quiz · ' : ''}${esc(g.src || '')} · ${statusOf(g)}${g.n > 1 ? ` · ${g.n}× falsch` : ''}</span></span><button type="button" class="btn ghost sm gapdel" data-del="${esc(g.key)}" aria-label="Karte löschen: ${esc(g.front)}">Löschen</button></li>`).join('')}</ul></section>`).join('')}</div>
       ${empty ? '' : `<div class="gapset"><label class="gqsw" title="Aus: alle Fehler kommen als Karteikarte wieder"><input type="checkbox" role="switch" id="gapquiz" ${gapQuizOn() ? 'checked' : ''}> Quiz- und EKG-Fehler als Quiz abfragen</label><button class="btn ghost sm" id="gapclear">Alle Lückenkarten löschen</button></div>`}
       <div class="gtoast undo" id="gapundo" role="status" aria-live="polite" hidden></div>`;
     if ($('#gapquiz')) $('#gapquiz').onchange = (e) => { SET.gapQuiz = e.target.checked; store.set('et-settings', SET); };
@@ -32008,7 +32012,11 @@ window.ET = window.ET || {};
     if (fb) { fb.innerHTML = `<p class="info"><b>Rückgängig.</b> ${esc(u.label)} – Zeit zurück auf Minute ${RUN.t}.</p><button type="button" class="fbx" aria-label="Schließen">×</button>`; fb.hidden = false; fb.querySelector('.fbx').onclick = () => { fb.hidden = true; }; clearTimeout(fb._t); fb._t = setTimeout(() => { fb.hidden = true; }, 4000); }
   }
   function restartCase() {
-    if (RUN.log.length && !confirm('Fall neu starten? Alle bisherigen Maßnahmen und die Zeit werden zurückgesetzt.')) return;
+    // Kritik 21, F31: App-Dialog statt Browser-confirm(); nur wenn danach noch derselbe Fall offen ist
+    const r = RUN, h = location.hash; if (!r.log.length) return neuStart();
+    ET.ask('Fall neu starten? Alle bisherigen Maßnahmen und die Zeit werden zurückgesetzt.', 'Neu starten', 'Weiterspielen', 'weg').then(ok => { if (ok && RUN === r && location.hash === h) neuStart(); });
+  }
+  function neuStart() {
     const blind = RUN.blind; MON && MON.stop(); startCase(CASE); RUN.blind = blind; curGroup = 'org'; renderPlay(); window.scrollTo(0, 0);
   }
   const isDone = (id) => RUN.done[id] != null;
@@ -32418,7 +32426,7 @@ window.ET = window.ET || {};
         <p><b>Patient:</b> ${P0.ageKnown ? DOSIS.ageTxt(P0.age) : 'Alter unbekannt'}${/weiblich/.test(c.alarm) ? ', weiblich' : /männlich/.test(c.alarm) ? ', männlich' : ''}${pt.o2 ? ' · erhält Sauerstoff' : ''}${pt.copd ? ' · COPD (SpO₂-Skala 2)' : ''}</p>
         ${needs.length ? `<ul class="scvals">${needs.map(k => `<li class="${pt.seen[k] ? '' : 'miss'}"><span>${NEED_NAME[k]}</span><b>${pt.seen[k] ? esc(valTxt[k]) : 'nicht gemessen – erst messen'}</b></li>`).join('')}</ul>` : ''}
         <p class="note">${esc(c.alarm)} ${esc(c.scene)}</p>
-        ${finds.length ? `<ul class="scfind">${finds.slice(-12).map(l => `<li><span class="m">${pad2(l.m)}′</span> <b>${esc(l.b)}.</b> ${esc(l.x)}</li>`).join('')}</ul>` : '<p class="note">Noch keine Befunde erhoben (Untersuchung, Anamnese).</p>'}
+        ${finds.length ? `<ul class="scfind">${finds.slice(-12).map(l => `<li><span class="m">${pad2(l.m)}′</span> <b>${esc(ET.mitPunkt(l.b))}</b> ${esc(l.x)}</li>`).join('')}</ul>` : '<p class="note">Noch keine Befunde erhoben (Untersuchung, Anamnese).</p>'}
       </div></details>
       <div class="scitems">${def.type === 'toggle' ? items.map(it => `<button type="button" class="scb" data-k="${it.k}" aria-pressed="false">${esc(it.l)}<small>${it.pts > 0 ? '+' : ''}${String(it.pts).replace('.', ',')}</small></button>`).join('')
         : def.type === 'levels' ? items.map(it => `<div class="sclev"><span>${esc(it.l)}</span><div class="scopts">${it.opts.map((o, i) => `<button type="button" class="scb sm" data-k="${it.k}" data-i="${i}" aria-pressed="false">${esc(o[0])}<small>${o[1]}</small></button>`).join('')}</div></div>`).join('')
@@ -32822,7 +32830,7 @@ window.ET = window.ET || {};
       const o = opts[+v], p0 = o.pairs[0];
       pressAct(p0.a.id, p0.s, o.pairs.length > 1 ? o.pairs.map(p => ({ id: p.a.id, s: p.s, use: p.use })) : null);
     };
-    d.showModal(); if (!(window.matchMedia && matchMedia('(pointer: fine)').matches) && document.activeElement) document.activeElement.blur();
+    d.showModal(); ET.softFocus(null, d.querySelector('h2'));   // Kritik 21, F43: Überschrift statt gar kein Fokus
   }
   // ---------- Schritt 38: Untersuchung nach IPPAF (Thorax) / IAPPF (Abdomen) – jeder Schritt einzeln ----------
   const IAPPF_WARN = 'Abdomen nach IAPPF: erst auskultieren, dann palpieren und perkutieren – Tasten und Klopfen regt die Peristaltik an und verfälscht die Darmgeräusche.';
@@ -32848,7 +32856,7 @@ window.ET = window.ET || {};
       $('#xcancel').onclick = $('#xdone').onclick = (e) => { e.preventDefault(); d.close(); };
       const mo = d.querySelector('.xmore a'); if (mo) mo.onclick = () => d.close();
     };
-    draw(); d.showModal(); if (!(window.matchMedia && matchMedia('(pointer: fine)').matches) && document.activeElement) document.activeElement.blur();
+    draw(); d.showModal(); ET.softFocus(null, d.querySelector('h2'));
   }
   let actQ = '';
   const tradeOf = (dr) => { const x = (ET.DRUGS || []).find(y => y.id === dr); return x ? ET.tradeName(x, actQ) : ''; };   // „Dormicum“ findet Midazolam (Kritik 19, F2)
@@ -33045,7 +33053,7 @@ window.ET = window.ET || {};
     flash.forEach(k => { const el = map[k] && $('#nums ' + map[k]); if (el) { el.classList.add('num-flash'); el.addEventListener('animationend', () => el.classList.remove('num-flash'), { once: true }); } });   // eigene Klasse: .flash ist das Auswertungs-Panel (Impeccable Kritik 3, F1)
     // Protokoll: chronologisch, neueste Einträge unten (automatisch nach unten gescrollt)
     const fresh = r.shown || 0;
-    $('#log').innerHTML = r.log.length ? r.log.map((l, i) => `<li class="${l.kind}${i >= fresh ? ' new' : ''}"><span class="m">${pad2(l.m)}′</span><span>${l.b ? `<b>${esc(l.b)}.</b> ` : ''}${esc(l.x)}${l.ekg ? ' <button class="linkbtn" data-ekg="1">EKG ansehen</button>' : ''}</span></li>`).join('') : '<li class="empty">Noch keine Maßnahmen. Beginne mit der Lage.</li>';
+    $('#log').innerHTML = r.log.length ? r.log.map((l, i) => `<li class="${l.kind}${i >= fresh ? ' new' : ''}"><span class="m">${pad2(l.m)}′</span><span>${l.b ? `<b>${esc(ET.mitPunkt(l.b))}</b> ` : ''}${esc(l.x)}${l.ekg ? ' <button class="linkbtn" data-ekg="1">EKG ansehen</button>' : ''}</span></li>`).join('') : '<li class="empty">Noch keine Maßnahmen. Beginne mit der Lage.</li>';
     $('#log').scrollTop = $('#log').scrollHeight;
     // Leiste unter der Kopfzeile: letzter Eintrag; aufgeklappt das ganze Protokoll (neueste unten)
     const last = r.log[r.log.length - 1], lb = $('#logbar');
@@ -33054,7 +33062,7 @@ window.ET = window.ET || {};
       lb.className = 'logbar ' + (last ? last.kind + ' has' : '');
       $('#lastlog').innerHTML = last ? `<span class="lr">${esc(String(last.x || last.b).replace(/\.\s*$/, ''))}</span>${last.x && last.b ? ` <span class="ln">– ${esc(last.b)}</span>` : ''}` : 'Noch keine Maßnahmen.';
       const dr = $('#logdrop');
-      if (!dr.hidden) { dr.innerHTML = r.log.map(l => `<li class="${l.kind}"><span class="m">${pad2(l.m)}′</span><span>${l.b ? `<b>${esc(l.b)}.</b> ` : ''}${esc(l.x)}</span></li>`).join('') || '<li>Noch keine Maßnahmen.</li>'; dr.scrollTop = dr.scrollHeight; }
+      if (!dr.hidden) { dr.innerHTML = r.log.map(l => `<li class="${l.kind}"><span class="m">${pad2(l.m)}′</span><span>${l.b ? `<b>${esc(ET.mitPunkt(l.b))}</b> ` : ''}${esc(l.x)}</span></li>`).join('') || '<li>Noch keine Maßnahmen.</li>'; dr.scrollTop = dr.scrollHeight; }
     }
     $$('#log [data-ekg]').forEach(b => b.onclick = () => { const t = $('#twelve'); t.open = true; t.scrollIntoView({ behavior: 'smooth', block: 'center' }); });
     // Rückmeldung auf dem Bildschirm: was die letzte Maßnahme ergeben hat
@@ -33069,7 +33077,7 @@ window.ET = window.ET || {};
       const lang = lb && last.kind === 'info' && matchMedia('(max-width:899px)').matches && !logFits() ? last : null;   // Ergebnis länger als die Leiste oben: hier ganz zeigen (Kritik 19, F1)
       if (lang && !keep.includes(lang)) keep.push(lang);
       const more = neu.length - keep.length;
-      fb.innerHTML = keep.map(l => `<p class="${l.kind}${l.dose ? ' dose' : ''}${l === lang ? ' ganz' : ''}">${l.b ? `<b>${esc(l.b)}.</b> ` : ''}${esc(l.x)}</p>`).join('') + (more ? `<p class="fbmore">+${more} im Protokoll</p>` : '')
+      fb.innerHTML = keep.map(l => `<p class="${l.kind}${l.dose ? ' dose' : ''}${l === lang ? ' ganz' : ''}">${l.b ? `<b>${esc(ET.mitPunkt(l.b))}</b> ` : ''}${esc(l.x)}</p>`).join('') + (more ? `<p class="fbmore">+${more} im Protokoll</p>` : '')
         + (keep.some(l => l.iv) && !isDone('iv') && !isDone('io') ? '<button type="button" class="btn sm fbgo" id="fbiv">Venösen Zugang legen</button>' : '')   // Kritik 10, F8: nächster Schritt direkt im Hinweis
         + '<button type="button" class="fbx" aria-label="Schließen">×</button>';
       fb.hidden = false; fb.classList.remove('show'); void fb.offsetWidth; fb.classList.add('show');
@@ -33136,7 +33144,7 @@ window.ET = window.ET || {};
     return `<details class="dinstr hobef"><summary>Befunde ansehen</summary><div class="scinfo">
       ${mv && mv.innerHTML ? `<p class="minivit hovit">${mv.innerHTML}</p>` : ''}
       ${ek.length ? ekgHTML(ek[0], 0, ek) : ''}
-      ${bf.length ? `<ul class="scfind">${bf.slice(-10).map(l => `<li><span class="m">${pad2(l.m)}′</span> <b>${esc(l.b)}.</b> ${esc(l.x)}</li>`).join('')}</ul>` : '<p class="note">Noch keine Befunde erhoben (Untersuchung, Anamnese).</p>'}
+      ${bf.length ? `<ul class="scfind">${bf.slice(-10).map(l => `<li><span class="m">${pad2(l.m)}′</span> <b>${esc(ET.mitPunkt(l.b))}</b> ${esc(l.x)}</li>`).join('')}</ul>` : '<p class="note">Noch keine Befunde erhoben (Untersuchung, Anamnese).</p>'}
     </div></details>`;
   }
   // Kritik 14, F23: der Dialog sagt, was er ist (Diagnose + Ziel); SINNHAFT folgt in der Auswertung
@@ -33378,7 +33386,7 @@ window.ET = window.ET || {};
       <div class="stack">
         <details class="panel dall"${miss.length ? '' : ' open'}><summary><h3>Alle Bewertungspunkte <small>${items.filter(i => i.pts === i.max).length} von ${items.length} Kriterien voll erfüllt</small></h3></summary><ul class="checks">${items.map(checkLi).join('')}</ul></details>
         ${c.ekg12 && c.ekg12 !== 'normal' && EKG.INFARCT[c.ekg12] ? `<section class="panel"><h3>12-Kanal-EKG dieses Falls</h3><div class="strip zoomable" tabindex="0">${EKG.twelveSVG(c.ekg12)}</div><p class="note">${esc(EKG.INFARCT[c.ekg12].name)}</p></section>` : ''}
-        <details class="panel log dmore"><summary><h3>Dein Fallprotokoll <small>${r.log.length}</small></h3></summary><ol>${r.log.map(l => `<li class="${l.kind}"><span class="m">${pad2(l.m)}′</span><span>${l.b ? `<b>${esc(l.b)}.</b> ` : ''}${esc(l.x)}</span></li>`).join('') || '<li class="empty">Keine Maßnahmen.</li>'}</ol></details>
+        <details class="panel log dmore"><summary><h3>Dein Fallprotokoll <small>${r.log.length}</small></h3></summary><ol>${r.log.map(l => `<li class="${l.kind}"><span class="m">${pad2(l.m)}′</span><span>${l.b ? `<b>${esc(ET.mitPunkt(l.b))}</b> ` : ''}${esc(l.x)}</span></li>`).join('') || '<li class="empty">Keine Maßnahmen.</li>'}</ol></details>
         <details class="panel dmore"><summary><h3>Lernpunkte <small>${c.teach.length}</small></h3></summary><ul class="teach">${c.teach.map(t => `<li>${esc(t)}</li>`).join('')}</ul></details>
         ${r.hist.length > 1 && r.t > 0 ? `<details class="panel dmore"><summary><h3>Verlauf der Vitalwerte</h3></summary><p class="note">Tatsächliche Werte, auch wenn du sie nicht gemessen hast. Grün = Zielbereich.</p>
           <div class="lbl">Herzfrequenz /min</div>${trendSVG('hf', ...((c.ziel && c.ziel.hf) || [60, 100]))}
@@ -34144,7 +34152,7 @@ window.ET = window.ET || {};
       app().innerHTML = `<div class="pagehead"><h1>${esc(cfg.title)}</h1><p>${cfg.intro()}</p></div>
       ${cfg.lookup || cfg.contentFirst ? '' : ET.srsPanel ? ET.srsPanel(cfg.key, '#' + cfg.base + '/karten') : ''}
       ${cfg.noSingle || cfg.lookup || cfg.contentFirst ? '' : `<div class="row">${pickerHTML()}</div>`}
-      <div class="row"><input class="search" id="q" type="search" placeholder="${esc(cfg.searchPh)}" aria-label="Suchen"></div>${cfg.groups ? '<div class="row frow" id="dAllRow"><button type="button" class="btn sm" id="dAll">Alle Ordner öffnen</button></div>' : ''}
+      <div class="row"><input class="search" id="q" type="search" placeholder="${esc(cfg.searchPh)}" aria-label="Suchen"></div><div class="row frow" id="dVollRow" hidden><button type="button" class="btn sm" id="dVoll">Alle ${cfg.items.length} ${esc(cfg.many)} zeigen</button></div>${cfg.groups ? '<div class="row frow" id="dAllRow"><button type="button" class="btn sm" id="dAll">Alle Ordner öffnen</button></div>' : ''}
       <div class="drugs" id="items"></div>
       ${cfg.contentFirst && ET.srsPanel ? `<h2 class="sh deckh">Karteikarten ${esc(cfg.title)}</h2>${ET.srsPanel(cfg.key, '#' + cfg.base + '/karten')}` : ''}
       ${cfg.lookup ? `<section class="panel ueben" id="deckUeben"><h2 class="sh">Üben</h2><div class="row"><a class="btn sm" href="#${cfg.base}/karten">Karteikarten ${esc(cfg.title)}${deckN ? ` (${deckN})` : ''}</a>${cfg.uebenExtra ? cfg.uebenExtra() : ''}</div><p class="note">Fällige und neue Karten. Ein einzelner Eintrag: ganz unten „üben“.</p></section>` : ''}`;
@@ -34153,7 +34161,7 @@ window.ET = window.ET || {};
         const q = $('#q').value.trim().toLowerCase();
         const nm = (it) => q && (it.name + ' ' + (it.wirkstoff || '')).toLowerCase().includes(q);
         const list = cfg.items.filter(it => !q || JSON.stringify(it).toLowerCase().includes(q)).sort((x, y) => nm(y) - nm(x));
-        const nNm = list.filter(nm).length;
+        const nNm = list.filter(nm).length; $('#dVollRow').hidden = !q || list.length === cfg.items.length;   // Kritik 21, F34: von einem Eintrag (Link mit Suchbegriff) zu allen
         // Nachschlage-Modus: Inhalt → „Passend dazu“ → „Üben“ ganz unten
         const lookupHTML = (it) => { const can = learnable.includes(it), [lk, ln] = can ? learnedOf(it) : [0, 0]; return `<details class="panel drug" data-id="${it.id}" ${list.length === 1 || (nm(it) && nNm <= 2) ? 'open' : ''}><summary><h2 class="hb">${esc(it.name)}</h2><span>${esc(cfg.sub(it))}</span></summary>
           ${cfg.details(it)}${cfg.links ? cfg.links(it) : ''}${can ? `<section class="df ueben"><h3>Üben</h3><div class="row"><a class="btn primary sm" href="#${cfg.base}/karten/${it.id}">${esc(it.name)} üben</a><span class="note">${ln} Karten · ${lk}/${ln} gelernt · freies Üben, ändert keine Termine</span></div></section>` : ''}</details>`; };
@@ -34173,7 +34181,7 @@ window.ET = window.ET || {};
         const da = $('#dAll'); if (da) { const fs = () => $$('#items details.dfold'), lbl = () => { da.textContent = fs().some(f => !f.open) ? 'Alle Ordner öffnen' : 'Alle schließen'; };
           $('#dAllRow').hidden = !groups; da.onclick = () => { const on = fs().some(f => !f.open); fs().forEach(f => { f.open = on; }); lbl(); }; fs().forEach(f => f.addEventListener('toggle', lbl)); lbl(); }
       };
-      $('#q').oninput = draw;
+      $('#q').oninput = draw; $('#dVoll').onclick = () => { $('#q').value = ''; draw(); const s = $('#items summary'); if (s) s.focus({ preventScroll: true }); window.scrollTo(0, 0); };
       const shown = showId && cfg.items.find(it => it.id === showId);
       if (shown) $('#q').value = shown.name;
       if (!ET.keepSearch($('#q'), draw, { key: 'deck-' + cfg.key, skip: !!shown })) draw();   // Schritt 36.1: Begriff je Liste
@@ -34771,7 +34779,7 @@ window.ET = window.ET || {};
   // warm getönt mit Chips zu den Alternativen auf dem RTW (Bestückungsliste, keine SAA-Regel)
   // fehlt es an Bord: vor Kontraindikationen und Dosis (die Dosisbox ist bis ~700 px hoch); sonst (nur andere Konzentration/Form) direkt nach der Dosis
   const rtwTop = (d, first) => { const R = window.ET_RTW, t = R && R.drugs[d.id]; if (!t) return '';
-    const alt = (R.alt || {})[d.id]; if (!!alt !== first) return '';
+    const alt = (R.alt || {})[d.id]; if ((!!alt || (R.oben || []).includes(d.id)) !== first) return '';
     return `<div class="rtwtop${alt ? ' miss' : ''}"><span class="ii">${ET.ico('🚑')}</span><div><p><b>${esc(R.name)}:</b> ${esc(t)}</p>${alt ? `<div class="chips llinks rtwalt" role="group" aria-label="${esc(alt.l)}"><span>${esc(alt.l)}:</span>${alt.ids.map(i => einsatzLink({ id: i })).join('')}</div>` : ''}<p class="rtwsrc">Bestückungsliste, keine SAA-Regel</p></div></div>`; };
   function drugBody(d, p, fid, fs) {
     const sch = X.D[d.id] || [], sid = schemeOf(d, fid, fs);
@@ -35972,7 +35980,7 @@ window.ET = window.ET || {};
     const u = CUNDO.pop(); if (!u || !CR || CR.fin) return;
     const s = CR.s; CR = JSON.parse(u.st); CR.s = s;
     CR.sagt = CR.log.length; const fb = $('#cfbt'); if (fb) { clearTimeout(fb._t); fb.hidden = true; }
-    cprDraw(); const l = $('#clive'); if (l) l.textContent = `Rückgängig: ${u.label}. Zeit zurück auf ${mmss(CR.t)}.`;
+    cprDraw(); const l = $('#clive'); if (l) l.textContent = `Rückgängig: ${ET.mitPunkt(u.label)} Zeit zurück auf ${mmss(CR.t)}.`;
   }
   // Kritik 21, F6: Stand nach jeder Maßnahme sichern (ET.runde, wie Quiz und Skill) – Zurück, Tab-Wechsel oder Neuladen beenden den Megacode nicht mehr.
   // Rückgängig reicht nach der Rückkehr nur bis dorthin (wie beim Fall). neu(id) = beim Start einer Prüfung nichts Angefangenes weiterspielen.
@@ -36104,12 +36112,12 @@ window.ET = window.ET || {};
   // Kritik 20, F1: Rückmeldung wie im Fall – Fehler, Hinweise und ROSC ganz im Hinweis unten; am Handy auch lange Ergebnisse, die oben nicht in zwei Zeilen passen
   function cprSay() {
     const r = CR, neu = r.log.slice(r.sagt || 0), fb = $('#cfbt'); r.sagt = r.log.length; if (!fb || !neu.length) return;
-    const rank = { err: 0, warn: 1, good: 2 }, last = neu[neu.length - 1], t = (l) => `${l.b ? l.b + '. ' : ''}${l.x}`;
+    const rank = { err: 0, warn: 1, good: 2 }, last = neu[neu.length - 1], t = (l) => `${l.b ? ET.mitPunkt(l.b) + ' ' : ''}${l.x}`;
     const keep = neu.filter(l => l.kind !== 'info').sort((a, b) => rank[a.kind] - rank[b.kind]);
     if (last.kind === 'info' && matchMedia('(max-width:899px)').matches && !ET.logFits($('#clast'))) keep.push(last);
     clearTimeout(fb._t); const live = $('#clive'); if (live) live.textContent = keep.length ? '' : neu.map(t).join(' ');
     if (!keep.length) { fb.hidden = true; return; }
-    fb.innerHTML = keep.map(l => `<p class="${l.kind === 'good' ? 'info' : l.kind} ganz">${l.b ? `<b>${esc(l.b)}.</b> ` : ''}${esc(l.x)}</p>`).join('') + '<button type="button" class="fbx" aria-label="Schließen">×</button>';
+    fb.innerHTML = keep.map(l => `<p class="${l.kind === 'good' ? 'info' : l.kind} ganz">${l.b ? `<b>${esc(ET.mitPunkt(l.b))}</b> ` : ''}${esc(l.x)}</p>`).join('') + '<button type="button" class="fbx" aria-label="Schließen">×</button>';
     fb.hidden = false; fb.classList.remove('show'); void fb.offsetWidth; fb.classList.add('show');
     fb.querySelector('.fbx').onclick = (e) => { e.stopPropagation(); fb.hidden = true; };
     fb.onclick = () => { fb.hidden = true; cJump($('#clogp')); };
@@ -36138,7 +36146,7 @@ window.ET = window.ET || {};
     $$('#cmain [data-d]').forEach(b => b.onclick = () => cprDecide(b.dataset.d));
     const ce = $('#cycend'); if (ce) { ce.disabled = r.done.pads == null; ce.title = ce.disabled ? 'Zuerst Defi-Elektroden kleben' : ''; ce.onclick = cprAnalyse; }
     ['#cundo', '#cundo2'].forEach(id => { const ub = $(id); if (ub) { ub.disabled = !CUNDO.length; ub.title = CUNDO.length ? 'Rückgängig: ' + CUNDO[CUNDO.length - 1].label : 'Noch nichts rückgängig zu machen'; } });
-    $('#clog').innerHTML = r.log.map(l => `<li class="${l.kind === 'good' ? 'info' : l.kind}"><span class="m">${mmss(l.t)}</span><span>${l.b ? `<b>${esc(l.b)}.</b> ` : ''}${esc(l.x)}</span></li>`).join('') || '<li class="empty">Noch nichts passiert. Beginne mit der Prüfung von Bewusstsein und Atmung.</li>';
+    $('#clog').innerHTML = r.log.map(l => `<li class="${l.kind === 'good' ? 'info' : l.kind}"><span class="m">${mmss(l.t)}</span><span>${l.b ? `<b>${esc(ET.mitPunkt(l.b))}</b> ` : ''}${esc(l.x)}</span></li>`).join('') || '<li class="empty">Noch nichts passiert. Beginne mit der Prüfung von Bewusstsein und Atmung.</li>';
     $('#clog').scrollTop = $('#clog').scrollHeight;
     // Kritik 13, F12: Protokoll-Leiste oben wie im Fall (letzter Eintrag); Alarmierung nach der ersten Maßnahme zu (wie im Fall, F1)
     const last = r.log[r.log.length - 1], lb = $('#clogbar');
@@ -36221,7 +36229,7 @@ window.ET = window.ET || {};
     P.cprRuns.push({ id: s.id, pct, at: Date.now() }); if (P.cprRuns.length > 200) P.cprRuns.shift(); save();
     setTimeout(() => { if (ET.gameCheck) ET.gameCheck(); }, 50); // Abzeichen nach der Auswertung melden
     ET.runCleanup();
-    if (ET.praxisNach && ET.praxisNach(true, s.id, { mi: [...r.errs.filter(e => e.sev === 'err').map(e => e.w), ...items.filter(i => i.pts < i.max).sort((a, b) => (b.max - b.pts) - (a.max - a.pts)).map(i => i.label)].slice(0, 6), lg: r.log.slice(-60).map(l => `${mmss(l.t)} ${l.b ? l.b + '. ' : ''}${l.x}`) })) return;   // praktische Prüfung: erst das Fachgespräch
+    if (ET.praxisNach && ET.praxisNach(true, s.id, { mi: [...r.errs.filter(e => e.sev === 'err').map(e => e.w), ...items.filter(i => i.pts < i.max).sort((a, b) => (b.max - b.pts) - (a.max - a.pts)).map(i => i.label)].slice(0, 6), lg: r.log.slice(-60).map(l => `${mmss(l.t)} ${l.b ? ET.mitPunkt(l.b) + ' ' : ''}${l.x}`) })) return;   // praktische Prüfung: erst das Fachgespräch
     const algo = ALGOS.find(a => a.id === (s.mode === 'pls' ? 'pls' : 'als'));
     app().innerHTML = `<div class="pagehead"><a class="btn ghost sm" href="#/reanimation/megacode">← Megacode</a><h1>Auswertung: ${esc(s.title)}</h1></div>
     <div class="result"><div class="stack">
@@ -36234,7 +36242,7 @@ window.ET = window.ET || {};
     </div><div class="stack">
       <section class="panel"><h2 class="sh">Bewertung</h2><ul class="checks">${items.map(i => { const cl = i.pts === i.max ? 'ok' : i.pts > 0 ? 'part' : 'no'; return `<li class="${cl}"><span class="ic">${cl === 'ok' ? '✓' : cl === 'part' ? '◐' : '✗'}</span><span>${esc(i.label)}${i.why ? `<span class="why">${esc(i.why)}</span>` : ''}</span><span class="pts">${i.pts}/${i.max}</span></li>`; }).join('')}</ul></section>
       ${r.errs.length ? `<section class="panel"><h2 class="sh">Fehler & Hinweise</h2><ul class="checks">${r.errs.map(e => `<li class="${e.sev === 'err' ? 'no' : 'part'}"><span class="ic">${e.sev === 'err' ? '✗' : '!'}</span><span>${esc(e.w)}</span><span class="pts">${e.sev === 'err' ? '−2' : ''}</span></li>`).join('')}</ul></section>` : ''}
-      <section class="panel log"><h2 class="sh">Protokoll</h2><ol>${r.log.map(l => `<li class="${l.kind === 'good' ? 'info' : l.kind}"><span class="m">${mmss(l.t)}</span><span>${l.b ? `<b>${esc(l.b)}.</b> ` : ''}${esc(l.x)}</span></li>`).join('')}</ol></section>
+      <section class="panel log"><h2 class="sh">Protokoll</h2><ol>${r.log.map(l => `<li class="${l.kind === 'good' ? 'info' : l.kind}"><span class="m">${mmss(l.t)}</span><span>${l.b ? `<b>${esc(ET.mitPunkt(l.b))}</b> ` : ''}${esc(l.x)}</span></li>`).join('')}</ol></section>
     </div></div>`;
     $('#cagain').onclick = (e) => { e.preventDefault(); cprStart(s); cprRender(); document.body.classList.add('playing'); };
     if (ET.examBar) ET.examBar();
@@ -37219,7 +37227,8 @@ window.ET = window.ET || {};
   // zuletzt angefangene Runde; die Sichtung hat einen eigenen Zwischenstand (Kritik 21, F22)
   const angefangen = () => [ET.runde.neueste(), ET.siOffen ? ET.siOffen() : null].filter(Boolean).sort((a, b) => b.at - a.at)[0] || null;
   let PLAN = null;
-  function todayHTML(first, skip) {   PLAN = null;   // first = erster Besuch: nur eine Empfehlung (Impeccable Kritik 2, F4); skip = Link, der schon als Knopf oben steht
+  function todayHTML(first, skip, haupt) {   PLAN = null;   // haupt = mit Lernplan: nächster Punkt als Hauptknopf
+      // first = erster Besuch: nur eine Empfehlung (Impeccable Kritik 2, F4); skip = Link, der schon als Knopf oben steht
     const t0 = DAY0();
     const runs = P.runs.filter(r => r.at >= t0).length, cpr = (P.cprRuns || []).filter(r => r.at >= t0).length;
     const ans = Object.values(P.lern || {}).filter(x => x.last >= t0).length;
@@ -37231,7 +37240,7 @@ window.ET = window.ET || {};
     // angefangene Runde (Quiz, EKG, Skill, Sichtung …) zuerst, nur „Nacharbeiten“ nach einem schwachen Fall steht davor (Kritik 19, F5)
     const w = angefangen(), wr = w && [w.h, w.ic, 'Weitermachen: ' + w.t, w.d];
     // Lernplan (js/plan.js): eigene Tagesliste statt der Empfehlungen; nach einem schwachen Fall bleibt „Nacharbeiten“ dabei
-    const na = recommendations().find(r => r.x === 'nach'), pl = ET.planToday && ET.planToday(erl, [na && [na.h, na.i, na.t, na.d], wr].filter(Boolean)); if (pl) { PLAN = pl; return pl.html; }
+    const na = recommendations().find(r => r.x === 'nach'), pl = ET.planToday && ET.planToday(erl, [na && [na.h, na.i, na.t, na.d], wr].filter(Boolean), haupt); if (pl) { PLAN = pl; return pl.html; }
     const sv = ET.savedCase && ET.savedCase();   // Kritik 21, F26: der laufende Fall steht schon oben als „Fall fortsetzen“
     const recs = recommendations().filter(r => r.h !== '#/karten/lernen' && r.h !== '#/luecken/lernen' && r.h !== skip && !(sv && r.h === sv.href) && !(w && r.h === w.h)).slice(0, first ? 1 : w ? 2 : 3);
     return `<section class="panel today"><h2>${first ? 'Als Nächstes' : 'Heute empfohlen'}</h2>
@@ -37246,7 +37255,7 @@ window.ET = window.ET || {};
       ${ET.hubRows([
         // hervorgehoben wird, wo Arbeit fällig ist (Impeccable Kritik 4, F36); Gesamtzahl der Karten steht im Profil
         ['#/luecken', '🧩', 'Wissenslücke', gn ? `${gd} fällig · ${gn} Fehler gespeichert` : 'Noch keine Fehler – Falsches landet automatisch hier', null, gd ? 'hl' : ''],   // Kritik 10, F12: Zahl steht in der Zeile, kein zweites Badge
-        ['#/karten/lernen', '🃏', n ? `Karteikarten lernen (${n})` : 'Karteikarten lernen', `${s.due} fällig · ${s.fresh} neu heute`, null, !gd && n ? 'hl' : '']
+        ['#/karten/lernen', '🃏', n ? `Karteikarten lernen (${n})` : 'Karteikarten lernen', `${s.due} fällig · ${s.fresh} neu heute`, null, !gd && n && !PLAN ? 'hl' : '']
       ])}
       <details class="decks"><summary>Alle Decks (${decks.length})</summary>
         ${ET.deckRows(decks.map(([k, ic, name]) => [k, ic, name]), false)}
@@ -37274,23 +37283,21 @@ window.ET = window.ET || {};
     // mit Lernplan ist der nächste offene Punkt der Hauptknopf (Kritik 15, F25)
     const lastBtn = lastCase ? `<a class="btn ${retry && !kr ? 'primary ' : ''}big" href="#/fall/${lastCase.id}" id="lastCase" title="Den zuletzt gespielten Fall noch einmal spielen"><span>${retry ? 'Nochmal' : 'Letzter Fall'}: ${esc(lastCase.title)}${retry ? ` <small>(${lastRun.pct}&nbsp;%)</small>` : ''}</span></a>` : '';
     const pn = !kr && !sv && !ptag && !welcome && ET.planNext ? ET.planNext() : null, plan = !!(pn || (ET.planNext && ET.planNext()));
-    const pnBtn = pn && !pn.fertig ? `<div class="row"><a class="btn primary big" href="${pn.h}" id="plnext"><span><b>${esc(pn.t)}</b><small>Als Nächstes in deinem Lernplan</small></span></a></div>` : '';
     app().innerHTML = `<div class="pagehead"><h1>Heute</h1></div>
     ${welcome ? `<section class="panel welcome" id="welcome"><h2>Willkommen im EinsatzTrainer</h2>
       <p>Du übst Fälle wie echte Einsätze nach SAA/BPR 2025: Alarmierung lesen, einschätzen, handeln, übergeben. Ein Fall dauert 5–10 Minuten, danach siehst du deine Bewertung.</p>
       <div class="row"><a class="btn primary" href="#/fall/${firstCase.id}" id="welcomeGo">Ersten Fall spielen</a><button type="button" class="btn ghost sm" id="welcomeOk">Später</button></div>
       <p class="note">Fehler landen automatisch in der Wissenslücke. Alles im Überblick: <a href="#/anleitung">So funktioniert's</a></p>
       <p class="note wlinks">Im Dienst nachschlagen: <a href="#/einsatz-ordner">Einsatz</a> · Wissen auffrischen: <a href="#/wissen">Wissen</a></p></section>` : ''}
-    ${kr}${pnBtn}${sv && (plan || ptag) ? `<div class="row qact">${resume}</div>` : ''}${welcome || plan || ptag ? '' : `<div class="row qact">${resume}${firstBtn}${retry ? lastBtn : ''}<a class="btn ${sv || retry || firstBtn || kr ? '' : 'primary '}big" href="#/fall/zufall" id="heroDice" title="Zufälliger Fall ohne Titel und Diagnose – wie eine echte Alarmierung">Zufallsfall</a>${!sv && lastCase && !retry ? lastBtn : ''}</div>${ET.lastDebLink && !sv ? `<p class="note">${ET.lastDebLink()}</p>` : ''}`}
+    ${kr}${sv && (plan || ptag) ? `<div class="row qact">${resume}</div>` : ''}${welcome || plan || ptag ? '' : `<div class="row qact">${resume}${firstBtn}${retry ? lastBtn : ''}<a class="btn ${sv || retry || firstBtn || kr ? '' : 'primary '}big" href="#/fall/zufall" id="heroDice" title="Zufälliger Fall ohne Titel und Diagnose – wie eine echte Alarmierung">Zufallsfall</a>${!sv && lastCase && !retry ? lastBtn : ''}</div>${ET.lastDebLink && !sv ? `<p class="note">${ET.lastDebLink()}</p>` : ''}`}
     ${P.fsrsNotice ? `<section class="panel backupbar" id="fsrsNote"><span>🃏 <b>Karteikarten neu: Planung wie bei Anki.</b> Nach „Antwort zeigen“ bewertest du mit Nochmal / Schwer / Gut / Einfach. Der alte Kartenstand wurde gesichert (Profil → Einstellungen), die Karten beginnen neu – dein Level bleibt.</span>
       <span class="row"><a class="btn primary sm" href="#/karten">Karten ansehen</a><button class="btn ghost sm" id="fsrsOk">OK</button></span></section>` : ''}
-    ${welcome ? '' : `<div class="homegrid">${ptag ? ET.planTag(tl) : todayHTML(false, firstBtn ? `#/fall/${firstCase.id}` : null)}
+    ${welcome ? '' : `<div class="homegrid">${ptag ? ET.planTag(tl) : todayHTML(false, firstBtn ? `#/fall/${firstCase.id}` : null, !!(pn && !pn.fertig))}
     ${ptag && tl === 0 ? '' : reviewHTML()}</div>`}
     ${!welcome && plan && !ptag ? `<div class="row qact qlater">${sv ? '' : firstBtn.replace('btn primary', 'btn') || (lastCase ? `<a class="btn big" href="#/fall/${lastCase.id}" id="lastCase"><span>${retry ? 'Nochmal' : 'Letzter Fall'}: ${esc(lastCase.title)}</span></a>` : '')}<a class="btn big" href="#/fall/zufall" id="heroDice" title="Zufälliger Fall ohne Titel und Diagnose">Zufallsfall</a></div>` : ''}
     ${welcome || !(ET.backupDue && ET.backupDue()) ? '' : `<div class="homeprof">${ET.hubRows([['#/profil', '💾', 'Lernstand sichern', 'Letzte Sicherung fehlt oder ist älter als 7 Tage – eine Datei genügt, z.B. per Messenger an dich selbst.', null, 'hl']])}</div>`}
 `;
     if (PLAN) PLAN.bind();
-    if (pn && pn.go && $('#plnext')) $('#plnext').onclick = (e) => { e.preventDefault(); pn.go(); };
     if ($('#heroDice')) $('#heroDice').onclick = () => { if (ET.fcNewBlind) ET.fcNewBlind(); };   // immer ein neuer Zufallsfall
     if ($('#welcomeOk')) $('#welcomeOk').onclick = () => { P.welcomeDone = 1; ET.save(false); render(); };
     if ($('#fsrsOk')) $('#fsrsOk').onclick = () => { delete P.fsrsNotice; ET.save(false); render(); };
@@ -37816,7 +37823,8 @@ window.ET = window.ET || {};
         ${oral ? '' : `<p class="klab" id="kart">Wie antwortest du?</p><div class="kmode" role="group" aria-labelledby="kart">${chips()}</div>`}
         <div class="row"><button type="button" class="btn primary big" id="kstart">Jetzt starten</button></div></section>
       ${gleich(o.min) ? `<p class="note">Noch offen: ${esc(runName(gleich(o.min)))}, ${stand(gleich(o.min))}. Beim Start wirst du gefragt, ob du sie verwerfen willst.</p>` : ''}`;
-    bindChips(null); $('#kstart').onclick = async () => { if (await frei(o.min)) setze(o); };
+    bindChips(null); if (ET.pageChanged) ET.pageChanged();   // Kritik 21, F41: Titel und Fokus auch, wenn die Daten erst geladen werden
+    $('#kstart').onclick = async () => { if (await frei(o.min)) setze(o); };
   });
   // „In der App / Auf Papier“; nach dem Umschalten bleibt der Fokus auf dem gewählten Knopf (F65)
   const chips = () => `<button type="button" class="chip${K().papier ? '' : ' on'}" aria-pressed="${!K().papier}" data-pap="0">In der App</button><button type="button" class="chip${K().papier ? ' on' : ''}" aria-pressed="${!!K().papier}" data-pap="1">Auf Papier</button>`;
@@ -38424,7 +38432,7 @@ window.ET = window.ET || {};
     return new Set(subs.concat(m.flatMap(x => PR.module[x].lern || [])));
   });
   const karten = (o) => { const q = ET.SRS.queue(null), g = o.n - (q.learn.length + q.review.length + q.fresh.length); return g > 0 ? `${Math.min(g, o.z)} von ${o.z} geschafft` : o.d; };   // o.n = Karten zu Tagesbeginn
-  const row = (o) => [href(o), o.ok ? '✅' : ICON[o.k], o.t, o.ok ? 'erledigt' : `${o.k === 'karten' ? karten(o) : o.d} · etwa ${o.min} Minuten`, null, o.ok ? 'pldone' : ''];
+  const row = (o, i, l, jetzt) => [href(o), o.ok ? '✅' : ICON[o.k], o.t, o.ok ? 'erledigt' : `${jetzt === o ? 'Als Nächstes · ' : ''}${o.k === 'karten' ? karten(o) : o.d} · etwa ${o.min} Minuten`, null, o.ok ? 'pldone' : jetzt === o ? 'plnow' : ''];
   // Antippen startet Prüfungsaufgaben direkt (ohne Umweg über die Modulseite)
   const los = (o) => ({ aufgaben: () => ET.klBegin(15, o.ref), praxis: () => K().praxis ? null : ET.praxisStart([['innere', 'trauma', 'rea', 'vier'][(K().praxisH || []).length % 4]]) })[o.k];
   function bind(list, sel) {
@@ -38496,11 +38504,11 @@ window.ET = window.ET || {};
   });
 
   // „Heute“: Tagesliste statt der allgemeinen Empfehlungen, sobald es einen Plan gibt
-  ET.planToday = (erledigt, extra) => {   // extra = weitere Zeilen: „Nacharbeiten“ nach einem schwachen Fall, angefangene Runde
-    if (!plan()) return null; const it = heute(), ph = phase(), n = left(), ok = it.filter(o => o.ok).length;
+  ET.planToday = (erledigt, extra, haupt) => {   // haupt: der nächste offene Punkt ist der blaue Hauptknopf der Seite (Kritik 21, F21: vorher stand er doppelt da); extra = weitere Zeilen: „Nacharbeiten“ nach einem schwachen Fall, angefangene Runde
+    if (!plan()) return null; const it = heute(), ph = phase(), n = left(), ok = it.filter(o => o.ok).length, jetzt = haupt ? it.find(o => !o.ok) : null;
     const gross = woche(ph).filter(o => !o.ok && o.min > plan().min && !it.some(x => x.k === o.k));   // passt nicht in einen normalen Lerntag
     return { html: `<section class="panel today" id="pltag"><h2>Dein Plan für heute</h2><p class="note">${PH[ph][0]}${n > 0 ? ` · noch ${n} ${n === 1 ? 'Tag' : 'Tage'}` : ''} · ${ok} von ${it.length} erledigt</p>${erledigt || ''}
-      ${it.length || (extra || []).length ? `<div class="recs">${ET.hubRows([...it.map(row), ...(extra || [])])}</div>` : '<p class="note">Heute ist nichts fällig.</p>'}${it.length && ok === it.length ? '<p class="verdict">✓ Für heute geschafft.</p>' : ''}${gross.length ? `<p class="note">Diese Woche noch einplanen: ${gross.map(o => `${esc(o.t)} (${o.min} Minuten)`).join(', ')}.</p>` : ''}<p class="note"><a class="pmore" href="#/pruefung/plan">Ganzen Lernplan ansehen →</a></p></section>`, bind: () => bind(it, '#pltag') }; };
+      ${it.length || (extra || []).length ? `<div class="recs">${ET.hubRows([...it.map(o => row(o, 0, 0, jetzt)), ...(extra || [])])}</div>` : '<p class="note">Heute ist nichts fällig.</p>'}${it.length && ok === it.length ? '<p class="verdict">✓ Für heute geschafft.</p>' : ''}${gross.length ? `<p class="note">Diese Woche noch einplanen: ${gross.map(o => `${esc(o.t)} (${o.min} Minuten)`).join(', ')}.</p>` : ''}<p class="note"><a class="pmore" href="#/pruefung/plan">Ganzen Lernplan ansehen →</a></p></section>`, bind: () => bind(it, '#pltag') }; };
   // Nächster offener Punkt des Tages: Karte „Als Nächstes“ im Tab Prüfung und Hauptknopf auf „Heute“ (F25)
   ET.planNext = () => { if (!plan() || phase() === 'vorbei') return null; const it = heute(), o = it.find(x => !x.ok);
     if (!o) return { fertig: 1, t: 'Für heute geschafft', d: `${it.length} von ${it.length} Punkten erledigt. Alles Weitere ist freiwillig.`, l: 'Lernplan ansehen', h: '#/pruefung/plan' };
@@ -38952,7 +38960,7 @@ window.ET = window.ET || {};
         ${(() => { const t = (P.klausur || {}).t || {}, ids = Object.keys(t), all = Object.values((window.ET_PRUEF || { module: {} }).module).reduce((s, m) => s + (m.n || 0), 0), si = ids.filter(k => (t[k].g || []).length >= 2).length;
           return sec('aufgaben', '⚖️', 'Offene Prüfungsaufgaben', `${ids.length}/${all} geübt · ${si} sicher`, all ? si / all * 100 : 0, `<p>Sicher ist eine Aufgabe, wenn du sie an zwei Tagen mit mindestens 70 % gelöst hast.</p><p><a href="#/pruefung">Zum Tab Prüfung</a></p>`); })()}
         ${sec('pruefung', '📝', 'Schnelltest', lastExam ? `zuletzt ${lastExam.total} % · ${lastExam.pass ? 'am Trainingsziel' : 'noch nicht am Trainingsziel'}` : 'noch keine', lastExam ? lastExam.total : null,
-          exams.length ? `<ul class="checks">${exams.slice().reverse().slice(0, 5).map(h => `<li class="${h.pass ? 'ok' : 'no'}"><span class="ic">${h.pass ? '✓' : '✗'}</span><span>${new Date(h.at).toLocaleDateString('de-DE')}<span class="why">Fall ${h.case} % · Fragen ${h.quiz} % · Megacode ${h.cpr} %</span></span><span class="pts">${h.total} %</span></li>`).join('')}</ul>` : '<p class="empty">Noch keine Simulation. <a href="#/pruefung">Jetzt starten</a></p>')}
+          exams.length ? `<ul class="checks">${exams.slice().reverse().slice(0, 5).map(h => `<li class="${h.pass ? 'ok' : 'no'}"><span class="ic">${h.pass ? '✓' : '✗'}</span><span>${new Date(h.at).toLocaleDateString('de-DE')}<span class="why">Fall ${h.case} % · Fragen ${h.quiz} % · Megacode ${h.cpr} %</span></span><span class="pts">${h.total} %</span></li>`).join('')}</ul>` : '<p class="empty">Noch kein Schnelltest. <a href="#/pruefung/simulation">Zum Schnelltest</a></p>')}
         ${sec('letzte', '📋', 'Letzte Fälle', runs.length ? `${runs.length} zuletzt gespielt` : 'noch keine', null,
           runs.length ? `<ul class="checks zl">${runs.map(r => { const c = CASES.find(x => x.id === r.id); return `<li class="${r.pct >= 85 ? 'ok' : r.pct >= 65 ? 'part' : 'no'}"><span class="ic">•</span><span>${c && ET.fcDebAt && ET.fcDebAt(r.id, r.at) ? `<a href="#/fall/${r.id}/auswertung/${r.at}">${esc(c.title)}</a>` : esc(c ? c.title : r.id)}<span class="why">${new Date(r.at).toLocaleString('de-DE', { dateStyle: 'short', timeStyle: 'short' })} · ${r.t} min · ${r.err} Fehler</span></span><span class="pts">${r.pct} %</span></li>`; }).join('')}</ul>` : '<p class="empty">Noch keine Fälle gespielt.</p>')}
         </div>

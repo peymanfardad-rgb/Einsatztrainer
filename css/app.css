@@ -2004,11 +2004,10 @@ details.kbvoll{border:0;border-top:1px solid var(--line);border-radius:0;padding
 .pbar{position:relative;display:block;height:6px;border-radius:99px;background:var(--line);overflow:hidden}.pbar i{position:absolute;inset:0 auto 0 0;background:color-mix(in srgb,var(--accent) 45%,var(--line));border-radius:99px}.pbar i.ok{background:var(--good)}
 .pschw{margin-left:4px;background:var(--warn-soft);color:var(--warn)}.pteil b{flex-wrap:wrap}
 #pselbst .ptimes{margin-top:4px}.pwie{margin:0;max-width:68ch}
-#plnext{width:100%;text-align:left;justify-content:flex-start;height:auto;padding:10px 22px;line-height:1.3}#plnext b,#plnext small{display:block}#plnext small{font-weight:500;font-size:.86rem;margin-top:2px}
 .qlater{margin-top:14px}
 body.ptag .tabbar .badge,body.ptag .nav .badge{display:none}
 .klage>p,.ktask>p{max-width:72ch}
-@media (min-width:760px){#plnext{width:auto}.pteile .hubl{grid-template-columns:1fr}}
+@media (min-width:760px){.pteile .hubl{grid-template-columns:1fr}}
 
 /* Kritik 16, Teil 1: Fokus auf Überschriften ohne Rahmen, eigene Antwort im Ergebnis */
 .ktask h2[tabindex="-1"]:focus{outline:none}
@@ -2123,7 +2122,7 @@ label.field:has(>input[type=checkbox]){min-height:44px;margin:0}
 .dplan small{font-size:.75rem}   /* F46 */
 .opt{min-height:44px}.drug .kitop>summary{min-height:44px;align-items:center}   /* F47 */
 .case-top{flex-wrap:wrap}   /* F43 */
-@media (max-width:340px){.casebar{gap:6px;padding-inline:8px}.casebar .btn{padding:0 4px;font-size:.88rem}.folder>summary .note{flex:0 1 auto}}   /* F42, F44 */
+@media (max-width:340px){.casebar{gap:6px;padding-inline:8px}.casebar .btn{padding:0 4px;font-size:.88rem}}@media (max-width:430px){.folder>summary .note{flex:0 1 auto}}   /* F42, F44 */
 body.read #app :is(.lmerke,.lfallen,.labw) ul,body.read #app>p.note{max-width:72ch}   /* F50 */
 .checks li>span:not(.ic,.pts){min-width:0;overflow-wrap:break-word}.result>*{min-width:0}   /* lange Fachwörter machen die Auswertung bei 320 px nicht breiter */
 @media (max-width:340px){.ptab :is(th,td){padding-inline:4px}.ptab th{white-space:normal}}
@@ -2172,3 +2171,8 @@ details.tf>summary{display:grid;grid-template-columns:28px minmax(0,1fr) auto au
 /* 1.218.0 (Kritik 21, F29): Volumen als zweite Zeile in der gewählten Anwendung */
 .dsch .chip.on{display:block;border-radius:22px}.dsch .chip.on .cdose{display:inline-block}
 .cvol{display:block;font-weight:500;line-height:1.3;margin-top:2px}
+/* 1.219.0 (Kritik 21, F21): nächster Punkt im Lernplan ist der Hauptknopf auf Heute, statt doppelt darüber zu stehen */
+.hrow.plnow{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}.hrow.plnow :is(.why,.go){color:var(--accent-ink)}.hrow.plnow .ti{background:var(--surface)}
+/* F23: „Nächste Frage“ klebt auf dem Handy über der Tab-Leiste – volle Breite und deckend, der Text läuft nicht mehr dahinter durch */
+.fb.ok{--fbbg:var(--good-soft)}.fb.no{--fbbg:var(--bad-soft)}
+@media (max-width:759px){#app .fb{overflow:clip}#app #nq{width:100%;box-shadow:0 10px 0 10px var(--fbbg,var(--surface))}}

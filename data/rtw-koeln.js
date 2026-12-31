@@ -9,7 +9,7 @@ window.ET_RTW = {
   name: 'RTW Köln',
   src: 'Bestückungslisten BF Köln (Medikamentenliste RTW V.2.6, Bestückung RTW V.2.2, Notfallrucksack V.1.3, Kindernotfalltasche V.1.3)',
   drugs: {
-    ass: 'ASS 500 mg als Granulat bzw. Kautablette (bevorzugt) und als Pulver i.v. – i.v. nur, wenn oral nicht möglich.',
+    ass: 'ASS 500 mg als Granulat, Kautablette und Pulver i.v. Die Kölner Medikamentenliste bevorzugt oral (i.v. nur, wenn oral nicht möglich ist). Die BPR ACS nennt ASS i.v. (S. 117), die SAA beides (S. 43). Für 200 mg oral ist nur 500 mg an Bord: Klär auf der Wache, wie ihr abmesst.',
     atropin: 'Atropin 0,5 mg/ml.',
     dimenhydrinat: 'Dimenhydrinat nur als Ampulle 62 mg / 10 ml, keine Zäpfchen.',
     esketamin: 'Esketamin nur 50 mg / 2 ml (25 mg/ml) – in der Liste als „neue Konzentration“ markiert; keine 5-mg/ml-Ampulle an Bord.',
@@ -27,6 +27,8 @@ window.ET_RTW = {
   // Kritik 21, F1/F3: welche Konzentration (Menge je ml, wie conc in data/dosis.js) an Bord ist – nur wo die SAA mehrere nennt.
   // Der Dosisrechner zeigt dieses Volumen zuerst („bei 5 mg/ml (RTW)“) und die anderen als „nicht an Bord“.
   conc: { atropin: 0.5, esketamin: 25, heparin: 5000, ipra: 0.25, midazolam: 5 },
+  // Kritik 21, F36: Hinweis schon an der Wahl des Weges (vor Kontraindikationen und Dosis), weil er den Weg betrifft
+  oben: ['ass'],
   // Kritik 14, F3: nicht an Bord → Alternativen auf dem RTW (Chips direkt unter der Dosis); l = Beschriftung vor den Chips
   alt: {
     fentanyl: { l: 'Analgesie auf dem RTW', ids: ['nalbuphin', 'esketamin', 'paracetamol'] },
