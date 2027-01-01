@@ -7002,15 +7002,17 @@ window.ET_RTW = {
  *   l  Medikament 'id' oder 'id:anwendung' (Anwendung aus data/dosis.js, wird am Treffer gleich geöffnet: „Asthma“ → Prednisolon 80 mg,
  *      nicht die 250 mg der Anaphylaxie) oder ein Link '#/…' (Algorithmus, Score, Maßnahme, Krankheitsbild; steht vor den Medikamenten).
  *      Jedes Medikament, das im BPR dieser Seite genannt ist (data/drugs.js, Liste BPR), steht hier – der Selbsttest prüft das.
- * MEHR: weitere Suchwörter für einzelne Einträge (Link → Wörter).
+ * MEHR: weitere Suchwörter für einzelne Einträge (Link → Wörter): Leitsymptome, Reanimation, invasive Maßnahmen.
+ * KRANK: Alltagswörter je Krankheitsbild und Verdachtsdiagnose (id aus data/krankheitsbilder bzw. data/klinbilder; gleiche id = gilt für beide).
+ *   Nur Wörter, die jemand sucht und die nicht schon im Titel stehen. Sie zählen vor Treffern, die nur irgendwo im Text stehen.
  * FAELLE: Suchwörter je Fall (id → Kürzel, Zweitnamen, Alltagswörter), nur für die Suche im Tab Training → Fälle. Titel, Alarmierung,
  *   Szene, Diagnose und BPR-Name sind schon im Index – hier steht nur, was dort fehlt.
  * FREMD: Wirkstoffe ohne SAA, die ähnlich klingen – statt „Meintest du …“ kommt ein klarer Hinweis.
  */
 window.ET_SUCH = {
   THEMEN: [
-    { s: 85, w: 'Reanimation Kreislaufstillstand Herzstillstand Herz-Kreislauf-Stillstand CPR ALS Kammerflimmern VF pVT Asystolie PEA', z: 'Erwachsene', l: ['#/reanimation/zeige/als', 'adre:rea', 'amiodaron:rea', 'lidocain:rea'] },
-    { s: 87, w: 'Reanimation Kinderreanimation Kreislaufstillstand Herzstillstand Herz-Kreislauf-Stillstand CPR PLS', z: 'Kind Kinder Säugling Saeugling Baby', l: ['#/reanimation/zeige/pls', 'sauerstoff', 'adre:rea', 'amiodaron:rea', 'lidocain:rea'] },
+    { s: 85, w: 'Reanimation Wiederbelebung Kreislaufstillstand Herzstillstand Herz-Kreislauf-Stillstand CPR ALS Kammerflimmern VF pVT Asystolie PEA', z: 'Erwachsene', l: ['#/reanimation/zeige/als', 'adre:rea', 'amiodaron:rea', 'lidocain:rea'] },
+    { s: 87, w: 'Reanimation Wiederbelebung Kinderreanimation Kreislaufstillstand Herzstillstand Herz-Kreislauf-Stillstand CPR PLS', z: 'Kind Kinder Säugling Saeugling Baby', l: ['#/reanimation/zeige/pls', 'sauerstoff', 'adre:rea', 'amiodaron:rea', 'lidocain:rea'] },
     { s: 91, w: 'Reanimation Neugeborenenreanimation Kreislaufstillstand CPR NLS', z: 'Neugeborenes Neugeborene Säugling Saeugling Baby', l: ['#/reanimation/zeige/nls', 'adre:rea'] },
     { s: 96, w: 'Dyspnoe Atemnot Luftnot', l: ['#/leitsymptome/zeige/dyspnoe', 'sauerstoff'] },
     { s: 98, w: 'Blutung Blutungen Verbluten Hämorrhagie hämorrhagischer', z: 'Kritische Starke Schock Trauma', l: ['#/leitsymptome/zeige/blutung', 'vel', 'txa'] },
@@ -7018,7 +7020,7 @@ window.ET_SUCH = {
     { s: 106, w: 'Schock Volumenmangel Hypovolämie', l: ['#/leitsymptome/zeige/schock', 'vel'] },
     { s: 113, w: 'A-Problem Atemwegsverlegung Zungenschwellung', z: 'Erwachsene', l: ['sauerstoff', 'adre:neb'] },
     { s: 114, w: 'Aortensyndrom Aortendissektion Dissektion Aortenaneurysma', z: 'Akutes', l: ['sauerstoff', 'urapidil'] },
-    { s: 116, w: 'ACS STEMI NSTEMI OMI Herzinfarkt Myokardinfarkt Infarkt Koronarsyndrom Angina', z: 'Akutes Pectoris', l: ['ass:iv', 'heparin', 'morphin', 'dimenhydrinat:iv', 'metoprolol', 'midazolam:analgo', 'sauerstoff'] },
+    { s: 116, w: 'ACS STEMI NSTEMI OMI Herzinfarkt Myokardinfarkt Infarkt Koronarsyndrom Angina', z: 'Akutes Pectoris', l: ['#/leitsymptome/zeige/brustschmerz', 'ass:iv', 'heparin', 'morphin', 'dimenhydrinat:iv', 'metoprolol', 'midazolam:analgo', 'sauerstoff'] },
     { s: 118, w: 'Anaphylaxie Allergie allergisch allergische anaphylaktischer Insektenstich Wespenstich Bienenstich', z: 'Schock Reaktion', l: ['adre:im', 'sauerstoff', 'vel', 'dimetinden', 'predni:anaph', 'salbu'] },
     { s: 120, w: 'Gefäßverschluss Beinischämie', z: 'Arterieller Verschluss', l: ['heparin'] },
     { s: 121, w: 'Tracheostoma Trachealkanüle', l: ['sauerstoff'] },
@@ -7044,11 +7046,55 @@ window.ET_SUCH = {
     { s: 161, w: 'Verbrennung Verbrennungen Verbrühung Brandverletzung VKOF', z: 'Thermische Verletzung', l: ['vel', '#/krankheitsbilder/zeige/verbrennung'] }
   ],
   MEHR: {
-    '#/invasiv/pacer': 'Pacer Pacing Schrittmacher',
-    '#/invasiv/kardioversion': 'Kardioversion Cardioversion',
-    '#/invasiv/nasal': 'MAD nasal Zerstäuber',
-    '#/invasiv/entlastung': 'Spannungspneumothorax Spannungspneu',
-    '#/invasiv/io': 'intraossär EZ-IO'
+    '#/invasiv/pacer': 'Pacer Pacing Schrittmacher Herzschrittmacher',
+    '#/invasiv/kardioversion': 'Kardioversion Cardioversion Stromstoß Elektroschock',
+    '#/invasiv/nasal': 'MAD nasal Zerstäuber Nasenspray Nase',
+    '#/invasiv/entlastung': 'Spannungspneumothorax Spannungspneu Pneu Nadeldekompression Dekompression Thoraxpunktion',
+    '#/invasiv/io': 'intraossär EZ-IO Bohrer Knochenbohrer Knochenzugang Knochennadel',
+    '#/invasiv/iv': 'Venenzugang Venenkatheter Venenverweilkanüle Braunüle Viggo Venflon Kanüle Nadel',
+    '#/invasiv/im': 'i.m. Spritze Muskel Oberschenkel',
+    '#/invasiv/ega': 'SGA supraglottisch Larynxtubus Larynxmaske Atemwegssicherung Intubation',
+    '#/invasiv/laryngo': 'Magillzange Fremdkörper Verschlucken Intubation',
+    '#/invasiv/cpap': 'Beatmung Atemmaske Überdruckbeatmung PEEP',
+    '#/invasiv/absaugen': 'Tracheostoma Trachealkanüle Sekret',
+    '#/invasiv/tourniquet': 'Abbinden Abbindung Blutstillung',
+    '#/invasiv/becken': 'Beckengurt Beckenbruch Beckenfraktur',
+    '#/invasiv/achse': 'Stiffneck Halskrause HWS Wirbelsäule Vakuummatratze Spineboard Schaufeltrage',
+    '#/invasiv/defi': 'Defi AED Defibrillator Stromstoß Elektroschock Kammerflimmern',
+    '#/reanimation/zeige/als': 'Stromstoß Elektroschock Defi AED Defibrillation Herzdruckmassage',
+    '#/reanimation/zeige/pls': 'Stromstoß Elektroschock Defi AED Defibrillation Herzdruckmassage Kindernotfall',
+    '#/reanimation/zeige/neugeborene': 'Geburt Abnabeln Baby Säugling APGAR',
+    '#/reanimation/zeige/postrosc': 'ROSC Temperaturmanagement',
+    '#/leitsymptome/zeige/dyspnoe': 'Kurzatmigkeit Erstickungsgefühl Asthma COPD Lungenödem Lungenembolie',
+    '#/leitsymptome/zeige/brustschmerz': 'Brustschmerzen Brustenge Thoraxschmerz Thoraxschmerzen Lungenembolie Aortendissektion Spannungspneu',
+    '#/leitsymptome/zeige/tloc': 'Ohnmacht ohnmächtig Kollaps Kreislaufkollaps bewusstlos Bewusstlosigkeit umgekippt',
+    '#/leitsymptome/zeige/neuro': 'Lähmung Lähmungen gelähmt Kopfschmerz Kopfschmerzen Sprachstörung Verwirrtheit verwirrt bewusstlos Bewusstlosigkeit Schlaganfall Krampfanfall Hirnblutung Schwindel',
+    '#/leitsymptome/zeige/schmerzen': 'Bauchschmerz Bauchschmerzen Bauchweh Kopfschmerz Kopfschmerzen Rückenschmerz Rückenschmerzen Kolik Schmerzmittel',
+    '#/leitsymptome/zeige/schock': 'Kreislaufversagen Kreislaufschock',
+    '#/leitsymptome/zeige/blutung': 'Blutverlust Blutstillung Amputation'
+  },
+  KRANK: {
+    acs: 'Herzinfarkt Herzanfall Myokardinfarkt Infarkt STEMI NSTEMI OMI Hinterwandinfarkt Vorderwandinfarkt Brustschmerz Brustschmerzen Brustenge',
+    lungenoedem: 'Wasserlunge Herzschwäche Linksherzinsuffizienz Atemnot Luftnot', hypertensiv: 'Bluthochdruck Hochdruckkrise Blutdruckkrise Hypertensive Krise',
+    aorta: 'Aortendissektion Dissektion Aortenriss Aortenruptur Aortenaneurysma Bauchaortenaneurysma', lae: 'Lungenembolie Embolie Blutgerinnsel Atemnot Luftnot',
+    arterie: 'Beinischämie Gefäßverschluss Beinarterie', brady: 'AV-Block Schrittmacher Pacer', tachy: 'Herzrasen SVT VT Kammertachykardie Herzrhythmusstörung Herzrhythmusstörungen',
+    schock: 'Kreislaufversagen Volumenmangel Volumenmangelschock Blutvergiftung Sepsis', schlaganfall: 'Apoplex Stroke Hirninfarkt Insult Hirnschlag Lähmung Sprachstörung',
+    herzinsuff: 'Herzschwäche Herzversagen Rechtsherzinsuffizienz', kardiogen: 'Herzschwäche Herzversagen', endokarditis: 'Herzklappenentzündung Herzinnenhautentzündung', myokarditis: 'Herzmuskelentzündung',
+    perikarditis: 'Herzbeutelentzündung Herzbeuteltamponade Perikarderguss', tamponade: 'Herzbeuteltamponade Perikarderguss', khk: 'Herzenge Brustenge', synkope: 'Ohnmacht ohnmächtig Kollaps Kreislaufkollaps umgekippt',
+    tvt: 'Thrombose Beinvenenthrombose Blutgerinnsel', asthma: 'Atemnot Luftnot Bronchialobstruktion Asthmaanfall Giemen', copd: 'Raucherlunge Lungenemphysem Emphysem Atemnot Luftnot Bronchialobstruktion',
+    icb: 'Hirnblutung Gehirnblutung Schlaganfall Stroke Kopfschmerz Kopfschmerzen', sab: 'Hirnblutung Gehirnblutung Vernichtungskopfschmerz Kopfschmerz Kopfschmerzen Aneurysma',
+    krampfanfall: 'Epilepsie epileptischer', krampf: 'Epilepsie epileptischer', krampfkind: 'Epilepsie epileptischer Kinder', fieberkrampf: 'Kind Kinder Epilepsie',
+    anaphylaxie: 'Allergie allergische Reaktion allergischer Insektenstich Wespenstich Bienenstich', angiooedem: 'Quincke-Ödem Zungenschwellung', fremdkoerper: 'Verschlucken Ersticken Bolus',
+    hypervent: 'Panikattacke Panik Hyperventilation', tracheo: 'Trachealkanüle', pneumonie: 'Lungenentzündung', hypo: 'Unterzucker Unterzuckerung', dka: 'Überzucker Überzuckerung Hyperglykämie DKA Diabetes',
+    exsikkose: 'Austrocknung Dehydrierung Flüssigkeitsmangel', sepsis: 'Blutvergiftung', opioid: 'Überdosis Überdosierung Heroin Drogen Vergiftung', co: 'Rauchgasvergiftung Rauchvergiftung Vergiftung CO',
+    alkylphosphat: 'Insektizid Pflanzenschutzmittel E605 Vergiftung', kindvergiftung: 'Vergiftung Überdosis', intox: 'Vergiftung Überdosis Überdosierung Drogen Heroin Rauchgasvergiftung Rauchvergiftung Kohlenmonoxid',
+    gallenkolik: 'Gallensteine Bauchschmerz Bauchschmerzen', pbd: 'Kinder Säugling Baby', krupp: 'Krupphusten', epiglottitis: 'Kehldeckelentzündung',
+    notgeburt: 'Geburt Entbindung Hausgeburt Wehen Nachblutung', geburt: 'Entbindung Hausgeburt Wehen Presswehen', atonie: 'Nachblutung PPH', eug: 'EUG Eileiterschwangerschaft Bauchschmerz Bauchschmerzen',
+    eklampsie: 'Schwangerschaftsvergiftung Schwangerschaft Krampfanfall', hypothermie: 'Unterkühlung', verbrennung: 'Brandverletzung Brandwunde Verbrühung VKOF', verbrkind: 'Brandverletzung',
+    strom: 'Stromschlag Elektrounfall Blitzschlag Stromstoß', polytrauma: 'Schwerverletzter Schwerverletzt Mehrfachverletzung Verkehrsunfall', sht: 'SHT Kopfverletzung Gehirnerschütterung Schädelbruch',
+    thorax: 'Pneu Pneumothorax Spannungspneu Rippenbruch Brustverletzung', spannungspneu: 'Pneu Pneumothorax', abdomen: 'Bauchverletzung Bauchtrauma Beckenbruch Milzriss', bauchkind: 'Milzriss Milzruptur Bauchverletzung',
+    tca: 'Verbluten Blutverlust Volumenmangelschock', haemschock: 'Verbluten Blutung Blutverlust Volumenmangelschock', becken: 'Beckenbruch', fraktur: 'Knochenbruch', wirbelsaeule: 'Querschnitt Querschnittslähmung Halswirbelsäule HWS',
+    organtrauma: 'Querschnitt Querschnittslähmung'
   },
   FAELLE: {
     stemi: 'Herzinfarkt Myokardinfarkt ACS OMI Hinterwandinfarkt', rechtsherz: 'Herzinfarkt Myokardinfarkt ACS OMI Hinterwandinfarkt Rechtsherzinfarkt', kardiogen: 'Herzinfarkt Myokardinfarkt ACS Vorderwandinfarkt Lungenödem',
@@ -32229,7 +32275,7 @@ window.ET = window.ET || {};
     if (dv || id === 'ersteindruck') extra.dose = 1;   // Kritik 11, F26: Dosiszeilen in der Rückmeldung nie gekürzt
     logIt(res.err ? 'err' : res.warn ? 'warn' : 'info', dv && dv.vol ? `${lab} · ${dv.vol}` : lab, fill(res.t), extra);
     if (a.sub) (r.exam = r.exam || {})[id] = fill(res.t);   // Befund für die IPPAF-Auswahl
-    if (res.err) { r.errs.push({ t: a.l, w: res.err, sev: 'err' }); logIt('err', 'Fehler', res.err); }
+    if (res.err) { r.errs.push({ t: a.l, w: res.err, sev: 'err', ...(a.drug ? { med: drugName(drugOfAct(id)) } : {}) }); logIt('err', 'Fehler', res.err); }
     else if (res.warn && !r.warned[id]) { r.warned[id] = 1; r.errs.push({ t: a.l, w: res.warn, sev: 'warn' }); logIt('warn', 'Hinweis', res.warn); }
     if (dv) {
       // Fehler, die der Fall selbst schon bewertet (res.err), nicht doppelt abziehen
@@ -32916,10 +32962,13 @@ window.ET = window.ET || {};
   }
   let actQ = '';
   const tradeOf = (dr) => { const x = (ET.DRUGS || []).find(y => y.id === dr); return x ? ET.tradeName(x, actQ) : ''; };   // „Dormicum“ findet Midazolam (Kritik 19, F2)
+  // Alltagswörter der invasiven Maßnahmen gelten auch hier („Braunüle“, „Bohrer“; data/suchworte.js, 1.222.0)
+  const ACT_INV = { iv: 'iv', io: 'io', tourniquet: 'tourniquet', beckenschlinge: 'becken', stiffneck: 'achse', vakuum: 'achse', entlastung: 'entlastung', kardioversion: 'kardioversion', pacing: 'pacer', cpap: 'cpap', laryngo: 'laryngo', tracheo_abs: 'absaugen' };
+  const alltag = (id, q) => q.length > 2 && ACT_INV[id] && (((window.ET_SUCH || {}).MEHR || {})['#/invasiv/' + ACT_INV[id]] || '').toLowerCase().split(' ').some(w => w.startsWith(q));
   // Suchergebnis: passende Maßnahmen aus allen Gruppen (mit Gruppenname), Medikamente als Wirkstoff-Knopf
   function drawSearch() {
     const q = actQ.toLowerCase().replace(/glukos/g, 'glucos'), gName = (g) => (GROUPS.find(x => x[0] === g) || [, , g])[2];
-    const non = ACTIONS.filter(a => a.g !== 'med' && !a.sub && !a.hide && (!a.kit || [].concat(a.kit).some(k => (CASE.kits || []).includes(k))) && (actLabel(a).toLowerCase().includes(q) || a.id.includes(q) || (a.kw || '').includes(q)));
+    const non = ACTIONS.filter(a => a.g !== 'med' && !a.sub && !a.hide && (!a.kit || [].concat(a.kit).some(k => (CASE.kits || []).includes(k))) && (actLabel(a).toLowerCase().includes(q) || a.id.includes(q) || (a.kw || '').includes(q) || alltag(a.id, q)));
     const drugs = {};
     visibleActs('med').forEach(a => { const dr = drugOfAct(a.id); if (drugName(dr).toLowerCase().includes(q) || (RX_FORM[a.id] || '').toLowerCase().includes(q) || tradeOf(dr)) (drugs[dr] = drugs[dr] || []).push(a); });
     const html = non.map(a => { const d = isDone(a.id), blocked = a.iv && !isDone('iv') && !isDone('io');
@@ -33328,7 +33377,9 @@ window.ET = window.ET || {};
     return `<p><b>${esc(i.label)}</b></p>${what}${i.why ? `<p>${esc(i.why)}</p>` : ''}${vg ? `<details${i.why ? '' : ' open'}><summary>${c.bpr.src ? 'Vorgehen' : 'Vorgehen nach BPR'}</summary>${listHTML(vg)}</details>` : ''}`;
   }
   // Kritik 22, F3: schädliche Dosen dieses Durchgangs, kurz für das Urteil („Heparin überdosiert“); auch für früher gespeicherte Auswertungen
-  const gefahr = (r) => [...new Set((r.doses || []).filter(x => x.bad || x.j === 'high' || x.j === 'stop').map(x => x.stop ? `${x.name} laut SAA nicht erlaubt` : `${x.name} überdosiert`))];
+  // dazu (1.222.0, Wunsch des Nutzers): ein Medikament, das im Fall als Fehler zählt (−2, errs[].med) – z.B. Nitro beim Hinterwandinfarkt; falsche Lagerung / Maßnahmen begrenzen das Urteil nicht
+  const gefahr = (r) => { const ds = (r.doses || []).filter(x => x.bad || x.j === 'high' || x.j === 'stop'), falsch = (r.errs || []).filter(e => e.sev === 'err' && e.med).map(e => e.med);
+    return [...new Set([...falsch.map(n => `${n} war hier falsch`), ...ds.filter(x => !falsch.includes(x.name)).map(x => x.stop ? `${x.name} laut SAA nicht erlaubt` : `${x.name} überdosiert`)])]; };
   const actsDone = (r) => Object.keys(r.done).filter(k => k !== 'ersteindruck').length;
   function finishCase() {
     const c = CASE, r = RUN; r.finished = true; document.body.classList.remove('playing'); saveRun();
@@ -33403,7 +33454,7 @@ window.ET = window.ET || {};
   function renderDebrief(first, past) {
     const { c, r, items, max, errN, pts, pct, newBest, firstTry, fewActs, at, gm = [] } = LASTD;
     const need = Math.max(1, Math.ceil(max * 0.65) - pts);   // Kritik 11, F25: 50–64 % als Abstand zu „solide“, nicht als Durchfallen
-    // Kritik 22, F3: eine schädliche Dosis begrenzt das Urteil, die Punkte bleiben sichtbar
+    // Kritik 22, F3: eine schädliche Dosis oder ein falsches Medikament begrenzt das Urteil, die Punkte bleiben sichtbar
     const gef = gefahr(r), verdict = gef.length ? `<span class="vbad">Patient gefährdet:</span> ${esc(gef.join(', '))}.` : pct >= 85 ? 'Sehr gut versorgt.' : pct >= 65 ? 'Solide, mit Lücken.' : pct >= 50 ? `Fast solide – noch ${need} ${need === 1 ? 'Punkt' : 'Punkte'} bis 65 %. Unten steht, wo sie liegen.` : 'Unter 50 % – die Punkte unten zeigen, woran es lag.';   // Kritik 8, F14: kein zweites „Nochmal“
     const idx = CASES.indexOf(c), next = CASES[(idx + 1) % CASES.length];
     // Kritik 20, F2: die wirklich gegebene Dosis aus dem Protokoll – a.l nennt immer die Standarddosis
@@ -33414,14 +33465,14 @@ window.ET = window.ET || {};
     // das Wichtigste zuerst (F11): bis zu 3 verpasste Punkte mit dem größten Punktverlust; alle Punkte darunter aufklappbar
     const miss = items.filter(i => i.pts < i.max && !i.od).sort((a, b) => (b.max - b.pts) - (a.max - a.pts)).slice(0, 3);
     // Schaden zuerst (Impeccable Kritik 4, F2; Kritik 22, F3): Fehler (−2) direkt unter dem Ergebnis, Dosisfehler vorn; dann „Gut gemacht“, „Beim nächsten Mal zuerst“, Dosen, Hinweise
-    const isD = (e) => / \(Dosis\)$/.test(e.t), harm = r.errs.filter(e => e.sev === 'err').sort((a, b) => isD(b) - isD(a)), hints = r.errs.filter(e => e.sev !== 'err');
+    const isD = (e) => / \(Dosis\)$/.test(e.t), harm = r.errs.filter(e => e.sev === 'err').sort((a, b) => (isD(b) || !!b.med) - (isD(a) || !!a.med)), hints = r.errs.filter(e => e.sev !== 'err');
     // Gut gemacht zuerst (Impeccable Kritik 5, F19): bis zu 3 voll erreichte Punkte mit dem höchsten Gewicht – ehrlich, aber nicht nur Rot
     const good = items.filter(i => i.max > 0 && i.pts === i.max).sort((a, b) => b.max - a.max).slice(0, 3);
     // ein Haupt- und ein Nebenknopf (Impeccable Kritik 5, F18); Quiz, Skills und Zufallsfall unter „Weiter üben“
     const fq = !!(ET.fqHas && ET.fqHas(c.id)), fqB = fq && ET.fqBest(c.id) != null ? ` (Bestwert ${ET.fqBest(c.id)} %)` : '';
     const againB = (cls) => `<button class="btn${cls}" id="again">Nochmal spielen</button>`, quizB = (cls) => `<a class="btn${cls}" href="#/fallquiz/${c.id}" id="fqgo">Fachwissen-Quiz${fqB}</a>`;
     // Kritik 11, F12: Fehler sofort üben – unter 65 % der Hauptknopf (Lückenkarten dieses Falls), sonst unter „Weiter üben“
-    const gapN = ET.gapCaseN ? ET.gapCaseN(c.id) : 0, gapFirst = gapN > 0 && !quizFirst && !gef.length;   // nach einer schädlichen Dosis zuerst nochmal spielen
+    const gapN = ET.gapCaseN ? ET.gapCaseN(c.id) : 0, gapFirst = gapN > 0 && !quizFirst && !gef.length;   // nach einer schädlichen Dosis / einem falschen Medikament zuerst nochmal spielen
     const gapB = (cls) => `<a class="btn${cls}" href="#/luecken/fall/${c.id}" id="gapgo">Fehler aus diesem Fall üben (${gapN})</a>`;
     const more = [quizFirst || gapFirst ? againB(' sm') : '', quizFirst || gef.length ? (gapN ? gapB(' sm') : '') : '', !quizFirst && fq ? quizB(' sm') : '']   // Kritik 13, F9: kein Zufallsfall mehr hier, höchstens ein Skill
       .concat(ET.skillsUsed ? ET.skillsUsed(r.own).slice(0, 1).map(sk => `<a class="btn sm" href="#/skills/${sk.id}" title="${esc(ET.skRecTxt(sk))}">Skill üben: ${esc(sk.name)}</a>`) : []).filter(Boolean);
@@ -34231,10 +34282,13 @@ window.ET = window.ET || {};
       ${cfg.contentFirst && ET.srsPanel ? `<h2 class="sh deckh">Karteikarten ${esc(cfg.title)}</h2>${ET.srsPanel(cfg.key, '#' + cfg.base + '/karten')}` : ''}
       ${cfg.lookup ? `<section class="panel ueben" id="deckUeben"><h2 class="sh">Üben</h2><div class="row"><a class="btn sm" href="#${cfg.base}/karten">Karteikarten ${esc(cfg.title)}${deckN ? ` (${deckN})` : ''}</a>${cfg.uebenExtra ? cfg.uebenExtra() : ''}</div><p class="note">Fällige und neue Karten. Ein einzelner Eintrag: ganz unten „üben“.</p></section>` : ''}`;
       if (!cfg.noSingle && !cfg.lookup && !cfg.contentFirst) bindPicker();
+      let IDX = null;   // Kritik 22, F17 / F18 / F21: Suche wie im Tab Einsatz – Alltagswörter, mehrere Wörter, Titel vor Alltagswort vor Text, „Meintest du“
       const draw = () => {
-        const q = $('#q').value.trim().toLowerCase();
-        const nm = (it) => q && (it.name + ' ' + (it.wirkstoff || '')).toLowerCase().includes(q);
-        const list = cfg.items.filter(it => !q || JSON.stringify(it).toLowerCase().includes(q)).sort((x, y) => nm(y) - nm(x));
+        const q = $('#q').value.trim(), srch = ET.einsatzSearch, fq = ET.searchFold(q);
+        if (q && !IDX) IDX = srch.listIndex(cfg.items, (it) => '#' + cfg.base + '/zeige/' + it.id);
+        const genau = q && cfg.items.find(it => ET.searchFold(it.name) === fq);   // ganzer Titel (Link zu einem Eintrag): nur dieser ist offen
+        const nm = (it) => q && (genau ? it === genau : ET.searchFold(it.name).includes(fq));
+        const list = !q ? cfg.items : genau && /\s/.test(q) ? [genau] : srch.searchHits(IDX, q).map(e => e.it);
         const nNm = list.filter(nm).length; $('#dVollRow').hidden = !q || list.length === cfg.items.length;   // Kritik 21, F34: von einem Eintrag (Link mit Suchbegriff) zu allen
         // Nachschlage-Modus: Inhalt → „Passend dazu“ → „Üben“ ganz unten
         const lookupHTML = (it) => { const can = learnable.includes(it), [lk, ln] = can ? learnedOf(it) : [0, 0]; return `<details class="panel drug" data-id="${it.id}" ${list.length === 1 || (nm(it) && nNm <= 2) ? 'open' : ''}><summary><h2 class="hb">${esc(it.name)}</h2><span>${esc(cfg.sub(it))}</span></summary>
@@ -34246,7 +34300,8 @@ window.ET = window.ET || {};
         // cfg.groups(list) → [{ name, items }]: Ordner (z.B. Krankheitsbilder nach Block); bei Suche flache Liste
         const groups = cfg.groups && !q ? cfg.groups(list) : null;
         $('#items').innerHTML = (groups ? groups.map(g => `<details class="panel folder dfold" ${g.open ? 'open' : ''}><summary><span class="fic" aria-hidden="true">${ET.ico(g.icon)}</span><h2 class="hb">${esc(g.name)}</h2><span class="note">${g.items.length}</span></summary><div class="drugs">${g.items.map(itemHTML).join('')}</div></details>`).join('')
-          : list.map(itemHTML).join('')) || '<p class="empty">Nichts gefunden.</p>';
+          : list.map(itemHTML).join('')) || srch.noneHTML(IDX, q, /\s/.test(q) ? 'Weniger Wörter versuchen.' : 'Andere Schreibweise versuchen.', [srch.searchIndex()]);
+        srch.bindSugg($('#items'), $('#q'), draw);
         const fill = (el) => { const z = el.querySelector(':scope > [data-lazy]'), it = z && cfg.items.find(x => x.id === z.dataset.lazy); if (it) z.outerHTML = full(it); };
         // beim Antippen (vor dem Aufklappen, kein leerer Moment) und bei jedem anderen Öffnen
         $$('#items details.drug').forEach(el => { el.querySelector('summary').addEventListener('click', () => fill(el)); el.addEventListener('toggle', () => { if (el.open) fill(el); }); });
@@ -35151,11 +35206,16 @@ window.ET = window.ET || {};
   const themeOf = (q, e) => { for (const t of themes(q)) { const x = t.l.find(y => y.k === e.href); if (x) return x; } return null; };
   // Reihenfolge: zuerst Algorithmen, Scores und Maßnahmen, dann die Medikamente in der Reihenfolge des BPR
   const themeRank = (q) => { const m = new Map(), l = themes(q).flatMap(t => t.l), dr = (x) => x.k.startsWith('#/einsatz/'); l.filter(x => !dr(x)).concat(l.filter(dr)).forEach(x => { if (!m.has(x.k)) m.set(x.k, m.size); }); return m; };
-  const themeWords = (href) => TH.filter(t => t.l.some(x => x.k === href)).map(t => t.w.concat(t.z).join(' ')).concat(SU.MEHR[href] || []).join(' ');
+  // KRANK gilt für dieselbe id bei Krankheitsbildern und Verdachtsdiagnosen (Kritik 22, F18 / F21)
+  const krank = (href) => { const m = /^#\/(?:krankheitsbilder|klinische-bilder)\/zeige\/(.+)$/.exec(href); return (m && (SU.KRANK || {})[m[1]]) || []; };
+  const themeWords = (href) => TH.filter(t => t.l.some(x => x.k === href)).map(t => t.w.concat(t.z).join(' ')).concat(SU.MEHR[href] || [], krank(href)).join(' ');
+  // Index für eine Liste (Leitsymptome, Reanimation, Krankheitsbilder, Verdachtsdiagnosen, Invasiv): gleiche Suche wie im Tab Einsatz (Kritik 22, F17–F19, F21)
+  const allText = (x) => Array.isArray(x) ? x.map(allText).join(' ') : x && typeof x === 'object' ? Object.values(x).map(allText).join(' ') : x == null ? '' : String(x);
+  const listIndex = (items, hrefOf) => items.map(it => { const w = themeWords(hrefOf(it)); return { it, name: it.name, href: hrefOf(it), n: fold(it.name), w: sTok(w), t: fold([allText(it).replace(/\*\*/g, ''), w].join(' ')) }; });
   const foreign = (q) => { const w = fold(q).trim(); return (SU.FREMD.find(f => f.w.some(x => w.length > 4 && (x.startsWith(w) || w.startsWith(x)))) || {}).t || ''; };
   const drugIndex = () => searchIndex().filter(e => e.drug);
   function searchIndex() {
-    const out = [], add = (type, icon, name, sub, href, extra, low) => out.push({ type, icon, name, sub, href, low, n: fold(name), t: fold([name, sub, extra, themeWords(href)].join(' ')) });
+    const out = [], add = (type, icon, name, sub, href, extra, low) => out.push({ type, icon, name, sub, href, low, n: fold(name), w: sTok(themeWords(href)), t: fold([name, sub, extra, themeWords(href)].join(' ')) });
     DRUGS.forEach(d => add('Medikament', '💊', d.name, d.gruppe || '', '#/einsatz/' + d.id, [d.wirkstoff, flat(d.ind), (d.bpr || []).map(b => b.t).join(' '), (X.D[d.id] || []).map(s => s.l).join(' '), dnote(d.id), d.handel.join(' '), d.handel.map(ET.nameKey).join(' ')].join(' ')));
     out.forEach((e, i) => { e.drug = DRUGS[i]; });   // für den Handelsnamen am Treffer
     const SCH = (window.ET_SCHEMATA || { S: [] }).S, REF = window.ET_SCORES || [];
@@ -35169,12 +35229,14 @@ window.ET = window.ET || {};
     (window.ET_INVASIV || []).forEach(v => add('Invasive Maßnahme', '💉', v.name, 'SAA S. ' + v.s + ' · ' + ((GR.find(g => g.id === v.gruppe) || {}).name || ''), '#/invasiv/' + v.id, flat(v.ind)));
     return out;
   }
+  // Rang: genauer Titel (4) > Titel beginnt so (3) > Thema des BPR (2.5) > ganzes Alltagswort (2.2) > Titel enthält (2) > Anfang eines Alltagsworts (1.8) > nur im Text (1);
+  // bei Alltagswörtern gleichauf stehen Pfade und Maßnahmen vor Medikamenten
   function searchHits(IDX, q) {
-    const words = fold(q).split(/\s+/).filter(Boolean), rank = themeRank(q), pos = (e) => rank.has(e.href) ? rank.get(e.href) : 99; if (!words.length) return [];
+    const words = fold(q).split(/\s+/).filter(Boolean), ganz = words.join(' '), rank = themeRank(q), pos = (e) => rank.has(e.href) ? rank.get(e.href) : 99; if (!words.length) return [];
     return IDX.filter(e => words.every(w => e.t.includes(w)) || (words.length === 1 && e.drug && ET.tradeName(e.drug, q)))
       // Gleichstand: wie oft die Suchwörter im Inhalt vorkommen (zentrale Treffer zuerst, z.B. „Krampf“ → Midazolam vor Ibuprofen), dann A–Z
-      .map(e => ({ e, r: e.n.startsWith(words[0]) || (e.drug && ET.tradeName(e.drug, q)) || (e.syn && words.every(w => e.syn.includes(w))) ? 3 : rank.has(e.href) ? 2.5 : words.every(w => e.n.includes(w)) ? 2 : 1, k: words.reduce((s, w) => s + e.t.split(w).length - 1, 0) }))
-      .sort((a, b) => (a.e.low ? 1 : 0) - (b.e.low ? 1 : 0) || b.r - a.r || pos(a.e) - pos(b.e) || b.k - a.k || a.e.name.localeCompare(b.e.name, 'de')).map(x => x.e);
+      .map(e => ({ e, r: e.n === ganz ? 4 : e.n.startsWith(words[0]) || (e.drug && ET.tradeName(e.drug, q)) || (e.syn && words.every(w => e.syn.includes(w))) ? 3 : rank.has(e.href) ? 2.5 : e.w && e.w.includes(ganz) ? (e.n.includes(ganz) ? 2.25 : 2.2) : words.every(w => e.n.includes(w)) ? 2 : e.w && words.every(w => hitTok(w, e.w) || e.n.includes(w)) ? 1.8 : 1, k: words.reduce((s, w) => s + e.t.split(w).length - 1, 0) }))
+      .sort((a, b) => (a.e.low ? 1 : 0) - (b.e.low ? 1 : 0) || b.r - a.r || pos(a.e) - pos(b.e) || (a.r === 2.2 || a.r === 1.8 ? (a.e.drug ? 1 : 0) - (b.e.drug ? 1 : 0) : 0) || b.k - a.k || a.e.name.localeCompare(b.e.name, 'de')).map(x => x.e);
   }
   // Kritik 14, F11: keine Treffer → ähnliche Wörter aus den Titeln vorschlagen („morfin“ → Morphin, „adrenalni“ → Adrenalin).
   // Abstand = Tippfehler (ersetzen, einfügen, löschen, zwei Buchstaben vertauscht); nur Vorschläge, die selbst Treffer bringen.
@@ -35187,7 +35249,7 @@ window.ET = window.ET || {};
     }
     return d[m][n];
   };
-  const TOK = new WeakMap(), ALLTAG = SU.THEMEN.map(t => ({ name: t.w }));   // Kritik 21, F12: auch Alltagswörter vorschlagen („herzinfakt“ → Herzinfarkt)
+  const TOK = new WeakMap(), ALLTAG = SU.THEMEN.map(t => t.w).concat(Object.values(SU.MEHR), Object.values(SU.KRANK || {})).map(name => ({ name }));   // Kritik 21, F12: auch Alltagswörter vorschlagen („herzinfakt“ → Herzinfarkt)
   const idxTokens = (IDX) => { if (!TOK.has(IDX)) { const m = new Map();
     IDX.forEach(e => [e.name].concat(e.drug ? e.drug.handel : []).join(' ').split(/[^\p{L}\p{N}]+/u).forEach(raw => { const t = fold(raw); if (t.length < 4) return; const x = m.get(t); if (x) x.n++; else m.set(t, { raw, n: 1 }); }));
     TOK.set(IDX, m); } return TOK.get(IDX); };
@@ -35263,7 +35325,7 @@ window.ET = window.ET || {};
     if (!back && window.matchMedia && matchMedia('(pointer: fine)').matches) inp.focus({ preventScroll: true });
   });
 
-  Object.assign(ET, { searchFold: fold, drugNote: dnote, einsatzSearch: { searchIndex, searchHits, suggest, noneHTML, bindSugg, themeOf }, comboHTML, einsatzLink, einsatzPatient: patient, doseQuiz, EINSATZ_FOLDERS: FOLDERS, EINSATZ_AREAS: AREAS });
+  Object.assign(ET, { searchFold: fold, drugNote: dnote, einsatzSearch: { searchIndex, listIndex, themeWords, searchHits, suggest, noneHTML, bindSugg, themeOf }, comboHTML, einsatzLink, einsatzPatient: patient, doseQuiz, EINSATZ_FOLDERS: FOLDERS, EINSATZ_AREAS: AREAS });
 })(window.ET);
 
 
@@ -35346,11 +35408,14 @@ window.ET = window.ET || {};
     // Kritik 12, F16: ein Umschalter wie in Fälle / Einsatz / Nachschlagen
     const iLbl = () => { $('#iAll').textContent = $$('#ifold details.folder').some(f => !f.open) ? 'Alle Ordner öffnen' : 'Alle schließen'; };
     $('#iAll').onclick = () => { setAll($$('#ifold details.folder').some(f => !f.open)); iLbl(); }; $$('#ifold details.folder').forEach(f => f.addEventListener('toggle', iLbl)); iLbl();
+    let IDX = null;   // Kritik 22, F19: Suche wie im Tab Einsatz („Braunüle“, „Bohrer“, „Meintest du: Tourniquet“)
     $('#iq').oninput = () => {
-      const q = $('#iq').value.trim().toLowerCase();
-      $('#ifold').hidden = !!q;
-      const hits = q ? ITEMS.filter(it => JSON.stringify(it).toLowerCase().includes(q)).sort(byName) : [];
-      $('#isearch').innerHTML = q ? (hits.length ? hits.map(it => itemHTML(it, 'suche')).join('') : '<p class="empty">Keine Maßnahme gefunden.</p>') : '';
+      const q = $('#iq').value.trim(), srch = ET.einsatzSearch;
+      $('#ifold').hidden = !!q; $('#iAll').parentElement.hidden = !!q;
+      if (q && !IDX) IDX = srch.listIndex(ITEMS, (it) => '#/invasiv/' + it.id);
+      const hits = q ? srch.searchHits(IDX, q).map(e => e.it) : [];
+      $('#isearch').innerHTML = q ? (hits.length ? hits.map(it => itemHTML(it, 'suche')).join('') : srch.noneHTML(IDX, q, /\s/.test(q) ? 'Weniger Wörter versuchen.' : 'Andere Schreibweise versuchen.', [srch.searchIndex()])) : '';
+      srch.bindSugg($('#isearch'), $('#iq'), $('#iq').oninput);
       $$('#isearch details.drug').forEach(bind);
     };
     ET.keepSearch($('#iq'), $('#iq').oninput, { skip: !!fit });   // Schritt 36.1 – nicht beim Direktsprung zu einer Maßnahme
@@ -36499,7 +36564,8 @@ window.ET = window.ET || {};
   const wFlat = (x) => Array.isArray(x) ? x.map(wFlat).join(' ') : x && typeof x === 'object' ? Object.values(x).map(wFlat).join(' ') : String(x == null ? '' : x);
   const wClean = (s) => String(s || '').replace(/\*\*/g, '');
   function wissenIndex() {
-    const out = [], add = (type, icon, name, sub, href, extra, syn) => out.push({ type, icon, name: wClean(name), sub: wClean(sub), href, n: wFold(wClean(name)), t: wFold([name, sub, syn, extra].map(wClean).join(' ')), syn: syn ? wFold(syn).split(/\s+/) : null });
+    const out = [], tw = (h) => ET.einsatzSearch ? ET.einsatzSearch.themeWords(h) : '',   // Alltagswörter je Krankheitsbild (data/suchworte.js, Kritik 22)
+      add = (type, icon, name, sub, href, extra, syn) => out.push({ type, icon, name: wClean(name), sub: wClean(sub), href, n: wFold(wClean(name)), w: wFold(tw(href)).split(/\s+/).filter(Boolean), t: wFold([name, sub, syn, extra, tw(href)].map(wClean).join(' ')), syn: syn ? wFold(syn).split(/\s+/) : null });
     Object.keys(SUBS).forEach(sid => {
       const S = SUBS[sid], t = THEMEN[sid], pg = `Themenfeld ${S.tf.n}`;
       add('Lernseite', '🎓', S.name, pg, '#/lernen/thema/' + sid, t ? [t.kurz, (t.abschnitte || []).map(a => a.t)].join(' ') : '');
@@ -38950,7 +39016,7 @@ window.ET_ANLEITUNG = {
           ['Eigene Notizen zu Fachwörtern', 'in Falltext, Frage, Kernpunkten und Musterlösung ein Wort markieren und „Notiz“ tippen; alle Notizen stehen unter Wissen → „Meine Begriffe“'],
           ['Schnelltest', 'Fall, 30 Fragen und Megacode mit Bericht']
         ] },
-        { name: 'Einsatz', href: '#/einsatz-ordner', icon: '💊', text: 'Schnell nachschlagen im Dienst. Die Suche oben findet Medikamente (auch über gängige Handelsnamen, z. B. Dormicum, und Alltagswörter: „Asthma“ oder „STEMI“ zeigt alle Medikamente des BPR in dessen Reihenfolge), Scores, Algorithmen und Maßnahmen; bei einem Tippfehler schlägt sie vor, was du meintest („Meintest du: …“). Jede Suche merkt sich deinen Begriff, solange die App offen ist: Treffer öffnen, zurück – Begriff und Treffer stehen noch da. Antippen markiert ihn, Tippen ersetzt ihn.', items: [
+        { name: 'Einsatz', href: '#/einsatz-ordner', icon: '💊', text: 'Schnell nachschlagen im Dienst. Die Suche oben findet Medikamente (auch über gängige Handelsnamen, z. B. Dormicum, und Alltagswörter: „Asthma“ oder „STEMI“ zeigt alle Medikamente des BPR in dessen Reihenfolge), Scores, Algorithmen und Maßnahmen; bei einem Tippfehler schlägt sie vor, was du meintest („Meintest du: …“). Genauso suchst du in Leitsymptomen, Reanimation, Krankheitsbildern und invasiven Maßnahmen („Ohnmacht“, „Stromstoß“, „Lungenembolie“, „Braunüle“); oben steht, was im Titel oder als Alltagswort passt. Jede Suche merkt sich deinen Begriff, solange die App offen ist: Treffer öffnen, zurück – Begriff und Treffer stehen noch da. Antippen markiert ihn, Tippen ersetzt ihn.', items: [
           ['Medikamente & Dosisrechner', 'jede Anwendung nach SAA/BPR 2025, Dosis für Alter und Gewicht – nie über der Höchstdosis; die Kontraindikationen der gewählten Anwendung stehen offen über der Dosis, solche nur für eine andere Anwendung zugeklappt darunter; das Dosisfeld nennt Medikament und Weg; darf der Patient das Medikament laut SAA nicht bekommen, steht dort der Grund statt der Zahl (Rechenwert hinter „Schema trotzdem ansehen“); passen Alter und Gewicht kaum zusammen, fragt die App direkt an der Dosis nach; krumme Dosen sind passend zum Volumen gerundet („≈ 9,5 mg“, genauer Wert daneben); fehlt ein Medikament auf dem RTW Köln, steht das gleich darüber, mit Knöpfen zu den Alternativen an Bord; das Volumen für die Ampulle auf dem RTW steht zuerst, gerundet auf das, was du aufziehen kannst („≈ 0,38 ml“), der genaue Wert daneben – im Fall genauso. Ist die Ampulle eindeutig, steht das Volumen mit der Konzentration schon oben in der gewählten Anwendung. Alter und Gewicht bleiben eingestellt – nach einer Stunde fragt die App „Noch derselbe Patient?“'],
           ['Scores & Schemata', 'Schnellrechner: GCS, BE-FAST, NEXUS, qSOFA, NEWS2 und mehr; eine Entwarnung erscheint erst, wenn alles bewertet ist oder du „Alle geprüft, keins trifft zu“ antippst; ganz oben <c>ABCDE nach Notfallart mit Normwerten'],
           ['Reanimation', 'ALS, PLS, Neugeborene, Post-ROSC'],
@@ -38965,7 +39031,7 @@ window.ET_ANLEITUNG = {
       schritte: [
         '**Fall spielen:** Alarmierung lesen, Patient untersuchen (<c>ABCDE), Maßnahmen und Medikamente wählen, übergeben nach SINNHAFT. Thorax und Abdomen untersuchst du Schritt für Schritt: „Thorax untersuchen (IPPAF)“ unter B, „Abdomen untersuchen (IAPPF)“ unter E – jeder Schritt einzeln, der Befund steht direkt beim Schritt. Beim Bauch erst hören, dann tasten. Medikamente stehen nach Indikation gruppiert, oben die zuletzt gegebenen; ob die Dosis abgefragt wird, stellst du unter Fall-Einstellungen ein. Braucht ein Medikament einen Zugang und es liegt noch keiner, bietet die App „Zugang legen“ an. Am Handy steht das Ergebnis der letzten Maßnahme oben neben der Uhr; Antippen öffnet das ganze Protokoll. Der Monitor zeigt Kurven, sobald EKG, SpO₂ oder Kapnografie angeschlossen sind; das „?“ beim SpO₂-Wert erklärt die blaue Pulskurve (Pleth). Während Fall, Megacode und schriftlicher Prüfung ist die Tab-Leiste ausgeblendet. Auf dem Handy zeigt die Leiste oben neue Befunde (sie blinkt kurz; Hinweise und Fehler erscheinen zusätzlich unten über der Fall-Leiste – Antippen öffnet das Protokoll) und die Vitalwerte, sobald der Monitor aus dem Bild scrollt, und die Leiste unten hat Rückgängig, den Sprung zwischen Monitor und Maßnahmen und die Übergabe („Fall neu starten“ steht unter Fall-Einstellungen); fehlen bei der Übergabe Verdachtsdiagnose oder Transportziel, fragt die App einmal nach. „Abbrechen ohne Wertung“ (in der Übergabe und unter Fall-Einstellungen) beendet den Fall, ohne dass er zählt. Am Computer gehen Tasten: / Maßnahme suchen, Z Rückgängig, P Protokoll, E Einschätzung, U Übergabe.',
         '**Kritisch oder nicht?** Du entscheidest zweimal. Zu Beginn der Ersteindruck: „potenziell kritisch“ oder „potenziell nicht kritisch“ – nur nach dem, was du siehst. Nach dem xABCDE legst du dich mit dem Knopf „Einschätzung“ über den Maßnahmen fest: kritisch, zeitkritisch oder nicht kritisch. Gemeint ist der Zustand beim Eintreffen. Erst dann kommt die Auflösung für beides. Spätestens nach dem Antippen von „Übergabe“ fragt die App danach; dann ist es Schritt 1 von 2, Diagnose und Transportziel folgen. Ausschalten kannst du beide Fragen unter Fall-Einstellungen.',
-        '**Auswertung lesen:** oben dein Ergebnis mit „Nochmal spielen“ (ab 65 %: Fachwissen-Quiz) und „Nächster Fall“; Quiz, Zufallsfall und passende Skills stehen unter „Weiter üben“. Hast du dem Patienten geschadet, steht das direkt darunter. Nach einer schädlichen Dosis (mehr als 10 % über der SAA-Dosis, über der Höchstdosis oder laut SAA nicht erlaubt) lautet das Urteil „Patient gefährdet“: Die Punkte bleiben sichtbar, das Medikament bringt aber keine. Dann „Gut gemacht“ (bis zu drei erfüllte Punkte) und „Beim nächsten Mal zuerst“ mit den bis zu drei Punkten, die am meisten gekostet haben; alle Bewertungspunkte zum Aufklappen. Dazu die Musterübergabe. Die Auswertung bleibt gespeichert (auch nach Neuladen); ältere öffnest du im Profil unter „Letzte Fälle“.',
+        '**Auswertung lesen:** oben dein Ergebnis mit „Nochmal spielen“ (ab 65 %: Fachwissen-Quiz) und „Nächster Fall“; Quiz, Zufallsfall und passende Skills stehen unter „Weiter üben“. Hast du dem Patienten geschadet, steht das direkt darunter. Nach einer schädlichen Dosis (mehr als 10 % über der SAA-Dosis, über der Höchstdosis oder laut SAA nicht erlaubt) und nach einem Medikament, das in diesem Fall falsch ist (z. B. Glyceroltrinitrat beim Hinterwandinfarkt), lautet das Urteil „Patient gefährdet“. Die Punkte bleiben sichtbar; ein falsch dosiertes Medikament bringt aber keine. Dann „Gut gemacht“ (bis zu drei erfüllte Punkte) und „Beim nächsten Mal zuerst“ mit den bis zu drei Punkten, die am meisten gekostet haben; alle Bewertungspunkte zum Aufklappen. Dazu die Musterübergabe. Die Auswertung bleibt gespeichert (auch nach Neuladen); ältere öffnest du im Profil unter „Letzte Fälle“.',
         '**Unterbrechen:** Fall, Quiz, Szenario, EKG-Runde, Skill, Sichtung und Prüfungsaufgaben kannst du jederzeit verlassen. Beim nächsten Öffnen geht es an derselben Stelle weiter; die zuletzt angefangene Runde (Quiz, Szenario, EKG, Skill, Megacode oder Sichtung) steht auf Heute unter „Weitermachen“. Nach 7 Tagen beginnt sie neu. Von den Fällen bleibt immer einer offen: Startest du einen anderen, fragt die App, ob du den offenen fortsetzen oder verwerfen willst.',
         '**Wissenslücke:** Jeder Fehler aus Fällen, Quiz und Prüfung landet automatisch dort und kommt wieder, bis er sitzt.',
         '**Karteikarten:** Planung wie bei Anki (FSRS). Sind mehr als 30 Karten dran, gibt es eine Portion von 20 Karten (etwa 5 Minuten), die am längsten fälligen zuerst. Nach „Antwort zeigen“ bewertest du mit Nochmal / Schwer / Gut / Einfach – die App plant die nächste Wiederholung. Alle Karten der App stehen in einem gemeinsamen Plan: unter Heute → „Wiederholen“ und unter Wissen → „Karteikarten“; im Themenfeld lernst du nur die Karten dieses Themenfelds. Neue Karten kommen gemischt aus allen Bereichen; mit Lernplan zuerst die zum heutigen Stoff.',

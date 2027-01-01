@@ -373,7 +373,7 @@ window.ET = window.ET || {};
     if (dv || id === 'ersteindruck') extra.dose = 1;   // Kritik 11, F26: Dosiszeilen in der Rückmeldung nie gekürzt
     logIt(res.err ? 'err' : res.warn ? 'warn' : 'info', dv && dv.vol ? `${lab} · ${dv.vol}` : lab, fill(res.t), extra);
     if (a.sub) (r.exam = r.exam || {})[id] = fill(res.t);   // Befund für die IPPAF-Auswahl
-    if (res.err) { r.errs.push({ t: a.l, w: res.err, sev: 'err' }); logIt('err', 'Fehler', res.err); }
+    if (res.err) { r.errs.push({ t: a.l, w: res.err, sev: 'err', ...(a.drug ? { med: drugName(drugOfAct(id)) } : {}) }); logIt('err', 'Fehler', res.err); }
     else if (res.warn && !r.warned[id]) { r.warned[id] = 1; r.errs.push({ t: a.l, w: res.warn, sev: 'warn' }); logIt('warn', 'Hinweis', res.warn); }
     if (dv) {
       // Fehler, die der Fall selbst schon bewertet (res.err), nicht doppelt abziehen
@@ -1060,10 +1060,13 @@ window.ET = window.ET || {};
   }
   let actQ = '';
   const tradeOf = (dr) => { const x = (ET.DRUGS || []).find(y => y.id === dr); return x ? ET.tradeName(x, actQ) : ''; };   // „Dormicum“ findet Midazolam (Kritik 19, F2)
+  // Alltagswörter der invasiven Maßnahmen gelten auch hier („Braunüle“, „Bohrer“; data/suchworte.js, 1.222.0)
+  const ACT_INV = { iv: 'iv', io: 'io', tourniquet: 'tourniquet', beckenschlinge: 'becken', stiffneck: 'achse', vakuum: 'achse', entlastung: 'entlastung', kardioversion: 'kardioversion', pacing: 'pacer', cpap: 'cpap', laryngo: 'laryngo', tracheo_abs: 'absaugen' };
+  const alltag = (id, q) => q.length > 2 && ACT_INV[id] && (((window.ET_SUCH || {}).MEHR || {})['#/invasiv/' + ACT_INV[id]] || '').toLowerCase().split(' ').some(w => w.startsWith(q));
   // Suchergebnis: passende Maßnahmen aus allen Gruppen (mit Gruppenname), Medikamente als Wirkstoff-Knopf
   function drawSearch() {
     const q = actQ.toLowerCase().replace(/glukos/g, 'glucos'), gName = (g) => (GROUPS.find(x => x[0] === g) || [, , g])[2];
-    const non = ACTIONS.filter(a => a.g !== 'med' && !a.sub && !a.hide && (!a.kit || [].concat(a.kit).some(k => (CASE.kits || []).includes(k))) && (actLabel(a).toLowerCase().includes(q) || a.id.includes(q) || (a.kw || '').includes(q)));
+    const non = ACTIONS.filter(a => a.g !== 'med' && !a.sub && !a.hide && (!a.kit || [].concat(a.kit).some(k => (CASE.kits || []).includes(k))) && (actLabel(a).toLowerCase().includes(q) || a.id.includes(q) || (a.kw || '').includes(q) || alltag(a.id, q)));
     const drugs = {};
     visibleActs('med').forEach(a => { const dr = drugOfAct(a.id); if (drugName(dr).toLowerCase().includes(q) || (RX_FORM[a.id] || '').toLowerCase().includes(q) || tradeOf(dr)) (drugs[dr] = drugs[dr] || []).push(a); });
     const html = non.map(a => { const d = isDone(a.id), blocked = a.iv && !isDone('iv') && !isDone('io');
@@ -1472,7 +1475,9 @@ window.ET = window.ET || {};
     return `<p><b>${esc(i.label)}</b></p>${what}${i.why ? `<p>${esc(i.why)}</p>` : ''}${vg ? `<details${i.why ? '' : ' open'}><summary>${c.bpr.src ? 'Vorgehen' : 'Vorgehen nach BPR'}</summary>${listHTML(vg)}</details>` : ''}`;
   }
   // Kritik 22, F3: schädliche Dosen dieses Durchgangs, kurz für das Urteil („Heparin überdosiert“); auch für früher gespeicherte Auswertungen
-  const gefahr = (r) => [...new Set((r.doses || []).filter(x => x.bad || x.j === 'high' || x.j === 'stop').map(x => x.stop ? `${x.name} laut SAA nicht erlaubt` : `${x.name} überdosiert`))];
+  // dazu (1.222.0, Wunsch des Nutzers): ein Medikament, das im Fall als Fehler zählt (−2, errs[].med) – z.B. Nitro beim Hinterwandinfarkt; falsche Lagerung / Maßnahmen begrenzen das Urteil nicht
+  const gefahr = (r) => { const ds = (r.doses || []).filter(x => x.bad || x.j === 'high' || x.j === 'stop'), falsch = (r.errs || []).filter(e => e.sev === 'err' && e.med).map(e => e.med);
+    return [...new Set([...falsch.map(n => `${n} war hier falsch`), ...ds.filter(x => !falsch.includes(x.name)).map(x => x.stop ? `${x.name} laut SAA nicht erlaubt` : `${x.name} überdosiert`)])]; };
   const actsDone = (r) => Object.keys(r.done).filter(k => k !== 'ersteindruck').length;
   function finishCase() {
     const c = CASE, r = RUN; r.finished = true; document.body.classList.remove('playing'); saveRun();
@@ -1547,7 +1552,7 @@ window.ET = window.ET || {};
   function renderDebrief(first, past) {
     const { c, r, items, max, errN, pts, pct, newBest, firstTry, fewActs, at, gm = [] } = LASTD;
     const need = Math.max(1, Math.ceil(max * 0.65) - pts);   // Kritik 11, F25: 50–64 % als Abstand zu „solide“, nicht als Durchfallen
-    // Kritik 22, F3: eine schädliche Dosis begrenzt das Urteil, die Punkte bleiben sichtbar
+    // Kritik 22, F3: eine schädliche Dosis oder ein falsches Medikament begrenzt das Urteil, die Punkte bleiben sichtbar
     const gef = gefahr(r), verdict = gef.length ? `<span class="vbad">Patient gefährdet:</span> ${esc(gef.join(', '))}.` : pct >= 85 ? 'Sehr gut versorgt.' : pct >= 65 ? 'Solide, mit Lücken.' : pct >= 50 ? `Fast solide – noch ${need} ${need === 1 ? 'Punkt' : 'Punkte'} bis 65 %. Unten steht, wo sie liegen.` : 'Unter 50 % – die Punkte unten zeigen, woran es lag.';   // Kritik 8, F14: kein zweites „Nochmal“
     const idx = CASES.indexOf(c), next = CASES[(idx + 1) % CASES.length];
     // Kritik 20, F2: die wirklich gegebene Dosis aus dem Protokoll – a.l nennt immer die Standarddosis
@@ -1558,14 +1563,14 @@ window.ET = window.ET || {};
     // das Wichtigste zuerst (F11): bis zu 3 verpasste Punkte mit dem größten Punktverlust; alle Punkte darunter aufklappbar
     const miss = items.filter(i => i.pts < i.max && !i.od).sort((a, b) => (b.max - b.pts) - (a.max - a.pts)).slice(0, 3);
     // Schaden zuerst (Impeccable Kritik 4, F2; Kritik 22, F3): Fehler (−2) direkt unter dem Ergebnis, Dosisfehler vorn; dann „Gut gemacht“, „Beim nächsten Mal zuerst“, Dosen, Hinweise
-    const isD = (e) => / \(Dosis\)$/.test(e.t), harm = r.errs.filter(e => e.sev === 'err').sort((a, b) => isD(b) - isD(a)), hints = r.errs.filter(e => e.sev !== 'err');
+    const isD = (e) => / \(Dosis\)$/.test(e.t), harm = r.errs.filter(e => e.sev === 'err').sort((a, b) => (isD(b) || !!b.med) - (isD(a) || !!a.med)), hints = r.errs.filter(e => e.sev !== 'err');
     // Gut gemacht zuerst (Impeccable Kritik 5, F19): bis zu 3 voll erreichte Punkte mit dem höchsten Gewicht – ehrlich, aber nicht nur Rot
     const good = items.filter(i => i.max > 0 && i.pts === i.max).sort((a, b) => b.max - a.max).slice(0, 3);
     // ein Haupt- und ein Nebenknopf (Impeccable Kritik 5, F18); Quiz, Skills und Zufallsfall unter „Weiter üben“
     const fq = !!(ET.fqHas && ET.fqHas(c.id)), fqB = fq && ET.fqBest(c.id) != null ? ` (Bestwert ${ET.fqBest(c.id)} %)` : '';
     const againB = (cls) => `<button class="btn${cls}" id="again">Nochmal spielen</button>`, quizB = (cls) => `<a class="btn${cls}" href="#/fallquiz/${c.id}" id="fqgo">Fachwissen-Quiz${fqB}</a>`;
     // Kritik 11, F12: Fehler sofort üben – unter 65 % der Hauptknopf (Lückenkarten dieses Falls), sonst unter „Weiter üben“
-    const gapN = ET.gapCaseN ? ET.gapCaseN(c.id) : 0, gapFirst = gapN > 0 && !quizFirst && !gef.length;   // nach einer schädlichen Dosis zuerst nochmal spielen
+    const gapN = ET.gapCaseN ? ET.gapCaseN(c.id) : 0, gapFirst = gapN > 0 && !quizFirst && !gef.length;   // nach einer schädlichen Dosis / einem falschen Medikament zuerst nochmal spielen
     const gapB = (cls) => `<a class="btn${cls}" href="#/luecken/fall/${c.id}" id="gapgo">Fehler aus diesem Fall üben (${gapN})</a>`;
     const more = [quizFirst || gapFirst ? againB(' sm') : '', quizFirst || gef.length ? (gapN ? gapB(' sm') : '') : '', !quizFirst && fq ? quizB(' sm') : '']   // Kritik 13, F9: kein Zufallsfall mehr hier, höchstens ein Skill
       .concat(ET.skillsUsed ? ET.skillsUsed(r.own).slice(0, 1).map(sk => `<a class="btn sm" href="#/skills/${sk.id}" title="${esc(ET.skRecTxt(sk))}">Skill üben: ${esc(sk.name)}</a>`) : []).filter(Boolean);

@@ -69,10 +69,13 @@ window.ET = window.ET || {};
       ${cfg.contentFirst && ET.srsPanel ? `<h2 class="sh deckh">Karteikarten ${esc(cfg.title)}</h2>${ET.srsPanel(cfg.key, '#' + cfg.base + '/karten')}` : ''}
       ${cfg.lookup ? `<section class="panel ueben" id="deckUeben"><h2 class="sh">Üben</h2><div class="row"><a class="btn sm" href="#${cfg.base}/karten">Karteikarten ${esc(cfg.title)}${deckN ? ` (${deckN})` : ''}</a>${cfg.uebenExtra ? cfg.uebenExtra() : ''}</div><p class="note">Fällige und neue Karten. Ein einzelner Eintrag: ganz unten „üben“.</p></section>` : ''}`;
       if (!cfg.noSingle && !cfg.lookup && !cfg.contentFirst) bindPicker();
+      let IDX = null;   // Kritik 22, F17 / F18 / F21: Suche wie im Tab Einsatz – Alltagswörter, mehrere Wörter, Titel vor Alltagswort vor Text, „Meintest du“
       const draw = () => {
-        const q = $('#q').value.trim().toLowerCase();
-        const nm = (it) => q && (it.name + ' ' + (it.wirkstoff || '')).toLowerCase().includes(q);
-        const list = cfg.items.filter(it => !q || JSON.stringify(it).toLowerCase().includes(q)).sort((x, y) => nm(y) - nm(x));
+        const q = $('#q').value.trim(), srch = ET.einsatzSearch, fq = ET.searchFold(q);
+        if (q && !IDX) IDX = srch.listIndex(cfg.items, (it) => '#' + cfg.base + '/zeige/' + it.id);
+        const genau = q && cfg.items.find(it => ET.searchFold(it.name) === fq);   // ganzer Titel (Link zu einem Eintrag): nur dieser ist offen
+        const nm = (it) => q && (genau ? it === genau : ET.searchFold(it.name).includes(fq));
+        const list = !q ? cfg.items : genau && /\s/.test(q) ? [genau] : srch.searchHits(IDX, q).map(e => e.it);
         const nNm = list.filter(nm).length; $('#dVollRow').hidden = !q || list.length === cfg.items.length;   // Kritik 21, F34: von einem Eintrag (Link mit Suchbegriff) zu allen
         // Nachschlage-Modus: Inhalt → „Passend dazu“ → „Üben“ ganz unten
         const lookupHTML = (it) => { const can = learnable.includes(it), [lk, ln] = can ? learnedOf(it) : [0, 0]; return `<details class="panel drug" data-id="${it.id}" ${list.length === 1 || (nm(it) && nNm <= 2) ? 'open' : ''}><summary><h2 class="hb">${esc(it.name)}</h2><span>${esc(cfg.sub(it))}</span></summary>
@@ -84,7 +87,8 @@ window.ET = window.ET || {};
         // cfg.groups(list) → [{ name, items }]: Ordner (z.B. Krankheitsbilder nach Block); bei Suche flache Liste
         const groups = cfg.groups && !q ? cfg.groups(list) : null;
         $('#items').innerHTML = (groups ? groups.map(g => `<details class="panel folder dfold" ${g.open ? 'open' : ''}><summary><span class="fic" aria-hidden="true">${ET.ico(g.icon)}</span><h2 class="hb">${esc(g.name)}</h2><span class="note">${g.items.length}</span></summary><div class="drugs">${g.items.map(itemHTML).join('')}</div></details>`).join('')
-          : list.map(itemHTML).join('')) || '<p class="empty">Nichts gefunden.</p>';
+          : list.map(itemHTML).join('')) || srch.noneHTML(IDX, q, /\s/.test(q) ? 'Weniger Wörter versuchen.' : 'Andere Schreibweise versuchen.', [srch.searchIndex()]);
+        srch.bindSugg($('#items'), $('#q'), draw);
         const fill = (el) => { const z = el.querySelector(':scope > [data-lazy]'), it = z && cfg.items.find(x => x.id === z.dataset.lazy); if (it) z.outerHTML = full(it); };
         // beim Antippen (vor dem Aufklappen, kein leerer Moment) und bei jedem anderen Öffnen
         $$('#items details.drug').forEach(el => { el.querySelector('summary').addEventListener('click', () => fill(el)); el.addEventListener('toggle', () => { if (el.open) fill(el); }); });

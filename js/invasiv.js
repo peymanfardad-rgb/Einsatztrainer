@@ -76,11 +76,14 @@ window.ET = window.ET || {};
     // Kritik 12, F16: ein Umschalter wie in Fälle / Einsatz / Nachschlagen
     const iLbl = () => { $('#iAll').textContent = $$('#ifold details.folder').some(f => !f.open) ? 'Alle Ordner öffnen' : 'Alle schließen'; };
     $('#iAll').onclick = () => { setAll($$('#ifold details.folder').some(f => !f.open)); iLbl(); }; $$('#ifold details.folder').forEach(f => f.addEventListener('toggle', iLbl)); iLbl();
+    let IDX = null;   // Kritik 22, F19: Suche wie im Tab Einsatz („Braunüle“, „Bohrer“, „Meintest du: Tourniquet“)
     $('#iq').oninput = () => {
-      const q = $('#iq').value.trim().toLowerCase();
-      $('#ifold').hidden = !!q;
-      const hits = q ? ITEMS.filter(it => JSON.stringify(it).toLowerCase().includes(q)).sort(byName) : [];
-      $('#isearch').innerHTML = q ? (hits.length ? hits.map(it => itemHTML(it, 'suche')).join('') : '<p class="empty">Keine Maßnahme gefunden.</p>') : '';
+      const q = $('#iq').value.trim(), srch = ET.einsatzSearch;
+      $('#ifold').hidden = !!q; $('#iAll').parentElement.hidden = !!q;
+      if (q && !IDX) IDX = srch.listIndex(ITEMS, (it) => '#/invasiv/' + it.id);
+      const hits = q ? srch.searchHits(IDX, q).map(e => e.it) : [];
+      $('#isearch').innerHTML = q ? (hits.length ? hits.map(it => itemHTML(it, 'suche')).join('') : srch.noneHTML(IDX, q, /\s/.test(q) ? 'Weniger Wörter versuchen.' : 'Andere Schreibweise versuchen.', [srch.searchIndex()])) : '';
+      srch.bindSugg($('#isearch'), $('#iq'), $('#iq').oninput);
       $$('#isearch details.drug').forEach(bind);
     };
     ET.keepSearch($('#iq'), $('#iq').oninput, { skip: !!fit });   // Schritt 36.1 – nicht beim Direktsprung zu einer Maßnahme

@@ -117,7 +117,8 @@ window.ET = window.ET || {};
   const wFlat = (x) => Array.isArray(x) ? x.map(wFlat).join(' ') : x && typeof x === 'object' ? Object.values(x).map(wFlat).join(' ') : String(x == null ? '' : x);
   const wClean = (s) => String(s || '').replace(/\*\*/g, '');
   function wissenIndex() {
-    const out = [], add = (type, icon, name, sub, href, extra, syn) => out.push({ type, icon, name: wClean(name), sub: wClean(sub), href, n: wFold(wClean(name)), t: wFold([name, sub, syn, extra].map(wClean).join(' ')), syn: syn ? wFold(syn).split(/\s+/) : null });
+    const out = [], tw = (h) => ET.einsatzSearch ? ET.einsatzSearch.themeWords(h) : '',   // Alltagswörter je Krankheitsbild (data/suchworte.js, Kritik 22)
+      add = (type, icon, name, sub, href, extra, syn) => out.push({ type, icon, name: wClean(name), sub: wClean(sub), href, n: wFold(wClean(name)), w: wFold(tw(href)).split(/\s+/).filter(Boolean), t: wFold([name, sub, syn, extra, tw(href)].map(wClean).join(' ')), syn: syn ? wFold(syn).split(/\s+/) : null });
     Object.keys(SUBS).forEach(sid => {
       const S = SUBS[sid], t = THEMEN[sid], pg = `Themenfeld ${S.tf.n}`;
       add('Lernseite', '🎓', S.name, pg, '#/lernen/thema/' + sid, t ? [t.kurz, (t.abschnitte || []).map(a => a.t)].join(' ') : '');

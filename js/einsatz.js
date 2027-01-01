@@ -545,11 +545,16 @@ window.ET = window.ET || {};
   const themeOf = (q, e) => { for (const t of themes(q)) { const x = t.l.find(y => y.k === e.href); if (x) return x; } return null; };
   // Reihenfolge: zuerst Algorithmen, Scores und Maßnahmen, dann die Medikamente in der Reihenfolge des BPR
   const themeRank = (q) => { const m = new Map(), l = themes(q).flatMap(t => t.l), dr = (x) => x.k.startsWith('#/einsatz/'); l.filter(x => !dr(x)).concat(l.filter(dr)).forEach(x => { if (!m.has(x.k)) m.set(x.k, m.size); }); return m; };
-  const themeWords = (href) => TH.filter(t => t.l.some(x => x.k === href)).map(t => t.w.concat(t.z).join(' ')).concat(SU.MEHR[href] || []).join(' ');
+  // KRANK gilt für dieselbe id bei Krankheitsbildern und Verdachtsdiagnosen (Kritik 22, F18 / F21)
+  const krank = (href) => { const m = /^#\/(?:krankheitsbilder|klinische-bilder)\/zeige\/(.+)$/.exec(href); return (m && (SU.KRANK || {})[m[1]]) || []; };
+  const themeWords = (href) => TH.filter(t => t.l.some(x => x.k === href)).map(t => t.w.concat(t.z).join(' ')).concat(SU.MEHR[href] || [], krank(href)).join(' ');
+  // Index für eine Liste (Leitsymptome, Reanimation, Krankheitsbilder, Verdachtsdiagnosen, Invasiv): gleiche Suche wie im Tab Einsatz (Kritik 22, F17–F19, F21)
+  const allText = (x) => Array.isArray(x) ? x.map(allText).join(' ') : x && typeof x === 'object' ? Object.values(x).map(allText).join(' ') : x == null ? '' : String(x);
+  const listIndex = (items, hrefOf) => items.map(it => { const w = themeWords(hrefOf(it)); return { it, name: it.name, href: hrefOf(it), n: fold(it.name), w: sTok(w), t: fold([allText(it).replace(/\*\*/g, ''), w].join(' ')) }; });
   const foreign = (q) => { const w = fold(q).trim(); return (SU.FREMD.find(f => f.w.some(x => w.length > 4 && (x.startsWith(w) || w.startsWith(x)))) || {}).t || ''; };
   const drugIndex = () => searchIndex().filter(e => e.drug);
   function searchIndex() {
-    const out = [], add = (type, icon, name, sub, href, extra, low) => out.push({ type, icon, name, sub, href, low, n: fold(name), t: fold([name, sub, extra, themeWords(href)].join(' ')) });
+    const out = [], add = (type, icon, name, sub, href, extra, low) => out.push({ type, icon, name, sub, href, low, n: fold(name), w: sTok(themeWords(href)), t: fold([name, sub, extra, themeWords(href)].join(' ')) });
     DRUGS.forEach(d => add('Medikament', '💊', d.name, d.gruppe || '', '#/einsatz/' + d.id, [d.wirkstoff, flat(d.ind), (d.bpr || []).map(b => b.t).join(' '), (X.D[d.id] || []).map(s => s.l).join(' '), dnote(d.id), d.handel.join(' '), d.handel.map(ET.nameKey).join(' ')].join(' ')));
     out.forEach((e, i) => { e.drug = DRUGS[i]; });   // für den Handelsnamen am Treffer
     const SCH = (window.ET_SCHEMATA || { S: [] }).S, REF = window.ET_SCORES || [];
@@ -563,12 +568,14 @@ window.ET = window.ET || {};
     (window.ET_INVASIV || []).forEach(v => add('Invasive Maßnahme', '💉', v.name, 'SAA S. ' + v.s + ' · ' + ((GR.find(g => g.id === v.gruppe) || {}).name || ''), '#/invasiv/' + v.id, flat(v.ind)));
     return out;
   }
+  // Rang: genauer Titel (4) > Titel beginnt so (3) > Thema des BPR (2.5) > ganzes Alltagswort (2.2) > Titel enthält (2) > Anfang eines Alltagsworts (1.8) > nur im Text (1);
+  // bei Alltagswörtern gleichauf stehen Pfade und Maßnahmen vor Medikamenten
   function searchHits(IDX, q) {
-    const words = fold(q).split(/\s+/).filter(Boolean), rank = themeRank(q), pos = (e) => rank.has(e.href) ? rank.get(e.href) : 99; if (!words.length) return [];
+    const words = fold(q).split(/\s+/).filter(Boolean), ganz = words.join(' '), rank = themeRank(q), pos = (e) => rank.has(e.href) ? rank.get(e.href) : 99; if (!words.length) return [];
     return IDX.filter(e => words.every(w => e.t.includes(w)) || (words.length === 1 && e.drug && ET.tradeName(e.drug, q)))
       // Gleichstand: wie oft die Suchwörter im Inhalt vorkommen (zentrale Treffer zuerst, z.B. „Krampf“ → Midazolam vor Ibuprofen), dann A–Z
-      .map(e => ({ e, r: e.n.startsWith(words[0]) || (e.drug && ET.tradeName(e.drug, q)) || (e.syn && words.every(w => e.syn.includes(w))) ? 3 : rank.has(e.href) ? 2.5 : words.every(w => e.n.includes(w)) ? 2 : 1, k: words.reduce((s, w) => s + e.t.split(w).length - 1, 0) }))
-      .sort((a, b) => (a.e.low ? 1 : 0) - (b.e.low ? 1 : 0) || b.r - a.r || pos(a.e) - pos(b.e) || b.k - a.k || a.e.name.localeCompare(b.e.name, 'de')).map(x => x.e);
+      .map(e => ({ e, r: e.n === ganz ? 4 : e.n.startsWith(words[0]) || (e.drug && ET.tradeName(e.drug, q)) || (e.syn && words.every(w => e.syn.includes(w))) ? 3 : rank.has(e.href) ? 2.5 : e.w && e.w.includes(ganz) ? (e.n.includes(ganz) ? 2.25 : 2.2) : words.every(w => e.n.includes(w)) ? 2 : e.w && words.every(w => hitTok(w, e.w) || e.n.includes(w)) ? 1.8 : 1, k: words.reduce((s, w) => s + e.t.split(w).length - 1, 0) }))
+      .sort((a, b) => (a.e.low ? 1 : 0) - (b.e.low ? 1 : 0) || b.r - a.r || pos(a.e) - pos(b.e) || (a.r === 2.2 || a.r === 1.8 ? (a.e.drug ? 1 : 0) - (b.e.drug ? 1 : 0) : 0) || b.k - a.k || a.e.name.localeCompare(b.e.name, 'de')).map(x => x.e);
   }
   // Kritik 14, F11: keine Treffer → ähnliche Wörter aus den Titeln vorschlagen („morfin“ → Morphin, „adrenalni“ → Adrenalin).
   // Abstand = Tippfehler (ersetzen, einfügen, löschen, zwei Buchstaben vertauscht); nur Vorschläge, die selbst Treffer bringen.
@@ -581,7 +588,7 @@ window.ET = window.ET || {};
     }
     return d[m][n];
   };
-  const TOK = new WeakMap(), ALLTAG = SU.THEMEN.map(t => ({ name: t.w }));   // Kritik 21, F12: auch Alltagswörter vorschlagen („herzinfakt“ → Herzinfarkt)
+  const TOK = new WeakMap(), ALLTAG = SU.THEMEN.map(t => t.w).concat(Object.values(SU.MEHR), Object.values(SU.KRANK || {})).map(name => ({ name }));   // Kritik 21, F12: auch Alltagswörter vorschlagen („herzinfakt“ → Herzinfarkt)
   const idxTokens = (IDX) => { if (!TOK.has(IDX)) { const m = new Map();
     IDX.forEach(e => [e.name].concat(e.drug ? e.drug.handel : []).join(' ').split(/[^\p{L}\p{N}]+/u).forEach(raw => { const t = fold(raw); if (t.length < 4) return; const x = m.get(t); if (x) x.n++; else m.set(t, { raw, n: 1 }); }));
     TOK.set(IDX, m); } return TOK.get(IDX); };
@@ -657,5 +664,5 @@ window.ET = window.ET || {};
     if (!back && window.matchMedia && matchMedia('(pointer: fine)').matches) inp.focus({ preventScroll: true });
   });
 
-  Object.assign(ET, { searchFold: fold, drugNote: dnote, einsatzSearch: { searchIndex, searchHits, suggest, noneHTML, bindSugg, themeOf }, comboHTML, einsatzLink, einsatzPatient: patient, doseQuiz, EINSATZ_FOLDERS: FOLDERS, EINSATZ_AREAS: AREAS });
+  Object.assign(ET, { searchFold: fold, drugNote: dnote, einsatzSearch: { searchIndex, listIndex, themeWords, searchHits, suggest, noneHTML, bindSugg, themeOf }, comboHTML, einsatzLink, einsatzPatient: patient, doseQuiz, EINSATZ_FOLDERS: FOLDERS, EINSATZ_AREAS: AREAS });
 })(window.ET);
