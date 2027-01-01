@@ -8207,7 +8207,7 @@ window.ET_LERN.fragen.push(
   ['tf6-neuro', 'Welche Zeitfenster gelten beim ischämischen Schlaganfall?', ['Thrombektomie nur in den ersten 3 h', 'i.v.-Lyse bis ca. 12 h nach Symptombeginn', 'i.v.-Lyse bis ca. 4,5 h nach Symptombeginn', 'Thrombektomie bei passender Bildgebung bis 24 h'], [2, 3], 'Thrombektomie am besten innerhalb von 6 h. Zeitpunkt „zuletzt gesund gesehen“ dokumentieren, davon hängen beide Verfahren ab. Stroke Unit voranmelden, Vor-Ort-Zeit kurz halten.', 'KB'],
   ['tf6-neuro', 'Ab welchem Blutdruck senkt der NotSan beim Schlaganfall mit Urapidil?', ['RRsys > 220 oder RRdia > 120 mmHg', 'RRsys > 160 mmHg', 'RRsys > 140 mmHg', 'nie'], [0], 'Erfordernishochdruck schützt die Penumbra. Ziel 180–200 mmHg.', 'SAA'],
   ['tf6-neuro', 'Welche Erkrankungen können einen Schlaganfall imitieren (Stroke Mimics)?', ['Vorhofflimmern', 'Karotisstenose', 'Todd’sche Parese nach Krampfanfall', 'Hypoglykämie'], [2, 3], 'Auch Migräne mit Aura, Intoxikation oder Sepsis. Vorhofflimmern und Karotisstenose sind Ursachen eines echten Schlaganfalls, keine Mimics.', 'KB'],
-  ['tf6-neuro', 'Ab wann spricht man vom Status epilepticus?', ['Anfall länger als 5 Minuten', 'Serie von Anfällen ohne Wiedererlangen des Bewusstseins', 'jeder Anfall über 30 Sekunden', 'ein einzelner Fieberkrampf'], [0, 1], 'Midazolam sofort adäquat hoch: Erwachsene 10 mg i.m. / nasal / buccal oder 0,1 mg/kg i.v.', 'SAA'],
+  ['tf6-neuro', 'Ab wann spricht man vom Status epilepticus?', ['Anfall länger als 5 Minuten', 'Serie von Anfällen ohne Wiedererlangen des Bewusstseins', 'jeder Anfall über 30 Sekunden', 'ein einzelner Fieberkrampf'], [0, 1], 'Ab 5 Minuten medikamentös durchbrechen. Midazolam sofort adäquat hoch: Erwachsene 10 mg i.m. / nasal / buccal oder 0,1 mg/kg i.v.', 'SAA/BPR 2025, PDF-S. 145', ['tf2-ls']],
   ['tf6-neuro', 'Was spricht eher für eine konvulsive Synkope als für einen Grand-Mal-Anfall?', ['Verwirrtheit über mehr als 20 min', 'wieder orientiert nach 1–2 min', 'Schwarzwerden vor Augen und Schwitzen vorher', 'Biss in den seitlichen Zungenrand'], [1, 2], 'Bei der Synkope sind die Zuckungen kurz (< 15–30 s) und asynchron → 12-Kanal-EKG. Lateraler Zungenbiss und lange Verwirrtheit sprechen für einen epileptischen Anfall.', 'KB'],
   ['tf6-neuro', 'Wo legst du beim Schlaganfall den venösen Zugang?', ['am nicht gelähmten Arm', 'am gelähmten Arm', 'immer am Fuß', 'gar nicht'], [0], 'Auch die RR-Manschette am gesunden Arm.', 'SAA'],
 
@@ -8233,17 +8233,17 @@ window.ET_LERN.fragen.push(
 
   // ======================= Themenfeld 7 =======================
   ['tf7-poly', 'Wie legst du ein Tourniquet richtig an?', ['über der Kleidung, das schont die Haut', 'bei Blutung am Unterschenkel in Höhe des Fibulaköpfchens', 'ca. 5–10 cm proximal der Wunde', 'Knebel zudrehen, bis die Blutung steht'], [2, 3], 'Möglichst gelenkfern. Nicht am Fibulaköpfchen (N. peronaeus), nicht auf Kleidung, Uhrzeit der Anlage notieren.', 'SAA'],
-  ['tf7-poly', 'Wo wird die Beckenschlinge angelegt?', ['über beiden Trochanteren major', 'über den Beckenkämmen', 'in Höhe des Bauchnabels', 'am Oberschenkel'], [0], 'Beine innenrotieren. Über den Beckenkämmen wird das Becken aufgesprengt.', 'KB'],
+  ['tf7-poly', 'Wo wird die Beckenschlinge angelegt?', ['über beiden Trochanteren major', 'über den Beckenkämmen', 'in Höhe des Bauchnabels', 'am Oberschenkel'], [0], 'Trochanter major = großer Rollhügel. Beine etwas innenrotieren. Zu hoch angelegt wirkt sie nicht, über den Beckenkämmen wird das Becken aufgesprengt.', 'SAA/BPR 2025, PDF-S. 30', ['tf2-ls']],
   ['tf7-poly', 'Welche Blutdruckziele gelten bei unstillbarer Blutung?', ['mit SHT: RRsys 70–80 mmHg, das senkt den Hirndruck', 'Schwangere: RRsys 80–90 mmHg', 'mit SHT: RRsys ≥ 90–100 mmHg', 'ohne SHT: RRsys 80–90 mmHg'], [2, 3], 'Kinder und Schwangere: Normotension. Ohne SHT verhindert die permissive Hypotonie „pop the clot“ und Verdünnung, mit SHT braucht das Gehirn den Druck.', 'KB'],
   ['tf7-poly', 'Welche Aussagen zu Tranexamsäure (SAA) stimmen?', ['empfohlen beim SHT als Monotrauma', 'nur innerhalb von 3 h nach Trauma', '15 mg/kgKG, max. 1 g, Kurzinfusion über 15 min', 'bei schwerem Trauma auch in der Schwangerschaft'], [1, 2], 'Keine Anwendung in der Schwangerschaft und bei Kindern < 6 Jahren. Beim SHT als Monotrauma nicht empfohlen.', 'SAA'],
   ['tf7-poly', 'Was sind Schockraum-Kriterien (S3 Polytrauma)?', ['GCS ≤ 12', 'Schockindex > 0,9', 'AF > 20/min', 'HF > 100/min'], [0, 1], 'Außerdem SpO₂ < 90 %, AF < 10 oder > 29/min, RRsys < 90 mmHg, HF > 120/min, Temperatur < 35 °C.', 'SAA'],
-  ['tf7-poly', 'Was gehört zur „tödlichen Trias“ beim Trauma?', ['Koagulopathie', 'Hypovolämie', 'Hypothermie', 'Azidose'], [0, 2, 3], 'Pro 1 °C Temperaturabfall sinkt die Gerinnungsaktivität deutlich. Wärmeerhalt! Der Blutverlust löst die Trias aus, gehört aber nicht dazu.', 'KB'],
+  ['tf7-poly', 'Was gehört zur „tödlichen Trias“ beim Trauma?', ['Koagulopathie', 'Hypovolämie', 'Hypothermie', 'Azidose'], [0, 2, 3], 'Pro 1 °C Temperaturabfall sinkt die Gerinnungsaktivität deutlich. Wärmeerhalt! Die drei verstärken sich gegenseitig. Der Blutverlust löst die Trias aus, gehört aber nicht dazu, ebenso wenig die Hypotonie.', 'KB', ['tf2-ls']],
   ['tf7-poly', 'Wohin kann ein Patient unbemerkt viel Blut verlieren?', ['Unterarm', 'Schädelinneres beim Erwachsenen', 'Becken / Retroperitoneum', 'Oberschenkel'], [2, 3], 'Auch Thorax und Abdomen. Oberschenkel 1–2 l je Seite, Becken bis 5 l. In den Schädel eines Erwachsenen passt zu wenig Blut für einen Schock.', 'KB'],
 
   ['tf7-spez', 'Wie wird das SHT nach GCS eingeteilt?', ['leicht: GCS 11–15', 'leicht: GCS 13–15', 'schwer: GCS 3–10', 'mittelschwer: GCS 9–12'], [1, 3], 'Schwer: GCS 3–8. Bei GCS ≤ 8 Atemwegssicherung durch den Notarzt.', 'KB'],
   ['tf7-spez', 'Was gehört zur Cushing-Trias?', ['Hypertonie', 'Bradykardie', 'unregelmäßige Atmung / Bradypnoe', 'gestaute Halsvenen'], [0, 1, 2], 'Zeichen einer Hirndruckkrise / drohenden Einklemmung. Gestaute Halsvenen gehören zur Beck-Trias (Perikardtamponade). Eine einseitig weite Pupille ist auch ein Einklemmungszeichen, gehört aber nicht zur Trias.', 'KB', ['tf1-anat']],
   ['tf7-spez', 'Welche sind sichere Frakturzeichen?', ['Druckschmerz und Funktionsverlust', 'Krepitation', 'Schwellung mit Hämatom', 'abnorme Beweglichkeit'], [1, 3], 'Auch sicher: Fehlstellung und sichtbare Knochenfragmente. Unsicher: Schmerz, Schwellung, Hämatom, Funktionseinschränkung.', 'PW'],
-  ['tf7-spez', 'Was prüfst du vor und nach jeder Schienung?', ['Durchblutung, Motorik, Sensibilität (DMS)', 'nur den Blutdruck', 'nur die Schmerzstärke', 'nichts, die Schiene schützt'], [0], 'Veränderte DMS nach Schienung: Schiene lockern / korrigieren.', 'PW'],
+  ['tf7-spez', 'Was prüfst du vor und nach jeder Schienung?', ['Durchblutung, Motorik, Sensibilität (DMS)', 'nur den Blutdruck', 'nur die Schmerzstärke', 'nichts, die Schiene schützt'], [0], 'DMS-Verlust nach Schienung droht durch Druck oder Dislokation: Schiene lockern / korrigieren.', 'PW', ['tf2-unters']],
   ['tf7-spez', 'Wie versorgst du ein Amputat?', ['im zweiten Beutel mit Eiswasser kühlen', 'trocken und steril einpacken', 'in NaCl-Lösung einlegen', 'direkt auf Eis legen'], [0, 1], 'Nicht reinigen und mit dem Patienten in dieselbe Klinik bringen. Direkter Eiskontakt schädigt das Gewebe, Flüssigkeit lässt es aufquellen.', 'PW'],
   ['tf7-spez', 'Pfählungsverletzung: Was ist richtig?', ['Fremdkörper belassen und fixieren', 'Fremdkörper sofort entfernen', 'nur bei Blutung belassen', 'Wunde ausspülen'], [0], 'Entfernen kann massive Blutungen auslösen.', 'PW'],
 
@@ -8691,7 +8691,7 @@ window.ET_LERN.fragen.push(
   ['tf1-vns', 'Welche Befunde passen zur Addison-Krise?', ['Hypernatriämie', 'Hypoglykämie', 'Hyperkaliämie', 'hypertensive Krise'], [1, 2], 'Cortisol und Aldosteron fehlen: Schock, Hypoglykämie, Hyperkaliämie und Hyponatriämie. Hypertensive Krisen passen zum Phäochromozytom.', 'TF1'],
   ['tf1-vns', 'Was vermittelt der α1-Rezeptor?', ['Vasokonstriktion', 'Bronchodilatation', 'Senkung der Herzfrequenz', 'Steigerung der Darmmotilität'], [0], 'α1 → Gefäße eng, Blutdruck steigt; deshalb schwillt bei Epinephrin auch die Schleimhaut ab.', 'TF1'],
   // 1.4
-  ['tf1-anat', 'Wie lautet die Formel für den zerebralen Perfusionsdruck?', ['CPP = MAP − ICP', 'CPP = ICP − MAP', 'CPP = RRsys − RRdia', 'CPP = HF × SV'], [0], 'Ziel ≥ 60–70 mmHg; deshalb beim SHT keine Hypotonie.', 'TF1'],
+  ['tf1-anat', 'Wie lautet die Formel für den zerebralen Perfusionsdruck?', ['CPP = MAP − ICP', 'CPP = ICP − MAP', 'CPP = RRsys − RRdia', 'CPP = HF × SV'], [0], 'Steigt der Hirndruck oder fällt der Blutdruck, sinkt die Hirndurchblutung. Ziel ≥ 60–70 mmHg; deshalb beim SHT keine Hypotonie.', 'TF1', ['tf7-spez']],
   ['tf1-anat', 'Welches Hämatom entsteht typischerweise durch Verletzung der A. meningea media?', ['Epiduralhämatom', 'Subduralhämatom', 'Subarachnoidalblutung', 'intrazerebrale Blutung'], [0], 'Subdural = Brückenvenen, SAB = meist Aneurysma.', 'TF1'],
   ['tf1-anat', 'Welcher Hirnnerv verursacht bei Einklemmung eine einseitig weite Pupille?', ['N. oculomotorius (III)', 'N. opticus (II)', 'N. abducens (VI)', 'N. facialis (VII)'], [0], 'Der Okulomotorius trägt die parasympathischen Fasern zur Pupillenverengung.', 'TF1'],
   ['tf1-anat', 'Warum soll beim schweren SHT nicht hyperventiliert werden?', ['CO₂-Abfall verengt die Hirngefäße → Ischämie', 'es steigert den Hirndruck sofort', 'es senkt den Blutzucker', 'es führt zu Hyperkaliämie'], [0], 'Ziel ist Normokapnie.', 'TF1'],
@@ -9146,7 +9146,6 @@ window.ET_LERN.fragen.push(
   ['tf2-unters', 'Was kann die Rekapillarisierungszeit verlängern, ohne dass ein Schock vorliegt?', ['Kälte', 'pAVK', 'gefäßverengende Medikamente', 'Fieber mit warmer, geröteter Haut'], [0, 1, 2], 'Auch im hohen Alter ist sie oft länger. Fieber weitet die Hautgefäße. Die Rekap ist ein grobes Zeichen – Umgebung und Gefäße beachten.', 'TF2'],
   ['tf2-unters', 'Warum ist ein Blutdruckabfall beim Kind ein Alarmzeichen?', ['Kinder kompensieren lange über Tachykardie – der Abfall kommt spät', 'Kinder haben immer niedrigen Blutdruck', 'Der Blutdruck ist bei Kindern nicht messbar', 'Weil Kinder keine Schockzeichen haben'], [0], 'Ein RR-Abfall zeigt die Dekompensation kurz vor dem Kollaps.', 'TF2'],
   ['tf2-unters', 'Der Monitor zeigt Asystolie, der Patient spricht mit dir. Was liegt vor?', ['Elektrodenproblem / Artefakt', 'Asystolie – sofort reanimieren', 'PEA', 'Kammerflimmern'], [0], '„Trust the patient, not the monitor.“', 'TF2'],
-  ['tf2-unters', 'Was prüfst du vor und nach jeder Schienung?', ['Durchblutung, Motorik, Sensibilität (DMS)', 'nur den Puls am Hals', 'den Blutzucker', 'die Pupillen'], [0], 'DMS-Verlust nach Schienung droht durch Druck oder Dislokation.', 'TF2'],
   // ---- tf2-anam
   ['tf2-anam', 'Wofür steht das M im SAMPLER-Schema und was ist dabei besonders wichtig?', ['Medikamente – vor allem Gerinnungshemmer', 'Mahlzeit – nüchtern?', 'Mobilität – kann der Patient gehen?', 'Mutterpass'], [0], 'Antikoagulanzien sind bei Trauma und Kopfschmerz lebenswichtig.', 'TF2'],
   ['tf2-anam', 'Warum fragst du nach PDE-5-Hemmern (z. B. Sildenafil)?', ['Zusammen mit Nitraten droht ein schwerer Blutdruckabfall', 'Sie verstärken die Wirkung von ASS', 'Sie verursachen Hypoglykämien', 'Sie sind Gerinnungshemmer'], [0], 'Vor Nitro immer nach PDE-5-Hemmern fragen.', 'TF2'],
@@ -9180,13 +9179,10 @@ window.ET_LERN.fragen.push(
   ['tf2-ls', 'Um wie viel steigt der Atemwegswiderstand, wenn sich der Bronchusdurchmesser halbiert?', ['16-fach', '2-fach', '4-fach', '8-fach'], [0], 'Hagen-Poiseuille: Widerstand ~ 1/r⁴.', 'TF2'],
   ['tf2-ls', 'Schock mit gestauten Halsvenen – welche Formen kommen in Frage?', ['kardiogen', 'obstruktiv (Spannungspneu, LAE, Tamponade)', 'hypovolämisch', 'anaphylaktisch in der Frühphase'], [0, 1], 'Beim Volumenmangel sind die Halsvenen flach.', 'TF2'],
   ['tf2-ls', 'Wie lautet die Stufenfolge bei einer starken Extremitätenblutung?', ['Druck – Druckverband – Tourniquet', 'Tourniquet – Druckverband – Druck', 'Hochlagern – Kühlen – Druck', 'Abwarten – Druckverband'], [0], 'Bei lebensbedrohlicher Blutung sofort Tourniquet.', 'TF2'],
-  ['tf2-ls', 'Wo wird die Beckenschlinge angelegt?', ['in Höhe der großen Rollhügel (Trochanter major)', 'über dem Beckenkamm', 'um die Taille', 'um die Oberschenkelmitte'], [0], 'Zu hoch angelegt wirkt sie nicht.', 'SAA Beckenschlinge'],
-  ['tf2-ls', 'Was gehört zur „tödlichen Trias“ beim Trauma?', ['Unterkühlung', 'Azidose', 'Gerinnungsstörung', 'Hypotonie'], [0, 1, 2], 'Die drei verstärken sich gegenseitig. Hypotonie ist oft dabei, gehört aber nicht zur Trias. Darum früh Wärmeerhalt und Blutstillung.', 'TF2'],
   ['tf2-ls', 'Welche Erkrankungen gehören zu den lebensbedrohlichen Ursachen des Brustschmerzes?', ['akutes Koronarsyndrom', 'Perikardtamponade', 'Ösophagusruptur (Boerhaave-Syndrom)', 'Gürtelrose (Herpes zoster)'], [0, 1, 2], 'Dazu Aortendissektion, Lungenembolie und Spannungspneumothorax. Eine Gürtelrose schmerzt stark, ist aber nicht akut lebensbedrohlich.', 'TF2'],
   ['tf2-ls', 'Innerhalb welcher Zeit soll bei Brustschmerz ein 12-Kanal-EKG vorliegen?', ['10 Minuten', '30 Minuten', '60 Minuten', 'erst in der Klinik'], [0], 'STEMI früh erkennen und Katheterlabor voranmelden.', 'TF2'],
   ['tf2-ls', 'Wann ist Nitro nach SAA nicht erlaubt?', ['RRsys < 100 mmHg', 'Einnahme von PDE-5-Hemmern', 'inferiorer Infarkt mit rechtsventrikulärer Beteiligung', 'RRsys 130 mmHg bei kardialem Lungenödem'], [0, 1, 2], 'Das kardiale Lungenödem ist eine Indikation. Schwangerschaft und RRsys bis 120 mmHg: sorgfältig abwägen. Weitere Kontraindikationen: Schock, schwere Klappenstenose, HOCM, Verdacht auf erhöhten Hirndruck, Alter unter 12 Jahren.', 'SAA Glyceroltrinitrat'],
   ['tf2-ls', 'Welche Synkope ist besonders gefährlich?', ['Synkope unter Belastung', 'Synkope mit vorherigem Herzrasen', 'Synkope beim langen Stehen in warmer Umgebung', 'Synkope beim Blutabnehmen'], [0, 1], 'Kardiale Synkopen (Rhythmus, Klappen) haben eine schlechte Prognose.', 'TF2'],
-  ['tf2-ls', 'Ab wann spricht man vom Status epilepticus?', ['Anfall länger als 5 Minuten', 'Anfall länger als 30 Sekunden', 'Anfall länger als 30 Minuten', 'nur bei zwei Anfällen am Tag'], [0], 'Ab 5 Minuten medikamentös durchbrechen (SAA Midazolam).', 'TF2'],
   ['tf2-ls', 'Warum ist viel Volumen bei der fulminanten Lungenembolie gefährlich?', ['Der rechte Ventrikel wird überdehnt und drückt das Septum nach links', 'Volumen löst Thromben auf', 'Volumen senkt den Blutdruck', 'Es gibt keine Gefahr'], [0], 'Nur vorsichtige, kleine Boli.', 'TF2']
 );
 window.ET_LERN.karten.push(
@@ -11649,7 +11645,6 @@ window.ET_LERN.fragen.push(
   // ---- tf7-spez
   ['tf7-spez', 'Welche Faktoren verursachen beim SHT den vermeidbaren Sekundärschaden?', ['Hypotonie', 'Oberkörper 30° hoch bei stabilem Kreislauf', 'Hypoxie', 'Zerreißung von Hirngewebe beim Aufprall'], [0, 2], 'Auch Hyperkapnie und gestaute Halsvenen, denn sie steigern den Hirndruck. Der Primärschaden (Unfallmoment) ist nicht behandelbar – der Sekundärschaden schon.', 'TF7'],
   ['tf7-spez', 'Welche Aussage zum Epiduralhämatom ist typisch?', ['freies Intervall vor erneuter Eintrübung möglich', 'liegt zwischen Dura und Arachnoidea', 'arterielle Blutung, oft A. meningea media', 'Blutung aus Brückenvenen'], [0, 2], 'Liegt zwischen Schädelknochen und Dura. Brückenvenen, zwischen Dura und Arachnoidea: Subduralhämatom, chronisch oft über Wochen bei Senioren / Antikoagulation.', 'TF7'],
-  ['tf7-spez', 'Wie lautet die Formel für den zerebralen Perfusionsdruck?', ['CPP = MAP − ICP', 'CPP = ICP − MAP', 'CPP = RRsys − RRdia', 'CPP = MAP × ICP'], [0], 'Steigt der Hirndruck oder fällt der Blutdruck, sinkt die Hirndurchblutung.', 'TF7'],
   ['tf7-spez', 'Schweres SHT, der Patient wird vom Notarzt beatmet. Welches etCO₂ ist das Ziel?', ['35–40 mmHg', '25–30 mmHg', '45–55 mmHg', 'so niedrig wie möglich'], [0], 'Hyperventilation verengt die Hirngefäße (Ischämie) – nur kurz bei Einklemmungszeichen, ärztlich.', 'TF7'],
   ['tf7-spez', 'Warum ist Esketamin beim SHT mit Hirndruckzeichen für dich nicht erlaubt?', ['gesteigerter Hirndruck ist eine SAA-Kontraindikation', 'Esketamin wirkt beim SHT nicht analgetisch', 'Esketamin ist nur für Kinder zugelassen', 'Esketamin senkt den Blutdruck zu stark'], [0], 'Weitere SAA-KI: Sopor / Koma, Intoxikation, ACS, RR > 180/100, Schwangerschaft.', 'SAA/BPR 2025, PDF-S. 50'],
   ['tf7-spez', 'Was gilt für Tranexamsäure beim isolierten SHT?', ['nach SAA nicht empfohlen', 'immer 1 g als Bolus', 'nur bei GCS 15', 'Mittel der ersten Wahl'], [0], 'TXA ist für Blutungen nach schwerem Trauma im hämorrhagischen Schock gedacht.', 'SAA/BPR 2025, PDF-S. 69'],
@@ -14515,12 +14510,9 @@ window.ET_KARTEN_GLEICH = [
   ['kt1tkrrcl', 'kq5tm4i4', 'kq1dywox'],     // Lagekontrolle Tubus / EGA: sicher nur Kapnografie
   ['kqaqkov8', 'kqpp5biq'],                 // Kardiales Lungenödem: Zeichen
   ['ktoq82hz', 'kq14wfgwf'],                 // Instabilitätszeichen Brady / Tachy (BPR, mit HF < 40)
-  ['kq1w9t0ey', 'kqfoap6g'],                 // Status epilepticus
-  ['kq1t0i0vm', 'kq1qwxe0x', 'kq1smcs2p'],   // Beckenschlinge (SAA)
-  ['ktg35tzi', 'kqzf5i4g', 'kqd4ra8', 'kt1xiy1pp'],   // tödliche Trias (mit < 35 °C + Maßnahmen)
+  ['kq1t0i0vm', 'kq1qwxe0x'],   // Beckenschlinge (SAA)
+  ['ktg35tzi', 'kqzf5i4g', 'kt1xiy1pp'],   // tödliche Trias (mit < 35 °C + Maßnahmen)
   ['kqcwhpku', 'ktv7ev7m'],                  // Cushing-Trias
-  ['kq1bj0j9w', 'kqk2v1x2'],                 // DMS vor / nach Schienung
-  ['kqt8olee', 'kq1ns206i'],                 // zerebraler Perfusionsdruck
   ['kt1m2f8ld', 'kqa9la7c'],                 // Voranmeldung
   ['ktqdxo6m', 'kqm590vg', 'ka-postrosc-1'], // Beatmung nach ROSC (BPR)
   ['ks-befast-10', 'kqd9qf1s'],              // Voranmeldung Stroke Unit
@@ -37137,7 +37129,7 @@ window.ET = window.ET || {};
     k.subs = k.subs || (k.sub ? [k.sub] : []); k.decks = k.decks || [k.deck];
     rest.forEach(id => {
       const o = CARD.get(id); if (!o) return GLEICH_FEHLT.push(id);
-      if (o.sub && !k.subs.includes(o.sub)) k.subs.push(o.sub);
+      (o.subs || [o.sub]).forEach(s => { if (s && !k.subs.includes(s)) k.subs.push(s); });
       if (!k.decks.includes(o.deck)) k.decks.push(o.deck);
       CARD.delete(id); ALIAS[id] = keep; if (LC.has(id)) LC.get(id).gleich = keep;   // Lernstand je Themenfeld zählt die behaltene Karte
     });

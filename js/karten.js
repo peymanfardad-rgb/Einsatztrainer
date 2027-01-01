@@ -37,7 +37,7 @@ window.ET = window.ET || {};
     k.subs = k.subs || (k.sub ? [k.sub] : []); k.decks = k.decks || [k.deck];
     rest.forEach(id => {
       const o = CARD.get(id); if (!o) return GLEICH_FEHLT.push(id);
-      if (o.sub && !k.subs.includes(o.sub)) k.subs.push(o.sub);
+      (o.subs || [o.sub]).forEach(s => { if (s && !k.subs.includes(s)) k.subs.push(s); });
       if (!k.decks.includes(o.deck)) k.decks.push(o.deck);
       CARD.delete(id); ALIAS[id] = keep; if (LC.has(id)) LC.get(id).gleich = keep;   // Lernstand je Themenfeld zählt die behaltene Karte
     });

@@ -12,12 +12,9 @@ window.ET_KARTEN_GLEICH = [
   ['kt1tkrrcl', 'kq5tm4i4', 'kq1dywox'],     // Lagekontrolle Tubus / EGA: sicher nur Kapnografie
   ['kqaqkov8', 'kqpp5biq'],                 // Kardiales Lungenödem: Zeichen
   ['ktoq82hz', 'kq14wfgwf'],                 // Instabilitätszeichen Brady / Tachy (BPR, mit HF < 40)
-  ['kq1w9t0ey', 'kqfoap6g'],                 // Status epilepticus
-  ['kq1t0i0vm', 'kq1qwxe0x', 'kq1smcs2p'],   // Beckenschlinge (SAA)
-  ['ktg35tzi', 'kqzf5i4g', 'kqd4ra8', 'kt1xiy1pp'],   // tödliche Trias (mit < 35 °C + Maßnahmen)
+  ['kq1t0i0vm', 'kq1qwxe0x'],   // Beckenschlinge (SAA)
+  ['ktg35tzi', 'kqzf5i4g', 'kt1xiy1pp'],   // tödliche Trias (mit < 35 °C + Maßnahmen)
   ['kqcwhpku', 'ktv7ev7m'],                  // Cushing-Trias
-  ['kq1bj0j9w', 'kqk2v1x2'],                 // DMS vor / nach Schienung
-  ['kqt8olee', 'kq1ns206i'],                 // zerebraler Perfusionsdruck
   ['kt1m2f8ld', 'kqa9la7c'],                 // Voranmeldung
   ['ktqdxo6m', 'kqm590vg', 'ka-postrosc-1'], // Beatmung nach ROSC (BPR)
   ['ks-befast-10', 'kqd9qf1s'],              // Voranmeldung Stroke Unit
