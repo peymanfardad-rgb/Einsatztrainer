@@ -2178,6 +2178,7 @@ details.tf>summary{display:grid;grid-template-columns:28px minmax(0,1fr) auto au
   details.lsec>summary{grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"i t c" "n n n" "m m m"}.lsec summary .meter.sm{width:auto}
   .lft tr{grid-template-columns:minmax(0,1fr)}.lft td{display:flex;justify-content:space-between;gap:12px}
   .facts,.pfacts{grid-template-columns:minmax(0,1fr)}.facts dd{margin-bottom:6px}
+  .dose .dsum{grid-template-columns:minmax(0,1fr)}   /* Kritik 22, F56: „1. Gabe“ stand Buchstabe für Buchstabe untereinander */
 }
 /* 1.218.0 (Kritik 21, F29): Volumen als zweite Zeile in der gewählten Anwendung */
 .dsch .chip.on{display:block;border-radius:22px}.dsch .chip.on .cdose{display:inline-block}
@@ -2191,3 +2192,18 @@ details.tf>summary{display:grid;grid-template-columns:28px minmax(0,1fr) auto au
 .vbad,.uefd{color:var(--bad)}
 .gapth{display:block;max-width:220px;margin:6px 0 4px;border-radius:6px;overflow:hidden}.gapth svg{display:block;width:100%;height:auto}
 .askact #askab{grid-column:1/-1}
+/* 1.223.0 (Kritik 22, Schritt 50.4) */
+/* F50, F51: Navigation oben bleibt in einer Zeile. Reicht der Platz nicht, weicht erst das Level im Profil-Knopf, dann der App-Name; bei sehr großer Schrift lässt sie sich wischen */
+.nav{flex:0 1 auto;flex-wrap:nowrap;justify-content:flex-start;min-width:0;overflow-x:auto;scrollbar-width:none;padding:4px;margin-block:-4px}.nav::-webkit-scrollbar{display:none}
+.nav a{flex:none;white-space:nowrap}.brand{flex-shrink:999}
+@media (min-width:760px) and (max-width:959px){.top .wrap{gap:10px}.gchip .gl{display:none}}
+/* F52: gefüllte Vitalwerte-Tabelle macht die Auswertung nicht breiter als das Handy */
+.result .stack{grid-template-columns:minmax(0,1fr)}
+@media (max-width:480px){.ptab{table-layout:fixed}.ptab th:first-child{width:31%}.ptab :is(th,td){padding-inline:4px;overflow-wrap:break-word}.ptab :is(tbody th,.pv,.pmin){white-space:normal}}
+/* F54: Platz am Seitenende, damit auch die letzten Ziele der Tastatur über den Hinweis rutschen können (--fbh und Scrollen: ET.fbShow, js/core.js) */
+@media (min-width:900px){body.playing:has(#fbt:not([hidden])):has(:focus-visible) .play{padding-bottom:calc(var(--fbh,150px) + 28px)}}
+@media (max-width:899px){
+  body.playing:has(#fbt:not([hidden])) .play{padding-bottom:calc(var(--fbh,90px) + 72px + env(safe-area-inset-bottom))}
+}
+/* F55: Prüfungstag – „Zuerst machen“ unter dem Namen, wenn beides nicht nebeneinander passt (376 px bei normaler Schrift) */
+@media (max-width:23.5em){.pxr:has(>.btn){flex-wrap:wrap}.pxr:has(>.btn) .krq{flex:1 0 calc(100% - 30px);hyphens:auto}.pxr>.btn{margin-left:30px}}

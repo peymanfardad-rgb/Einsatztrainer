@@ -31373,13 +31373,28 @@ window.ET = window.ET || {};
     // Kritik 12, F6: auf dem Handy Rückmeldung samt „Weiter“-Knopf ins Bild holen (der Knopf klebt unten über der Tab-Leiste)
     if (!fine) { const box = (btn || head).closest('.fb, #fb') || btn || head; box.scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); } };
   // Kritik 16, F54: nächste Aufgabe / Auswertung → Fokus auf die Überschrift, auch mit Maus und Tastatur
+  // Hinweis unten zeigen (Fall, Megacode): Höhe für den Platz am Seitenende merken, Fokusziel der Tastatur darüber holen (Kritik 22, F54)
+  ET.fbShow = (fb) => {
+    fb.hidden = false; fb.classList.remove('show'); void fb.offsetWidth; fb.classList.add('show');
+    document.documentElement.style.setProperty('--fbh', fb.offsetHeight + 'px'); requestAnimationFrame(() => focusFrei(document.activeElement));
+  };
+  // Liste neu zeichnen, ohne dass die Tastatur ihren Platz verliert (Kritik 22, F54): Fokus auf denselben Knopf, sonst auf sonst() bzw. den Knopf an dieser Stelle
+  ET.keepFocus = (sel, draw, sonst) => {
+    const knopf = () => $$(sel + ' button').filter(b => !b.disabled), a = document.activeElement, f = a && a.closest(sel) ? a : null, n = f ? knopf().indexOf(f) : -1;
+    draw();
+    if (n < 0 || document.contains(f)) return;
+    const l = knopf(), gleich = l.find(x => f.id ? x.id === f.id : ['a', 'drug', 'mj', 'c'].some(k => f.dataset[k] && x.dataset[k] === f.dataset[k])), z = gleich || (sonst && sonst()) || l[Math.min(n, l.length - 1)];
+    if (z) z.tagName === 'BUTTON' ? z.focus({ preventScroll: true }) : ET.headFocus(z);
+  };
   ET.headFocus = (h) => { if (!h) return; if (!h.hasAttribute('tabindex')) h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); };
   // Kritik 16, F56: mit der Tab-Taste angesprungene Elemente nie hinter Kopfzeile, Uhr, Knopfleiste oder Tab-Leiste lassen
-  document.addEventListener('focusin', (e) => { const t = e.target, ap = $('#app'); if (!ap || !ap.contains(t) || t.closest('.kbar') || t.getAttribute('tabindex') === '-1' || !t.matches(':focus-visible') || (t.matches('input,textarea') && matchMedia('(pointer: coarse)').matches)) return;
+  // Kritik 22, F54: auch nicht hinter dem Hinweis unten oder der Fall-Leiste
+  const focusFrei = (t) => { const ap = $('#app'); if (!t || !ap || !ap.contains(t) || t === ap || t.closest('.kbar,.casebar,.fbtoast') || t.getAttribute('tabindex') === '-1' || !t.matches(':focus-visible') || (t.matches('input,textarea') && matchMedia('(pointer: coarse)').matches)) return;
     requestAnimationFrame(() => { if (document.activeElement !== t) return; let oben = 0, unten = innerHeight; const r = t.getBoundingClientRect();
-      ['body>header.top', '.qsticky'].forEach(s => { const x = $(s), c = x && getComputedStyle(x); if (!x || !/sticky|fixed/.test(c.position) || x.contains(t)) return; const b = x.getBoundingClientRect(); if (b.height && b.top <= oben + 1) oben = Math.max(oben, b.bottom); });
-      ['.kbar', '.tabbar'].forEach(s => { const x = $(s); if (!x || !/fixed|sticky/.test(getComputedStyle(x).position)) return; const b = x.getBoundingClientRect(); if (b.height && b.top > innerHeight / 2) unten = Math.min(unten, b.top); });
-      if (r.top < oben + 4) scrollBy(0, r.top - oben - 12); else if (r.bottom > unten - 4) scrollBy(0, Math.min(r.bottom - unten + 12, r.top - oben - 12)); }); });
+      ['body>header.top', '.qsticky', '.playbar'].forEach(s => { const x = $(s), c = x && getComputedStyle(x); if (!x || !/sticky|fixed/.test(c.position) || x.contains(t)) return; const b = x.getBoundingClientRect(); if (b.height && b.top <= oben + 1) oben = Math.max(oben, b.bottom); });
+      ['.kbar', '.tabbar', '.casebar', '.fbtoast:not([hidden])'].forEach(s => { const x = $(s); if (!x || !/fixed|sticky/.test(getComputedStyle(x).position)) return; const b = x.getBoundingClientRect(); if (b.height && b.top > innerHeight / 2 && b.left < r.right && b.right > r.left) unten = Math.min(unten, b.top); });
+      if (r.top < oben + 4) scrollBy(0, r.top - oben - 12); else if (r.bottom > unten - 4) scrollBy(0, Math.min(r.bottom - unten + 12, r.top - oben - 12)); }); };
+  document.addEventListener('focusin', (e) => focusFrei(e.target));
   // Kritik 12, F4: Querverweis unter den Treffern – dieselbe Suche im anderen Tab (Begriff wird mitgenommen)
   const crossSearch = (box, q, n, o) => {
     if (!box || !q || !n) return '';   // keine Treffer drüben → kein Verweis ins Leere
@@ -33072,7 +33087,8 @@ window.ET = window.ET || {};
     if (!ready || r.edHint) return false;
     r.edHint = 1; return true;
   }
-  function drawActs() {
+  function drawActs() { ET.keepFocus('#acts', drawActList); }   // Kritik 22, F54: nach Enter bleibt der Fokus auf der Maßnahme
+  function drawActList() {
     const pl = $('.play'); if (pl) pl.classList.toggle('flmode', needFL());   // Ersteindruck offen: nur Alarm + Auswahl zeigen
     const ac = $('#acts'); if (ac) ac.classList.remove('medacts');
     if (needFL()) return drawFL();
@@ -33185,7 +33201,7 @@ window.ET = window.ET || {};
       fb.innerHTML = keep.map(l => `<p class="${l.kind}${l.dose ? ' dose' : ''}${l === lang ? ' ganz' : ''}">${l.b ? `<b>${esc(ET.mitPunkt(l.b))}</b> ` : ''}${esc(l.x)}</p>`).join('') + (more ? `<p class="fbmore">+${more} im Protokoll</p>` : '')
         + (keep.some(l => l.iv) && !isDone('iv') && !isDone('io') ? '<button type="button" class="btn sm fbgo" id="fbiv">Venösen Zugang legen</button>' : '')   // Kritik 10, F8: nächster Schritt direkt im Hinweis
         + '<button type="button" class="fbx" aria-label="Schließen">×</button>';
-      fb.hidden = false; fb.classList.remove('show'); void fb.offsetWidth; fb.classList.add('show');
+      ET.fbShow(fb);
       fb.querySelector('.fbx').onclick = (e) => { e.stopPropagation(); fb.hidden = true; };
       const fiv = fb.querySelector('#fbiv'); if (fiv) fiv.onclick = (e) => { e.stopPropagation(); fb.hidden = true; ivThen(ivNext); };
       fb.onclick = () => { fb.hidden = true; const dr = $('#logdrop'); if (dr && dr.hidden && matchMedia('(max-width:899px)').matches) $('#logbar').click(); };   // Impeccable Kritik 7, F1
@@ -33196,7 +33212,7 @@ window.ET = window.ET || {};
       const had = !fb.hidden && fb.querySelector('.fbx');
       if (!had) { fb.innerHTML = '<button type="button" class="fbx" aria-label="Schließen">×</button>'; fb.onclick = null; }
       const x = fb.querySelector('.fbx'); x.insertAdjacentHTML('beforebegin', '<p class="info"><b>A bis E untersucht.</b> Ist der Patient kritisch oder nicht kritisch?</p><button type="button" class="btn sm fbgo" id="fbed">Jetzt einschätzen</button>');
-      if (!had) { fb.hidden = false; fb.classList.remove('show'); void fb.offsetWidth; fb.classList.add('show'); }
+      ET.fbShow(fb);
       x.onclick = (e) => { e.stopPropagation(); fb.hidden = true; };
       $('#fbed').onclick = (e) => { e.stopPropagation(); fb.hidden = true; openED(); };
       clearTimeout(fb._t); fb._t = setTimeout(() => { fb.hidden = true; }, 10000);
@@ -36299,12 +36315,14 @@ window.ET = window.ET || {};
     clearTimeout(fb._t); const live = $('#clive'); if (live) live.textContent = keep.length ? '' : neu.map(t).join(' ');
     if (!keep.length) { fb.hidden = true; return; }
     fb.innerHTML = keep.map(l => `<p class="${l.kind === 'good' ? 'info' : l.kind} ganz">${l.b ? `<b>${esc(ET.mitPunkt(l.b))}</b> ` : ''}${esc(l.x)}</p>`).join('') + '<button type="button" class="fbx" aria-label="Schließen">×</button>';
-    fb.hidden = false; fb.classList.remove('show'); void fb.offsetWidth; fb.classList.add('show');
+    ET.fbShow(fb);
     fb.querySelector('.fbx').onclick = (e) => { e.stopPropagation(); fb.hidden = true; };
     fb.onclick = () => { fb.hidden = true; cJump($('#clogp')); };
     fb._t = setTimeout(() => { fb.hidden = true; }, keep.some(l => l.kind !== 'info') ? 10000 : Math.min(24000, 3000 + 65 * last.x.length));
   }
-  function cprDraw() {
+  // Kritik 22, F54: nach einer Maßnahme bleibt die Tastatur auf ihr, nach der Analyse geht sie zur Entscheidung und danach zum nächsten Zyklus
+  function cprDraw() { ET.keepFocus(':is(#cmain,#cacts)', cprZeichnen, () => $('#cmain h2') || $('#cycend:not(:disabled)')); }
+  function cprZeichnen() {
     const r = CR, s = r.s; if (!$('#cacts')) return;
     const inCyc = r.phase === 'cpr' ? r.t - r.cycStart : 0;
     const ck = $('#cclock'); if (ck) ck.textContent = mmss(r.t);

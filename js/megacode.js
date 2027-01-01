@@ -213,12 +213,14 @@ window.ET = window.ET || {};
     clearTimeout(fb._t); const live = $('#clive'); if (live) live.textContent = keep.length ? '' : neu.map(t).join(' ');
     if (!keep.length) { fb.hidden = true; return; }
     fb.innerHTML = keep.map(l => `<p class="${l.kind === 'good' ? 'info' : l.kind} ganz">${l.b ? `<b>${esc(ET.mitPunkt(l.b))}</b> ` : ''}${esc(l.x)}</p>`).join('') + '<button type="button" class="fbx" aria-label="Schließen">×</button>';
-    fb.hidden = false; fb.classList.remove('show'); void fb.offsetWidth; fb.classList.add('show');
+    ET.fbShow(fb);
     fb.querySelector('.fbx').onclick = (e) => { e.stopPropagation(); fb.hidden = true; };
     fb.onclick = () => { fb.hidden = true; cJump($('#clogp')); };
     fb._t = setTimeout(() => { fb.hidden = true; }, keep.some(l => l.kind !== 'info') ? 10000 : Math.min(24000, 3000 + 65 * last.x.length));
   }
-  function cprDraw() {
+  // Kritik 22, F54: nach einer Maßnahme bleibt die Tastatur auf ihr, nach der Analyse geht sie zur Entscheidung und danach zum nächsten Zyklus
+  function cprDraw() { ET.keepFocus(':is(#cmain,#cacts)', cprZeichnen, () => $('#cmain h2') || $('#cycend:not(:disabled)')); }
+  function cprZeichnen() {
     const r = CR, s = r.s; if (!$('#cacts')) return;
     const inCyc = r.phase === 'cpr' ? r.t - r.cycStart : 0;
     const ck = $('#cclock'); if (ck) ck.textContent = mmss(r.t);
