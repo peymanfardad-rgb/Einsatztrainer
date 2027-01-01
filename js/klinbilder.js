@@ -64,11 +64,11 @@ window.ET = window.ET || {};
   const nV = KV.reduce((s, it) => s + (it.v || []).length, 0);
 
   makeDeck({
-    key: 'kv', base: '/klinische-bilder', title: 'Verdachtsdiagnose üben', one: 'Diagnose',   // Kritik 13, F6: vorher „Klinische Bilder“ (zu nah an „Krankheitsbilder“)
+    key: 'kv', base: '/klinische-bilder', title: 'Verdachtsdiagnose üben', one: 'Diagnose', many: 'Diagnosen',   // Kritik 13, F6: vorher „Klinische Bilder“ (zu nah an „Krankheitsbilder“)
     many: 'Diagnosen', noSingle: true,
     items: KV,
     intro: () => `${nV} Fallvignetten zu ${KV.length} Verdachtsdiagnosen: Patientenbild lesen, Verdachtsdiagnose wählen (typisch, atypisch, knifflige Differenzialdiagnose). Falsch = die Karte kommt bald wieder. Darunter zum Nachschlagen: Leitbefunde, DD und Red Flags je Diagnose.`,
-    searchPh: 'Suchen, z.B. Halsvenen', pickLabel: 'Eine Diagnose', learnLabel: '',
+    searchPh: 'Suchen, z. B. Halsvenen', pickLabel: 'Eine Diagnose', learnLabel: '',
     sub: (it) => `${it.kurz || ''} · ${(it.v || []).length} Vignetten`, details: kvFacts, questions: kvQ, groups
   });
 

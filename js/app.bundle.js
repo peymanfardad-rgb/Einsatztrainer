@@ -57,7 +57,7 @@ window.ET_ACTIONS = [
   { id: 'nachalarm', g: 'org', l: 'Weitere Kräfte nachfordern', min: 0, once: true, def: 'Ein weiterer RTW ist alarmiert.' },
   { id: 'gefahr', g: 'org', l: 'Gefahrenbereich sichern (Abstand, Feuerwehr / Fachdienst)', min: 0, once: true, def: 'Keine besonderen Gefahren, kein Fachdienst nötig.' },
   { id: 'giftnotruf', g: 'org', l: 'Giftnotrufzentrale anrufen', min: 1, once: true, def: 'Giftnotruf: ohne konkrete Substanz keine spezifische Empfehlung.' },
-  { id: 'voranmeldung', g: 'org', l: 'Zielklinik voranmelden', min: 1, once: true, def: 'Zielklinik ist über die Leitstelle voranmeldet.' },
+  { id: 'voranmeldung', g: 'org', l: 'Zielklinik voranmelden', min: 1, once: true, def: 'Zielklinik ist über die Leitstelle vorangemeldet.' },
   { id: 'rsi_vorb', g: 'org', l: 'Narkose & Intubation für den Notarzt vorbereiten', min: 2, once: true, def: 'Material und Medikamente für Narkose, Intubation und Beatmung liegen bereit.' },
   { id: 'katecho_vorb', g: 'org', l: 'Katecholamin-Perfusor für den Notarzt vorbereiten', min: 2, once: true, def: 'Perfusor vorbereitet (z.B. Noradrenalin 5 mg auf 50 ml).' },
   { id: 'psa', g: 'org', l: 'Schutzausrüstung (Handschuhe, Schutzbrille)', min: 0, once: true, def: 'Handschuhe und Schutzbrille angelegt.' },
@@ -303,7 +303,7 @@ window.ET_CASES = [
     ],
     res: {
         telemetrie: 'EKG an das Herzkatheterlabor übertragen. Rückmeldung: „Wir nehmen ihn direkt ins Katheterlabor.“',
-        voranmeldung: 'PCI-Klinik voranmeldet (STEMI, Ankunft in 20 min).',
+        voranmeldung: 'PCI-Klinik vorangemeldet (STEMI, Ankunft in 20 min).',
         immobil: 'Der Patient darf nicht selbst laufen, ihr tragt ihn mit dem Tragestuhl.',
         herzbett: { t: 'Herzbettlagerung.', fx: { rrs: -6 } },
       ersteindruck: 'Grau-blasse, schweißige Haut, wirkt ängstlich, Hand auf der Brust.',
@@ -559,7 +559,7 @@ window.ET_CASES = [
     drift: [],
     res: {
         nexus: 'NEXUS: Kein Trauma – nicht anwendbar.',
-        voranmeldung: 'Stroke Unit voranmeldet: Symptombeginn, Antikoagulation, Alter.',
+        voranmeldung: 'Stroke Unit vorangemeldet: Symptombeginn, Antikoagulation, Alter.',
         immobil: 'Der Patient wird nicht mobilisiert und getragen.',
       ersteindruck: 'Wach, atmet ruhig. Rechter Mundwinkel hängt, bringt nur einzelne Laute heraus.',
       atemweg: 'Atemweg frei, Schlucken erschwert.',
@@ -628,7 +628,7 @@ window.ET_CASES = [
     res: {
         nexus: 'NEXUS nicht erfüllt: Schock und ablenkende Verletzungen → HWS-Immobilisation.',
         iv2: 'Zweiter großlumiger Zugang liegt.',
-        voranmeldung: 'Schockraum voranmeldet (ATMIST).',
+        voranmeldung: 'Schockraum vorangemeldet (ATMIST).',
         druckinf: { t: 'VEL als Druckinfusion (permissive Hypotonie beachten).', fx: { rrs: 6, hf: -3 } },
       lage: 'Unfallstelle durch Polizei abgesichert. Kein Brand, kein Kraftstoffaustritt.',
       ersteindruck: 'Spritzende hellrote Blutung am rechten Oberschenkel, Patient blass.',
@@ -827,7 +827,7 @@ window.ET_CASES = [
       res: {
         immobil: 'Der Patient wird nicht mobilisiert und liegend getragen (keine Anstrengung).',
         iv2: 'Zweiter großlumiger Zugang liegt (Rupturgefahr).',
-        voranmeldung: 'Aortenzentrum voranmeldet, Gefäßchirurgie informiert.',
+        voranmeldung: 'Aortenzentrum vorangemeldet, Gefäßchirurgie informiert.',
         rsi_vorb: 'Narkose vorbereitet – strenge Indikationsstellung wegen Kreislaufinstabilität (Notarzt).',
         ersteindruck: 'Kaltschweißig, unruhig, stöhnt vor stärksten Schmerzen.',
         atemweg: 'Atemweg frei, spricht in Sätzen.',
@@ -895,7 +895,7 @@ window.ET_CASES = [
       drift: [],
       res: {
         hochlage: { t: 'Das Bein wird hochgelagert und noch blasser.', err: 'Arterieller Verschluss: Extremität tief lagern, nicht hoch (Perfusion sinkt).' },
-        voranmeldung: 'Gefäßchirurgie voranmeldet (Ischämiezeit läuft).',
+        voranmeldung: 'Gefäßchirurgie vorangemeldet (Ischämiezeit läuft).',
         ersteindruck: 'Wach, spricht, atmet ruhig, starke Schmerzen. Rechter Unterschenkel blass und marmoriert.',
         atemweg: 'Atemweg frei.',
         puls: 'Puls radial unregelmäßig, {hf}/min.',
@@ -1764,7 +1764,7 @@ window.ET_CASES = [
         wellstvt: 'Wells (TVT): Unterschenkel links geschwollen (> 3 cm Differenz), Druckschmerz entlang der tiefen Venen, Kniearthroskopie vor 12 Tagen → TVT wahrscheinlich.',
         immobil: 'Frau P. darf nicht aufstehen, ihr tragt sie (Gefahr weiterer Embolien).',
         rueckatmung: { t: 'Rückatmung begonnen.', fx: { spo2: -6 }, err: 'Keine Rückatmung: Bei Lungenembolie verstärkt sie die Hypoxie. Hyperventilationssyndrom ist eine Ausschlussdiagnose.' },
-        voranmeldung: 'Klinik mit CT und Intensivstation voranmeldet.',
+        voranmeldung: 'Klinik mit CT und Intensivstation vorangemeldet.',
         ersteindruck: 'Wach, ängstlich, Atemnot, atmet schnell, hält sich die rechte Brustseite.',
         atemweg: 'Atemweg frei.',
         auskult: 'Vesikuläres Atemgeräusch beidseits, keine Rasselgeräusche, kein Giemen.',
@@ -1888,7 +1888,7 @@ window.ET_CASES = [
       res: {
         blutentnahme: 'Blut für die Klinik abgenommen (Blutkulturen nimmt die Klinik / der Notarzt).',
         iv2: 'Zweiter Zugang liegt.',
-        voranmeldung: 'Klinik mit Intensivstation voranmeldet: V.a. Sepsis, qSOFA 2.',
+        voranmeldung: 'Klinik mit Intensivstation vorangemeldet: V.a. Sepsis, qSOFA 2.',
         katecho_vorb: 'Noradrenalin-Perfusor für den Notarzt vorbereitet.',
         ersteindruck: 'Verwirrt, zittert, Haut heiß, atmet schnell.',
         atemweg: 'Atemweg frei.',
@@ -2135,7 +2135,7 @@ window.ET_CASES = [
       rhythm: 'stemi', ekg12: 'inferior',
       res: {
         telemetrie: 'EKG inkl. V3R/V4R an das Herzkatheterlabor übertragen.',
-        voranmeldung: 'PCI-Klinik voranmeldet: inferiorer STEMI mit Rechtsherzbeteiligung.',
+        voranmeldung: 'PCI-Klinik vorangemeldet: inferiorer STEMI mit Rechtsherzbeteiligung.',
         herzbett: { t: 'Herzbettlagerung: Herr K. wird blasser, der Blutdruck sinkt.', fx: { rrs: -12 }, warn: 'Rechtsherzinfarkt ist vorlastabhängig: keine Vorlastsenkung (Beine tief) – eher flach lagern.' },
         ersteindruck: 'Blass, kaltschweißig, Übelkeit, starke Schmerzen.',
         auskult: 'Vesikuläres Atemgeräusch beidseits, keine Rasselgeräusche. Die Lunge ist frei.',
@@ -2209,7 +2209,7 @@ window.ET_CASES = [
         katecho_vorb: 'Noradrenalin- und Dobutamin-Perfusor für den Notarzt vorbereitet.',
         rsi_vorb: 'Narkose und Intubation vorbereitet, falls Herr B. erschöpft.',
         telemetrie: 'EKG an das Herzkatheterlabor übertragen.',
-        voranmeldung: 'PCI-Klinik voranmeldet: kardiogener Schock bei Vorderwand-STEMI.',
+        voranmeldung: 'PCI-Klinik vorangemeldet: kardiogener Schock bei Vorderwand-STEMI.',
         ersteindruck: 'Ringt nach Luft, Haut grau-marmoriert, spricht nur einzelne Worte.',
         auskult: 'Feuchte, feinblasige Rasselgeräusche beidseits bis zur Mitte der Lunge.',
         haut: 'Kalt, blass-marmoriert, Rekapillarisierung 4 s. Halsvenen gestaut.',
@@ -2277,7 +2277,7 @@ window.ET_CASES = [
       res: {
         nexus: 'NEXUS nicht erfüllt: GCS 14 und ablenkende Thoraxverletzung → HWS-Immobilisation.',
         iv2: 'Zweiter großlumiger Zugang liegt.',
-        voranmeldung: 'Schockraum voranmeldet (ATMIST).',
+        voranmeldung: 'Schockraum vorangemeldet (ATMIST).',
         rsi_vorb: 'Narkose, Intubation und Beatmung vorbereitet (nach Entlastung).',
         lage: 'Polizei sichert die Bundesstraße. Keine weitere Gefahr.',
         ersteindruck: 'Atmet schnell und flach, Lippen bläulich, hält sich die rechte Brustseite.',
@@ -2342,7 +2342,7 @@ window.ET_CASES = [
       res: {
         nexus: 'NEXUS nicht erfüllt: GCS 7, Alkohol → HWS immobilisieren (MILS, Headblocks, Vakuummatratze – kein starrer Kragen bei Hirndruck).',
         rsi_vorb: 'Narkose, Intubation und Beatmung für den Notarzt vorbereitet (GCS ≤ 8).',
-        voranmeldung: 'Traumazentrum mit Neurochirurgie voranmeldet: schweres SHT mit Anisokorie.',
+        voranmeldung: 'Traumazentrum mit Neurochirurgie vorangemeldet: schweres SHT mit Anisokorie.',
         lage: 'Treppenhaus gesichert, Licht an. Der Nachbar hat ihn gefunden, Sturz vermutlich vor 20 min.',
         ersteindruck: 'Keine Reaktion auf Ansprache, schnarchende Atmung, Blutlache am Kopf.',
         atemweg: 'Schnarchgeräusch, die Zunge fällt zurück. Blut und Speichel im Mund.',
@@ -2418,7 +2418,7 @@ window.ET_CASES = [
         iv2: 'Zweiter großlumiger Zugang liegt.',
         druckinf: { t: 'VEL als Druckinfusion (Ziel RRsys 80–90 mmHg).', fx: { rrs: 7, hf: -4 } },
         ked: 'Kein Fahrzeug, keine Einklemmung: Rettung mit der Schaufeltrage.',
-        voranmeldung: 'Schockraum voranmeldet (ATMIST).',
+        voranmeldung: 'Schockraum vorangemeldet (ATMIST).',
         katecho_vorb: 'Noradrenalin-Perfusor vorbereitet.',
         lage: 'Baustelle gesichert, Fallhöhe ca. 5 m auf Beton. Kollegen haben ihn nicht bewegt.',
         ersteindruck: 'Wach, blass, stöhnt, hält die Hände an die Hüften, ein Bein liegt verdreht.',
@@ -2532,7 +2532,7 @@ window.ET_CASES = [
       rhythm: 'sinus', ekg12: 'normal',
       ziel: { rrs: [180, 220] },
       res: {
-        voranmeldung: 'Neurochirurgische Klinik voranmeldet: V.a. SAB.',
+        voranmeldung: 'Neurochirurgische Klinik vorangemeldet: V.a. SAB.',
         rsi_vorb: 'Narkose und Intubation vorbereitet, falls Frau S. eintrübt.',
         immobil: 'Frau S. wird nicht mobilisiert, liegend mit 30° Oberkörper getragen.',
         ersteindruck: 'Stöhnt vor stärksten Kopfschmerzen, hält sich den Hinterkopf, lichtscheu.',
@@ -2968,7 +2968,7 @@ window.ET_CASES = [
       res: {
         iv2: 'Zweiter großlumiger Zugang liegt.',
         druckinf: { t: 'VEL als Druckinfusion (Ziel RRsys 80–90 mmHg).', fx: { rrs: 6, hf: -3 } },
-        voranmeldung: 'Gynäkologie / OP voranmeldet: V.a. rupturierte EUG.',
+        voranmeldung: 'Gynäkologie / OP vorangemeldet: V.a. rupturierte EUG.',
         ersteindruck: 'Wach, blass und schweißig, liegt zusammengekrümmt, starke Schmerzen.',
         opqrst: 'O: plötzlich vor 40 min, zerreißend. P: jede Bewegung schlimmer. R: linker Unterbauch, Ausstrahlung in die linke Schulter (Kehr-Zeichen). S: NRS 8. T: zunehmend.',
         sampler: 'S: Bauchschmerz, kurz ohnmächtig. A: keine. M: keine Pille, Kinderwunsch. P: Eileiterentzündung vor 2 Jahren. L: Frühstück. E: letzte Regel vor 7 Wochen, Schwangerschaftstest gestern positiv. R: –',
@@ -3236,7 +3236,7 @@ window.ET_CASES = [
         ass: { t: 'ASS gegeben.', err: 'Kein ASS beim Schlaganfall (Blutung nicht ausgeschlossen) – und der Patient hat eine ASS-Allergie!' },
         nitro: { t: 'Nitro gegeben.', fx: { rrs: -40 }, err: 'Kein Nitro zur Blutdrucksenkung beim Schlaganfall. SAA: Urapidil erst ab RR > 220/120.' },
         rsi_vorb: 'Narkose und Intubation für den Notarzt vorbereitet (zunehmende Eintrübung, Aspirationsgefahr).',
-        voranmeldung: 'Maximalversorger mit Stroke Unit und Neurochirurgie voranmeldet: Symptombeginn vor 15 min, RR 260/100, GCS fallend.',
+        voranmeldung: 'Maximalversorger mit Stroke Unit und Neurochirurgie vorangemeldet: Symptombeginn vor 15 min, RR 260/100, GCS fallend.',
         sampler: 'Ehefrau: S: Sprachstörung, Lähmung. A: Aspirin, Penicillin, Diclofenac! M: Esidrix, Delix. P: Hypertonie seit 20 Jahren. L: Kaffee und Kuchen vor 30 min. E: seit Tagen Kopfschmerzen, plötzlicher Beginn vor 15 min. R: Raucher (20 / Tag).',
         temp: 'Temperatur {temp} °C (Fieber > 37,5 °C würde den Infarkt vergrößern).'
       },
@@ -3253,7 +3253,7 @@ window.ET_CASES = [
         { l: 'RR nicht zu tief gesenkt', keep: { k: 'rrs', min: 180 }, pts: 1, why: 'Penumbra braucht den Perfusionsdruck (vorbestehende Hypertonie: Ziel ca. 180 mmHg).' },
         { l: 'Kein ASS, kein Nitro', none: ['ass', 'nitro'], pts: 1, why: 'ASS-Allergie und Blutung nicht ausgeschlossen.' },
         { l: 'Notarzt nachgefordert', any: ['na'], pts: 2, by: 3, why: 'GCS fallend: Narkose und Intubation durch den Notarzt.' },
-        { l: 'Narkose vorbereitet, Klinik voranmeldet', all: ['rsi_vorb', 'voranmeldung'], pts: 1, why: 'Zeitpunkt des Symptombeginns ist entscheidend (Lyse bis 4,5 h).' }
+        { l: 'Narkose vorbereitet, Klinik vorangemeldet', all: ['rsi_vorb', 'voranmeldung'], pts: 1, why: 'Zeitpunkt des Symptombeginns ist entscheidend (Lyse bis 4,5 h).' }
       ],
       dx: { opts: ['Schlaganfall (Ischämie oder Blutung) mit Bewusstseinsminderung', 'Hypoglykämie', 'Postiktaler Zustand', 'Intoxikation', 'Hypertensive Enzephalopathie ohne Insult'], ok: 0, pts: 3 },
       target: 'neurochir', targetPts: 3,
@@ -3307,7 +3307,7 @@ window.ET_CASES = [
         nachalarm: 'Zweiter RTW und Notfallseelsorge für die Familie angefordert.',
         beruhigen: 'Du erklärst ruhig, was ihr tut. Frau B. nickt.',
         kapno: 'etCO₂ {etco2} mmHg – deutlich erniedrigt (schlechte Lungenperfusion).',
-        voranmeldung: 'Uniklinik voranmeldet: V.a. fulminante LAE im Schock, Lysebereitschaft.'
+        voranmeldung: 'Uniklinik vorangemeldet: V.a. fulminante LAE im Schock, Lysebereitschaft.'
       },
       events: [
         { t: 7, text: 'Frau B. greift deinen Arm und sackt in sich zusammen (Synkope). Sie ist danach somnolent – jederzeit droht der Kreislaufstillstand (PEA).' },
@@ -3366,7 +3366,7 @@ window.ET_CASES = [
         iv: 'Großlumiger Zugang (Thrombozytopenie: Blutungsrisiko).',
         o2: { t: 'Sauerstoff über Maske.', fx: {} },
         nachalarm: 'Baby-Notarzt / Neonatologie nachgefordert (Atemdepression durch Methadon zu erwarten).',
-        voranmeldung: 'Kreißsaal der Uniklinik voranmeldet. Hebamme: Tokolyse nach der Geburt durch den Notarzt erwägen, Plazenta möglichst in der Klinik.',
+        voranmeldung: 'Kreißsaal der Uniklinik vorangemeldet. Hebamme: Tokolyse nach der Geburt durch den Notarzt erwägen, Plazenta möglichst in der Klinik.',
         abschirmen: 'Die Nachbarin holt die beiden Schulkinder ab (bekannte Bezugsperson).',
         beruhigen: 'Du erklärst ruhig, dass ihr die Geburt hier begleitet.',
         sampler: 'S: Presswehen. A: keine. M: Methadon. P: Hepatitis C, Thrombozytopenie. E: Wehen seit 2 h, Blasensprung vor 30 min.'
@@ -3428,7 +3428,7 @@ window.ET_CASES = [
         rsi_vorb: 'Narkose und Intubation für den Notarzt vorbereitet (GCS 3, Schutzreflexe fehlen).',
         beruhigen: { t: 'Du erklärst den Eltern ruhig und ohne Gegenvorwurf, was du vermutest und warum ihr jetzt handeln müsst. Der Vater lässt dich weiterarbeiten.' },
         sampler: 'Mutter: S: Durst, viel Wasserlassen, Müdigkeit, Gewichtsverlust. A: keine. M: Grippostad, Aspirin Plus C. P: gesund, Leistungssportler. L: kaum gegessen. E: seit Mittag schläfrig. R: –',
-        voranmeldung: 'Klinik mit (Kinder-)Intensivstation voranmeldet: V.a. diabetische Ketoazidose, Koma, Schock.'
+        voranmeldung: 'Klinik mit (Kinder-)Intensivstation vorangemeldet: V.a. diabetische Ketoazidose, Koma, Schock.'
       },
       events: [
         { t: 3, unless: ['beruhigen'], text: 'Der Vater: „Das kann nicht sein, der Junge ist kerngesund! Hören Sie auf, bis ein richtiger Arzt da ist!“' }
@@ -3490,7 +3490,7 @@ window.ET_CASES = [
         rsi_vorb: 'Narkose vorbereitet – kreislaufschonend (z.B. Esketamin), Vasopressor bereit (Notarzt).',
         seitenlage: 'Stabile Seitenlage.',
         paracetamol: { t: 'Paracetamol 1 g als Kurzinfusion.', fx: { temp: -0.5 } },
-        voranmeldung: 'Klinik mit Intensivstation voranmeldet: V.a. septischer Schock bei Pneumonie.'
+        voranmeldung: 'Klinik mit Intensivstation vorangemeldet: V.a. septischer Schock bei Pneumonie.'
       },
       score: [
         { l: 'Sepsis-Screening (qSOFA / NEWS2)', any: ['qsofa', 'news2'], pts: 2, why: 'qSOFA 3 (AF ≥ 22, RRsys ≤ 100, GCS < 15), NEWS2 weit über 7.' },
@@ -3654,7 +3654,7 @@ window.ET_CASES = [
         trinken: { t: 'Du reichst ihr ein Glas Wasser. Sie verschluckt sich und hustet.', fx: { spo2: -2 }, err: 'Somnolente Patientin: Aspirationsgefahr – nichts zu trinken geben.' },
         paracetamol: { t: 'Paracetamol 1 g als Kurzinfusion.', fx: { temp: -0.4 } },
         na: 'Leitstelle: Das NEF ist gebunden. Ein Notarzt aus dem Nachbarbereich ist alarmiert, Eintreffen in ca. 20 Minuten – ggf. Rendezvous auf dem Weg.',
-        voranmeldung: 'Klinik mit Notaufnahme und Intensivstation voranmeldet: V.a. Sepsis bei Pneumonie, COPD, Tachyarrhythmie, Exsikkose, Diabetikerin unter Metformin.'
+        voranmeldung: 'Klinik mit Notaufnahme und Intensivstation vorangemeldet: V.a. Sepsis bei Pneumonie, COPD, Tachyarrhythmie, Exsikkose, Diabetikerin unter Metformin.'
       },
       events: [
         { t: 5, text: 'Die Patientin hustet und bringt zähen, gelb-grünen Schleim hervor.' },
@@ -3756,7 +3756,7 @@ window.ET_CASES = [
         opqrst: 'O: schlagartig beim Pressen. P: nichts lindert. Q: „als würde der Kopf platzen“. R: ganzer Kopf. S: NRS 7. T: seit 25 min.',
         na: 'Notarzt nachgefordert: Bewusstseinsminderung, Anisokorie, Antikoagulation.',
         rsi_vorb: 'Narkose und Intubation für den Notarzt vorbereitet (fallender GCS, Aspirationsgefahr, beginnende Einklemmung).',
-        voranmeldung: 'Klinik mit Neurochirurgie, 24/7-CT und Stroke Unit voranmeldet: V. a. intrazerebrale Blutung unter Apixaban, Beginn vor 25 min, RR 235/125, GCS fallend, Anisokorie.'
+        voranmeldung: 'Klinik mit Neurochirurgie, 24/7-CT und Stroke Unit vorangemeldet: V. a. intrazerebrale Blutung unter Apixaban, Beginn vor 25 min, RR 235/125, GCS fallend, Anisokorie.'
       },
       events: [
         { t: 9, text: 'Beim Umlagern erbricht der Patient schwallartig. Er reagiert nicht mehr auf Ansprache, die Augen bleiben zu, auf Schmerzreiz streckt er Arme und Beine. Die rechte Pupille ist jetzt weit und lichtstarr, die Atmung wird unregelmäßig mit Pausen.' }
@@ -3772,7 +3772,7 @@ window.ET_CASES = [
         { l: 'RR nicht zu tief gesenkt', keep: { k: 'rrs', min: 170 }, pts: 1, why: 'Bei Hirndruck braucht das Gehirn den Perfusionsdruck (CPP = MAP − ICP).' },
         { l: 'Beatmung bei Einklemmung', any: ['beutel'], pts: 2, by: 14, why: 'AF 7 mit Pausen, SpO₂ fällt: assistierte Beutel-Masken-Beatmung, Normoventilation (etCO₂ 35–45).' },
         { l: 'Kein ASS, Heparin, Nitro, Morphin', none: ['ass', 'heparin', 'nitro', 'morphin'], pts: 1, why: 'Blutung + Antikoagulation; Nitro KI bei Hirndruck; Morphin KI bei Sopor / Koma.' },
-        { l: 'Narkose vorbereitet, Klinik voranmeldet', all: ['rsi_vorb', 'voranmeldung'], pts: 1, why: 'Neurochirurgie + CT sofort, Antikoagulans und Einnahmezeit melden (Antagonisierung).' }
+        { l: 'Narkose vorbereitet, Klinik vorangemeldet', all: ['rsi_vorb', 'voranmeldung'], pts: 1, why: 'Neurochirurgie + CT sofort, Antikoagulans und Einnahmezeit melden (Antagonisierung).' }
       ],
       dx: { opts: ['Intrazerebrale Blutung unter Antikoagulation mit Hirndruckzeichen', 'Ischämischer Schlaganfall', 'Hypertensive Enzephalopathie ohne Blutung', 'Postiktaler Zustand nach Krampfanfall', 'Hypoglykämie'], ok: 0, pts: 3 },
       target: 'neurochir', targetPts: 3,
@@ -4117,7 +4117,7 @@ window.ET_CASES = [
         schocklage: 'Flach gelagert in der Vakuummatratze.',
         beruhigen: { t: 'Du erklärst ihm kindgerecht, was du machst; die Mutter hält seine Hand.', fx: { hf: -3 } },
         abschirmen: 'Die Fahrerin wird von der Polizei betreut, die Mutter bleibt beim Kind.',
-        voranmeldung: 'Schockraum eines Traumazentrums mit Kinderchirurgie voranmeldet: 7 J., Lenkertrauma, V.a. Milzverletzung, Schockzeichen.',
+        voranmeldung: 'Schockraum eines Traumazentrums mit Kinderchirurgie vorangemeldet: 7 J., Lenkertrauma, V.a. Milzverletzung, Schockzeichen.',
         nachalarm: 'Kein zusätzliches Rettungsmittel nötig – das NEF ist mitalarmiert, die Kinderchirurgie ist 15 min entfernt.',
         ekg12: '12-Kanal-EKG: Sinustachykardie, sonst unauffällig.'
       },
@@ -4137,7 +4137,7 @@ window.ET_CASES = [
         { l: 'Tranexamsäure', any: ['txa'], pts: 1, why: 'SAA Tranexamsäure: 15 mg/kg (max. 1 g) als Kurzinfusion bei Blutung nach schwerem Trauma im hämorrhagischen Schock – keine Anwendung unter 6 Jahren.' },
         { l: 'Analgesie', any: ['esketamin_nasal', 'fentanyl_nasal', 'esketamin', 'fentanyl'], pts: 2, by: 18, why: 'Nasal ohne Zugang: Esketamin 1 mg/kg (ab 10 kg) oder Fentanyl 2 µg/kg (ab 21 kg).' },
         { l: 'Wärmeerhalt', any: ['waerme'], pts: 1, why: 'Kinder kühlen schneller aus (relativ große Körperoberfläche); Hypothermie verschlechtert die Gerinnung.' },
-        { l: 'Traumazentrum voranmeldet', any: ['voranmeldung'], pts: 1, why: 'Zuweisung nach regionalem Konzept, beim Kind möglichst mit Kinderchirurgie.' },
+        { l: 'Traumazentrum vorangemeldet', any: ['voranmeldung'], pts: 1, why: 'Zuweisung nach regionalem Konzept, beim Kind möglichst mit Kinderchirurgie.' },
         { l: 'Kein Ibuprofen, nichts zu trinken', none: ['ibuprofen', 'trinken'], pts: 1, why: 'Ibuprofen ist bei Blutung kontraindiziert; Nüchternheit wegen möglicher Narkose.' }
       ],
       dx: { opts: ['Stumpfes Bauchtrauma mit V.a. Milzverletzung, kompensierter hämorrhagischer Schock', 'Isolierte Schulterprellung links', 'Rippenserienfraktur mit Pneumothorax', 'Schädel-Hirn-Trauma mit beginnender Eintrübung', 'Akute Appendizitis'], ok: 0, pts: 3 },
@@ -4195,7 +4195,7 @@ window.ET_CASES = [
         seitenlage: { t: 'Stabile Seitenlage.', warn: 'Bei Bradypnoe mit SpO₂ unter 90 % zuerst Atemweg und Beatmung; Seitenlage erst bei ausreichender Spontanatmung.' },
         beruhigen: 'Du sprichst ruhig mit Mutter und Oma – keine Vorwürfe, ihr braucht ihre Informationen.',
         abschirmen: 'Die Oma holt ihren Medikamentenplan; die Mutter bleibt beim Kind.',
-        voranmeldung: 'Kinderklinik mit Intensivstation voranmeldet: 2 J., 12 kg, Oxycodon-retard-Ingestion, Naloxon gegeben.',
+        voranmeldung: 'Kinderklinik mit Intensivstation vorangemeldet: 2 J., 12 kg, Oxycodon-retard-Ingestion, Naloxon gegeben.',
         ekg12: '12-Kanal-EKG: Sinusbradykardie, sonst unauffällig.'
       },
       events: [
@@ -4293,7 +4293,7 @@ window.ET_CASES = [
         beruhigen: 'Du erklärst der Beifahrerin, was passiert. Nach ihrem Mann fragt sie immer wieder – du bleibst ehrlich: „Um ihn kümmern sich gerade Kollegen.“',
         na: 'Das NEF ist mitalarmiert und in 4 min da.',
         nachalarm: 'RTH angefordert: Das überregionale Traumazentrum ist mit dem RTW 15 min entfernt, der RTH ist schneller und bringt einen zweiten Notarzt.',
-        voranmeldung: 'Schockraum des überregionalen Traumazentrums voranmeldet: Frontalaufprall, hämorrhagischer Schock, Tourniquet seit … Uhr.'
+        voranmeldung: 'Schockraum des überregionalen Traumazentrums vorangemeldet: Frontalaufprall, hämorrhagischer Schock, Tourniquet seit … Uhr.'
       },
       events: [
         { t: 1, text: 'Fahrer: weiterhin keine Atmung, kein Puls. Er ist eingeklemmt, nur Kopf und Hals sind zugänglich – eine Reanimation im Fahrzeug ist nicht möglich. Die Feuerwehr beginnt mit der technischen Rettung.' },
@@ -4367,7 +4367,7 @@ window.ET_CASES = [
         schocklage: { t: 'Beine hochgelagert.', warn: 'Kein Schock – achsengerecht flach in der Vakuummatratze lassen.' },
         beruhigen: { t: 'Du antwortest ehrlich: „Ob etwas bleibt, kann heute noch niemand sagen – auch kein Arzt ohne Bildgebung. Dass du alles spürst und die Beine bewegen kannst, ist ein gutes Zeichen. Wir bewegen dich nur ganz vorsichtig und bringen dich in eine Spezialklinik.“ Er wird ruhiger.', fx: { hf: -8 } },
         nachalarm: 'RTH angefordert: schonender und schneller Transport in ein Traumazentrum mit Wirbelsäulenchirurgie (mit dem RTW 20 min).',
-        voranmeldung: 'Traumazentrum mit Wirbelsäulenchirurgie voranmeldet: V.a. BWS-Verletzung mit inkomplettem neurologischem Defizit, aufsteigende Parästhesien.',
+        voranmeldung: 'Traumazentrum mit Wirbelsäulenchirurgie vorangemeldet: V.a. BWS-Verletzung mit inkomplettem neurologischem Defizit, aufsteigende Parästhesien.',
         waerme: 'Zugedeckt, Sonnenschutz.'
       },
       events: [
@@ -4454,7 +4454,7 @@ window.ET_CASES = [
         beruhigen: 'Du sagst ihr ruhig und klar: „Wir tun genau jetzt das Wichtigste. Bleiben Sie bei ihm.“',
         nachalarm: 'Notarzt nachgefordert: Die Leitstelle schickt den RTH, Treffpunkt am Sportplatz zwei Straßen weiter.',
         na: 'Kein NEF frei – die Leitstelle alarmiert den RTH.',
-        voranmeldung: 'Schockraum der Uniklinik (10 min) voranmeldet: Sturz aus 6 m, Spannungspneu rechts entlastet, Schock, Becken- und Bauchtrauma, SHT mit Anisokorie, GCS 7.'
+        voranmeldung: 'Schockraum der Uniklinik (10 min) vorangemeldet: Sturz aus 6 m, Spannungspneu rechts entlastet, Schock, Becken- und Bauchtrauma, SHT mit Anisokorie, GCS 7.'
       },
       events: [
         { t: 2, text: 'Die Sättigung fällt weiter, die Lippen werden grau.', unless: ['entlastung'] },
@@ -4528,7 +4528,7 @@ window.ET_CASES = [
         vakuum: 'Zusätzlich in der Vakuummatratze gelagert.',
         kuehlen: 'Kühlung von außen über der Schiene.',
         waerme: 'Zugedeckt.',
-        voranmeldung: 'Lokales Traumazentrum (5 min) voranmeldet: offene Unterschenkelfraktur Grad III, nach Reposition DMS wieder intakt, Verdacht auf beginnendes Kompartmentsyndrom.',
+        voranmeldung: 'Lokales Traumazentrum (5 min) vorangemeldet: offene Unterschenkelfraktur Grad III, nach Reposition DMS wieder intakt, Verdacht auf beginnendes Kompartmentsyndrom.',
         nachalarm: 'Kein Notarzt nötig: nicht kritisch, Analgesie und Reposition nach SAA möglich.'
       },
       events: [
@@ -5562,7 +5562,7 @@ window.ET_SZENARIEN = [
   const under = (p, y, txt) => p.age < y ? (txt || `keine Anwendung bei Pat. < ${y} Jahren`) : '';
   const underKg = (p, kg, txt) => p.kg < kg ? (txt || `keine Anwendung bei Pat. < ${kg} kgKG`) : '';
   const pregKI = (p) => p.preg ? 'Schwangerschaft: keine Anwendung' : '';
-  const ageTxt = (a) => a < 1 ? `${Math.round(a * 12)} Monate` : `${n(Math.floor(a))} Jahre`;
+  const ageTxt = (a) => a < 1 || (a < 2 && a % 1) ? `${Math.round(a * 12)} ${Math.round(a * 12) === 1 ? 'Monat' : 'Monate'}` : a === 1 ? '1 Jahr' : `${n(Math.floor(a * 10 + 1e-6) / 10)} Jahre`;
   const NOREP = null;
   // Erwachsener oder Kind? Häkchen „Kind“ (p.kid) hat Vorrang, sonst entscheidet das Alter (< 18 Jahre = Kind)
   const adult = (p) => p.kid != null ? !p.kid : p.age >= 18;
@@ -8149,7 +8149,6 @@ window.ET_LERN.fragen.push(
   ['tf4-ekg', 'Ab welcher PQ-Zeit liegt ein AV-Block 1. Grades vor?', ['über 200 ms', 'über 120 ms', 'über 300 ms', 'unter 120 ms'], [0], 'Meist Leitungsverzögerung im AV-Knoten.', 'EKG'],
   ['tf4-ekg', 'Was kennzeichnet den AV-Block 2. Grades Typ Wenckebach?', ['zunehmende PQ-Verlängerung bis zum Ausfall eines QRS', 'konstante PQ-Zeit mit plötzlichen Ausfällen', 'keine Beziehung zwischen P und QRS', 'fehlende P-Wellen'], [0], 'Konstante PQ mit Ausfällen = Mobitz II (gefährlicher). Keine Beziehung = AV-Block III°.', 'EKG'],
   ['tf4-ekg', 'Wie wird der Sokolow-Lyon-Index für linksventrikuläre Hypertrophie berechnet?', ['S in V1 + größtes R in V5 / V6, positiv über 3,5 mV', 'R in I + S in III, positiv über 2,5 mV', 'R in V1 + S in V5, positiv über 1,05 mV', 'QRS-Breite über 120 ms'], [0], 'Nicht sehr sensitiv.', 'EKG'],
-  ['tf4-ekg', 'Welche EKG-Zeichen passen zur Hyperkaliämie?', ['hohe, spitze T-Wellen', 'QRS-Verbreiterung', 'U-Wellen', 'flache T-Wellen'], [0, 1], 'U-Wellen und flache T sprechen für eine Hypokaliämie.', 'EKG'],
   ['tf4-ekg', 'Welche EKG-Zeichen passen zur Hypokaliämie?', ['breite QRS-Komplexe ohne P-Wellen', 'hohe, spitze T-Wellen', 'flache T-Wellen', 'deutliche U-Wellen'], [2, 3], 'T- und U-Welle können verschmelzen. Hohe, spitze T-Wellen und später breite QRS-Komplexe ohne P-Wellen passen zur Hyperkaliämie. Ursachen der Hypokaliämie: z. B. Erbrechen, Durchfall, Diuretika.', 'EKG'],
   ['tf4-ekg', 'Woran erkennst du ein WPW-Syndrom im Sinusrhythmus?', ['PQ-Zeit unter 120 ms', 'Deltawelle am Beginn des QRS-Komplexes', 'sehr schmaler QRS-Komplex', 'PQ-Zeit über 200 ms'], [0, 1], 'Der QRS-Komplex ist durch die Deltawelle verbreitert. Eine Zusatzbahn (Kent-Bündel) umgeht den AV-Knoten, darum wird die Kammer zu früh erregt. Eine PQ-Zeit über 200 ms ist ein AV-Block I°.', 'EKG'],
   ['tf4-ekg', 'Welche EKG-Zeichen sprechen für eine Rechtsherzbelastung (z.B. LAE)?', ['SI/QIII-Typ', 'negative T-Wellen in V1–V3', 'kompletter Linksschenkelblock', 'ST-Hebungen in I und aVL'], [0, 1], 'Auch ein (in)kompletter Rechtsschenkelblock passt dazu. Die Zeichen sind wenig spezifisch, und ihr Fehlen schließt eine LAE nicht aus. ST-Hebungen in I und aVL sprechen für einen Seitenwandinfarkt.', 'EKG'],
@@ -8242,7 +8241,7 @@ window.ET_LERN.fragen.push(
   ['tf7-poly', 'Wohin kann ein Patient unbemerkt viel Blut verlieren?', ['Unterarm', 'Schädelinneres beim Erwachsenen', 'Becken / Retroperitoneum', 'Oberschenkel'], [2, 3], 'Auch Thorax und Abdomen. Oberschenkel 1–2 l je Seite, Becken bis 5 l. In den Schädel eines Erwachsenen passt zu wenig Blut für einen Schock.', 'KB'],
 
   ['tf7-spez', 'Wie wird das SHT nach GCS eingeteilt?', ['leicht: GCS 11–15', 'leicht: GCS 13–15', 'schwer: GCS 3–10', 'mittelschwer: GCS 9–12'], [1, 3], 'Schwer: GCS 3–8. Bei GCS ≤ 8 Atemwegssicherung durch den Notarzt.', 'KB'],
-  ['tf7-spez', 'Was gehört zur Cushing-Trias?', ['Hypertonie', 'Bradykardie', 'unregelmäßige Atmung / Bradypnoe', 'gestaute Halsvenen'], [0, 1, 2], 'Zeichen einer Hirndruckkrise / drohenden Einklemmung. Gestaute Halsvenen gehören zur Beck-Trias (Perikardtamponade).', 'KB'],
+  ['tf7-spez', 'Was gehört zur Cushing-Trias?', ['Hypertonie', 'Bradykardie', 'unregelmäßige Atmung / Bradypnoe', 'gestaute Halsvenen'], [0, 1, 2], 'Zeichen einer Hirndruckkrise / drohenden Einklemmung. Gestaute Halsvenen gehören zur Beck-Trias (Perikardtamponade). Eine einseitig weite Pupille ist auch ein Einklemmungszeichen, gehört aber nicht zur Trias.', 'KB', ['tf1-anat']],
   ['tf7-spez', 'Welche sind sichere Frakturzeichen?', ['Druckschmerz und Funktionsverlust', 'Krepitation', 'Schwellung mit Hämatom', 'abnorme Beweglichkeit'], [1, 3], 'Auch sicher: Fehlstellung und sichtbare Knochenfragmente. Unsicher: Schmerz, Schwellung, Hämatom, Funktionseinschränkung.', 'PW'],
   ['tf7-spez', 'Was prüfst du vor und nach jeder Schienung?', ['Durchblutung, Motorik, Sensibilität (DMS)', 'nur den Blutdruck', 'nur die Schmerzstärke', 'nichts, die Schiene schützt'], [0], 'Veränderte DMS nach Schienung: Schiene lockern / korrigieren.', 'PW'],
   ['tf7-spez', 'Wie versorgst du ein Amputat?', ['im zweiten Beutel mit Eiswasser kühlen', 'trocken und steril einpacken', 'in NaCl-Lösung einlegen', 'direkt auf Eis legen'], [0, 1], 'Nicht reinigen und mit dem Patienten in dieselbe Klinik bringen. Direkter Eiskontakt schädigt das Gewebe, Flüssigkeit lässt es aufquellen.', 'PW'],
@@ -8679,7 +8678,7 @@ window.ET_LERN.fragen.push(
   ['tf1-zell', 'Welches Ion trägt Phase 0 des Aktionspotenzials im Arbeitsmyokard?', ['Natrium (schneller Einstrom)', 'Kalium (Ausstrom)', 'Calcium (Plateau)', 'Chlorid'], [0], 'Phase 2 (Plateau) = Calcium; Phase 3 = Kaliumausstrom.', 'TF1'],
   ['tf1-zell', 'Welcher pH-Bereich ist normal?', ['7,35–7,45', '7,0–7,2', '7,5–7,6', '6,8–7,0'], [0], 'Unter 7,35 Azidose, über 7,45 Alkalose.', 'TF1'],
   ['tf1-zell', 'Wodurch kompensiert der Körper eine metabolische Azidose kurzfristig?', ['vertiefte, schnelle Atmung (Kussmaul)', 'Hypoventilation', 'vermehrte Kaliumausscheidung in Minuten', 'Bradykardie'], [0], 'CO₂ wird abgeatmet; die Niere kompensiert erst über Tage.', 'TF1'],
-  ['tf1-zell', 'Welche EKG-Zeichen passen zur Hyperkaliämie?', ['hohe, spitze T-Wellen', 'ausgeprägte U-Welle', 'QRS-Verbreiterung bis Sinuswelle', 'verlängerte QT-Zeit mit flacher T-Welle'], [0, 2], 'Typische Reihenfolge: hohe, spitze T-Wellen → Verlust der P-Welle, lange PQ-Zeit → breiter QRS → Sinuswelle. U-Welle, flache T-Welle und QT-Verlängerung passen zur Hypokaliämie.', 'TF1'],
+  ['tf1-zell', 'Welche EKG-Zeichen passen zur Hyperkaliämie?', ['hohe, spitze T-Wellen', 'ausgeprägte U-Welle', 'QRS-Verbreiterung bis Sinuswelle', 'verlängerte QT-Zeit mit flacher T-Welle'], [0, 2], 'Typische Reihenfolge: hohe, spitze T-Wellen → Verlust der P-Welle, lange PQ-Zeit → breiter QRS → Sinuswelle. U-Welle, flache T-Welle und QT-Verlängerung passen zur Hypokaliämie.', 'TF1', ['tf4-ekg']],
   ['tf1-zell', 'Warum kribbeln bei Hyperventilation Hände und Mund?', ['Alkalose senkt das freie (ionisierte) Calcium', 'Kalium steigt stark an', 'der Blutzucker fällt', 'der Sauerstoff im Blut fehlt'], [0], 'Respiratorische Alkalose → mehr Calcium an Albumin gebunden → Tetanie.', 'TF1'],
   ['tf1-zell', 'Was schützt das Herz durch die absolute Refraktärzeit?', ['vor Dauerkontraktion (Tetanie)', 'vor Bradykardie', 'vor Hypokaliämie', 'vor hohem Blutdruck'], [0], 'In der relativen Refraktärzeit kann ein R-auf-T Kammerflimmern auslösen.', 'TF1'],
   // 1.3
@@ -8693,7 +8692,6 @@ window.ET_LERN.fragen.push(
   ['tf1-vns', 'Was vermittelt der α1-Rezeptor?', ['Vasokonstriktion', 'Bronchodilatation', 'Senkung der Herzfrequenz', 'Steigerung der Darmmotilität'], [0], 'α1 → Gefäße eng, Blutdruck steigt; deshalb schwillt bei Epinephrin auch die Schleimhaut ab.', 'TF1'],
   // 1.4
   ['tf1-anat', 'Wie lautet die Formel für den zerebralen Perfusionsdruck?', ['CPP = MAP − ICP', 'CPP = ICP − MAP', 'CPP = RRsys − RRdia', 'CPP = HF × SV'], [0], 'Ziel ≥ 60–70 mmHg; deshalb beim SHT keine Hypotonie.', 'TF1'],
-  ['tf1-anat', 'Was gehört zur Cushing-Trias?', ['Hypertonie', 'Bradykardie', 'pathologische Atmung', 'einseitig weite Pupille'], [0, 1, 2], 'Zeichen der drohenden Einklemmung. Eine einseitig weite Pupille ist ebenfalls ein Einklemmungszeichen, gehört aber nicht zur Trias.', 'TF1'],
   ['tf1-anat', 'Welches Hämatom entsteht typischerweise durch Verletzung der A. meningea media?', ['Epiduralhämatom', 'Subduralhämatom', 'Subarachnoidalblutung', 'intrazerebrale Blutung'], [0], 'Subdural = Brückenvenen, SAB = meist Aneurysma.', 'TF1'],
   ['tf1-anat', 'Welcher Hirnnerv verursacht bei Einklemmung eine einseitig weite Pupille?', ['N. oculomotorius (III)', 'N. opticus (II)', 'N. abducens (VI)', 'N. facialis (VII)'], [0], 'Der Okulomotorius trägt die parasympathischen Fasern zur Pupillenverengung.', 'TF1'],
   ['tf1-anat', 'Warum soll beim schweren SHT nicht hyperventiliert werden?', ['CO₂-Abfall verengt die Hirngefäße → Ischämie', 'es steigert den Hirndruck sofort', 'es senkt den Blutzucker', 'es führt zu Hyperkaliämie'], [0], 'Ziel ist Normokapnie.', 'TF1'],
@@ -14508,6 +14506,7 @@ window.ET_KARTEN_FRONT = {
  * Die behaltene Karte erscheint in JEDEM Themenfeld / Deck der Gruppe, im gemischten Plan einmal; Lernstand:
  * der stärkere bleibt (mehr Wiederholungen, bei Gleichstand späteres Fälligkeitsdatum). Quizfragen bleiben alle.
  * Behalten wird die Karte mit SAA/BPR-Wortlaut bzw. der vollständigsten Rückseite.
+ * Gleiche Quizfrage in zwei Themenfeldern: nur einmal anlegen und das zweite Unterthema als 7. Feld nennen (['tf4-ekg'], js/luecken.js QUIZ_ALT).
  * Ändert sich der Text einer Karte, ändert sich ihre id → der Selbsttest (8zy) meldet ids, die es nicht mehr gibt.
  */
 window.ET_KARTEN_GLEICH = [
@@ -14515,12 +14514,11 @@ window.ET_KARTEN_GLEICH = [
   ['kqq66s28', 'kq1clmo2', 'kq1dt3rmc'],     // Silent Chest
   ['kt1tkrrcl', 'kq5tm4i4', 'kq1dywox'],     // Lagekontrolle Tubus / EGA: sicher nur Kapnografie
   ['kqaqkov8', 'kqpp5biq'],                 // Kardiales Lungenödem: Zeichen
-  ['kquafz7p', 'kqgwvyde'],                  // EKG bei Hyperkaliämie (mit P-Verlust, Sinuswelle)
   ['ktoq82hz', 'kq14wfgwf'],                 // Instabilitätszeichen Brady / Tachy (BPR, mit HF < 40)
   ['kq1w9t0ey', 'kqfoap6g'],                 // Status epilepticus
   ['kq1t0i0vm', 'kq1qwxe0x', 'kq1smcs2p'],   // Beckenschlinge (SAA)
   ['ktg35tzi', 'kqzf5i4g', 'kqd4ra8', 'kt1xiy1pp'],   // tödliche Trias (mit < 35 °C + Maßnahmen)
-  ['kqcwhpku', 'kq10ofb8q', 'ktv7ev7m'],     // Cushing-Trias
+  ['kqcwhpku', 'ktv7ev7m'],                  // Cushing-Trias
   ['kq1bj0j9w', 'kqk2v1x2'],                 // DMS vor / nach Schienung
   ['kqt8olee', 'kq1ns206i'],                 // zerebraler Perfusionsdruck
   ['kt1m2f8ld', 'kqa9la7c'],                 // Voranmeldung
@@ -28820,10 +28818,10 @@ window.ET_KV.push(
     idio: { f: '20–40/min', r: 'regelmäßig', p: 'keine', pq: 'nicht bestimmbar', qrs: 'breit (> 0,12 s)', merke: 'Letzter Ersatzrhythmus aus der Kammer. Mit Puls: Adrenalin / Pacing. Ohne Puls: PEA → CPR, Adrenalin.', shock: false },
     afibslow: { f: '< 60/min', r: 'absolut unregelmäßig', p: 'fehlen, Flimmerwellen', pq: 'nicht bestimmbar', qrs: 'schmal', merke: 'Oft Überdosierung bremsender Medikamente (Betablocker, Digitalis) oder AV-Knoten-Erkrankung. Pausen → Synkopen (Adams-Stokes).', shock: false },
     flutter4: { f: 'Vorhof ca. 300/min, Kammer ca. 75/min', r: 'regelmäßig', p: 'Sägezahnwellen, 4 pro QRS', pq: 'nicht bestimmbar', qrs: 'schmal', merke: 'Flatterwellen am besten in II, III, aVF und V1 sichtbar. Bei wechselnder Überleitung unregelmäßig.', shock: false },
-    atach: { f: '120–250/min', r: 'regelmäßig', p: 'vorhanden, aber anders geformt (z.B. negativ in II)', pq: 'normal', qrs: 'schmal', merke: 'Ursprung nicht im Sinusknoten: negative P-Welle in II, III, aVF = Erregung der Vorhöfe von unten.', shock: false },
+    atach: { f: '120–250/min', r: 'regelmäßig', p: 'vorhanden, aber anders geformt (z. B. negativ in II)', pq: 'normal', qrs: 'schmal', merke: 'Ursprung nicht im Sinusknoten: negative P-Welle in II, III, aVF = Erregung der Vorhöfe von unten.', shock: false },
     wpw: { f: 'normal', r: 'regelmäßig', p: 'vor jedem QRS', pq: 'verkürzt (< 0,12 s)', qrs: 'verbreitert durch Delta-Welle', merke: 'Akzessorische Bahn (Kent-Bündel). Gefahr: Vorhofflimmern mit schneller Überleitung → Kammerflimmern. Keine AV-Knoten-Blocker bei Präexzitation.', shock: false },
     bbb: { f: 'normal', r: 'regelmäßig', p: 'vor jedem QRS', pq: 'normal', qrs: 'breit (≥ 0,12 s)', merke: 'Schenkelblock: Links- oder Rechtsschenkelblock im 12-Kanal-EKG unterscheiden (V1 / V6). Neuer LSB mit Brustschmerz: wie STEMI behandeln.', shock: false },
-    pace: { f: 'eingestellte Frequenz (z.B. 70/min)', r: 'regelmäßig', p: 'oft keine (z.B. bei Vorhofflimmern)', pq: '–', qrs: 'breit, direkt nach einem Spike', merke: 'Ventrikuläre Stimulation erzeugt schenkelblockartige Komplexe. Spike ohne folgenden QRS = Exit-Block / Sondenproblem. Defi-Pads mit Abstand zum Aggregat (anterior-posterior).', shock: false },
+    pace: { f: 'eingestellte Frequenz (z. B. 70/min)', r: 'regelmäßig', p: 'oft keine (z. B. bei Vorhofflimmern)', pq: '–', qrs: 'breit, direkt nach einem Spike', merke: 'Ventrikuläre Stimulation erzeugt schenkelblockartige Komplexe. Spike ohne folgenden QRS = Exit-Block / Sondenproblem. Defi-Pads mit Abstand zum Aggregat (anterior-posterior).', shock: false },
     hyperk: { f: 'normal', r: 'regelmäßig', p: 'flach, kann verschwinden', pq: 'evtl. verlängert', qrs: 'schmal, später breit', merke: 'Hohe, spitze, zeltförmige T-Wellen. Später QRS-Verbreiterung, Bradykardie, Kammerflimmern / Asystolie. An Dialyse, Niereninsuffizienz, Azidose denken (4 H).', shock: false },
     hypok: { f: 'normal', r: 'regelmäßig', p: 'vor jedem QRS', pq: 'normal', qrs: 'schmal', merke: 'Flache T-Welle, deutliche U-Welle, später T-U-Verschmelzung. Ursachen: Erbrechen, Durchfall, Diuretika. Gefahr von Rhythmusstörungen.', shock: false },
     lqt: { f: 'normal bis langsam', r: 'regelmäßig', p: 'vor jedem QRS', pq: 'normal', qrs: 'schmal', merke: 'QT-Zeit deutlich verlängert (über 110 % des frequenzabhängigen Normwerts). Gefahr: Torsade de pointes. Ursachen: Medikamente, Elektrolyte, angeboren.', shock: false },
@@ -28891,7 +28889,7 @@ window.ET_KV.push(
     anterior: { name: 'Vorderwand (anterior)', st: { V1: .22, V2: .38, V3: .4, V4: .3, II: -.06, III: -.1, aVF: -.08 } },
     lateral: { name: 'Seitenwand (lateral)', st: { I: .2, aVL: .25, V5: .22, V6: .2, II: -.04, III: -.15, aVF: -.1 } },
     anterolateral: { name: 'Vorderwand mit Seitenwand (anterolateral)', st: { V2: .3, V3: .35, V4: .35, V5: .3, V6: .22, I: .18, aVL: .2, III: -.15, aVF: -.1 } },
-    posterior: { name: 'Hinterwand posterior (Senkungen V1–V3)', st: { V1: -.18, V2: -.3, V3: -.25, V4: -.1 } },
+    posterior: { name: 'Hinterwand posterior (Senkungen V1–V3)', wahl: 'Hinterwand posterior', st: { V1: -.18, V2: -.3, V3: -.25, V4: -.1 } },
     perikard: { name: 'Perikarditis (kein Infarkt)', st: { I: .12, II: .15, III: .08, aVL: .08, aVF: .12, aVR: -.12, V2: .14, V3: .16, V4: .16, V5: .15, V6: .12 } }
   };
   // Rhythmus mit Kammerkomplexen? (Kammerflimmern, Asystolie usw. → kein 12-Kanal, nur Rhythmusstreifen)
@@ -31241,11 +31239,11 @@ window.ET = window.ET || {};
     const t = tabFor(path);
     $$('[data-tab]').forEach(a => a.classList.toggle('on', !!t && a.dataset.tab === t.id));
     const gc = document.getElementById('gchip'); if (gc) { if (PROFIL.some(p => path.startsWith(p))) gc.setAttribute('aria-current', 'page'); else gc.removeAttribute('aria-current'); }   // Kritik 13, F15
-    document.body.classList.toggle('playing', /^\/(fall\/(?![\w-]+\/auswertung)|reanimation\/megacode\/|sichtung\/(\w+\/(lernen|pruefung)$|einsatz\/\w+\/lauf$)|pruefung\/(quiz|lauf|praxis\/gespraech\/\w+)$)/.test(path));   // Kritik 10, F17: auch Megacode und schriftliche Prüfung ohne Tab-Leiste
+    document.body.classList.toggle('playing', !document.querySelector('#app > .keinfall') && /^\/(fall\/(?![\w-]+\/auswertung)|reanimation\/megacode\/|sichtung\/(\w+\/(lernen|pruefung)$|einsatz\/\w+\/lauf$)|pruefung\/(quiz|lauf|praxis\/gespraech\/\w+)$)/.test(path));   // Kritik 10, F17: auch Megacode und schriftliche Prüfung ohne Tab-Leiste
     document.body.classList.toggle('footfull', /^\/(profil|anleitung|einsatz)/.test(path));   // ausführliche Fußzeile nur hier (Impeccable Kritik 6, F24)
     document.body.classList.toggle('lookup', !!t && t.id === 'einsatz');
     document.body.classList.toggle('read', /^\/(lernen\/thema|herangehensweise|krankheitsbilder|wissen\/pruefungsfallen|anleitung)/.test(path));   // Lese-Seiten: Zeilenlänge ~75 Zeichen
-    document.body.classList.toggle('wide', /^\/(fall\/|reanimation\/megacode\/|pruefung\/(simulation|quiz|bericht))/.test(path));   // Seiten mit Spalten-Layout behalten die volle Breite (Impeccable F16)
+    document.body.classList.toggle('wide', /^\/(fall\/|reanimation\/megacode\/|pruefung\/bericht)/.test(path));   // Seiten mit Spalten-Layout behalten die volle Breite (Impeccable F16)
     const look = lookupHref(path); if (look) noteRecent(look);
   }
   // „Zuletzt“ im Tab Einsatz (Impeccable Kritik 2, F16): zuletzt geöffnete Medikamente, Scores, Algorithmen, invasive Maßnahmen (nur auf dem Gerät, im Backup)
@@ -31776,6 +31774,18 @@ window.ET = window.ET || {};
   const DAY = 864e5;
   const gid = (key) => 'gap:' + key;
   const isGap = (x) => x.deck === 'luecke';
+  // 1.224.0: zusammengelegte Quizfragen (7. Feld in ET_LERN.fragen = weitere Unterthemen) – Lernstand, Lücke und Plan der alten Frage gehen auf die behaltene über
+  const QUIZ_ALT = {};
+  ((window.ET_LERN || {}).fragen || []).forEach(([sub, q, , , , , auch]) => (auch || []).forEach(s => { QUIZ_ALT['q' + ET.hashId(s + q)] = 'q' + ET.hashId(sub + q); }));
+  ET.quizUmzug = () => { let neu = false;
+    Object.entries(QUIZ_ALT).forEach(([o, n]) => {
+      const a = P.lern[o], b = P.lern[n], g = P.gaps['q:' + o];
+      if (a) { if (!b || a.r + a.w > b.r + b.w) P.lern[n] = a; delete P.lern[o]; neu = true; }
+      if (g) { if (!P.gaps['q:' + n]) P.gaps['q:' + n] = g; delete P.gaps['q:' + o]; neu = true; }
+      S.alias({ [gid('q:' + o)]: gid('q:' + n) });
+    });
+    if (neu) save(); };
+  ET.quizUmzug(); ET.QUIZ_ALT = QUIZ_ALT;
   // Wissenslücke-Karten beim FSRS-Register anmelden (nie „neu“, jede Karte ihre eigene Gruppe)
   const gapSync = () => Object.keys(P.gaps).forEach(k => S.register('luecke', [{ id: gid(k), grp: gid(k), noNew: true }]));
   gapSync();
@@ -31826,7 +31836,7 @@ window.ET = window.ET || {};
     }
     if (!EKG.INFARCT[k]) return null;
     const ks = shuffle(Object.keys(EKG.INFARCT));
-    return { q: 'Welcher Infarkt ist das?', twelve: k, o: ks.map(x => EKG.INFARCT[x].name), k: [ks.indexOf(k)] };
+    return { q: 'Welcher Infarkt ist das?', twelve: k, o: ks.map(x => EKG.INFARCT[x].wahl || EKG.INFARCT[x].name), k: [ks.indexOf(k)] };
   }
   // Quizfrage als „custom“-Karte für die Lernansicht (js/karten.js): make() → { html, bind(root), check() → { ok, html } }
   const quizCustom = (key, g) => ({
@@ -31953,7 +31963,7 @@ window.ET = window.ET || {};
     app().innerHTML = `<div class="pagehead"><h1>Fälle</h1><p>Mit Live-Monitor: Jede Maßnahme kostet Zeit, der Patient reagiert. Ordner nach Fachgebiet, leicht → schwer.</p></div>
     ${sv ? `<div class="row"><a class="btn primary big" href="${sv.href}" id="resumeF">Fall fortsetzen: ${esc(sv.title)} · Minute ${sv.t}</a></div>` : ''}
     <div class="row"><a class="btn${sv ? '' : ' primary'}" href="#/fall/zufall" id="dice" title="Zufälliger Fall ohne Titel und Diagnose – wie eine echte Alarmierung">Zufallsfall</a></div>
-    <div class="row"><input class="search" id="fq" type="search" placeholder="Fall suchen, z.B. Sepsis" aria-label="Fälle durchsuchen"></div>
+    <div class="row"><input class="search" id="fq" type="search" placeholder="Fall suchen, z. B. Sepsis" aria-label="Fälle durchsuchen"></div>
     <p class="note">${CASES.length} Fälle${(window.ET_SZENARIEN || []).length ? ` und ${window.ET_SZENARIEN.length} Szenarien` : ''} in ${groups.length + ((window.ET_SZENARIEN || []).length ? 1 : 0)} Ordnern · ${played} gespielt${lastDebrief() ? ' · ' + lastDebLink() : ''}</p>
     <div class="chips ffilt" role="group" aria-label="Fälle filtern"><button type="button" class="chip" data-ff="neu" aria-pressed="false">Ungespielt</button>${[1, 2, 3].map(l => `<button type="button" class="chip" data-ff="l${l}" aria-pressed="false">${LVL[l][0].toUpperCase() + LVL[l].slice(1)}</button>`).join('')}</div>
     <div class="row frow"><button type="button" class="btn sm" id="fopen">Alle Ordner öffnen</button></div>
@@ -32188,6 +32198,7 @@ window.ET = window.ET || {};
     atropin: { fx: { hf: 30 }, t: 'Die Herzfrequenz steigt stark an, der Patient wird unruhig, die Haut ist trocken und gerötet.' },
     glukose: { fx: { bz: 180 }, t: 'Der Patient wird wacher – der Blutzucker schießt aber weit über den Zielwert.' }
   };
+  const EDL = 'Einschätzung nach <c>ABCDE';   // 1.224.0: Schreibweise der SAA (bis 1.223 „xABCDE“, steht noch in gespeicherten Durchgängen)
   const actLabel = (a) => doseAsk() && doseMap(a.id) ? doseMap(a.id).lk : a.l;
   // anderer Applikationsweg (alias) zählt wie die Grundmaßnahme des Falls
   const aliasOf = (a) => [].concat(typeof a.alias === 'function' ? a.alias(CASE, DOSIS.casePatient(CASE)) : (a.alias || [])).filter(x => x && ACT[x]);
@@ -32200,7 +32211,7 @@ window.ET = window.ET || {};
   function doAction(id, dz, scoreMsgs) {
     if (!ACT[id] || RUN.finished) return;
     if (ACT[id].pick) return pickExam(ACT[id].pick);
-    snapshot(dz ? `${doseMap(id) ? doseMap(id).lk : ACT[id].l}, ${DOSIS.n(dz.val)}` : actLabel(ACT[id]));
+    snapshot(dz ? `${doseMap(id) ? doseMap(id).lk : ACT[id].l}, ${DOSIS.n(dz.val)} ${(DOSIS.doseFor(dz.d, dz.s, DOSIS.casePatient(CASE)) || {}).unit || ''}`.trim() : actLabel(ACT[id]));
     const a = ACT[id], c = CASE, r = RUN;
     const al = aliasOf(a);
     if (onceDone(a)) { logIt('info', actLabel(a), isDone(id) ? 'Ist bereits erledigt.' : `Ist bereits erledigt (${ACT[al.find(isDone)].l}).`); return updatePlay(); }
@@ -32545,7 +32556,7 @@ window.ET = window.ET || {};
       </div></details>
       <div class="scitems">${def.type === 'toggle' ? items.map(it => `<button type="button" class="scb" data-k="${it.k}" aria-pressed="false">${esc(it.l)}<small>${it.pts > 0 ? '+' : ''}${String(it.pts).replace('.', ',')}</small></button>`).join('')
         : def.type === 'levels' ? items.map(it => `<div class="sclev"><span>${esc(it.l)}</span><div class="scopts">${it.opts.map((o, i) => `<button type="button" class="scb sm" data-k="${it.k}" data-i="${i}" aria-pressed="false">${esc(o[0])}<small>${o[1]}</small></button>`).join('')}</div></div>`).join('')
-        : `<label class="dinp"><span>${esc(items[0].l)}</span><span class="pin"><input id="scval" inputmode="decimal" autocomplete="off" placeholder="z.B. 0,8"></span></label>`}${def.type === 'toggle' ? `<button type="button" class="scb scok" id="scallok" aria-pressed="false">${SCH.okTxt(items, sel)}</button>` : ''}</div>
+        : `<label class="dinp"><span>${esc(items[0].l)}</span><span class="pin"><input id="scval" inputmode="decimal" autocomplete="off" placeholder="z. B. 0,8"></span></label>`}${def.type === 'toggle' ? `<button type="button" class="scb scok" id="scallok" aria-pressed="false">${SCH.okTxt(items, sel)}</button>` : ''}</div>
       <div class="hofoot"><div class="scres" id="scres" role="status"><b id="scbig">–</b><span id="sctxt"></span></div>
         <div class="row end"><button class="btn" id="scauto" ${applies ? '' : 'disabled'}>Ausfüllen lassen</button><button class="btn primary" id="scok">Übernehmen</button></div></div>
     </form>`;
@@ -32718,7 +32729,7 @@ window.ET = window.ET || {};
       curGroup = 'org'; renderPlay(); offenerFall(); return;
     }
     const c = CASES.find(x => x.id === id);
-    if (!c) { app().innerHTML = `<div class="pagehead"><h1>Fall nicht gefunden</h1></div><a class="btn" href="#/faelle">Zu den Fällen</a>`; return; }
+    if (!c) { app().innerHTML = `<div class="pagehead keinfall"><a class="btn ghost sm" href="#/faelle">← Fälle</a><h1>Fall nicht gefunden</h1><p>Diesen Fall gibt es nicht oder nicht mehr.</p></div><div class="row"><a class="btn primary" href="#/faelle">Zu den Fällen</a></div>`; return; }
     // gespeicherter, nicht abgeschlossener Durchgang dieses Falls (z.B. nach Neuladen) wird fortgesetzt
     const px = !!(ET.praxisFall && ET.praxisFall(id));   // Fall der laufenden praktischen Prüfung: Titel und Schwierigkeit verborgen
     if (!RUN || CASE !== c || RUN.finished) { if (!restoreRun(sv => sv.c === c && (px || !sv.run.blind))) startCase(c); }
@@ -32741,7 +32752,7 @@ window.ET = window.ET || {};
     const svg = strip ? EKG.stripSVG(e.rh, { hf: e.hf, dur: 8 }) : EKG.twelveSVG(EKG.INFARCT[CASE.ekg12] ? CASE.ekg12 : 'normal', e.hf, e.rh);
     const note = strip ? 'Befunde selbst: Frequenz, Regelmäßigkeit, P-Wellen, QRS-Breite.' : 'Befunde selbst: Rhythmus, Frequenz, QRS-Breite, ST-Hebungen und -Senkungen.';
     const body = `<div class="strip zoomable" tabindex="0">${svg}</div><p class="note">${note} Antippen zum Vergrößern.</p>`;
-    return i === all.length - 1 ? `<div class="ekgp" data-k="${e.k}"><h4>${head} <small>Minute ${pad2(e.t)}</small></h4>${body}</div>`
+    return i === all.length - 1 ? `<div class="ekgp" data-k="${e.k}"><h2>${head} <small>Minute ${pad2(e.t)}</small></h2>${body}</div>`
       : `<details class="ekgp" data-k="${e.k}"><summary>${head} · Minute ${pad2(e.t)}</summary>${body}</details>`;
   }
   // Rhythmusstreifen vom Monitor drucken: kostet keine Zeit, landet bei den EKG-Ausdrucken
@@ -32801,13 +32812,13 @@ window.ET = window.ET || {};
         <div class="edbar" id="edbar" hidden></div>
         <p class="hint" id="acthint">Jede Maßnahme kostet Zeit. Vitalwerte siehst du erst, wenn du sie misst oder das Gerät angeschlossen ist.</p>
         <p class="hint kbdh">Tastatur: <kbd>/</kbd> Maßnahme suchen · <kbd>Z</kbd> Rückgängig · <kbd>P</kbd> Protokoll · <kbd>E</kbd> Einschätzung · <kbd>U</kbd> Übergabe</p>
-        <div class="actsearch"><input id="actq" type="search" autocomplete="off" aria-keyshortcuts="/" placeholder="Maßnahme suchen" aria-label="Maßnahme in allen Gruppen suchen, z.B. Zugang, Puls, Adrenalin"></div>
+        <div class="actsearch"><input id="actq" type="search" autocomplete="off" aria-keyshortcuts="/" placeholder="Maßnahme suchen" aria-label="Maßnahme in allen Gruppen suchen, z. B. Zugang, Puls, Adrenalin"></div>
         <nav class="groups" id="groups" role="group" aria-label="Maßnahmen-Gruppen">${GROUPS.map(g => `<button type="button" class="grp ${g[0] === curGroup ? 'on' : ''}" aria-pressed="${g[0] === curGroup}" data-g="${g[0]}"><span class="gk">${({ sc: ET.ico('🧮'), med: ET.ico('💊') })[g[0]] || g[1]}</span><span class="gl">${g[2]}</span></button>`).join('')}</nav>
         <div class="acts" id="acts"></div>
         <details class="casesets"><summary>Fall-Einstellungen</summary>
         <label class="pchk hint"><input type="checkbox" id="doseAsk" ${doseAsk() ? 'checked' : ''}> Bei Medikamenten die Dosis abfragen (Anweisung lesen, Dosis eingeben – überspringbar)</label>
         <label class="pchk hint"><input type="checkbox" id="scoreAsk" ${scoreAsk() ? 'checked' : ''}> Scores & Schemata selbst ausfüllen (mit „Ausfüllen lassen“, ★ = passt zum Fall)</label>
-        <label class="pchk hint"><input type="checkbox" id="flAsk" ${firstLook() ? 'checked' : ''}> Patient selbst einschätzen: Ersteindruck zu Beginn, kritisch / nicht kritisch nach dem xABCDE</label>
+        <label class="pchk hint"><input type="checkbox" id="flAsk" ${firstLook() ? 'checked' : ''}> Patient selbst einschätzen: Ersteindruck zu Beginn, kritisch / nicht kritisch nach dem &lt;c&gt;ABCDE</label>
         <label class="pchk hint"><input type="checkbox" id="enAsk" ${energyAsk() ? 'checked' : ''}> Energie bei Kardioversion / Pacing selbst eingeben (Joule, Frequenz, mA)</label>
         <div class="row"><button type="button" class="btn ghost sm" id="restart">Fall neu starten</button><button type="button" class="btn ghost sm" id="discard">Abbrechen ohne Wertung</button></div>
         </details>
@@ -33030,14 +33041,14 @@ window.ET = window.ET || {};
   }
   const optBtns = (opts, at) => opts.map(([k, l, d]) => `<button type="button" class="btn flopt" data-${at}="${k}"><b>${l}</b><span>${d}</span></button>`).join('');
   function drawFL() {
-    $('#acts').innerHTML = `<div class="panel flpanel" id="fl"><h2 class="flh">Ersteindruck: Wie wirkt der Patient auf den ersten Blick?</h2><p>Lies Alarmierung und Lage. Das ist nur eine schnelle erste Einteilung – endgültig entscheidest du nach dem xABCDE. Monitor und Maßnahmen erscheinen nach deiner Wahl.</p>
+    $('#acts').innerHTML = `<div class="panel flpanel" id="fl"><h2 class="flh">Ersteindruck: Wie wirkt der Patient auf den ersten Blick?</h2><p>Lies Alarmierung und Lage. Das ist nur eine schnelle erste Einteilung – endgültig entscheidest du nach dem &lt;c&gt;ABCDE. Monitor und Maßnahmen erscheinen nach deiner Wahl.</p>
       <div class="flopts">${optBtns(P1_OPTS, 'fl')}</div></div>`;
     $$('#fl [data-fl]').forEach(b => { b.onclick = () => chooseFL(b.dataset.fl); });
   }
   function chooseFL(k) {
     if (!needFL() || !P1_NAME[k]) return;
     RUN.fl = k;
-    logIt('info', 'Deine Einschätzung', `${cap(P1_NAME[k])}. Endgültig entscheidest du nach dem xABCDE.`);   // kein Urteil: das kommt erst nach der zweiten Einschätzung
+    logIt('info', 'Deine Einschätzung', `${cap(P1_NAME[k])}. Endgültig entscheidest du nach dem <c>ABCDE.`);   // kein Urteil: das kommt erst nach der zweiten Einschätzung
     doAction('ersteindruck');                         // nur was man auf den ersten Blick sieht
     const sc = $('.scene'); if (sc) sc.open = false;   // Alarm zuklappen: Monitor und Maßnahmen rücken hoch (Impeccable Kritik 4, F3)
     updatePlay();
@@ -33049,7 +33060,7 @@ window.ET = window.ET || {};
     d.innerHTML = `<form method="dialog" class="ho edf">
       <header class="hohead"><h2 tabindex="-1">${then ? 'Vor der Übergabe: kritisch oder nicht?' : 'Kritisch oder nicht kritisch?'}</h2><button class="dx" value="cancel" aria-label="Schließen und weiter untersuchen">×</button></header>
       ${then ? '<p class="note edvor">Schritt 1 von 2. Danach wählst du Diagnose und Transportziel.</p>' : ''}
-      <p class="edq">Wie stufst du den Patienten nach dem xABCDE ein (Zustand beim Eintreffen)?</p>
+      <p class="edq">Wie stufst du den Patienten nach dem &lt;c&gt;ABCDE ein (Zustand beim Eintreffen)?</p>
       ${miss.length ? `<div class="edmiss" id="edmiss"><p><b>Noch nicht untersucht:</b></p><ul>${miss.map(([L, , h]) => `<li><b>${L}</b> ${h}</li>`).join('')}</ul>
         <div class="askact"><button class="btn primary" value="cancel">Weiter untersuchen</button><button type="button" class="btn" id="edForce">Trotzdem entscheiden</button></div></div>` : ''}
       <div id="edopts" ${miss.length ? 'hidden' : ''}><p class="note">Du entscheidest einmal, danach kommt die Auflösung.</p><div class="flopts">${optBtns(FL_OPTS, 'ed')}</div></div>
@@ -33062,14 +33073,14 @@ window.ET = window.ET || {};
     if (!needED() || !FL_NAME[k]) return;
     const c = CASE, r = RUN, d = $('#edlg'); r.ed = k; r.edHint = 1;
     const a = judgeFL(c, r), b = judgeED(c, r);
-    logIt(b.ok ? 'info' : 'err', 'Einschätzung nach xABCDE', b.why, { ed: 1 });
+    logIt(b.ok ? 'info' : 'err', EDL, b.why, { ed: 1 });
     if (!a.ok) logIt('err', 'Dein Ersteindruck', a.why, { ed: 1 });
     r.shown = r.log.length;   // steht im Dialog – keine zweite Einblendung
     updatePlay();
     const li = (n, x) => `<li class="${x.ok ? 'ok' : 'no'}"><span class="ic" aria-hidden="true">${x.ok ? '✓' : '✗'}</span><span><b>${n}</b><span class="why">${esc(x.why)}</span></span></li>`;
     d.innerHTML = `<form method="dialog" class="ho edf">
       <header class="hohead"><h2 tabindex="-1">Auflösung: ${esc(FL_NAME[c.krit])}</h2><button class="dx" value="cancel" aria-label="Schließen">×</button></header>
-      <ul class="checks edres">${li('Nach dem xABCDE', b)}${li('Ersteindruck', a)}</ul>
+      <ul class="checks edres">${li('Nach dem <c>ABCDE', b)}${li('Ersteindruck', a)}</ul>
       <p class="ednext"><b>Das heißt für dich:</b> ${FL_NEXT[c.krit]}</p>
       <div class="row end"><button class="btn primary" value="ok" id="edGo">${then ? 'Weiter zur Übergabe' : 'Weiter versorgen'}</button></div>
     </form>`;
@@ -33185,7 +33196,7 @@ window.ET = window.ET || {};
       const dr = $('#logdrop');
       if (!dr.hidden) { dr.innerHTML = r.log.map(l => `<li class="${l.kind}"><span class="m">${pad2(l.m)}′</span><span>${l.b ? `<b>${esc(ET.mitPunkt(l.b))}</b> ` : ''}${esc(l.x)}</span></li>`).join('') || '<li>Noch keine Maßnahmen.</li>'; dr.scrollTop = dr.scrollHeight; }
     }
-    $$('#log [data-ekg]').forEach(b => b.onclick = () => { const t = $('#twelve'); t.open = true; t.scrollIntoView({ behavior: 'smooth', block: 'center' }); });
+    $$('#log [data-ekg]').forEach(b => b.onclick = () => { const t = $('#twelve'); t.open = true; t.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' }); });
     // Rückmeldung auf dem Bildschirm: was die letzte Maßnahme ergeben hat
     const neu = r.log.slice(fresh); r.shown = r.log.length;
     const fb = $('#fbt');
@@ -33258,7 +33269,7 @@ window.ET = window.ET || {};
   // Befunde aus dem Einsatz (Untersuchung, Anamnese, Lage) – Score-Dialog und Übergabe (Kritik 13, F3)
   function findsOf() {
     const scLabels = ACTIONS.filter(x => x.g === 'sc').map(x => x.l);
-    return RUN.log.filter(l => (l.kind === 'info' || l.kind === 'event') && l.b && !['Dosis', 'Fehler', 'Hinweis', 'Schema', 'Deine Einschätzung', 'Einschätzung nach xABCDE', 'Dein Ersteindruck'].includes(l.b) && !scLabels.includes(l.b) && !/bereits erledigt/.test(l.x));
+    return RUN.log.filter(l => (l.kind === 'info' || l.kind === 'event') && l.b && !['Dosis', 'Fehler', 'Hinweis', 'Schema', 'Deine Einschätzung', EDL, 'Einschätzung nach xABCDE', 'Dein Ersteindruck'].includes(l.b) && !scLabels.includes(l.b) && !/bereits erledigt/.test(l.x));
   }
   function hoBefunde() {
     const bf = findsOf(), ek = (RUN.ekgs || []).slice(-1), mv = $('#minivit');
@@ -33371,7 +33382,7 @@ window.ET = window.ET || {};
     else if (c.krit && (firstLook() || r.fl != null)) {
       const a = judgeFL(c, r), al = c.alarm.replace(/^[^:]+:\s*/, '');
       items.push({ label: 'Ersteindruck', pts: a.ok ? 1 : 0, max: 1, why: a.why, q: `${al} ${c.scene} – Ersteindruck: potenziell kritisch oder potenziell nicht kritisch?` });
-      if (firstLook() || r.ed != null) { const b = judgeED(c, r); items.push({ label: 'Einschätzung nach xABCDE', pts: b.ok ? 2 : 0, max: 2, why: b.why, q: `${c.dx.opts[c.dx.ok]}: nach dem xABCDE kritisch, zeitkritisch oder nicht kritisch – und warum?` }); }
+      if (firstLook() || r.ed != null) { const b = judgeED(c, r); items.push({ label: EDL, pts: b.ok ? 2 : 0, max: 2, why: b.why, q: `${c.dx.opts[c.dx.ok]}: nach dem <c>ABCDE kritisch, zeitkritisch oder nicht kritisch – und warum?` }); }
     }
     if (c.lag && !scored(c.lag.ok)) { const ok = c.lag.ok.some(isDone); items.push({ label: 'Lagerung', pts: ok ? 2 : 0, max: 2, why: ok ? '' : 'Richtig: ' + c.lag.ok.map(i => ACT[i] ? ACT[i].l : i).join(' oder ') + '.' }); }
     if (!scored(['sampler'])) { const ok = isDone('sampler'); items.push({ label: 'SAMPLER-Anamnese', pts: ok ? 2 : 0, max: 2, why: ok ? '' : 'Jeder Einsatz braucht eine SAMPLER-Anamnese – beim bewusstlosen Patienten als Fremdanamnese.' }); }
@@ -33404,14 +33415,14 @@ window.ET = window.ET || {};
     const items = evaluate();
     // Kritik 10, F11: ohne echte Versorgung (< 2 Maßnahmen) kein Versäumtes als Lückenkarte – sonst landen 8 Karten für einen leeren Fall in der Wissenslücke;
     // echte Fehler (falscher Ersteindruck, gewählte Diagnose / Ziel falsch, Fehler im Protokoll) zählen weiter
-    const fewActs = actsDone(r) < 2, chosen = (i) => (i.label === 'Ersteindruck' && r.fl != null) || (i.label === 'Einschätzung nach xABCDE' && r.ed != null) || (i.label === 'Verdachtsdiagnose' && r.dx != null) || (i.label === 'Transportziel' && r.tg != null);
+    const fewActs = actsDone(r) < 2, chosen = (i) => (i.label === 'Ersteindruck' && r.fl != null) || (i.label === EDL && r.ed != null) || (i.label === 'Verdachtsdiagnose' && r.dx != null) || (i.label === 'Transportziel' && r.tg != null);
     {
       const dxN = c.dx.opts[c.dx.ok], src = 'Fall: ' + c.title, top = 'Fall „' + c.title + '“';
       items.forEach(i => {
-        if (i.ed || i.od || i.pts >= i.max || (fewActs && !chosen(i))) return;   // i.ed: dieselbe Lücke wie „Einschätzung nach xABCDE“; i.od: der Dosisfehler hat unten seine eigene Karte
+        if (i.ed || i.od || i.pts >= i.max || (fewActs && !chosen(i))) return;   // i.ed: dieselbe Lücke wie EDL; i.od: der Dosisfehler hat unten seine eigene Karte
         if (i.label === 'Verdachtsdiagnose') gapAdd(`f:${c.id}:dx`, { src, top, front: `${c.alarm.replace(/^[^:]+:\s*/, '')} – Welche Verdachtsdiagnose?`, back: `<p><b>${esc(dxN)}</b></p>${listHTML((c.teach || []).slice(0, 3))}` });
         else if (i.label === 'Transportziel') gapAdd(`f:${c.id}:tg`, { src, top, front: `${dxN}: Welches Transportziel?`, back: `<p><b>${esc(TARGETS[c.target])}</b></p>` });
-        else gapAdd(`f:${c.id}:${hashId(i.label)}`, { src, top, front: i.q || `${dxN}: ${i.label} – ${i.why ? 'was und warum?' : 'was gehört dazu?'}`, back: gapBack(c, i) });
+        else gapAdd(`f:${c.id}:${hashId(i.label.replace('<c>ABCDE', 'xABCDE').replace('vorangemeldet', 'voranmeldet'))}`, { src, top, front: i.q || `${dxN}: ${i.label} – ${i.why ? 'was und warum?' : 'was gehört dazu?'}`, back: gapBack(c, i) });
       });
       r.errs.forEach(e => gapAdd(`f:${c.id}:e:${hashId(e.t + e.w)}`, { src, top, front: `${dxN}: Was ist bei „${e.t}“ zu beachten?`, back: `<p>${esc(e.w)}</p>` }));
     }
@@ -33633,7 +33644,7 @@ window.ET = window.ET || {};
     const acts = (r.acts || []).filter(x => !NO_H.has(x.id) && ACT[x.id] && ACT[x.id].g !== 'sc');
     const hand = acts.length ? acts.map(x => `Min. ${x.m}: ${x.lab}${x.fd ? ` (${x.fd})` : ''}`) : ['keine Maßnahmen durchgeführt'];
     const omit = (c.score || []).filter(i => i.none && !i.none.some(id => r.done && r.done[id] != null)).map(i => i.l);
-    if (omit.length) hand.push(`bewusst unterlassen: ${omit.join('; ')}`);
+    if (omit.length) hand.push(`bewusst entschieden: ${omit.map(x => x.replace(/^(Kein|Nicht|Sitzend)/, (w) => w.toLowerCase())).join('; ')}`);
     // Anamnese
     const sa = parseSampler((c.res || {}).sampler);
     const anam = sa.rest ? [sa.rest] : [`Allergien: ${sa.A || 'keine bekannt'}`, `Medikation: ${sa.M || 'keine bekannt'}`, `Vorerkrankungen: ${sa.P || 'keine bekannt'}`].concat(sa.R ? [`Risikofaktoren: ${sa.R}`] : []);
@@ -34087,7 +34098,7 @@ window.ET = window.ET || {};
   route(/^\/ekg\/lex(?:\/([\w-]+))?$/, (ziel) => {
     const R = EKG.RHYTHMS, I = EKG.INFO;
     app().innerHTML = `<div class="pagehead"><a class="btn ghost sm" href="#/ekg">← EKG-Trainer</a><h1>Rhythmus-Lexikon</h1></div>
-    <nav class="chips lexnav">${(EKG.GROUPS || []).map((g, i) => `<button type="button" class="chip" data-lx="lx${i}">${esc(g[0])}</button>`).join('')}<button type="button" class="chip" data-lx="lx12">12-Kanal</button><button type="button" class="chip" data-lx="lxbef">Befundung</button><button type="button" class="chip" data-lx="lxdx">EKG-Diagnosen</button></nav>
+    <nav class="chips lexnav" aria-label="Abschnitte im Lexikon">${(EKG.GROUPS || []).map((g, i) => `<button type="button" class="chip" data-lx="lx${i}">${esc(g[0])}</button>`).join('')}<button type="button" class="chip" data-lx="lx12">12-Kanal</button><button type="button" class="chip" data-lx="lxbef">Befundung</button><button type="button" class="chip" data-lx="lxdx">EKG-Diagnosen</button></nav>
     ${(EKG.GROUPS || []).map((g, i) => `<h2 class="lexh" id="lx${i}">${esc(g[0])}</h2><div class="lex">${g[1].filter(k => I[k] && k !== 'stemi').map(k => `<section class="panel" id="ek-${k}"><h3>${esc(R[k].name)} ${I[k].shock ? '<span class="tag bad">schockbar</span>' : ''}</h3><div class="strip zoomable" tabindex="0">${EKG.stripSVG(k)}</div>${crit(k)}</section>`).join('')}</div>`).join('')}
     <h2 class="lexh" id="lx12">12-Kanal-EKG: Infarkte und Differenzialdiagnose</h2>
     <p class="note"><b>Merke:</b> Das 12-Kanal-EKG läuft hier mit <b>50 mm/s</b> (Standard in Deutschland): 1 mm = 0,02 s, HF = 600 / große Kästchen zwischen zwei R-Zacken. Monitor- und Rhythmusstreifen laufen mit 25 mm/s: 1 mm = 0,04 s, HF = 300 / große Kästchen. Erst die Geschwindigkeit ablesen, dann messen.</p>
@@ -34124,11 +34135,11 @@ window.ET = window.ET || {};
     ['Rechtsschenkelblock', 'QRS ≥ 0,12 s, rSR′ („M-Form“) in V1, breites S in I und V6.', 'Inkomplett bei QRS 0,10–0,12 s. Neu bei Dyspnoe: an Lungenembolie denken.'],
     ['Linksschenkelblock', 'QRS ≥ 0,12 s, breites, plumpes R in I, aVL, V5, V6, tiefes S in V1.', 'Neuer LSB mit Ischämiesymptomatik: wie STEMI behandeln. ST-Strecke im LSB kaum beurteilbar.'],
     ['Linksventrikuläre Hypertrophie', 'Sokolow-Lyon-Index: S in V1 + R in V5/V6 > 3,5 mV, oft ST-Senkung in V5/V6.', 'Wenig sensitiv. Ursachen: arterielle Hypertonie, Aortenstenose.'],
-    ['Rechtsherzbelastung (z.B. LAE)', 'SI/QIII-Typ, (in)kompletter RSB, T-Negativierungen V1–V3, Sinustachykardie.', 'Wenig spezifisch: Fehlen schließt eine Lungenembolie nicht aus.'],
+    ['Rechtsherzbelastung (z. B. LAE)', 'SI/QIII-Typ, (in)kompletter RSB, T-Negativierungen V1–V3, Sinustachykardie.', 'Wenig spezifisch: Fehlen schließt eine Lungenembolie nicht aus.'],
     ['Hyperkaliämie', 'Hohe, spitze T-Wellen, später P-Verlust, QRS-Verbreiterung, Sinuswellenmuster.', 'Lebensgefahr: Bradykardie, Kammerflimmern, Asystolie. Dialysepatienten!'],
     ['Hypokaliämie', 'Flache T-Wellen, U-Wellen, T-U-Verschmelzung, ST-Senkung.', 'Ursachen: Erbrechen, Durchfall, Diuretika. Gefahr ventrikulärer Rhythmusstörungen.'],
     ['WPW-Syndrom', 'PQ < 0,12 s, Delta-Welle, QRS verbreitert.', 'Bei Vorhofflimmern schnelle Überleitung über die Bahn möglich → Kammerflimmern.'],
-    ['Long-QT-Syndrom', 'QT-Zeit > 110 % des frequenzabhängigen Normwerts (z.B. 600 ms bei HF 59).', 'Torsade de pointes, Synkope, plötzlicher Herztod. Auslöser: Medikamente, Elektrolyte.'],
+    ['Long-QT-Syndrom', 'QT-Zeit > 110 % des frequenzabhängigen Normwerts (z. B. 600 ms bei HF 59).', 'Torsade de pointes, Synkope, plötzlicher Herztod. Auslöser: Medikamente, Elektrolyte.'],
     ['Perikarditis', 'Konkave ST-Hebungen in fast allen Ableitungen, keine Spiegelbilder, evtl. PQ-Senkung.', 'Schmerz atem- und lageabhängig, besser im Vornüberbeugen.'],
     ['Perikarderguss', 'Niedervoltage (Extremitäten ≤ 0,5 mV, Brustwand ≤ 0,7 mV), Tachykardie, evtl. elektrischer Alternans.', 'Tamponade: obstruktiver Schock (Beck-Trias), HITS. Perikardpunktion durch den Arzt.'],
     ['ST-Hebungsinfarkt (STEMI)', 'ST-Hebung ≥ 0,1 mV in 2 benachbarten Ableitungen (V2–V3: ≥ 0,15–0,25 mV) mit Spiegelbild.', '12-Kanal-EKG < 10 min, PCI-Klinik voranmelden. Inferior: V2R–V4R, V2–V4-Senkung: V7–V9.'],
@@ -34151,7 +34162,7 @@ window.ET = window.ET || {};
     Q.n++; Q.answered = false;
     if (m === 'rhythm') { const keys = Object.keys(EKG.INFO).filter(k => k !== 'stemi'); const key = pick(keys); const grp = ((EKG.GROUPS || []).find(g => g[1].includes(key)) || ['', []])[1].filter(k => k !== key && k !== 'stemi'); const near = shuffle(grp).slice(0, 2); const rest = shuffle(keys.filter(k => k !== key && !near.includes(k))).slice(0, 3 - near.length); Q.cur = { key, svg: EKG.stripSVG(key), opts: shuffle([key, ...near, ...rest]), label: k => R[k].name }; }
     if (m === 'shock') { const keys = ['vf', 'vt', 'vffine', 'vflat', 'torsade', 'vf', 'vt', 'asys', 'pasys', 'idio', 'sinus', 'brady', 'avb3', 'afib', 'tachy', 'svt', 'bigem', 'pace', 'junct', 'bbb', 'afibslow', 'flutter']; const key = pick(keys); Q.cur = { key, svg: EKG.stripSVG(key), opts: ['ja', 'nein'], ans: EKG.INFO[key].shock ? 'ja' : 'nein', label: k => k === 'ja' ? 'Schockbar' : 'Nicht schockbar' }; }
-    if (m === 'stemi') { const keys = Object.keys(EKG.INFARCT); const key = pick(keys); Q.cur = { key, svg: EKG.twelveSVG(key, Math.round(rnd(62, 92))), opts: shuffle(keys), label: k => EKG.INFARCT[k].name, twelve: true }; }
+    if (m === 'stemi') { const keys = Object.keys(EKG.INFARCT); const key = pick(keys); Q.cur = { key, svg: EKG.twelveSVG(key, Math.round(rnd(62, 92))), opts: shuffle(keys), label: k => EKG.INFARCT[k].wahl || EKG.INFARCT[k].name, twelve: true }; }
     drawQ();
   }
   // Kritik 9, F11: schmale Bildschirme – 6-s-Streifen als zwei Zeilen à 3 s (gleiche Rasterproportion, doppelt so hoch)
@@ -34315,7 +34326,7 @@ window.ET = window.ET || {};
           ${can && !cfg.noSingle ? `<div class="row"><a class="btn primary sm" href="#${cfg.base}/karten/${it.id}">${esc(cfg.learnLabel)}</a><span class="note">${ln} Karten · freies Üben</span></div>` : ''}${body(it, list.length === 1 || (nm(it) && nNm <= 2))}</details>`; };
         // cfg.groups(list) → [{ name, items }]: Ordner (z.B. Krankheitsbilder nach Block); bei Suche flache Liste
         const groups = cfg.groups && !q ? cfg.groups(list) : null;
-        $('#items').innerHTML = (groups ? groups.map(g => `<details class="panel folder dfold" ${g.open ? 'open' : ''}><summary><span class="fic" aria-hidden="true">${ET.ico(g.icon)}</span><h2 class="hb">${esc(g.name)}</h2><span class="note">${g.items.length}</span></summary><div class="drugs">${g.items.map(itemHTML).join('')}</div></details>`).join('')
+        $('#items').innerHTML = (groups ? groups.map(g => `<details class="panel folder dfold" ${g.open ? 'open' : ''}><summary><span class="fic" aria-hidden="true">${ET.ico(g.icon)}</span><h2 class="hb">${esc(g.name)}</h2><span class="note">${g.items.length} ${g.items.length === 1 ? cfg.one : cfg.many}</span></summary><div class="drugs">${g.items.map(itemHTML).join('')}</div></details>`).join('')
           : list.map(itemHTML).join('')) || srch.noneHTML(IDX, q, /\s/.test(q) ? 'Weniger Wörter versuchen.' : 'Andere Schreibweise versuchen.', [srch.searchIndex()]);
         srch.bindSugg($('#items'), $('#q'), draw);
         const fill = (el) => { const z = el.querySelector(':scope > [data-lazy]'), it = z && cfg.items.find(x => x.id === z.dataset.lazy); if (it) z.outerHTML = full(it); };
@@ -34378,12 +34389,15 @@ window.ET = window.ET || {};
   const bprHTML = (b) => !b || !b.length ? '<p class="note">In keinem BPR-Ablauf genannt.</p>'
     : `<ul class="bpr">${b.map(x => `<li><span class="area a-${x.area === 'Krankheitsbild' ? 'kb' : x.area === 'Leitsymptom' ? 'ls' : 'ks'}">${esc(x.area)}</span><span><b>${esc(x.t)}</b>${x.note ? ` <span class="muted">– ${esc(x.note)}</span>` : ''}</span><span class="pg">S. ${x.s}</span></li>`).join('')}</ul>`;
   const hasVal = (v) => v && (!Array.isArray(v) || v.length) && !(Array.isArray(v) ? v.length === 1 && /^entfällt/i.test(v[0]) : /^entfällt/i.test(v));
+  // Kritik 22, F28: Felder, in denen die SAA nur „entfällt“ sagt, stehen zusammen in einer ruhigen Zeile statt in roten und ockerfarbenen Kästen
+  const ENTF = { ki: 'Kontraindikationen', vorsicht: 'Nutzen-/Risiko-Abwägung', alter: 'Altersgrenze' }, entf = (v) => /^entfällt\.?$/i.test(String(Array.isArray(v) ? v.length === 1 ? v[0] : '' : v || '').trim());
+  const entfHTML = (d, skip) => { const l = Object.keys(ENTF).filter(k => !skip.includes(k) && entf(d[k])).map(k => ENTF[k]); return l.length ? `<p class="note">Laut SAA entfällt: ${l.join(', ')}.</p>` : ''; };
   // noCombo: Kombinationen nicht anzeigen (der Einsatz-Tab zeigt sie selbst weiter oben)
   const drugFacts = (d, noCombo, skip = []) => `<div class="dfacts">
     ${d.wirkstoff ? `<div class="dmeta"><span><b>Wirkstoff:</b> ${esc(d.wirkstoff)}</span>${d.konz ? `<span><b>Konzentration:</b> ${esc(d.konz)}</span>` : ''}<span><b>Gruppe:</b> ${esc(d.gruppe)}</span></div>` : ''}
     ${noCombo !== true && ET.comboHTML ? ET.comboHTML(d.id, ET.einsatzLink) + `<p class="note"><a href="#/einsatz/${d.id}">Dosis für einen Patienten berechnen (Tab Einsatz) →</a></p>` : ''}
     <section class="df df-bpr"><h3>Krankheitsbilder (BPR)</h3>${bprHTML(d.bpr)}</section>
-    ${DRUG_FIELDS.filter(([k]) => !skip.includes(k) && d[k] != null && (Array.isArray(d[k]) ? d[k].length : d[k])).map(([k, l]) => `<section class="df df-${k}"><h3>${l}</h3>${listHTML(d[k])}</section>`).join('')}
+    ${entfHTML(d, skip)}${DRUG_FIELDS.filter(([k]) => !skip.includes(k) && d[k] != null && !(ENTF[k] && entf(d[k])) && (Array.isArray(d[k]) ? d[k].length : d[k])).map(([k, l]) => `<section class="df df-${k}"><h3>${l}</h3>${listHTML(d[k])}</section>`).join('')}
     ${(window.ET_RTW && ET_RTW.drugs[d.id] && !skip.includes('rtw')) ? `<p class="note rtwnote">🚑 <b>${esc(ET_RTW.name)}:</b> ${esc(ET_RTW.drugs[d.id])}${(ET_RTW.alt || {})[d.id] ? ` ${esc(ET_RTW.alt[d.id].l)}: ${esc(ET_RTW.alt[d.id].ids.map(i => (DRUGS.find(x => x.id === i) || {}).name || i).join(', '))}.` : ''} <span class="muted">(Bestückungsliste, keine SAA-Regel)</span></p>` : ''}
     ${d.s ? `<p class="note">Quelle: ${esc(window.ET_DRUGS_SOURCE || '')}, SAA S. ${d.s}</p>` : ''}</div>`;
   const DRUG_ASK = [['bpr', 'In welchen Krankheitsbildern (BPR) wird das Medikament eingesetzt'], ['ind', 'Indikationen'], ['dosis', 'Dosierung'], ['ki', 'Keine Anwendung, wenn …'], ['vorsicht', 'Nutzen-/Risiko-Abwägung, wenn …'], ['alter', 'Altersbegrenzung'], ['uaw', 'Unerwünschte Wirkungen'], ['bes', 'Besonderheiten'], ['gruppe', 'Arzneimittelgruppe'], ['konz', 'Konzentration']];
@@ -34391,7 +34405,7 @@ window.ET = window.ET || {};
     key: 'med', base: '/medikamente', title: 'Medikamente', one: 'Medikament', many: 'Medikamente',
     items: DRUGS.slice().sort((a, b) => a.name.localeCompare(b.name, 'de')),
     intro: () => `${DRUGS.length} Medikamente (SAA/BPR 2025) – nachschlagen oder mit Karteikarten lernen.`,
-    searchPh: 'Suchen, z.B. Ketamin', pickLabel: 'Ein Medikament lernen', learnLabel: 'Nur dieses Medikament lernen',
+    searchPh: 'Suchen, z. B. Ketamin', pickLabel: 'Ein Medikament lernen', learnLabel: 'Nur dieses Medikament lernen',
     sub: (d) => d.gruppe, details: drugFacts,
     // eine Seite je Medikament: Einsatz (Nachschlagen + Dosisrechner, unten „Üben“) – #/medikamente(/zeige/<id>) leitet dorthin um
     redirect: (id) => '#/einsatz' + (id && DRUGS.some(d => d.id === id) ? '/' + id : ''), home: '#/einsatz',
@@ -34421,7 +34435,7 @@ window.ET = window.ET || {};
     key: 'score', base: '/score', title: 'Scores & Schemata', one: 'Score', many: 'Scores',
     items: SCORES,
     intro: () => `${SCORES.length} Schemata und Scores nach „${esc(window.ET_SCORES_SOURCE || '')}“. Bei Abweichungen gilt die SAA/BPR 2025.`,
-    searchPh: 'Suchen, z.B. Sepsis', pickLabel: 'Einen Score lernen', learnLabel: 'Nur diesen Score lernen',
+    searchPh: 'Suchen, z. B. Sepsis', pickLabel: 'Einen Score lernen', learnLabel: 'Nur diesen Score lernen',
     sub: (s) => s.kurz || '', details: scoreFacts,
     // eine Seite je Score: Einsatz → Scores & Schemata (Rechner + Bedeutung, unten „Üben“) – #/score(/zeige/<id>) leitet dorthin um
     redirect: (id) => id && SCORES.some(s => s.id === id) ? scoreHref(id) : '#/einsatz-scores', home: '#/einsatz-scores',
@@ -34462,14 +34476,14 @@ window.ET = window.ET || {};
     key: 'leit', base: '/leitsymptome', title: 'Leitsymptome', one: 'Leitsymptom', many: 'Leitsymptome',
     items: LS_ITEMS,
     intro: () => `${LS_ITEMS.length} BPR-Pfade (SAA/BPR 2025): Vorgehen, Tabellen, Merke.`,
-    searchPh: 'Suchen, z.B. Synkope', pickLabel: 'Ein Leitsymptom lernen', learnLabel: 'Nur dieses Leitsymptom lernen',
+    searchPh: 'Suchen, z. B. Synkope', pickLabel: 'Ein Leitsymptom lernen', learnLabel: 'Nur dieses Leitsymptom lernen',
     sub: (a) => a.kurz || '', details: algoFacts, questions: algoQ, lookup: true, links: lsLinks
   });
   makeDeck({
     key: 'rea', base: '/reanimation', title: 'Reanimation', one: 'Pfad', many: 'Pfade',
     items: REA_ITEMS,
     intro: () => `${REA_ITEMS.length} Pfade: ALS, PLS, Neugeborene, Post-ROSC (SAA/BPR 2025).`,
-    searchPh: 'Suchen, z.B. Amiodaron', pickLabel: 'Einen Pfad lernen', learnLabel: 'Nur diesen Pfad lernen',
+    searchPh: 'Suchen, z. B. Amiodaron', pickLabel: 'Einen Pfad lernen', learnLabel: 'Nur diesen Pfad lernen',
     sub: (a) => a.kurz || '', details: algoFacts, questions: algoQ, lookup: true, links: reaLinks,
     uebenExtra: () => '<a class="btn sm" href="#/reanimation/megacode" id="megaLink">Megacode (Training)</a>'
   });
@@ -34545,7 +34559,7 @@ window.ET = window.ET || {};
     key: 'kb', base: '/krankheitsbilder', title: 'Krankheitsbilder', one: 'Krankheitsbild', many: 'Krankheitsbilder',
     items: KB,
     intro: () => `${KB.length} Krankheitsbilder zum Nachschlagen, mit Prüfungsfragen als Karteikarten – geprüft gegen SAA/BPR 2025.`, contentFirst: true,   // Kritik 9, F9
-    searchPh: 'Suchen, z.B. Killip', pickLabel: 'Ein Krankheitsbild lernen', learnLabel: 'Nur dieses Krankheitsbild lernen',
+    searchPh: 'Suchen, z. B. Killip', pickLabel: 'Ein Krankheitsbild lernen', learnLabel: 'Nur dieses Krankheitsbild lernen',
     sub: (it) => it.kurz || '', details: kbFacts, more: kbMore, questions: kbQ, groups
   });
 
@@ -34642,11 +34656,11 @@ window.ET = window.ET || {};
   const nV = KV.reduce((s, it) => s + (it.v || []).length, 0);
 
   makeDeck({
-    key: 'kv', base: '/klinische-bilder', title: 'Verdachtsdiagnose üben', one: 'Diagnose',   // Kritik 13, F6: vorher „Klinische Bilder“ (zu nah an „Krankheitsbilder“)
+    key: 'kv', base: '/klinische-bilder', title: 'Verdachtsdiagnose üben', one: 'Diagnose', many: 'Diagnosen',   // Kritik 13, F6: vorher „Klinische Bilder“ (zu nah an „Krankheitsbilder“)
     many: 'Diagnosen', noSingle: true,
     items: KV,
     intro: () => `${nV} Fallvignetten zu ${KV.length} Verdachtsdiagnosen: Patientenbild lesen, Verdachtsdiagnose wählen (typisch, atypisch, knifflige Differenzialdiagnose). Falsch = die Karte kommt bald wieder. Darunter zum Nachschlagen: Leitbefunde, DD und Red Flags je Diagnose.`,
-    searchPh: 'Suchen, z.B. Halsvenen', pickLabel: 'Eine Diagnose', learnLabel: '',
+    searchPh: 'Suchen, z. B. Halsvenen', pickLabel: 'Eine Diagnose', learnLabel: '',
     sub: (it) => `${it.kurz || ''} · ${(it.v || []).length} Vignetten`, details: kvFacts, questions: kvQ, groups
   });
 
@@ -34794,7 +34808,7 @@ window.ET = window.ET || {};
   const oddKey = () => [S.age, S.unit, S.kg].join('|');
   const patOdd = (p) => !!p.bad.length || S.odd !== oddKey() && patSelten(p);
   const patSelten = (p) => p.ageKnown && !p.kgEst && (p.age < 18 ? (p.kg < 0.6 * X.estKg(p.age) || p.kg > 1.6 * X.estKg(p.age)) : p.kg < 40);
-  const patTxt = (p) => `${p.ageKnown ? X.ageTxt(p.age) : p.ageEst ? `ca. ${X.ageTxt(p.age)} (aus dem Gewicht geschätzt)` : 'Erwachsener (Alter nicht angegeben)'} · ${X.n(p.kg)} kg${p.kgEst ? ' (geschätzt)' : ''}${p.preg ? ' · schwanger' : ''}${p.hyperkap ? ' · Hyperkapnierisiko' : ''}${patOdd(p) ? ' – Alter und Gewicht prüfen' : ''}`;
+  const patTxt = (p) => `${p.ageKnown ? X.ageTxt(p.age) : p.ageEst ? `ca. ${X.ageTxt(p.age < 1 ? p.age : Math.floor(p.age))} (aus dem Gewicht geschätzt)` : 'Erwachsener (Alter nicht angegeben)'} · ${X.n(p.kg)}\u00a0kg${p.kgEst ? ' (geschätzt)' : ''}${p.preg ? ' · schwanger' : ''}${p.hyperkap ? ' · Hyperkapnierisiko' : ''}${patOdd(p) ? ' – Alter und Gewicht prüfen' : ''}`;
 
   const patLine = (p) => p.bad.length ? 'Keine Dosis: ' + p.bad.map(b => b.k === 'age' ? 'Alter' : 'Gewicht').join(' und ') + ' prüfen' : 'Berechnet für: ' + patTxt(p);
   // „Noch derselbe Patient?“ (F5) – auf der Medikamentenseite an Stelle der Patientenzeile, auf der Startseite des Tabs auch vor Ablauf der Stunde als kurze Zeile
@@ -34805,7 +34819,7 @@ window.ET = window.ET || {};
   const patFields = (compact) => {
     const p = patient();
     return `<div class="patf ${compact ? 'compact' : ''}">
-      <label><span>Alter</span><span class="pin"><input data-k="age" inputmode="decimal" placeholder="z.B. 4" value="${esc(S.age)}" aria-label="Alter" aria-describedby="patErr" aria-invalid="${p.bad.some(b => b.k === 'age')}"><select data-k="unit" aria-label="Einheit"><option value="j" ${S.unit === 'j' ? 'selected' : ''}>Jahre</option><option value="m" ${S.unit === 'm' ? 'selected' : ''}>Monate</option></select></span></label>
+      <label><span>Alter</span><span class="pin"><input data-k="age" inputmode="decimal" placeholder="z. B. 4" value="${esc(S.age)}" aria-label="Alter" aria-describedby="patErr" aria-invalid="${p.bad.some(b => b.k === 'age')}"><select data-k="unit" aria-label="Einheit"><option value="j" ${S.unit === 'j' ? 'selected' : ''}>Jahre</option><option value="m" ${S.unit === 'm' ? 'selected' : ''}>Monate</option></select></span></label>
       <label><span>Gewicht</span><span class="pin"><input data-k="kg" inputmode="decimal" placeholder="≈ ${X.n(p.kg)}" value="${esc(S.kg)}" aria-label="Gewicht in kg" aria-describedby="patErr" aria-invalid="${p.bad.some(b => b.k === 'kg')}"><b>kg</b></span></label>
       <p class="dwarn paterr" id="patErr" role="alert"${p.bad.length ? '' : ' hidden'}>${esc(p.bad.map(b => b.t).join(' '))}</p>
       <label class="pchk"><input type="checkbox" data-k="preg" ${S.preg ? 'checked' : ''}> Schwangerschaft</label>
@@ -35005,7 +35019,7 @@ window.ET = window.ET || {};
     const p = patient();
     // Nachschlagen im Dienst (Impeccable F4, F6): Suche zuerst, Patient als eine Zeile (antippen zum Ändern), Erklärung unten
     app().innerHTML = `<div class="pagehead"><h1>Medikamente & Dosisrechner</h1><p>${DRUGS.length} Medikamente (SAA/BPR 2025) · nie über der Höchstdosis</p></div>
-    <div class="row msearch"><input class="search" id="dq" type="search" placeholder="Medikament oder Indikation" aria-label="Medikamente oder Indikation suchen, z.B. Krampf, Schmerz, Kind"></div>
+    <div class="row msearch"><input class="search" id="dq" type="search" placeholder="Medikament oder Indikation" aria-label="Medikamente oder Indikation suchen, z. B. Krampf, Schmerz, Kind"></div>
     <div class="panel patq" id="patq" role="group" aria-labelledby="patqt" hidden></div>
     <details class="panel pat patbar ${patOdd(p) ? 'patodd' : patSet() ? 'patset' : ''}"><summary class="patsum"><span class="note" id="pTxt">${esc(patLine(p))}</span><span class="psedit"></span></summary>${patFields(true)}
       <p class="patdose" id="patDose" aria-live="polite" hidden></p>
@@ -35397,7 +35411,7 @@ window.ET = window.ET || {};
     const fit = focus && ITEMS.find(x => x.id === focus);
     if (fit) { if (!S.fopen.includes(fit.gruppe)) S.fopen.push(fit.gruppe); const k = fit.gruppe + ':' + fit.id; if (!S.open.includes(k)) S.open.push(k); saveS(); }
     app().innerHTML = `<div class="pagehead"><h1>Invasive Maßnahmen</h1><p>${ITEMS.length} SAA invasive Maßnahmen (SAA/BPR 2025): Indikation, Durchführung, Erfolgsprüfung.</p></div>
-      <div class="row"><input class="search" id="iq" type="search" placeholder="Suchen, z.B. Zugang" aria-label="Maßnahmen durchsuchen"></div><div class="row frow"><button type="button" class="btn sm" id="iAll">Alle Ordner öffnen</button></div>
+      <div class="row"><input class="search" id="iq" type="search" placeholder="Suchen, z. B. Zugang" aria-label="Maßnahmen durchsuchen"></div><div class="row frow"><button type="button" class="btn sm" id="iAll">Alle Ordner öffnen</button></div>
       <div id="isearch" class="drugs"></div>
       <div class="folders" id="ifold">${GROUPS.map(g => { const list = ITEMS.filter(x => x.gruppe === g.id).sort(byName); return `<details class="panel folder" data-f="${g.id}" ${S.fopen.includes(g.id) ? 'open' : ''}><summary><span class="fic" aria-hidden="true">${ET.ico(g.icon)}</span><h2 class="hb">${esc(g.name)}</h2><span class="note">${list.length} ${list.length === 1 ? 'Maßnahme' : 'Maßnahmen'}</span></summary>
         <div class="drugs fdrugs">${list.map(it => itemHTML(it, g.id)).join('')}</div></details>`; }).join('')}</div>
@@ -36089,7 +36103,7 @@ window.ET = window.ET || {};
     if (open && !def(open)) open = (SCH.S.find(s => s.ref === open) || {}).id;
     app().innerHTML = `<div class="pagehead"><h1>Scores & Schemata</h1><p>Kriterien antippen. Eine Entwarnung erscheint erst, wenn alles geprüft ist.</p></div>
       <div class="scabcde">${ET.hubRows([['#/herangehensweise/abcde', '☑', '<c>ABCDE nach Notfallart', 'Prüfen, Normwerte, Sofortmaßnahmen – Erwachsen, Kind, Schwanger, Geriatrisch']])}</div>
-      <div class="folders" id="scfold">${FOLDERS.map(f => `<details class="panel folder" data-f="${f.id}" ${f.closed && !f.ids.includes(open) ? '' : 'open'}><summary><span class="fic" aria-hidden="true">${ET.ico(f.icon)}</span><h2 class="hb">${esc(f.name)}</h2><span class="note">${f.id === 'uebergabe' ? 'Schema' : f.id === 'pruef' ? f.ids.length + ' Übersicht(en)' : f.ids.length + ' ' + (f.ids.length === 1 ? 'Score' : 'Scores')}</span></summary>
+      <div class="folders" id="scfold">${FOLDERS.map(f => `<details class="panel folder" data-f="${f.id}" ${f.closed && !f.ids.includes(open) ? '' : 'open'}><summary><span class="fic" aria-hidden="true">${ET.ico(f.icon)}</span><h2 class="hb">${esc(f.name)}</h2><span class="note">${f.id === 'uebergabe' ? 'Schema' : f.id === 'pruef' ? f.ids.length + (f.ids.length === 1 ? ' Übersicht' : ' Übersichten') : f.ids.length + ' ' + (f.ids.length === 1 ? 'Score' : 'Scores')}</span></summary>
         <div class="drugs fdrugs">${f.ids.map(def).filter(Boolean).map(d => { const r = refOf(d); return `<details class="panel drug" data-id="${d.id}" id="sc-${d.id}"><summary><h3 class="hb">${esc(d.name)}</h3><span>${esc(r ? r.kurz : d.kurz || (d.id === 'si' ? 'Herzfrequenz / RR systolisch' : ''))}</span></summary><div class="dbody"></div></details>`; }).join('')}</div></details>`).join('')}</div>`;
     app().insertAdjacentHTML('beforeend', (() => { const n = ET.SRS ? ET.SRS.queue((x) => ET.SRS.inDeck(x, 'score')).all.length : 0; return `<section class="panel ueben"><h2 class="sh">Üben</h2><div class="row"><a class="btn sm" href="#/score/karten" id="scoreDeck">Karteikarten Scores & Schemata${n ? ` (${n})` : ''}</a><span class="note">Fällige und neue Karten aller Scores. Ein einzelner Score: im Score ganz unten „üben“.</span></div></section>`; })());
     $$('#scfold details.drug').forEach(el => el.addEventListener('toggle', () => fill(el, def(el.dataset.id))));
@@ -36484,11 +36498,12 @@ window.ET = window.ET || {};
   const cardFront = (q) => (window.ET_KARTEN_FRONT || {})[q] || q;
   ET.cardFront = cardFront;
   // 1) eigene Fragen aus data/lernen*.js
-  (L.fragen || []).forEach(([sub, q, o, k, e, src]) => {
+  (L.fragen || []).forEach(([sub, q, o, k, e, src, auch]) => {   // auch: weitere Unterthemen mit derselben Frage (1.224.0)
     if (!SUBS[sub]) return;
+    const subs = auch ? { subs: [sub, ...auch] } : {};
     const id = 'q' + hashId(sub + q);
-    QUIZ.push({ id, sub, q, o, k, e, src: srcName(src) });
-    LCARDS.push({ id: 'k' + id, sub, top: SUBS[sub].name, front: cardFront(q), back: okList(o, k) + (e ? `<p>${esc(e)}</p>` : ''), src: srcName(src) });
+    QUIZ.push({ id, sub, ...subs, q, o, k, e, src: srcName(src) });
+    LCARDS.push({ id: 'k' + id, sub, ...(auch ? { subs: [sub, ...auch] } : {}), top: SUBS[sub].name, front: cardFront(q), back: okList(o, k) + (e ? `<p>${esc(e)}</p>` : ''), src: srcName(src) });
   });
   // 1b) ausgearbeitete Themenfelder (data/themen/tfNN.js): eigene Karteikarten und Lernseiten
   (L.karten || []).forEach(([sub, front, back, src]) => {
@@ -36818,7 +36833,8 @@ window.ET = window.ET || {};
   route(/^\/lernen\/quiz\/([\w-]+)(?:\/(\d+))?$/, (scope, cnt) => {
     const n = Math.min(+(cnt || 10), 50);
     // Zwischenstand (Kritik 19, F5): je Frage die Reihenfolge r der Antworten; erzeugte Fragen (gen) mit ihren Antworten. Passt der Inhalt nach einem Update nicht mehr, beginnt das Quiz neu
-    const key = `lernen/quiz/${scope}/${n}`, alt = ET.runde.get(key), misch = (x, g, r) => ({ ...x, r, o: r.map(i => g.o[i]), k: r.map((i, j) => g.k.includes(i) ? j : -1).filter(j => j >= 0) });
+    const key = `lernen/quiz/${scope}/${n}`, alt = ET.runde.get(key), hier = (x) => (x.subs || []).find(s => inScope(scope)({ sub: s })) || x.sub,   // Frage mehrerer Unterthemen: das im gewählten Bereich
+      misch = (x, g, r) => ({ ...x, sub: hier(x), r, o: r.map(i => g.o[i]), k: r.map((i, j) => g.k.includes(i) ? j : -1).filter(j => j >= 0) });
     const altP = alt && alt.p.map(y => { const x = QUIZ.find(q => q.id === y.id); return !x || !!x.gen !== !!y.o ? null : x.gen ? { ...x, o: y.o, k: y.k } : y.r.length === x.o.length ? misch(x, x, y.r) : null; }), da = altP && altP.every(Boolean) ? alt : null;
     const pool = da ? altP : prio(QUIZ.filter(inScope(scope))).slice(0, n).map(x => { const g = x.gen ? x.gen() : x; return misch(x, g, shuffle(g.o.map((_, i) => i))); });
     if (!pool.length) { location.hash = '#/themenfelder'; return; }
@@ -37109,7 +37125,7 @@ window.ET = window.ET || {};
     if (ex) { ex.sub = ex.sub || c.sub; ex.src = ex.src || c.src; return; }
     const cs = /^kc-[vzc]-(.+)$/.exec(c.id), kb = cs && ET.kbForCase && ET.kbForCase(cs[1]);
     CARD.set(c.id, lazyFront({
-      id: c.id, deck: 'lernen', sub: c.sub, grp: cs ? 'c:' + cs[1] : c.id, ...(kb ? { details: () => ET.kbFacts(kb) } : {}),
+      id: c.id, deck: 'lernen', sub: c.sub, ...(c.subs ? { subs: c.subs } : {}), grp: cs ? 'c:' + cs[1] : c.id, ...(kb ? { details: () => ET.kbFacts(kb) } : {}),
       eyebrow: (SUBS[c.sub] ? SUBS[c.sub].tf.n + ' · ' : '') + c.top, back: c.back, src: c.src
     }, () => gapFront(c)));
   });
@@ -37128,6 +37144,7 @@ window.ET = window.ET || {};
     if (!k.sub) k.sub = k.subs[0];
     if (k.subs.length) { const l = LC.get(keep); if (l) l.subs = k.subs; else LCARDS.push({ id: keep, sub: k.sub, subs: k.subs, top: k.eyebrow, front: k.front, back: k.back }); }
   });
+  Object.entries(ET.QUIZ_ALT || {}).forEach(([o, n]) => { ALIAS['k' + o] = ALIAS['k' + n] || 'k' + n; });   // Karte zu einer zusammengelegten Quizfrage
   CARD.forEach(c => S.register(c.deck, [{ id: c.id, grp: c.grp, sub: c.sub, ...(c.subs ? { subs: c.subs } : {}), ...(c.decks && c.decks.length > 1 ? { decks: c.decks } : {}) }]));
   S.alias(ALIAS);
   Object.entries(ALIAS).forEach(([o, n]) => { const a = ET.P.lern && ET.P.lern[o]; if (!a) return; const b = ET.P.lern[n]; if (!b || a.r + a.w > b.r + b.w) ET.P.lern[n] = a; delete ET.P.lern[o]; ET.save(); });
@@ -37511,7 +37528,7 @@ window.ET = window.ET || {};
     ${welcome ? '' : `<div class="homegrid">${ptag ? ET.planTag(tl) : todayHTML(false, firstBtn ? `#/fall/${firstCase.id}` : null, !!(pn && !pn.fertig))}
     ${ptag && tl === 0 ? '' : reviewHTML()}</div>`}
     ${!welcome && plan && !ptag ? `<div class="row qact qlater">${sv ? '' : firstBtn.replace('btn primary', 'btn') || (lastCase ? `<a class="btn big" href="#/fall/${lastCase.id}" id="lastCase"><span>${retry ? 'Nochmal' : 'Letzter Fall'}: ${esc(lastCase.title)}</span></a>` : '')}<a class="btn big" href="#/fall/zufall" id="heroDice" title="Zufälliger Fall ohne Titel und Diagnose">Zufallsfall</a></div>` : ''}
-    ${welcome || !(ET.backupDue && ET.backupDue()) ? '' : `<div class="homeprof">${ET.hubRows([['#/profil', '💾', 'Lernstand sichern', 'Letzte Sicherung fehlt oder ist älter als 7 Tage – eine Datei genügt, z.B. per Messenger an dich selbst.', null, 'hl']])}</div>`}
+    ${welcome || !(ET.backupDue && ET.backupDue()) ? '' : `<div class="homeprof">${ET.hubRows([['#/profil', '💾', 'Lernstand sichern', 'Letzte Sicherung fehlt oder ist älter als 7 Tage – eine Datei genügt, z. B. per Messenger an dich selbst.', null, 'hl']])}</div>`}
 `;
     if (PLAN) PLAN.bind();
     if ($('#heroDice')) $('#heroDice').onclick = () => { if (ET.fcNewBlind) ET.fcNewBlind(); };   // immer ein neuer Zufallsfall
@@ -39048,7 +39065,7 @@ window.ET_ANLEITUNG = {
       id: 'lernen', icon: '🔁', t: 'So lernst du mit der App',
       schritte: [
         '**Fall spielen:** Alarmierung lesen, Patient untersuchen (<c>ABCDE), Maßnahmen und Medikamente wählen, übergeben nach SINNHAFT. Thorax und Abdomen untersuchst du Schritt für Schritt: „Thorax untersuchen (IPPAF)“ unter B, „Abdomen untersuchen (IAPPF)“ unter E – jeder Schritt einzeln, der Befund steht direkt beim Schritt. Beim Bauch erst hören, dann tasten. Medikamente stehen nach Indikation gruppiert, oben die zuletzt gegebenen; ob die Dosis abgefragt wird, stellst du unter Fall-Einstellungen ein. Braucht ein Medikament einen Zugang und es liegt noch keiner, bietet die App „Zugang legen“ an. Am Handy steht das Ergebnis der letzten Maßnahme oben neben der Uhr; Antippen öffnet das ganze Protokoll. Der Monitor zeigt Kurven, sobald EKG, SpO₂ oder Kapnografie angeschlossen sind; das „?“ beim SpO₂-Wert erklärt die blaue Pulskurve (Pleth). Während Fall, Megacode und schriftlicher Prüfung ist die Tab-Leiste ausgeblendet. Auf dem Handy zeigt die Leiste oben neue Befunde (sie blinkt kurz; Hinweise und Fehler erscheinen zusätzlich unten über der Fall-Leiste – Antippen öffnet das Protokoll) und die Vitalwerte, sobald der Monitor aus dem Bild scrollt, und die Leiste unten hat Rückgängig, den Sprung zwischen Monitor und Maßnahmen und die Übergabe („Fall neu starten“ steht unter Fall-Einstellungen); fehlen bei der Übergabe Verdachtsdiagnose oder Transportziel, fragt die App einmal nach. „Abbrechen ohne Wertung“ (in der Übergabe und unter Fall-Einstellungen) beendet den Fall, ohne dass er zählt. Am Computer gehen Tasten: / Maßnahme suchen, Z Rückgängig, P Protokoll, E Einschätzung, U Übergabe.',
-        '**Kritisch oder nicht?** Du entscheidest zweimal. Zu Beginn der Ersteindruck: „potenziell kritisch“ oder „potenziell nicht kritisch“ – nur nach dem, was du siehst. Nach dem xABCDE legst du dich mit dem Knopf „Einschätzung“ über den Maßnahmen fest: kritisch, zeitkritisch oder nicht kritisch. Gemeint ist der Zustand beim Eintreffen. Erst dann kommt die Auflösung für beides. Spätestens nach dem Antippen von „Übergabe“ fragt die App danach; dann ist es Schritt 1 von 2, Diagnose und Transportziel folgen. Ausschalten kannst du beide Fragen unter Fall-Einstellungen.',
+        '**Kritisch oder nicht?** Du entscheidest zweimal. Zu Beginn der Ersteindruck: „potenziell kritisch“ oder „potenziell nicht kritisch“ – nur nach dem, was du siehst. Nach dem <c>ABCDE legst du dich mit dem Knopf „Einschätzung“ über den Maßnahmen fest: kritisch, zeitkritisch oder nicht kritisch. Gemeint ist der Zustand beim Eintreffen. Erst dann kommt die Auflösung für beides. Spätestens nach dem Antippen von „Übergabe“ fragt die App danach; dann ist es Schritt 1 von 2, Diagnose und Transportziel folgen. Ausschalten kannst du beide Fragen unter Fall-Einstellungen.',
         '**Auswertung lesen:** oben dein Ergebnis mit „Nochmal spielen“ (ab 65 %: Fachwissen-Quiz) und „Nächster Fall“; Quiz, Zufallsfall und passende Skills stehen unter „Weiter üben“. Hast du dem Patienten geschadet, steht das direkt darunter. Nach einer schädlichen Dosis (mehr als 10 % über der SAA-Dosis, über der Höchstdosis oder laut SAA nicht erlaubt) und nach einem Medikament, das in diesem Fall falsch ist (z. B. Glyceroltrinitrat beim Hinterwandinfarkt), lautet das Urteil „Patient gefährdet“. Die Punkte bleiben sichtbar; ein falsch dosiertes Medikament bringt aber keine. Dann „Gut gemacht“ (bis zu drei erfüllte Punkte) und „Beim nächsten Mal zuerst“ mit den bis zu drei Punkten, die am meisten gekostet haben; alle Bewertungspunkte zum Aufklappen. Dazu die Musterübergabe. Die Auswertung bleibt gespeichert (auch nach Neuladen); ältere öffnest du im Profil unter „Letzte Fälle“.',
         '**Unterbrechen:** Fall, Quiz, Szenario, EKG-Runde, Skill, Sichtung und Prüfungsaufgaben kannst du jederzeit verlassen. Beim nächsten Öffnen geht es an derselben Stelle weiter; die zuletzt angefangene Runde (Quiz, Szenario, EKG, Skill, Megacode oder Sichtung) steht auf Heute unter „Weitermachen“. Nach 7 Tagen beginnt sie neu. Von den Fällen bleibt immer einer offen: Startest du einen anderen, fragt die App, ob du den offenen fortsetzen oder verwerfen willst.',
         '**Wissenslücke:** Jeder Fehler aus Fällen, Quiz und Prüfung landet automatisch dort und kommt wieder, bis er sitzt.',
@@ -39184,7 +39201,7 @@ window.ET = window.ET || {};
         <details class="panel folder" data-o="erfolge" ${op('erfolge')}><summary><span class="fic" aria-hidden="true">${ET.ico('🏅')}</span><h2 class="hb">Erfolge</h2><span class="note">${got ? `${got}/${(ET.BADGES || []).length} Abzeichen` : `${(ET.BADGES || []).length} Abzeichen zu holen`}${st.n ? ` · <span class="ii">${ET.ico('🔥')}</span> ${st.n} ${st.n === 1 ? 'Tag' : 'Tage'}` : ''}</span></summary><div class="lsb">${ET.erfolgeHTML ? ET.erfolgeHTML() : ''}</div></details>
         <details class="panel folder" data-o="sicherung" ${op('sicherung')}><summary><span class="fic" aria-hidden="true">${ET.ico('💾')}</span><h2 class="hb">Sicherung & Übertragen</h2><span class="note${needsBackup() ? ' bkdue' : ''}">${bkTxt}</span></summary><div class="lsb">
           <div class="row"><button class="btn primary" id="exp">Lernstand sichern (Datei)</button>${canShareFile() ? '<button class="btn" id="share">Teilen / auf anderes Gerät</button>' : ''}<label class="btn">Sicherung laden<input type="file" id="imp" accept="application/json" hidden></label></div>
-          <p class="note">Letzte Sicherung: ${days == null ? 'noch nie' : days === 0 ? 'heute' : `vor ${days} Tagen`}. Übertragen auf ein anderes Gerät: Datei sichern oder teilen (z.B. per Messenger, E-Mail, Cloud), dort „Sicherung laden“. Die Datei enthält auch deinen Karteikarten-Plan mit allen Bewertungen.</p>
+          <p class="note">Letzte Sicherung: ${days == null ? 'noch nie' : days === 0 ? 'heute' : `vor ${days} Tagen`}. Übertragen auf ein anderes Gerät: Datei sichern oder teilen (z. B. per Messenger, E-Mail, Cloud), dort „Sicherung laden“. Die Datei enthält auch deinen Karteikarten-Plan mit allen Bewertungen.</p>
           <p class="note" id="msg"></p>
         </div></details>
         <details class="panel folder" data-o="einstellungen" ${op('einstellungen')}><summary><span class="fic" aria-hidden="true">${ET.ico('⚙️')}</span><h2 class="hb">Einstellungen</h2><span class="note">Darstellung, Ton, Karteikarten</span></summary><div class="lsb">
@@ -39197,7 +39214,7 @@ window.ET = window.ET || {};
           <label class="field">Gewünschte Merkquote <select id="srsRet">${[70, 75, 80, 85, 88, 90, 92, 94, 95, 97].map(p => `<option value="${p}" ${Math.round(ET.SRS.cfg().retention * 100) === p ? 'selected' : ''}>${p} %</option>`).join('')}</select></label>
           <p class="note">Merkquote = wie viel Prozent der Karten du beim Wiederholen noch wissen sollst. Höher = Karten kommen früher wieder, also mehr Wiederholungen pro Tag. Gilt ab der nächsten Bewertung.</p>
           <details class="adv"><summary>Für Fortgeschrittene</summary>
-            <p class="note">Planungsverfahren: ${esc(ET.SRS.version)} (wie Anki). Die Tabelle enthält jede Bewertung mit Zeitpunkt – z.B. zum Auswerten in einer Tabellenkalkulation.</p>
+            <p class="note">Planungsverfahren: ${esc(ET.SRS.version)} (wie Anki). Die Tabelle enthält jede Bewertung mit Zeitpunkt – z. B. zum Auswerten in einer Tabellenkalkulation.</p>
             <div class="row"><button class="btn" id="srsCsv">Bewertungen als Tabelle (CSV) exportieren</button><span class="note" id="srsLogN"></span></div></details>
           <div class="row" id="oldbk" hidden><button class="btn" id="oldbkDl">Stand vor der Umstellung herunterladen</button><span class="note" id="oldbkN"></span></div>
           <h4>Zurücksetzen</h4>
@@ -39265,7 +39282,7 @@ window.ET = window.ET || {};
   function installHelp() {
     const ua = navigator.userAgent, ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
     const android = /Android/.test(ua), edge = /Edg\//.test(ua), firefox = /Firefox|FxiOS/.test(ua), samsung = /SamsungBrowser/.test(ua);
-    if (!window.isSecureContext) return '<p><b>Hier ist keine Installation möglich:</b> Die Seite ist nicht über eine sichere Verbindung (https) geöffnet. Installieren geht erst, wenn die App online ist (z.B. Netlify-Adresse mit https://). Auf dem PC zum Testen: <code>http://localhost:8765</code> statt der IP-Adresse verwenden.</p>';
+    if (!window.isSecureContext) return '<p><b>Hier ist keine Installation möglich:</b> Die Seite ist nicht über eine sichere Verbindung (https) geöffnet. Installieren geht erst, wenn die App online ist (z. B. Netlify-Adresse mit https://). Auf dem PC zum Testen: <code>http://localhost:8765</code> statt der IP-Adresse verwenden.</p>';
     if (ios) return '<p><b>iPhone/iPad:</b> Seite in <b>Safari</b> öffnen → unten auf <b>Teilen</b> (Quadrat mit Pfeil nach oben) → <b>„Zum Home-Bildschirm“</b> → „Hinzufügen“.</p>';
     if (android && samsung) return '<p><b>Samsung Internet:</b> Menü ☰ unten rechts → <b>„Seite hinzufügen zu“</b> → <b>„Startbildschirm“</b>.</p>';
     if (android && firefox) return '<p><b>Firefox (Android):</b> Menü ⋮ → <b>„Installieren“</b> bzw. „Zum Startbildschirm hinzufügen“.</p>';

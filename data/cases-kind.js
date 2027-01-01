@@ -54,7 +54,7 @@
         schocklage: 'Flach gelagert in der Vakuummatratze.',
         beruhigen: { t: 'Du erklärst ihm kindgerecht, was du machst; die Mutter hält seine Hand.', fx: { hf: -3 } },
         abschirmen: 'Die Fahrerin wird von der Polizei betreut, die Mutter bleibt beim Kind.',
-        voranmeldung: 'Schockraum eines Traumazentrums mit Kinderchirurgie voranmeldet: 7 J., Lenkertrauma, V.a. Milzverletzung, Schockzeichen.',
+        voranmeldung: 'Schockraum eines Traumazentrums mit Kinderchirurgie vorangemeldet: 7 J., Lenkertrauma, V.a. Milzverletzung, Schockzeichen.',
         nachalarm: 'Kein zusätzliches Rettungsmittel nötig – das NEF ist mitalarmiert, die Kinderchirurgie ist 15 min entfernt.',
         ekg12: '12-Kanal-EKG: Sinustachykardie, sonst unauffällig.'
       },
@@ -74,7 +74,7 @@
         { l: 'Tranexamsäure', any: ['txa'], pts: 1, why: 'SAA Tranexamsäure: 15 mg/kg (max. 1 g) als Kurzinfusion bei Blutung nach schwerem Trauma im hämorrhagischen Schock – keine Anwendung unter 6 Jahren.' },
         { l: 'Analgesie', any: ['esketamin_nasal', 'fentanyl_nasal', 'esketamin', 'fentanyl'], pts: 2, by: 18, why: 'Nasal ohne Zugang: Esketamin 1 mg/kg (ab 10 kg) oder Fentanyl 2 µg/kg (ab 21 kg).' },
         { l: 'Wärmeerhalt', any: ['waerme'], pts: 1, why: 'Kinder kühlen schneller aus (relativ große Körperoberfläche); Hypothermie verschlechtert die Gerinnung.' },
-        { l: 'Traumazentrum voranmeldet', any: ['voranmeldung'], pts: 1, why: 'Zuweisung nach regionalem Konzept, beim Kind möglichst mit Kinderchirurgie.' },
+        { l: 'Traumazentrum vorangemeldet', any: ['voranmeldung'], pts: 1, why: 'Zuweisung nach regionalem Konzept, beim Kind möglichst mit Kinderchirurgie.' },
         { l: 'Kein Ibuprofen, nichts zu trinken', none: ['ibuprofen', 'trinken'], pts: 1, why: 'Ibuprofen ist bei Blutung kontraindiziert; Nüchternheit wegen möglicher Narkose.' }
       ],
       dx: { opts: ['Stumpfes Bauchtrauma mit V.a. Milzverletzung, kompensierter hämorrhagischer Schock', 'Isolierte Schulterprellung links', 'Rippenserienfraktur mit Pneumothorax', 'Schädel-Hirn-Trauma mit beginnender Eintrübung', 'Akute Appendizitis'], ok: 0, pts: 3 },
@@ -132,7 +132,7 @@
         seitenlage: { t: 'Stabile Seitenlage.', warn: 'Bei Bradypnoe mit SpO₂ unter 90 % zuerst Atemweg und Beatmung; Seitenlage erst bei ausreichender Spontanatmung.' },
         beruhigen: 'Du sprichst ruhig mit Mutter und Oma – keine Vorwürfe, ihr braucht ihre Informationen.',
         abschirmen: 'Die Oma holt ihren Medikamentenplan; die Mutter bleibt beim Kind.',
-        voranmeldung: 'Kinderklinik mit Intensivstation voranmeldet: 2 J., 12 kg, Oxycodon-retard-Ingestion, Naloxon gegeben.',
+        voranmeldung: 'Kinderklinik mit Intensivstation vorangemeldet: 2 J., 12 kg, Oxycodon-retard-Ingestion, Naloxon gegeben.',
         ekg12: '12-Kanal-EKG: Sinusbradykardie, sonst unauffällig.'
       },
       events: [

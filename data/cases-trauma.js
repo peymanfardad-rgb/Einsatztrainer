@@ -53,7 +53,7 @@
         beruhigen: 'Du erklärst der Beifahrerin, was passiert. Nach ihrem Mann fragt sie immer wieder – du bleibst ehrlich: „Um ihn kümmern sich gerade Kollegen.“',
         na: 'Das NEF ist mitalarmiert und in 4 min da.',
         nachalarm: 'RTH angefordert: Das überregionale Traumazentrum ist mit dem RTW 15 min entfernt, der RTH ist schneller und bringt einen zweiten Notarzt.',
-        voranmeldung: 'Schockraum des überregionalen Traumazentrums voranmeldet: Frontalaufprall, hämorrhagischer Schock, Tourniquet seit … Uhr.'
+        voranmeldung: 'Schockraum des überregionalen Traumazentrums vorangemeldet: Frontalaufprall, hämorrhagischer Schock, Tourniquet seit … Uhr.'
       },
       events: [
         { t: 1, text: 'Fahrer: weiterhin keine Atmung, kein Puls. Er ist eingeklemmt, nur Kopf und Hals sind zugänglich – eine Reanimation im Fahrzeug ist nicht möglich. Die Feuerwehr beginnt mit der technischen Rettung.' },
@@ -127,7 +127,7 @@
         schocklage: { t: 'Beine hochgelagert.', warn: 'Kein Schock – achsengerecht flach in der Vakuummatratze lassen.' },
         beruhigen: { t: 'Du antwortest ehrlich: „Ob etwas bleibt, kann heute noch niemand sagen – auch kein Arzt ohne Bildgebung. Dass du alles spürst und die Beine bewegen kannst, ist ein gutes Zeichen. Wir bewegen dich nur ganz vorsichtig und bringen dich in eine Spezialklinik.“ Er wird ruhiger.', fx: { hf: -8 } },
         nachalarm: 'RTH angefordert: schonender und schneller Transport in ein Traumazentrum mit Wirbelsäulenchirurgie (mit dem RTW 20 min).',
-        voranmeldung: 'Traumazentrum mit Wirbelsäulenchirurgie voranmeldet: V.a. BWS-Verletzung mit inkomplettem neurologischem Defizit, aufsteigende Parästhesien.',
+        voranmeldung: 'Traumazentrum mit Wirbelsäulenchirurgie vorangemeldet: V.a. BWS-Verletzung mit inkomplettem neurologischem Defizit, aufsteigende Parästhesien.',
         waerme: 'Zugedeckt, Sonnenschutz.'
       },
       events: [
@@ -214,7 +214,7 @@
         beruhigen: 'Du sagst ihr ruhig und klar: „Wir tun genau jetzt das Wichtigste. Bleiben Sie bei ihm.“',
         nachalarm: 'Notarzt nachgefordert: Die Leitstelle schickt den RTH, Treffpunkt am Sportplatz zwei Straßen weiter.',
         na: 'Kein NEF frei – die Leitstelle alarmiert den RTH.',
-        voranmeldung: 'Schockraum der Uniklinik (10 min) voranmeldet: Sturz aus 6 m, Spannungspneu rechts entlastet, Schock, Becken- und Bauchtrauma, SHT mit Anisokorie, GCS 7.'
+        voranmeldung: 'Schockraum der Uniklinik (10 min) vorangemeldet: Sturz aus 6 m, Spannungspneu rechts entlastet, Schock, Becken- und Bauchtrauma, SHT mit Anisokorie, GCS 7.'
       },
       events: [
         { t: 2, text: 'Die Sättigung fällt weiter, die Lippen werden grau.', unless: ['entlastung'] },
@@ -288,7 +288,7 @@
         vakuum: 'Zusätzlich in der Vakuummatratze gelagert.',
         kuehlen: 'Kühlung von außen über der Schiene.',
         waerme: 'Zugedeckt.',
-        voranmeldung: 'Lokales Traumazentrum (5 min) voranmeldet: offene Unterschenkelfraktur Grad III, nach Reposition DMS wieder intakt, Verdacht auf beginnendes Kompartmentsyndrom.',
+        voranmeldung: 'Lokales Traumazentrum (5 min) vorangemeldet: offene Unterschenkelfraktur Grad III, nach Reposition DMS wieder intakt, Verdacht auf beginnendes Kompartmentsyndrom.',
         nachalarm: 'Kein Notarzt nötig: nicht kritisch, Analgesie und Reposition nach SAA möglich.'
       },
       events: [

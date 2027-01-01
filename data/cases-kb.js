@@ -21,7 +21,7 @@
       rhythm: 'stemi', ekg12: 'inferior',
       res: {
         telemetrie: 'EKG inkl. V3R/V4R an das Herzkatheterlabor übertragen.',
-        voranmeldung: 'PCI-Klinik voranmeldet: inferiorer STEMI mit Rechtsherzbeteiligung.',
+        voranmeldung: 'PCI-Klinik vorangemeldet: inferiorer STEMI mit Rechtsherzbeteiligung.',
         herzbett: { t: 'Herzbettlagerung: Herr K. wird blasser, der Blutdruck sinkt.', fx: { rrs: -12 }, warn: 'Rechtsherzinfarkt ist vorlastabhängig: keine Vorlastsenkung (Beine tief) – eher flach lagern.' },
         ersteindruck: 'Blass, kaltschweißig, Übelkeit, starke Schmerzen.',
         auskult: 'Vesikuläres Atemgeräusch beidseits, keine Rasselgeräusche. Die Lunge ist frei.',
@@ -95,7 +95,7 @@
         katecho_vorb: 'Noradrenalin- und Dobutamin-Perfusor für den Notarzt vorbereitet.',
         rsi_vorb: 'Narkose und Intubation vorbereitet, falls Herr B. erschöpft.',
         telemetrie: 'EKG an das Herzkatheterlabor übertragen.',
-        voranmeldung: 'PCI-Klinik voranmeldet: kardiogener Schock bei Vorderwand-STEMI.',
+        voranmeldung: 'PCI-Klinik vorangemeldet: kardiogener Schock bei Vorderwand-STEMI.',
         ersteindruck: 'Ringt nach Luft, Haut grau-marmoriert, spricht nur einzelne Worte.',
         auskult: 'Feuchte, feinblasige Rasselgeräusche beidseits bis zur Mitte der Lunge.',
         haut: 'Kalt, blass-marmoriert, Rekapillarisierung 4 s. Halsvenen gestaut.',
@@ -163,7 +163,7 @@
       res: {
         nexus: 'NEXUS nicht erfüllt: GCS 14 und ablenkende Thoraxverletzung → HWS-Immobilisation.',
         iv2: 'Zweiter großlumiger Zugang liegt.',
-        voranmeldung: 'Schockraum voranmeldet (ATMIST).',
+        voranmeldung: 'Schockraum vorangemeldet (ATMIST).',
         rsi_vorb: 'Narkose, Intubation und Beatmung vorbereitet (nach Entlastung).',
         lage: 'Polizei sichert die Bundesstraße. Keine weitere Gefahr.',
         ersteindruck: 'Atmet schnell und flach, Lippen bläulich, hält sich die rechte Brustseite.',
@@ -228,7 +228,7 @@
       res: {
         nexus: 'NEXUS nicht erfüllt: GCS 7, Alkohol → HWS immobilisieren (MILS, Headblocks, Vakuummatratze – kein starrer Kragen bei Hirndruck).',
         rsi_vorb: 'Narkose, Intubation und Beatmung für den Notarzt vorbereitet (GCS ≤ 8).',
-        voranmeldung: 'Traumazentrum mit Neurochirurgie voranmeldet: schweres SHT mit Anisokorie.',
+        voranmeldung: 'Traumazentrum mit Neurochirurgie vorangemeldet: schweres SHT mit Anisokorie.',
         lage: 'Treppenhaus gesichert, Licht an. Der Nachbar hat ihn gefunden, Sturz vermutlich vor 20 min.',
         ersteindruck: 'Keine Reaktion auf Ansprache, schnarchende Atmung, Blutlache am Kopf.',
         atemweg: 'Schnarchgeräusch, die Zunge fällt zurück. Blut und Speichel im Mund.',
@@ -304,7 +304,7 @@
         iv2: 'Zweiter großlumiger Zugang liegt.',
         druckinf: { t: 'VEL als Druckinfusion (Ziel RRsys 80–90 mmHg).', fx: { rrs: 7, hf: -4 } },
         ked: 'Kein Fahrzeug, keine Einklemmung: Rettung mit der Schaufeltrage.',
-        voranmeldung: 'Schockraum voranmeldet (ATMIST).',
+        voranmeldung: 'Schockraum vorangemeldet (ATMIST).',
         katecho_vorb: 'Noradrenalin-Perfusor vorbereitet.',
         lage: 'Baustelle gesichert, Fallhöhe ca. 5 m auf Beton. Kollegen haben ihn nicht bewegt.',
         ersteindruck: 'Wach, blass, stöhnt, hält die Hände an die Hüften, ein Bein liegt verdreht.',
@@ -418,7 +418,7 @@
       rhythm: 'sinus', ekg12: 'normal',
       ziel: { rrs: [180, 220] },
       res: {
-        voranmeldung: 'Neurochirurgische Klinik voranmeldet: V.a. SAB.',
+        voranmeldung: 'Neurochirurgische Klinik vorangemeldet: V.a. SAB.',
         rsi_vorb: 'Narkose und Intubation vorbereitet, falls Frau S. eintrübt.',
         immobil: 'Frau S. wird nicht mobilisiert, liegend mit 30° Oberkörper getragen.',
         ersteindruck: 'Stöhnt vor stärksten Kopfschmerzen, hält sich den Hinterkopf, lichtscheu.',
@@ -854,7 +854,7 @@
       res: {
         iv2: 'Zweiter großlumiger Zugang liegt.',
         druckinf: { t: 'VEL als Druckinfusion (Ziel RRsys 80–90 mmHg).', fx: { rrs: 6, hf: -3 } },
-        voranmeldung: 'Gynäkologie / OP voranmeldet: V.a. rupturierte EUG.',
+        voranmeldung: 'Gynäkologie / OP vorangemeldet: V.a. rupturierte EUG.',
         ersteindruck: 'Wach, blass und schweißig, liegt zusammengekrümmt, starke Schmerzen.',
         opqrst: 'O: plötzlich vor 40 min, zerreißend. P: jede Bewegung schlimmer. R: linker Unterbauch, Ausstrahlung in die linke Schulter (Kehr-Zeichen). S: NRS 8. T: zunehmend.',
         sampler: 'S: Bauchschmerz, kurz ohnmächtig. A: keine. M: keine Pille, Kinderwunsch. P: Eileiterentzündung vor 2 Jahren. L: Frühstück. E: letzte Regel vor 7 Wochen, Schwangerschaftstest gestern positiv. R: –',

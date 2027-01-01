@@ -140,7 +140,7 @@
       res: {
         immobil: 'Der Patient wird nicht mobilisiert und liegend getragen (keine Anstrengung).',
         iv2: 'Zweiter großlumiger Zugang liegt (Rupturgefahr).',
-        voranmeldung: 'Aortenzentrum voranmeldet, Gefäßchirurgie informiert.',
+        voranmeldung: 'Aortenzentrum vorangemeldet, Gefäßchirurgie informiert.',
         rsi_vorb: 'Narkose vorbereitet – strenge Indikationsstellung wegen Kreislaufinstabilität (Notarzt).',
         ersteindruck: 'Kaltschweißig, unruhig, stöhnt vor stärksten Schmerzen.',
         atemweg: 'Atemweg frei, spricht in Sätzen.',
@@ -208,7 +208,7 @@
       drift: [],
       res: {
         hochlage: { t: 'Das Bein wird hochgelagert und noch blasser.', err: 'Arterieller Verschluss: Extremität tief lagern, nicht hoch (Perfusion sinkt).' },
-        voranmeldung: 'Gefäßchirurgie voranmeldet (Ischämiezeit läuft).',
+        voranmeldung: 'Gefäßchirurgie vorangemeldet (Ischämiezeit läuft).',
         ersteindruck: 'Wach, spricht, atmet ruhig, starke Schmerzen. Rechter Unterschenkel blass und marmoriert.',
         atemweg: 'Atemweg frei.',
         puls: 'Puls radial unregelmäßig, {hf}/min.',
@@ -1077,7 +1077,7 @@
         wellstvt: 'Wells (TVT): Unterschenkel links geschwollen (> 3 cm Differenz), Druckschmerz entlang der tiefen Venen, Kniearthroskopie vor 12 Tagen → TVT wahrscheinlich.',
         immobil: 'Frau P. darf nicht aufstehen, ihr tragt sie (Gefahr weiterer Embolien).',
         rueckatmung: { t: 'Rückatmung begonnen.', fx: { spo2: -6 }, err: 'Keine Rückatmung: Bei Lungenembolie verstärkt sie die Hypoxie. Hyperventilationssyndrom ist eine Ausschlussdiagnose.' },
-        voranmeldung: 'Klinik mit CT und Intensivstation voranmeldet.',
+        voranmeldung: 'Klinik mit CT und Intensivstation vorangemeldet.',
         ersteindruck: 'Wach, ängstlich, Atemnot, atmet schnell, hält sich die rechte Brustseite.',
         atemweg: 'Atemweg frei.',
         auskult: 'Vesikuläres Atemgeräusch beidseits, keine Rasselgeräusche, kein Giemen.',
@@ -1201,7 +1201,7 @@
       res: {
         blutentnahme: 'Blut für die Klinik abgenommen (Blutkulturen nimmt die Klinik / der Notarzt).',
         iv2: 'Zweiter Zugang liegt.',
-        voranmeldung: 'Klinik mit Intensivstation voranmeldet: V.a. Sepsis, qSOFA 2.',
+        voranmeldung: 'Klinik mit Intensivstation vorangemeldet: V.a. Sepsis, qSOFA 2.',
         katecho_vorb: 'Noradrenalin-Perfusor für den Notarzt vorbereitet.',
         ersteindruck: 'Verwirrt, zittert, Haut heiß, atmet schnell.',
         atemweg: 'Atemweg frei.',

@@ -35,7 +35,7 @@ window.ET = window.ET || {};
   route(/^\/ekg\/lex(?:\/([\w-]+))?$/, (ziel) => {
     const R = EKG.RHYTHMS, I = EKG.INFO;
     app().innerHTML = `<div class="pagehead"><a class="btn ghost sm" href="#/ekg">← EKG-Trainer</a><h1>Rhythmus-Lexikon</h1></div>
-    <nav class="chips lexnav">${(EKG.GROUPS || []).map((g, i) => `<button type="button" class="chip" data-lx="lx${i}">${esc(g[0])}</button>`).join('')}<button type="button" class="chip" data-lx="lx12">12-Kanal</button><button type="button" class="chip" data-lx="lxbef">Befundung</button><button type="button" class="chip" data-lx="lxdx">EKG-Diagnosen</button></nav>
+    <nav class="chips lexnav" aria-label="Abschnitte im Lexikon">${(EKG.GROUPS || []).map((g, i) => `<button type="button" class="chip" data-lx="lx${i}">${esc(g[0])}</button>`).join('')}<button type="button" class="chip" data-lx="lx12">12-Kanal</button><button type="button" class="chip" data-lx="lxbef">Befundung</button><button type="button" class="chip" data-lx="lxdx">EKG-Diagnosen</button></nav>
     ${(EKG.GROUPS || []).map((g, i) => `<h2 class="lexh" id="lx${i}">${esc(g[0])}</h2><div class="lex">${g[1].filter(k => I[k] && k !== 'stemi').map(k => `<section class="panel" id="ek-${k}"><h3>${esc(R[k].name)} ${I[k].shock ? '<span class="tag bad">schockbar</span>' : ''}</h3><div class="strip zoomable" tabindex="0">${EKG.stripSVG(k)}</div>${crit(k)}</section>`).join('')}</div>`).join('')}
     <h2 class="lexh" id="lx12">12-Kanal-EKG: Infarkte und Differenzialdiagnose</h2>
     <p class="note"><b>Merke:</b> Das 12-Kanal-EKG läuft hier mit <b>50 mm/s</b> (Standard in Deutschland): 1 mm = 0,02 s, HF = 600 / große Kästchen zwischen zwei R-Zacken. Monitor- und Rhythmusstreifen laufen mit 25 mm/s: 1 mm = 0,04 s, HF = 300 / große Kästchen. Erst die Geschwindigkeit ablesen, dann messen.</p>
@@ -72,11 +72,11 @@ window.ET = window.ET || {};
     ['Rechtsschenkelblock', 'QRS ≥ 0,12 s, rSR′ („M-Form“) in V1, breites S in I und V6.', 'Inkomplett bei QRS 0,10–0,12 s. Neu bei Dyspnoe: an Lungenembolie denken.'],
     ['Linksschenkelblock', 'QRS ≥ 0,12 s, breites, plumpes R in I, aVL, V5, V6, tiefes S in V1.', 'Neuer LSB mit Ischämiesymptomatik: wie STEMI behandeln. ST-Strecke im LSB kaum beurteilbar.'],
     ['Linksventrikuläre Hypertrophie', 'Sokolow-Lyon-Index: S in V1 + R in V5/V6 > 3,5 mV, oft ST-Senkung in V5/V6.', 'Wenig sensitiv. Ursachen: arterielle Hypertonie, Aortenstenose.'],
-    ['Rechtsherzbelastung (z.B. LAE)', 'SI/QIII-Typ, (in)kompletter RSB, T-Negativierungen V1–V3, Sinustachykardie.', 'Wenig spezifisch: Fehlen schließt eine Lungenembolie nicht aus.'],
+    ['Rechtsherzbelastung (z. B. LAE)', 'SI/QIII-Typ, (in)kompletter RSB, T-Negativierungen V1–V3, Sinustachykardie.', 'Wenig spezifisch: Fehlen schließt eine Lungenembolie nicht aus.'],
     ['Hyperkaliämie', 'Hohe, spitze T-Wellen, später P-Verlust, QRS-Verbreiterung, Sinuswellenmuster.', 'Lebensgefahr: Bradykardie, Kammerflimmern, Asystolie. Dialysepatienten!'],
     ['Hypokaliämie', 'Flache T-Wellen, U-Wellen, T-U-Verschmelzung, ST-Senkung.', 'Ursachen: Erbrechen, Durchfall, Diuretika. Gefahr ventrikulärer Rhythmusstörungen.'],
     ['WPW-Syndrom', 'PQ < 0,12 s, Delta-Welle, QRS verbreitert.', 'Bei Vorhofflimmern schnelle Überleitung über die Bahn möglich → Kammerflimmern.'],
-    ['Long-QT-Syndrom', 'QT-Zeit > 110 % des frequenzabhängigen Normwerts (z.B. 600 ms bei HF 59).', 'Torsade de pointes, Synkope, plötzlicher Herztod. Auslöser: Medikamente, Elektrolyte.'],
+    ['Long-QT-Syndrom', 'QT-Zeit > 110 % des frequenzabhängigen Normwerts (z. B. 600 ms bei HF 59).', 'Torsade de pointes, Synkope, plötzlicher Herztod. Auslöser: Medikamente, Elektrolyte.'],
     ['Perikarditis', 'Konkave ST-Hebungen in fast allen Ableitungen, keine Spiegelbilder, evtl. PQ-Senkung.', 'Schmerz atem- und lageabhängig, besser im Vornüberbeugen.'],
     ['Perikarderguss', 'Niedervoltage (Extremitäten ≤ 0,5 mV, Brustwand ≤ 0,7 mV), Tachykardie, evtl. elektrischer Alternans.', 'Tamponade: obstruktiver Schock (Beck-Trias), HITS. Perikardpunktion durch den Arzt.'],
     ['ST-Hebungsinfarkt (STEMI)', 'ST-Hebung ≥ 0,1 mV in 2 benachbarten Ableitungen (V2–V3: ≥ 0,15–0,25 mV) mit Spiegelbild.', '12-Kanal-EKG < 10 min, PCI-Klinik voranmelden. Inferior: V2R–V4R, V2–V4-Senkung: V7–V9.'],
@@ -99,7 +99,7 @@ window.ET = window.ET || {};
     Q.n++; Q.answered = false;
     if (m === 'rhythm') { const keys = Object.keys(EKG.INFO).filter(k => k !== 'stemi'); const key = pick(keys); const grp = ((EKG.GROUPS || []).find(g => g[1].includes(key)) || ['', []])[1].filter(k => k !== key && k !== 'stemi'); const near = shuffle(grp).slice(0, 2); const rest = shuffle(keys.filter(k => k !== key && !near.includes(k))).slice(0, 3 - near.length); Q.cur = { key, svg: EKG.stripSVG(key), opts: shuffle([key, ...near, ...rest]), label: k => R[k].name }; }
     if (m === 'shock') { const keys = ['vf', 'vt', 'vffine', 'vflat', 'torsade', 'vf', 'vt', 'asys', 'pasys', 'idio', 'sinus', 'brady', 'avb3', 'afib', 'tachy', 'svt', 'bigem', 'pace', 'junct', 'bbb', 'afibslow', 'flutter']; const key = pick(keys); Q.cur = { key, svg: EKG.stripSVG(key), opts: ['ja', 'nein'], ans: EKG.INFO[key].shock ? 'ja' : 'nein', label: k => k === 'ja' ? 'Schockbar' : 'Nicht schockbar' }; }
-    if (m === 'stemi') { const keys = Object.keys(EKG.INFARCT); const key = pick(keys); Q.cur = { key, svg: EKG.twelveSVG(key, Math.round(rnd(62, 92))), opts: shuffle(keys), label: k => EKG.INFARCT[k].name, twelve: true }; }
+    if (m === 'stemi') { const keys = Object.keys(EKG.INFARCT); const key = pick(keys); Q.cur = { key, svg: EKG.twelveSVG(key, Math.round(rnd(62, 92))), opts: shuffle(keys), label: k => EKG.INFARCT[k].wahl || EKG.INFARCT[k].name, twelve: true }; }
     drawQ();
   }
   // Kritik 9, F11: schmale Bildschirme – 6-s-Streifen als zwei Zeilen à 3 s (gleiche Rasterproportion, doppelt so hoch)

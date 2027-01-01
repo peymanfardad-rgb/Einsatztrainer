@@ -43,7 +43,7 @@ window.ET_CASES = [
     ],
     res: {
         telemetrie: 'EKG an das Herzkatheterlabor übertragen. Rückmeldung: „Wir nehmen ihn direkt ins Katheterlabor.“',
-        voranmeldung: 'PCI-Klinik voranmeldet (STEMI, Ankunft in 20 min).',
+        voranmeldung: 'PCI-Klinik vorangemeldet (STEMI, Ankunft in 20 min).',
         immobil: 'Der Patient darf nicht selbst laufen, ihr tragt ihn mit dem Tragestuhl.',
         herzbett: { t: 'Herzbettlagerung.', fx: { rrs: -6 } },
       ersteindruck: 'Grau-blasse, schweißige Haut, wirkt ängstlich, Hand auf der Brust.',
@@ -299,7 +299,7 @@ window.ET_CASES = [
     drift: [],
     res: {
         nexus: 'NEXUS: Kein Trauma – nicht anwendbar.',
-        voranmeldung: 'Stroke Unit voranmeldet: Symptombeginn, Antikoagulation, Alter.',
+        voranmeldung: 'Stroke Unit vorangemeldet: Symptombeginn, Antikoagulation, Alter.',
         immobil: 'Der Patient wird nicht mobilisiert und getragen.',
       ersteindruck: 'Wach, atmet ruhig. Rechter Mundwinkel hängt, bringt nur einzelne Laute heraus.',
       atemweg: 'Atemweg frei, Schlucken erschwert.',
@@ -368,7 +368,7 @@ window.ET_CASES = [
     res: {
         nexus: 'NEXUS nicht erfüllt: Schock und ablenkende Verletzungen → HWS-Immobilisation.',
         iv2: 'Zweiter großlumiger Zugang liegt.',
-        voranmeldung: 'Schockraum voranmeldet (ATMIST).',
+        voranmeldung: 'Schockraum vorangemeldet (ATMIST).',
         druckinf: { t: 'VEL als Druckinfusion (permissive Hypotonie beachten).', fx: { rrs: 6, hf: -3 } },
       lage: 'Unfallstelle durch Polizei abgesichert. Kein Brand, kein Kraftstoffaustritt.',
       ersteindruck: 'Spritzende hellrote Blutung am rechten Oberschenkel, Patient blass.',

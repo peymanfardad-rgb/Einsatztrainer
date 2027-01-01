@@ -25,7 +25,7 @@ window.ET = window.ET || {};
     if (ex) { ex.sub = ex.sub || c.sub; ex.src = ex.src || c.src; return; }
     const cs = /^kc-[vzc]-(.+)$/.exec(c.id), kb = cs && ET.kbForCase && ET.kbForCase(cs[1]);
     CARD.set(c.id, lazyFront({
-      id: c.id, deck: 'lernen', sub: c.sub, grp: cs ? 'c:' + cs[1] : c.id, ...(kb ? { details: () => ET.kbFacts(kb) } : {}),
+      id: c.id, deck: 'lernen', sub: c.sub, ...(c.subs ? { subs: c.subs } : {}), grp: cs ? 'c:' + cs[1] : c.id, ...(kb ? { details: () => ET.kbFacts(kb) } : {}),
       eyebrow: (SUBS[c.sub] ? SUBS[c.sub].tf.n + ' · ' : '') + c.top, back: c.back, src: c.src
     }, () => gapFront(c)));
   });
@@ -44,6 +44,7 @@ window.ET = window.ET || {};
     if (!k.sub) k.sub = k.subs[0];
     if (k.subs.length) { const l = LC.get(keep); if (l) l.subs = k.subs; else LCARDS.push({ id: keep, sub: k.sub, subs: k.subs, top: k.eyebrow, front: k.front, back: k.back }); }
   });
+  Object.entries(ET.QUIZ_ALT || {}).forEach(([o, n]) => { ALIAS['k' + o] = ALIAS['k' + n] || 'k' + n; });   // Karte zu einer zusammengelegten Quizfrage
   CARD.forEach(c => S.register(c.deck, [{ id: c.id, grp: c.grp, sub: c.sub, ...(c.subs ? { subs: c.subs } : {}), ...(c.decks && c.decks.length > 1 ? { decks: c.decks } : {}) }]));
   S.alias(ALIAS);
   Object.entries(ALIAS).forEach(([o, n]) => { const a = ET.P.lern && ET.P.lern[o]; if (!a) return; const b = ET.P.lern[n]; if (!b || a.r + a.w > b.r + b.w) ET.P.lern[n] = a; delete ET.P.lern[o]; ET.save(); });

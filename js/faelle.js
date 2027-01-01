@@ -36,7 +36,7 @@ window.ET = window.ET || {};
     app().innerHTML = `<div class="pagehead"><h1>Fälle</h1><p>Mit Live-Monitor: Jede Maßnahme kostet Zeit, der Patient reagiert. Ordner nach Fachgebiet, leicht → schwer.</p></div>
     ${sv ? `<div class="row"><a class="btn primary big" href="${sv.href}" id="resumeF">Fall fortsetzen: ${esc(sv.title)} · Minute ${sv.t}</a></div>` : ''}
     <div class="row"><a class="btn${sv ? '' : ' primary'}" href="#/fall/zufall" id="dice" title="Zufälliger Fall ohne Titel und Diagnose – wie eine echte Alarmierung">Zufallsfall</a></div>
-    <div class="row"><input class="search" id="fq" type="search" placeholder="Fall suchen, z.B. Sepsis" aria-label="Fälle durchsuchen"></div>
+    <div class="row"><input class="search" id="fq" type="search" placeholder="Fall suchen, z. B. Sepsis" aria-label="Fälle durchsuchen"></div>
     <p class="note">${CASES.length} Fälle${(window.ET_SZENARIEN || []).length ? ` und ${window.ET_SZENARIEN.length} Szenarien` : ''} in ${groups.length + ((window.ET_SZENARIEN || []).length ? 1 : 0)} Ordnern · ${played} gespielt${lastDebrief() ? ' · ' + lastDebLink() : ''}</p>
     <div class="chips ffilt" role="group" aria-label="Fälle filtern"><button type="button" class="chip" data-ff="neu" aria-pressed="false">Ungespielt</button>${[1, 2, 3].map(l => `<button type="button" class="chip" data-ff="l${l}" aria-pressed="false">${LVL[l][0].toUpperCase() + LVL[l].slice(1)}</button>`).join('')}</div>
     <div class="row frow"><button type="button" class="btn sm" id="fopen">Alle Ordner öffnen</button></div>
@@ -271,6 +271,7 @@ window.ET = window.ET || {};
     atropin: { fx: { hf: 30 }, t: 'Die Herzfrequenz steigt stark an, der Patient wird unruhig, die Haut ist trocken und gerötet.' },
     glukose: { fx: { bz: 180 }, t: 'Der Patient wird wacher – der Blutzucker schießt aber weit über den Zielwert.' }
   };
+  const EDL = 'Einschätzung nach <c>ABCDE';   // 1.224.0: Schreibweise der SAA (bis 1.223 „xABCDE“, steht noch in gespeicherten Durchgängen)
   const actLabel = (a) => doseAsk() && doseMap(a.id) ? doseMap(a.id).lk : a.l;
   // anderer Applikationsweg (alias) zählt wie die Grundmaßnahme des Falls
   const aliasOf = (a) => [].concat(typeof a.alias === 'function' ? a.alias(CASE, DOSIS.casePatient(CASE)) : (a.alias || [])).filter(x => x && ACT[x]);
@@ -283,7 +284,7 @@ window.ET = window.ET || {};
   function doAction(id, dz, scoreMsgs) {
     if (!ACT[id] || RUN.finished) return;
     if (ACT[id].pick) return pickExam(ACT[id].pick);
-    snapshot(dz ? `${doseMap(id) ? doseMap(id).lk : ACT[id].l}, ${DOSIS.n(dz.val)}` : actLabel(ACT[id]));
+    snapshot(dz ? `${doseMap(id) ? doseMap(id).lk : ACT[id].l}, ${DOSIS.n(dz.val)} ${(DOSIS.doseFor(dz.d, dz.s, DOSIS.casePatient(CASE)) || {}).unit || ''}`.trim() : actLabel(ACT[id]));
     const a = ACT[id], c = CASE, r = RUN;
     const al = aliasOf(a);
     if (onceDone(a)) { logIt('info', actLabel(a), isDone(id) ? 'Ist bereits erledigt.' : `Ist bereits erledigt (${ACT[al.find(isDone)].l}).`); return updatePlay(); }
@@ -628,7 +629,7 @@ window.ET = window.ET || {};
       </div></details>
       <div class="scitems">${def.type === 'toggle' ? items.map(it => `<button type="button" class="scb" data-k="${it.k}" aria-pressed="false">${esc(it.l)}<small>${it.pts > 0 ? '+' : ''}${String(it.pts).replace('.', ',')}</small></button>`).join('')
         : def.type === 'levels' ? items.map(it => `<div class="sclev"><span>${esc(it.l)}</span><div class="scopts">${it.opts.map((o, i) => `<button type="button" class="scb sm" data-k="${it.k}" data-i="${i}" aria-pressed="false">${esc(o[0])}<small>${o[1]}</small></button>`).join('')}</div></div>`).join('')
-        : `<label class="dinp"><span>${esc(items[0].l)}</span><span class="pin"><input id="scval" inputmode="decimal" autocomplete="off" placeholder="z.B. 0,8"></span></label>`}${def.type === 'toggle' ? `<button type="button" class="scb scok" id="scallok" aria-pressed="false">${SCH.okTxt(items, sel)}</button>` : ''}</div>
+        : `<label class="dinp"><span>${esc(items[0].l)}</span><span class="pin"><input id="scval" inputmode="decimal" autocomplete="off" placeholder="z. B. 0,8"></span></label>`}${def.type === 'toggle' ? `<button type="button" class="scb scok" id="scallok" aria-pressed="false">${SCH.okTxt(items, sel)}</button>` : ''}</div>
       <div class="hofoot"><div class="scres" id="scres" role="status"><b id="scbig">–</b><span id="sctxt"></span></div>
         <div class="row end"><button class="btn" id="scauto" ${applies ? '' : 'disabled'}>Ausfüllen lassen</button><button class="btn primary" id="scok">Übernehmen</button></div></div>
     </form>`;
@@ -801,7 +802,7 @@ window.ET = window.ET || {};
       curGroup = 'org'; renderPlay(); offenerFall(); return;
     }
     const c = CASES.find(x => x.id === id);
-    if (!c) { app().innerHTML = `<div class="pagehead"><h1>Fall nicht gefunden</h1></div><a class="btn" href="#/faelle">Zu den Fällen</a>`; return; }
+    if (!c) { app().innerHTML = `<div class="pagehead keinfall"><a class="btn ghost sm" href="#/faelle">← Fälle</a><h1>Fall nicht gefunden</h1><p>Diesen Fall gibt es nicht oder nicht mehr.</p></div><div class="row"><a class="btn primary" href="#/faelle">Zu den Fällen</a></div>`; return; }
     // gespeicherter, nicht abgeschlossener Durchgang dieses Falls (z.B. nach Neuladen) wird fortgesetzt
     const px = !!(ET.praxisFall && ET.praxisFall(id));   // Fall der laufenden praktischen Prüfung: Titel und Schwierigkeit verborgen
     if (!RUN || CASE !== c || RUN.finished) { if (!restoreRun(sv => sv.c === c && (px || !sv.run.blind))) startCase(c); }
@@ -824,7 +825,7 @@ window.ET = window.ET || {};
     const svg = strip ? EKG.stripSVG(e.rh, { hf: e.hf, dur: 8 }) : EKG.twelveSVG(EKG.INFARCT[CASE.ekg12] ? CASE.ekg12 : 'normal', e.hf, e.rh);
     const note = strip ? 'Befunde selbst: Frequenz, Regelmäßigkeit, P-Wellen, QRS-Breite.' : 'Befunde selbst: Rhythmus, Frequenz, QRS-Breite, ST-Hebungen und -Senkungen.';
     const body = `<div class="strip zoomable" tabindex="0">${svg}</div><p class="note">${note} Antippen zum Vergrößern.</p>`;
-    return i === all.length - 1 ? `<div class="ekgp" data-k="${e.k}"><h4>${head} <small>Minute ${pad2(e.t)}</small></h4>${body}</div>`
+    return i === all.length - 1 ? `<div class="ekgp" data-k="${e.k}"><h2>${head} <small>Minute ${pad2(e.t)}</small></h2>${body}</div>`
       : `<details class="ekgp" data-k="${e.k}"><summary>${head} · Minute ${pad2(e.t)}</summary>${body}</details>`;
   }
   // Rhythmusstreifen vom Monitor drucken: kostet keine Zeit, landet bei den EKG-Ausdrucken
@@ -884,13 +885,13 @@ window.ET = window.ET || {};
         <div class="edbar" id="edbar" hidden></div>
         <p class="hint" id="acthint">Jede Maßnahme kostet Zeit. Vitalwerte siehst du erst, wenn du sie misst oder das Gerät angeschlossen ist.</p>
         <p class="hint kbdh">Tastatur: <kbd>/</kbd> Maßnahme suchen · <kbd>Z</kbd> Rückgängig · <kbd>P</kbd> Protokoll · <kbd>E</kbd> Einschätzung · <kbd>U</kbd> Übergabe</p>
-        <div class="actsearch"><input id="actq" type="search" autocomplete="off" aria-keyshortcuts="/" placeholder="Maßnahme suchen" aria-label="Maßnahme in allen Gruppen suchen, z.B. Zugang, Puls, Adrenalin"></div>
+        <div class="actsearch"><input id="actq" type="search" autocomplete="off" aria-keyshortcuts="/" placeholder="Maßnahme suchen" aria-label="Maßnahme in allen Gruppen suchen, z. B. Zugang, Puls, Adrenalin"></div>
         <nav class="groups" id="groups" role="group" aria-label="Maßnahmen-Gruppen">${GROUPS.map(g => `<button type="button" class="grp ${g[0] === curGroup ? 'on' : ''}" aria-pressed="${g[0] === curGroup}" data-g="${g[0]}"><span class="gk">${({ sc: ET.ico('🧮'), med: ET.ico('💊') })[g[0]] || g[1]}</span><span class="gl">${g[2]}</span></button>`).join('')}</nav>
         <div class="acts" id="acts"></div>
         <details class="casesets"><summary>Fall-Einstellungen</summary>
         <label class="pchk hint"><input type="checkbox" id="doseAsk" ${doseAsk() ? 'checked' : ''}> Bei Medikamenten die Dosis abfragen (Anweisung lesen, Dosis eingeben – überspringbar)</label>
         <label class="pchk hint"><input type="checkbox" id="scoreAsk" ${scoreAsk() ? 'checked' : ''}> Scores & Schemata selbst ausfüllen (mit „Ausfüllen lassen“, ★ = passt zum Fall)</label>
-        <label class="pchk hint"><input type="checkbox" id="flAsk" ${firstLook() ? 'checked' : ''}> Patient selbst einschätzen: Ersteindruck zu Beginn, kritisch / nicht kritisch nach dem xABCDE</label>
+        <label class="pchk hint"><input type="checkbox" id="flAsk" ${firstLook() ? 'checked' : ''}> Patient selbst einschätzen: Ersteindruck zu Beginn, kritisch / nicht kritisch nach dem &lt;c&gt;ABCDE</label>
         <label class="pchk hint"><input type="checkbox" id="enAsk" ${energyAsk() ? 'checked' : ''}> Energie bei Kardioversion / Pacing selbst eingeben (Joule, Frequenz, mA)</label>
         <div class="row"><button type="button" class="btn ghost sm" id="restart">Fall neu starten</button><button type="button" class="btn ghost sm" id="discard">Abbrechen ohne Wertung</button></div>
         </details>
@@ -1113,14 +1114,14 @@ window.ET = window.ET || {};
   }
   const optBtns = (opts, at) => opts.map(([k, l, d]) => `<button type="button" class="btn flopt" data-${at}="${k}"><b>${l}</b><span>${d}</span></button>`).join('');
   function drawFL() {
-    $('#acts').innerHTML = `<div class="panel flpanel" id="fl"><h2 class="flh">Ersteindruck: Wie wirkt der Patient auf den ersten Blick?</h2><p>Lies Alarmierung und Lage. Das ist nur eine schnelle erste Einteilung – endgültig entscheidest du nach dem xABCDE. Monitor und Maßnahmen erscheinen nach deiner Wahl.</p>
+    $('#acts').innerHTML = `<div class="panel flpanel" id="fl"><h2 class="flh">Ersteindruck: Wie wirkt der Patient auf den ersten Blick?</h2><p>Lies Alarmierung und Lage. Das ist nur eine schnelle erste Einteilung – endgültig entscheidest du nach dem &lt;c&gt;ABCDE. Monitor und Maßnahmen erscheinen nach deiner Wahl.</p>
       <div class="flopts">${optBtns(P1_OPTS, 'fl')}</div></div>`;
     $$('#fl [data-fl]').forEach(b => { b.onclick = () => chooseFL(b.dataset.fl); });
   }
   function chooseFL(k) {
     if (!needFL() || !P1_NAME[k]) return;
     RUN.fl = k;
-    logIt('info', 'Deine Einschätzung', `${cap(P1_NAME[k])}. Endgültig entscheidest du nach dem xABCDE.`);   // kein Urteil: das kommt erst nach der zweiten Einschätzung
+    logIt('info', 'Deine Einschätzung', `${cap(P1_NAME[k])}. Endgültig entscheidest du nach dem <c>ABCDE.`);   // kein Urteil: das kommt erst nach der zweiten Einschätzung
     doAction('ersteindruck');                         // nur was man auf den ersten Blick sieht
     const sc = $('.scene'); if (sc) sc.open = false;   // Alarm zuklappen: Monitor und Maßnahmen rücken hoch (Impeccable Kritik 4, F3)
     updatePlay();
@@ -1132,7 +1133,7 @@ window.ET = window.ET || {};
     d.innerHTML = `<form method="dialog" class="ho edf">
       <header class="hohead"><h2 tabindex="-1">${then ? 'Vor der Übergabe: kritisch oder nicht?' : 'Kritisch oder nicht kritisch?'}</h2><button class="dx" value="cancel" aria-label="Schließen und weiter untersuchen">×</button></header>
       ${then ? '<p class="note edvor">Schritt 1 von 2. Danach wählst du Diagnose und Transportziel.</p>' : ''}
-      <p class="edq">Wie stufst du den Patienten nach dem xABCDE ein (Zustand beim Eintreffen)?</p>
+      <p class="edq">Wie stufst du den Patienten nach dem &lt;c&gt;ABCDE ein (Zustand beim Eintreffen)?</p>
       ${miss.length ? `<div class="edmiss" id="edmiss"><p><b>Noch nicht untersucht:</b></p><ul>${miss.map(([L, , h]) => `<li><b>${L}</b> ${h}</li>`).join('')}</ul>
         <div class="askact"><button class="btn primary" value="cancel">Weiter untersuchen</button><button type="button" class="btn" id="edForce">Trotzdem entscheiden</button></div></div>` : ''}
       <div id="edopts" ${miss.length ? 'hidden' : ''}><p class="note">Du entscheidest einmal, danach kommt die Auflösung.</p><div class="flopts">${optBtns(FL_OPTS, 'ed')}</div></div>
@@ -1145,14 +1146,14 @@ window.ET = window.ET || {};
     if (!needED() || !FL_NAME[k]) return;
     const c = CASE, r = RUN, d = $('#edlg'); r.ed = k; r.edHint = 1;
     const a = judgeFL(c, r), b = judgeED(c, r);
-    logIt(b.ok ? 'info' : 'err', 'Einschätzung nach xABCDE', b.why, { ed: 1 });
+    logIt(b.ok ? 'info' : 'err', EDL, b.why, { ed: 1 });
     if (!a.ok) logIt('err', 'Dein Ersteindruck', a.why, { ed: 1 });
     r.shown = r.log.length;   // steht im Dialog – keine zweite Einblendung
     updatePlay();
     const li = (n, x) => `<li class="${x.ok ? 'ok' : 'no'}"><span class="ic" aria-hidden="true">${x.ok ? '✓' : '✗'}</span><span><b>${n}</b><span class="why">${esc(x.why)}</span></span></li>`;
     d.innerHTML = `<form method="dialog" class="ho edf">
       <header class="hohead"><h2 tabindex="-1">Auflösung: ${esc(FL_NAME[c.krit])}</h2><button class="dx" value="cancel" aria-label="Schließen">×</button></header>
-      <ul class="checks edres">${li('Nach dem xABCDE', b)}${li('Ersteindruck', a)}</ul>
+      <ul class="checks edres">${li('Nach dem <c>ABCDE', b)}${li('Ersteindruck', a)}</ul>
       <p class="ednext"><b>Das heißt für dich:</b> ${FL_NEXT[c.krit]}</p>
       <div class="row end"><button class="btn primary" value="ok" id="edGo">${then ? 'Weiter zur Übergabe' : 'Weiter versorgen'}</button></div>
     </form>`;
@@ -1268,7 +1269,7 @@ window.ET = window.ET || {};
       const dr = $('#logdrop');
       if (!dr.hidden) { dr.innerHTML = r.log.map(l => `<li class="${l.kind}"><span class="m">${pad2(l.m)}′</span><span>${l.b ? `<b>${esc(ET.mitPunkt(l.b))}</b> ` : ''}${esc(l.x)}</span></li>`).join('') || '<li>Noch keine Maßnahmen.</li>'; dr.scrollTop = dr.scrollHeight; }
     }
-    $$('#log [data-ekg]').forEach(b => b.onclick = () => { const t = $('#twelve'); t.open = true; t.scrollIntoView({ behavior: 'smooth', block: 'center' }); });
+    $$('#log [data-ekg]').forEach(b => b.onclick = () => { const t = $('#twelve'); t.open = true; t.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' }); });
     // Rückmeldung auf dem Bildschirm: was die letzte Maßnahme ergeben hat
     const neu = r.log.slice(fresh); r.shown = r.log.length;
     const fb = $('#fbt');
@@ -1341,7 +1342,7 @@ window.ET = window.ET || {};
   // Befunde aus dem Einsatz (Untersuchung, Anamnese, Lage) – Score-Dialog und Übergabe (Kritik 13, F3)
   function findsOf() {
     const scLabels = ACTIONS.filter(x => x.g === 'sc').map(x => x.l);
-    return RUN.log.filter(l => (l.kind === 'info' || l.kind === 'event') && l.b && !['Dosis', 'Fehler', 'Hinweis', 'Schema', 'Deine Einschätzung', 'Einschätzung nach xABCDE', 'Dein Ersteindruck'].includes(l.b) && !scLabels.includes(l.b) && !/bereits erledigt/.test(l.x));
+    return RUN.log.filter(l => (l.kind === 'info' || l.kind === 'event') && l.b && !['Dosis', 'Fehler', 'Hinweis', 'Schema', 'Deine Einschätzung', EDL, 'Einschätzung nach xABCDE', 'Dein Ersteindruck'].includes(l.b) && !scLabels.includes(l.b) && !/bereits erledigt/.test(l.x));
   }
   function hoBefunde() {
     const bf = findsOf(), ek = (RUN.ekgs || []).slice(-1), mv = $('#minivit');
@@ -1454,7 +1455,7 @@ window.ET = window.ET || {};
     else if (c.krit && (firstLook() || r.fl != null)) {
       const a = judgeFL(c, r), al = c.alarm.replace(/^[^:]+:\s*/, '');
       items.push({ label: 'Ersteindruck', pts: a.ok ? 1 : 0, max: 1, why: a.why, q: `${al} ${c.scene} – Ersteindruck: potenziell kritisch oder potenziell nicht kritisch?` });
-      if (firstLook() || r.ed != null) { const b = judgeED(c, r); items.push({ label: 'Einschätzung nach xABCDE', pts: b.ok ? 2 : 0, max: 2, why: b.why, q: `${c.dx.opts[c.dx.ok]}: nach dem xABCDE kritisch, zeitkritisch oder nicht kritisch – und warum?` }); }
+      if (firstLook() || r.ed != null) { const b = judgeED(c, r); items.push({ label: EDL, pts: b.ok ? 2 : 0, max: 2, why: b.why, q: `${c.dx.opts[c.dx.ok]}: nach dem <c>ABCDE kritisch, zeitkritisch oder nicht kritisch – und warum?` }); }
     }
     if (c.lag && !scored(c.lag.ok)) { const ok = c.lag.ok.some(isDone); items.push({ label: 'Lagerung', pts: ok ? 2 : 0, max: 2, why: ok ? '' : 'Richtig: ' + c.lag.ok.map(i => ACT[i] ? ACT[i].l : i).join(' oder ') + '.' }); }
     if (!scored(['sampler'])) { const ok = isDone('sampler'); items.push({ label: 'SAMPLER-Anamnese', pts: ok ? 2 : 0, max: 2, why: ok ? '' : 'Jeder Einsatz braucht eine SAMPLER-Anamnese – beim bewusstlosen Patienten als Fremdanamnese.' }); }
@@ -1487,14 +1488,14 @@ window.ET = window.ET || {};
     const items = evaluate();
     // Kritik 10, F11: ohne echte Versorgung (< 2 Maßnahmen) kein Versäumtes als Lückenkarte – sonst landen 8 Karten für einen leeren Fall in der Wissenslücke;
     // echte Fehler (falscher Ersteindruck, gewählte Diagnose / Ziel falsch, Fehler im Protokoll) zählen weiter
-    const fewActs = actsDone(r) < 2, chosen = (i) => (i.label === 'Ersteindruck' && r.fl != null) || (i.label === 'Einschätzung nach xABCDE' && r.ed != null) || (i.label === 'Verdachtsdiagnose' && r.dx != null) || (i.label === 'Transportziel' && r.tg != null);
+    const fewActs = actsDone(r) < 2, chosen = (i) => (i.label === 'Ersteindruck' && r.fl != null) || (i.label === EDL && r.ed != null) || (i.label === 'Verdachtsdiagnose' && r.dx != null) || (i.label === 'Transportziel' && r.tg != null);
     {
       const dxN = c.dx.opts[c.dx.ok], src = 'Fall: ' + c.title, top = 'Fall „' + c.title + '“';
       items.forEach(i => {
-        if (i.ed || i.od || i.pts >= i.max || (fewActs && !chosen(i))) return;   // i.ed: dieselbe Lücke wie „Einschätzung nach xABCDE“; i.od: der Dosisfehler hat unten seine eigene Karte
+        if (i.ed || i.od || i.pts >= i.max || (fewActs && !chosen(i))) return;   // i.ed: dieselbe Lücke wie EDL; i.od: der Dosisfehler hat unten seine eigene Karte
         if (i.label === 'Verdachtsdiagnose') gapAdd(`f:${c.id}:dx`, { src, top, front: `${c.alarm.replace(/^[^:]+:\s*/, '')} – Welche Verdachtsdiagnose?`, back: `<p><b>${esc(dxN)}</b></p>${listHTML((c.teach || []).slice(0, 3))}` });
         else if (i.label === 'Transportziel') gapAdd(`f:${c.id}:tg`, { src, top, front: `${dxN}: Welches Transportziel?`, back: `<p><b>${esc(TARGETS[c.target])}</b></p>` });
-        else gapAdd(`f:${c.id}:${hashId(i.label)}`, { src, top, front: i.q || `${dxN}: ${i.label} – ${i.why ? 'was und warum?' : 'was gehört dazu?'}`, back: gapBack(c, i) });
+        else gapAdd(`f:${c.id}:${hashId(i.label.replace('<c>ABCDE', 'xABCDE').replace('vorangemeldet', 'voranmeldet'))}`, { src, top, front: i.q || `${dxN}: ${i.label} – ${i.why ? 'was und warum?' : 'was gehört dazu?'}`, back: gapBack(c, i) });
       });
       r.errs.forEach(e => gapAdd(`f:${c.id}:e:${hashId(e.t + e.w)}`, { src, top, front: `${dxN}: Was ist bei „${e.t}“ zu beachten?`, back: `<p>${esc(e.w)}</p>` }));
     }

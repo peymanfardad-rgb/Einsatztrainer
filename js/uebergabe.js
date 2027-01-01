@@ -69,7 +69,7 @@ window.ET = window.ET || {};
     const acts = (r.acts || []).filter(x => !NO_H.has(x.id) && ACT[x.id] && ACT[x.id].g !== 'sc');
     const hand = acts.length ? acts.map(x => `Min. ${x.m}: ${x.lab}${x.fd ? ` (${x.fd})` : ''}`) : ['keine Maßnahmen durchgeführt'];
     const omit = (c.score || []).filter(i => i.none && !i.none.some(id => r.done && r.done[id] != null)).map(i => i.l);
-    if (omit.length) hand.push(`bewusst unterlassen: ${omit.join('; ')}`);
+    if (omit.length) hand.push(`bewusst entschieden: ${omit.map(x => x.replace(/^(Kein|Nicht|Sitzend)/, (w) => w.toLowerCase())).join('; ')}`);
     // Anamnese
     const sa = parseSampler((c.res || {}).sampler);
     const anam = sa.rest ? [sa.rest] : [`Allergien: ${sa.A || 'keine bekannt'}`, `Medikation: ${sa.M || 'keine bekannt'}`, `Vorerkrankungen: ${sa.P || 'keine bekannt'}`].concat(sa.R ? [`Risikofaktoren: ${sa.R}`] : []);

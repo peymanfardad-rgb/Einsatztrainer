@@ -3,6 +3,7 @@
  * Die behaltene Karte erscheint in JEDEM Themenfeld / Deck der Gruppe, im gemischten Plan einmal; Lernstand:
  * der stärkere bleibt (mehr Wiederholungen, bei Gleichstand späteres Fälligkeitsdatum). Quizfragen bleiben alle.
  * Behalten wird die Karte mit SAA/BPR-Wortlaut bzw. der vollständigsten Rückseite.
+ * Gleiche Quizfrage in zwei Themenfeldern: nur einmal anlegen und das zweite Unterthema als 7. Feld nennen (['tf4-ekg'], js/luecken.js QUIZ_ALT).
  * Ändert sich der Text einer Karte, ändert sich ihre id → der Selbsttest (8zy) meldet ids, die es nicht mehr gibt.
  */
 window.ET_KARTEN_GLEICH = [
@@ -10,12 +11,11 @@ window.ET_KARTEN_GLEICH = [
   ['kqq66s28', 'kq1clmo2', 'kq1dt3rmc'],     // Silent Chest
   ['kt1tkrrcl', 'kq5tm4i4', 'kq1dywox'],     // Lagekontrolle Tubus / EGA: sicher nur Kapnografie
   ['kqaqkov8', 'kqpp5biq'],                 // Kardiales Lungenödem: Zeichen
-  ['kquafz7p', 'kqgwvyde'],                  // EKG bei Hyperkaliämie (mit P-Verlust, Sinuswelle)
   ['ktoq82hz', 'kq14wfgwf'],                 // Instabilitätszeichen Brady / Tachy (BPR, mit HF < 40)
   ['kq1w9t0ey', 'kqfoap6g'],                 // Status epilepticus
   ['kq1t0i0vm', 'kq1qwxe0x', 'kq1smcs2p'],   // Beckenschlinge (SAA)
   ['ktg35tzi', 'kqzf5i4g', 'kqd4ra8', 'kt1xiy1pp'],   // tödliche Trias (mit < 35 °C + Maßnahmen)
-  ['kqcwhpku', 'kq10ofb8q', 'ktv7ev7m'],     // Cushing-Trias
+  ['kqcwhpku', 'ktv7ev7m'],                  // Cushing-Trias
   ['kq1bj0j9w', 'kqk2v1x2'],                 // DMS vor / nach Schienung
   ['kqt8olee', 'kq1ns206i'],                 // zerebraler Perfusionsdruck
   ['kt1m2f8ld', 'kqa9la7c'],                 // Voranmeldung

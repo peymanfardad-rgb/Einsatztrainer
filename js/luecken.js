@@ -13,6 +13,18 @@ window.ET = window.ET || {};
   const DAY = 864e5;
   const gid = (key) => 'gap:' + key;
   const isGap = (x) => x.deck === 'luecke';
+  // 1.224.0: zusammengelegte Quizfragen (7. Feld in ET_LERN.fragen = weitere Unterthemen) – Lernstand, Lücke und Plan der alten Frage gehen auf die behaltene über
+  const QUIZ_ALT = {};
+  ((window.ET_LERN || {}).fragen || []).forEach(([sub, q, , , , , auch]) => (auch || []).forEach(s => { QUIZ_ALT['q' + ET.hashId(s + q)] = 'q' + ET.hashId(sub + q); }));
+  ET.quizUmzug = () => { let neu = false;
+    Object.entries(QUIZ_ALT).forEach(([o, n]) => {
+      const a = P.lern[o], b = P.lern[n], g = P.gaps['q:' + o];
+      if (a) { if (!b || a.r + a.w > b.r + b.w) P.lern[n] = a; delete P.lern[o]; neu = true; }
+      if (g) { if (!P.gaps['q:' + n]) P.gaps['q:' + n] = g; delete P.gaps['q:' + o]; neu = true; }
+      S.alias({ [gid('q:' + o)]: gid('q:' + n) });
+    });
+    if (neu) save(); };
+  ET.quizUmzug(); ET.QUIZ_ALT = QUIZ_ALT;
   // Wissenslücke-Karten beim FSRS-Register anmelden (nie „neu“, jede Karte ihre eigene Gruppe)
   const gapSync = () => Object.keys(P.gaps).forEach(k => S.register('luecke', [{ id: gid(k), grp: gid(k), noNew: true }]));
   gapSync();
@@ -63,7 +75,7 @@ window.ET = window.ET || {};
     }
     if (!EKG.INFARCT[k]) return null;
     const ks = shuffle(Object.keys(EKG.INFARCT));
-    return { q: 'Welcher Infarkt ist das?', twelve: k, o: ks.map(x => EKG.INFARCT[x].name), k: [ks.indexOf(k)] };
+    return { q: 'Welcher Infarkt ist das?', twelve: k, o: ks.map(x => EKG.INFARCT[x].wahl || EKG.INFARCT[x].name), k: [ks.indexOf(k)] };
   }
   // Quizfrage als „custom“-Karte für die Lernansicht (js/karten.js): make() → { html, bind(root), check() → { ok, html } }
   const quizCustom = (key, g) => ({

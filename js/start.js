@@ -117,7 +117,7 @@ window.ET = window.ET || {};
     ${welcome ? '' : `<div class="homegrid">${ptag ? ET.planTag(tl) : todayHTML(false, firstBtn ? `#/fall/${firstCase.id}` : null, !!(pn && !pn.fertig))}
     ${ptag && tl === 0 ? '' : reviewHTML()}</div>`}
     ${!welcome && plan && !ptag ? `<div class="row qact qlater">${sv ? '' : firstBtn.replace('btn primary', 'btn') || (lastCase ? `<a class="btn big" href="#/fall/${lastCase.id}" id="lastCase"><span>${retry ? 'Nochmal' : 'Letzter Fall'}: ${esc(lastCase.title)}</span></a>` : '')}<a class="btn big" href="#/fall/zufall" id="heroDice" title="Zufälliger Fall ohne Titel und Diagnose">Zufallsfall</a></div>` : ''}
-    ${welcome || !(ET.backupDue && ET.backupDue()) ? '' : `<div class="homeprof">${ET.hubRows([['#/profil', '💾', 'Lernstand sichern', 'Letzte Sicherung fehlt oder ist älter als 7 Tage – eine Datei genügt, z.B. per Messenger an dich selbst.', null, 'hl']])}</div>`}
+    ${welcome || !(ET.backupDue && ET.backupDue()) ? '' : `<div class="homeprof">${ET.hubRows([['#/profil', '💾', 'Lernstand sichern', 'Letzte Sicherung fehlt oder ist älter als 7 Tage – eine Datei genügt, z. B. per Messenger an dich selbst.', null, 'hl']])}</div>`}
 `;
     if (PLAN) PLAN.bind();
     if ($('#heroDice')) $('#heroDice').onclick = () => { if (ET.fcNewBlind) ET.fcNewBlind(); };   // immer ein neuer Zufallsfall

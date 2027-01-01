@@ -55,7 +55,7 @@
         opqrst: 'O: schlagartig beim Pressen. P: nichts lindert. Q: „als würde der Kopf platzen“. R: ganzer Kopf. S: NRS 7. T: seit 25 min.',
         na: 'Notarzt nachgefordert: Bewusstseinsminderung, Anisokorie, Antikoagulation.',
         rsi_vorb: 'Narkose und Intubation für den Notarzt vorbereitet (fallender GCS, Aspirationsgefahr, beginnende Einklemmung).',
-        voranmeldung: 'Klinik mit Neurochirurgie, 24/7-CT und Stroke Unit voranmeldet: V. a. intrazerebrale Blutung unter Apixaban, Beginn vor 25 min, RR 235/125, GCS fallend, Anisokorie.'
+        voranmeldung: 'Klinik mit Neurochirurgie, 24/7-CT und Stroke Unit vorangemeldet: V. a. intrazerebrale Blutung unter Apixaban, Beginn vor 25 min, RR 235/125, GCS fallend, Anisokorie.'
       },
       events: [
         { t: 9, text: 'Beim Umlagern erbricht der Patient schwallartig. Er reagiert nicht mehr auf Ansprache, die Augen bleiben zu, auf Schmerzreiz streckt er Arme und Beine. Die rechte Pupille ist jetzt weit und lichtstarr, die Atmung wird unregelmäßig mit Pausen.' }
@@ -71,7 +71,7 @@
         { l: 'RR nicht zu tief gesenkt', keep: { k: 'rrs', min: 170 }, pts: 1, why: 'Bei Hirndruck braucht das Gehirn den Perfusionsdruck (CPP = MAP − ICP).' },
         { l: 'Beatmung bei Einklemmung', any: ['beutel'], pts: 2, by: 14, why: 'AF 7 mit Pausen, SpO₂ fällt: assistierte Beutel-Masken-Beatmung, Normoventilation (etCO₂ 35–45).' },
         { l: 'Kein ASS, Heparin, Nitro, Morphin', none: ['ass', 'heparin', 'nitro', 'morphin'], pts: 1, why: 'Blutung + Antikoagulation; Nitro KI bei Hirndruck; Morphin KI bei Sopor / Koma.' },
-        { l: 'Narkose vorbereitet, Klinik voranmeldet', all: ['rsi_vorb', 'voranmeldung'], pts: 1, why: 'Neurochirurgie + CT sofort, Antikoagulans und Einnahmezeit melden (Antagonisierung).' }
+        { l: 'Narkose vorbereitet, Klinik vorangemeldet', all: ['rsi_vorb', 'voranmeldung'], pts: 1, why: 'Neurochirurgie + CT sofort, Antikoagulans und Einnahmezeit melden (Antagonisierung).' }
       ],
       dx: { opts: ['Intrazerebrale Blutung unter Antikoagulation mit Hirndruckzeichen', 'Ischämischer Schlaganfall', 'Hypertensive Enzephalopathie ohne Blutung', 'Postiktaler Zustand nach Krampfanfall', 'Hypoglykämie'], ok: 0, pts: 3 },
       target: 'neurochir', targetPts: 3,

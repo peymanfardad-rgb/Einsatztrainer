@@ -86,7 +86,7 @@ window.ET = window.ET || {};
           ${can && !cfg.noSingle ? `<div class="row"><a class="btn primary sm" href="#${cfg.base}/karten/${it.id}">${esc(cfg.learnLabel)}</a><span class="note">${ln} Karten · freies Üben</span></div>` : ''}${body(it, list.length === 1 || (nm(it) && nNm <= 2))}</details>`; };
         // cfg.groups(list) → [{ name, items }]: Ordner (z.B. Krankheitsbilder nach Block); bei Suche flache Liste
         const groups = cfg.groups && !q ? cfg.groups(list) : null;
-        $('#items').innerHTML = (groups ? groups.map(g => `<details class="panel folder dfold" ${g.open ? 'open' : ''}><summary><span class="fic" aria-hidden="true">${ET.ico(g.icon)}</span><h2 class="hb">${esc(g.name)}</h2><span class="note">${g.items.length}</span></summary><div class="drugs">${g.items.map(itemHTML).join('')}</div></details>`).join('')
+        $('#items').innerHTML = (groups ? groups.map(g => `<details class="panel folder dfold" ${g.open ? 'open' : ''}><summary><span class="fic" aria-hidden="true">${ET.ico(g.icon)}</span><h2 class="hb">${esc(g.name)}</h2><span class="note">${g.items.length} ${g.items.length === 1 ? cfg.one : cfg.many}</span></summary><div class="drugs">${g.items.map(itemHTML).join('')}</div></details>`).join('')
           : list.map(itemHTML).join('')) || srch.noneHTML(IDX, q, /\s/.test(q) ? 'Weniger Wörter versuchen.' : 'Andere Schreibweise versuchen.', [srch.searchIndex()]);
         srch.bindSugg($('#items'), $('#q'), draw);
         const fill = (el) => { const z = el.querySelector(':scope > [data-lazy]'), it = z && cfg.items.find(x => x.id === z.dataset.lazy); if (it) z.outerHTML = full(it); };
@@ -149,12 +149,15 @@ window.ET = window.ET || {};
   const bprHTML = (b) => !b || !b.length ? '<p class="note">In keinem BPR-Ablauf genannt.</p>'
     : `<ul class="bpr">${b.map(x => `<li><span class="area a-${x.area === 'Krankheitsbild' ? 'kb' : x.area === 'Leitsymptom' ? 'ls' : 'ks'}">${esc(x.area)}</span><span><b>${esc(x.t)}</b>${x.note ? ` <span class="muted">– ${esc(x.note)}</span>` : ''}</span><span class="pg">S. ${x.s}</span></li>`).join('')}</ul>`;
   const hasVal = (v) => v && (!Array.isArray(v) || v.length) && !(Array.isArray(v) ? v.length === 1 && /^entfällt/i.test(v[0]) : /^entfällt/i.test(v));
+  // Kritik 22, F28: Felder, in denen die SAA nur „entfällt“ sagt, stehen zusammen in einer ruhigen Zeile statt in roten und ockerfarbenen Kästen
+  const ENTF = { ki: 'Kontraindikationen', vorsicht: 'Nutzen-/Risiko-Abwägung', alter: 'Altersgrenze' }, entf = (v) => /^entfällt\.?$/i.test(String(Array.isArray(v) ? v.length === 1 ? v[0] : '' : v || '').trim());
+  const entfHTML = (d, skip) => { const l = Object.keys(ENTF).filter(k => !skip.includes(k) && entf(d[k])).map(k => ENTF[k]); return l.length ? `<p class="note">Laut SAA entfällt: ${l.join(', ')}.</p>` : ''; };
   // noCombo: Kombinationen nicht anzeigen (der Einsatz-Tab zeigt sie selbst weiter oben)
   const drugFacts = (d, noCombo, skip = []) => `<div class="dfacts">
     ${d.wirkstoff ? `<div class="dmeta"><span><b>Wirkstoff:</b> ${esc(d.wirkstoff)}</span>${d.konz ? `<span><b>Konzentration:</b> ${esc(d.konz)}</span>` : ''}<span><b>Gruppe:</b> ${esc(d.gruppe)}</span></div>` : ''}
     ${noCombo !== true && ET.comboHTML ? ET.comboHTML(d.id, ET.einsatzLink) + `<p class="note"><a href="#/einsatz/${d.id}">Dosis für einen Patienten berechnen (Tab Einsatz) →</a></p>` : ''}
     <section class="df df-bpr"><h3>Krankheitsbilder (BPR)</h3>${bprHTML(d.bpr)}</section>
-    ${DRUG_FIELDS.filter(([k]) => !skip.includes(k) && d[k] != null && (Array.isArray(d[k]) ? d[k].length : d[k])).map(([k, l]) => `<section class="df df-${k}"><h3>${l}</h3>${listHTML(d[k])}</section>`).join('')}
+    ${entfHTML(d, skip)}${DRUG_FIELDS.filter(([k]) => !skip.includes(k) && d[k] != null && !(ENTF[k] && entf(d[k])) && (Array.isArray(d[k]) ? d[k].length : d[k])).map(([k, l]) => `<section class="df df-${k}"><h3>${l}</h3>${listHTML(d[k])}</section>`).join('')}
     ${(window.ET_RTW && ET_RTW.drugs[d.id] && !skip.includes('rtw')) ? `<p class="note rtwnote">🚑 <b>${esc(ET_RTW.name)}:</b> ${esc(ET_RTW.drugs[d.id])}${(ET_RTW.alt || {})[d.id] ? ` ${esc(ET_RTW.alt[d.id].l)}: ${esc(ET_RTW.alt[d.id].ids.map(i => (DRUGS.find(x => x.id === i) || {}).name || i).join(', '))}.` : ''} <span class="muted">(Bestückungsliste, keine SAA-Regel)</span></p>` : ''}
     ${d.s ? `<p class="note">Quelle: ${esc(window.ET_DRUGS_SOURCE || '')}, SAA S. ${d.s}</p>` : ''}</div>`;
   const DRUG_ASK = [['bpr', 'In welchen Krankheitsbildern (BPR) wird das Medikament eingesetzt'], ['ind', 'Indikationen'], ['dosis', 'Dosierung'], ['ki', 'Keine Anwendung, wenn …'], ['vorsicht', 'Nutzen-/Risiko-Abwägung, wenn …'], ['alter', 'Altersbegrenzung'], ['uaw', 'Unerwünschte Wirkungen'], ['bes', 'Besonderheiten'], ['gruppe', 'Arzneimittelgruppe'], ['konz', 'Konzentration']];
@@ -162,7 +165,7 @@ window.ET = window.ET || {};
     key: 'med', base: '/medikamente', title: 'Medikamente', one: 'Medikament', many: 'Medikamente',
     items: DRUGS.slice().sort((a, b) => a.name.localeCompare(b.name, 'de')),
     intro: () => `${DRUGS.length} Medikamente (SAA/BPR 2025) – nachschlagen oder mit Karteikarten lernen.`,
-    searchPh: 'Suchen, z.B. Ketamin', pickLabel: 'Ein Medikament lernen', learnLabel: 'Nur dieses Medikament lernen',
+    searchPh: 'Suchen, z. B. Ketamin', pickLabel: 'Ein Medikament lernen', learnLabel: 'Nur dieses Medikament lernen',
     sub: (d) => d.gruppe, details: drugFacts,
     // eine Seite je Medikament: Einsatz (Nachschlagen + Dosisrechner, unten „Üben“) – #/medikamente(/zeige/<id>) leitet dorthin um
     redirect: (id) => '#/einsatz' + (id && DRUGS.some(d => d.id === id) ? '/' + id : ''), home: '#/einsatz',
@@ -192,7 +195,7 @@ window.ET = window.ET || {};
     key: 'score', base: '/score', title: 'Scores & Schemata', one: 'Score', many: 'Scores',
     items: SCORES,
     intro: () => `${SCORES.length} Schemata und Scores nach „${esc(window.ET_SCORES_SOURCE || '')}“. Bei Abweichungen gilt die SAA/BPR 2025.`,
-    searchPh: 'Suchen, z.B. Sepsis', pickLabel: 'Einen Score lernen', learnLabel: 'Nur diesen Score lernen',
+    searchPh: 'Suchen, z. B. Sepsis', pickLabel: 'Einen Score lernen', learnLabel: 'Nur diesen Score lernen',
     sub: (s) => s.kurz || '', details: scoreFacts,
     // eine Seite je Score: Einsatz → Scores & Schemata (Rechner + Bedeutung, unten „Üben“) – #/score(/zeige/<id>) leitet dorthin um
     redirect: (id) => id && SCORES.some(s => s.id === id) ? scoreHref(id) : '#/einsatz-scores', home: '#/einsatz-scores',
@@ -233,14 +236,14 @@ window.ET = window.ET || {};
     key: 'leit', base: '/leitsymptome', title: 'Leitsymptome', one: 'Leitsymptom', many: 'Leitsymptome',
     items: LS_ITEMS,
     intro: () => `${LS_ITEMS.length} BPR-Pfade (SAA/BPR 2025): Vorgehen, Tabellen, Merke.`,
-    searchPh: 'Suchen, z.B. Synkope', pickLabel: 'Ein Leitsymptom lernen', learnLabel: 'Nur dieses Leitsymptom lernen',
+    searchPh: 'Suchen, z. B. Synkope', pickLabel: 'Ein Leitsymptom lernen', learnLabel: 'Nur dieses Leitsymptom lernen',
     sub: (a) => a.kurz || '', details: algoFacts, questions: algoQ, lookup: true, links: lsLinks
   });
   makeDeck({
     key: 'rea', base: '/reanimation', title: 'Reanimation', one: 'Pfad', many: 'Pfade',
     items: REA_ITEMS,
     intro: () => `${REA_ITEMS.length} Pfade: ALS, PLS, Neugeborene, Post-ROSC (SAA/BPR 2025).`,
-    searchPh: 'Suchen, z.B. Amiodaron', pickLabel: 'Einen Pfad lernen', learnLabel: 'Nur diesen Pfad lernen',
+    searchPh: 'Suchen, z. B. Amiodaron', pickLabel: 'Einen Pfad lernen', learnLabel: 'Nur diesen Pfad lernen',
     sub: (a) => a.kurz || '', details: algoFacts, questions: algoQ, lookup: true, links: reaLinks,
     uebenExtra: () => '<a class="btn sm" href="#/reanimation/megacode" id="megaLink">Megacode (Training)</a>'
   });

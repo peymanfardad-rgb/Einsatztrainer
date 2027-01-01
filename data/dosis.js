@@ -30,7 +30,7 @@
   const under = (p, y, txt) => p.age < y ? (txt || `keine Anwendung bei Pat. < ${y} Jahren`) : '';
   const underKg = (p, kg, txt) => p.kg < kg ? (txt || `keine Anwendung bei Pat. < ${kg} kgKG`) : '';
   const pregKI = (p) => p.preg ? 'Schwangerschaft: keine Anwendung' : '';
-  const ageTxt = (a) => a < 1 ? `${Math.round(a * 12)} Monate` : `${n(Math.floor(a))} Jahre`;
+  const ageTxt = (a) => a < 1 || (a < 2 && a % 1) ? `${Math.round(a * 12)} ${Math.round(a * 12) === 1 ? 'Monat' : 'Monate'}` : a === 1 ? '1 Jahr' : `${n(Math.floor(a * 10 + 1e-6) / 10)} Jahre`;
   const NOREP = null;
   // Erwachsener oder Kind? Häkchen „Kind“ (p.kid) hat Vorrang, sonst entscheidet das Alter (< 18 Jahre = Kind)
   const adult = (p) => p.kid != null ? !p.kid : p.age >= 18;

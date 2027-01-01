@@ -175,7 +175,7 @@ details.panel[open]>summary::after{transform:rotate(180deg)}
 .log li{display:grid;grid-template-columns:38px 1fr;gap:8px;font-size:.92rem;padding:7px 9px;border-radius:8px;background:var(--surface-2)}
 .log li.empty{display:block;background:none;color:var(--muted)}
 .log .m{font-family:ui-monospace,Consolas,monospace;color:var(--muted);font-size:.82rem;padding-top:1px}
-.log li.event{background:var(--surface-2);box-shadow:inset 3px 0 0 var(--muted)}   /* Kritik 10, F13: Lagemeldung ohne Blau (Blau = antippbar) */
+.log li.event{background:var(--surface);border:1px solid var(--line);padding:6px 8px}   /* Kritik 10, F13: Lagemeldung ohne Blau (Blau = antippbar); Kritik 22, F65: Rahmen statt Balken links */
 .log li.warn{background:var(--warn-soft)}
 .log li.err{background:var(--bad-soft)}
 
@@ -480,7 +480,7 @@ details.ind .drug{background:var(--surface)}
 .logdrop{flex:1 1 100%;max-height:45vh;overflow:auto;margin:0;padding:6px;list-style:none;display:grid;gap:6px;background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.18)}
 .logdrop[hidden]{display:none}
 .logdrop li{display:grid;grid-template-columns:38px 1fr;gap:8px;font-size:.88rem;padding:6px 8px;border-radius:8px;background:var(--surface-2)}
-.logdrop li.warn{background:var(--warn-soft)} .logdrop li.err{background:var(--bad-soft)} .logdrop li.event{background:var(--surface-2);box-shadow:inset 3px 0 0 var(--muted)}
+.logdrop li.warn{background:var(--warn-soft)} .logdrop li.err{background:var(--bad-soft)} .logdrop li.event{background:var(--surface);border:1px solid var(--line);padding:5px 7px}
 .logdrop .m{font-family:ui-monospace,Consolas,monospace;color:var(--muted);font-size:.8rem}
 /* ===== UX-Überarbeitung 1.30: kompaktere Kacheln, Ordnerzeilen, Startseite ===== */
 
@@ -678,7 +678,6 @@ details.lsec>summary::after{justify-self:end}
 .ho .dx{flex:none;width:44px;height:44px;margin:-8px -8px 0 0;border:0;border-radius:8px;background:transparent;color:var(--muted);font-size:1.7rem;line-height:1;cursor:pointer}
 .ho .dx:hover,.ho .dx:focus-visible{background:var(--surface-2);color:var(--ink)}
 .dose .dpat{margin:-4px 0 0;padding:0;background:none;color:var(--muted);font-size:.9rem}
-.dose .dpat span{opacity:.85}
 .dose .dpick{border:0;padding:0;margin:0}
 .dose .dpick legend{padding:0;margin-bottom:6px;font-weight:650;font-size:.88rem}
 .dose .dpick .note{margin:6px 0 0}
@@ -869,7 +868,7 @@ details.tffold[open]>summary::after{transform:rotate(180deg)}
 .uehelp ul{margin:4px 0 8px;padding-left:20px}
 /* EKG-Ausdrucke im Fall (1.74): neuester offen, ältere zugeklappt */
 .ekgp{margin-top:10px}
-.ekgp h4{margin:0 0 6px}
+.ekgp h2{margin:0 0 6px;font-size:1rem}
 details.ekgp{border:1px solid var(--line);border-radius:12px;padding:8px 10px;background:var(--surface-2)}
 details.ekgp>summary{cursor:pointer;font-weight:600}
 details.ekgp[open]>summary{margin-bottom:8px}
@@ -1765,7 +1764,7 @@ body.playing .flpanel > p{font-size:.95rem}
 .hobef{margin:0 0 12px}
 .hobef .hovit{margin:0 0 10px}
 .hobef .ekgp{margin:0 0 10px}
-.hobef .ekgp h4{font-size:.9rem;margin:0 0 4px}
+.hobef .ekgp h2{font-size:.9rem;margin:0 0 4px}
 #nextcase{white-space:normal;text-align:left}
 
 /* ===== Polish nach Kritik 12 (1.140.1) ===== */
@@ -1773,11 +1772,11 @@ body.playing .flpanel > p{font-size:.95rem}
 html{scrollbar-gutter:stable}
 @media (min-width:1000px){body.read .top .wrap,body.read footer.site .wrap{max-width:1080px}}
 /* Fälle-Ordner auf dem Handy: Name in einer Zeile, Zahlen darunter */
-@media (max-width:559px){
-  #folders details.folder>summary,#szfolders details.folder>summary{flex-wrap:wrap;row-gap:0}
-  #folders details.folder>summary .note,#szfolders details.folder>summary .note{order:3;flex:0 0 100%;max-width:none;text-align:left;padding-left:44px;margin-top:-6px}
-  #folders details.folder>summary .hb,#szfolders details.folder>summary .hb{flex:1 1 0}
-  #folders details.folder>summary::after,#szfolders details.folder>summary::after{order:2}
+@media (max-width:559px){   /* seit 1.224.0 für alle Ordner (Einsatz, Scores, Invasiv, Krankheitsbilder, Profil): gleiche Kopfzeile, nichts bricht mehr neben dem Namen um */
+  :is(.folders,#app) details.folder>summary{flex-wrap:wrap;row-gap:0}
+  :is(.folders,#app) details.folder>summary .note{order:3;flex:0 0 100%;max-width:none;text-align:left;padding-left:44px;margin-top:-6px}
+  :is(.folders,#app) details.folder>summary .hb{flex:1 1 0}
+  :is(.folders,#app) details.folder>summary::after{order:2}
 }
 .ffilt .chip{padding:8px 12px}
 
@@ -1934,8 +1933,8 @@ details.kbvoll{border:0;border-top:1px solid var(--line);border-radius:0;padding
 .pdate .ptxt{flex:1;min-width:0}.pdate .why{display:block;color:var(--muted);font-size:.86rem}
 .pedit{color:var(--accent);font-weight:650}
 .pdate input[type=date]{min-height:44px;border-radius:8px;border:1px solid var(--field);background:var(--surface);color:var(--ink);font:inherit;padding:0 10px}
-.ptimes{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.ptime{flex-direction:column;align-items:flex-start;gap:0;min-height:60px;padding:8px 14px;text-align:left;white-space:normal;line-height:1.3}
+.ptimes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.ptime{flex-direction:column;align-items:flex-start;gap:0;min-width:0;min-height:60px;padding:8px 14px;text-align:left;white-space:normal;line-height:1.3}.ptime>*{max-width:100%;overflow-wrap:break-word;hyphens:auto}
 .ptime span{font-size:.86rem;font-weight:400;color:var(--muted)}
 @media (min-width:760px){.ptimes{grid-template-columns:repeat(4,1fr)}}
 .pfacts{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:0 0 8px}.pfacts dt{color:var(--muted)}.pfacts dd{margin:0;font-weight:650}
@@ -2171,8 +2170,8 @@ details.tf>summary{display:grid;grid-template-columns:28px minmax(0,1fr) auto au
   h1{font-size:min(1.65rem,12.5vw)}h2{font-size:min(1.3rem,10.5vw)}.lsec summary b{font-size:min(1.05rem,8vw)}
   .tffold .tfall{grid-template-columns:minmax(0,1fr)}.playbar .logbar{flex:1 1 100%}
   .tabbar .badge{left:auto;right:1px}
-  details.folder>summary,#folders details.folder>summary,#szfolders details.folder>summary{display:grid;grid-template-columns:36px minmax(0,1fr) 1em}details.folder>summary::after{grid-area:1/3}
-  .folder>summary .note,#folders details.folder>summary .note,#szfolders details.folder>summary .note{grid-column:1/-1;max-width:none;text-align:left;margin:0;padding:0}
+  #app details.folder>summary{display:grid;grid-template-columns:36px minmax(0,1fr) 1em}details.folder>summary::after{grid-area:1/3}
+  #app details.folder>summary .note{grid-column:1/-1;max-width:none;text-align:left;margin:0;padding:0}
   .hrow{grid-template-columns:36px minmax(0,1fr) auto}
   .cchip{display:inline-block;padding:10px 12px;white-space:normal}.pin{max-width:100%}.pin input{min-width:0;max-width:100%}.patf label,.dinp{min-width:0;max-width:100%}
   details.lsec>summary{grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"i t c" "n n n" "m m m"}.lsec summary .meter.sm{width:auto}
@@ -2207,3 +2206,28 @@ details.tf>summary{display:grid;grid-template-columns:28px minmax(0,1fr) auto au
 }
 /* F55: Prüfungstag – „Zuerst machen“ unter dem Namen, wenn beides nicht nebeneinander passt (376 px bei normaler Schrift) */
 @media (max-width:23.5em){.pxr:has(>.btn){flex-wrap:wrap}.pxr:has(>.btn) .krq{flex:1 0 calc(100% - 30px);hyphens:auto}.pxr>.btn{margin-left:30px}}
+/* 1.224.0 (Kritik 22, Feinschliff) */
+/* F48: Zurück-Link und Titel stehen auf jeder Seite gleich hoch (wie .crumb) */
+.pagehead>a.btn.ghost:first-child{display:flex;width:fit-content;margin-block:-9px 1px;font-size:.88rem;font-weight:700}
+@media (pointer:coarse){.pagehead>a.btn.ghost:first-child{margin-block:-10px 4px}}
+/* F47: Erklärung mit Vergleichsstreifen auf weißem Grund, Farbe nur am Urteil */
+.fb.no:has(.ekgw){--fbbg:var(--surface);background:var(--surface)}.fb.no:has(.ekgw)>h2{color:var(--bad)}
+/* F57, F69: lange Namen trennen, statt an Pfeil oder Zahl zu stoßen */
+:is(.tf>summary b,.krq b,.folder>summary .hb){min-width:0;overflow-wrap:anywhere;hyphens:auto}
+/* F61: Ziele mindestens 44 px hoch */
+@media (min-width:760px){.nav a{display:inline-flex;align-items:center;min-height:44px;padding-block:0}}
+.lastdeb{display:inline-flex;align-items:center;min-height:44px}.ubf input{min-height:44px}.df-bpr li>a{display:inline-block;padding-block:10px}
+/* F62: kleinste Schrift 12 px */
+.cchip small,.scb.sm small{font-size:.8rem}
+/* F63: Lesezeilen auf breiten Bildschirmen höchstens 72 Zeichen */
+#app :is(.note,.rtwtop p,.dfacts li,.dfacts p,.kbsec p,.psub>p,.lsb>p,.panel>p){max-width:72ch}#app .center :is(.note,p){margin-inline:auto}
+/* F64 */
+.dnote>summary .dnic{align-self:center}
+/* F66: laufender Schnelltest – eine Zeile, und am Seitenende bleibt Platz darunter */
+.exambar{display:flex;align-items:center;justify-content:center;min-height:44px;width:max-content;white-space:nowrap}.exambar[hidden]{display:none}
+body:has(#examBar:not([hidden])) footer.site{margin-bottom:64px}
+/* Abstände: Symbol und Text im Chip, zwei Auswahlreihen untereinander */
+.chip>.ii{margin-right:6px}
+#abpick{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+/* F59: „Bewegung reduzieren“ gilt für alles, auch für später ergänzte Übergänge */
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}

@@ -19,11 +19,12 @@ window.ET = window.ET || {};
   const cardFront = (q) => (window.ET_KARTEN_FRONT || {})[q] || q;
   ET.cardFront = cardFront;
   // 1) eigene Fragen aus data/lernen*.js
-  (L.fragen || []).forEach(([sub, q, o, k, e, src]) => {
+  (L.fragen || []).forEach(([sub, q, o, k, e, src, auch]) => {   // auch: weitere Unterthemen mit derselben Frage (1.224.0)
     if (!SUBS[sub]) return;
+    const subs = auch ? { subs: [sub, ...auch] } : {};
     const id = 'q' + hashId(sub + q);
-    QUIZ.push({ id, sub, q, o, k, e, src: srcName(src) });
-    LCARDS.push({ id: 'k' + id, sub, top: SUBS[sub].name, front: cardFront(q), back: okList(o, k) + (e ? `<p>${esc(e)}</p>` : ''), src: srcName(src) });
+    QUIZ.push({ id, sub, ...subs, q, o, k, e, src: srcName(src) });
+    LCARDS.push({ id: 'k' + id, sub, ...(auch ? { subs: [sub, ...auch] } : {}), top: SUBS[sub].name, front: cardFront(q), back: okList(o, k) + (e ? `<p>${esc(e)}</p>` : ''), src: srcName(src) });
   });
   // 1b) ausgearbeitete Themenfelder (data/themen/tfNN.js): eigene Karteikarten und Lernseiten
   (L.karten || []).forEach(([sub, front, back, src]) => {
@@ -353,7 +354,8 @@ window.ET = window.ET || {};
   route(/^\/lernen\/quiz\/([\w-]+)(?:\/(\d+))?$/, (scope, cnt) => {
     const n = Math.min(+(cnt || 10), 50);
     // Zwischenstand (Kritik 19, F5): je Frage die Reihenfolge r der Antworten; erzeugte Fragen (gen) mit ihren Antworten. Passt der Inhalt nach einem Update nicht mehr, beginnt das Quiz neu
-    const key = `lernen/quiz/${scope}/${n}`, alt = ET.runde.get(key), misch = (x, g, r) => ({ ...x, r, o: r.map(i => g.o[i]), k: r.map((i, j) => g.k.includes(i) ? j : -1).filter(j => j >= 0) });
+    const key = `lernen/quiz/${scope}/${n}`, alt = ET.runde.get(key), hier = (x) => (x.subs || []).find(s => inScope(scope)({ sub: s })) || x.sub,   // Frage mehrerer Unterthemen: das im gewählten Bereich
+      misch = (x, g, r) => ({ ...x, sub: hier(x), r, o: r.map(i => g.o[i]), k: r.map((i, j) => g.k.includes(i) ? j : -1).filter(j => j >= 0) });
     const altP = alt && alt.p.map(y => { const x = QUIZ.find(q => q.id === y.id); return !x || !!x.gen !== !!y.o ? null : x.gen ? { ...x, o: y.o, k: y.k } : y.r.length === x.o.length ? misch(x, x, y.r) : null; }), da = altP && altP.every(Boolean) ? alt : null;
     const pool = da ? altP : prio(QUIZ.filter(inScope(scope))).slice(0, n).map(x => { const g = x.gen ? x.gen() : x; return misch(x, g, shuffle(g.o.map((_, i) => i))); });
     if (!pool.length) { location.hash = '#/themenfelder'; return; }

@@ -38,7 +38,7 @@
         ass: { t: 'ASS gegeben.', err: 'Kein ASS beim Schlaganfall (Blutung nicht ausgeschlossen) – und der Patient hat eine ASS-Allergie!' },
         nitro: { t: 'Nitro gegeben.', fx: { rrs: -40 }, err: 'Kein Nitro zur Blutdrucksenkung beim Schlaganfall. SAA: Urapidil erst ab RR > 220/120.' },
         rsi_vorb: 'Narkose und Intubation für den Notarzt vorbereitet (zunehmende Eintrübung, Aspirationsgefahr).',
-        voranmeldung: 'Maximalversorger mit Stroke Unit und Neurochirurgie voranmeldet: Symptombeginn vor 15 min, RR 260/100, GCS fallend.',
+        voranmeldung: 'Maximalversorger mit Stroke Unit und Neurochirurgie vorangemeldet: Symptombeginn vor 15 min, RR 260/100, GCS fallend.',
         sampler: 'Ehefrau: S: Sprachstörung, Lähmung. A: Aspirin, Penicillin, Diclofenac! M: Esidrix, Delix. P: Hypertonie seit 20 Jahren. L: Kaffee und Kuchen vor 30 min. E: seit Tagen Kopfschmerzen, plötzlicher Beginn vor 15 min. R: Raucher (20 / Tag).',
         temp: 'Temperatur {temp} °C (Fieber > 37,5 °C würde den Infarkt vergrößern).'
       },
@@ -55,7 +55,7 @@
         { l: 'RR nicht zu tief gesenkt', keep: { k: 'rrs', min: 180 }, pts: 1, why: 'Penumbra braucht den Perfusionsdruck (vorbestehende Hypertonie: Ziel ca. 180 mmHg).' },
         { l: 'Kein ASS, kein Nitro', none: ['ass', 'nitro'], pts: 1, why: 'ASS-Allergie und Blutung nicht ausgeschlossen.' },
         { l: 'Notarzt nachgefordert', any: ['na'], pts: 2, by: 3, why: 'GCS fallend: Narkose und Intubation durch den Notarzt.' },
-        { l: 'Narkose vorbereitet, Klinik voranmeldet', all: ['rsi_vorb', 'voranmeldung'], pts: 1, why: 'Zeitpunkt des Symptombeginns ist entscheidend (Lyse bis 4,5 h).' }
+        { l: 'Narkose vorbereitet, Klinik vorangemeldet', all: ['rsi_vorb', 'voranmeldung'], pts: 1, why: 'Zeitpunkt des Symptombeginns ist entscheidend (Lyse bis 4,5 h).' }
       ],
       dx: { opts: ['Schlaganfall (Ischämie oder Blutung) mit Bewusstseinsminderung', 'Hypoglykämie', 'Postiktaler Zustand', 'Intoxikation', 'Hypertensive Enzephalopathie ohne Insult'], ok: 0, pts: 3 },
       target: 'neurochir', targetPts: 3,
@@ -109,7 +109,7 @@
         nachalarm: 'Zweiter RTW und Notfallseelsorge für die Familie angefordert.',
         beruhigen: 'Du erklärst ruhig, was ihr tut. Frau B. nickt.',
         kapno: 'etCO₂ {etco2} mmHg – deutlich erniedrigt (schlechte Lungenperfusion).',
-        voranmeldung: 'Uniklinik voranmeldet: V.a. fulminante LAE im Schock, Lysebereitschaft.'
+        voranmeldung: 'Uniklinik vorangemeldet: V.a. fulminante LAE im Schock, Lysebereitschaft.'
       },
       events: [
         { t: 7, text: 'Frau B. greift deinen Arm und sackt in sich zusammen (Synkope). Sie ist danach somnolent – jederzeit droht der Kreislaufstillstand (PEA).' },
@@ -168,7 +168,7 @@
         iv: 'Großlumiger Zugang (Thrombozytopenie: Blutungsrisiko).',
         o2: { t: 'Sauerstoff über Maske.', fx: {} },
         nachalarm: 'Baby-Notarzt / Neonatologie nachgefordert (Atemdepression durch Methadon zu erwarten).',
-        voranmeldung: 'Kreißsaal der Uniklinik voranmeldet. Hebamme: Tokolyse nach der Geburt durch den Notarzt erwägen, Plazenta möglichst in der Klinik.',
+        voranmeldung: 'Kreißsaal der Uniklinik vorangemeldet. Hebamme: Tokolyse nach der Geburt durch den Notarzt erwägen, Plazenta möglichst in der Klinik.',
         abschirmen: 'Die Nachbarin holt die beiden Schulkinder ab (bekannte Bezugsperson).',
         beruhigen: 'Du erklärst ruhig, dass ihr die Geburt hier begleitet.',
         sampler: 'S: Presswehen. A: keine. M: Methadon. P: Hepatitis C, Thrombozytopenie. E: Wehen seit 2 h, Blasensprung vor 30 min.'
@@ -230,7 +230,7 @@
         rsi_vorb: 'Narkose und Intubation für den Notarzt vorbereitet (GCS 3, Schutzreflexe fehlen).',
         beruhigen: { t: 'Du erklärst den Eltern ruhig und ohne Gegenvorwurf, was du vermutest und warum ihr jetzt handeln müsst. Der Vater lässt dich weiterarbeiten.' },
         sampler: 'Mutter: S: Durst, viel Wasserlassen, Müdigkeit, Gewichtsverlust. A: keine. M: Grippostad, Aspirin Plus C. P: gesund, Leistungssportler. L: kaum gegessen. E: seit Mittag schläfrig. R: –',
-        voranmeldung: 'Klinik mit (Kinder-)Intensivstation voranmeldet: V.a. diabetische Ketoazidose, Koma, Schock.'
+        voranmeldung: 'Klinik mit (Kinder-)Intensivstation vorangemeldet: V.a. diabetische Ketoazidose, Koma, Schock.'
       },
       events: [
         { t: 3, unless: ['beruhigen'], text: 'Der Vater: „Das kann nicht sein, der Junge ist kerngesund! Hören Sie auf, bis ein richtiger Arzt da ist!“' }
@@ -292,7 +292,7 @@
         rsi_vorb: 'Narkose vorbereitet – kreislaufschonend (z.B. Esketamin), Vasopressor bereit (Notarzt).',
         seitenlage: 'Stabile Seitenlage.',
         paracetamol: { t: 'Paracetamol 1 g als Kurzinfusion.', fx: { temp: -0.5 } },
-        voranmeldung: 'Klinik mit Intensivstation voranmeldet: V.a. septischer Schock bei Pneumonie.'
+        voranmeldung: 'Klinik mit Intensivstation vorangemeldet: V.a. septischer Schock bei Pneumonie.'
       },
       score: [
         { l: 'Sepsis-Screening (qSOFA / NEWS2)', any: ['qsofa', 'news2'], pts: 2, why: 'qSOFA 3 (AF ≥ 22, RRsys ≤ 100, GCS < 15), NEWS2 weit über 7.' },

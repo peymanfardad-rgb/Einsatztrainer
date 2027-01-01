@@ -117,7 +117,7 @@ window.ET = window.ET || {};
   const oddKey = () => [S.age, S.unit, S.kg].join('|');
   const patOdd = (p) => !!p.bad.length || S.odd !== oddKey() && patSelten(p);
   const patSelten = (p) => p.ageKnown && !p.kgEst && (p.age < 18 ? (p.kg < 0.6 * X.estKg(p.age) || p.kg > 1.6 * X.estKg(p.age)) : p.kg < 40);
-  const patTxt = (p) => `${p.ageKnown ? X.ageTxt(p.age) : p.ageEst ? `ca. ${X.ageTxt(p.age)} (aus dem Gewicht geschätzt)` : 'Erwachsener (Alter nicht angegeben)'} · ${X.n(p.kg)} kg${p.kgEst ? ' (geschätzt)' : ''}${p.preg ? ' · schwanger' : ''}${p.hyperkap ? ' · Hyperkapnierisiko' : ''}${patOdd(p) ? ' – Alter und Gewicht prüfen' : ''}`;
+  const patTxt = (p) => `${p.ageKnown ? X.ageTxt(p.age) : p.ageEst ? `ca. ${X.ageTxt(p.age < 1 ? p.age : Math.floor(p.age))} (aus dem Gewicht geschätzt)` : 'Erwachsener (Alter nicht angegeben)'} · ${X.n(p.kg)}\u00a0kg${p.kgEst ? ' (geschätzt)' : ''}${p.preg ? ' · schwanger' : ''}${p.hyperkap ? ' · Hyperkapnierisiko' : ''}${patOdd(p) ? ' – Alter und Gewicht prüfen' : ''}`;
 
   const patLine = (p) => p.bad.length ? 'Keine Dosis: ' + p.bad.map(b => b.k === 'age' ? 'Alter' : 'Gewicht').join(' und ') + ' prüfen' : 'Berechnet für: ' + patTxt(p);
   // „Noch derselbe Patient?“ (F5) – auf der Medikamentenseite an Stelle der Patientenzeile, auf der Startseite des Tabs auch vor Ablauf der Stunde als kurze Zeile
@@ -128,7 +128,7 @@ window.ET = window.ET || {};
   const patFields = (compact) => {
     const p = patient();
     return `<div class="patf ${compact ? 'compact' : ''}">
-      <label><span>Alter</span><span class="pin"><input data-k="age" inputmode="decimal" placeholder="z.B. 4" value="${esc(S.age)}" aria-label="Alter" aria-describedby="patErr" aria-invalid="${p.bad.some(b => b.k === 'age')}"><select data-k="unit" aria-label="Einheit"><option value="j" ${S.unit === 'j' ? 'selected' : ''}>Jahre</option><option value="m" ${S.unit === 'm' ? 'selected' : ''}>Monate</option></select></span></label>
+      <label><span>Alter</span><span class="pin"><input data-k="age" inputmode="decimal" placeholder="z. B. 4" value="${esc(S.age)}" aria-label="Alter" aria-describedby="patErr" aria-invalid="${p.bad.some(b => b.k === 'age')}"><select data-k="unit" aria-label="Einheit"><option value="j" ${S.unit === 'j' ? 'selected' : ''}>Jahre</option><option value="m" ${S.unit === 'm' ? 'selected' : ''}>Monate</option></select></span></label>
       <label><span>Gewicht</span><span class="pin"><input data-k="kg" inputmode="decimal" placeholder="≈ ${X.n(p.kg)}" value="${esc(S.kg)}" aria-label="Gewicht in kg" aria-describedby="patErr" aria-invalid="${p.bad.some(b => b.k === 'kg')}"><b>kg</b></span></label>
       <p class="dwarn paterr" id="patErr" role="alert"${p.bad.length ? '' : ' hidden'}>${esc(p.bad.map(b => b.t).join(' '))}</p>
       <label class="pchk"><input type="checkbox" data-k="preg" ${S.preg ? 'checked' : ''}> Schwangerschaft</label>
@@ -328,7 +328,7 @@ window.ET = window.ET || {};
     const p = patient();
     // Nachschlagen im Dienst (Impeccable F4, F6): Suche zuerst, Patient als eine Zeile (antippen zum Ändern), Erklärung unten
     app().innerHTML = `<div class="pagehead"><h1>Medikamente & Dosisrechner</h1><p>${DRUGS.length} Medikamente (SAA/BPR 2025) · nie über der Höchstdosis</p></div>
-    <div class="row msearch"><input class="search" id="dq" type="search" placeholder="Medikament oder Indikation" aria-label="Medikamente oder Indikation suchen, z.B. Krampf, Schmerz, Kind"></div>
+    <div class="row msearch"><input class="search" id="dq" type="search" placeholder="Medikament oder Indikation" aria-label="Medikamente oder Indikation suchen, z. B. Krampf, Schmerz, Kind"></div>
     <div class="panel patq" id="patq" role="group" aria-labelledby="patqt" hidden></div>
     <details class="panel pat patbar ${patOdd(p) ? 'patodd' : patSet() ? 'patset' : ''}"><summary class="patsum"><span class="note" id="pTxt">${esc(patLine(p))}</span><span class="psedit"></span></summary>${patFields(true)}
       <p class="patdose" id="patDose" aria-live="polite" hidden></p>

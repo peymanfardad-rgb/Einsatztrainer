@@ -55,7 +55,7 @@ window.ET_ACTIONS = [
   { id: 'nachalarm', g: 'org', l: 'Weitere Kräfte nachfordern', min: 0, once: true, def: 'Ein weiterer RTW ist alarmiert.' },
   { id: 'gefahr', g: 'org', l: 'Gefahrenbereich sichern (Abstand, Feuerwehr / Fachdienst)', min: 0, once: true, def: 'Keine besonderen Gefahren, kein Fachdienst nötig.' },
   { id: 'giftnotruf', g: 'org', l: 'Giftnotrufzentrale anrufen', min: 1, once: true, def: 'Giftnotruf: ohne konkrete Substanz keine spezifische Empfehlung.' },
-  { id: 'voranmeldung', g: 'org', l: 'Zielklinik voranmelden', min: 1, once: true, def: 'Zielklinik ist über die Leitstelle voranmeldet.' },
+  { id: 'voranmeldung', g: 'org', l: 'Zielklinik voranmelden', min: 1, once: true, def: 'Zielklinik ist über die Leitstelle vorangemeldet.' },
   { id: 'rsi_vorb', g: 'org', l: 'Narkose & Intubation für den Notarzt vorbereiten', min: 2, once: true, def: 'Material und Medikamente für Narkose, Intubation und Beatmung liegen bereit.' },
   { id: 'katecho_vorb', g: 'org', l: 'Katecholamin-Perfusor für den Notarzt vorbereiten', min: 2, once: true, def: 'Perfusor vorbereitet (z.B. Noradrenalin 5 mg auf 50 ml).' },
   { id: 'psa', g: 'org', l: 'Schutzausrüstung (Handschuhe, Schutzbrille)', min: 0, once: true, def: 'Handschuhe und Schutzbrille angelegt.' },

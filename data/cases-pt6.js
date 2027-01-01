@@ -56,7 +56,7 @@
         trinken: { t: 'Du reichst ihr ein Glas Wasser. Sie verschluckt sich und hustet.', fx: { spo2: -2 }, err: 'Somnolente Patientin: Aspirationsgefahr – nichts zu trinken geben.' },
         paracetamol: { t: 'Paracetamol 1 g als Kurzinfusion.', fx: { temp: -0.4 } },
         na: 'Leitstelle: Das NEF ist gebunden. Ein Notarzt aus dem Nachbarbereich ist alarmiert, Eintreffen in ca. 20 Minuten – ggf. Rendezvous auf dem Weg.',
-        voranmeldung: 'Klinik mit Notaufnahme und Intensivstation voranmeldet: V.a. Sepsis bei Pneumonie, COPD, Tachyarrhythmie, Exsikkose, Diabetikerin unter Metformin.'
+        voranmeldung: 'Klinik mit Notaufnahme und Intensivstation vorangemeldet: V.a. Sepsis bei Pneumonie, COPD, Tachyarrhythmie, Exsikkose, Diabetikerin unter Metformin.'
       },
       events: [
         { t: 5, text: 'Die Patientin hustet und bringt zähen, gelb-grünen Schleim hervor.' },

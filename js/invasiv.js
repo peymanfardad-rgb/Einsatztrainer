@@ -49,7 +49,7 @@ window.ET = window.ET || {};
     const fit = focus && ITEMS.find(x => x.id === focus);
     if (fit) { if (!S.fopen.includes(fit.gruppe)) S.fopen.push(fit.gruppe); const k = fit.gruppe + ':' + fit.id; if (!S.open.includes(k)) S.open.push(k); saveS(); }
     app().innerHTML = `<div class="pagehead"><h1>Invasive Maßnahmen</h1><p>${ITEMS.length} SAA invasive Maßnahmen (SAA/BPR 2025): Indikation, Durchführung, Erfolgsprüfung.</p></div>
-      <div class="row"><input class="search" id="iq" type="search" placeholder="Suchen, z.B. Zugang" aria-label="Maßnahmen durchsuchen"></div><div class="row frow"><button type="button" class="btn sm" id="iAll">Alle Ordner öffnen</button></div>
+      <div class="row"><input class="search" id="iq" type="search" placeholder="Suchen, z. B. Zugang" aria-label="Maßnahmen durchsuchen"></div><div class="row frow"><button type="button" class="btn sm" id="iAll">Alle Ordner öffnen</button></div>
       <div id="isearch" class="drugs"></div>
       <div class="folders" id="ifold">${GROUPS.map(g => { const list = ITEMS.filter(x => x.gruppe === g.id).sort(byName); return `<details class="panel folder" data-f="${g.id}" ${S.fopen.includes(g.id) ? 'open' : ''}><summary><span class="fic" aria-hidden="true">${ET.ico(g.icon)}</span><h2 class="hb">${esc(g.name)}</h2><span class="note">${list.length} ${list.length === 1 ? 'Maßnahme' : 'Maßnahmen'}</span></summary>
         <div class="drugs fdrugs">${list.map(it => itemHTML(it, g.id)).join('')}</div></details>`; }).join('')}</div>
