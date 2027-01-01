@@ -38,7 +38,7 @@ window.ET = window.ET || {};
   const gesamt = (fall, ge) => Math.round(fall * 0.7 + ge * 0.3);
 
   async function start(arten) {
-    if (X() && !(await ET.ask('Du hast eine angefangene praktische Prüfung. Verwerfen und neu beginnen?', 'Verwerfen', 'Weitermachen', 'weg'))) { location.hash = '#/pruefung/praxis'; return; }
+    if (X() && !(await ET.ask('Du hast eine angefangene praktische Prüfung. Verwerfen und neu beginnen?', 'Verwerfen', 'Weitermachen', 'weg', 'Abbrechen'))) { if (($('#askdlg') || {}).returnValue === 'no') location.hash = '#/pruefung/praxis'; return; }
     const st = arten.map(k => ({ k, id: waehle(k) }));
     // § 17 Abs. 2: mindestens ein Fall mit Zielklinik, Leitstelle, Anmeldung und Übergabe
     const kl = shuffle(st.filter(s => s.k !== 'rea' && (CASES.find(c => c.id === s.id) || {}).target !== 'none'))[0]; if (kl) kl.kl = 1;

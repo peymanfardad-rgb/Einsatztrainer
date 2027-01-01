@@ -102,6 +102,10 @@ window.ET = window.ET || {};
   const relDue = (t) => { const ms = t - Date.now(); if (ms <= 0) return 'jetzt fällig'; return 'fällig in ' + S.fmtIvl(ms).replace(/ Tage$/, ' Tagen').replace(/ Tag$/, ' Tag'); };
   const statusOf = (g) => !g.s ? 'neu' : isLearned(g) ? `gelernt · ${relDue(g.s.c.due)}` : relDue(g.s.c.due);
 
+  // Kritik 22, F14: EKG-Einträge haben alle dieselbe Frage → kleiner Streifen, eigene Antwort und Datum (Lösung bleibt verdeckt)
+  const tagKurz = (t) => t ? new Date(t).toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit' }) : '';
+  const ekgZeile = (g) => !/^ekg:/.test(g.key) ? '' : [g.wahl ? `deine Antwort: ${g.wahl}` : '', g.added ? `vom ${tagKurz(g.added)}` : ''].filter(Boolean).map(x => ' · ' + x).join('');
+  const ekgBild = (g) => /^ekg:/.test(g.key) && g.ekg && EKG.INFO[g.ekg] ? `<span class="gapth" aria-hidden="true">${EKG.stripSVG(g.ekg, { dur: 4 })}</span>` : '';
   route(/^\/luecken$/, () => {
     const all = gapList().sort((a, b) => ((a.s && a.s.c.due) || 0) - ((b.s && b.s.c.due) || 0));
     const bySrc = {}; all.forEach(g => { const s = (g.src || 'Sonstiges').split(':')[0]; (bySrc[s] = bySrc[s] || []).push(g); });
@@ -116,7 +120,7 @@ window.ET = window.ET || {};
         : (ET.srsPanel ? ET.srsPanel(isGap, '#/luecken/lernen', 'Wissenslücke') : '')}
       ${hard.length ? `<details class="panel" id="hardp"><summary><b>Schwierige Karten (${hard.length})</b><span class="note"> · alle Karten, die du mindestens 2× vergessen hast</span></summary>
         <ul class="gapl">${hard.map(id => `<li><span>${esc(label(id))}<span class="why">${esc(deckName(id))} · ${P.srs[id].c.lapses}× vergessen · ${relDue(P.srs[id].c.due)}</span></span></li>`).join('')}</ul></details>` : ''}
-      <div id="gaplist">${Object.entries(bySrc).map(([s, list]) => `<section class="panel"><h2 class="sh">${esc(s)} <small>${list.length}</small></h2><ul class="gapl">${list.map(g => `<li><span>${esc(g.front)}<span class="why">${isQuizGap(g.key) && !/quiz/i.test(g.src || '') ? 'Quiz · ' : ''}${esc(g.src || '')} · ${statusOf(g)}${g.n > 1 ? ` · ${g.n}× falsch` : ''}</span></span><button type="button" class="btn ghost sm gapdel" data-del="${esc(g.key)}" aria-label="Karte löschen: ${esc(g.front)}">Löschen</button></li>`).join('')}</ul></section>`).join('')}</div>
+      <div id="gaplist">${Object.entries(bySrc).map(([s, list]) => `<section class="panel"><h2 class="sh">${esc(s)} <small>${list.length}</small></h2><ul class="gapl">${list.map(g => `<li><span>${esc(g.front)}${ekgBild(g)}<span class="why">${isQuizGap(g.key) && !/quiz/i.test(g.src || '') ? 'Quiz · ' : ''}${esc(g.src || '')} · ${statusOf(g)}${g.n > 1 ? ` · ${g.n}× falsch` : ''}${esc(ekgZeile(g))}</span></span><button type="button" class="btn ghost sm gapdel" data-del="${esc(g.key)}" aria-label="Karte löschen: ${esc(g.front + ekgZeile(g))}">Löschen</button></li>`).join('')}</ul></section>`).join('')}</div>
       ${empty ? '' : `<div class="gapset"><label class="gqsw" title="Aus: alle Fehler kommen als Karteikarte wieder"><input type="checkbox" role="switch" id="gapquiz" ${gapQuizOn() ? 'checked' : ''}> Quiz- und EKG-Fehler als Quiz abfragen</label><button class="btn ghost sm" id="gapclear">Alle Lückenkarten löschen</button></div>`}
       <div class="gtoast undo" id="gapundo" role="status" aria-live="polite" hidden></div>`;
     if ($('#gapquiz')) $('#gapquiz').onchange = (e) => { SET.gapQuiz = e.target.checked; store.set('et-settings', SET); };
@@ -133,11 +137,15 @@ window.ET = window.ET || {};
     if ($('#gapclear')) $('#gapclear').onclick = () => { const keys = Object.keys(P.gaps); delUndo(keys, `${keys.length} ${keys.length === 1 ? 'Lückenkarte' : 'Lückenkarten'} gelöscht.`, 10000); };
   });
   // Lernen: fällige Wissenslücke-Karten (gemeinsame Lernansicht aus js/karten.js)
-  route(/^\/luecken\/(lernen|alle)$/, () => ET.study({ filter: isGap, title: 'Wissenslücke', backHref: '#/luecken', backLabel: 'Wissenslücke' }));
+  route(/^\/luecken\/(lernen|alle)(\/20)?$/, (a, p) => ET.study({ filter: isGap, portion: p === '/20', title: 'Wissenslücke', backHref: '#/luecken', backLabel: 'Wissenslücke' }));
   // Kritik 11, F12: direkt aus der Auswertung – nur die Lückenkarten dieses Falls, auch wenn sie erst in ein paar Minuten fällig wären
   const caseGap = (id) => (x) => isGap(x) && x.id.startsWith(gid('f:' + id + ':'));
   const gapCaseN = (id) => Object.keys(P.gaps).filter(k => k.startsWith('f:' + id + ':') && !isLearned({ s: stOf(k) })).length;
   route(/^\/luecken\/fall\/([\w-]+)$/, (id) => ET.study({ filter: caseGap(id), title: 'Fehler aus diesem Fall', backHref: '#/fall/' + id + '/auswertung', backLabel: 'Auswertung' }));
 
-  Object.assign(ET, { DAY, gid, gapCaseN, gapSync, gapList, gapDue, updateGapBadge, gapAdd, gapRemove, gapFront, gapView, relDue, gapQuestion, isQuizGap });
+  // Kritik 22, F15: nur die EKG-Fehler einer Übung (r = Rhythmus, k = schockbar, s = STEMI), direkt aus dem Ergebnis der Runde
+  const gapEkgN = (t) => Object.keys(P.gaps).filter(k => k.startsWith('ekg:' + t + ':') && !isLearned({ s: stOf(k) })).length;
+  route(/^\/luecken\/ekg\/([rks])$/, (t) => ET.study({ filter: (x) => isGap(x) && x.id.startsWith(gid('ekg:' + t + ':')), title: 'EKG-Fehler üben', backHref: '#/ekg', backLabel: 'EKG-Trainer' }));
+
+  Object.assign(ET, { DAY, gid, gapEkgN, gapCaseN, gapSync, gapList, gapDue, updateGapBadge, gapAdd, gapRemove, gapFront, gapView, relDue, gapQuestion, isQuizGap });
 })(window.ET);

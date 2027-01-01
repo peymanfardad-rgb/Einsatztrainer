@@ -78,6 +78,12 @@ window.ET = window.ET || {};
   // Auswahl: Ungesehenes und zuletzt Falsches zuerst, dann der Rest gemischt
   const prio = (list) => shuffle(list).sort((a, b) => { const sa = stat(a.id), sb = stat(b.id); const pa = !sa ? 0 : sa.ok ? 2 : 1, pb = !sb ? 0 : sb.ok ? 2 : 1; return pa - pb; });
   const mastery = (scope) => { const items = [...QUIZ, ...LCARDS.filter(c => !c.gleich)].filter(inScope(scope)); return { n: items.length, a: items.filter(x => stat(x.id)).length, k: items.filter(x => known(x.id)).length, q: QUIZ.filter(inScope(scope)).length, c: LCARDS.filter(c => !c.gleich && inScope(scope)(c)).length }; };
+  // Kritik 22, F8: schwächstes Themenfeld = wenigste richtige unter den BEANTWORTETEN (ab 10 Antworten, unter 80 %); offene Fragen zählen nicht als falsch.
+  // Sonst das am wenigsten geübte. art: 'neu' (noch nirgends geübt) | 'schwach' | 'offen'
+  const tfSchwach = () => { const t = L.felder.map(f => ({ f, m: mastery(f.id) })); if (t.every(x => !x.m.a)) return { ...t[0], art: 'neu' };
+    const s = t.filter(x => x.m.a >= 10 && x.m.k / x.m.a < 0.8).sort((a, b) => a.m.k / a.m.a - b.m.k / b.m.a)[0]; if (s) return { ...s, art: 'schwach' };
+    return { ...t.filter(x => x.m.n).sort((a, b) => a.m.a / a.m.n - b.m.a / b.m.n)[0], art: 'offen' }; };
+  ET.tfSchwach = tfSchwach;
   // Kritik 21, F9: überall dieselben drei Stufen wie im Profil (tfStand) statt eines eigenen Prozentwerts
   const STUFEN = [['aus', 'Ausgearbeitet'], ['wdh', 'Wiederholt'], ['reif', 'Prüfungsreif']];
   const gapSet = () => new Set(ET.gapDue().map(g => g.key));

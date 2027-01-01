@@ -1240,8 +1240,7 @@ table.stbl.stack{display:table}
 .hohead{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}.hohead h2{margin:0}
 .hoab{margin:0}.hoab .btn{color:var(--muted);margin-left:-12px}   /* Kritik 10, F11/F24: × schließt wie in den anderen Fenstern; Abbrechen ohne Wertung leise unter den Zielen */
 /* F2: Schaden zuerst */
-.dharm{margin:4px 0 6px;font-weight:700;font-size:.9rem;color:var(--muted)}
-.dfirst .checks+.dharm{margin-top:12px}
+.dschad h2{color:var(--bad)}
 
 /* 1.125.1 Seitenstreifen ersetzt (Impeccable Kritik 4, F13): Bedeutung über Überschriftfarbe, Tönung oder Etikett */
 .df-ki,.df-vorsicht,.df-ueber{border-radius:12px;padding:8px 12px}
@@ -2188,3 +2187,7 @@ details.tf>summary{display:grid;grid-template-columns:28px minmax(0,1fr) auto au
 /* F23: „Nächste Frage“ klebt auf dem Handy über der Tab-Leiste – volle Breite und deckend, der Text läuft nicht mehr dahinter durch */
 .fb.ok{--fbbg:var(--good-soft)}.fb.no{--fbbg:var(--bad-soft)}
 @media (max-width:759px){#app .fb{overflow:clip}#app #nq{width:100%;box-shadow:0 10px 0 10px var(--fbbg,var(--surface))}}
+/* 1.221.0 (Kritik 22, Schritt 50.2): Urteil bei schädlicher Dosis, Fehldosis in der Musterübergabe, EKG-Vorschau in der Wissenslücke, „Abbrechen“ in der Rückfrage */
+.vbad,.uefd{color:var(--bad)}
+.gapth{display:block;max-width:220px;margin:6px 0 4px;border-radius:6px;overflow:hidden}.gapth svg{display:block;width:100%;height:auto}
+.askact #askab{grid-column:1/-1}

@@ -67,7 +67,7 @@ window.ET = window.ET || {};
     // Handlung aus dem eigenen Einsatz
     const ACT = ET.ACT || {};
     const acts = (r.acts || []).filter(x => !NO_H.has(x.id) && ACT[x.id] && ACT[x.id].g !== 'sc');
-    const hand = acts.length ? acts.map(x => `Min. ${x.m}: ${x.lab}`) : ['keine Maßnahmen durchgeführt'];
+    const hand = acts.length ? acts.map(x => `Min. ${x.m}: ${x.lab}${x.fd ? ` (${x.fd})` : ''}`) : ['keine Maßnahmen durchgeführt'];
     const omit = (c.score || []).filter(i => i.none && !i.none.some(id => r.done && r.done[id] != null)).map(i => i.l);
     if (omit.length) hand.push(`bewusst unterlassen: ${omit.join('; ')}`);
     // Anamnese
@@ -85,7 +85,9 @@ window.ET = window.ET || {};
       { L: 'T', n: 'Teamfragen', lines: ['„Gibt es noch Fragen?“ – nur wesentliche Fragen.'] }
     ];
   }
-  const modelHTML = (m) => `<dl class="uemodel">${m.map(x => `<dt><b>${x.L}</b> ${esc(x.n)}</dt><dd>${x.lines.length > 1 ? `<ul>${x.lines.map(l => `<li>${esc(l)}</li>`).join('')}</ul>` : esc(x.lines[0])}</dd>`).join('')}</dl>`;
+  // Kritik 22, F11: eigene Fehldosis in der Musterübergabe markiert (r.acts[].fd aus js/faelle.js)
+  const FD = /\((Fehldosis|Fehler: laut SAA)[^()]*\)$/, hl = (l) => esc(l).replace(FD, '<b class="uefd">$&</b>');
+  const modelHTML = (m) => `<dl class="uemodel">${m.map(x => `<dt><b>${x.L}</b> ${esc(x.n)}</dt><dd>${x.lines.length > 1 ? `<ul>${x.lines.map(l => `<li>${hl(l)}</li>`).join('')}</ul>` : hl(x.lines[0])}</dd>`).join('')}</dl>`;
 
   // Fahrplan 31: „Patientendaten & aktueller Zustand“ – NUR was in diesem Durchgang erhoben wurde (wie ein Einsatzprotokoll),
   // nie die Verdachtsdiagnose. Daten aus RUN: m0 (erster Messwert), meas (letzter Messwert), seen (Monitor läuft), acts (+ li = Protokolleintrag), log.
@@ -184,7 +186,7 @@ window.ET = window.ET || {};
       const m = model(c, r), box = $('#ueans');
       btn.hidden = true; box.hidden = false;
       box.innerHTML = `<div class="answer">${modelHTML(m)}</div>
-        <p class="note">„Handlung“ zeigt, was du in diesem Durchgang getan hast – ob das richtig war, steht in der Bewertung.</p>
+        <p class="note">„Handlung“ zeigt, was du in diesem Durchgang getan hast – ob das richtig war, steht in der Bewertung.${(r.acts || []).some(x => x.fd) ? ' Eine Fehldosis gehört in die echte Übergabe: Die Klinik muss wissen, was der Patient wirklich bekommen hat.' : ''}</p>
         <p class="note"><b>Selbstcheck:</b> Welche Punkte hattest du in deiner Übergabe (sinngemäß)?</p>
         <div class="fqpts">${m.map((x, n) => `<label class="fqp"><input type="checkbox" data-n="${n}"><span><b>${x.L}</b> ${esc(x.n)}</span></label>`).join('')}</div>
         <div class="row"><button type="button" class="btn primary" id="uesave">Selbstcheck speichern</button><span class="note" id="uepct"></span></div>

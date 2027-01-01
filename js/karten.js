@@ -58,7 +58,7 @@ window.ET = window.ET || {};
   // kurzer Text einer Karte für Listen („Schwierige Karten“)
   const cardLabel = (id) => {
     const c = CARD.get(id); if (c) return `${c.item ? c.item + ': ' : ''}${String(c.eyebrow || '').replace(/\?$/, '')}${c.item ? '' : ' – ' + c.front.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim()}`.slice(0, 140);
-    const g = /^gap:/.test(id) && (ET.P.gaps || {})[id.slice(4)]; return g ? String(g.front).slice(0, 140) : id;
+    const g = /^gap:/.test(id) && (ET.P.gaps || {})[id.slice(4)]; return g ? (String(g.front) + (g.wahl ? ` (deine Antwort: ${g.wahl})` : '')).slice(0, 140) : id;
   };
 
   // ---------- Badge: jetzt fällige Karten (Lern- + Wiederholungskarten) ----------
@@ -69,24 +69,34 @@ window.ET = window.ET || {};
 
   // ---------- Übersicht fällig heute · neu · gelernt (auch in den Decks) ----------
   // Kritik 12, F12: scope = Name des Bereichs im Knopf („Karteikarten lernen · Medikamente (12)“), damit jeder Einstieg sagt, welche Karten er meint
+  // Kritik 22, F23: ab 31 Karten ist eine Portion von 20 der Hauptknopf (je Karte rund 15 Sekunden, wie im Lernplan), „alle“ steht daneben
+  const PORTION = 20, portion = (n) => n > PORTION * 1.5;
   function srsPanel(key, href, scope) {
     const now = Date.now();   // ein Zeitpunkt für Zahl und Knopf – sonst kann eine Karte dazwischen fällig werden (Zahl ≠ Knopf um 1)
     const f = typeof key === 'function' ? key : deckFilter(key), s = S.summary(f, now), q = S.queue(f, now), n = q.all.length;
     const ahead = !n && S.next(f, now), inMs = ahead ? S.nextLearnIn(f, now) : null;   // Kritik 11, F12: Lernkarte in den nächsten 20 min → schon jetzt lernbar (wie die Lernansicht)
     return `<section class="panel srsum"><div class="srstats">
         <div><b>${s.due}</b><span>jetzt fällig</span></div><div><b>${s.fresh}</b><span>neu heute</span></div><div><b>${s.learned}</b><span>gelernt von ${s.total}</span></div></div>
-      ${n ? `<div class="row"><a class="btn primary" href="${href}">Karteikarten lernen${scope ? ' · ' + esc(scope) : ''} (${n})</a></div>` : ahead ? `<div class="row"><a class="btn primary" href="${href}">Jetzt schon lernen</a></div><p class="note">Die nächste Karte wäre ${inMs ? 'in ' + S.fmtIvl(inMs) : 'gleich'} dran – frische Fehler darfst du vorziehen.</p>` : `<p class="note">Gerade ist nichts fällig${s.total ? ' – die nächsten Karten kommen, sobald sie dran sind' : ''}.</p>`}${s.later ? `<p class="note">Später heute ${s.later === 1 ? 'kommt noch 1 Karte' : `kommen noch ${s.later} Karten`} wieder.</p>` : ''}</section>`;   // Kritik 10, F10: Zahl = Knopf = Badge   // Kritik 9, F2: kein Hauptknopf ins Leere
+      ${portion(n) && /^#\/(karten|luecken)\/lernen$/.test(href) ? `<div class="row"><a class="btn primary" href="${href}/20">${PORTION} Karten, etwa 5 Minuten</a><a class="btn" href="${href}">Karteikarten lernen${scope ? ' · ' + esc(scope) : ''} (${n})</a></div>` : n ? `<div class="row"><a class="btn primary" href="${href}">Karteikarten lernen${scope ? ' · ' + esc(scope) : ''} (${n})</a></div>` : ahead ? `<div class="row"><a class="btn primary" href="${href}">Jetzt schon lernen</a></div><p class="note">Die nächste Karte wäre ${inMs ? 'in ' + S.fmtIvl(inMs) : 'gleich'} dran – frische Fehler darfst du vorziehen.</p>` : `<p class="note">Gerade ist nichts fällig${s.total ? ' – die nächsten Karten kommen, sobald sie dran sind' : ''}.</p>`}${s.later ? `<p class="note">Später heute ${s.later === 1 ? 'kommt noch 1 Karte' : `kommen noch ${s.later} Karten`} wieder.</p>` : ''}</section>`;   // Kritik 10, F10: Zahl = Knopf = Badge   // Kritik 9, F2: kein Hauptknopf ins Leere
   }
 
   // ---------- Lernansicht ----------
-  // opts: { filter(info) → bool | null, title, backHref, backLabel }
+  // opts: { filter(info) → bool | null, title, backHref, backLabel, portion: true = nach 20 Karten Zwischenstopp }
   function study(opts) {
-    let done = 0, keyH = null;
+    let done = 0, keyH = null, soll = 0, bis = Infinity;
     const skip = new Set();   // Dosis-Fragen ohne passenden Patienten in dieser Runde überspringen
     const filter = (x) => !skip.has(x.id) && (!opts.filter || opts.filter(x));
     const head = (txt) => `<div class="pagehead"><a class="btn ghost sm" href="${opts.backHref}">← ${esc(opts.backLabel)}</a><h1>${esc(opts.title)}</h1><p>${txt}</p></div>`;
     setCleanup(() => { if (keyH) document.removeEventListener('keydown', keyH); });
     const rateRow = (id, only) => { const pv = S.preview(id); return `<div class="rate" role="group" aria-label="Wie gut wusstest du es?">${S.RATINGS.filter(([r]) => !only || only.includes(r)).map(([r, l, cls]) => `<button type="button" class="rbtn r-${cls}" data-r="${r}"><b>${l}</b><span>${pv[r].ivl}</span></button>`).join('')}</div>`; };
+    const stueck = () => { soll = Math.min(PORTION, S.queue(filter).all.length) || PORTION; bis = done + soll; }; if (opts.portion) stueck();
+    const pause = () => {   // Portion geschafft, es sind noch Karten dran
+      const rest = S.queue(filter).all.length; if (!rest) return finish();
+      app().innerHTML = head('Portion geschafft') + `<section class="panel center"><div class="score">${done}<small> Karten wiederholt</small></div>
+        <p>${rest === 1 ? 'Heute ist noch 1 Karte dran' : `Heute sind noch ${rest} Karten dran`}. Sie laufen dir nicht weg: Die am längsten fälligen kommen immer zuerst.</p>
+        <div class="row center"><button class="btn primary" id="mehr">${rest < PORTION ? (rest === 1 ? 'Noch 1 Karte' : `Noch ${rest} Karten`) : `Noch ${PORTION} Karten`}</button><a class="btn" href="#/">Für jetzt fertig</a></div></section>`;
+      $('#mehr').onclick = () => { stueck(); show(); }; ET.softFocus(null, $('#app h1'));
+    };
     const finish = () => {
       const left = S.nextLearnIn(filter), sm = S.summary(filter), more = sm.total - sm.learned > 0 && sm.fresh === 0;
       app().innerHTML = head(done ? `${done} ${done === 1 ? 'Karte' : 'Karten'} in dieser Runde` : 'Nichts fällig') + `<section class="panel center">
@@ -104,9 +114,9 @@ window.ET = window.ET || {};
       const rate = (r) => {
         S.rate(id, r, Date.now(), { dur: Date.now() - t0 });
         if (c.sub && record) record(id, r > 1);   // Beherrschung je Themenfeld (P.lern) bleibt erhalten
-        done++; show();
+        done++; done >= bis ? pause() : show();
       };
-      app().innerHTML = head(`${q.learn.length + q.review.length} fällig · ${q.fresh.length} neu${wasNew ? ' · <b>neue Karte</b>' : ''}`) +
+      app().innerHTML = head(`${opts.portion ? `Karte ${done - bis + soll + 1} von ${soll} · ` : ''}${q.learn.length + q.review.length} fällig · ${q.fresh.length} neu${wasNew ? ' · <b>neue Karte</b>' : ''}`) +
         (sc ? `<section class="flash dqcard" id="card"><p class="eyebrow">${esc(c.eyebrow)}</p><div class="dq">${sc.html}</div>
             <div class="row center"><button class="btn primary big" id="chkd">Prüfen</button></div>
             <div id="ansx" hidden><div id="dqres"></div>${c.details ? `<details class="kbinfo"><summary>Alle Infos</summary>${c.details()}</details>` : ''}<div id="rrow"></div></div></section>`
@@ -150,10 +160,10 @@ window.ET = window.ET || {};
       <section class="panel"><h2 class="sh">Nach Bereich</h2>${deckRows(DECK_NAMES)}</section>
       <p class="note">Wie viele neue Karten pro Tag dazukommen, stellst du im <a href="#/profil/einstellungen">Profil → Einstellungen</a>. „Ein Medikament üben“ und das Quiz bleiben freies Üben und ändern keine Termine.</p>`;
   });
-  route(/^\/karten\/lernen(?:\/(\w+))?$/, (key) => {
+  route(/^\/karten\/lernen(?:\/([a-z]\w*))?(\/20)?$/, (key, p) => {
     const dn = DECK_NAMES.find(d => d[0] === key);
-    study({ filter: deckFilter(dn ? key : null), title: dn ? 'Karteikarten: ' + dn[2] : 'Karteikarten', backHref: '#/karten', backLabel: 'Karteikarten' });
+    study({ portion: p === '/20', filter: deckFilter(dn ? key : null), title: dn ? 'Karteikarten: ' + dn[2] : 'Karteikarten', backHref: '#/karten', backLabel: 'Karteikarten' });
   });
 
-  Object.assign(ET, { CARD, CARD_ALIAS: ALIAS, CARD_GLEICH_FEHLT: GLEICH_FEHLT, cardOf, cardLabel, study, srsPanel, updateSrsBadge, DECK_NAMES, deckRows });
+  Object.assign(ET, { CARD, CARD_ALIAS: ALIAS, CARD_GLEICH_FEHLT: GLEICH_FEHLT, cardOf, cardLabel, study, srsPanel, srsPortion: portion, updateSrsBadge, DECK_NAMES, deckRows });
 })(window.ET);

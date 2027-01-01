@@ -91,7 +91,7 @@ window.ET = window.ET || {};
     perikard: 'Konkave ST-Hebungen in fast allen Ableitungen, ohne spiegelbildliche Senkungen (nur aVR gesenkt), evtl. PQ-Senkung. Atem- und lageabhängiger Schmerz. Kein STEMI.'
   }[k] || '');
 
-  route(/^\/ekg\/(rhythm|shock|stemi)$/, (mode) => { const a = ET.runde.get('ekg/' + mode); Q = { mode, n: a ? a.n : 0, ok: a ? a.ok : 0, ab: a ? a.n : -1, cur: null, answered: false };   // Zwischenstand (Kritik 19, F5)
+  route(/^\/ekg\/(rhythm|shock|stemi)$/, (mode) => { const a = ET.runde.get('ekg/' + mode); Q = { mode, n: a ? a.n : 0, ok: a ? a.ok : 0, f: a && a.f || [], ab: a ? a.n : -1, cur: null, answered: false };   // Zwischenstand (Kritik 19, F5)
     if (ET.drillKeys) ET.drillKeys('.ans', '#nq'); nextQ(); });
   function nextQ() {
     const m = Q.mode, R = EKG.RHYTHMS;
@@ -118,7 +118,7 @@ window.ET = window.ET || {};
     <section class="panel ekgq">${!c.twelve && narrow() ? `<div class="strip zoomable split" tabindex="0">${splitSVG(c.svg)}</div>` : `<div class="strip zoomable ${c.twelve ? 'tw' : ''}" tabindex="0">${c.svg}</div><p class="note">Antippen zum Vergrößern.</p>`}</section>
     <div class="answers">${c.opts.map(o => `<button class="ans" data-o="${o}">${esc(c.label(o))}</button>`).join('')}</div>
     <div id="fb" role="status" aria-live="polite"></div><p class="hint kbdh">Tastatur: <kbd>1</kbd>–<kbd>${c.opts.length}</kbd> Antwort · <kbd>Enter</kbd> nächste Frage</p>`;
-    bindZoom(app()); if ($('#rneu')) $('#rneu').onclick = () => { ET.runde.del('ekg/' + Q.mode); Q = { mode: Q.mode, n: 0, ok: 0 }; nextQ(); };
+    bindZoom(app()); if ($('#rneu')) $('#rneu').onclick = () => { ET.runde.del('ekg/' + Q.mode); Q = { mode: Q.mode, n: 0, ok: 0, f: [] }; nextQ(); };
     $$('.ans').forEach(b => b.onclick = () => answer(b.dataset.o));
   }
   // Kritik 20, F15: warum die gewählte Antwort nicht passt – Unterschiede aus den Kriterien (EKG.INFO), gleichbedeutende Angaben zählen als gleich
@@ -141,25 +141,33 @@ window.ET = window.ET || {};
     const c = Q.cur, right = Q.mode === 'shock' ? c.ans : c.key, ok = o === right;
     if (ok) Q.ok++;
     else {
-      const RR = EKG.RHYTHMS, mt = MODES[Q.mode].t;
-      if (Q.mode === 'stemi') gapAdd('ekg:s:' + c.key, { src: 'EKG-Trainer: ' + mt, top: mt, front: 'Welcher Infarkt ist das?', twelve: c.key, back: `<p><b>${esc(EKG.INFARCT[c.key].name)}</b></p><p>${esc(stemiText(c.key) || 'Keine ST-Hebungen, keine spiegelbildlichen Senkungen.')}</p>` });
-      else if (Q.mode === 'shock') gapAdd('ekg:k:' + c.key, { src: 'EKG-Trainer: ' + mt, top: mt, front: 'Ist dieser Rhythmus schockbar?', ekg: c.key, back: `<p><b>${esc(RR[c.key].name)}: ${EKG.INFO[c.key].shock ? 'schockbar' : 'nicht schockbar'}</b></p>${crit(c.key)}` });
-      else gapAdd('ekg:r:' + c.key, { src: 'EKG-Trainer: ' + mt, top: mt, front: 'Welcher Rhythmus ist das?', ekg: c.key, back: `<p><b>${esc(RR[c.key].name)}</b></p>${crit(c.key)}` });
+      const RR = EKG.RHYTHMS, mt = MODES[Q.mode].t, wahl = c.label(o); Q.f.push([c.key, o]);   // wahl: Kritik 22, F14 – macht die Einträge der Wissenslücke unterscheidbar
+      if (Q.mode === 'stemi') gapAdd('ekg:s:' + c.key, { src: 'EKG-Trainer: ' + mt, top: mt, front: 'Welcher Infarkt ist das?', wahl, twelve: c.key, back: `<p><b>${esc(EKG.INFARCT[c.key].name)}</b></p><p>${esc(stemiText(c.key) || 'Keine ST-Hebungen, keine spiegelbildlichen Senkungen.')}</p>` });
+      else if (Q.mode === 'shock') gapAdd('ekg:k:' + c.key, { src: 'EKG-Trainer: ' + mt, top: mt, front: 'Ist dieser Rhythmus schockbar?', wahl, ekg: c.key, back: `<p><b>${esc(RR[c.key].name)}: ${EKG.INFO[c.key].shock ? 'schockbar' : 'nicht schockbar'}</b></p>${crit(c.key)}` });
+      else gapAdd('ekg:r:' + c.key, { src: 'EKG-Trainer: ' + mt, top: mt, front: 'Welcher Rhythmus ist das?', wahl, ekg: c.key, back: `<p><b>${esc(RR[c.key].name)}</b></p>${crit(c.key)}` });
     }
-    ET.runde.set('ekg/' + Q.mode, { n: Q.n, ok: Q.ok, t: 'EKG: ' + MODES[Q.mode].t, d: Q.n < ROUND ? `Frage ${Q.n + 1} von ${ROUND}` : 'Alle Fragen beantwortet, Auswertung ansehen', ic: '📈' });
+    ET.runde.set('ekg/' + Q.mode, { n: Q.n, ok: Q.ok, f: Q.f, t: 'EKG: ' + MODES[Q.mode].t, d: Q.n < ROUND ? `Frage ${Q.n + 1} von ${ROUND}` : 'Alle Fragen beantwortet, Auswertung ansehen', ic: '📈' });
     $$('.ans').forEach(b => { b.disabled = true; if (b.dataset.o === right) b.classList.add('right'); else if (b.dataset.o === o) b.classList.add('wrong'); });
     const R = EKG.RHYTHMS;
     const expl = Q.mode === 'stemi' ? `<p>${esc(EKG.INFARCT[c.key].name)}. ${esc(stemiText(c.key) || 'Keine ST-Hebungen, keine spiegelbildlichen Senkungen.')}</p>` : `<p><b>${esc(R[c.key].name)}</b></p>${crit(c.key)}`;
     $('#fb').innerHTML = `<section class="panel fb ${ok ? 'ok' : 'no'}"><h2 id="fbh">${ok ? 'Richtig!' : 'Leider falsch.'}</h2>${expl}${ok ? '' : warumNicht(o)}<button class="btn primary" id="nq" aria-describedby="fbh">${Q.n >= ROUND ? 'Auswertung' : 'Nächste Frage'}</button></section>`;
     bindZoom($('#fb')); $('#nq').onclick = nextQ; ET.softFocus($('#nq'), $('#fbh'));
   }
+  // Kritik 22, F15: falsche Antworten der Runde wie im Quiz-Ergebnis – richtige Lösung, eigene Antwort, Link ins Lexikon
+  const ART = { rhythm: 'r', shock: 'k', stemi: 's' };
+  function falschHTML() {
+    const nm = (k) => Q.mode === 'stemi' ? EKG.INFARCT[k].name : EKG.RHYTHMS[k].name, lx = (k) => Q.mode === 'stemi' ? (k === 'normal' ? '' : '12-' + k) : k;
+    const sag = (o) => Q.mode === 'shock' ? (o === 'ja' ? 'schockbar' : 'nicht schockbar') : nm(o), g = new Map(); Q.f.forEach(([k, o]) => g.set(k, (g.get(k) || new Set()).add(o)));
+    return g.size ? `<section class="panel qfalsch"><h2 class="sh">Falsch beantwortet (${Q.f.length})</h2><ul class="teach">${[...g].map(([k, os]) => `<li><b>${esc(nm(k))}${Q.mode === 'shock' ? `: ${EKG.INFO[k].shock ? 'schockbar' : 'nicht schockbar'}` : ''}</b><br>Deine Antwort: ${[...os].map(o => esc(sag(o))).join(' · ')}${((n) => n > 1 ? ` (${n}× falsch)` : '')(Q.f.filter(x => x[0] === k).length)}${lx(k) ? `<br><a class="qfl" href="#/ekg/lex/${lx(k)}">Im Lexikon nachsehen<span class="sr-only">: ${esc(nm(k))}</span></a>` : ''}</li>`).join('')}</ul></section>` : '';
+  }
   function roundEnd() {
     const prev = P.ekg[Q.mode]; if (prev == null || Q.ok > prev) P.ekg[Q.mode] = Q.ok; ET.runde.del('ekg/' + Q.mode); ET.zaehle('ekg'); save();   // jede ganze Runde ist Lernaktivität, nicht nur ein neuer Bestwert
+    const gn = Q.f.length && ET.gapEkgN ? ET.gapEkgN(ART[Q.mode]) : 0;
     app().innerHTML = `<div class="pagehead"><a class="btn ghost sm" href="#/ekg">← EKG-Trainer</a><h1>${MODES[Q.mode].t}: Ergebnis</h1></div>
     <section class="panel center"><div class="score">${Q.ok}<small> / ${ROUND}</small></div><div class="meter"><i class="${Q.ok >= 8 ? 'good' : Q.ok >= 6 ? 'warn' : 'bad'}" style="width:${Q.ok * 10}%"></i></div>
-    <p>${Q.ok >= 9 ? 'Ausgezeichnet!' : Q.ok >= 7 ? 'Gut, weiter so.' : 'Schau dir die Kriterien im Lexikon nochmal an.'}</p>
-    <div class="row center"><a class="btn primary" href="#/ekg/${Q.mode}" id="again">Neue Runde</a><a class="btn" href="#/ekg/lex">Lexikon</a></div></section>`;
-    $('#again').onclick = (e) => { e.preventDefault(); Q = { mode: Q.mode, n: 0, ok: 0 }; nextQ(); };
+    <p>${Q.ok >= 9 ? 'Ausgezeichnet!' : Q.ok >= 7 ? 'Gut, weiter so.' : Q.f.length ? 'Übe zuerst, was du verwechselt hast.' : 'Schau dir die Kriterien im Lexikon nochmal an.'}</p>
+    <div class="row center">${((n) => n ? `<a class="btn primary" href="#/luecken/ekg/${ART[Q.mode]}" id="ekgueb">Fehler üben (${n})</a>` : '')(gn)}<a class="btn${gn ? '' : ' primary'}" href="#/ekg/${Q.mode}" id="again">Neue Runde</a><a class="btn ghost" href="#/ekg/lex">Lexikon</a></div></section>${falschHTML()}`;
+    $('#again').onclick = (e) => { e.preventDefault(); Q = { mode: Q.mode, n: 0, ok: 0, f: [] }; nextQ(); };
   }
 
   Object.assign(ET, { ekgGegen: gegen, MODES, ROUND, Q, crit, EKG_BEFUND, EKG_DX, stemiText, nextQ, drawQ, answer, roundEnd });

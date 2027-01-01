@@ -252,7 +252,7 @@ window.ET = window.ET || {};
   }
   // Verworfen wird nur eine Übung der gleichen Art, und erst wenn die neue wirklich startet (setze); die andere bleibt pausiert (F7)
   const gleich = (min) => [lauf(), K().pause].find(L => L && lang(L) === (min >= 45));
-  const frei = async (min) => { const alt = gleich(min); if (!alt || await ET.ask(`Noch offen: ${runName(alt)}, ${stand(alt)}. Verwerfen und neu beginnen?`, 'Verwerfen', 'Weitermachen', 'weg')) return true; if (alt !== lauf()) wechsel(); location.hash = '#/pruefung/lauf'; return false; };
+  const frei = async (min) => { const alt = gleich(min); if (!alt || await ET.ask(`Noch offen: ${runName(alt)}, ${stand(alt)}. Verwerfen und neu beginnen?`, 'Verwerfen', 'Weitermachen', 'weg', 'Abbrechen')) return true; if (($('#askdlg') || {}).returnValue !== 'no') return false; if (alt !== lauf()) wechsel(); location.hash = '#/pruefung/lauf'; return false; };
   // Aufgabendateien holen; geht es nicht, sagen was hilft, und nochmal versuchen (F29)
   const OFFLINE = 'Die Aufgaben lassen sich gerade nicht laden. Bist du offline? Öffne die App einmal mit Internet, danach geht es auch ohne.';
   async function holen(dats) { for (;;) { try { return await Promise.all(dats.map(load)); } catch (err) { if (!(await ET.ask(OFFLINE, 'Nochmal versuchen', 'Zurück'))) return null; } } }

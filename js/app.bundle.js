@@ -31352,19 +31352,23 @@ window.ET = window.ET || {};
   // Satzende ohne doppelten Punkt: „… i.v.“ hat schon einen (Kritik 21, F35)
   const mitPunkt = (s) => /[.!?:…]$/.test(String(s)) ? String(s) : s + '.';
   // Kritik 12, F31: Rückfrage als App-Dialog (wie Übergabe / Dosis) statt Browser-confirm() → Promise<true|false>
-  const ask = (msg, okLabel = 'OK', noLabel = 'Zurück', okCls = 'primary') => new Promise((res) => {
+  // abLabel: dritter Knopf, der nichts tut (Kritik 22, F12; returnValue „ab“, das Versprechen liefert false)
+  const ask = (msg, okLabel = 'OK', noLabel = 'Zurück', okCls = 'primary', abLabel = '') => new Promise((res) => {
     let d = document.getElementById('askdlg');
     if (!d) { d = document.createElement('dialog'); d.id = 'askdlg'; d.className = 'dlg askdlg'; document.body.append(d); }
     const weg = okCls === 'weg';   // verwirft etwas: dann ist „Behalten / Weitermachen“ der Hauptknopf (Kritik 15, F15)
-    d.innerHTML = `<form method="dialog" class="ho"><p class="askq" id="askq">${esc(msg)}</p><div class="askact"><button class="btn${weg ? ' primary' : ''}" value="no" id="askno">${esc(noLabel)}</button><button class="btn ${weg ? '' : okCls}" value="ok" id="askok">${esc(okLabel)}</button></div></form>`;
+    d.innerHTML = `<form method="dialog" class="ho"><p class="askq" id="askq">${esc(msg)}</p><div class="askact"><button class="btn${weg ? ' primary' : ''}" value="no" id="askno">${esc(noLabel)}</button><button class="btn ${weg ? '' : okCls}" value="ok" id="askok">${esc(okLabel)}</button>${abLabel ? `<button class="btn ghost" value="ab" id="askab">${esc(abLabel)}</button>` : ''}</div></form>`;
     d.setAttribute('aria-labelledby', 'askq'); d.returnValue = '';
     d.onclose = () => res(d.returnValue === 'ok');
     d.showModal(); if (!(window.matchMedia && matchMedia('(pointer: fine)').matches)) $('#askno', d).focus();
   });
+  // Kritik 22, F12: Beim Seitenwechsel gehen Fenster zu, die nicht zur Seite gehören (body > dialog). Eine offene Rückfrage bleibt unbeantwortet:
+  // ihr Versprechen wird nie eingelöst, sonst würde die alte Seite noch weiterleiten. Neues Element für die nächste Frage (verspätetes „close“).
+  const fensterZu = () => $$('body > dialog[open]').forEach(d => { if (d.id === 'askdlg') { d.onclose = null; d.close(); d.remove(); } else d.close(); });
   // Scrollposition je Seite (nur in dieser Sitzung): zurück zu einer Suche mit gemerktem Begriff → dieselbe Stelle der Trefferliste
   const SCROLL = {}; let shownPath = (location.hash || '#/').slice(1) || '/';
   window.addEventListener('hashchange', () => {
-    SCROLL[shownPath] = window.scrollY;
+    SCROLL[shownPath] = window.scrollY; fensterZu();
     render(); shownPath = (location.hash || '#/').slice(1) || '/';
     window.scrollTo(0, searchBack ? SCROLL[shownPath] || 0 : 0);
     requestAnimationFrame(() => { setTitle(); focusPage(); });
@@ -31800,6 +31804,10 @@ window.ET = window.ET || {};
   const relDue = (t) => { const ms = t - Date.now(); if (ms <= 0) return 'jetzt fällig'; return 'fällig in ' + S.fmtIvl(ms).replace(/ Tage$/, ' Tagen').replace(/ Tag$/, ' Tag'); };
   const statusOf = (g) => !g.s ? 'neu' : isLearned(g) ? `gelernt · ${relDue(g.s.c.due)}` : relDue(g.s.c.due);
 
+  // Kritik 22, F14: EKG-Einträge haben alle dieselbe Frage → kleiner Streifen, eigene Antwort und Datum (Lösung bleibt verdeckt)
+  const tagKurz = (t) => t ? new Date(t).toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit' }) : '';
+  const ekgZeile = (g) => !/^ekg:/.test(g.key) ? '' : [g.wahl ? `deine Antwort: ${g.wahl}` : '', g.added ? `vom ${tagKurz(g.added)}` : ''].filter(Boolean).map(x => ' · ' + x).join('');
+  const ekgBild = (g) => /^ekg:/.test(g.key) && g.ekg && EKG.INFO[g.ekg] ? `<span class="gapth" aria-hidden="true">${EKG.stripSVG(g.ekg, { dur: 4 })}</span>` : '';
   route(/^\/luecken$/, () => {
     const all = gapList().sort((a, b) => ((a.s && a.s.c.due) || 0) - ((b.s && b.s.c.due) || 0));
     const bySrc = {}; all.forEach(g => { const s = (g.src || 'Sonstiges').split(':')[0]; (bySrc[s] = bySrc[s] || []).push(g); });
@@ -31814,7 +31822,7 @@ window.ET = window.ET || {};
         : (ET.srsPanel ? ET.srsPanel(isGap, '#/luecken/lernen', 'Wissenslücke') : '')}
       ${hard.length ? `<details class="panel" id="hardp"><summary><b>Schwierige Karten (${hard.length})</b><span class="note"> · alle Karten, die du mindestens 2× vergessen hast</span></summary>
         <ul class="gapl">${hard.map(id => `<li><span>${esc(label(id))}<span class="why">${esc(deckName(id))} · ${P.srs[id].c.lapses}× vergessen · ${relDue(P.srs[id].c.due)}</span></span></li>`).join('')}</ul></details>` : ''}
-      <div id="gaplist">${Object.entries(bySrc).map(([s, list]) => `<section class="panel"><h2 class="sh">${esc(s)} <small>${list.length}</small></h2><ul class="gapl">${list.map(g => `<li><span>${esc(g.front)}<span class="why">${isQuizGap(g.key) && !/quiz/i.test(g.src || '') ? 'Quiz · ' : ''}${esc(g.src || '')} · ${statusOf(g)}${g.n > 1 ? ` · ${g.n}× falsch` : ''}</span></span><button type="button" class="btn ghost sm gapdel" data-del="${esc(g.key)}" aria-label="Karte löschen: ${esc(g.front)}">Löschen</button></li>`).join('')}</ul></section>`).join('')}</div>
+      <div id="gaplist">${Object.entries(bySrc).map(([s, list]) => `<section class="panel"><h2 class="sh">${esc(s)} <small>${list.length}</small></h2><ul class="gapl">${list.map(g => `<li><span>${esc(g.front)}${ekgBild(g)}<span class="why">${isQuizGap(g.key) && !/quiz/i.test(g.src || '') ? 'Quiz · ' : ''}${esc(g.src || '')} · ${statusOf(g)}${g.n > 1 ? ` · ${g.n}× falsch` : ''}${esc(ekgZeile(g))}</span></span><button type="button" class="btn ghost sm gapdel" data-del="${esc(g.key)}" aria-label="Karte löschen: ${esc(g.front + ekgZeile(g))}">Löschen</button></li>`).join('')}</ul></section>`).join('')}</div>
       ${empty ? '' : `<div class="gapset"><label class="gqsw" title="Aus: alle Fehler kommen als Karteikarte wieder"><input type="checkbox" role="switch" id="gapquiz" ${gapQuizOn() ? 'checked' : ''}> Quiz- und EKG-Fehler als Quiz abfragen</label><button class="btn ghost sm" id="gapclear">Alle Lückenkarten löschen</button></div>`}
       <div class="gtoast undo" id="gapundo" role="status" aria-live="polite" hidden></div>`;
     if ($('#gapquiz')) $('#gapquiz').onchange = (e) => { SET.gapQuiz = e.target.checked; store.set('et-settings', SET); };
@@ -31831,13 +31839,17 @@ window.ET = window.ET || {};
     if ($('#gapclear')) $('#gapclear').onclick = () => { const keys = Object.keys(P.gaps); delUndo(keys, `${keys.length} ${keys.length === 1 ? 'Lückenkarte' : 'Lückenkarten'} gelöscht.`, 10000); };
   });
   // Lernen: fällige Wissenslücke-Karten (gemeinsame Lernansicht aus js/karten.js)
-  route(/^\/luecken\/(lernen|alle)$/, () => ET.study({ filter: isGap, title: 'Wissenslücke', backHref: '#/luecken', backLabel: 'Wissenslücke' }));
+  route(/^\/luecken\/(lernen|alle)(\/20)?$/, (a, p) => ET.study({ filter: isGap, portion: p === '/20', title: 'Wissenslücke', backHref: '#/luecken', backLabel: 'Wissenslücke' }));
   // Kritik 11, F12: direkt aus der Auswertung – nur die Lückenkarten dieses Falls, auch wenn sie erst in ein paar Minuten fällig wären
   const caseGap = (id) => (x) => isGap(x) && x.id.startsWith(gid('f:' + id + ':'));
   const gapCaseN = (id) => Object.keys(P.gaps).filter(k => k.startsWith('f:' + id + ':') && !isLearned({ s: stOf(k) })).length;
   route(/^\/luecken\/fall\/([\w-]+)$/, (id) => ET.study({ filter: caseGap(id), title: 'Fehler aus diesem Fall', backHref: '#/fall/' + id + '/auswertung', backLabel: 'Auswertung' }));
 
-  Object.assign(ET, { DAY, gid, gapCaseN, gapSync, gapList, gapDue, updateGapBadge, gapAdd, gapRemove, gapFront, gapView, relDue, gapQuestion, isQuizGap });
+  // Kritik 22, F15: nur die EKG-Fehler einer Übung (r = Rhythmus, k = schockbar, s = STEMI), direkt aus dem Ergebnis der Runde
+  const gapEkgN = (t) => Object.keys(P.gaps).filter(k => k.startsWith('ekg:' + t + ':') && !isLearned({ s: stOf(k) })).length;
+  route(/^\/luecken\/ekg\/([rks])$/, (t) => ET.study({ filter: (x) => isGap(x) && x.id.startsWith(gid('ekg:' + t + ':')), title: 'EKG-Fehler üben', backHref: '#/ekg', backLabel: 'EKG-Trainer' }));
+
+  Object.assign(ET, { DAY, gid, gapEkgN, gapCaseN, gapSync, gapList, gapDue, updateGapBadge, gapAdd, gapRemove, gapFront, gapView, relDue, gapQuestion, isQuizGap });
 })(window.ET);
 
 
@@ -32210,7 +32222,10 @@ window.ET = window.ET || {};
     const extra = {};
     if (id === 'ekg12') { const rh = monitorRhythm(); const ok12 = EKG.canTwelve(rh); r.ekgs.push({ t: r.t, rh, hf: Math.round(r.v.hf), k: ok12 ? '12' : 'strip', ...(ok12 ? {} : { ar: 1 }) }); extra.ekg = 1; }
     const lab = dv ? `${doseMap(id).lk}, ${dv.given}` : a.l;
-    (r.acts = r.acts || []).push({ id, m: r.t, lab, li: r.log.length }); // für die SINNHAFT-Übergabe (js/uebergabe.js); li = Protokolleintrag
+    // Kritik 22, F3 / F11: Dosis, die schadet (überdosiert, über der Höchstdosis, laut SAA nicht erlaubt) → keine Punkte für das Medikament; fd = Vermerk in der Musterübergabe
+    const schad = !!dv && (dv.j === 'high' || dv.j === 'stop' || dv.msgs.some(m => m[0] === 'err'));
+    const fd = !dv || (dv.j === 'ok' && !schad) ? '' : dv.j === 'stop' ? 'Fehler: laut SAA keine Anwendung' : dv.j === 'ok' ? 'Fehldosis: Höchstdosis überschritten' : `Fehldosis, richtig: ${dv.should}`;
+    (r.acts = r.acts || []).push({ id, m: r.t, lab, li: r.log.length, ...(fd ? { fd } : {}) }); // für die SINNHAFT-Übergabe (js/uebergabe.js); li = Protokolleintrag
     if (dv || id === 'ersteindruck') extra.dose = 1;   // Kritik 11, F26: Dosiszeilen in der Rückmeldung nie gekürzt
     logIt(res.err ? 'err' : res.warn ? 'warn' : 'info', dv && dv.vol ? `${lab} · ${dv.vol}` : lab, fill(res.t), extra);
     if (a.sub) (r.exam = r.exam || {})[id] = fill(res.t);   // Befund für die IPPAF-Auswahl
@@ -32223,7 +32238,7 @@ window.ET = window.ET || {};
         logIt(k, 'Dosis', `${dv.name}, ${txt.replace(/^Zu früh/, 'zu früh')}`, { dose: 1 });   // Kritik 20, F7: Medikament nennen, sonst ist nach mehreren Gaben unklar, welches gemeint ist
         if (k !== 'info') r.errs.push({ t: `${dv.name} (Dosis)`, w: txt, sev: k });
       });
-      r.doses.push({ m: r.t, name: dv.name, how: dv.scheme, given: dv.given, should: dv.should, j: dv.j, stop: dv.stop });
+      r.doses.push({ m: r.t, name: dv.name, how: dv.scheme, given: dv.given, should: dv.should, j: dv.j, stop: dv.stop, ...(schad ? { bad: 1, ids: [id, ...al] } : {}) });
     }
     // Rückmeldung zum selbst berechneten Score (Fehler werden Hinweise und landen in der Wissenslücke)
     (scoreMsgs || []).forEach(([kind, b, txt]) => { logIt(kind, b, txt); if (kind !== 'info') r.errs.push({ t: a.l, w: txt, sev: 'warn' }); });
@@ -32623,11 +32638,11 @@ window.ET = window.ET || {};
     let x = Math.random() * sum; for (const c of pool) { x -= wt(c); if (x < 0) return c; } return pool[0];
   }
   // Kritik 20, F4: Es gibt einen Speicherplatz für den laufenden Fall. Ein anderer offener Fall würde mit der ersten Maßnahme still überschrieben → vorher fragen.
-  // Schließen ohne Antwort (Esc, Zurück-Geste) verwirft nichts und führt zur Fallliste.
+  // „Abbrechen“ und Schließen ohne Antwort (Esc, Zurück-Geste) verwerfen nichts und führen zur Fallliste.
   function offenerFall() {
     const sv = savedRun(); if (!sv || RUN.log.length) return;   // Lauf mit Einträgen = der gespeicherte selbst
     const pf = sv.run.blind && ET.praxisFall && ET.praxisFall(sv.c.id), name = pf ? 'dein Prüfungsfall' : sv.run.blind ? 'ein Zufallsfall' : `„${sv.c.title}“`;
-    ET.ask(`Noch offen: ${name}, Minute ${sv.run.t || 0}. Verwerfen und diesen Fall beginnen?`, 'Verwerfen', 'Fall fortsetzen', 'weg').then(ok => {
+    ET.ask(`Noch offen: ${name}, Minute ${sv.run.t || 0}. Verwerfen und diesen Fall beginnen?`, 'Verwerfen', 'Fall fortsetzen', 'weg', 'Abbrechen').then(ok => {
       if (ok) { const jetzt = savedRun(); if (jetzt && jetzt.at === sv.at) try { localStorage.removeItem(RUN_KEY); } catch (e) { } ET.headFocus($('.playbar .pt .hb, .playbar .pt b')); return; }
       if ($('#askdlg').returnValue !== 'no') { location.hash = '#/faelle'; return; }
       const h = sv.run.blind && !pf ? '#/fall/zufall' : '#/fall/' + sv.c.id;
@@ -33258,11 +33273,14 @@ window.ET = window.ET || {};
   }
   function evaluate() {
     const c = CASE, r = RUN, items = [];
-    const first = (ids) => Math.min(...ids.filter(isDone).map(i => r.done[i]));
+    // Kritik 22, F3: Ein Medikament in schädlicher Dosis erfüllt kein Kriterium (od = nur daran gescheitert, Begründung steht beim Schaden)
+    const schlecht = (r.doses || []).filter(x => x.bad && x.ids), gut = (i) => isDone(i) && !schlecht.some(x => x.ids.includes(i));
+    const odTxt = (ids) => [...new Set(schlecht.filter(x => x.ids.some(i => ids.includes(i))).map(x => `${x.j === 'stop' ? `${x.name}: laut SAA keine Anwendung bei diesem Patienten` : x.j === 'ok' ? `${x.name}: Höchstdosis überschritten` : `${x.name} überdosiert (${x.given} statt ${x.should})`}, dafür keine Punkte. `))].join('');
+    const first = (ids) => Math.min(...ids.filter(gut).map(i => r.done[i]));
     for (const s of c.score || []) {
-      let ok = false, time = 0;
-      if (s.any) { ok = s.any.some(isDone); if (ok) time = first(s.any); }
-      if (s.all) { const sets = [s.all, ...(s.alt || [])]; const hit = sets.find(set => set.every(isDone)); ok = !!hit; if (ok) time = Math.max(...hit.map(i => r.done[i])); }
+      let ok = false, time = 0, od = false;
+      if (s.any) { ok = s.any.some(gut); od = !ok && s.any.some(isDone); if (ok) time = first(s.any); }
+      if (s.all) { const sets = [s.all, ...(s.alt || [])]; const hit = sets.find(set => set.every(gut)); ok = !!hit; od = !ok && sets.some(set => set.every(isDone)); if (ok) time = Math.max(...hit.map(i => r.done[i])); }
       if (s.none) { ok = !s.none.some(isDone); }
       if (s.after) { const [a, b] = s.after; ok = !!(r.seq[a] && r.seq[b] && Math.max(...r.seq[a]) > Math.min(...r.seq[b])); }
       if (s.ed) { if (oldFL(r)) ok = r.fl === s.ed; else if (firstLook() || r.ed != null) ok = r.ed === s.ed; else continue; }   // endgültige Einschätzung (nur, wenn sie abgefragt wird)
@@ -33270,16 +33288,17 @@ window.ET = window.ET || {};
       if (s.keep) { ok = Math.min(...r.hist.map(h => h[s.keep.k])) >= s.keep.min; }
       let pts = ok ? s.pts : 0, why = s.why || '';
       // Kritik 12, F2: „alle“-Kriterium teilweise erfüllt → sagen, was fehlte, und anteilige Punkte (ohne Alternativ-Sets)
-      if (!ok && s.all && !s.alt && s.all.some(isDone)) {
-        const nm = (i) => ACT[i] ? ACT[i].l : i, got = s.all.filter(isDone), miss = s.all.filter(i => !isDone(i));
+      if (!ok && s.all && !s.alt && s.all.some(gut)) {
+        const nm = (i) => ACT[i] ? ACT[i].l : i, got = s.all.filter(gut), miss = s.all.filter(i => !isDone(i));
         pts = Math.floor(s.pts * got.length / s.all.length);
-        why = `Erledigt: ${got.map(nm).join(', ')}. Fehlte: ${miss.map(nm).join(', ')}. ` + why;
+        why = `Erledigt: ${got.map(nm).join(', ')}. ${miss.length ? `Fehlte: ${miss.map(nm).join(', ')}. ` : ''}` + why;
       }
+      if (!ok && schlecht.length && !s.none) why = odTxt([...(s.any || []), ...(s.all || []), ...(s.alt || []).flat()].filter(isDone)) + why;
       if (ok && s.by != null && time > s.by) { pts = Math.ceil(s.pts / 2); why = `Erst in Minute ${time} (Ziel: bis Minute ${s.by}). ` + why; }
       if (!ok && !s.none && !HAS_DOSE.test(why)) why = (why + doseHint(c, s)).trim();
       // Kritik 10, F2: Maßnahmen und Zeitziel mitgeben – die Lückenkarte beantwortet damit „was“, auch wenn der Fall kein „warum“ hat
       const acts = s.none || s.keep || s.maxTime || s.ed ? [] : (s.any || s.all || (s.after ? [s.after[1], s.after[0]] : [])).map(i => ACT[i] ? ACT[i].l : i);
-      items.push({ label: s.l, pts, max: s.pts, why, acts, ed: s.ed, all: !!s.all || !!s.after, by: s.by, none: s.none ? s.none.map(i => ACT[i] ? ACT[i].l : i) : null });
+      items.push({ label: s.l, pts, max: s.pts, why, acts, ...(od ? { od: 1 } : {}), ed: s.ed, all: !!s.all || !!s.after, by: s.by, none: s.none ? s.none.map(i => ACT[i] ? ACT[i].l : i) : null });
     }
     // Pflichtpunkte für alle Fälle (Fahrplan 25 Teil 4) – nur, wenn der Fall den Punkt nicht schon selbst bewertet
     const scored = (ids) => (c.score || []).some(s => [...(s.any || []), ...(s.all || []), ...(s.alt || []).flat()].some(i => ids.includes(i)));
@@ -33308,6 +33327,8 @@ window.ET = window.ET || {};
       : i.none ? `<p><b>Nicht tun:</b> ${i.none.map(esc).join(', ')}</p>` : '';
     return `<p><b>${esc(i.label)}</b></p>${what}${i.why ? `<p>${esc(i.why)}</p>` : ''}${vg ? `<details${i.why ? '' : ' open'}><summary>${c.bpr.src ? 'Vorgehen' : 'Vorgehen nach BPR'}</summary>${listHTML(vg)}</details>` : ''}`;
   }
+  // Kritik 22, F3: schädliche Dosen dieses Durchgangs, kurz für das Urteil („Heparin überdosiert“); auch für früher gespeicherte Auswertungen
+  const gefahr = (r) => [...new Set((r.doses || []).filter(x => x.bad || x.j === 'high' || x.j === 'stop').map(x => x.stop ? `${x.name} laut SAA nicht erlaubt` : `${x.name} überdosiert`))];
   const actsDone = (r) => Object.keys(r.done).filter(k => k !== 'ersteindruck').length;
   function finishCase() {
     const c = CASE, r = RUN; r.finished = true; document.body.classList.remove('playing'); saveRun();
@@ -33320,7 +33341,7 @@ window.ET = window.ET || {};
     {
       const dxN = c.dx.opts[c.dx.ok], src = 'Fall: ' + c.title, top = 'Fall „' + c.title + '“';
       items.forEach(i => {
-        if (i.ed || i.pts >= i.max || (fewActs && !chosen(i))) return;   // i.ed: dieselbe Lücke wie „Einschätzung nach xABCDE“
+        if (i.ed || i.od || i.pts >= i.max || (fewActs && !chosen(i))) return;   // i.ed: dieselbe Lücke wie „Einschätzung nach xABCDE“; i.od: der Dosisfehler hat unten seine eigene Karte
         if (i.label === 'Verdachtsdiagnose') gapAdd(`f:${c.id}:dx`, { src, top, front: `${c.alarm.replace(/^[^:]+:\s*/, '')} – Welche Verdachtsdiagnose?`, back: `<p><b>${esc(dxN)}</b></p>${listHTML((c.teach || []).slice(0, 3))}` });
         else if (i.label === 'Transportziel') gapAdd(`f:${c.id}:tg`, { src, top, front: `${dxN}: Welches Transportziel?`, back: `<p><b>${esc(TARGETS[c.target])}</b></p>` });
         else gapAdd(`f:${c.id}:${hashId(i.label)}`, { src, top, front: i.q || `${dxN}: ${i.label} – ${i.why ? 'was und warum?' : 'was gehört dazu?'}`, back: gapBack(c, i) });
@@ -33334,7 +33355,7 @@ window.ET = window.ET || {};
     const prevBest = P.best[c.id], firstTry = prevBest == null, newBest = !firstTry && pct > prevBest;   // erster Versuch ist kein „Bestwert“ (Impeccable Kritik 3, F5)
     if (firstTry || newBest) P.best[c.id] = pct;
     const at = Date.now();
-    P.runs.push({ id: c.id, pct, t: r.t, err: errN, at, v: 2 });   // v 2 = Bewertung mit Pflichtpunkten (1.77) if (P.runs.length > 300) P.runs.shift();
+    P.runs.push({ id: c.id, pct, t: r.t, err: errN, at, v: 2, ...(gefahr(r).length ? { gef: 1 } : {}) });   // v 2 = Bewertung mit Pflichtpunkten (1.77) if (P.runs.length > 300) P.runs.shift();
     save();
     ET.runCleanup();
     // Auswertung merken: eigene Adresse #/fall/<id>/auswertung, damit „Zurück“ (z.B. aus dem Fachwissen-Quiz) wieder hierher führt
@@ -33370,8 +33391,8 @@ window.ET = window.ET || {};
   const debAt = (id, at) => debList().some(x => x.id === id && x.at === at);
   // Kritik 11, F24: neueste gespeicherte Auswertung als Link (Heute, Fälle) – nicht nur über Profil → Lernfortschritt
   const lastDebrief = () => { const x = debList().slice().reverse().find(e => e.d && CASES.some(c => c.id === e.id)); if (!x) return null; const c = CASES.find(k => k.id === x.id);
-    return { href: `#/fall/${x.id}/auswertung/${x.at}`, title: c.title, pct: x.d.pct }; };
-  const lastDebLink = () => { const x = lastDebrief(); return x ? `<a class="lastdeb" href="${x.href}" id="lastDeb">Letzte Auswertung: ${esc(x.title)} (${x.pct} %)</a>` : ''; };
+    return { href: `#/fall/${x.id}/auswertung/${x.at}`, title: c.title, pct: x.d.pct, gef: gefahr(x.run || {}).length > 0 }; };
+  const lastDebLink = () => { const x = lastDebrief(); return x ? `<a class="lastdeb" href="${x.href}" id="lastDeb">Letzte Auswertung: ${esc(x.title)} (${x.pct} %${x.gef ? ', Patient gefährdet' : ''})</a>` : ''; };
   const hasDebrief = (id) => !!(LASTD && LASTD.c.id === id && RUN === LASTD.r && RUN.finished);
   route(/^\/fall\/([\w-]+)\/auswertung(?:\/(\d+))?$/, (id, at) => {
     at = /^\d+$/.test(at || '') ? +at : null;   // Router reicht eine fehlende Gruppe als „undefined“ weiter
@@ -33382,26 +33403,27 @@ window.ET = window.ET || {};
   function renderDebrief(first, past) {
     const { c, r, items, max, errN, pts, pct, newBest, firstTry, fewActs, at, gm = [] } = LASTD;
     const need = Math.max(1, Math.ceil(max * 0.65) - pts);   // Kritik 11, F25: 50–64 % als Abstand zu „solide“, nicht als Durchfallen
-    const verdict = pct >= 85 ? 'Sehr gut versorgt.' : pct >= 65 ? 'Solide, mit Lücken.' : pct >= 50 ? `Fast solide – noch ${need} ${need === 1 ? 'Punkt' : 'Punkte'} bis 65 %. Unten steht, wo sie liegen.` : 'Unter 50 % – die Punkte unten zeigen, woran es lag.';   // Kritik 8, F14: kein zweites „Nochmal“
+    // Kritik 22, F3: eine schädliche Dosis begrenzt das Urteil, die Punkte bleiben sichtbar
+    const gef = gefahr(r), verdict = gef.length ? `<span class="vbad">Patient gefährdet:</span> ${esc(gef.join(', '))}.` : pct >= 85 ? 'Sehr gut versorgt.' : pct >= 65 ? 'Solide, mit Lücken.' : pct >= 50 ? `Fast solide – noch ${need} ${need === 1 ? 'Punkt' : 'Punkte'} bis 65 %. Unten steht, wo sie liegen.` : 'Unter 50 % – die Punkte unten zeigen, woran es lag.';   // Kritik 8, F14: kein zweites „Nochmal“
     const idx = CASES.indexOf(c), next = CASES[(idx + 1) % CASES.length];
     // Kritik 20, F2: die wirklich gegebene Dosis aus dem Protokoll – a.l nennt immer die Standarddosis
     const gaben = {}; (r.acts || []).forEach(x => { if ((ACT[x.id] || {}).drug) gaben[x.lab] = (gaben[x.lab] || 0) + 1; });
     const meds = r.acts ? Object.entries(gaben).map(([l, n]) => l + (n > 1 ? ` (${n} ×)` : '')) : ACTIONS.filter(a => a.drug && (r.own || {})[a.id]).map(a => a.l);
     // ein Hauptknopf (Impeccable Kritik 3, F4): ab 65 % weiter zum Fachwissen-Quiz, darunter erst nochmal spielen
-    const quizFirst = pct >= 65 && !!(ET.fqHas && ET.fqHas(c.id));
+    const quizFirst = !gef.length && pct >= 65 && !!(ET.fqHas && ET.fqHas(c.id));
     // das Wichtigste zuerst (F11): bis zu 3 verpasste Punkte mit dem größten Punktverlust; alle Punkte darunter aufklappbar
-    const miss = items.filter(i => i.pts < i.max).sort((a, b) => (b.max - b.pts) - (a.max - a.pts)).slice(0, 3);
-    // Schaden zuerst (Impeccable Kritik 4, F2): Fehler (−2) stehen oben in „Beim nächsten Mal zuerst“, Hinweise und Dosen direkt darunter
-    const harm = r.errs.filter(e => e.sev === 'err'), hints = r.errs.filter(e => e.sev !== 'err');
+    const miss = items.filter(i => i.pts < i.max && !i.od).sort((a, b) => (b.max - b.pts) - (a.max - a.pts)).slice(0, 3);
+    // Schaden zuerst (Impeccable Kritik 4, F2; Kritik 22, F3): Fehler (−2) direkt unter dem Ergebnis, Dosisfehler vorn; dann „Gut gemacht“, „Beim nächsten Mal zuerst“, Dosen, Hinweise
+    const isD = (e) => / \(Dosis\)$/.test(e.t), harm = r.errs.filter(e => e.sev === 'err').sort((a, b) => isD(b) - isD(a)), hints = r.errs.filter(e => e.sev !== 'err');
     // Gut gemacht zuerst (Impeccable Kritik 5, F19): bis zu 3 voll erreichte Punkte mit dem höchsten Gewicht – ehrlich, aber nicht nur Rot
     const good = items.filter(i => i.max > 0 && i.pts === i.max).sort((a, b) => b.max - a.max).slice(0, 3);
     // ein Haupt- und ein Nebenknopf (Impeccable Kritik 5, F18); Quiz, Skills und Zufallsfall unter „Weiter üben“
     const fq = !!(ET.fqHas && ET.fqHas(c.id)), fqB = fq && ET.fqBest(c.id) != null ? ` (Bestwert ${ET.fqBest(c.id)} %)` : '';
     const againB = (cls) => `<button class="btn${cls}" id="again">Nochmal spielen</button>`, quizB = (cls) => `<a class="btn${cls}" href="#/fallquiz/${c.id}" id="fqgo">Fachwissen-Quiz${fqB}</a>`;
     // Kritik 11, F12: Fehler sofort üben – unter 65 % der Hauptknopf (Lückenkarten dieses Falls), sonst unter „Weiter üben“
-    const gapN = ET.gapCaseN ? ET.gapCaseN(c.id) : 0, gapFirst = gapN > 0 && !quizFirst;
+    const gapN = ET.gapCaseN ? ET.gapCaseN(c.id) : 0, gapFirst = gapN > 0 && !quizFirst && !gef.length;   // nach einer schädlichen Dosis zuerst nochmal spielen
     const gapB = (cls) => `<a class="btn${cls}" href="#/luecken/fall/${c.id}" id="gapgo">Fehler aus diesem Fall üben (${gapN})</a>`;
-    const more = [quizFirst || gapFirst ? againB(' sm') : '', quizFirst ? (gapN ? gapB(' sm') : '') : fq ? quizB(' sm') : '']   // Kritik 13, F9: kein Zufallsfall mehr hier, höchstens ein Skill
+    const more = [quizFirst || gapFirst ? againB(' sm') : '', quizFirst || gef.length ? (gapN ? gapB(' sm') : '') : '', !quizFirst && fq ? quizB(' sm') : '']   // Kritik 13, F9: kein Zufallsfall mehr hier, höchstens ein Skill
       .concat(ET.skillsUsed ? ET.skillsUsed(r.own).slice(0, 1).map(sk => `<a class="btn sm" href="#/skills/${sk.id}" title="${esc(ET.skRecTxt(sk))}">Skill üben: ${esc(sk.name)}</a>`) : []).filter(Boolean);
     const errLi = (e) => `<li class="${e.sev === 'err' ? 'no' : 'part'}"><span class="ic">${e.sev === 'err' ? '✗' : '!'}</span><span>${esc(e.t)}<span class="why">${esc(e.w)}</span></span><span class="pts">${e.sev === 'err' ? '−2' : ''}</span></li>`;
     const checkLi = (i) => { const cl = i.pts === i.max ? 'ok' : i.pts > 0 ? 'part' : 'no'; return `<li class="${cl}"><span class="ic">${cl === 'ok' ? '✓' : cl === 'part' ? '◐' : '✗'}</span><span>${esc(i.label)}${i.why ? `<span class="why">${esc(i.why)}</span>` : ''}</span><span class="pts">${i.pts}/${i.max}</span></li>`; };
@@ -33411,14 +33433,15 @@ window.ET = window.ET || {};
     <div class="result">
       <div class="stack">
         <section class="panel"><h3>Ergebnis</h3><div class="score" data-pct="${pct}">${pts}<small> / ${max} Punkte · ${pct} %</small></div>
-          <div class="meter"><i class="${pct >= 85 ? 'good' : pct >= 50 ? 'warn' : 'bad'}" style="width:${pct}%"></i></div>
-          <div class="verdict">${verdict}${newBest ? ' <span class="tag good">Neuer Bestwert</span>' : firstTry ? ' <span class="tag">Erster Versuch</span>' : ''}</div>
+          <div class="meter"><i class="${gef.length ? 'bad' : pct >= 85 ? 'good' : pct >= 50 ? 'warn' : 'bad'}" style="width:${pct}%"></i></div>
+          <div class="verdict">${verdict}${newBest && !gef.length ? ' <span class="tag good">Neuer Bestwert</span>' : firstTry ? ' <span class="tag">Erster Versuch</span>' : ''}</div>
           <p class="note">Falldauer ${r.t} min · ${Object.keys(r.done).length} ${Object.keys(r.done).length === 1 ? 'Maßnahme' : 'Maßnahmen'}${errN ? ` · ${errN} Fehler (je −2 Punkte)` : ''}${meds.length ? ` · Medikamente: ${esc(meds.join('; '))}` : ''}</p>
           ${fewActs ? '<p class="note">Weniger als 2 Maßnahmen – Versäumtes kommt nicht in die Wissenslücke, nur echte Fehler.</p>' : ''}
           <div class="row dnext">${gapFirst ? gapB(' primary') : quizFirst ? quizB(' primary') : againB(' primary')}<a class="btn" href="#/fall/${next.id}" id="nextcase">Nächster Fall: ${esc(next.title)}</a></div>${gm.length && !past ? `<p class="gline">${gm.map(esc).join(' · ')}</p>` : ''}
           </section>
+        ${harm.length ? `<section class="panel dfirst dschad"><h3>Das hat dem Patienten geschadet</h3><ul class="checks">${harm.map(errLi).join('')}</ul></section>` : ''}
         ${good.length ? `<section class="panel dgood"><h3>Gut gemacht</h3><ul class="checks">${good.map(checkLi).join('')}</ul></section>` : ''}
-        ${miss.length || harm.length ? `<section class="panel dfirst"><h3>Beim nächsten Mal zuerst</h3>${harm.length ? `<p class="dharm">Das hat dem Patienten geschadet:</p><ul class="checks">${harm.map(errLi).join('')}</ul>` : ''}${miss.length ? `${harm.length ? '<p class="dharm">Und diese Punkte fehlten:</p>' : ''}<ul class="checks">${miss.map(checkLi).join('')}</ul>` : ''}</section>` : ''}
+        ${miss.length ? `<section class="panel dfirst"><h3>Beim nächsten Mal zuerst</h3><ul class="checks">${miss.map(checkLi).join('')}</ul></section>` : ''}
         <section class="panel dmorepan"><div class="dmorebtn"><span class="note">Weiter üben</span>${more.join('')}</div></section>   <!-- Kritik 7, F6: erst lesen, was fehlte, dann weiter üben -->
         ${r.doses.length ? `<section class="panel"><h3>Medikamente & Dosen</h3><ul class="checks">${r.doses.map(x => { const cl = x.j === 'ok' ? 'ok' : x.j === 'low' ? 'part' : 'no'; return `<li class="${cl}"><span class="ic">${cl === 'ok' ? '✓' : cl === 'part' ? '◐' : '✗'}</span><span>${esc(x.name)}: ${esc(x.given)}<span class="why">${esc(x.how)} · Minute ${x.m} · ${x.stop ? 'keine Anwendung: ' + esc(x.stop) : 'SAA: ' + esc(x.should)}</span></span><span class="pts">${x.j === 'ok' ? 'richtig' : x.j === 'low' ? 'zu wenig' : x.j === 'high' ? 'zu viel' : 'KI'}</span></li>`; }).join('')}</ul></section>` : ''}
         ${hints.length ? `<section class="panel"><h3>Hinweise</h3><ul class="checks">${hints.map(errLi).join('')}</ul></section>` : ''}
@@ -33541,7 +33564,7 @@ window.ET = window.ET || {};
     // Handlung aus dem eigenen Einsatz
     const ACT = ET.ACT || {};
     const acts = (r.acts || []).filter(x => !NO_H.has(x.id) && ACT[x.id] && ACT[x.id].g !== 'sc');
-    const hand = acts.length ? acts.map(x => `Min. ${x.m}: ${x.lab}`) : ['keine Maßnahmen durchgeführt'];
+    const hand = acts.length ? acts.map(x => `Min. ${x.m}: ${x.lab}${x.fd ? ` (${x.fd})` : ''}`) : ['keine Maßnahmen durchgeführt'];
     const omit = (c.score || []).filter(i => i.none && !i.none.some(id => r.done && r.done[id] != null)).map(i => i.l);
     if (omit.length) hand.push(`bewusst unterlassen: ${omit.join('; ')}`);
     // Anamnese
@@ -33559,7 +33582,9 @@ window.ET = window.ET || {};
       { L: 'T', n: 'Teamfragen', lines: ['„Gibt es noch Fragen?“ – nur wesentliche Fragen.'] }
     ];
   }
-  const modelHTML = (m) => `<dl class="uemodel">${m.map(x => `<dt><b>${x.L}</b> ${esc(x.n)}</dt><dd>${x.lines.length > 1 ? `<ul>${x.lines.map(l => `<li>${esc(l)}</li>`).join('')}</ul>` : esc(x.lines[0])}</dd>`).join('')}</dl>`;
+  // Kritik 22, F11: eigene Fehldosis in der Musterübergabe markiert (r.acts[].fd aus js/faelle.js)
+  const FD = /\((Fehldosis|Fehler: laut SAA)[^()]*\)$/, hl = (l) => esc(l).replace(FD, '<b class="uefd">$&</b>');
+  const modelHTML = (m) => `<dl class="uemodel">${m.map(x => `<dt><b>${x.L}</b> ${esc(x.n)}</dt><dd>${x.lines.length > 1 ? `<ul>${x.lines.map(l => `<li>${hl(l)}</li>`).join('')}</ul>` : hl(x.lines[0])}</dd>`).join('')}</dl>`;
 
   // Fahrplan 31: „Patientendaten & aktueller Zustand“ – NUR was in diesem Durchgang erhoben wurde (wie ein Einsatzprotokoll),
   // nie die Verdachtsdiagnose. Daten aus RUN: m0 (erster Messwert), meas (letzter Messwert), seen (Monitor läuft), acts (+ li = Protokolleintrag), log.
@@ -33658,7 +33683,7 @@ window.ET = window.ET || {};
       const m = model(c, r), box = $('#ueans');
       btn.hidden = true; box.hidden = false;
       box.innerHTML = `<div class="answer">${modelHTML(m)}</div>
-        <p class="note">„Handlung“ zeigt, was du in diesem Durchgang getan hast – ob das richtig war, steht in der Bewertung.</p>
+        <p class="note">„Handlung“ zeigt, was du in diesem Durchgang getan hast – ob das richtig war, steht in der Bewertung.${(r.acts || []).some(x => x.fd) ? ' Eine Fehldosis gehört in die echte Übergabe: Die Klinik muss wissen, was der Patient wirklich bekommen hat.' : ''}</p>
         <p class="note"><b>Selbstcheck:</b> Welche Punkte hattest du in deiner Übergabe (sinngemäß)?</p>
         <div class="fqpts">${m.map((x, n) => `<label class="fqp"><input type="checkbox" data-n="${n}"><span><b>${x.L}</b> ${esc(x.n)}</span></label>`).join('')}</div>
         <div class="row"><button type="button" class="btn primary" id="uesave">Selbstcheck speichern</button><span class="note" id="uepct"></span></div>
@@ -34051,7 +34076,7 @@ window.ET = window.ET || {};
     perikard: 'Konkave ST-Hebungen in fast allen Ableitungen, ohne spiegelbildliche Senkungen (nur aVR gesenkt), evtl. PQ-Senkung. Atem- und lageabhängiger Schmerz. Kein STEMI.'
   }[k] || '');
 
-  route(/^\/ekg\/(rhythm|shock|stemi)$/, (mode) => { const a = ET.runde.get('ekg/' + mode); Q = { mode, n: a ? a.n : 0, ok: a ? a.ok : 0, ab: a ? a.n : -1, cur: null, answered: false };   // Zwischenstand (Kritik 19, F5)
+  route(/^\/ekg\/(rhythm|shock|stemi)$/, (mode) => { const a = ET.runde.get('ekg/' + mode); Q = { mode, n: a ? a.n : 0, ok: a ? a.ok : 0, f: a && a.f || [], ab: a ? a.n : -1, cur: null, answered: false };   // Zwischenstand (Kritik 19, F5)
     if (ET.drillKeys) ET.drillKeys('.ans', '#nq'); nextQ(); });
   function nextQ() {
     const m = Q.mode, R = EKG.RHYTHMS;
@@ -34078,7 +34103,7 @@ window.ET = window.ET || {};
     <section class="panel ekgq">${!c.twelve && narrow() ? `<div class="strip zoomable split" tabindex="0">${splitSVG(c.svg)}</div>` : `<div class="strip zoomable ${c.twelve ? 'tw' : ''}" tabindex="0">${c.svg}</div><p class="note">Antippen zum Vergrößern.</p>`}</section>
     <div class="answers">${c.opts.map(o => `<button class="ans" data-o="${o}">${esc(c.label(o))}</button>`).join('')}</div>
     <div id="fb" role="status" aria-live="polite"></div><p class="hint kbdh">Tastatur: <kbd>1</kbd>–<kbd>${c.opts.length}</kbd> Antwort · <kbd>Enter</kbd> nächste Frage</p>`;
-    bindZoom(app()); if ($('#rneu')) $('#rneu').onclick = () => { ET.runde.del('ekg/' + Q.mode); Q = { mode: Q.mode, n: 0, ok: 0 }; nextQ(); };
+    bindZoom(app()); if ($('#rneu')) $('#rneu').onclick = () => { ET.runde.del('ekg/' + Q.mode); Q = { mode: Q.mode, n: 0, ok: 0, f: [] }; nextQ(); };
     $$('.ans').forEach(b => b.onclick = () => answer(b.dataset.o));
   }
   // Kritik 20, F15: warum die gewählte Antwort nicht passt – Unterschiede aus den Kriterien (EKG.INFO), gleichbedeutende Angaben zählen als gleich
@@ -34101,25 +34126,33 @@ window.ET = window.ET || {};
     const c = Q.cur, right = Q.mode === 'shock' ? c.ans : c.key, ok = o === right;
     if (ok) Q.ok++;
     else {
-      const RR = EKG.RHYTHMS, mt = MODES[Q.mode].t;
-      if (Q.mode === 'stemi') gapAdd('ekg:s:' + c.key, { src: 'EKG-Trainer: ' + mt, top: mt, front: 'Welcher Infarkt ist das?', twelve: c.key, back: `<p><b>${esc(EKG.INFARCT[c.key].name)}</b></p><p>${esc(stemiText(c.key) || 'Keine ST-Hebungen, keine spiegelbildlichen Senkungen.')}</p>` });
-      else if (Q.mode === 'shock') gapAdd('ekg:k:' + c.key, { src: 'EKG-Trainer: ' + mt, top: mt, front: 'Ist dieser Rhythmus schockbar?', ekg: c.key, back: `<p><b>${esc(RR[c.key].name)}: ${EKG.INFO[c.key].shock ? 'schockbar' : 'nicht schockbar'}</b></p>${crit(c.key)}` });
-      else gapAdd('ekg:r:' + c.key, { src: 'EKG-Trainer: ' + mt, top: mt, front: 'Welcher Rhythmus ist das?', ekg: c.key, back: `<p><b>${esc(RR[c.key].name)}</b></p>${crit(c.key)}` });
+      const RR = EKG.RHYTHMS, mt = MODES[Q.mode].t, wahl = c.label(o); Q.f.push([c.key, o]);   // wahl: Kritik 22, F14 – macht die Einträge der Wissenslücke unterscheidbar
+      if (Q.mode === 'stemi') gapAdd('ekg:s:' + c.key, { src: 'EKG-Trainer: ' + mt, top: mt, front: 'Welcher Infarkt ist das?', wahl, twelve: c.key, back: `<p><b>${esc(EKG.INFARCT[c.key].name)}</b></p><p>${esc(stemiText(c.key) || 'Keine ST-Hebungen, keine spiegelbildlichen Senkungen.')}</p>` });
+      else if (Q.mode === 'shock') gapAdd('ekg:k:' + c.key, { src: 'EKG-Trainer: ' + mt, top: mt, front: 'Ist dieser Rhythmus schockbar?', wahl, ekg: c.key, back: `<p><b>${esc(RR[c.key].name)}: ${EKG.INFO[c.key].shock ? 'schockbar' : 'nicht schockbar'}</b></p>${crit(c.key)}` });
+      else gapAdd('ekg:r:' + c.key, { src: 'EKG-Trainer: ' + mt, top: mt, front: 'Welcher Rhythmus ist das?', wahl, ekg: c.key, back: `<p><b>${esc(RR[c.key].name)}</b></p>${crit(c.key)}` });
     }
-    ET.runde.set('ekg/' + Q.mode, { n: Q.n, ok: Q.ok, t: 'EKG: ' + MODES[Q.mode].t, d: Q.n < ROUND ? `Frage ${Q.n + 1} von ${ROUND}` : 'Alle Fragen beantwortet, Auswertung ansehen', ic: '📈' });
+    ET.runde.set('ekg/' + Q.mode, { n: Q.n, ok: Q.ok, f: Q.f, t: 'EKG: ' + MODES[Q.mode].t, d: Q.n < ROUND ? `Frage ${Q.n + 1} von ${ROUND}` : 'Alle Fragen beantwortet, Auswertung ansehen', ic: '📈' });
     $$('.ans').forEach(b => { b.disabled = true; if (b.dataset.o === right) b.classList.add('right'); else if (b.dataset.o === o) b.classList.add('wrong'); });
     const R = EKG.RHYTHMS;
     const expl = Q.mode === 'stemi' ? `<p>${esc(EKG.INFARCT[c.key].name)}. ${esc(stemiText(c.key) || 'Keine ST-Hebungen, keine spiegelbildlichen Senkungen.')}</p>` : `<p><b>${esc(R[c.key].name)}</b></p>${crit(c.key)}`;
     $('#fb').innerHTML = `<section class="panel fb ${ok ? 'ok' : 'no'}"><h2 id="fbh">${ok ? 'Richtig!' : 'Leider falsch.'}</h2>${expl}${ok ? '' : warumNicht(o)}<button class="btn primary" id="nq" aria-describedby="fbh">${Q.n >= ROUND ? 'Auswertung' : 'Nächste Frage'}</button></section>`;
     bindZoom($('#fb')); $('#nq').onclick = nextQ; ET.softFocus($('#nq'), $('#fbh'));
   }
+  // Kritik 22, F15: falsche Antworten der Runde wie im Quiz-Ergebnis – richtige Lösung, eigene Antwort, Link ins Lexikon
+  const ART = { rhythm: 'r', shock: 'k', stemi: 's' };
+  function falschHTML() {
+    const nm = (k) => Q.mode === 'stemi' ? EKG.INFARCT[k].name : EKG.RHYTHMS[k].name, lx = (k) => Q.mode === 'stemi' ? (k === 'normal' ? '' : '12-' + k) : k;
+    const sag = (o) => Q.mode === 'shock' ? (o === 'ja' ? 'schockbar' : 'nicht schockbar') : nm(o), g = new Map(); Q.f.forEach(([k, o]) => g.set(k, (g.get(k) || new Set()).add(o)));
+    return g.size ? `<section class="panel qfalsch"><h2 class="sh">Falsch beantwortet (${Q.f.length})</h2><ul class="teach">${[...g].map(([k, os]) => `<li><b>${esc(nm(k))}${Q.mode === 'shock' ? `: ${EKG.INFO[k].shock ? 'schockbar' : 'nicht schockbar'}` : ''}</b><br>Deine Antwort: ${[...os].map(o => esc(sag(o))).join(' · ')}${((n) => n > 1 ? ` (${n}× falsch)` : '')(Q.f.filter(x => x[0] === k).length)}${lx(k) ? `<br><a class="qfl" href="#/ekg/lex/${lx(k)}">Im Lexikon nachsehen<span class="sr-only">: ${esc(nm(k))}</span></a>` : ''}</li>`).join('')}</ul></section>` : '';
+  }
   function roundEnd() {
     const prev = P.ekg[Q.mode]; if (prev == null || Q.ok > prev) P.ekg[Q.mode] = Q.ok; ET.runde.del('ekg/' + Q.mode); ET.zaehle('ekg'); save();   // jede ganze Runde ist Lernaktivität, nicht nur ein neuer Bestwert
+    const gn = Q.f.length && ET.gapEkgN ? ET.gapEkgN(ART[Q.mode]) : 0;
     app().innerHTML = `<div class="pagehead"><a class="btn ghost sm" href="#/ekg">← EKG-Trainer</a><h1>${MODES[Q.mode].t}: Ergebnis</h1></div>
     <section class="panel center"><div class="score">${Q.ok}<small> / ${ROUND}</small></div><div class="meter"><i class="${Q.ok >= 8 ? 'good' : Q.ok >= 6 ? 'warn' : 'bad'}" style="width:${Q.ok * 10}%"></i></div>
-    <p>${Q.ok >= 9 ? 'Ausgezeichnet!' : Q.ok >= 7 ? 'Gut, weiter so.' : 'Schau dir die Kriterien im Lexikon nochmal an.'}</p>
-    <div class="row center"><a class="btn primary" href="#/ekg/${Q.mode}" id="again">Neue Runde</a><a class="btn" href="#/ekg/lex">Lexikon</a></div></section>`;
-    $('#again').onclick = (e) => { e.preventDefault(); Q = { mode: Q.mode, n: 0, ok: 0 }; nextQ(); };
+    <p>${Q.ok >= 9 ? 'Ausgezeichnet!' : Q.ok >= 7 ? 'Gut, weiter so.' : Q.f.length ? 'Übe zuerst, was du verwechselt hast.' : 'Schau dir die Kriterien im Lexikon nochmal an.'}</p>
+    <div class="row center">${((n) => n ? `<a class="btn primary" href="#/luecken/ekg/${ART[Q.mode]}" id="ekgueb">Fehler üben (${n})</a>` : '')(gn)}<a class="btn${gn ? '' : ' primary'}" href="#/ekg/${Q.mode}" id="again">Neue Runde</a><a class="btn ghost" href="#/ekg/lex">Lexikon</a></div></section>${falschHTML()}`;
+    $('#again').onclick = (e) => { e.preventDefault(); Q = { mode: Q.mode, n: 0, ok: 0, f: [] }; nextQ(); };
   }
 
   Object.assign(ET, { ekgGegen: gegen, MODES, ROUND, Q, crit, EKG_BEFUND, EKG_DX, stemiText, nextQ, drawQ, answer, roundEnd });
@@ -36427,6 +36460,12 @@ window.ET = window.ET || {};
   // Auswahl: Ungesehenes und zuletzt Falsches zuerst, dann der Rest gemischt
   const prio = (list) => shuffle(list).sort((a, b) => { const sa = stat(a.id), sb = stat(b.id); const pa = !sa ? 0 : sa.ok ? 2 : 1, pb = !sb ? 0 : sb.ok ? 2 : 1; return pa - pb; });
   const mastery = (scope) => { const items = [...QUIZ, ...LCARDS.filter(c => !c.gleich)].filter(inScope(scope)); return { n: items.length, a: items.filter(x => stat(x.id)).length, k: items.filter(x => known(x.id)).length, q: QUIZ.filter(inScope(scope)).length, c: LCARDS.filter(c => !c.gleich && inScope(scope)(c)).length }; };
+  // Kritik 22, F8: schwächstes Themenfeld = wenigste richtige unter den BEANTWORTETEN (ab 10 Antworten, unter 80 %); offene Fragen zählen nicht als falsch.
+  // Sonst das am wenigsten geübte. art: 'neu' (noch nirgends geübt) | 'schwach' | 'offen'
+  const tfSchwach = () => { const t = L.felder.map(f => ({ f, m: mastery(f.id) })); if (t.every(x => !x.m.a)) return { ...t[0], art: 'neu' };
+    const s = t.filter(x => x.m.a >= 10 && x.m.k / x.m.a < 0.8).sort((a, b) => a.m.k / a.m.a - b.m.k / b.m.a)[0]; if (s) return { ...s, art: 'schwach' };
+    return { ...t.filter(x => x.m.n).sort((a, b) => a.m.a / a.m.n - b.m.a / b.m.n)[0], art: 'offen' }; };
+  ET.tfSchwach = tfSchwach;
   // Kritik 21, F9: überall dieselben drei Stufen wie im Profil (tfStand) statt eines eigenen Prozentwerts
   const STUFEN = [['aus', 'Ausgearbeitet'], ['wdh', 'Wiederholt'], ['reif', 'Prüfungsreif']];
   const gapSet = () => new Set(ET.gapDue().map(g => g.key));
@@ -37019,7 +37058,7 @@ window.ET = window.ET || {};
   // kurzer Text einer Karte für Listen („Schwierige Karten“)
   const cardLabel = (id) => {
     const c = CARD.get(id); if (c) return `${c.item ? c.item + ': ' : ''}${String(c.eyebrow || '').replace(/\?$/, '')}${c.item ? '' : ' – ' + c.front.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim()}`.slice(0, 140);
-    const g = /^gap:/.test(id) && (ET.P.gaps || {})[id.slice(4)]; return g ? String(g.front).slice(0, 140) : id;
+    const g = /^gap:/.test(id) && (ET.P.gaps || {})[id.slice(4)]; return g ? (String(g.front) + (g.wahl ? ` (deine Antwort: ${g.wahl})` : '')).slice(0, 140) : id;
   };
 
   // ---------- Badge: jetzt fällige Karten (Lern- + Wiederholungskarten) ----------
@@ -37030,24 +37069,34 @@ window.ET = window.ET || {};
 
   // ---------- Übersicht fällig heute · neu · gelernt (auch in den Decks) ----------
   // Kritik 12, F12: scope = Name des Bereichs im Knopf („Karteikarten lernen · Medikamente (12)“), damit jeder Einstieg sagt, welche Karten er meint
+  // Kritik 22, F23: ab 31 Karten ist eine Portion von 20 der Hauptknopf (je Karte rund 15 Sekunden, wie im Lernplan), „alle“ steht daneben
+  const PORTION = 20, portion = (n) => n > PORTION * 1.5;
   function srsPanel(key, href, scope) {
     const now = Date.now();   // ein Zeitpunkt für Zahl und Knopf – sonst kann eine Karte dazwischen fällig werden (Zahl ≠ Knopf um 1)
     const f = typeof key === 'function' ? key : deckFilter(key), s = S.summary(f, now), q = S.queue(f, now), n = q.all.length;
     const ahead = !n && S.next(f, now), inMs = ahead ? S.nextLearnIn(f, now) : null;   // Kritik 11, F12: Lernkarte in den nächsten 20 min → schon jetzt lernbar (wie die Lernansicht)
     return `<section class="panel srsum"><div class="srstats">
         <div><b>${s.due}</b><span>jetzt fällig</span></div><div><b>${s.fresh}</b><span>neu heute</span></div><div><b>${s.learned}</b><span>gelernt von ${s.total}</span></div></div>
-      ${n ? `<div class="row"><a class="btn primary" href="${href}">Karteikarten lernen${scope ? ' · ' + esc(scope) : ''} (${n})</a></div>` : ahead ? `<div class="row"><a class="btn primary" href="${href}">Jetzt schon lernen</a></div><p class="note">Die nächste Karte wäre ${inMs ? 'in ' + S.fmtIvl(inMs) : 'gleich'} dran – frische Fehler darfst du vorziehen.</p>` : `<p class="note">Gerade ist nichts fällig${s.total ? ' – die nächsten Karten kommen, sobald sie dran sind' : ''}.</p>`}${s.later ? `<p class="note">Später heute ${s.later === 1 ? 'kommt noch 1 Karte' : `kommen noch ${s.later} Karten`} wieder.</p>` : ''}</section>`;   // Kritik 10, F10: Zahl = Knopf = Badge   // Kritik 9, F2: kein Hauptknopf ins Leere
+      ${portion(n) && /^#\/(karten|luecken)\/lernen$/.test(href) ? `<div class="row"><a class="btn primary" href="${href}/20">${PORTION} Karten, etwa 5 Minuten</a><a class="btn" href="${href}">Karteikarten lernen${scope ? ' · ' + esc(scope) : ''} (${n})</a></div>` : n ? `<div class="row"><a class="btn primary" href="${href}">Karteikarten lernen${scope ? ' · ' + esc(scope) : ''} (${n})</a></div>` : ahead ? `<div class="row"><a class="btn primary" href="${href}">Jetzt schon lernen</a></div><p class="note">Die nächste Karte wäre ${inMs ? 'in ' + S.fmtIvl(inMs) : 'gleich'} dran – frische Fehler darfst du vorziehen.</p>` : `<p class="note">Gerade ist nichts fällig${s.total ? ' – die nächsten Karten kommen, sobald sie dran sind' : ''}.</p>`}${s.later ? `<p class="note">Später heute ${s.later === 1 ? 'kommt noch 1 Karte' : `kommen noch ${s.later} Karten`} wieder.</p>` : ''}</section>`;   // Kritik 10, F10: Zahl = Knopf = Badge   // Kritik 9, F2: kein Hauptknopf ins Leere
   }
 
   // ---------- Lernansicht ----------
-  // opts: { filter(info) → bool | null, title, backHref, backLabel }
+  // opts: { filter(info) → bool | null, title, backHref, backLabel, portion: true = nach 20 Karten Zwischenstopp }
   function study(opts) {
-    let done = 0, keyH = null;
+    let done = 0, keyH = null, soll = 0, bis = Infinity;
     const skip = new Set();   // Dosis-Fragen ohne passenden Patienten in dieser Runde überspringen
     const filter = (x) => !skip.has(x.id) && (!opts.filter || opts.filter(x));
     const head = (txt) => `<div class="pagehead"><a class="btn ghost sm" href="${opts.backHref}">← ${esc(opts.backLabel)}</a><h1>${esc(opts.title)}</h1><p>${txt}</p></div>`;
     setCleanup(() => { if (keyH) document.removeEventListener('keydown', keyH); });
     const rateRow = (id, only) => { const pv = S.preview(id); return `<div class="rate" role="group" aria-label="Wie gut wusstest du es?">${S.RATINGS.filter(([r]) => !only || only.includes(r)).map(([r, l, cls]) => `<button type="button" class="rbtn r-${cls}" data-r="${r}"><b>${l}</b><span>${pv[r].ivl}</span></button>`).join('')}</div>`; };
+    const stueck = () => { soll = Math.min(PORTION, S.queue(filter).all.length) || PORTION; bis = done + soll; }; if (opts.portion) stueck();
+    const pause = () => {   // Portion geschafft, es sind noch Karten dran
+      const rest = S.queue(filter).all.length; if (!rest) return finish();
+      app().innerHTML = head('Portion geschafft') + `<section class="panel center"><div class="score">${done}<small> Karten wiederholt</small></div>
+        <p>${rest === 1 ? 'Heute ist noch 1 Karte dran' : `Heute sind noch ${rest} Karten dran`}. Sie laufen dir nicht weg: Die am längsten fälligen kommen immer zuerst.</p>
+        <div class="row center"><button class="btn primary" id="mehr">${rest < PORTION ? (rest === 1 ? 'Noch 1 Karte' : `Noch ${rest} Karten`) : `Noch ${PORTION} Karten`}</button><a class="btn" href="#/">Für jetzt fertig</a></div></section>`;
+      $('#mehr').onclick = () => { stueck(); show(); }; ET.softFocus(null, $('#app h1'));
+    };
     const finish = () => {
       const left = S.nextLearnIn(filter), sm = S.summary(filter), more = sm.total - sm.learned > 0 && sm.fresh === 0;
       app().innerHTML = head(done ? `${done} ${done === 1 ? 'Karte' : 'Karten'} in dieser Runde` : 'Nichts fällig') + `<section class="panel center">
@@ -37065,9 +37114,9 @@ window.ET = window.ET || {};
       const rate = (r) => {
         S.rate(id, r, Date.now(), { dur: Date.now() - t0 });
         if (c.sub && record) record(id, r > 1);   // Beherrschung je Themenfeld (P.lern) bleibt erhalten
-        done++; show();
+        done++; done >= bis ? pause() : show();
       };
-      app().innerHTML = head(`${q.learn.length + q.review.length} fällig · ${q.fresh.length} neu${wasNew ? ' · <b>neue Karte</b>' : ''}`) +
+      app().innerHTML = head(`${opts.portion ? `Karte ${done - bis + soll + 1} von ${soll} · ` : ''}${q.learn.length + q.review.length} fällig · ${q.fresh.length} neu${wasNew ? ' · <b>neue Karte</b>' : ''}`) +
         (sc ? `<section class="flash dqcard" id="card"><p class="eyebrow">${esc(c.eyebrow)}</p><div class="dq">${sc.html}</div>
             <div class="row center"><button class="btn primary big" id="chkd">Prüfen</button></div>
             <div id="ansx" hidden><div id="dqres"></div>${c.details ? `<details class="kbinfo"><summary>Alle Infos</summary>${c.details()}</details>` : ''}<div id="rrow"></div></div></section>`
@@ -37111,12 +37160,12 @@ window.ET = window.ET || {};
       <section class="panel"><h2 class="sh">Nach Bereich</h2>${deckRows(DECK_NAMES)}</section>
       <p class="note">Wie viele neue Karten pro Tag dazukommen, stellst du im <a href="#/profil/einstellungen">Profil → Einstellungen</a>. „Ein Medikament üben“ und das Quiz bleiben freies Üben und ändern keine Termine.</p>`;
   });
-  route(/^\/karten\/lernen(?:\/(\w+))?$/, (key) => {
+  route(/^\/karten\/lernen(?:\/([a-z]\w*))?(\/20)?$/, (key, p) => {
     const dn = DECK_NAMES.find(d => d[0] === key);
-    study({ filter: deckFilter(dn ? key : null), title: dn ? 'Karteikarten: ' + dn[2] : 'Karteikarten', backHref: '#/karten', backLabel: 'Karteikarten' });
+    study({ portion: p === '/20', filter: deckFilter(dn ? key : null), title: dn ? 'Karteikarten: ' + dn[2] : 'Karteikarten', backHref: '#/karten', backLabel: 'Karteikarten' });
   });
 
-  Object.assign(ET, { CARD, CARD_ALIAS: ALIAS, CARD_GLEICH_FEHLT: GLEICH_FEHLT, cardOf, cardLabel, study, srsPanel, updateSrsBadge, DECK_NAMES, deckRows });
+  Object.assign(ET, { CARD, CARD_ALIAS: ALIAS, CARD_GLEICH_FEHLT: GLEICH_FEHLT, cardOf, cardLabel, study, srsPanel, srsPortion: portion, updateSrsBadge, DECK_NAMES, deckRows });
 })(window.ET);
 
 
@@ -37263,7 +37312,7 @@ window.ET = window.ET || {};
 window.ET = window.ET || {};
 (function (ET) {
   'use strict';
-  const { $, esc, app, CASES, P, route, gapDue, L, mastery, caseSub, CPR_SCEN, render } = ET;
+  const { $, esc, app, CASES, P, route, gapDue, L, caseSub, CPR_SCEN, render } = ET;
   const DAY0 = () => { const d = new Date(); d.setHours(0, 0, 0, 0); return d.getTime(); };
 
   // ---------- Heute empfohlen: aus Lernstand, Wissenslücke und Fällen ----------
@@ -37273,19 +37322,18 @@ window.ET = window.ET || {};
     const q = ET.SRS.queue(null), due = q.learn.length + q.review.length, gd = gapDue().length;
     if (due || q.fresh.length) recs.push({ i: '🃏', t: due ? `${due} ${due === 1 ? 'Karte' : 'Karten'} fällig${q.fresh.length ? ` · ${q.fresh.length} neu` : ''}` : `${q.fresh.length} neue Karten für heute`, d: gd ? `Davon ${gd} aus der Wissenslücke – Fehler wiederholen, solange sie frisch sind.` : 'Alle Bereiche der App: fällige zuerst, dann neue.', h: '#/karten/lernen' });
     // Kritik 13, F7: letzter Fall unter 65 % (letzte 3 Tage) → zuerst dessen Lernseite, sonst Fachwissen-Quiz, sonst Fehler üben
-    const lr = P.runs[P.runs.length - 1], lc = lr && lr.pct < 65 && Date.now() - lr.at < 3 * 864e5 && CASES.find(x => x.id === lr.id);
+    const lr = P.runs[P.runs.length - 1], lc = lr && (lr.pct < 65 || lr.gef) && Date.now() - lr.at < 3 * 864e5 && CASES.find(x => x.id === lr.id);
     if (lc) {
-      const sub = caseSub(lc), S = (ET.SUBS || {})[sub], of = `Zum Fall „${lc.title}“ (${lr.pct} %)`;
+      const sub = caseSub(lc), S = (ET.SUBS || {})[sub], of = `Zum Fall „${lc.title}“ (${lr.pct} %${lr.gef ? ', Patient gefährdet' : ''})`;
       if (ET.THEMEN && ET.THEMEN[sub]) recs.push({ i: '📖', t: `Nacharbeiten: ${S ? S.name : 'Lernseite'}`, d: `${of} – erst lesen, dann nochmal spielen.`, h: `#/lernen/thema/${sub}`, x: 'nach' });
       else if (ET.fqHas && ET.fqHas(lc.id)) recs.push({ i: '🎓', t: `Nacharbeiten: Fachwissen-Quiz „${lc.title}“`, d: `${of} – das Wissen hinter dem Fall.`, h: `#/fallquiz/${lc.id}`, x: 'nach' });
       else recs.push({ i: '🎓', t: `Nacharbeiten: Fehler aus „${lc.title}“`, d: `${of} – die fehlenden Punkte als Karten.`, h: `#/luecken/fall/${lc.id}`, x: 'nach' });
     }
-    const tfs = L.felder.map(f => { const m = mastery(f.id); return { f, p: m.n ? m.k / m.n : 0 }; }).sort((a, b) => a.p - b.p);
-    const weak = tfs[0];
+    const weak = ET.tfSchwach(), wm = weak.m;
     // noch nichts geübt: kein „schwächstes Themenfeld (0 %)“, sondern ein Einstieg (Impeccable Kritik 2, F5)
-    const noData = tfs.every(t => !t.p);
+    const noData = weak.art === 'neu';
     if (weak) recs.push(noData ? { i: '🎓', t: `Guter Einstieg: Themenfeld ${L.felder[0].n} – ${L.felder[0].name}`, d: 'Noch nichts geübt – 10 Fragen zum Start.', h: `#/lernen/quiz/${L.felder[0].id}/10` }
-      : { i: '🎓', t: `Quiz: Themenfeld ${weak.f.n} – ${weak.f.name}`, d: weak.p ? `Dein schwächstes Themenfeld (${Math.round(weak.p * 100)}\u00a0% der Fragen und Karten zuletzt richtig). 10 Fragen.` : 'Hier hast du noch nichts geübt. 10 Fragen.', h: `#/lernen/quiz/${weak.f.id}/10` });   // Kritik 14, F10: nicht „schwächstes (0 %)“ nach den ersten Karten
+      : { i: '🎓', t: `Quiz: Themenfeld ${weak.f.n} – ${weak.f.name}`, d: weak.art === 'schwach' ? `Dein schwächstes Themenfeld: ${wm.k} von ${wm.a} beantworteten Fragen und Karten richtig, ${wm.n - wm.a} noch offen. 10 Fragen.` : wm.a ? `Hier hast du am wenigsten geübt: ${wm.a} von ${wm.n} Fragen und Karten. 10 Fragen.` : 'Hier hast du noch nichts geübt. 10 Fragen.', h: `#/lernen/quiz/${weak.f.id}/10` });   // Kritik 14, F10: nicht „schwächstes (0 %)“ nach den ersten Karten
     const subsOf = new Set(weak ? weak.f.subs.map(x => x[0]) : []);
     const unplayed = CASES.filter(c => P.best[c.id] == null), cats = new Set(CASES.filter(c => P.best[c.id] != null).map(c => c.cat));
     const c = unplayed.find(x => subsOf.has(caseSub(x)) && !cats.has(x.cat)) || unplayed.find(x => subsOf.has(caseSub(x))) || unplayed.sort((a, b) => a.level - b.level)[0]
@@ -37300,7 +37348,7 @@ window.ET = window.ET || {};
     const lastExam = (P.exams || []).slice(-1)[0];
     if (P.runs.length >= 5 && (!lastExam || Date.now() - lastExam.at > 7 * 864e5)) vor({ i: '📝', t: 'Schnelltest', d: lastExam ? 'Letzter Schnelltest ist über eine Woche her.' : 'Fall, 30 Fragen und Megacode.', h: '#/pruefung/simulation' });
     const seite = weak && !noData && weak.f.subs.map(x => x[0]).find(s => ET.THEMEN && ET.THEMEN[s] && !(P.lernSeen || {})[s]);
-    if (seite) vor({ i: '📖', t: `Lesen: ${ET.SUBS[seite].name}`, d: 'Lernseite aus deinem schwächsten Themenfeld, noch ungelesen.', h: '#/lernen/thema/' + seite });
+    if (seite) vor({ i: '📖', t: `Lesen: ${ET.SUBS[seite].name}`, d: `Lernseite aus ${weak.art === 'schwach' ? 'deinem schwächsten Themenfeld' : 'dem Themenfeld, das du am wenigsten geübt hast'}, noch ungelesen.`, h: '#/lernen/thema/' + seite });
     const sk = ET.planNextSkill && P.runs.length ? ET.planNextSkill() : null, skAt = sk && ((P.skills || {})[sk.id] || {}).at;
     if (sk && (!skAt || Date.now() - skAt > 21 * 864e5)) vor({ i: '🖐️', t: `Skill: ${sk.name}`, d: skAt ? 'Über drei Wochen nicht geübt.' : (P.skills || {})[sk.id] ? 'Länger nicht geübt.' : (P.skillsL || {})[sk.id] ? 'Im Lernmodus geübt, jetzt als Prüfung.' : 'Noch nicht geübt, Start im Lernmodus.', h: ET.skillHref(sk.id) });
     const tag = Math.floor(DAY0() / 864e5) % Math.max(1, wechsel.length), wahl = P.runs.length ? [...wechsel.slice(tag), ...wechsel.slice(0, tag)] : wechsel;   // ohne ersten Fall: Fall zuerst
@@ -37332,14 +37380,15 @@ window.ET = window.ET || {};
   }
   // „Wiederholen“: Wissenslücke zuerst, dann fällige Karten, dann alle Decks als kompakte Liste
   function reviewHTML() {
-    const S = ET.SRS, s = S.summary(null), n = S.queue(null).all.length, gd = gapDue().length, gn = (ET.gapList ? ET.gapList() : []).length;
+    const S = ET.SRS, s = S.summary(null), n = S.queue(null).all.length, viel = ET.srsPortion(n), gd = gapDue().length, gn = (ET.gapList ? ET.gapList() : []).length;
     const decks = (ET.DECK_NAMES || []).filter(([k]) => k !== 'luecke');
     return `<section class="panel wdh"><h2>Wiederholen</h2>
       ${ET.hubRows([
         // hervorgehoben wird, wo Arbeit fällig ist (Impeccable Kritik 4, F36); Gesamtzahl der Karten steht im Profil
         ['#/luecken', '🧩', 'Wissenslücke', gn ? `${gd} fällig · ${gn} Fehler gespeichert` : 'Noch keine Fehler – Falsches landet automatisch hier', null, gd ? 'hl' : ''],   // Kritik 10, F12: Zahl steht in der Zeile, kein zweites Badge
-        ['#/karten/lernen', '🃏', n ? `Karteikarten lernen (${n})` : 'Karteikarten lernen', `${s.due} fällig · ${s.fresh} neu heute`, null, !gd && n && !PLAN ? 'hl' : '']
-      ])}
+        // Kritik 22, F23: bei vielen Karten eine Portion von 20 statt „(192)“, alle bleiben einen Tipp entfernt
+        [viel ? '#/karten/lernen/20' : '#/karten/lernen', '🃏', viel ? '20 Karten, etwa 5 Minuten' : n ? `Karteikarten lernen (${n})` : 'Karteikarten lernen', `${s.due} fällig · ${s.fresh} neu heute${viel && s.due ? ' · am längsten fällige zuerst' : ''}`, null, !gd && n && !PLAN ? 'hl' : '']
+      ])}${viel ? `<p class="note"><a class="pmore" href="#/karten/lernen">Alle ${n} Karten lernen →</a></p>` : ''}
       <details class="decks"><summary>Alle Decks (${decks.length})</summary>
         ${ET.deckRows(decks.map(([k, ic, name]) => [k, ic, name]), false)}
         <p class="note"><a href="#/karten">Alle Karteikarten und schwierige Karten →</a></p></details></section>`;
@@ -37362,9 +37411,9 @@ window.ET = window.ET || {};
     const welcome = !active && !P.welcomeDone && !sv && firstCase && !ptag && !kr && !(P.klausur && P.klausur.plan);
     const firstBtn = !P.runs.length && !sv && firstCase ? `<a class="btn ${kr ? '' : 'primary '}big" href="#/fall/${firstCase.id}" id="firstCase" title="Ein leichter Fall zum Einstieg">Ersten Fall spielen: ${esc(firstCase.title)}</a>` : '';
     // nach einem schwachen Fall (< 65 %): „Nochmal“ ist der Hauptknopf, der Zufallsfall daneben (Impeccable Kritik 4, F10)
-    const retry = !sv && lastCase && lastRun.pct < 65;
+    const retry = !sv && lastCase && (lastRun.pct < 65 || !!lastRun.gef);
     // mit Lernplan ist der nächste offene Punkt der Hauptknopf (Kritik 15, F25)
-    const lastBtn = lastCase ? `<a class="btn ${retry && !kr ? 'primary ' : ''}big" href="#/fall/${lastCase.id}" id="lastCase" title="Den zuletzt gespielten Fall noch einmal spielen"><span>${retry ? 'Nochmal' : 'Letzter Fall'}: ${esc(lastCase.title)}${retry ? ` <small>(${lastRun.pct}&nbsp;%)</small>` : ''}</span></a>` : '';
+    const lastBtn = lastCase ? `<a class="btn ${retry && !kr ? 'primary ' : ''}big" href="#/fall/${lastCase.id}" id="lastCase" title="Den zuletzt gespielten Fall noch einmal spielen"><span>${retry ? 'Nochmal' : 'Letzter Fall'}: ${esc(lastCase.title)}${retry ? ` <small>(${lastRun.gef ? 'Patient gefährdet' : lastRun.pct + '&nbsp;%'})</small>` : ''}</span></a>` : '';
     const pn = !kr && !sv && !ptag && !welcome && ET.planNext ? ET.planNext() : null, plan = !!(pn || (ET.planNext && ET.planNext()));
     app().innerHTML = `<div class="pagehead"><h1>Heute</h1></div>
     ${welcome ? `<section class="panel welcome" id="welcome"><h2>Willkommen im EinsatzTrainer</h2>
@@ -37863,7 +37912,7 @@ window.ET = window.ET || {};
   }
   // Verworfen wird nur eine Übung der gleichen Art, und erst wenn die neue wirklich startet (setze); die andere bleibt pausiert (F7)
   const gleich = (min) => [lauf(), K().pause].find(L => L && lang(L) === (min >= 45));
-  const frei = async (min) => { const alt = gleich(min); if (!alt || await ET.ask(`Noch offen: ${runName(alt)}, ${stand(alt)}. Verwerfen und neu beginnen?`, 'Verwerfen', 'Weitermachen', 'weg')) return true; if (alt !== lauf()) wechsel(); location.hash = '#/pruefung/lauf'; return false; };
+  const frei = async (min) => { const alt = gleich(min); if (!alt || await ET.ask(`Noch offen: ${runName(alt)}, ${stand(alt)}. Verwerfen und neu beginnen?`, 'Verwerfen', 'Weitermachen', 'weg', 'Abbrechen')) return true; if (($('#askdlg') || {}).returnValue !== 'no') return false; if (alt !== lauf()) wechsel(); location.hash = '#/pruefung/lauf'; return false; };
   // Aufgabendateien holen; geht es nicht, sagen was hilft, und nochmal versuchen (F29)
   const OFFLINE = 'Die Aufgaben lassen sich gerade nicht laden. Bist du offline? Öffne die App einmal mit Internet, danach geht es auch ohne.';
   async function holen(dats) { for (;;) { try { return await Promise.all(dats.map(load)); } catch (err) { if (!(await ET.ask(OFFLINE, 'Nochmal versuchen', 'Zurück'))) return null; } } }
@@ -38178,7 +38227,7 @@ window.ET = window.ET || {};
   const gesamt = (fall, ge) => Math.round(fall * 0.7 + ge * 0.3);
 
   async function start(arten) {
-    if (X() && !(await ET.ask('Du hast eine angefangene praktische Prüfung. Verwerfen und neu beginnen?', 'Verwerfen', 'Weitermachen', 'weg'))) { location.hash = '#/pruefung/praxis'; return; }
+    if (X() && !(await ET.ask('Du hast eine angefangene praktische Prüfung. Verwerfen und neu beginnen?', 'Verwerfen', 'Weitermachen', 'weg', 'Abbrechen'))) { if (($('#askdlg') || {}).returnValue === 'no') location.hash = '#/pruefung/praxis'; return; }
     const st = arten.map(k => ({ k, id: waehle(k) }));
     // § 17 Abs. 2: mindestens ein Fall mit Zielklinik, Leitstelle, Anmeldung und Übergabe
     const kl = shuffle(st.filter(s => s.k !== 'rea' && (CASES.find(c => c.id === s.id) || {}).target !== 'none'))[0]; if (kl) kl.kl = 1;
@@ -38497,8 +38546,7 @@ window.ET = window.ET || {};
       woche(ph).filter(o => !o.ok && (!nah().length || nah().includes(zuTeil(o))) && o.min <= rest - (ph === 'ueben' && ORDER.some(m => unread(m).length) ? 15 : 0)).sort((a, b) => b.min - a.min).slice(0, 1).forEach(({ ok, ...o }) => add(o));
       const rueck = ph === 'ueben' && reihe().flatMap(unread)[0]; if (rueck) lesen(rueck);   // was in der Lernphase liegen blieb, wird nachgeholt
       for (const m of schwach()) { if (rest < 12 && !neu()) break; add(mk.aufgaben(m)); }
-      const tf = L.felder.map(f => { const x = mastery(f.id); return [f.id, x.n ? x.k / x.n : 0]; }).sort((a, b) => a[1] - b[1])[0];
-      if (rest >= 4) add(mk.quiz(tf[0])); if (rest >= 4) add(mk.skill(naechsterSkill()));
+      if (rest >= 4) add(mk.quiz(ET.tfSchwach().f.id)); if (rest >= 4) add(mk.skill(naechsterSkill()));
     }
     return it;
   }
@@ -38879,7 +38927,7 @@ window.ET_ANLEITUNG = {
         { name: 'Training', href: '#/training', icon: '🚑', text: 'Selbst handeln und üben.', items: [
           ['Fälle', 'Mit Live-Monitor – von der Alarmierung bis zur Übergabe, mit Auswertung; dazu der Ordner ⚖️ Recht, Organisation & Kommunikation mit Entscheidungs-Szenarien (Geschichte in Abschnitten, nach jedem eine Frage). Die Suche findet Fälle auch über Diagnose und Alltagswörter („Herzinfarkt“, „Unterzucker“)'],
           ['Megacode', 'Reanimation nach ALS und PLS; bei der Rhythmusanalyse liest du den Rhythmus selbst am Monitor ab – das Protokoll nennt ihn erst nach deiner Entscheidung. Du kannst jederzeit unterbrechen und später weitermachen'],
-          ['EKG-Trainer', 'Rhythmus erkennen, schockbar oder nicht, STEMI lokalisieren; nach einer falschen Antwort siehst du, warum deine Wahl nicht passt'],
+          ['EKG-Trainer', 'Rhythmus erkennen, schockbar oder nicht, STEMI lokalisieren; nach einer falschen Antwort siehst du, warum deine Wahl nicht passt; am Ende stehen alle verwechselten Streifen mit Link ins Lexikon und „Fehler üben“'],
           ['Skill-Trainer', 'Maßnahmen Schritt für Schritt, mit den typischen Fallen; Heute und der Lernplan öffnen einen neuen Skill zuerst im Lernmodus'],
           ['Sichtung (MANV)', 'viele Verletzte nacheinander nach PRIOR einstufen: Rot, Gelb oder Grün; Lernen mit Begründung oder Prüfung mit Uhr; dazu ein Busunfall als ganzer Einsatz von der ersten Meldung bis zur Übergabe'],
           ['Quiz gemischt', '10 Fragen aus allen Themenfeldern'],
@@ -38917,10 +38965,10 @@ window.ET_ANLEITUNG = {
       schritte: [
         '**Fall spielen:** Alarmierung lesen, Patient untersuchen (<c>ABCDE), Maßnahmen und Medikamente wählen, übergeben nach SINNHAFT. Thorax und Abdomen untersuchst du Schritt für Schritt: „Thorax untersuchen (IPPAF)“ unter B, „Abdomen untersuchen (IAPPF)“ unter E – jeder Schritt einzeln, der Befund steht direkt beim Schritt. Beim Bauch erst hören, dann tasten. Medikamente stehen nach Indikation gruppiert, oben die zuletzt gegebenen; ob die Dosis abgefragt wird, stellst du unter Fall-Einstellungen ein. Braucht ein Medikament einen Zugang und es liegt noch keiner, bietet die App „Zugang legen“ an. Am Handy steht das Ergebnis der letzten Maßnahme oben neben der Uhr; Antippen öffnet das ganze Protokoll. Der Monitor zeigt Kurven, sobald EKG, SpO₂ oder Kapnografie angeschlossen sind; das „?“ beim SpO₂-Wert erklärt die blaue Pulskurve (Pleth). Während Fall, Megacode und schriftlicher Prüfung ist die Tab-Leiste ausgeblendet. Auf dem Handy zeigt die Leiste oben neue Befunde (sie blinkt kurz; Hinweise und Fehler erscheinen zusätzlich unten über der Fall-Leiste – Antippen öffnet das Protokoll) und die Vitalwerte, sobald der Monitor aus dem Bild scrollt, und die Leiste unten hat Rückgängig, den Sprung zwischen Monitor und Maßnahmen und die Übergabe („Fall neu starten“ steht unter Fall-Einstellungen); fehlen bei der Übergabe Verdachtsdiagnose oder Transportziel, fragt die App einmal nach. „Abbrechen ohne Wertung“ (in der Übergabe und unter Fall-Einstellungen) beendet den Fall, ohne dass er zählt. Am Computer gehen Tasten: / Maßnahme suchen, Z Rückgängig, P Protokoll, E Einschätzung, U Übergabe.',
         '**Kritisch oder nicht?** Du entscheidest zweimal. Zu Beginn der Ersteindruck: „potenziell kritisch“ oder „potenziell nicht kritisch“ – nur nach dem, was du siehst. Nach dem xABCDE legst du dich mit dem Knopf „Einschätzung“ über den Maßnahmen fest: kritisch, zeitkritisch oder nicht kritisch. Gemeint ist der Zustand beim Eintreffen. Erst dann kommt die Auflösung für beides. Spätestens nach dem Antippen von „Übergabe“ fragt die App danach; dann ist es Schritt 1 von 2, Diagnose und Transportziel folgen. Ausschalten kannst du beide Fragen unter Fall-Einstellungen.',
-        '**Auswertung lesen:** oben dein Ergebnis mit „Nochmal spielen“ (ab 65 %: Fachwissen-Quiz) und „Nächster Fall“; Quiz, Zufallsfall und passende Skills stehen unter „Weiter üben“. Darunter „Gut gemacht“ (bis zu drei erfüllte Punkte), dann „Beim nächsten Mal zuerst“ – zuerst, was dem Patienten geschadet hat, dann die bis zu drei Punkte, die am meisten gekostet haben; alle Bewertungspunkte zum Aufklappen. Dazu die Musterübergabe. Die Auswertung bleibt gespeichert (auch nach Neuladen); ältere öffnest du im Profil unter „Letzte Fälle“.',
+        '**Auswertung lesen:** oben dein Ergebnis mit „Nochmal spielen“ (ab 65 %: Fachwissen-Quiz) und „Nächster Fall“; Quiz, Zufallsfall und passende Skills stehen unter „Weiter üben“. Hast du dem Patienten geschadet, steht das direkt darunter. Nach einer schädlichen Dosis (mehr als 10 % über der SAA-Dosis, über der Höchstdosis oder laut SAA nicht erlaubt) lautet das Urteil „Patient gefährdet“: Die Punkte bleiben sichtbar, das Medikament bringt aber keine. Dann „Gut gemacht“ (bis zu drei erfüllte Punkte) und „Beim nächsten Mal zuerst“ mit den bis zu drei Punkten, die am meisten gekostet haben; alle Bewertungspunkte zum Aufklappen. Dazu die Musterübergabe. Die Auswertung bleibt gespeichert (auch nach Neuladen); ältere öffnest du im Profil unter „Letzte Fälle“.',
         '**Unterbrechen:** Fall, Quiz, Szenario, EKG-Runde, Skill, Sichtung und Prüfungsaufgaben kannst du jederzeit verlassen. Beim nächsten Öffnen geht es an derselben Stelle weiter; die zuletzt angefangene Runde (Quiz, Szenario, EKG, Skill, Megacode oder Sichtung) steht auf Heute unter „Weitermachen“. Nach 7 Tagen beginnt sie neu. Von den Fällen bleibt immer einer offen: Startest du einen anderen, fragt die App, ob du den offenen fortsetzen oder verwerfen willst.',
         '**Wissenslücke:** Jeder Fehler aus Fällen, Quiz und Prüfung landet automatisch dort und kommt wieder, bis er sitzt.',
-        '**Karteikarten:** Planung wie bei Anki (FSRS). Nach „Antwort zeigen“ bewertest du mit Nochmal / Schwer / Gut / Einfach – die App plant die nächste Wiederholung. Alle Karten der App stehen in einem gemeinsamen Plan: unter Heute → „Wiederholen“ und unter Wissen → „Karteikarten“; im Themenfeld lernst du nur die Karten dieses Themenfelds. Neue Karten kommen gemischt aus allen Bereichen; mit Lernplan zuerst die zum heutigen Stoff.',
+        '**Karteikarten:** Planung wie bei Anki (FSRS). Sind mehr als 30 Karten dran, gibt es eine Portion von 20 Karten (etwa 5 Minuten), die am längsten fälligen zuerst. Nach „Antwort zeigen“ bewertest du mit Nochmal / Schwer / Gut / Einfach – die App plant die nächste Wiederholung. Alle Karten der App stehen in einem gemeinsamen Plan: unter Heute → „Wiederholen“ und unter Wissen → „Karteikarten“; im Themenfeld lernst du nur die Karten dieses Themenfelds. Neue Karten kommen gemischt aus allen Bereichen; mit Lernplan zuerst die zum heutigen Stoff.',
         '**XP und Level:** Für Fälle, Quiz und Karten gibt es XP. Level, Abzeichen und deine Lernserie (Flamme = Tage in Folge – nur Tage, an denen du wirklich gelernt hast) siehst du im Profil.',
         '**Wie weit bin ich?** Profil → „Lernfortschritt“ → „Themenfelder“ zeigt für alle zehn Themenfelder, wie viele Unterthemen ausgearbeitet (Lernseite gelesen), wiederholt (Fragen beantwortet) und prüfungsreif sind. Der Link in jeder Zeile führt zum nächsten Schritt. Dieselben Stufen stehen unter Wissen → „Themenfelder“ an jedem Unterthema.'
       ],
@@ -39045,7 +39093,7 @@ window.ET = window.ET || {};
         ${sec('pruefung', '📝', 'Schnelltest', lastExam ? `zuletzt ${lastExam.total} % · ${lastExam.pass ? 'am Trainingsziel' : 'noch nicht am Trainingsziel'}` : 'noch keine', lastExam ? lastExam.total : null,
           exams.length ? `<ul class="checks">${exams.slice().reverse().slice(0, 5).map(h => `<li class="${h.pass ? 'ok' : 'no'}"><span class="ic">${h.pass ? '✓' : '✗'}</span><span>${new Date(h.at).toLocaleDateString('de-DE')}<span class="why">Fall ${h.case} % · Fragen ${h.quiz} % · Megacode ${h.cpr} %</span></span><span class="pts">${h.total} %</span></li>`).join('')}</ul>` : '<p class="empty">Noch kein Schnelltest. <a href="#/pruefung/simulation">Zum Schnelltest</a></p>')}
         ${sec('letzte', '📋', 'Letzte Fälle', runs.length ? `${runs.length} zuletzt gespielt` : 'noch keine', null,
-          runs.length ? `<ul class="checks zl">${runs.map(r => { const c = CASES.find(x => x.id === r.id); return `<li class="${r.pct >= 85 ? 'ok' : r.pct >= 65 ? 'part' : 'no'}"><span class="ic">•</span><span>${c && ET.fcDebAt && ET.fcDebAt(r.id, r.at) ? `<a href="#/fall/${r.id}/auswertung/${r.at}">${esc(c.title)}</a>` : esc(c ? c.title : r.id)}<span class="why">${new Date(r.at).toLocaleString('de-DE', { dateStyle: 'short', timeStyle: 'short' })} · ${r.t} min · ${r.err} Fehler</span></span><span class="pts">${r.pct} %</span></li>`; }).join('')}</ul>` : '<p class="empty">Noch keine Fälle gespielt.</p>')}
+          runs.length ? `<ul class="checks zl">${runs.map(r => { const c = CASES.find(x => x.id === r.id); return `<li class="${r.gef ? 'no' : r.pct >= 85 ? 'ok' : r.pct >= 65 ? 'part' : 'no'}"><span class="ic">•</span><span>${c && ET.fcDebAt && ET.fcDebAt(r.id, r.at) ? `<a href="#/fall/${r.id}/auswertung/${r.at}">${esc(c.title)}</a>` : esc(c ? c.title : r.id)}<span class="why">${new Date(r.at).toLocaleString('de-DE', { dateStyle: 'short', timeStyle: 'short' })} · ${r.t} min · ${r.err} Fehler${r.gef ? ' · Patient gefährdet' : ''}</span></span><span class="pts">${r.pct} %</span></li>`; }).join('')}</ul>` : '<p class="empty">Noch keine Fälle gespielt.</p>')}
         </div>
       </details>`}
       <div class="folders lsfold">

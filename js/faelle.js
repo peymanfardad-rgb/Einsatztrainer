@@ -366,7 +366,10 @@ window.ET = window.ET || {};
     const extra = {};
     if (id === 'ekg12') { const rh = monitorRhythm(); const ok12 = EKG.canTwelve(rh); r.ekgs.push({ t: r.t, rh, hf: Math.round(r.v.hf), k: ok12 ? '12' : 'strip', ...(ok12 ? {} : { ar: 1 }) }); extra.ekg = 1; }
     const lab = dv ? `${doseMap(id).lk}, ${dv.given}` : a.l;
-    (r.acts = r.acts || []).push({ id, m: r.t, lab, li: r.log.length }); // für die SINNHAFT-Übergabe (js/uebergabe.js); li = Protokolleintrag
+    // Kritik 22, F3 / F11: Dosis, die schadet (überdosiert, über der Höchstdosis, laut SAA nicht erlaubt) → keine Punkte für das Medikament; fd = Vermerk in der Musterübergabe
+    const schad = !!dv && (dv.j === 'high' || dv.j === 'stop' || dv.msgs.some(m => m[0] === 'err'));
+    const fd = !dv || (dv.j === 'ok' && !schad) ? '' : dv.j === 'stop' ? 'Fehler: laut SAA keine Anwendung' : dv.j === 'ok' ? 'Fehldosis: Höchstdosis überschritten' : `Fehldosis, richtig: ${dv.should}`;
+    (r.acts = r.acts || []).push({ id, m: r.t, lab, li: r.log.length, ...(fd ? { fd } : {}) }); // für die SINNHAFT-Übergabe (js/uebergabe.js); li = Protokolleintrag
     if (dv || id === 'ersteindruck') extra.dose = 1;   // Kritik 11, F26: Dosiszeilen in der Rückmeldung nie gekürzt
     logIt(res.err ? 'err' : res.warn ? 'warn' : 'info', dv && dv.vol ? `${lab} · ${dv.vol}` : lab, fill(res.t), extra);
     if (a.sub) (r.exam = r.exam || {})[id] = fill(res.t);   // Befund für die IPPAF-Auswahl
@@ -379,7 +382,7 @@ window.ET = window.ET || {};
         logIt(k, 'Dosis', `${dv.name}, ${txt.replace(/^Zu früh/, 'zu früh')}`, { dose: 1 });   // Kritik 20, F7: Medikament nennen, sonst ist nach mehreren Gaben unklar, welches gemeint ist
         if (k !== 'info') r.errs.push({ t: `${dv.name} (Dosis)`, w: txt, sev: k });
       });
-      r.doses.push({ m: r.t, name: dv.name, how: dv.scheme, given: dv.given, should: dv.should, j: dv.j, stop: dv.stop });
+      r.doses.push({ m: r.t, name: dv.name, how: dv.scheme, given: dv.given, should: dv.should, j: dv.j, stop: dv.stop, ...(schad ? { bad: 1, ids: [id, ...al] } : {}) });
     }
     // Rückmeldung zum selbst berechneten Score (Fehler werden Hinweise und landen in der Wissenslücke)
     (scoreMsgs || []).forEach(([kind, b, txt]) => { logIt(kind, b, txt); if (kind !== 'info') r.errs.push({ t: a.l, w: txt, sev: 'warn' }); });
@@ -779,11 +782,11 @@ window.ET = window.ET || {};
     let x = Math.random() * sum; for (const c of pool) { x -= wt(c); if (x < 0) return c; } return pool[0];
   }
   // Kritik 20, F4: Es gibt einen Speicherplatz für den laufenden Fall. Ein anderer offener Fall würde mit der ersten Maßnahme still überschrieben → vorher fragen.
-  // Schließen ohne Antwort (Esc, Zurück-Geste) verwirft nichts und führt zur Fallliste.
+  // „Abbrechen“ und Schließen ohne Antwort (Esc, Zurück-Geste) verwerfen nichts und führen zur Fallliste.
   function offenerFall() {
     const sv = savedRun(); if (!sv || RUN.log.length) return;   // Lauf mit Einträgen = der gespeicherte selbst
     const pf = sv.run.blind && ET.praxisFall && ET.praxisFall(sv.c.id), name = pf ? 'dein Prüfungsfall' : sv.run.blind ? 'ein Zufallsfall' : `„${sv.c.title}“`;
-    ET.ask(`Noch offen: ${name}, Minute ${sv.run.t || 0}. Verwerfen und diesen Fall beginnen?`, 'Verwerfen', 'Fall fortsetzen', 'weg').then(ok => {
+    ET.ask(`Noch offen: ${name}, Minute ${sv.run.t || 0}. Verwerfen und diesen Fall beginnen?`, 'Verwerfen', 'Fall fortsetzen', 'weg', 'Abbrechen').then(ok => {
       if (ok) { const jetzt = savedRun(); if (jetzt && jetzt.at === sv.at) try { localStorage.removeItem(RUN_KEY); } catch (e) { } ET.headFocus($('.playbar .pt .hb, .playbar .pt b')); return; }
       if ($('#askdlg').returnValue !== 'no') { location.hash = '#/faelle'; return; }
       const h = sv.run.blind && !pf ? '#/fall/zufall' : '#/fall/' + sv.c.id;
@@ -1414,11 +1417,14 @@ window.ET = window.ET || {};
   }
   function evaluate() {
     const c = CASE, r = RUN, items = [];
-    const first = (ids) => Math.min(...ids.filter(isDone).map(i => r.done[i]));
+    // Kritik 22, F3: Ein Medikament in schädlicher Dosis erfüllt kein Kriterium (od = nur daran gescheitert, Begründung steht beim Schaden)
+    const schlecht = (r.doses || []).filter(x => x.bad && x.ids), gut = (i) => isDone(i) && !schlecht.some(x => x.ids.includes(i));
+    const odTxt = (ids) => [...new Set(schlecht.filter(x => x.ids.some(i => ids.includes(i))).map(x => `${x.j === 'stop' ? `${x.name}: laut SAA keine Anwendung bei diesem Patienten` : x.j === 'ok' ? `${x.name}: Höchstdosis überschritten` : `${x.name} überdosiert (${x.given} statt ${x.should})`}, dafür keine Punkte. `))].join('');
+    const first = (ids) => Math.min(...ids.filter(gut).map(i => r.done[i]));
     for (const s of c.score || []) {
-      let ok = false, time = 0;
-      if (s.any) { ok = s.any.some(isDone); if (ok) time = first(s.any); }
-      if (s.all) { const sets = [s.all, ...(s.alt || [])]; const hit = sets.find(set => set.every(isDone)); ok = !!hit; if (ok) time = Math.max(...hit.map(i => r.done[i])); }
+      let ok = false, time = 0, od = false;
+      if (s.any) { ok = s.any.some(gut); od = !ok && s.any.some(isDone); if (ok) time = first(s.any); }
+      if (s.all) { const sets = [s.all, ...(s.alt || [])]; const hit = sets.find(set => set.every(gut)); ok = !!hit; od = !ok && sets.some(set => set.every(isDone)); if (ok) time = Math.max(...hit.map(i => r.done[i])); }
       if (s.none) { ok = !s.none.some(isDone); }
       if (s.after) { const [a, b] = s.after; ok = !!(r.seq[a] && r.seq[b] && Math.max(...r.seq[a]) > Math.min(...r.seq[b])); }
       if (s.ed) { if (oldFL(r)) ok = r.fl === s.ed; else if (firstLook() || r.ed != null) ok = r.ed === s.ed; else continue; }   // endgültige Einschätzung (nur, wenn sie abgefragt wird)
@@ -1426,16 +1432,17 @@ window.ET = window.ET || {};
       if (s.keep) { ok = Math.min(...r.hist.map(h => h[s.keep.k])) >= s.keep.min; }
       let pts = ok ? s.pts : 0, why = s.why || '';
       // Kritik 12, F2: „alle“-Kriterium teilweise erfüllt → sagen, was fehlte, und anteilige Punkte (ohne Alternativ-Sets)
-      if (!ok && s.all && !s.alt && s.all.some(isDone)) {
-        const nm = (i) => ACT[i] ? ACT[i].l : i, got = s.all.filter(isDone), miss = s.all.filter(i => !isDone(i));
+      if (!ok && s.all && !s.alt && s.all.some(gut)) {
+        const nm = (i) => ACT[i] ? ACT[i].l : i, got = s.all.filter(gut), miss = s.all.filter(i => !isDone(i));
         pts = Math.floor(s.pts * got.length / s.all.length);
-        why = `Erledigt: ${got.map(nm).join(', ')}. Fehlte: ${miss.map(nm).join(', ')}. ` + why;
+        why = `Erledigt: ${got.map(nm).join(', ')}. ${miss.length ? `Fehlte: ${miss.map(nm).join(', ')}. ` : ''}` + why;
       }
+      if (!ok && schlecht.length && !s.none) why = odTxt([...(s.any || []), ...(s.all || []), ...(s.alt || []).flat()].filter(isDone)) + why;
       if (ok && s.by != null && time > s.by) { pts = Math.ceil(s.pts / 2); why = `Erst in Minute ${time} (Ziel: bis Minute ${s.by}). ` + why; }
       if (!ok && !s.none && !HAS_DOSE.test(why)) why = (why + doseHint(c, s)).trim();
       // Kritik 10, F2: Maßnahmen und Zeitziel mitgeben – die Lückenkarte beantwortet damit „was“, auch wenn der Fall kein „warum“ hat
       const acts = s.none || s.keep || s.maxTime || s.ed ? [] : (s.any || s.all || (s.after ? [s.after[1], s.after[0]] : [])).map(i => ACT[i] ? ACT[i].l : i);
-      items.push({ label: s.l, pts, max: s.pts, why, acts, ed: s.ed, all: !!s.all || !!s.after, by: s.by, none: s.none ? s.none.map(i => ACT[i] ? ACT[i].l : i) : null });
+      items.push({ label: s.l, pts, max: s.pts, why, acts, ...(od ? { od: 1 } : {}), ed: s.ed, all: !!s.all || !!s.after, by: s.by, none: s.none ? s.none.map(i => ACT[i] ? ACT[i].l : i) : null });
     }
     // Pflichtpunkte für alle Fälle (Fahrplan 25 Teil 4) – nur, wenn der Fall den Punkt nicht schon selbst bewertet
     const scored = (ids) => (c.score || []).some(s => [...(s.any || []), ...(s.all || []), ...(s.alt || []).flat()].some(i => ids.includes(i)));
@@ -1464,6 +1471,8 @@ window.ET = window.ET || {};
       : i.none ? `<p><b>Nicht tun:</b> ${i.none.map(esc).join(', ')}</p>` : '';
     return `<p><b>${esc(i.label)}</b></p>${what}${i.why ? `<p>${esc(i.why)}</p>` : ''}${vg ? `<details${i.why ? '' : ' open'}><summary>${c.bpr.src ? 'Vorgehen' : 'Vorgehen nach BPR'}</summary>${listHTML(vg)}</details>` : ''}`;
   }
+  // Kritik 22, F3: schädliche Dosen dieses Durchgangs, kurz für das Urteil („Heparin überdosiert“); auch für früher gespeicherte Auswertungen
+  const gefahr = (r) => [...new Set((r.doses || []).filter(x => x.bad || x.j === 'high' || x.j === 'stop').map(x => x.stop ? `${x.name} laut SAA nicht erlaubt` : `${x.name} überdosiert`))];
   const actsDone = (r) => Object.keys(r.done).filter(k => k !== 'ersteindruck').length;
   function finishCase() {
     const c = CASE, r = RUN; r.finished = true; document.body.classList.remove('playing'); saveRun();
@@ -1476,7 +1485,7 @@ window.ET = window.ET || {};
     {
       const dxN = c.dx.opts[c.dx.ok], src = 'Fall: ' + c.title, top = 'Fall „' + c.title + '“';
       items.forEach(i => {
-        if (i.ed || i.pts >= i.max || (fewActs && !chosen(i))) return;   // i.ed: dieselbe Lücke wie „Einschätzung nach xABCDE“
+        if (i.ed || i.od || i.pts >= i.max || (fewActs && !chosen(i))) return;   // i.ed: dieselbe Lücke wie „Einschätzung nach xABCDE“; i.od: der Dosisfehler hat unten seine eigene Karte
         if (i.label === 'Verdachtsdiagnose') gapAdd(`f:${c.id}:dx`, { src, top, front: `${c.alarm.replace(/^[^:]+:\s*/, '')} – Welche Verdachtsdiagnose?`, back: `<p><b>${esc(dxN)}</b></p>${listHTML((c.teach || []).slice(0, 3))}` });
         else if (i.label === 'Transportziel') gapAdd(`f:${c.id}:tg`, { src, top, front: `${dxN}: Welches Transportziel?`, back: `<p><b>${esc(TARGETS[c.target])}</b></p>` });
         else gapAdd(`f:${c.id}:${hashId(i.label)}`, { src, top, front: i.q || `${dxN}: ${i.label} – ${i.why ? 'was und warum?' : 'was gehört dazu?'}`, back: gapBack(c, i) });
@@ -1490,7 +1499,7 @@ window.ET = window.ET || {};
     const prevBest = P.best[c.id], firstTry = prevBest == null, newBest = !firstTry && pct > prevBest;   // erster Versuch ist kein „Bestwert“ (Impeccable Kritik 3, F5)
     if (firstTry || newBest) P.best[c.id] = pct;
     const at = Date.now();
-    P.runs.push({ id: c.id, pct, t: r.t, err: errN, at, v: 2 });   // v 2 = Bewertung mit Pflichtpunkten (1.77) if (P.runs.length > 300) P.runs.shift();
+    P.runs.push({ id: c.id, pct, t: r.t, err: errN, at, v: 2, ...(gefahr(r).length ? { gef: 1 } : {}) });   // v 2 = Bewertung mit Pflichtpunkten (1.77) if (P.runs.length > 300) P.runs.shift();
     save();
     ET.runCleanup();
     // Auswertung merken: eigene Adresse #/fall/<id>/auswertung, damit „Zurück“ (z.B. aus dem Fachwissen-Quiz) wieder hierher führt
@@ -1526,8 +1535,8 @@ window.ET = window.ET || {};
   const debAt = (id, at) => debList().some(x => x.id === id && x.at === at);
   // Kritik 11, F24: neueste gespeicherte Auswertung als Link (Heute, Fälle) – nicht nur über Profil → Lernfortschritt
   const lastDebrief = () => { const x = debList().slice().reverse().find(e => e.d && CASES.some(c => c.id === e.id)); if (!x) return null; const c = CASES.find(k => k.id === x.id);
-    return { href: `#/fall/${x.id}/auswertung/${x.at}`, title: c.title, pct: x.d.pct }; };
-  const lastDebLink = () => { const x = lastDebrief(); return x ? `<a class="lastdeb" href="${x.href}" id="lastDeb">Letzte Auswertung: ${esc(x.title)} (${x.pct} %)</a>` : ''; };
+    return { href: `#/fall/${x.id}/auswertung/${x.at}`, title: c.title, pct: x.d.pct, gef: gefahr(x.run || {}).length > 0 }; };
+  const lastDebLink = () => { const x = lastDebrief(); return x ? `<a class="lastdeb" href="${x.href}" id="lastDeb">Letzte Auswertung: ${esc(x.title)} (${x.pct} %${x.gef ? ', Patient gefährdet' : ''})</a>` : ''; };
   const hasDebrief = (id) => !!(LASTD && LASTD.c.id === id && RUN === LASTD.r && RUN.finished);
   route(/^\/fall\/([\w-]+)\/auswertung(?:\/(\d+))?$/, (id, at) => {
     at = /^\d+$/.test(at || '') ? +at : null;   // Router reicht eine fehlende Gruppe als „undefined“ weiter
@@ -1538,26 +1547,27 @@ window.ET = window.ET || {};
   function renderDebrief(first, past) {
     const { c, r, items, max, errN, pts, pct, newBest, firstTry, fewActs, at, gm = [] } = LASTD;
     const need = Math.max(1, Math.ceil(max * 0.65) - pts);   // Kritik 11, F25: 50–64 % als Abstand zu „solide“, nicht als Durchfallen
-    const verdict = pct >= 85 ? 'Sehr gut versorgt.' : pct >= 65 ? 'Solide, mit Lücken.' : pct >= 50 ? `Fast solide – noch ${need} ${need === 1 ? 'Punkt' : 'Punkte'} bis 65 %. Unten steht, wo sie liegen.` : 'Unter 50 % – die Punkte unten zeigen, woran es lag.';   // Kritik 8, F14: kein zweites „Nochmal“
+    // Kritik 22, F3: eine schädliche Dosis begrenzt das Urteil, die Punkte bleiben sichtbar
+    const gef = gefahr(r), verdict = gef.length ? `<span class="vbad">Patient gefährdet:</span> ${esc(gef.join(', '))}.` : pct >= 85 ? 'Sehr gut versorgt.' : pct >= 65 ? 'Solide, mit Lücken.' : pct >= 50 ? `Fast solide – noch ${need} ${need === 1 ? 'Punkt' : 'Punkte'} bis 65 %. Unten steht, wo sie liegen.` : 'Unter 50 % – die Punkte unten zeigen, woran es lag.';   // Kritik 8, F14: kein zweites „Nochmal“
     const idx = CASES.indexOf(c), next = CASES[(idx + 1) % CASES.length];
     // Kritik 20, F2: die wirklich gegebene Dosis aus dem Protokoll – a.l nennt immer die Standarddosis
     const gaben = {}; (r.acts || []).forEach(x => { if ((ACT[x.id] || {}).drug) gaben[x.lab] = (gaben[x.lab] || 0) + 1; });
     const meds = r.acts ? Object.entries(gaben).map(([l, n]) => l + (n > 1 ? ` (${n} ×)` : '')) : ACTIONS.filter(a => a.drug && (r.own || {})[a.id]).map(a => a.l);
     // ein Hauptknopf (Impeccable Kritik 3, F4): ab 65 % weiter zum Fachwissen-Quiz, darunter erst nochmal spielen
-    const quizFirst = pct >= 65 && !!(ET.fqHas && ET.fqHas(c.id));
+    const quizFirst = !gef.length && pct >= 65 && !!(ET.fqHas && ET.fqHas(c.id));
     // das Wichtigste zuerst (F11): bis zu 3 verpasste Punkte mit dem größten Punktverlust; alle Punkte darunter aufklappbar
-    const miss = items.filter(i => i.pts < i.max).sort((a, b) => (b.max - b.pts) - (a.max - a.pts)).slice(0, 3);
-    // Schaden zuerst (Impeccable Kritik 4, F2): Fehler (−2) stehen oben in „Beim nächsten Mal zuerst“, Hinweise und Dosen direkt darunter
-    const harm = r.errs.filter(e => e.sev === 'err'), hints = r.errs.filter(e => e.sev !== 'err');
+    const miss = items.filter(i => i.pts < i.max && !i.od).sort((a, b) => (b.max - b.pts) - (a.max - a.pts)).slice(0, 3);
+    // Schaden zuerst (Impeccable Kritik 4, F2; Kritik 22, F3): Fehler (−2) direkt unter dem Ergebnis, Dosisfehler vorn; dann „Gut gemacht“, „Beim nächsten Mal zuerst“, Dosen, Hinweise
+    const isD = (e) => / \(Dosis\)$/.test(e.t), harm = r.errs.filter(e => e.sev === 'err').sort((a, b) => isD(b) - isD(a)), hints = r.errs.filter(e => e.sev !== 'err');
     // Gut gemacht zuerst (Impeccable Kritik 5, F19): bis zu 3 voll erreichte Punkte mit dem höchsten Gewicht – ehrlich, aber nicht nur Rot
     const good = items.filter(i => i.max > 0 && i.pts === i.max).sort((a, b) => b.max - a.max).slice(0, 3);
     // ein Haupt- und ein Nebenknopf (Impeccable Kritik 5, F18); Quiz, Skills und Zufallsfall unter „Weiter üben“
     const fq = !!(ET.fqHas && ET.fqHas(c.id)), fqB = fq && ET.fqBest(c.id) != null ? ` (Bestwert ${ET.fqBest(c.id)} %)` : '';
     const againB = (cls) => `<button class="btn${cls}" id="again">Nochmal spielen</button>`, quizB = (cls) => `<a class="btn${cls}" href="#/fallquiz/${c.id}" id="fqgo">Fachwissen-Quiz${fqB}</a>`;
     // Kritik 11, F12: Fehler sofort üben – unter 65 % der Hauptknopf (Lückenkarten dieses Falls), sonst unter „Weiter üben“
-    const gapN = ET.gapCaseN ? ET.gapCaseN(c.id) : 0, gapFirst = gapN > 0 && !quizFirst;
+    const gapN = ET.gapCaseN ? ET.gapCaseN(c.id) : 0, gapFirst = gapN > 0 && !quizFirst && !gef.length;   // nach einer schädlichen Dosis zuerst nochmal spielen
     const gapB = (cls) => `<a class="btn${cls}" href="#/luecken/fall/${c.id}" id="gapgo">Fehler aus diesem Fall üben (${gapN})</a>`;
-    const more = [quizFirst || gapFirst ? againB(' sm') : '', quizFirst ? (gapN ? gapB(' sm') : '') : fq ? quizB(' sm') : '']   // Kritik 13, F9: kein Zufallsfall mehr hier, höchstens ein Skill
+    const more = [quizFirst || gapFirst ? againB(' sm') : '', quizFirst || gef.length ? (gapN ? gapB(' sm') : '') : '', !quizFirst && fq ? quizB(' sm') : '']   // Kritik 13, F9: kein Zufallsfall mehr hier, höchstens ein Skill
       .concat(ET.skillsUsed ? ET.skillsUsed(r.own).slice(0, 1).map(sk => `<a class="btn sm" href="#/skills/${sk.id}" title="${esc(ET.skRecTxt(sk))}">Skill üben: ${esc(sk.name)}</a>`) : []).filter(Boolean);
     const errLi = (e) => `<li class="${e.sev === 'err' ? 'no' : 'part'}"><span class="ic">${e.sev === 'err' ? '✗' : '!'}</span><span>${esc(e.t)}<span class="why">${esc(e.w)}</span></span><span class="pts">${e.sev === 'err' ? '−2' : ''}</span></li>`;
     const checkLi = (i) => { const cl = i.pts === i.max ? 'ok' : i.pts > 0 ? 'part' : 'no'; return `<li class="${cl}"><span class="ic">${cl === 'ok' ? '✓' : cl === 'part' ? '◐' : '✗'}</span><span>${esc(i.label)}${i.why ? `<span class="why">${esc(i.why)}</span>` : ''}</span><span class="pts">${i.pts}/${i.max}</span></li>`; };
@@ -1567,14 +1577,15 @@ window.ET = window.ET || {};
     <div class="result">
       <div class="stack">
         <section class="panel"><h3>Ergebnis</h3><div class="score" data-pct="${pct}">${pts}<small> / ${max} Punkte · ${pct} %</small></div>
-          <div class="meter"><i class="${pct >= 85 ? 'good' : pct >= 50 ? 'warn' : 'bad'}" style="width:${pct}%"></i></div>
-          <div class="verdict">${verdict}${newBest ? ' <span class="tag good">Neuer Bestwert</span>' : firstTry ? ' <span class="tag">Erster Versuch</span>' : ''}</div>
+          <div class="meter"><i class="${gef.length ? 'bad' : pct >= 85 ? 'good' : pct >= 50 ? 'warn' : 'bad'}" style="width:${pct}%"></i></div>
+          <div class="verdict">${verdict}${newBest && !gef.length ? ' <span class="tag good">Neuer Bestwert</span>' : firstTry ? ' <span class="tag">Erster Versuch</span>' : ''}</div>
           <p class="note">Falldauer ${r.t} min · ${Object.keys(r.done).length} ${Object.keys(r.done).length === 1 ? 'Maßnahme' : 'Maßnahmen'}${errN ? ` · ${errN} Fehler (je −2 Punkte)` : ''}${meds.length ? ` · Medikamente: ${esc(meds.join('; '))}` : ''}</p>
           ${fewActs ? '<p class="note">Weniger als 2 Maßnahmen – Versäumtes kommt nicht in die Wissenslücke, nur echte Fehler.</p>' : ''}
           <div class="row dnext">${gapFirst ? gapB(' primary') : quizFirst ? quizB(' primary') : againB(' primary')}<a class="btn" href="#/fall/${next.id}" id="nextcase">Nächster Fall: ${esc(next.title)}</a></div>${gm.length && !past ? `<p class="gline">${gm.map(esc).join(' · ')}</p>` : ''}
           </section>
+        ${harm.length ? `<section class="panel dfirst dschad"><h3>Das hat dem Patienten geschadet</h3><ul class="checks">${harm.map(errLi).join('')}</ul></section>` : ''}
         ${good.length ? `<section class="panel dgood"><h3>Gut gemacht</h3><ul class="checks">${good.map(checkLi).join('')}</ul></section>` : ''}
-        ${miss.length || harm.length ? `<section class="panel dfirst"><h3>Beim nächsten Mal zuerst</h3>${harm.length ? `<p class="dharm">Das hat dem Patienten geschadet:</p><ul class="checks">${harm.map(errLi).join('')}</ul>` : ''}${miss.length ? `${harm.length ? '<p class="dharm">Und diese Punkte fehlten:</p>' : ''}<ul class="checks">${miss.map(checkLi).join('')}</ul>` : ''}</section>` : ''}
+        ${miss.length ? `<section class="panel dfirst"><h3>Beim nächsten Mal zuerst</h3><ul class="checks">${miss.map(checkLi).join('')}</ul></section>` : ''}
         <section class="panel dmorepan"><div class="dmorebtn"><span class="note">Weiter üben</span>${more.join('')}</div></section>   <!-- Kritik 7, F6: erst lesen, was fehlte, dann weiter üben -->
         ${r.doses.length ? `<section class="panel"><h3>Medikamente & Dosen</h3><ul class="checks">${r.doses.map(x => { const cl = x.j === 'ok' ? 'ok' : x.j === 'low' ? 'part' : 'no'; return `<li class="${cl}"><span class="ic">${cl === 'ok' ? '✓' : cl === 'part' ? '◐' : '✗'}</span><span>${esc(x.name)}: ${esc(x.given)}<span class="why">${esc(x.how)} · Minute ${x.m} · ${x.stop ? 'keine Anwendung: ' + esc(x.stop) : 'SAA: ' + esc(x.should)}</span></span><span class="pts">${x.j === 'ok' ? 'richtig' : x.j === 'low' ? 'zu wenig' : x.j === 'high' ? 'zu viel' : 'KI'}</span></li>`; }).join('')}</ul></section>` : ''}
         ${hints.length ? `<section class="panel"><h3>Hinweise</h3><ul class="checks">${hints.map(errLi).join('')}</ul></section>` : ''}

@@ -143,8 +143,7 @@ window.ET = window.ET || {};
       woche(ph).filter(o => !o.ok && (!nah().length || nah().includes(zuTeil(o))) && o.min <= rest - (ph === 'ueben' && ORDER.some(m => unread(m).length) ? 15 : 0)).sort((a, b) => b.min - a.min).slice(0, 1).forEach(({ ok, ...o }) => add(o));
       const rueck = ph === 'ueben' && reihe().flatMap(unread)[0]; if (rueck) lesen(rueck);   // was in der Lernphase liegen blieb, wird nachgeholt
       for (const m of schwach()) { if (rest < 12 && !neu()) break; add(mk.aufgaben(m)); }
-      const tf = L.felder.map(f => { const x = mastery(f.id); return [f.id, x.n ? x.k / x.n : 0]; }).sort((a, b) => a[1] - b[1])[0];
-      if (rest >= 4) add(mk.quiz(tf[0])); if (rest >= 4) add(mk.skill(naechsterSkill()));
+      if (rest >= 4) add(mk.quiz(ET.tfSchwach().f.id)); if (rest >= 4) add(mk.skill(naechsterSkill()));
     }
     return it;
   }

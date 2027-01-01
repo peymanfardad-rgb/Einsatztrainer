@@ -2,7 +2,7 @@
 window.ET = window.ET || {};
 (function (ET) {
   'use strict';
-  const { $, esc, app, CASES, P, route, gapDue, L, mastery, caseSub, CPR_SCEN, render } = ET;
+  const { $, esc, app, CASES, P, route, gapDue, L, caseSub, CPR_SCEN, render } = ET;
   const DAY0 = () => { const d = new Date(); d.setHours(0, 0, 0, 0); return d.getTime(); };
 
   // ---------- Heute empfohlen: aus Lernstand, Wissenslücke und Fällen ----------
@@ -12,19 +12,18 @@ window.ET = window.ET || {};
     const q = ET.SRS.queue(null), due = q.learn.length + q.review.length, gd = gapDue().length;
     if (due || q.fresh.length) recs.push({ i: '🃏', t: due ? `${due} ${due === 1 ? 'Karte' : 'Karten'} fällig${q.fresh.length ? ` · ${q.fresh.length} neu` : ''}` : `${q.fresh.length} neue Karten für heute`, d: gd ? `Davon ${gd} aus der Wissenslücke – Fehler wiederholen, solange sie frisch sind.` : 'Alle Bereiche der App: fällige zuerst, dann neue.', h: '#/karten/lernen' });
     // Kritik 13, F7: letzter Fall unter 65 % (letzte 3 Tage) → zuerst dessen Lernseite, sonst Fachwissen-Quiz, sonst Fehler üben
-    const lr = P.runs[P.runs.length - 1], lc = lr && lr.pct < 65 && Date.now() - lr.at < 3 * 864e5 && CASES.find(x => x.id === lr.id);
+    const lr = P.runs[P.runs.length - 1], lc = lr && (lr.pct < 65 || lr.gef) && Date.now() - lr.at < 3 * 864e5 && CASES.find(x => x.id === lr.id);
     if (lc) {
-      const sub = caseSub(lc), S = (ET.SUBS || {})[sub], of = `Zum Fall „${lc.title}“ (${lr.pct} %)`;
+      const sub = caseSub(lc), S = (ET.SUBS || {})[sub], of = `Zum Fall „${lc.title}“ (${lr.pct} %${lr.gef ? ', Patient gefährdet' : ''})`;
       if (ET.THEMEN && ET.THEMEN[sub]) recs.push({ i: '📖', t: `Nacharbeiten: ${S ? S.name : 'Lernseite'}`, d: `${of} – erst lesen, dann nochmal spielen.`, h: `#/lernen/thema/${sub}`, x: 'nach' });
       else if (ET.fqHas && ET.fqHas(lc.id)) recs.push({ i: '🎓', t: `Nacharbeiten: Fachwissen-Quiz „${lc.title}“`, d: `${of} – das Wissen hinter dem Fall.`, h: `#/fallquiz/${lc.id}`, x: 'nach' });
       else recs.push({ i: '🎓', t: `Nacharbeiten: Fehler aus „${lc.title}“`, d: `${of} – die fehlenden Punkte als Karten.`, h: `#/luecken/fall/${lc.id}`, x: 'nach' });
     }
-    const tfs = L.felder.map(f => { const m = mastery(f.id); return { f, p: m.n ? m.k / m.n : 0 }; }).sort((a, b) => a.p - b.p);
-    const weak = tfs[0];
+    const weak = ET.tfSchwach(), wm = weak.m;
     // noch nichts geübt: kein „schwächstes Themenfeld (0 %)“, sondern ein Einstieg (Impeccable Kritik 2, F5)
-    const noData = tfs.every(t => !t.p);
+    const noData = weak.art === 'neu';
     if (weak) recs.push(noData ? { i: '🎓', t: `Guter Einstieg: Themenfeld ${L.felder[0].n} – ${L.felder[0].name}`, d: 'Noch nichts geübt – 10 Fragen zum Start.', h: `#/lernen/quiz/${L.felder[0].id}/10` }
-      : { i: '🎓', t: `Quiz: Themenfeld ${weak.f.n} – ${weak.f.name}`, d: weak.p ? `Dein schwächstes Themenfeld (${Math.round(weak.p * 100)}\u00a0% der Fragen und Karten zuletzt richtig). 10 Fragen.` : 'Hier hast du noch nichts geübt. 10 Fragen.', h: `#/lernen/quiz/${weak.f.id}/10` });   // Kritik 14, F10: nicht „schwächstes (0 %)“ nach den ersten Karten
+      : { i: '🎓', t: `Quiz: Themenfeld ${weak.f.n} – ${weak.f.name}`, d: weak.art === 'schwach' ? `Dein schwächstes Themenfeld: ${wm.k} von ${wm.a} beantworteten Fragen und Karten richtig, ${wm.n - wm.a} noch offen. 10 Fragen.` : wm.a ? `Hier hast du am wenigsten geübt: ${wm.a} von ${wm.n} Fragen und Karten. 10 Fragen.` : 'Hier hast du noch nichts geübt. 10 Fragen.', h: `#/lernen/quiz/${weak.f.id}/10` });   // Kritik 14, F10: nicht „schwächstes (0 %)“ nach den ersten Karten
     const subsOf = new Set(weak ? weak.f.subs.map(x => x[0]) : []);
     const unplayed = CASES.filter(c => P.best[c.id] == null), cats = new Set(CASES.filter(c => P.best[c.id] != null).map(c => c.cat));
     const c = unplayed.find(x => subsOf.has(caseSub(x)) && !cats.has(x.cat)) || unplayed.find(x => subsOf.has(caseSub(x))) || unplayed.sort((a, b) => a.level - b.level)[0]
@@ -39,7 +38,7 @@ window.ET = window.ET || {};
     const lastExam = (P.exams || []).slice(-1)[0];
     if (P.runs.length >= 5 && (!lastExam || Date.now() - lastExam.at > 7 * 864e5)) vor({ i: '📝', t: 'Schnelltest', d: lastExam ? 'Letzter Schnelltest ist über eine Woche her.' : 'Fall, 30 Fragen und Megacode.', h: '#/pruefung/simulation' });
     const seite = weak && !noData && weak.f.subs.map(x => x[0]).find(s => ET.THEMEN && ET.THEMEN[s] && !(P.lernSeen || {})[s]);
-    if (seite) vor({ i: '📖', t: `Lesen: ${ET.SUBS[seite].name}`, d: 'Lernseite aus deinem schwächsten Themenfeld, noch ungelesen.', h: '#/lernen/thema/' + seite });
+    if (seite) vor({ i: '📖', t: `Lesen: ${ET.SUBS[seite].name}`, d: `Lernseite aus ${weak.art === 'schwach' ? 'deinem schwächsten Themenfeld' : 'dem Themenfeld, das du am wenigsten geübt hast'}, noch ungelesen.`, h: '#/lernen/thema/' + seite });
     const sk = ET.planNextSkill && P.runs.length ? ET.planNextSkill() : null, skAt = sk && ((P.skills || {})[sk.id] || {}).at;
     if (sk && (!skAt || Date.now() - skAt > 21 * 864e5)) vor({ i: '🖐️', t: `Skill: ${sk.name}`, d: skAt ? 'Über drei Wochen nicht geübt.' : (P.skills || {})[sk.id] ? 'Länger nicht geübt.' : (P.skillsL || {})[sk.id] ? 'Im Lernmodus geübt, jetzt als Prüfung.' : 'Noch nicht geübt, Start im Lernmodus.', h: ET.skillHref(sk.id) });
     const tag = Math.floor(DAY0() / 864e5) % Math.max(1, wechsel.length), wahl = P.runs.length ? [...wechsel.slice(tag), ...wechsel.slice(0, tag)] : wechsel;   // ohne ersten Fall: Fall zuerst
@@ -71,14 +70,15 @@ window.ET = window.ET || {};
   }
   // „Wiederholen“: Wissenslücke zuerst, dann fällige Karten, dann alle Decks als kompakte Liste
   function reviewHTML() {
-    const S = ET.SRS, s = S.summary(null), n = S.queue(null).all.length, gd = gapDue().length, gn = (ET.gapList ? ET.gapList() : []).length;
+    const S = ET.SRS, s = S.summary(null), n = S.queue(null).all.length, viel = ET.srsPortion(n), gd = gapDue().length, gn = (ET.gapList ? ET.gapList() : []).length;
     const decks = (ET.DECK_NAMES || []).filter(([k]) => k !== 'luecke');
     return `<section class="panel wdh"><h2>Wiederholen</h2>
       ${ET.hubRows([
         // hervorgehoben wird, wo Arbeit fällig ist (Impeccable Kritik 4, F36); Gesamtzahl der Karten steht im Profil
         ['#/luecken', '🧩', 'Wissenslücke', gn ? `${gd} fällig · ${gn} Fehler gespeichert` : 'Noch keine Fehler – Falsches landet automatisch hier', null, gd ? 'hl' : ''],   // Kritik 10, F12: Zahl steht in der Zeile, kein zweites Badge
-        ['#/karten/lernen', '🃏', n ? `Karteikarten lernen (${n})` : 'Karteikarten lernen', `${s.due} fällig · ${s.fresh} neu heute`, null, !gd && n && !PLAN ? 'hl' : '']
-      ])}
+        // Kritik 22, F23: bei vielen Karten eine Portion von 20 statt „(192)“, alle bleiben einen Tipp entfernt
+        [viel ? '#/karten/lernen/20' : '#/karten/lernen', '🃏', viel ? '20 Karten, etwa 5 Minuten' : n ? `Karteikarten lernen (${n})` : 'Karteikarten lernen', `${s.due} fällig · ${s.fresh} neu heute${viel && s.due ? ' · am längsten fällige zuerst' : ''}`, null, !gd && n && !PLAN ? 'hl' : '']
+      ])}${viel ? `<p class="note"><a class="pmore" href="#/karten/lernen">Alle ${n} Karten lernen →</a></p>` : ''}
       <details class="decks"><summary>Alle Decks (${decks.length})</summary>
         ${ET.deckRows(decks.map(([k, ic, name]) => [k, ic, name]), false)}
         <p class="note"><a href="#/karten">Alle Karteikarten und schwierige Karten →</a></p></details></section>`;
@@ -101,9 +101,9 @@ window.ET = window.ET || {};
     const welcome = !active && !P.welcomeDone && !sv && firstCase && !ptag && !kr && !(P.klausur && P.klausur.plan);
     const firstBtn = !P.runs.length && !sv && firstCase ? `<a class="btn ${kr ? '' : 'primary '}big" href="#/fall/${firstCase.id}" id="firstCase" title="Ein leichter Fall zum Einstieg">Ersten Fall spielen: ${esc(firstCase.title)}</a>` : '';
     // nach einem schwachen Fall (< 65 %): „Nochmal“ ist der Hauptknopf, der Zufallsfall daneben (Impeccable Kritik 4, F10)
-    const retry = !sv && lastCase && lastRun.pct < 65;
+    const retry = !sv && lastCase && (lastRun.pct < 65 || !!lastRun.gef);
     // mit Lernplan ist der nächste offene Punkt der Hauptknopf (Kritik 15, F25)
-    const lastBtn = lastCase ? `<a class="btn ${retry && !kr ? 'primary ' : ''}big" href="#/fall/${lastCase.id}" id="lastCase" title="Den zuletzt gespielten Fall noch einmal spielen"><span>${retry ? 'Nochmal' : 'Letzter Fall'}: ${esc(lastCase.title)}${retry ? ` <small>(${lastRun.pct}&nbsp;%)</small>` : ''}</span></a>` : '';
+    const lastBtn = lastCase ? `<a class="btn ${retry && !kr ? 'primary ' : ''}big" href="#/fall/${lastCase.id}" id="lastCase" title="Den zuletzt gespielten Fall noch einmal spielen"><span>${retry ? 'Nochmal' : 'Letzter Fall'}: ${esc(lastCase.title)}${retry ? ` <small>(${lastRun.gef ? 'Patient gefährdet' : lastRun.pct + '&nbsp;%'})</small>` : ''}</span></a>` : '';
     const pn = !kr && !sv && !ptag && !welcome && ET.planNext ? ET.planNext() : null, plan = !!(pn || (ET.planNext && ET.planNext()));
     app().innerHTML = `<div class="pagehead"><h1>Heute</h1></div>
     ${welcome ? `<section class="panel welcome" id="welcome"><h2>Willkommen im EinsatzTrainer</h2>
